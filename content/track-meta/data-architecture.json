@@ -1,0 +1,13 @@
+{
+  "title": "Data & Architecture",
+  "description": "How data flows through enterprise systems and how FDEs design architectures that survive real-world constraints.",
+  "whatYouLearn": [
+    "Design data pipelines from source to consumption",
+    "Architect systems under enterprise constraints",
+    "Connect to client systems via APIs, events, and batch imports",
+    "Structure data for analysis, reporting, and operations"
+  ],
+  "icon": "🔧",
+  "color": "--color-track-data",
+  "order": 2
+}

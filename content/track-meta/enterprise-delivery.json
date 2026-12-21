@@ -1,0 +1,13 @@
+{
+  "title": "Enterprise Delivery",
+  "description": "Working directly with enterprise clients — managing scope, shipping outcomes, and enabling client self-sufficiency.",
+  "whatYouLearn": [
+    "Build trust and manage expectations with enterprise clients",
+    "Decide what to build now, defer, or refuse",
+    "Deliver measurable business results, not just features",
+    "Plan handoffs and enable client self-sufficiency"
+  ],
+  "icon": "🤝",
+  "color": "--color-track-delivery",
+  "order": 5
+}

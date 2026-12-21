@@ -1,0 +1,13 @@
+{
+  "title": "Software for Deployment",
+  "description": "Building production-ready software under time pressure, debugging live systems, and shipping to enterprise environments.",
+  "whatYouLearn": [
+    "Define what production-ready means in a client's environment",
+    "Build working prototypes quickly to validate assumptions",
+    "Diagnose issues in live systems you don't fully control",
+    "Ship software to enterprise environments with constraints"
+  ],
+  "icon": "🚀",
+  "color": "--color-track-software",
+  "order": 3
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Business Understanding",
+  "description": "How FDEs decompose and model business domains for technical implementation. Learn to translate between business language and software architecture.",
+  "whatYouLearn": [
+    "Decompose a client's business into entities, relationships, and rules",
+    "Translate between business stakeholders and engineering teams",
+    "Turn ambiguous requirements into structured specifications",
+    "Apply formal business ontology modeling"
+  ],
+  "icon": "🏢",
+  "color": "--color-track-business",
+  "order": 1
+}

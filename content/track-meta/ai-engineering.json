@@ -1,0 +1,13 @@
+{
+  "title": "AI Engineering in Practice",
+  "description": "Where AI creates real enterprise value, how to integrate models into production, and how to build stakeholder trust.",
+  "whatYouLearn": [
+    "Identify where AI adds real value in enterprise workflows",
+    "Connect AI models to production systems and feedback loops",
+    "Design reliable prompts for enterprise use cases",
+    "Measure AI quality and build stakeholder confidence"
+  ],
+  "icon": "🤖",
+  "color": "--color-track-ai",
+  "order": 4
+}
