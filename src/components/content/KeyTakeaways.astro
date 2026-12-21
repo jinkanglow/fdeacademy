@@ -1,0 +1,8 @@
+---
+interface Props { title?: string }
+const { title = 'Key takeaways' } = Astro.props;
+---
+<section class="my-8 rounded-lg border border-[var(--color-gray-200)] bg-[var(--color-primary-50)] p-5" aria-labelledby="key-takeaways-heading">
+  <h2 id="key-takeaways-heading" class="mb-3 text-lg font-bold text-[var(--color-primary-900)]">{title}</h2>
+  <div class="text-[var(--color-primary-700)]"><slot /></div>
+</section>

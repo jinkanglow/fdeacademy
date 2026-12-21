@@ -1,0 +1,102 @@
+---
+title: "Scope Management"
+description: "Keep delivery focused by making tradeoffs, dependencies, and change decisions explicit."
+track: "enterprise-delivery"
+order: 2
+readingTime: 10
+relatedArticles: [business/requirements-to-models]
+keywords: [scope, prioritization, delivery]
+lastUpdated: 2026-12-21
+draft: false
+---
+
+Scope is the set of outcomes and work the team has agreed to deliver under current constraints. It is not a static list of every request. FDEs manage scope by connecting requests to customer outcomes, making dependencies visible, and revisiting tradeoffs as evidence changes.
+
+## Define a useful boundary
+
+Describe what success looks like, who benefits, and how it will be observed. Identify the minimum workflow that can deliver value safely. Include explicit exclusions and assumptions so stakeholders know what the first release will not do. A clear boundary makes it possible to ship and learn.
+
+Prioritize using value, urgency, risk reduction, effort, and dependency. A request that looks small may depend on identity approval or a source-system change. Keep a visible queue of decisions and owners. When a new request arrives, ask what should move, what evidence justifies the change, and whether the outcome remains achievable.
+
+## Discuss tradeoffs early
+
+When time is constrained, present options with consequences. For example, a read-only first release may meet the immediate reporting need while deferring write-back until permissions and reconciliation are ready. This is more useful than accepting all requests and allowing hidden quality or schedule risk to accumulate.
+
+<Callout type="example">“We can deliver the daily queue with verified account status this cycle. Adding automatic updates requires an additional access review and conflict policy. Should we defer that capability or move the release date?”</Callout>
+
+Record decisions and revisit them when assumptions change. Keep stakeholders informed with progress against outcomes and unresolved risks, not just a count of completed tickets. If the work no longer supports the intended result, renegotiate before adding more implementation.
+
+<MermaidDiagram alt="A desired outcome is narrowed to a first release, measured, and used to make the next scope decision." caption="Scope evolves through explicit decisions informed by delivery evidence.">
+flowchart LR
+  A[Desired outcome] --> B[First release]
+  B --> C[Measure]
+  C --> D[Next decision]
+</MermaidDiagram>
+
+<KeyTakeaways><ul><li>Define scope around a measurable customer outcome and a safe first workflow.</li><li>Make exclusions, assumptions, dependencies, and decision owners visible.</li><li>When new work arrives, agree what changes in priority, time, or outcome.</li></ul></KeyTakeaways>
+
+## Establish a scope baseline
+
+Describe the first release as a user capability and a business result. Name the user group, workflow, supported environment, and evidence of success. List what is included and excluded. If the release supports one region, source system, or permission role, say so. A bounded scope can still be valuable; it gives stakeholders a clear way to judge the result and decide what comes next.
+
+Break the outcome into capabilities, dependencies, and acceptance evidence. Sequence work around the riskiest assumptions rather than only the easiest tickets. A technically small access request may be on the critical path, while a larger interface refinement may be safely deferred. Make the sequence visible to the customer and update it when evidence or ownership changes.
+
+Estimate with uncertainty. State assumptions about data access, stakeholder availability, environment readiness, and policy decisions. Use ranges when discovery remains open. As the team learns, refine the estimate and explain what changed. False precision can damage trust and encourages teams to hide uncertainty until it becomes a missed date.
+
+## Evaluate and negotiate incoming requests
+
+When a request arrives, clarify the problem before estimating a solution. Ask who needs it, how often, what happens today, and what outcome would improve. Determine whether it is a new requirement, an exception to an existing rule, or a response to a defect. These categories have different implications for priority and acceptance.
+
+Compare candidate work using value, urgency, risk reduction, effort, and dependency. The exact scoring need not be elaborate. A shared conversation is often enough to explain why a feature is prioritized. Include the cost of delay and the cost of adding it now. A request that avoids a regulatory risk may deserve priority even when few users encounter it; a visual enhancement may be deferred without harm.
+
+Present explicit options. The team may add the request and move the date, remove another capability, deliver a narrower version, or defer it. State what each option means for users and operations. Confirm the decision owner and record the choice. This is more honest than adding work to a fixed plan and allowing quality or testing time to disappear quietly.
+
+## Manage dependencies and scope boundaries
+
+External dependencies can determine whether scope is achievable. Track what is needed, from whom, by when, and what work is blocked. If a dependency slips, identify safe work that can continue and the date when the critical path must be revisited. Do not report progress on disconnected tasks as though the outcome remains on schedule.
+
+Define boundaries between the delivery team and customer teams. State who owns data corrections, user provisioning, infrastructure, policy interpretation, and support. If responsibilities are unclear, resolve them before those tasks become launch blockers. A feature may be complete in code while unusable because no team has accepted operational ownership.
+
+Control scope changes without making the process bureaucratic. A short decision record can capture request, affected outcome, tradeoff, owner, and date. Keep traceability for consequential changes and avoid documenting every minor conversation. The purpose is to preserve intent and make impact visible, not to create paperwork that slows ordinary learning.
+
+## Scope review exercise
+
+Create a one-page release boundary with outcome, users, included behavior, exclusions, assumptions, dependencies, and acceptance evidence. Ask a stakeholder to name a request they expect to be included and check whether the boundary answers it. Resolve mismatched expectations before implementation proceeds.
+
+Then introduce a plausible late request. Write two or three options and their effects on schedule, risk, and value. Have the decision owner select an option and explain why. Record the decision and update the plan. This exercise helps the team practice a constructive scope conversation before a real deadline makes it tense.
+
+## Use evidence to re-plan responsibly
+
+Revisit the plan when a dependency, policy decision, or prototype result changes the expected path. Distinguish scope growth from discovery that corrects an earlier assumption. Both may affect delivery, but they should be explained differently. Share the evidence, its impact, and the available response options before the team silently changes priorities.
+
+Keep a visible view of committed, candidate, and deferred work. A request is not committed until its value, owner, dependencies, and effect on the current plan are understood. Deferred work should retain enough context to evaluate later, but it should not be presented as a promise. This language helps customers see what the team is actively delivering.
+
+## Protect quality while negotiating scope
+
+When time is short, reduce breadth before removing essential safeguards. A narrower role or workflow may be safer than skipping permission checks, recovery testing, or user validation. Explain which quality activities protect the customer and which are optional polish. If stakeholders choose to accept a residual risk, document the owner and review condition.
+
+At the end of a planning period, compare what was delivered with the agreed outcome. If the team completed many tickets but did not improve the workflow, revisit prioritization. If blockers repeatedly consume the schedule, change dependency planning. Scope management should support learning and value, not only keep a board tidy.
+
+## Keep a healthy decision rhythm
+
+Set a regular time to review new requests and open tradeoffs. Urgent safety or service issues can bypass the cadence, but ordinary changes benefit from a consistent process. Prepare a brief impact statement and invite the people who own the outcome and affected dependencies. Record the decision and reflect it in the plan so all participants see the same current boundary.
+
+A scope baseline should be easy to find during a tradeoff conversation. Keep the outcome, exclusions, dependencies, and current commitments in one shared location. Update it when a decision changes and tell affected people where to find the latest version. Multiple conflicting plans create avoidable disagreement about what the team promised.
+
+When a request is deferred, preserve its problem statement and the reason for deferral. Revisit it when the relevant assumption, dependency, or priority changes. This prevents the team from repeatedly rediscovering the same need while avoiding a false promise that every deferred item will eventually be built.
+
+When the team accepts a narrow release, state how users can request the next capability and how that request will be considered. This avoids implying that deferred work is guaranteed while giving customers a predictable way to discuss future value.
+
+A useful scope review ends with a current plan, not only a discussion. Update commitments, dates, owners, and deferred items immediately after the decision. Share the change with people whose work is affected and confirm that the new boundary is understood.
+
+Revisit the boundary when customer goals change and record why the plan was adjusted.
+
+Review the cost of deferred work periodically. Some items become unnecessary after a simpler release; others grow into dependencies or risks. Ask the outcome owner whether the original need remains and decide whether to close, reprioritize, or schedule it. This keeps the backlog honest and useful.
+
+Share that decision so the whole group has one current view of the plan.
+
+Confirm owners understand how the revised commitments affect their dependencies and dates.
+
+Update the shared roadmap and remove outdated assumptions after the decision.
+
+Review the new baseline with contributors so delivery and dependency owners share the same commitments.

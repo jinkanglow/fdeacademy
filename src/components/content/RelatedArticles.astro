@@ -1,0 +1,9 @@
+---
+interface ArticleLink { title: string; slug: string; track: string; description: string }
+interface Props { articles: ArticleLink[] }
+const { articles } = Astro.props;
+---
+{articles.length > 0 && <section class="mt-10 border-t border-[var(--color-gray-200)] pt-6" aria-labelledby="related-articles-heading">
+  <h2 id="related-articles-heading" class="mb-4 text-xl font-bold text-[var(--color-primary-900)]">Related articles</h2>
+  <ul class="grid gap-3 sm:grid-cols-2">{articles.map((article) => <li><a class="block h-full rounded-lg border border-[var(--color-gray-200)] p-4 hover:border-[var(--color-accent-600)]" href={`/tracks/${article.track}/${article.slug}`}><span class="text-xs font-semibold uppercase text-[var(--color-gray-500)]">{article.track}</span><span class="mt-1 block font-semibold text-[var(--color-accent-600)]">{article.title}</span><span class="mt-2 block text-sm text-[var(--color-primary-700)]">{article.description}</span></a></li>)}</ul>
+</section>}

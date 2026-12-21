@@ -1,6 +1,6 @@
 {
   "term": "Ontology",
   "definition": "A structured model of concepts and relationships within a business domain, capturing how entities, behaviors, rules, and events connect.",
-  "relatedArticles": ["business/business-ontology"],
+  "relatedArticles": ["business/domain-modeling"],
   "aliases": ["business ontology"]
 }

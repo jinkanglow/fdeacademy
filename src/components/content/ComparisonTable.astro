@@ -1,0 +1,11 @@
+---
+interface Props { title?: string; headers: string[]; rows: string[][] }
+const { title, headers, rows } = Astro.props;
+---
+<div class="my-8 overflow-x-auto">
+  {title && <h3 class="mb-3 text-lg font-semibold">{title}</h3>}
+  <table class="w-full border-collapse text-left text-sm">
+    <thead><tr>{headers.map((header) => <th scope="col" class="border border-[var(--color-gray-200)] bg-[var(--color-gray-50)] px-3 py-2 font-semibold">{header}</th>)}</tr></thead>
+    <tbody>{rows.map((row) => <tr>{row.map((cell) => <td class="border border-[var(--color-gray-200)] px-3 py-2 align-top">{cell}</td>)}</tr>)}</tbody>
+  </table>
+</div>

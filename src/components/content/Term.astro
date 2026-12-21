@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+interface Props { id: string }
+const { id } = Astro.props;
+const entries = await getCollection('glossary');
+const entry = entries.find((item) => item.id === id);
+if (!entry) throw new Error(`Unknown glossary term "${id}". Add src/content/glossary/${id}.json.`);
+---
+<a class="underline decoration-dotted underline-offset-4" href={`/glossary#${id}`} title={entry.data.definition}>{entry.data.term}</a>

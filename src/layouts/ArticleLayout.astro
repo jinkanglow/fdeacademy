@@ -5,9 +5,11 @@ import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import Sidebar from '../components/navigation/Sidebar.astro';
 import PrevNext from '../components/navigation/PrevNext.astro';
 import TableOfContents from '../components/navigation/TableOfContents.tsx';
+import RelatedArticles from '../components/content/RelatedArticles.astro';
+import type { CollectionEntry } from 'astro:content';
 
 interface Props {
-  article: any;
+  article: CollectionEntry<'tracks'>;
   headings: Array<{ depth: number; slug: string; text: string }>;
 }
 
@@ -30,6 +32,10 @@ const currentIndex = trackArticles.findIndex(
 
 const prevArticle = currentIndex > 0 ? trackArticles[currentIndex - 1] : undefined;
 const nextArticle = currentIndex < trackArticles.length - 1 ? trackArticles[currentIndex + 1] : undefined;
+const relatedArticles = article.data.relatedArticles
+  .map((reference: { id: string }) => allArticles.find((candidate) => candidate.id === reference.id))
+  .filter((candidate): candidate is typeof allArticles[number] => Boolean(candidate))
+  .map((candidate) => ({ title: candidate.data.title, slug: candidate.slug.split('/').at(-1)!, track: candidate.data.track, description: candidate.data.description }));
 
 function toNavItem(a: typeof trackArticles[number] | undefined) {
   if (!a) return undefined;
@@ -37,7 +43,7 @@ function toNavItem(a: typeof trackArticles[number] | undefined) {
 }
 ---
 
-<BaseLayout title={article.data.title} description={article.data.description}>
+<BaseLayout title={article.data.title} description={article.data.description} type="article" ogImage={`/og/${track}.svg`} lastUpdated={article.data.lastUpdated.toISOString()}>
   <div class="max-w-7xl mx-auto px-4 py-8 flex gap-8">
     <Sidebar track={track} currentSlug={articleSlug} />
 
@@ -55,6 +61,8 @@ function toNavItem(a: typeof trackArticles[number] | undefined) {
       <div class="prose prose-lg max-w-none">
         <slot />
       </div>
+
+      <RelatedArticles articles={relatedArticles} />
 
       <PrevNext prev={toNavItem(prevArticle)} next={toNavItem(nextArticle)} />
     </article>

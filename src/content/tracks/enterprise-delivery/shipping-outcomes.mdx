@@ -1,0 +1,104 @@
+---
+title: "Shipping Outcomes"
+description: "Release a usable capability, help people adopt it, and measure whether it changed the intended work."
+track: "enterprise-delivery"
+order: 3
+readingTime: 10
+relatedArticles: [software-deployment/deployment-patterns]
+keywords: [outcomes, shipping, adoption, measurement]
+lastUpdated: 2026-12-21
+draft: false
+---
+
+Shipping a feature means making code available. Shipping an outcome means helping a customer achieve a meaningful change in their work. That includes a deployable capability, a supported workflow, trained users, and evidence about whether the change helped.
+
+## Connect release to the operating task
+
+Before release, verify the capability in the environment and with representative users. Confirm permissions, data quality, and the recovery path. Prepare the people who will use and support it: what changed, what remains manual, how to report a problem, and where to find help.
+
+Choose a small number of measures before launch. A baseline might include time to complete a task, number of handoffs, correction rate, or backlog age. Pair outcome measures with guardrails such as error rate, access failures, and user effort. Define who will review the signals and when.
+
+## Make adoption part of delivery
+
+Users may keep a workaround if the new path is unclear or unreliable. Observe the workflow after release and ask where people hesitate or return to old tools. Fix friction that prevents the intended task. Provide training in context and ensure managers understand the operational change.
+
+<Callout type="info">A launch is a checkpoint, not the finish line. Make ownership for support and outcome review explicit before the project team moves on.</Callout>
+
+Compare results with the baseline and discuss confounding factors. If the outcome did not improve, decide whether the product needs adjustment, the process needs a change, or the original hypothesis was wrong. Share that learning with the customer and agree on the next decision.
+
+<MermaidDiagram alt="A capability is released, adopted in a workflow, measured against an outcome, and improved based on evidence." caption="Delivery connects the release to changes in the customer’s work.">
+flowchart LR
+  A[Capability] --> B[Adoption]
+  B --> C[Outcome measure]
+  C --> D[Improvement]
+</MermaidDiagram>
+
+<KeyTakeaways><ul><li>Verify the workflow and support path with real users before release.</li><li>Measure outcomes alongside safety and quality guardrails.</li><li>Observe adoption and use evidence to choose the next improvement.</li></ul></KeyTakeaways>
+
+## Define an outcome and its baseline
+
+An outcome describes a change in customer work, not a count of features. Examples include fewer manual handoffs, shorter time to resolve a case, or a more reliable view of inventory. Select an outcome the team can influence and a baseline that reflects current conditions. Document the population, period, and measurement method so later comparisons are meaningful.
+
+Pair outcome measures with guardrails. Faster completion could come from skipping a required review; a lower backlog could reflect rejected cases rather than resolved work. Track quality, error, access, user effort, and escalation indicators that protect the purpose of the process. Decide in advance what result would trigger investigation or a pause.
+
+## Prepare a release that users can adopt
+
+Test the capability in its intended environment with representative roles and data. Verify that permissions, integrations, and recovery behave as expected. Identify who will support users on launch day and how incidents will be routed. Make a launch checklist that records evidence rather than simply marking tasks complete.
+
+Plan communication for different audiences. Users need to know what changed in their task and where to get help. Administrators need configuration and access details. Managers need to understand what is measured and what remains manual. Keep the message concise and honest about limitations. If the change affects policy or responsibility, prepare a conversation rather than relying on an announcement.
+
+Adoption is part of delivery. Observe real use after launch and ask where people hesitate, duplicate work, or return to previous tools. Some friction indicates a defect; some indicates training or process change. Do not assume low usage means resistance. The feature may not solve a frequent problem or may be unavailable at the moment users need it. Validate the cause before redesigning.
+
+## Measure and explain results
+
+Review the outcome after a period appropriate to the workflow. Compare with baseline and note changes in volume, staffing, policy, or seasonality that could affect results. Combine quantitative measures with user feedback and case review. A small sample can be informative but should not be presented as proof for every group.
+
+Share results with stakeholders in terms of decisions. State what improved, what did not, what remains uncertain, and what action is recommended. If an outcome did not improve, examine whether the product, process, data, or original hypothesis was wrong. Avoid defending the feature simply because the team invested in it. Learning that prevents further waste is also a useful result.
+
+## Sustain value after the project team moves on
+
+Name an owner for monitoring and improvement. Define where feedback goes, how often the measure is reviewed, and who can prioritize changes. Ensure the support team has runbooks and access. Close temporary permissions and confirm that ongoing dependencies are funded and owned. If maintenance responsibility is not accepted, the capability may decay even when launch metrics look positive.
+
+Record remaining limitations and opportunities. A follow-up list should distinguish defects, customer process changes, and optional improvements. Confirm who owns each item and whether it is part of the current commitment. This keeps a successful first release from becoming an unbounded backlog that no team has agreed to support.
+
+## Outcome review exercise
+
+Choose a delivered feature and state the outcome it was meant to improve. Identify the baseline, current measure, guardrails, and limits of the evidence. Talk with users from different roles and review examples where the workflow succeeded or failed. Decide whether to continue, adjust, expand, or retire the feature.
+
+Write a short result summary for the customer that separates observed facts from interpretation. Include one next action, its owner, and a review date. This practice connects shipping to customer value and makes delivery decisions accountable to evidence.
+
+## Plan adoption across roles
+
+A new workflow may affect users, managers, support staff, and administrators differently. Identify what each group needs to know and what action is expected. Provide role-specific guidance rather than sending everyone the same feature announcement. Confirm that administrators can configure the capability and that support can explain common errors.
+
+Look for incentives that may prevent adoption. A team may be measured on throughput while the new process adds a review step, or users may worry that an AI-assisted recommendation changes accountability. Discuss those concerns with the process owner. Product design cannot resolve every organizational incentive, but surfacing them early helps the customer decide what operating change is needed.
+
+## Interpret outcome data carefully
+
+Outcome measures can move for reasons unrelated to the release. Consider staffing, policy, seasonality, case mix, and concurrent projects. Use comparison groups or phased rollout where practical, but explain limitations when causal proof is not possible. Pair quantitative evidence with examples and interviews that help explain why a measure changed.
+
+Avoid rewarding a metric in a way that encourages harmful shortcuts. If teams are measured only on time to close, they may close cases prematurely. Include guardrails and review sample outcomes. The purpose of measurement is to improve work and decisions, not to create a target that distorts the workflow.
+
+## Sustain adoption after launch
+
+Assign a person to collect feedback and decide which issues need action. Make it easy for users to report a confusing state or incorrect result. Acknowledge feedback and tell people when it leads to a change. If a request is out of scope, explain why and identify an appropriate owner or future review point.
+
+Schedule an outcome review after enough usage has accumulated. Confirm whether the capability is still used, whether the measured result holds, and whether support burden is acceptable. Decide whether to expand, maintain, simplify, or retire it. A shipped feature that is no longer useful should not remain merely because it once met a launch milestone.
+
+If the measured outcome depends on an organizational change outside the software, name that dependency and its owner. Training, staffing, policy, and incentive changes can affect whether a capability produces value. Review these factors with the customer and avoid attributing every result solely to the technical release.
+
+Make the outcome dashboard understandable to its audience. Define each measure, show the time period, and identify missing data. A clear caveat is better than a precise-looking chart that encourages a mistaken conclusion. Provide a contact for questions about interpretation and a route to report a data issue.
+
+Use measures as prompts for inquiry rather than substitutes for judgment. If a metric moves unexpectedly, inspect representative cases and ask users what changed. A number can reveal a pattern, but context is needed to decide whether the outcome is better.
+
+If adoption is lower than expected, review the workflow with users before adding features. Check discoverability, trust, permission, timing, and competing responsibilities. A small change to training or process may improve use more than a new software capability.
+
+Confirm that outcome definitions remain stable across reporting periods before comparing results.
+
+Celebrate measurable improvement while remaining clear about attribution. Share the team contribution and the customer changes that helped produce it. Give credit to users and operators who adopted the capability and provided feedback. This reinforces collaboration and helps the organization sustain the new practice.
+
+This makes outcome review more useful than reporting a number without context.
+
+Use examples from the workflow to explain what the measure does and does not show.
+
+Include the owner and review date so the measure remains actionable.

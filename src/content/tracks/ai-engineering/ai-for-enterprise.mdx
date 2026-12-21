@@ -1,17 +1,87 @@
 ---
-title: "AI for Enterprise Deployment"
-description: "How FDEs bridge the gap between AI research and production enterprise systems."
-track: ai-engineering
+title: "AI for Enterprise"
+description: "Identify enterprise workflows where AI can help and define boundaries where it should not act alone."
+track: "ai-engineering"
 order: 1
-readingTime: 10
-prerequisites: []
-relatedArticles:
-  - data-architecture/data-modeling
-keywords: ["AI engineering", "enterprise AI", "deployment"]
+readingTime: 11
+relatedArticles: [business/requirements-to-models]
+keywords: [AI, enterprise, workflow, risk]
 lastUpdated: 2026-12-21
 draft: false
 ---
 
-# AI for Enterprise Deployment
+Enterprise AI work starts with a decision or task, not a model. A model may summarize, classify, extract, draft, or recommend. Whether that capability creates value depends on the cost of the current workflow, the quality of available evidence, and the consequence of an error.
 
-Placeholder content for the AI engineering article.
+## Find a suitable task
+
+Look for repetitive work with a clear input and a reviewable output. Estimate volume, time spent, current error patterns, and the cost of delay. Identify who owns the workflow and who is accountable for a decision. If the task is rare, poorly defined, or already cheap to do, AI may add more complexity than value.
+
+Separate assistance from authority. Drafting a response for a trained reviewer is different from making a decision that affects a customer or employee. Consider reversibility, appeal paths, and the ability to explain the evidence behind an outcome. Keep a qualified human in control where errors carry significant consequences.
+
+## Design the whole workflow
+
+An enterprise solution includes data access, identity, model invocation, validation, user review, persistence, monitoring, and support. Restrict retrieval to the user’s permitted records. Minimize data sent to a model and confirm retention expectations. Validate outputs against a schema and treat generated text as untrusted input.
+
+Measure the workflow rather than a single impressive example. Track task completion, review time, correction rate, abstention, and harmful failures on representative cases. Establish a fallback when the model is unavailable or uncertain. The system should make uncertainty visible instead of presenting every answer with equal confidence.
+
+<Callout type="warning">A fluent answer is not evidence of correctness. Users need a way to inspect sources, correct mistakes, and report failures.</Callout>
+
+<MermaidDiagram alt="An enterprise AI workflow retrieves permitted context, generates a suggestion, validates it, and routes it for human review." caption="The model is one step in a governed workflow.">
+flowchart LR
+  A[User task] --> B[Permitted context]
+  B --> C[Model suggestion]
+  C --> D[Validation]
+  D --> E[Human review]
+</MermaidDiagram>
+
+<KeyTakeaways><ul><li>Choose a bounded task with measurable value and reviewable output.</li><li>Match human oversight to the consequence and reversibility of an error.</li><li>Build permissions, validation, monitoring, and fallback into the workflow.</li></ul></KeyTakeaways>
+
+## Find and qualify an enterprise use case
+
+Map the current workflow with people who perform and own it. Identify its starting signal, information sources, decisions, handoffs, exceptions, and completion condition. Estimate volume and time, then ask which part causes delay or inconsistent quality. A high-volume task is not automatically suitable: if every case requires unique judgment and no useful evidence is available, the model may not reduce work.
+
+Separate tasks by cognitive shape. Extraction from a known document, classification into a bounded set, and drafting from approved evidence are different tasks with different evaluation methods. A request to “answer anything about our company” combines retrieval, reasoning, policy interpretation, and communication in a way that is difficult to govern. Break it into a specific user task with a defined source set and a visible review point.
+
+Before building, establish a baseline. How long does the task take? How often is it corrected or escalated? Which groups perform it? What is the cost of an incorrect result and how is that cost detected today? A baseline allows a team to compare a workflow with and without AI. Include the new review burden, exception handling, and model service cost; a faster draft can still make the total process slower if users must verify every sentence.
+
+## Choose an appropriate level of authority
+
+Generative systems can support work at several levels. They may organize information, suggest an action, draft content, or trigger a system operation. Moving toward action increases the need for reliable evidence, authorization, validation, and rollback. Start with the lowest authority that can test the value hypothesis. A recommendation can reveal whether the model identifies useful cases before the team grants permission to change those cases.
+
+Consider reversibility and affected people. A draft email can be edited before sending; a denied benefit or a changed account record can have significant consequences. For high-impact choices, define who reviews the evidence, what the reviewer can override, and how an affected person can seek correction. Do not treat nominal human approval as a safeguard if the workflow pressures reviewers to accept every suggestion without time or context.
+
+Set boundaries on what the system can claim. It should answer from approved sources, show where important statements came from, and abstain when evidence is insufficient. Make clear which parts are generated and which are confirmed system facts. If the model may provide regulated guidance, determine the applicable policy and accountable professional review before release.
+
+## Design for adoption and fallback
+
+Fit the capability into a task users already understand. Show the input context, generated output, source evidence, and next action together. Provide editing, dismissal, and feedback controls. Explain how the system handles missing or conflicting data. Avoid forcing users to copy content between a model chat window and a business application; that increases leakage risk and makes the actual workflow hard to measure.
+
+Plan a fallback that preserves the work. If the model is unavailable, users may continue manually, use search, or queue a case for later review. If the answer is uncertain, the system should route to a person or ask for the missing information. Avoid silently switching to a less capable mode that gives users no indication of the change. Record fallback frequency because a high rate may reveal poor task fit or integration quality.
+
+Give each operational action an owner. Someone should review quality trends, model version changes, access configuration, and user feedback. Decide how the team can pause the AI behavior without disabling the rest of the application. Document what support staff should do when a user reports a harmful or incorrect answer. These practices make the feature a supported capability rather than a demo that has outlived its original team.
+
+## Evaluate value beyond model scores
+
+Use representative cases from the workflow and include the difficult situations users have identified. Measure task completion, user time, correction rate, escalation, and outcomes alongside model-specific measures such as extraction accuracy or citation support. Segment results when different languages, roles, document types, or user groups may be affected differently. A good average can conceal a serious failure for a smaller group.
+
+Estimate total cost over a realistic period. Include inference, retrieval, evaluation, monitoring, human review, support, and change management. Compare this with the actual cost of the current workflow, not a theoretical fully manual process if staff already use automation. State the conditions under which the solution is worthwhile. If value depends on a narrow set of cases, filter or route other cases elsewhere.
+
+## Field exercise
+
+Choose one workflow and write a one-page use-case brief: user, task, baseline, sources, output, review role, error consequence, and measurable success. List three cases where AI should assist and three where it should abstain or use a different path. Sketch the experience and identify the permissions required at each step. Ask users and system owners to challenge the assumptions.
+
+Run a small pilot with approved data and a clear stop condition. Compare outcomes with the baseline, ask reviewers to describe effort and confidence, and inspect failures rather than hiding them in an average. Decide whether to continue, narrow the task, change the workflow, or stop. The ability to stop is part of a responsible use-case design, not evidence that the project failed.
+
+## Account for organizational readiness
+
+An AI feature changes responsibilities as well as software. Determine who reviews outputs, who owns source material, who responds to quality issues, and who approves a model or prompt change. If reviewers need new skills, provide examples and a way to ask questions. If the feature changes workload distribution, discuss that impact with the teams involved rather than treating it as a hidden implementation detail.
+
+Check whether the organization can maintain the capability. A pilot may use an engineer to manually correct retrieval or inspect every output, while the intended operation assumes that work will disappear. Identify temporary support tasks and estimate their future owner and cost. If the customer cannot provide an accountable process owner, narrow the pilot or postpone release until governance is clear.
+
+Document use boundaries in language users understand. Explain which tasks are supported, what evidence the system uses, what it should not be used for, and where to report a concern. Keep the guidance near the workflow and review it when behavior or policy changes. Training complements technical safeguards; it should not excuse a design that makes unsafe use the easiest path.
+
+## Review organizational readiness
+
+Before expanding a pilot, confirm that the workflow owner accepts the measures and the support team can explain an escalation. Review whether users understand that a generated suggestion is not a confirmed system fact. If staff cannot distinguish the two during normal work, improve the interface and process before asking them to compensate with extra attention. A clear boundary is part of the product experience.
+
+Revisit the use case when policy, source data, or user responsibility changes. An AI feature that was appropriate for internal drafting may not remain appropriate when output is exposed to customers or used in a new decision. Reassess evidence, permissions, and consequences rather than assuming that initial approval covers every future use. Confirm the training, support, and monitoring owners before expanding access.

@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const tracks = (await getCollection('trackMeta')).sort((a, b) => a.data.order - b.data.order);
+const articles = await getCollection('tracks', ({ data }) => !data.draft);
+---
+
+<BaseLayout title="Learning Tracks" description="Explore the five FDE Academy learning tracks.">
+  <main class="mx-auto max-w-5xl px-4 py-12">
+    <h1 class="text-3xl font-bold text-[var(--color-primary-900)]">Learning tracks</h1>
+    <p class="mt-3 max-w-2xl text-[var(--color-primary-700)]">Choose a discipline to see what you’ll learn and follow its articles in order.</p>
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+      {tracks.map((track) => {
+        const count = articles.filter((article) => article.data.track === track.id).length;
+        return <a href={`/tracks/${track.id}`} class="rounded-xl border border-[var(--color-gray-200)] p-6 hover:shadow-md">
+          <h2 class="text-xl font-semibold text-[var(--color-primary-900)]">{track.data.icon} {track.data.title}</h2>
+          <p class="mt-2 text-[var(--color-primary-700)]">{track.data.description}</p>
+          <p class="mt-4 text-sm text-[var(--color-gray-500)]">{count} {count === 1 ? 'article' : 'articles'}</p>
+        </a>;
+      })}
+    </div>
+  </main>
+</BaseLayout>

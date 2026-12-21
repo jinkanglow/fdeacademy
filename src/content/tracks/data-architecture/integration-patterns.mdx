@@ -1,0 +1,93 @@
+---
+title: "Integration Patterns"
+description: "Connect customer systems with APIs, events, and batch exchange while preserving clear ownership."
+track: "data-architecture"
+order: 3
+readingTime: 10
+relatedArticles: [enterprise-delivery/client-engagement]
+keywords: [integration, API, events, batch]
+lastUpdated: 2026-12-21
+draft: false
+---
+
+An integration connects systems that were built by different teams for different reasons. The technical interface matters, but so do credentials, ownership, change windows, quotas, and support. A dependable integration makes these boundaries explicit instead of hiding them behind a happy-path demo.
+
+## Choose a pattern that fits the relationship
+
+Use a synchronous API when a user needs an immediate answer and the provider can support that dependency. Use events when consumers can react asynchronously and producers should not manage every consumer. Use batch exchange when systems naturally publish files or when volume and reconciliation favor scheduled transfers.
+
+Clarify who owns the source of truth. Avoid creating two writable copies without a conflict policy. Define identifiers, versioning, timestamps, and error semantics. For APIs, agree on authentication, rate limits, pagination, and timeout behavior. For events, agree on schemas, delivery guarantees, ordering needs, and replay. For files, agree on naming, encryption, arrival windows, and completeness markers.
+
+## Protect against normal failures
+
+Networks fail and clients retry. Use bounded timeouts, backoff, and idempotency keys where supported. Avoid retry storms. Validate incoming payloads and return actionable errors without leaking sensitive details. Capture enough context in logs to trace a transaction across systems, using a correlation identifier that does not expose personal data.
+
+<Callout type="warning">A successful connection test proves only that the interface worked once. Verify permissions, volume limits, expired credentials, malformed records, and recovery with the system owner.</Callout>
+
+## Agree on operations
+
+An integration needs a named owner on each side, a way to report incidents, and a process for planned changes. Define what a healthy exchange looks like: expected volume, freshness, error rate, and reconciliation. Monitor those signals and make support procedures easy to find. This turns a one-off connection into a service that can be maintained.
+
+<MermaidDiagram alt="An integration boundary validates a customer system response before exposing data to an application workflow." caption="Make the contract and validation visible at each system boundary.">
+flowchart LR
+  A[Customer system] --> B[Integration contract]
+  B --> C[Validate and map]
+  C --> D[Application workflow]
+  C --> E[Error queue and alert]
+</MermaidDiagram>
+
+<KeyTakeaways><ul><li>Pick API, event, or batch exchange based on latency, coupling, and operating realities.</li><li>Specify ownership, schemas, security, and failure semantics at the boundary.</li><li>Test recovery and agree how both teams will monitor and support the integration.</li></ul></KeyTakeaways>
+
+## Establish a boundary contract
+
+Before connecting systems, document the business capability the integration supports and the owner of each side. Identify who can approve access, change a schema, and respond when the exchange fails. Confirm the environment where credentials will live and how they will rotate. A technical contact is not always an operational owner; make sure the people who carry support responsibility are included.
+
+Define a contract that covers authentication, authorization, identifiers, field meaning, versioning, limits, error codes, and data retention. For every field, distinguish required from optional and specify how unknown values are represented. Decide whether a request is safe to retry and how a caller can recognize a duplicate. Agree what a successful response means: accepted for processing is not always the same as completed.
+
+Use contract tests or representative fixtures to catch incompatible changes. Keep examples sanitized and version controlled. Validate not only a valid response but also missing fields, unexpected enum values, oversized payloads, expired credentials, and permission denial. These cases often reveal whether an integration can fail safely and explain the failure to its user.
+
+## Match the interaction model to user expectations
+
+A synchronous API works well when a user needs a result during the current interaction and the dependency can respond within the task’s time budget. Set deadlines across the entire chain. If a customer API takes eight seconds and the application retries twice, the user may wait far longer than expected. Use a clear timeout message and a path to check status later when work may have completed despite a lost response.
+
+Events decouple producers and consumers, but they require a clear event owner and schema lifecycle. Consumers should expect duplicate delivery unless the contract guarantees otherwise and should use event identifiers or idempotent handling. Ordering is not automatic across partitions or retries. If order matters, define the key and scope, then test delayed and out-of-order messages. Provide a dead-letter or replay process with clear ownership.
+
+Batch exchange is often the most practical choice when a customer already exports files. Define the delivery window, naming convention, encryption, completeness marker, and acknowledgement. Use a manifest or checksum for large transfers. Keep a copy according to agreed retention and security rules, not indefinitely by default. Reconciliation should show which records were accepted, rejected, and delayed.
+
+## Protect data at the boundary
+
+Apply least privilege to credentials and scope access to the records and operations required. Prefer service identities with clear owners over personal credentials that expire when someone leaves. Rotate secrets and monitor their use. Avoid including credentials in URLs, logs, support tickets, or error messages. Confirm that data location and transfer methods comply with customer requirements before sending production information.
+
+Validate payloads at ingress and treat external strings as untrusted. Restrict size and nesting to protect availability. Do not assume a valid schema means a safe value. If an integration can trigger downstream actions, validate the caller’s authority and business preconditions independently. Security belongs at the server boundary; hiding a button in the interface is not authorization.
+
+## Review exercise
+
+Choose an integration and write the user-facing contract in plain language. State the expected delay, what happens during an outage, and how the user can tell whether an operation completed. Then list the technical contract: identity, schema, versioning, limits, idempotency, and owner. Walk through a duplicate request, a partial batch, and a permission change.
+
+Ask both system owners to review the recovery steps. If no one can replay safely or identify which records were processed, the integration is not operationally complete. Add the missing evidence and responsibility before calling the connection production-ready.
+
+## Design for change at both ends
+
+Customer systems evolve independently. Establish how each owner announces a schema, endpoint, credential, or policy change. Subscribe to release notices and test against a nonproduction environment when available. Pin versions intentionally, but do not interpret pinning as permission to ignore updates; unsupported versions can create security and availability risk.
+
+Build compatibility checks around realistic contracts. Verify required fields, formats, enum values, authorization outcomes, and limits. For events, test unknown fields and new event types. For APIs, test pagination and rate limits. For file transfers, test incomplete files and duplicate deliveries. A contract test can catch drift before a production user discovers it.
+
+Plan credential rotation as an ordinary operation. Identify the customer owner, renewal schedule, application configuration path, and verification signal. If credentials expire, the integration should fail clearly and alert a responsible team without exposing secret material. Avoid a design that depends on an individual’s account or an undocumented token copied manually into production.
+
+After a change, reconcile the exchange. Compare expected and received counts, inspect errors, and confirm that downstream users can complete their task. This is especially important when an integration change affects identity, ordering, or time semantics. Keep a short record of the version and date so support can connect later behavior to the boundary that changed.
+
+## Close the loop with both system owners
+
+A healthy integration needs a shared operating review. Compare expected volume, freshness, failures, and reconciliation results with both owners. Investigate changes in error patterns and confirm whether a source system release explains them. Agree on who contacts users when the integration is delayed and who owns replay after the source is corrected.
+
+Document the supported integration version and renewal points. Remove unused credentials and endpoints after migration. Confirm that test environments do not retain production data beyond approved limits. A short recurring review catches boundary drift and makes the integration a maintained service rather than a connection that everyone assumes someone else owns.
+
+A support agreement should specify how each owner receives an incident and what evidence to include. Define how quickly the source team can respond, who can pause processing, and whether replay is safe. If response expectations differ by severity, document those differences. This prevents an integration outage from becoming an argument about responsibility while user work remains blocked.
+
+After credential rotation, schema change, or endpoint migration, verify both normal and failure paths. Confirm that monitoring still identifies the new boundary and that the old credential or route is no longer active. Remove obsolete configuration after a safe transition period to reduce confusion and exposure.
+
+A boundary contract should also define how planned maintenance is communicated. Agree on windows, expected error behavior, and whether queued operations pause or continue. Let users know when freshness or availability may be affected. Planned changes become easier to coordinate when both sides know how to recognize and recover from them.
+
+When an integration supports a critical process, agree on a manual continuity path. Document when users should switch to it, how duplicate work will be reconciled later, and who can authorize a return to automated processing. A fallback is only useful when users can recognize the outage and know how to resume safely.
+
+Include the customer�s support and security teams in a boundary review when the integration handles sensitive data or triggers consequential actions. Confirm the approved transfer path, audit expectations, and response process. Record unresolved concerns before release so a successful connection test is not mistaken for full operational approval.

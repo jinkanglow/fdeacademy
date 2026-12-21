@@ -1,0 +1,10 @@
+---
+interface Props { type?: 'info' | 'warning' | 'example' | 'key-concept'; title?: string }
+const { type = 'info', title } = Astro.props;
+const labels = { info: 'Note', warning: 'Caution', example: 'Example', 'key-concept': 'Key concept' };
+const styles = { info: 'border-blue-600 bg-blue-50', warning: 'border-amber-600 bg-amber-50', example: 'border-emerald-600 bg-emerald-50', 'key-concept': 'border-violet-600 bg-violet-50' };
+---
+<aside class={`my-6 rounded-md border-l-4 p-4 ${styles[type]}`} aria-label={title ?? labels[type]}>
+  <p class="mb-2 font-semibold text-[var(--color-primary-900)]">{title ?? labels[type]}</p>
+  <div class="text-[var(--color-primary-700)]"><slot /></div>
+</aside>

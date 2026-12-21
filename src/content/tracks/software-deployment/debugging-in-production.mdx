@@ -1,0 +1,95 @@
+---
+title: "Debugging in Production"
+description: "Investigate live-system failures methodically while protecting users and preserving evidence."
+track: "software-deployment"
+order: 3
+readingTime: 11
+relatedArticles: [data-architecture/data-pipelines]
+keywords: [debugging, incident response, observability]
+lastUpdated: 2026-12-21
+draft: false
+---
+
+Production debugging happens in a system with real users, incomplete information, and operational consequences. The first goal is to understand impact and reduce harm. The second is to identify the cause without destroying evidence or creating a larger incident.
+
+## Establish facts and scope
+
+Ask what changed, when the behavior began, which users or records are affected, and whether the problem is ongoing. Compare a failing request with a successful one. Use request identifiers, timestamps, deployment history, dependency health, and relevant logs. Keep a short timeline so the team can distinguish observations from guesses.
+
+Choose a safe containment step if impact is active: disable a failing path, pause a queue, roll back a release, or route users to a known-good workflow. Confirm the owner and expected effect before changing customer systems. Preserve representative evidence and record each action.
+
+## Follow the request across boundaries
+
+Trace data from entry to response. Verify assumptions at each boundary: authentication, payload shape, business rules, downstream response, and persistence. Check whether retries created duplicate work or whether stale cache data explains the symptom. Compare expected and actual values without exporting sensitive information unnecessarily.
+
+Observability should help answer a user question. Logs describe events, metrics show patterns, and traces connect work across services. If those signals are missing, add a safe temporary diagnostic or reproduce with a sanitized case. Avoid broad logging that captures secrets or personal data.
+
+<Callout type="warning">Do not treat a restart as a diagnosis. It may restore service, but note what changed, what evidence was lost, and whether the underlying condition can recur.</Callout>
+
+## Close the loop
+
+Once service is stable, explain impact and next steps in plain language. Identify the technical cause and contributing conditions. Follow up with a focused fix, a regression check, and an operational improvement such as an alert, runbook, or clearer ownership. A blameless review should improve the system rather than assign fault.
+
+<MermaidDiagram alt="Incident response establishes impact, contains harm, investigates evidence, restores service, and follows up." caption="Containment and learning are separate steps in a responsible response.">
+flowchart LR
+  A[Assess impact] --> B[Contain harm]
+  B --> C[Investigate]
+  C --> D[Restore]
+  D --> E[Follow up]
+</MermaidDiagram>
+
+<KeyTakeaways><ul><li>Establish impact and a timeline before changing the system.</li><li>Trace one request through boundaries with privacy-conscious evidence.</li><li>Contain harm, restore service, and follow up on the conditions that enabled the incident.</li></ul></KeyTakeaways>
+
+## Use a repeatable investigation loop
+
+Start by confirming the report. Reproduce it with the same role, inputs, environment, and time conditions when safe. Determine whether it affects one user, one tenant, one feature, or every request. Compare a working case with a failing case and change one variable at a time. This avoids treating correlation as cause when a deployment, data update, and dependency outage happened close together.
+
+Build a timeline from observable events. Include customer reports, deployments, configuration changes, alert timestamps, queue delays, and recovery actions. Normalize time zones and note gaps. A time series can reveal whether an issue began after a release or has occurred intermittently for weeks. Keep evidence sources linked so another investigator can verify the conclusion.
+
+Form hypotheses with expected evidence. If a credential expired, an authentication failure or provider audit record should support that explanation. If data is stale, compare source update time, ingestion time, and display time. If only one tenant is affected, inspect tenant-specific configuration and permissions. A hypothesis becomes stronger when it predicts evidence and weaker when that evidence is absent.
+
+## Investigate distributed and data failures
+
+Follow one request identifier across services. Compare request and response metadata at each boundary, including status, latency, retries, and correlation IDs. Check whether a timeout occurred before or after a downstream write. Retried operations may duplicate work if the system lacks idempotency. Queue backlogs may be caused by a slow consumer, poison messages, or an unexpectedly large payload rather than a broken producer.
+
+For data issues, inspect a small representative record through each transformation. Check schema version, normalization, timezone conversion, deduplication, and join keys. Compare counts and checksums between stages. A report can be wrong even if every job reports success: a filter may exclude a new category or a join may multiply records. Keep an approved, privacy-safe method for inspecting examples.
+
+Distinguish service symptoms from root causes. High latency may be caused by database contention, a remote dependency, resource limits, or an inefficient query introduced by a new data shape. Restarting a service may remove the symptom temporarily while making the underlying evidence harder to collect. If restart is needed to contain impact, record the state and gather available evidence first when that is safe.
+
+## Coordinate communication during an incident
+
+Name an incident lead when several people are involved. Keep a shared log of observations, hypotheses, decisions, and actions. Separate confirmed facts from speculation. Assign one person to investigate a path and another to communicate status when the impact is significant. This reduces duplicate work and keeps stakeholders informed while engineers focus on diagnosis.
+
+Communicate impact in terms users recognize: which workflow is unavailable, which records may be delayed, and what workaround exists. Give the next update time even when there is no new answer. Do not promise a resolution time without evidence. If data integrity may be affected, say what is known and what is being checked; do not imply that a successful restart proves records are correct.
+
+Coordinate with the owner of external dependencies before making changes in their environment. Confirm the scope and expected effect of a containment action. Preserve audit records and customer data. After restoration, verify the user workflow and reconcile any queued or partial work. “Service is up” is not equivalent to “customer work is complete.”
+
+## Learn without blame
+
+After the incident, write a factual summary with impact, timeline, cause, contributing conditions, and follow-up actions. Look for system conditions that made the error likely or hard to detect: missing alerts, unclear ownership, risky defaults, or a confusing interface. Avoid focusing on individual mistakes when process or tooling shaped the outcome.
+
+Every action should have an owner and due date. Add a regression test, monitoring signal, runbook step, or design change tied to the discovered failure. Review whether the action actually reduced risk later. Do not create a large list of generic improvements that no one can prioritize. A small completed fix is more valuable than a long postmortem with no operational change.
+
+## Practice exercise
+
+Use a staging environment to simulate a dependency timeout and a malformed queue record. Have one person report the issue and another lead investigation. Follow the alert, identify impact, locate evidence, contain the problem, and restore the workflow. Record which clues were missing and how long each step took.
+
+Then write a short incident summary that distinguishes facts from hypotheses and identifies one preventive change. Confirm that the change has an owner and verification method. Repeating the exercise after the fix tests whether the team has improved both technical resilience and its ability to respond together.
+
+## Improve observability from investigation findings
+
+Each incident reveals a question the team could not answer quickly. Translate that question into a useful signal where possible: a metric for failed records, a trace across a dependency, or a log field that identifies a configuration version. Avoid adding broad logs that collect sensitive payloads. Instrumentation should answer a known operational question and have an owner who will use it.
+
+Review alert quality after incidents. An alert that fires too late needs an earlier leading signal; one that fires constantly without impact needs a better threshold or removal. Add an alert only when an operator has an action. Document the relationship between an indicator and the customer symptom so that responders know why it matters.
+
+Test incident procedures after changes to architecture or ownership. A runbook can become stale when a service moves or a team changes. Practice with people who will actually respond and verify that they have access. Record the exercise outcome and fix missing permissions or instructions before the next real incident.
+
+## Preserve customer confidence while investigating
+
+A technical investigation can create uncertainty for the people who rely on the workflow. Share what is affected, what is safe to continue, and how users can get help. Avoid blaming a customer configuration or another team before evidence supports that conclusion. Coordinate changes with the relevant owner and explain any temporary limitation in behavior.
+
+If an incident affects data, distinguish availability from integrity. A system may respond while records are incomplete or duplicated. Identify the population and period under review, preserve audit evidence, and reconcile before claiming the data is correct. If users may have acted on incorrect information, involve the business owner in deciding how to notify and remediate.
+
+After restoration, ask the customer whether work completed as expected. Confirm that queued tasks were processed, failures were corrected, and users understand any remaining limitation. This closes the operational loop and shows that incident response is accountable to the customer outcome, not just infrastructure status.
+
+Protect investigation notes according to customer policy. Incident records can contain identifiers, system details, or sensitive timelines. Limit access to people who need it, avoid copying raw data into broad channels, and retain the record only for the approved period. Good incident learning should not create an uncontrolled data repository.

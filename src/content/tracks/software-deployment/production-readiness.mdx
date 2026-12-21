@@ -12,6 +12,90 @@ lastUpdated: 2026-12-21
 draft: false
 ---
 
-# Production Readiness for FDEs
+Production readiness means a system can operate safely and predictably in its intended environment. A demo proves that a path can work once; readiness means that owners can deploy it, observe it, recover it, and support users when conditions are imperfect.
 
-Placeholder content for the production readiness article.
+## Define readiness for the environment
+
+Ask what availability and response time users need, which data is sensitive, and what approval and network boundaries apply. Identify the customer’s runtime, identity provider, logging destination, and change process. A solution is not ready if it depends on a service or permission that the environment cannot provide.
+
+## Build operational evidence
+
+Automate repeatable build and deployment steps. Validate configuration and fail clearly when required settings are absent. Use least-privilege credentials and keep secrets out of source and logs. Provide health checks that reflect the ability to serve the main workflow rather than only proving that a process started.
+
+Add structured logs, metrics, and alerts that help an owner answer what failed and who is affected. Document backup, restore, rollback, and routine maintenance. Test the recovery path before relying on it. Confirm that user support knows how to report an incident and where it will be routed.
+
+<Callout type="warning">Production readiness is a conversation with the people who will operate the system. A checklist cannot replace ownership, permissions, or a tested recovery path.</Callout>
+
+<MermaidDiagram alt="Production readiness covers secure configuration, observable operation, supported users, and tested recovery around a deployed service." caption="Readiness combines technical safeguards with people and operating procedures.">
+flowchart TD
+  A[Secure configuration] --> D[Production service]
+  B[Monitoring and alerts] --> D
+  C[Support ownership] --> D
+  D --> E[Tested recovery]
+</MermaidDiagram>
+
+<KeyTakeaways><ul><li>Define readiness in terms of the target environment and user needs.</li><li>Provide secure configuration, useful monitoring, and named owners.</li><li>Test rollback and recovery before they are needed.</li></ul></KeyTakeaways>
+
+## Turn readiness into evidence
+
+Create a readiness record that links each important concern to evidence and an owner. For example, an access requirement can link to a role review, a recovery requirement to a restore exercise, and an availability expectation to a health signal. Avoid a checklist of yes-or-no boxes with no proof. A reviewer should be able to see what was tested, where, with which version, and what limitation remains.
+
+Test the deployed artifact in an environment that resembles the customer’s target. Validate startup, configuration, identity, network routes, data access, and user workflows. A local run does not reveal that a production certificate is missing or that an outbound connection is blocked. If a full staging environment is unavailable, identify the differences and design a safe test that covers the highest-risk boundary before users depend on the system.
+
+Review data migration and compatibility separately from application startup. Confirm backups are usable, migration steps are repeatable, and new code can coexist with old data during rollout. Decide what happens if deployment stops halfway. A rollback may restore code but not undo a destructive schema change or an external action. Where reversal is impossible, use an expand-and-contract migration or a staged process with explicit reconciliation.
+
+## Secure the operating surface
+
+List the identities the application and operators need. Give each only the permissions required and record an owner. Separate service credentials from developer access. Use secure storage and rotation, and check that secrets do not appear in application logs, crash reports, or build artifacts. Validate that default settings fail safely when an expected secret or endpoint is absent.
+
+Review inbound and outbound network paths. Restrict exposed ports and destinations, use encryption in transit, and confirm certificate validation. If the software accepts file uploads, set size and type limits and store files with appropriate access controls. If it invokes customer systems, bound timeouts and request volume. Document how security updates are applied and who reviews dependency advisories.
+
+Consider the operational data the software produces. Logs, traces, and metrics can reveal user behavior or confidential identifiers. Choose fields that support diagnosis without collecting unnecessary content. Define retention and access. Confirm that alerts go to an approved channel and do not include secrets in notifications. A production-ready service treats observability data as part of its security design.
+
+## Prepare people and support
+
+Readiness includes the people who operate and use the system. Identify first-line support, technical escalation, business owner, and dependency owners. Provide a runbook for common failures, routine tasks, release steps, and recovery. Test it with someone who did not write it. If that person cannot locate the relevant signal or procedure, improve the documentation before relying on it.
+
+Train users on the workflow and its boundaries. Explain what the software automates, what remains manual, and how to report incorrect or missing information. Prepare communications for expected maintenance or a degraded mode. Make sure support teams know what information to request while avoiding unnecessary collection of sensitive data in tickets.
+
+Agree on service expectations that match actual capability. If the team cannot provide round-the-clock support, do not imply that it can. Specify maintenance windows, response path, and how a customer can tell whether an incident is being investigated. Set an owner and review cadence for unresolved operational risks.
+
+## Readiness review exercise
+
+Take a service nearing deployment and select its most important user workflow. Walk through installation, configuration, authentication, data access, normal operation, dependency failure, and recovery. At each stage, ask what evidence exists and who can act. Try one failure with the operations owner present. Confirm that the service returns to a known state and that users receive an understandable message.
+
+Finish by reviewing a short list of open risks. Classify each as release-blocking, accepted with an owner, or scheduled for a specific follow-up. Record why. This gives the customer a meaningful readiness decision and avoids treating production readiness as a vague feeling that the demo looked polished.
+
+## Manage the production lifecycle
+
+Readiness continues after initial deployment. Agree how dependency and security updates are reviewed, tested, and released. Establish who owns certificates, service identities, runtime upgrades, and backups. Set an update cadence that accounts for the customer�s change process, and identify a path for urgent fixes. An application without a maintenance owner can become vulnerable or incompatible even when its initial release was sound.
+
+Review operational signals with the service owner. Look for recurring alerts, slow recovery, user workarounds, and changes in traffic. Update capacity assumptions and runbooks when reality differs from the launch plan. Verify backup restoration periodically rather than relying on a successful backup job. Confirm that retention and deletion continue to match policy as the data set changes.
+
+Keep a supported version and end-of-life policy. Tell users and operators when a runtime or integration will no longer be supported and what migration is expected. Plan upgrades before an external provider forces a rushed change. Readiness includes a realistic path to maintain the service over time.
+
+## Confirm readiness with the people who depend on the service
+
+Hold a short readiness review with the process owner, operator, support contact, and technical owner. Walk through what users will do, what data changes, and how the system behaves when a dependency fails. Ask each participant to identify a signal or action they own. Resolve unclear responsibilities before launch rather than assigning them after the first incident.
+
+Review any accepted limitations in plain language. State who accepted the risk, which users or workflows it affects, and what event would trigger another review. Keep release-blocking items separate from later improvements. This prevents an unresolved high-impact concern from being buried in a long list of minor polish tasks.
+
+After release, confirm the planned support and maintenance arrangements are active. Verify alerts, access, backup jobs, and contact routes in the target environment. A readiness review should produce concrete evidence and accountable owners, not merely a meeting record that everyone attended.
+
+Document what readiness evidence is specific to one environment and what can be reused elsewhere. A successful deployment in staging does not certify a different network, identity provider, or data set. Carry forward shared tests, then recheck the assumptions that differ in each customer environment.
+
+Readiness should include accessibility of the deployed workflow. Verify keyboard access, readable status messages, and assistive technology behavior in the target browser and environment. A system is not ready for its intended users if a required task can only be completed with a mouse or visual interpretation.
+
+Document the expected behavior during planned maintenance and partial outages. Users should know whether to wait, retry, or use another approved process. Support staff should be able to recognize each state and communicate it without guessing.
+
+Keep a record of readiness evidence with the deployed version. When configuration or dependencies change, identify which evidence remains valid and which checks must be repeated. This prevents teams from treating a past approval as proof that the current environment is still ready.
+
+Verify that a new operator can locate the current release record and runbook quickly.
+
+Ask a support representative to explain the most likely user-reported failures and the correct first response. If support cannot distinguish a known limitation from an incident, improve error messages and guidance. This helps users receive consistent help and prevents routine issues from becoming unnecessary escalations.
+
+Record the result with the version and environment that were tested.
+
+Repeat checks when a deployment changes an important environment assumption.
+
+Capture any changed result and assign follow-up work to a named operator.

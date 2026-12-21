@@ -1,13 +1,19 @@
 ---
 import { getCollection } from 'astro:content';
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import Callout from '../../../components/content/Callout.astro';
+import KeyTakeaways from '../../../components/content/KeyTakeaways.astro';
+import ComparisonTable from '../../../components/content/ComparisonTable.astro';
+import Term from '../../../components/content/Term.astro';
+import Diagram from '../../../components/diagrams/Diagram.astro';
+import MermaidDiagram from '../../../components/diagrams/MermaidDiagram.astro';
 
 export async function getStaticPaths() {
-  const articles = await getCollection('tracks');
+  const articles = await getCollection('tracks', ({ data }) => !data.draft);
   return articles.map((article) => ({
     params: {
       track: article.data.track,
-      slug: article.slug.split('/')[1],
+      slug: article.slug.split('/').at(-1)!,
     },
     props: { article },
   }));
@@ -18,5 +24,5 @@ const { Content, headings } = await article.render();
 ---
 
 <ArticleLayout article={article} headings={headings}>
-  <Content />
+  <Content components={{ Callout, KeyTakeaways, ComparisonTable, Term, Diagram, MermaidDiagram }} />
 </ArticleLayout>

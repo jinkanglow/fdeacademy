@@ -12,6 +12,90 @@ lastUpdated: 2026-12-21
 draft: false
 ---
 
-# Client Engagement for FDEs
+Client engagement is the practice of earning enough context and trust to solve a customerâ€™s problem together. The FDE is responsible for making progress visible, listening for operational detail, and keeping technical decisions connected to the outcome the customer values.
 
-Placeholder content for the client engagement article.
+## Establish a working relationship
+
+Learn who owns the business result, who performs the daily work, and who operates the systems involved. These people may have different constraints. Agree on communication channels, decision owners, meeting cadence, and how urgent issues are raised. A reliable rhythm reduces surprises and helps the team resolve ambiguity while it is still inexpensive.
+
+Show up prepared with a hypothesis and questions, not a fixed solution. Ask stakeholders to demonstrate a recent task and explain what makes it difficult. Reflect what you heard and invite correction. Trust grows when people see that their details change the design and when commitments are followed through.
+
+## Keep delivery transparent
+
+Share progress in terms of outcomes, risks, and decisions. Demonstrate working increments early and distinguish completed behavior from a mock or assumption. If a dependency is blocked, name its owner and the decision needed. If the plan changes, explain the evidence and the tradeoff.
+
+<Callout type="example">At the end of a weekly review, recap what a user can now do, what is still uncertain, and which customer decision is needed next. This creates a shared account of progress.</Callout>
+
+## Respect the customer environment
+
+Follow access and data-handling policies. Do not request broad permissions when a narrow role is sufficient. Coordinate changes with system owners and maintenance windows. Ask how the customer prefers to receive documentation and support, then make the handoff practical for those teams.
+
+<MermaidDiagram alt="Client engagement connects discovery, shared decisions, working increments, and outcome review." caption="Trust is maintained through a repeatable cycle of listening and visible delivery.">
+flowchart LR
+  A[Discover] --> B[Agree]
+  B --> C[Deliver increment]
+  C --> D[Review outcome]
+  D --> A
+</MermaidDiagram>
+
+<KeyTakeaways><ul><li>Map stakeholders, responsibilities, and communication expectations early.</li><li>Demonstrate progress honestly and surface risks with clear owners.</li><li>Respect customer security, operating practices, and support needs.</li></ul></KeyTakeaways>
+
+## Map the customer environment
+
+Client work begins with understanding how the customer makes decisions and runs its systems. Identify the sponsor who owns the outcome, the process owner who can explain policy, the people performing daily work, and the technical teams controlling access and deployment. One person may hold several roles, but do not assume that a sponsor can approve a security change or that an administrator can decide business policy.
+
+Ask how the customer wants work to be coordinated. Some organizations need formal change tickets and documented approvals; others use a small working group. Learn the meeting cadence, preferred channels, escalation path, and expected response times. Respect those practices while making sure the delivery team can surface urgent issues. A mismatch in communication rhythm can create friction even when the technical work is strong.
+
+Map dependencies and decision rights early. Which systems are owned by another department or vendor? What access request is required? Who approves data use? What release windows are available? Keep a dependency list with owner, requested date, current status, and impact. Update it during delivery rather than discovering at launch that a required team has not been engaged.
+
+## Build trust through working agreements
+
+Agree on what progress looks like, who makes decisions, and how scope changes are handled. Define a useful demonstration cadence and what counts as ready to review. Establish how customer feedback is captured and when the team will respond. These working agreements reduce mismatched expectations and give the group a practical way to resolve disagreements.
+
+Follow through on small commitments. If a question needs research, say when the customer will receive an answer. If a feature is delayed, explain why as soon as the team knows. Avoid presenting an uncertain estimate as a promise. Reliable behavior builds trust more effectively than polished slides or overly confident claims.
+
+Be candid about what is real in a demonstration. Label mock data and simulated integrations. Distinguish a working capability from a proposed workflow. If a prototype does not yet enforce permissions or handle failures, say so. Stakeholders can make informed decisions when they know which parts are evidence and which are still assumptions.
+
+## Navigate disagreement and organizational change
+
+When stakeholders disagree, listen for the responsibility behind each position. A compliance reviewer may be protecting auditability; an operator may be protecting throughput. Restate the competing needs without judging them, then identify the policy owner or evidence needed. If a decision remains open, document the options, impact, and owner rather than coding whichever preference was voiced most recently.
+
+Customers change priorities as business conditions shift. Reconfirm the outcome and scope when a new leader, policy, or dependency appears. Ask what should stop or move if new work is added. Avoid treating every request as a commitment. Translate changes into effects on users, risks, timing, and operating responsibilities so stakeholders can choose knowingly.
+
+## Work responsibly in the customer environment
+
+Use approved accounts, devices, and communication tools. Request the least access necessary and use time-limited permissions when possible. Do not move customer data into personal tools or unapproved environments. Keep screenshots, recordings, and workshop notes within agreed controls. If uncertain about a data classification or access rule, ask the designated owner before proceeding.
+
+Respect local expertise. A deployment process that appears slow may reflect audit requirements or prior incidents. Ask what the process protects before suggesting a shortcut. If a control blocks the intended workflow, bring a concrete alternative that preserves its purpose and request approval. FDEs gain speed through understanding the system, not by bypassing it.
+
+## Engagement review exercise
+
+Create a stakeholder map for a delivery effort. Include each personâ€™s role, decision area, preferred update channel, and dependency. Identify one decision that spans business and technical ownership. Write how the team will obtain a decision and what evidence it needs.
+
+Then prepare a weekly update with outcome progress, risks, decisions needed, and next commitments. Ask a customer participant whether the update supports their responsibilities. Refine it until they can see what changed, what remains uncertain, and where they need to act. Revisit the map when ownership or priorities change.
+
+## Learn from customer context without overfitting
+
+One stakeholder’s experience is valuable but may not represent every role or location. Compare stories across users and observe the work when possible. Ask how often an exception occurs and what consequence follows. Preserve a rare high-impact case when it affects safety, rights, or compliance; avoid building a broad configuration system around a one-time preference without evidence.
+
+Be careful with organizational language. Terms such as “owner,” “approved,” and “complete” may have local meanings. Ask people to define them with examples and confirm who can make the decision. Use the customer’s vocabulary in conversation, then document technical distinctions where they affect system behavior. This reduces the risk that polished language hides disagreement.
+
+## Make collaboration resilient to change
+
+People may leave, change roles, or become unavailable. Keep decisions and dependencies in shared, approved spaces rather than private notes. Include backup contacts for critical approvals and support. When ownership changes, confirm the new person’s responsibilities and revalidate open decisions; do not assume prior context transferred with the role.
+
+At project checkpoints, ask whether the customer still agrees with the outcome and working arrangement. A new priority or constraint may require a different plan. Invite the customer to say what is not working in the collaboration itself. Adjusting the cadence or demonstration format can prevent avoidable frustration and improve technical feedback.
+
+## Evaluate engagement quality
+
+Review whether decisions are made in time, risks are surfaced early, and stakeholders can see progress. A team that holds many meetings but leaves important questions open should change how it prepares and assigns decisions. Ask participants whether updates are useful and whether they know what action is expected from them.
+
+Engagement is effective when the customer can challenge assumptions, understand tradeoffs, and participate in decisions without needing to become an engineer. The FDE contributes technical judgment while respecting customer authority over policy and operations. That balance makes delivery collaborative and keeps solutions grounded in the environment where they will be used.
+
+Close each engagement milestone with a shared recap: outcome reached, evidence, open decisions, risks, owners, and next date. Ask the customer to confirm any point that could change scope or responsibility. This rhythm reduces surprise and gives new participants a reliable way to understand the current state.
+
+Respect that customer staff have responsibilities beyond the project. Prepare focused questions, share materials in advance, and avoid inviting people to meetings without a clear role. Efficient engagement values their time and produces better evidence than repeated broad status sessions.
+
+If the customer cannot attend a review, send a concise written summary and confirm who can respond to urgent decisions. Avoid treating silence as approval when policy, access, or scope is affected. Make the next decision point explicit so progress does not depend on an assumption.
+
+Keep promises traceable. If the team commits to an answer, demonstration, or fix, record the owner and expected date. If the date changes, tell the customer early and explain the dependency. Reliable follow-through on small actions builds confidence that larger commitments are managed with care.

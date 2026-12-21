@@ -1,0 +1,90 @@
+---
+title: "Stakeholder Communication"
+description: "Translate between business language and technical implementation without losing the problem being solved."
+track: "business"
+order: 2
+readingTime: 9
+relatedArticles: [data-architecture/system-design]
+keywords: [stakeholders, communication, discovery]
+lastUpdated: 2026-12-21
+draft: false
+---
+
+An FDE’s most important early tool is a good conversation. Customers often describe a solution they want: a dashboard, an assistant, or an integration. The engineer’s job is to uncover the operational problem behind that request and agree on evidence that a solution helped.
+
+## Ask about work, not only features
+
+Start with the person doing the work. Ask them to walk through the last time the problem occurred. What started the task? Which system did they open? Where did they wait, copy data, or make a judgment? A recent example is more useful than a general description because it exposes exceptions and hidden coordination.
+
+Keep the conversation concrete. “What happens when a shipment is late?” reveals a decision path. “Would an AI assistant help?” invites a premature design discussion. Capture the actors, inputs, decisions, outputs, and failure cases. Then reflect the story back in plain language so the customer can correct your interpretation.
+
+## Translate in both directions
+
+Business language and technical language have different jobs. A business owner may say “approved” while the system needs to distinguish submitted, reviewed, accepted, and released. An FDE preserves the customer’s terms while making the underlying states precise. This shared vocabulary forms a small `<Term id="ontology" />` that helps teams discuss the same process.
+
+When explaining a technical choice, connect it to a customer constraint. For example, “we’ll process this file in a batch each hour” is clearer when paired with “the source system only exports hourly, and staff need the report before the morning handoff.” This keeps architecture grounded in operating reality.
+
+<Callout type="example" title="A useful playback">“The team checks three systems before releasing an order. The most common delay is a missing account status. We’ll first surface that status in the review queue and measure how often staff need to leave the queue.”</Callout>
+
+## Make uncertainty visible
+
+Record what is known, what is assumed, and who can confirm each assumption. Do not hide uncertainty inside an implementation ticket. A short decision log can identify the owner, date, evidence, and consequence of a choice. This is especially useful when a customer’s process varies by site or team.
+
+Communication continues after the meeting. Share a concise summary with decisions and open questions; use a prototype to test the riskiest interpretation. When a stakeholder changes direction, revisit the original outcome and explain the tradeoff in scope, time, or operational impact.
+
+<MermaidDiagram alt="Customer discovery moves from a real workflow to a shared technical model and then to validated implementation." caption="Use each translation step to confirm the team still addresses the customer’s real task.">
+flowchart LR
+  A[Customer workflow] --> B[Shared business model]
+  B --> C[Technical design]
+  C --> D[Validated outcome]
+</MermaidDiagram>
+
+<KeyTakeaways><ul><li>Ask people to describe a recent real task and its exceptions.</li><li>Translate business terms into precise states and rules, then validate the translation.</li><li>Separate confirmed facts from assumptions and give each assumption an owner.</li></ul></KeyTakeaways>
+
+## Plan discovery as a sequence
+
+Prepare by learning the customer’s organizational shape and the purpose of the conversation. A short agenda can include the task to explore, decisions already made, and questions still open. Send it early enough for participants to bring examples. Ask whether the meeting can include a person close to the day-to-day work; leadership summaries alone rarely reveal interruptions, manual checks, and informal handoffs.
+
+During discovery, use open prompts and then narrow to observable detail. “Tell me about the last case that went smoothly” establishes the normal path. “Where did it wait?” and “What made you decide it was ready?” expose constraints. Follow a specific artifact or event through the people and systems involved. When an answer is broad, ask for a recent example. When it becomes highly detailed, reflect the pattern you think you heard and ask if it is typical.
+
+Close by summarizing the workflow, decisions, assumptions, and next steps. Name an owner for each open question and agree when it should be answered. Send a concise written recap soon after the discussion. Invite corrections without making stakeholders feel they must approve wording that is not theirs. This loop is how the team tests its understanding and prevents a confident but inaccurate interpretation from spreading.
+
+## Handle different incentives with care
+
+Stakeholders can have legitimate but competing priorities. Operations may value fewer clicks, compliance may require traceability, IT may restrict network access, and leadership may focus on launch timing. Do not treat these as obstacles to be argued away. Ask what risk or outcome each priority represents. Then make tradeoffs visible so the group can choose knowingly.
+
+When people disagree about a process, separate what is policy from what is common practice. A manager may describe the approved path while staff explain the workaround they use when a system is unavailable. Both facts matter. Ask who can decide whether the workaround is acceptable and what evidence or policy applies. Avoid choosing the most senior person’s account as the single truth when the system must support several roles.
+
+Use neutral language when reporting disagreement. “The teams described different approval paths for urgent orders” is more productive than “the process is unclear.” State the effect on design and the next decision needed. If no single answer is available, represent the alternative paths explicitly or limit the first release to the path with a clear owner. This protects relationships and keeps uncertainty actionable.
+
+## Translate technical constraints into impact
+
+Technical explanations are useful when they help someone make a decision. Instead of saying “we need idempotency,” explain that an automated retry could otherwise create a duplicate payment or claim. Instead of saying “the API is eventually consistent,” explain that a newly changed account status may take several minutes to appear in the review queue. Then describe available options and their cost.
+
+Confirm the listener’s level of detail. A system owner may need endpoint, authentication, and rate-limit details. A process owner may need to know what users will see and how to recover. Keep the underlying facts consistent while choosing the explanation that supports their responsibility. If a stakeholder asks for certainty the system cannot provide, state the uncertainty and a way to reduce or monitor it.
+
+## Keep a decision record that helps later
+
+A decision note should be small and searchable. Include the question, options considered, decision, owner, date, and reason. Record dependencies and revisit conditions when helpful. For instance, the group may choose a daily file import because the source system lacks a supported API, with a review planned if the customer upgrades that system. This is more actionable than a meeting transcript and easier for a new teammate to understand.
+
+Avoid turning every conversation into a document. Capture information that changes scope, behavior, ownership, risk, or a technical choice. Keep private personnel details out of project notes unless authorized and necessary. Use customer-approved tools and access controls. Effective communication is selective: the right people receive the right information with enough context to act.
+
+## Practice exercise
+
+Choose a feature request that has appeared in a customer conversation. Rewrite it as a question about the underlying task. Prepare three prompts: one about a recent example, one about an exception, and one about the cost of the current workflow. After a conversation, write a short playback with facts, assumptions, and unresolved decisions in separate lists. Ask the stakeholder to correct it.
+
+Finally, explain one engineering tradeoff in plain language to two people with different responsibilities. Ask each what decision they would make and why. If they take away different facts, clarify the explanation. The objective is not identical vocabulary; it is a shared understanding of consequences and a clear path to a decision.
+
+## Facilitate decisions when time is short
+
+When a decision is blocked, state the question in one sentence and explain why it matters now. Present a small number of viable options, including the cost of waiting. Identify who has authority to decide and who should provide evidence. A meeting with many participants but no decision owner can create the appearance of agreement while leaving implementation blocked.
+
+Use a timebox for exploration, not as pressure to guess. If evidence is unavailable, choose a reversible path where possible and set a review date. A team might begin with read-only access while the customer confirms write permissions and audit obligations. Make the limitation visible in product behavior. Do not let a temporary workaround become a permanent assumption because no follow-up was scheduled.
+
+At the end of a decision conversation, recap the chosen option, reason, owner, and conditions for revisiting it. Ask participants to confirm or correct the summary. This avoids repeated debate and helps absent stakeholders understand the rationale without secondhand interpretation.
+
+## Communicate risk clearly
+
+Describe a risk as a scenario: what could happen, to whom, under what condition, and how the team would notice. State likelihood and impact when evidence supports it, but do not manufacture precise numbers. Explain mitigation and remaining exposure. Escalate early when a risk threatens a commitment, security boundary, or user outcome. Bring facts, options, and the decision needed rather than only announcing a problem.
+
+Avoid surprising stakeholders with a deadline change after the team has known about a dependency for weeks. If a date is uncertain, say what decision or evidence will make it clearer and when the next update will arrive. Trust depends on timely clarity and reliable follow-through more than optimistic status language.

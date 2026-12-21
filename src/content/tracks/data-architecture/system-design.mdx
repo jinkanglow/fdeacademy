@@ -1,0 +1,94 @@
+---
+title: "System Design"
+description: "Design a system around user outcomes, existing boundaries, and operational constraints."
+track: "data-architecture"
+order: 2
+readingTime: 12
+relatedArticles: [software-deployment/production-readiness]
+keywords: [system design, architecture, reliability, constraints]
+lastUpdated: 2026-12-21
+draft: false
+---
+
+System design for an FDE begins with a working environment, not a blank canvas. The customer already has identity systems, networks, data stores, release processes, and teams with responsibilities. A design succeeds when it fits these boundaries while making the required outcome possible.
+
+## Start with constraints and failure modes
+
+Clarify user volume, data sensitivity, response time, availability expectations, deployment location, and integration ownership. Identify what the team can change and what must remain external. These constraints shape the architecture more than fashionable technology choices.
+
+Draw the smallest diagram that explains the system: actors, components, data stores, and interfaces. Mark trust boundaries and ownership. For each critical dependency, ask what users see when it is slow, unavailable, or returns incomplete data. Decide whether to retry, queue, show a degraded view, or stop the operation safely.
+
+## Make tradeoffs explicit
+
+Every design spends a budget. A synchronous request is simple but couples availability to its dependencies. An asynchronous queue absorbs bursts but introduces eventual consistency and operational work. A cache can improve response time but needs invalidation and freshness rules. State the benefit, cost, and conditions under which the choice should be revisited.
+
+Reliability includes operations. The system needs logs that help investigate a request, metrics tied to user impact, and alerts with an owner and response. Secrets and permissions should follow least privilege. Data should have a retention and deletion path. These decisions belong in the design before a production incident forces them.
+
+<Callout type="info">A diagram is a conversation aid, not proof that a design is complete. Pair it with a few concrete user journeys and failure scenarios.</Callout>
+
+## Evolve from a thin slice
+
+Build one end-to-end path through the real integration boundary. This tests deployment, identity, data shape, and ownership early. Keep interfaces small and document assumptions. As evidence arrives, scale capacity or split components only where a measured constraint justifies the added complexity.
+
+<MermaidDiagram alt="A user-facing application depends on identity, data, and an external customer system, with monitoring across the boundaries." caption="Show both dependencies and the boundaries the delivery team does not own.">
+flowchart LR
+  U[User] --> A[Application]
+  A --> I[Identity]
+  A --> D[(Data store)]
+  A --> X[Customer system]
+  A -. signals .-> M[Monitoring]
+</MermaidDiagram>
+
+<KeyTakeaways><ul><li>Design around actual customer boundaries and operational constraints.</li><li>Describe failure behavior and tradeoffs alongside the happy path.</li><li>Validate the riskiest integration with a thin end-to-end slice.</li></ul></KeyTakeaways>
+
+## Work from a concrete architecture question
+
+Start with a user journey and the decision the architecture must support. “We need a scalable platform” is too broad to guide a design. A sharper statement might say that a reviewer needs to open a case and see permitted account status within a defined response time during business hours. This gives the team a user, data boundary, latency expectation, and environment to investigate.
+
+Map the current system before proposing a replacement. Identify source-of-truth systems, identity providers, network zones, data owners, and release processes. Mark what the delivery team can change and what it must integrate with. Existing systems often contain undocumented policy and operational history. A short conversation with their owner can prevent a design that is technically elegant but impossible to deploy or support.
+
+Draw a context diagram, then expand only the critical path. Show actors, services, data stores, external dependencies, and trust boundaries. Label protocols and ownership. Add a sequence diagram for a flow where timing or retries matter. Use a separate diagram for deployment if environment boundaries are important. Multiple small diagrams are easier to review than one dense picture containing every concern.
+
+## Choose components by responsibility
+
+Give each component a clear responsibility and owner. A service boundary can protect a business rule, data ownership, or independent operating need. Splitting a codebase into many services without those reasons creates network failure modes and deployment coordination. A modular application may be easier for a small team to build and operate while still keeping responsibilities separate in code.
+
+State and data placement deserve particular care. Decide which service owns writes and how other components learn about changes. If two systems can update the same fact, define conflict resolution and audit behavior. If one system is authoritative, make read-only copies clearly derivative and describe their freshness. Avoid an ambiguous “shared database” that lets every service change the same records without a responsible owner.
+
+Evaluate synchronous calls, queues, and caches against the actual user workflow. A queue can absorb bursts and allow retry, but users need a way to see progress and failures. A cache can reduce load, but stale information may cause unsafe decisions. A synchronous path is straightforward until a dependency is slow or unavailable. Write down the tradeoff and a signal that would tell the team to revisit it.
+
+## Include operational and security design
+
+Plan how a request will be traced across components. Use correlation identifiers, structured logs, and metrics tied to user outcomes. Define service health in terms of the capability it provides. A process can be alive while all requests fail because a credential expired or a downstream service is unavailable. Alerts need thresholds, owners, and response instructions so that they do not become noise.
+
+Threat model the important data and actions. Identify who can invoke each operation, what data crosses a trust boundary, and how secrets are stored. Consider replay, injection, unauthorized access, and accidental exposure in logs. Minimize permissions and data movement. Include backups, retention, deletion, and audit requirements in the design because they can affect architecture and cost.
+
+## Review exercise
+
+Choose one customer workflow and sketch its current and proposed paths. Mark ownership, trust boundaries, data stores, and dependencies. For each dependency, write the behavior when it is slow, unavailable, or returns invalid data. Identify one state change and decide how it is traced and recovered. Ask the receiving operations team whether it can deploy and diagnose the design using the proposed signals.
+
+Then compare the simplest viable design with one more distributed alternative. List what the extra components buy and the operational responsibilities they add. Choose based on evidence, not novelty. A good architecture leaves the team with a clear next step, a credible failure story, and a reasoned path to evolve when measured constraints change.
+
+## Review architecture decisions over time
+
+Record decisions that are expensive to reverse or likely to surprise future owners. Include context, options, rationale, consequences, and a condition for revisiting the choice. Avoid documenting every minor implementation detail. A useful record might explain why a workflow is asynchronous because the customer system has variable availability, or why data is retained for a defined audit period.
+
+Measure the design after deployment. Compare actual latency, throughput, failure patterns, and support effort with the assumptions made during design. If a cache rarely serves repeat reads but creates stale-data incidents, reconsider it. If a single component becomes a capacity or ownership bottleneck, evaluate whether a boundary should change. Let observed constraints guide complexity.
+
+Architecture also includes people and operating agreements. Confirm who approves a dependency change, who carries the on-call responsibility, and who can make a rollback decision. A technically sound design can fail when every operation requires one unavailable expert. Make routine actions reproducible, document handoffs, and ensure more than one person understands critical dependencies.
+
+## Keep decisions connected to outcomes
+
+Review architecture in the context of customer outcomes and operating effort. A system can meet a latency target while creating a costly on-call burden. It can reduce manual work while adding a fragile dependency. Track both user measures and support signals so the team can see whether design choices remain worthwhile. Revisit decisions when actual usage or failure patterns differ from the assumptions recorded at design time.
+
+When proposing a change, describe expected benefit, migration risk, rollback, and new ownership. Prefer a small measured improvement over a broad redesign with no clear evidence. Keep diagrams and decision records current enough that a new operator can trace the important boundaries without relying on memory.
+
+Design reviews should include an operator and a representative user, not only engineers. Ask the operator what they will inspect during an outage and the user what degraded behavior means for their task. Their answers can reveal missing signals, confusing states, or a recovery path that restores infrastructure but not customer work.
+
+Revisit the architecture after meaningful operational evidence appears. Keep a short list of assumptions and check them during service reviews. If measured traffic, data sensitivity, or ownership changes, the design may need to evolve. Change deliberately, with migration and rollback plans, instead of waiting for an incident to force a rushed redesign.
+
+Avoid making a single availability target the only design objective. Recovery time, data loss tolerance, support coverage, and safe degraded behavior may matter more for a particular workflow. Ask stakeholders which failures are acceptable and for how long. Use those answers to choose backups, redundancy, and operational investment proportional to the customer impact.
+
+Document any single point of failure and the customer impact it creates. Some can be accepted for a low-risk internal tool; others need redundancy or a manual alternative. Make the acceptance explicit with the owner and revisit it if usage or criticality changes.
+
+Check that the design can be operated by the people who will own it. Validate dashboards, access, restore steps, and dependency contacts in the target environment. If a proposed component requires specialist knowledge the customer cannot maintain, simplify the design or agree on a support arrangement before adopting it.

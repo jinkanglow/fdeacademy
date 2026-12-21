@@ -1,7 +1,5 @@
 ---
-
 ---
-
 <header class="sticky top-0 z-50 h-16 border-b border-[var(--color-gray-200)] bg-white">
   <div class="mx-auto flex h-full max-w-7xl items-center justify-between px-4">
     <a href="/" class="text-xl font-bold text-[var(--color-primary-900)]">
@@ -10,14 +8,14 @@
 
     <nav aria-label="Main navigation" class="hidden items-center gap-6 md:flex">
       <div class="relative group">
-        <button
+        <a
+          href="/tracks"
           type="button"
           class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150"
           aria-expanded="false"
-          aria-haspopup="true"
         >
           Tracks
-        </button>
+        </a>
       </div>
       <a
         href="/glossary"
@@ -66,12 +64,20 @@
     aria-hidden="true"
   >
     <nav aria-label="Mobile navigation" class="flex flex-col gap-4 p-6">
+      <a href="/tracks" class="text-lg font-medium text-gray-800 hover:text-blue-600">Tracks</a>
       <a href="/glossary" class="text-lg font-medium text-gray-800 hover:text-blue-600">Glossary</a>
       <a href="/about" class="text-lg font-medium text-gray-800 hover:text-blue-600">About</a>
       <a href="/search" class="text-lg font-medium text-gray-800 hover:text-blue-600">Search</a>
     </nav>
   </div>
 </header>
+<div id="search-overlay" class="fixed inset-0 z-[100] hidden items-start justify-center bg-slate-950/50 p-4 pt-[15vh]" aria-hidden="true">
+  <section role="dialog" aria-modal="true" aria-labelledby="search-dialog-title" class="w-full max-w-xl rounded-xl bg-white p-5 shadow-2xl">
+    <div class="flex items-center justify-between"><h2 id="search-dialog-title" class="text-lg font-semibold">Search FDE Academy</h2><button id="search-overlay-close" type="button" class="min-h-11 rounded px-3 py-2 focus-visible:outline-2" aria-label="Close search">Close</button></div>
+    <form class="mt-4 flex gap-2" action="/search"><label class="sr-only" for="overlay-search">Search terms</label><input id="overlay-search" name="q" type="search" class="min-w-0 flex-1 rounded border border-slate-300 px-3 py-2" placeholder="Search articles and terms" /><button class="rounded bg-blue-600 px-4 py-2 font-medium text-white">Search</button></form>
+    <p class="mt-3 text-sm text-slate-600">Press Escape to close.</p>
+  </section>
+</div>
 
 <script is:inline>
   const btn = document.getElementById('mobile-menu-button');
@@ -91,7 +97,8 @@
     }
     btn.addEventListener('click', () => {
       const isOpen = btn.getAttribute('aria-expanded') === 'true';
-      isOpen ? close() : open();
+      if (isOpen) close();
+      else open();
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
@@ -103,4 +110,44 @@
       link.addEventListener('click', close);
     });
   }
+
+  const overlay = document.getElementById('search-overlay');
+  const searchInput = document.getElementById('overlay-search');
+  const closeSearch = document.getElementById('search-overlay-close');
+  function openSearch() {
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+    overlay.setAttribute('aria-hidden', 'false');
+    searchInput.focus();
+  }
+  function closeSearchDialog() {
+    overlay.classList.add('hidden');
+    overlay.classList.remove('flex');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+  function trapSearchFocus(event) {
+    if (event.key !== 'Tab') return;
+    const focusable = [...overlay.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')];
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      openSearch();
+    }
+    if (event.key === 'Escape') closeSearchDialog();
+    if (!overlay.classList.contains('hidden')) trapSearchFocus(event);
+  });
+  closeSearch.addEventListener('click', closeSearchDialog);
+  overlay.addEventListener('click', (event) => {
+    if (event.target === overlay) closeSearchDialog();
+  });
 </script>

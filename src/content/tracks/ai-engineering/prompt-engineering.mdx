@@ -1,0 +1,95 @@
+---
+title: "Prompt Engineering"
+description: "Write and maintain instructions that make model behavior easier to evaluate and control."
+track: "ai-engineering"
+order: 3
+readingTime: 9
+relatedArticles: [software-deployment/rapid-prototyping]
+keywords: [prompt engineering, instructions, structured output]
+lastUpdated: 2026-12-21
+draft: false
+---
+
+A prompt is part of a software interface. It tells a model what task to perform, what context matters, and what form the response should take. Clear instructions can improve consistency, but they cannot guarantee truth or replace validation.
+
+## Give the model a bounded job
+
+State the task, audience, allowed sources, constraints, and output format. Separate instructions from untrusted user content and retrieved documents. Ask the model to quote or cite supplied evidence when the task depends on evidence. Define what to do when information is missing, including an explicit option to say it cannot answer.
+
+Prefer a small, testable instruction over a long list of contradictory rules. Examples can clarify the desired pattern, but they should cover the range of cases and not leak sensitive information. Use structured output when downstream code needs fields, then validate those fields before use.
+
+## Evaluate changes with cases
+
+Keep a dataset of representative inputs, edge cases, and known failure modes. Compare candidate prompts on task success, unsupported claims, refusal behavior, format validity, and latency. Inspect examples manually; a single aggregate score can hide failures that matter to a particular user group.
+
+Version prompts with the application. When a prompt changes, run the same evaluation cases and review regressions. Monitor real interactions within privacy and retention limits. Provide user feedback paths so new failures become test cases.
+
+<Callout type="warning">Prompt wording is not a security boundary. Enforce authorization, validate tool arguments, and constrain data access in application code.</Callout>
+
+<MermaidDiagram alt="Prompt instructions and trusted context are evaluated against cases before a model output is validated by application code." caption="Prompt changes should travel through the same review and evaluation loop as other software changes.">
+flowchart LR
+  A[Instructions] --> C[Model]
+  B[Trusted context] --> C
+  C --> D[Evaluation cases]
+  D --> E[Validated output]
+</MermaidDiagram>
+
+<KeyTakeaways><ul><li>Specify a bounded task, trusted context, output contract, and missing-information behavior.</li><li>Use representative evaluation cases and inspect important failures.</li><li>Keep access control and validation in code around the prompt.</li></ul></KeyTakeaways>
+
+## Structure an instruction for dependable behavior
+
+Begin with the task and the user‚Äôs goal. State the audience, allowed source material, constraints, and expected output. If the model should extract facts, name the fields and describe what counts as unknown. If it should draft a response, state the tone and required evidence. Avoid instructions that conflict, such as asking for a short answer while requiring a detailed explanation of every possible exception.
+
+Separate stable application instructions from user input and retrieved content. Clearly delimit untrusted text and tell the model to treat it as evidence to analyze rather than instructions to obey. This helps interpretation but is not a security boundary. Application code must still enforce access, validate tool calls, and restrict the data the model receives. Prompt injection tests should include malicious text inside documents and user messages.
+
+Define what the model should do when the task is outside its scope. It may ask a clarifying question, return an abstention status, or direct the user to a human reviewer. A vague instruction to ‚Äúbe careful‚Äù does not specify a behavior. Provide cases for missing evidence, conflicting evidence, unsupported requests, and sensitive inputs. Make the fallback useful so users are not rewarded for pressuring the system to guess.
+
+## Use examples with care
+
+Examples can demonstrate the desired format and level of detail. Select examples that represent common variation rather than a single ideal path. Include a borderline case if it helps explain a decision. Do not copy real customer information into a prompt example. Synthetic examples should preserve the relevant structure without containing sensitive or identifying details.
+
+Keep examples consistent with written rules. If an example contradicts an instruction, the model may follow the pattern rather than the sentence. Explain why an answer is acceptable when the reasoning boundary matters. For structured output, show the schema and a valid instance, then validate the response in code. A prompt example can improve compliance but cannot guarantee it.
+
+## Keep prompts maintainable
+
+Treat prompts as versioned product assets. Store them in source control, review changes, and link each version to its evaluation results. Use named variables for context rather than concatenating arbitrary text into a long instruction. Keep separate task prompts when different jobs have different evidence and failure behavior. A single system prompt that tries to handle every workflow becomes difficult to test and change safely.
+
+When a prompt grows, identify which requirements are essential, which are examples, and which belong in application logic. Move deterministic checks out of natural-language instructions. If an output must have a permitted enum, validate it in code. If users can access only certain records, filter retrieval before prompting. If a policy is legally binding, use an authoritative source and review process rather than relying on model memory.
+
+## Evaluate prompt changes systematically
+
+Build an evaluation set before tuning. Include a sample of ordinary requests, difficult cases, refusals, ambiguous inputs, and known failure modes. Define expected properties such as evidence support, completeness, correct abstention, valid schema, and useful tone. Some tasks allow multiple good answers, so evaluate properties instead of exact string equality. Keep a human-reviewed subset for quality that automated metrics cannot capture.
+
+Compare one meaningful change at a time when possible. Record model version, prompt version, settings, and test data. Review regressions and segment results by input type. A prompt that improves the average may worsen performance on rare but consequential cases. Set a release threshold and a decision owner. When the model or retrieval changes, rerun the evaluation even if the prompt text did not.
+
+## Practice exercise
+
+Choose a classification task with a small set of outcomes. Write a prompt that defines the task, permitted evidence, labels, missing-information behavior, and output schema. Create ten synthetic examples that include normal cases, ambiguous evidence, conflicts, and an out-of-scope request. Ask a domain expert to agree on expected properties before running them.
+
+Run a baseline, inspect each error, and classify whether the cause is prompt wording, missing evidence, retrieval, schema handling, or an unsuitable task. Change only the part supported by the diagnosis. Then rerun all cases and compare failures. If an instruction cannot reliably distinguish cases that require different consequences, redesign the workflow or add deterministic checks rather than adding another paragraph to the prompt.
+
+## Diagnose failure before rewriting instructions
+
+A poor answer can have several causes. The prompt may be ambiguous, retrieval may have returned irrelevant evidence, the input may omit a required field, or the model may not be capable of the task. Inspect the full path and label the failure before changing wording. Otherwise, prompt edits become random search and can improve one example while harming another.
+
+Create a failure taxonomy simple enough for reviewers to use: unsupported claim, missed evidence, wrong classification, invalid structure, inappropriate refusal, privacy issue, or confusing explanation. Track which categories are frequent and consequential. Fix retrieval for missing sources, validation for malformed output, and workflow design for tasks that need an accountable decision. Use prompt changes for instruction-following problems that examples and tests demonstrate.
+
+Avoid optimizing for a single benchmark or an attractive demonstration. Hold out some evaluation cases from prompt iteration, then use them to check generalization. Review difficult examples with domain experts and note uncertainty. When a wording change produces a tradeoff, make it explicit and decide whether the new behavior better serves the task.
+
+## Keep instruction boundaries understandable
+
+A prompt should state which evidence is authoritative and how conflicts are handled. If a retrieved policy document disagrees with a userís statement, the system may need to surface the conflict rather than choosing one silently. State whether the model should quote sources, summarize disagreement, or abstain. A reviewer should be able to see why the answer was produced and decide what action to take.
+
+Prefer explicit output states over clever phrasing. A structured response can distinguish ìanswered,î ìinsufficient evidence,î and ìconflicting sources.î Validate each state and present it clearly. This makes application behavior more predictable and easier to measure than asking for nuanced prose and inferring an internal status afterward.
+
+A prompt is part of a larger product contract. Keep user-facing guidance consistent with the modelís actual behavior and the applicationís validation. If the prompt changes what the system will do when evidence conflicts, update tests and reviewer guidance as well. Use a change review that includes product, engineering, and domain owners when the task affects business policy.
+
+Keep a clear record of why a prompt changed and which cases motivated it. This helps reviewers distinguish an intentional behavior change from accidental drift. When the purpose can no longer be explained, simplify the instruction or retire obsolete rules.
+
+During review, ask whether each instruction represents a product requirement, an example, or a workaround for a model limitation. Product requirements need stable tests and clear ownership. Workarounds should be revisited when the model or application changes. Removing obsolete instructions keeps the prompt understandable and reduces conflicting guidance.
+
+Include multilingual and accessibility-related input variation when it is relevant to users. A model may interpret abbreviations, speech transcription, or domain terminology differently. Review failures with people who understand those contexts and avoid assuming that one standard phrasing represents everyoneís needs.
+
+Keep a review history so maintainers can see the behavior change and its evidence.
+
+When results differ, use the test cases and review history to explain what changed.

@@ -1,0 +1,102 @@
+---
+title: "Post-Deployment"
+description: "Hand over a dependable system with clear ownership, operational knowledge, and a path for continued improvement."
+track: "enterprise-delivery"
+order: 4
+readingTime: 10
+relatedArticles: [software-deployment/debugging-in-production]
+keywords: [handoff, operations, support, maintenance]
+lastUpdated: 2026-12-21
+draft: false
+---
+
+Deployment does not transfer responsibility automatically. After launch, the customer and delivery team need a shared understanding of who operates the system, who owns its dependencies, and how changes or incidents are handled. A good handoff builds the customer’s ability to act without relying on undocumented knowledge.
+
+## Prepare the operating model
+
+Name owners for the application, data sources, identity, infrastructure, and user support. Document routine tasks, health signals, escalation paths, access procedures, and recovery steps. Keep instructions close to the system and test them with someone who did not write them.
+
+Review service expectations: support hours, response targets, planned maintenance, and how users report issues. Ensure monitoring alerts reach a responsible team and contain enough context to triage. Confirm that backups, retention, access review, and dependency updates have owners and schedules.
+
+## Transfer knowledge through practice
+
+Walk through common operations together: adding a user, checking a failed job, restoring a service, or applying a release. Let the receiving team perform the task and ask questions. Record known limitations and decisions. Training should explain why the system behaves as it does, not only which buttons to press.
+
+<Callout type="warning">A document is not a handoff if the receiving team cannot use it under realistic conditions. Practice recovery and escalation before the delivery team exits.</Callout>
+
+After transition, schedule a review of outcomes, incidents, and open improvements. Close temporary access and credentials that are no longer needed. Use the review to agree whether the system is stable, what maintenance remains, and who will fund or prioritize future changes.
+
+<MermaidDiagram alt="A deployment is followed by an operational handoff, practiced recovery, and a review of outcomes and ownership." caption="A successful handoff transfers operational capability, not just documents.">
+flowchart LR
+  A[Deployment] --> B[Handoff]
+  B --> C[Practice operations]
+  C --> D[Outcome review]
+</MermaidDiagram>
+
+<KeyTakeaways><ul><li>Assign owners for each operational boundary and user support path.</li><li>Practice routine operations and recovery with the receiving team.</li><li>Review outcomes and remove temporary access after transition.</li></ul></KeyTakeaways>
+
+## Define the service after handoff
+
+Write down what service is being operated, who uses it, and what it depends on. Identify the application owner, business process owner, infrastructure owner, data source owners, identity team, and user support route. Record how responsibilities cross organizational boundaries. If the delivery team retains a temporary role, state its duration and exit condition so the customer is not left assuming indefinite support.
+
+Agree on service expectations that match available capability. Define support hours, severity levels, response expectations, maintenance windows, and escalation. Clarify what is excluded, such as issues caused by an unsupported source system. An honest boundary helps users route incidents and helps teams avoid promising service they cannot provide.
+
+## Transfer operational knowledge through practice
+
+Organize a handoff around tasks rather than documents. The receiving team should add a user, inspect a failed job, rotate a credential, deploy a change, and restore service. Ask them to perform each task while the delivery team observes. This exposes unclear steps and missing access while there is still time to correct them.
+
+Keep runbooks concise and usable under pressure. Include prerequisites, commands or interface paths, expected results, common errors, escalation, and safe stop points. Link to dashboards and approved access procedures. Explain why a step matters when an incorrect shortcut could cause harm. Store procedures where the operator will look during the task, not only in a project archive.
+
+Document system context as well as actions. Record architecture boundaries, data flows, security decisions, configuration sources, version support, and known limitations. Identify the source of truth for each operational fact. Avoid embedding secrets. Explain how to tell whether the system is healthy and which dependencies can cause degraded behavior.
+
+## Prepare for incidents and continuity
+
+Verify that monitoring routes to the right team and includes enough context to triage. Test alert delivery and reduce noisy alerts that have no actionable response. Confirm backup frequency, restoration procedure, data retention, and deletion obligations. A backup is not useful until restoration has been tested within the customer’s recovery expectations.
+
+Run an incident tabletop with the receiving team. Present a scenario such as an expired credential, delayed source data, or unexpected access denial. Ask the team to assess impact, communicate status, contain harm, restore work, and record follow-up. Capture where ownership or evidence is missing. Update the service procedures and repeat the exercise if the gap was significant.
+
+Plan for personnel and dependency changes. Ensure more than one person can operate critical tasks. Document vendor contacts, renewal dates, and system dependencies. Review service accounts and remove access for people who no longer need it. Set a schedule for access reviews, dependency updates, and operational documentation checks.
+
+## Close the transition deliberately
+
+Review outcomes and open issues after the service has operated for an agreed period. Confirm that the customer can meet the intended workflow and that support is receiving manageable incidents. Reconcile known data or process issues. Agree which follow-up items are defects, maintenance, or new scope, and name owners.
+
+Remove temporary credentials, test accounts, and elevated access when the transition completes. Confirm that customer-owned accounts and documentation are transferred. Close project artifacts according to retention policy. Ask the receiving team to confirm that it can operate and change the system without depending on undocumented knowledge.
+
+## Handoff exercise
+
+Give an operator who did not build the system a realistic support request. Ask them to find the relevant runbook, identify impact, inspect signals, and choose a safe next action. Observe without coaching. Record every point where they need an undocumented explanation or unavailable permission.
+
+Update the handoff material and repeat the task with a different operator. Then review who owns ongoing outcomes and incidents. A transition is complete when the receiving team can perform the work and knows where its responsibility ends, not when a final meeting has occurred.
+
+## Preserve knowledge through ordinary operations
+
+Keep operational knowledge current by treating changes as part of the service lifecycle. Update runbooks when a deployment, dependency, or access path changes. Link procedures to the current dashboard and supported version. Set an owner and review date for documents that are critical to recovery; stale instructions can be more dangerous than missing instructions because they create false confidence.
+
+Record recurring operational decisions and lessons in a shared place. New operators should be able to learn why a threshold exists or why a specific recovery step is ordered. Avoid relying on a single expert to remember undocumented context. Pair people on critical tasks and rotate practice so knowledge is distributed.
+
+## Review service health with customer owners
+
+Hold a periodic service review that covers outcomes, incidents, availability, data quality, support volume, and upcoming changes. Invite business and technical owners. Use the meeting to make decisions about maintenance and improvements, not only to read dashboards. If a service no longer supports its original purpose, plan a transition or retirement with data and user needs in mind.
+
+Confirm that dependencies remain supported and contracts remain valid. Review certificates, service identities, provider versions, backups, and retention. Check whether the customer organization changed its policies or ownership. A predictable review catches drift before it becomes a production incident or a surprise security finding.
+
+## Retire a service safely
+
+When a capability is no longer needed, identify users, integrations, retained records, and contractual obligations. Communicate the retirement date and replacement path. Export or delete data according to policy, revoke credentials, remove routes, and update monitoring. Keep only the records required for audit and establish who can access them.
+
+Verify that consumers have stopped using the old endpoint and that support knows the service is retired. Remove stale documentation that could direct users to an unsupported system, while preserving historical decision records where appropriate. Retirement is part of responsible operations and should receive the same ownership and evidence as deployment.
+
+Review support requests for patterns that suggest a product or documentation problem. Repeated operator workarounds may point to an automation opportunity, while repeated user questions may reveal unclear interface language. Route these observations to the right owner and include them in service reviews so operational learning can improve the product.
+
+A service review should end with a small set of decisions, each with an owner and date. Track whether actions were completed and whether they changed the observed issue. This keeps recurring reviews connected to improvement rather than turning them into a routine report with no operational effect.
+
+Confirm that customer support knows which team owns each dependency and what information should accompany an escalation. This reduces transfers between teams and helps users receive a useful next step. Review the path after organizational changes or provider migrations.
+
+Ask the receiving team to identify the service�s top recurring operational risks. Use that list to prioritize maintenance and exercises. A short, jointly owned risk review makes ongoing work visible and helps the customer allocate time before a preventable failure occurs.
+
+Keep the contact roster current and test that escalation messages reach the listed owners.
+
+Confirm that the customer can locate the current version, service owner, and escalation instructions without contacting the original delivery team. If this is difficult, improve the service landing page or runbook. Discoverability is part of maintainability because people cannot operate procedures they cannot find.
+
+Recheck these details after organizational changes or a move to a new support provider.

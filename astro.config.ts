@@ -4,6 +4,7 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
+  site: 'https://fdeacademy.com',
   output: 'static',
   trailingSlash: 'never',
   integrations: [mdx(), react(), sitemap()],

@@ -1,0 +1,89 @@
+---
+title: "Data Pipelines"
+description: "Move data from source systems through validated transformations to operational and analytical use."
+track: "data-architecture"
+order: 1
+readingTime: 10
+relatedArticles: [business/requirements-to-models]
+keywords: [data pipeline, ingestion, transformation, lineage]
+lastUpdated: 2026-12-21
+draft: false
+---
+
+A data pipeline is a repeatable path from a source to a useful destination. In a customer environment, that path crosses systems with different owners, schedules, formats, and failure behavior. The goal is not simply to move bytes; it is to deliver information that people can trust for a defined task.
+
+## Map the path before choosing tools
+
+Start by identifying the source, its owner, access method, update frequency, and meaning of important fields. Follow one record from its origin through ingestion, validation, transformation, storage, and consumption. Ask where identifiers change, where timestamps are assigned, and what happens when a source is unavailable.
+
+Batch ingestion is often enough when consumers work from daily or hourly snapshots. Streaming can reduce delay but adds operational complexity around ordering, duplicates, replay, and state. Choose freshness from the decision the data supports rather than assuming that real time is always better.
+
+## Make correctness observable
+
+Validate shape and meaning. Schema checks catch missing or mistyped fields; domain checks catch impossible values such as a delivery date before an order date. Track row counts, freshness, rejected records, and reconciliation totals. A pipeline should make partial failure visible and provide a safe way to retry.
+
+Retries can deliver the same record more than once. Design transformations to be idempotent where possible, using stable identifiers and clear update rules. Preserve enough source context to investigate unexpected results. When data is sensitive, apply access controls and retention rules at each stage.
+
+<Callout type="example">For a daily claims feed, compare the accepted record count with the source file count, quarantine malformed rows with a reason, and alert the source owner when the file is late. That gives operators a recovery path instead of a silent empty dashboard.</Callout>
+
+## Design for the consumer
+
+An analyst, a workflow application, and an auditor may need different shapes of the same information. Keep raw inputs available for traceability, then create a documented, validated representation for each consumer. Record ownership, definitions, lineage, and expected freshness so downstream teams know what a field means.
+
+<MermaidDiagram alt="Data flows from source through ingestion, validation, transformation, and consumption." caption="Each stage needs an owner and observable success conditions.">
+flowchart LR
+  A[Source] --> B[Ingest]
+  B --> C[Validate]
+  C --> D[Transform]
+  D --> E[Consume]
+</MermaidDiagram>
+
+<KeyTakeaways><ul><li>Trace a representative record through the complete source-to-consumer path.</li><li>Choose batch or streaming based on the required decision latency.</li><li>Make freshness, quality, duplicates, and recovery observable.</li></ul></KeyTakeaways>
+
+## Design the pipeline contract
+
+Document what the pipeline promises to each consumer. A useful contract names the source owner, destination owner, schema version, update cadence, freshness objective, quality checks, and support contact. State whether corrections replace prior values or appear as new events. If the pipeline is late, say how consumers should recognize stale information. A green process status alone does not prove the resulting data is complete or useful.
+
+Create a data dictionary for fields that affect decisions. Define units, null meanings, time zones, identifier scope, and permitted values. “Amount” might represent gross value, net value, or a locally converted total. “Date” could be the date an event occurred, was entered, or was ingested. Ambiguity in these fields leads to reports that disagree while each appears technically valid. Ask a domain owner to approve definitions that carry business meaning.
+
+Version the contract when meaning changes. Adding an optional field may be compatible, while changing a field from local time to UTC can alter downstream logic. Publish a transition window and identify consumers before removing or redefining a field. Keep old and new versions observable during migration so teams can detect mismatches and coordinate a safe cutover.
+
+## Operate ingestion and transformation safely
+
+Ingestion should preserve enough source context to trace a result. Store source identifiers, extraction time, and a batch or request identifier where appropriate. Use checksums or completion markers for file transfers so a consumer does not process a partially uploaded file. For APIs, paginate reliably and record cursors or checkpoints. For events, record offsets and handle replay deliberately. These details make recovery possible after a process stops midway.
+
+Transformations should be deterministic where possible. If the same input is processed twice, an idempotent operation produces the same intended state rather than duplicating records. Define deduplication keys and how late-arriving updates are reconciled. Avoid deleting a prior value before the new result is validated. For high-impact data, keep a reversible path to compare raw and transformed records.
+
+Quarantine invalid records with a reason and a responsible owner. Silent dropping creates an apparently healthy but incomplete dataset. A quarantine should avoid exposing sensitive values more broadly than necessary. Alert on a threshold that reflects user impact, such as an unusual rejection rate or missing source batch. Include instructions for correcting and replaying records so an alert leads to action.
+
+## Choose freshness and architecture from need
+
+Ask what decision consumes the data and when that decision must happen. A daily planning report may tolerate a nightly batch. A fraud review may need events within seconds. More frequent updates increase system and support costs and may still be inaccurate if the source itself is delayed. Clarify end-to-end freshness, including source update time, transfer time, transformation time, and display time.
+
+When consumers need different shapes, preserve a trusted base representation and create purpose-specific views. Avoid creating a new independent copy for each report without ownership or lineage. A derived view should record its source and transformation version. If two consumers use different definitions, document the difference and decide whether it is intentional or a defect.
+
+Plan capacity using observed record volume, growth, peak size, and processing window. A pipeline that runs in a developer dataset may fail on a month-end export. Test representative volumes and skewed records. Apply backpressure rather than letting a slow destination cause unbounded memory or repeated source requests. Agree with the source owner on quotas and maintenance windows.
+
+## Review exercise
+
+Pick one dataset used in a customer decision. Draw its path from source to screen or report. For each stage, name an owner, a validation, and a failure signal. Trace one record and one rejected record. Write down the meaning of three fields, including time and identity. Then simulate a delayed batch and a duplicate record: what will users see, what will an operator do, and what evidence will be retained?
+
+Finally, choose a freshness objective that matches the decision and estimate the operational work needed to meet it. Ask the consumer whether a slower but more reliable update would be acceptable. This conversation often prevents overbuilding streaming infrastructure when a transparent batch is sufficient, or reveals that a current batch window is too slow for safe operations.
+
+## Separate data correctness from process success
+
+A scheduled job can finish successfully while producing incorrect information. Monitor business-level invariants as well as process health: expected ranges, key uniqueness, balance totals, and valid relationships. Compare a sample of transformed records with their source and review changes in rejected-record rates. Alert on changes that matter to a consumer rather than on every harmless variation.
+
+Keep provenance sufficient to answer where a value came from and which transformation produced it. A lineage record can include source system, extraction time, batch identifier, and transformation version. For sensitive data, provenance should reference protected records without duplicating their contents in an open log. When a consumer questions a value, an operator should be able to trace it through the pipeline and explain whether it was changed, filtered, or delayed.
+
+Agree on service objectives with downstream consumers. Define expected freshness, completeness, and availability in terms of the decision being supported. If a report is incomplete, label the affected period and population. If the objective is missed, route the issue to an owner and provide an update. Transparent degradation is safer than showing an apparently complete dataset that omits a delayed source.
+
+## Agree on incident thresholds and ownership
+
+A pipeline objective needs an operational response. Define which late or incomplete runs matter, who receives the alert, and what consumers should do while data is stale. A warning may be appropriate for a minor delay; a missing financial batch may require pausing downstream actions. Make the distinction visible in dashboards and reports, and avoid displaying old results as current without a timestamp.
+
+Schedule a recurring review of pipeline health with source and consumer owners. Look at freshness, rejected records, replay volume, and recurring support requests. Confirm that source changes are communicated and that downstream definitions still match customer work. Remove obsolete feeds and access when a pipeline is retired. This keeps a data path supportable after the original implementation team moves on.
+
+Review freshness alerts with the people who consume the dataset. A technical owner may see a successful run, while a frontline team notices that the displayed status is stale. Include the source timestamp and last successful load in user-facing tools where freshness affects a decision. Agree whether a user should wait, continue with a warning, or use a documented fallback.
+
+When source ownership or system versions change, update the pipeline contract and test fixtures. Keep a representative old-format example when a transition period is expected. This lets the team confirm compatibility and identify the date when old data can be retired without losing traceability.

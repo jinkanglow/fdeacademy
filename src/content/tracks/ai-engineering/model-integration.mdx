@@ -1,0 +1,90 @@
+---
+title: "Model Integration"
+description: "Connect model capabilities to application systems with controlled data, latency, and failure behavior."
+track: "ai-engineering"
+order: 2
+readingTime: 10
+relatedArticles: [data-architecture/integration-patterns]
+keywords: [model integration, API, retrieval, latency]
+lastUpdated: 2026-12-21
+draft: false
+---
+
+A model endpoint is one dependency inside an application workflow. Integration work determines what context the model receives, how its response is checked, and what the user can do when the service is slow or wrong. Treat it with the same care as any external system, while accounting for probabilistic output.
+
+## Define the contract around the model
+
+Specify input fields, limits, expected output shape, timeout, and error behavior. Keep prompts and model configuration versioned so changes can be reviewed and compared. Validate structured output before it reaches business logic. If a response cannot be parsed or violates a rule, retry only when safe or route to a clear fallback.
+
+For retrieval workflows, enforce authorization before context reaches the model. Preserve source identifiers and return them with generated claims so a person can verify the evidence. Chunking and ranking affect what the model sees; evaluate them with representative questions rather than selecting settings by intuition alone.
+
+## Plan for dependency behavior
+
+Model services can have variable latency, rate limits, outages, and changing behavior across versions. Set a deadline for the full user task, not just the model call. Use bounded concurrency and backpressure to protect the application. Cache only when the data, permissions, and freshness rules make reuse safe.
+
+Log operational metadata such as latency, model version, token counts, and failure category. Avoid retaining raw sensitive prompts unless there is a clear approved need. Provide a non-model path when feasible, such as manual review or a simpler search experience.
+
+<Callout type="example">An assistant can answer from a policy library by retrieving permitted passages, generating a concise draft with source references, validating the response shape, and asking a staff member to review before sending it.</Callout>
+
+<MermaidDiagram alt="An application checks permissions, retrieves evidence, calls a model, validates its output, and returns a sourced result." caption="Validate access and output on the application side of the model boundary.">
+flowchart LR
+  A[Request] --> B[Authorize]
+  B --> C[Retrieve context]
+  C --> D[Model]
+  D --> E[Validate output]
+  E --> F[Response with sources]
+</MermaidDiagram>
+
+<KeyTakeaways><ul><li>Put a stable, validated application contract around probabilistic outputs.</li><li>Enforce access before retrieval and preserve sources for user review.</li><li>Design for latency, quotas, changing model behavior, and safe fallback.</li></ul></KeyTakeaways>
+
+## Define request and response boundaries
+
+Give the model adapter a narrow input contract. Include only task-relevant context, an explicit instruction version, and identifiers needed to correlate the response. Keep application permissions and business rules outside the prompt. The calling service should determine which documents a user may access before retrieval and should validate requested operations independently of generated text.
+
+Treat responses as untrusted data. A syntactically valid JSON object can still contain an unsupported claim, unexpected enum, or harmful instruction. Validate required fields, maximum lengths, allowed values, and references to source records. If a response fails validation, decide whether a bounded retry can help or whether to return a clear fallback. Avoid retry loops that multiply cost or delay without increasing confidence.
+
+Define how the application distinguishes completion states. A request can be accepted, queued, generating, validated, awaiting review, rejected, or failed. These states should reflect what the system knows, not merely the last code path executed. If the model call times out after the provider processed it, use a request identifier or safe retry strategy to avoid duplicate downstream work. Tell the user whether the result is pending or definitively failed.
+
+## Protect retrieval and tool use
+
+Retrieval must preserve the userâ€™s access scope. Apply authorization filters before search results become model context, and verify permission again before returning linked sources or performing an action. A model instruction to ignore access controls is not a reason to bypass them. Retrieved documents can contain malicious or irrelevant instructions; delimit them as data and validate any tool arguments in application code.
+
+Return sources with stable identifiers and relevant excerpts. A source link should take the user to a place they are permitted to inspect. Track when a document was retrieved and which version or index it came from so a reviewer can investigate stale evidence. If a response cites a source that does not support the claim, treat that as a quality failure even when the output sounds convincing.
+
+For tool calls, expose only the minimum tools and arguments the task needs. Use allowlists, schema validation, rate limits, and explicit confirmation for consequential actions. Keep read-only and write operations separate. Record who requested an action and what was executed. A model should not receive broad credentials or direct database access simply because it makes prototyping easier.
+
+## Control latency, capacity, and cost
+
+Set a user-visible deadline for the full task. Include retrieval, model generation, validation, and review preparation. Use timeouts that leave room for a graceful fallback. Bound concurrent requests and queue work when appropriate. Respect provider quotas and back off on rate limits without creating a retry storm. If requests can be canceled, ensure cancellation does not leave an ambiguous partial operation.
+
+Stream output only when partial text is safe and useful. Streaming can make a response appear faster, but users may act on an incomplete answer. For structured or high-impact results, it can be better to wait until validation and then display a complete result. If partial output is shown, label it as incomplete and prevent dependent actions until validation succeeds.
+
+Estimate cost using realistic input sizes and use patterns. Long conversation histories and large retrieved passages can increase both latency and expense. Summarize or retrieve selectively while preserving evidence needed for the task. Add limits that protect the service from unusually large inputs. Monitor per-task cost so the team can identify a workflow that consumes resources without corresponding user value.
+
+## Version and observe behavior
+
+Version prompts, model configuration, retrieval settings, validation logic, and relevant schemas together. Record the version used for a response so support can reproduce behavior. A provider can change a model behind a stable name; periodically evaluate outputs and maintain a rollback option. Do not silently switch a model for a task that has contractual or quality expectations without reviewing the impact.
+
+Capture operational telemetry with privacy in mind. Useful fields include request identifier, model and prompt versions, latency, token counts, validation status, fallback reason, and user correction signal. Avoid logging raw prompts or personal data by default. Establish retention and access controls for any content kept for quality review. A diagnostic log that becomes an uncontrolled copy of customer data creates a new risk.
+
+## Integration review exercise
+
+Draw the request path from user to retrieval, model, validation, persistence, and response. Mark where authorization occurs, which data crosses each boundary, and which team owns failure handling. Simulate an expired credential, a rate limit, malformed structured output, a timeout after processing, and a malicious retrieved instruction. For each case, state what the user sees and what an operator can inspect.
+
+Then test a representative request at expected and peak volume. Measure end-to-end latency, cost, validation failures, and fallback behavior. Ask the owning team to operate the test without developer intervention. If it cannot explain a failure or safely replay work, improve the integration contract before expanding the user population.
+
+## Make integration behavior reproducible
+
+For a request that needs investigation, support staff should know the relevant versions, retrieval identifiers, validation outcome, and timing without seeing unnecessary raw content. Provide a protected diagnostic path that can identify the request and reproduce its configuration. If exact reproduction is impossible because the provider changes a model behind a stable name, record that limitation and retain evaluation cases that can detect meaningful drift.
+
+Separate user-facing errors from internal diagnostics. A user may need to know that a response could not be prepared and how to try again; an operator may need a timeout category or provider request identifier. Avoid returning raw provider messages that could expose internals or confuse users. Keep errors actionable and ensure logs do not contain credentials or sensitive context by default.
+
+Test integration changes as contract changes. When a model version, SDK, prompt, or retrieval index is updated, validate output shape, latency, cost, and representative task quality. Roll changes out to a small population where possible and compare outcomes. Maintain a path to restore the last known configuration, while checking that data and schema changes remain compatible with rollback.
+
+## Protect the task deadline and dependency budget
+
+Track dependencies and failure budgets together. If the model service consumes most of the task deadline, downstream validation and user review may have too little time. If retries increase request volume, provider throttling can worsen the original outage. Set a retry budget, apply backoff, and stop retrying when the result cannot arrive in time to help the user. Make queued work visible and prevent repeated submissions from creating duplicate jobs.
+
+Review adapter and SDK changes for security and data behavior as well as type compatibility. Confirm where request content is sent, what the provider retains, how telemetry is configured, and whether a new default enables logging. Keep those settings explicit in application configuration so an upgrade does not silently change the data boundary. Include these checks in the dependency update review.
+
+Test the integration from the user’s environment as well as from a developer machine. Customer network policies, identity configuration, and browser restrictions can change behavior. Use the same approved route and credentials as the intended workflow, then confirm that monitoring and fallback still work when one dependency is unavailable.

@@ -1,21 +1,92 @@
 ---
 title: "Data Modeling"
-description: "Structuring data for analysis, reporting, and operational use"
+description: "Structure data for analysis, reporting, and operational use while preserving its meaning."
 track: "data-architecture"
 order: 4
 readingTime: 12
-relatedArticles:
-  - business/domain-modeling
-keywords:
-  - data modeling
-  - schemas
-  - data structures
+relatedArticles: [business/domain-modeling]
+keywords: [data modeling, schemas, data structures, analytics]
 lastUpdated: 2026-12-21
 draft: false
 ---
 
-Data modeling in an FDE context is about structuring information for the client's specific analytical and operational needs.
+Data modeling gives information a structure that supports a known use. In FDE work, the same customer concept may appear differently in a source application, an operational workflow, and an analytical report. A useful model preserves meaning across those contexts and makes important assumptions visible.
 
-## Placeholder
+## Model from use and meaning
 
-This article will be expanded with full content in Milestone 4.
+Start with the questions people need to answer and the actions systems need to support. Identify the entities, measures, time boundaries, and ownership involved. Ask what a row represents, whether a value is current or historical, and which source is authoritative. A field named `status` is not meaningful until the team defines the statuses and transitions it represents.
+
+Operational models often optimize for correct updates and clear ownership. Analytical models often make trends and comparisons easier. A reporting view may combine several operational entities and preserve a snapshot date. These shapes can coexist, provided their lineage and update rules are clear.
+
+## Choose keys and relationships carefully
+
+Stable identifiers allow records to be joined and traced across systems. Natural identifiers such as email addresses can change or be reused, so consider a durable internal key alongside source identifiers. Define cardinality and optionality: can an invoice exist without an order, and can one order have several invoices? Make these assumptions explicit.
+
+Represent time deliberately. A current address answers where a person lives now; a history answers where they lived at a previous date. Effective dates, event timestamps, and ingestion timestamps answer different questions. Preserve source time zones and clarify how late corrections affect reports.
+
+## Protect quality and privacy
+
+Define constraints for required fields, valid ranges, uniqueness, and referential integrity. Decide whether invalid data is rejected, quarantined, or accepted with a quality flag. Track lineage so consumers can find the source and transformation behind a result. Use representative records to verify that the model supports both expected cases and known exceptions.
+
+Access is part of the model. Classify sensitive fields, restrict them to authorized roles, and avoid duplicating personal data without a need. Retention, deletion, and audit requirements may affect storage choices. Ask the data owner to confirm these requirements before implementation.
+
+<MermaidDiagram alt="A data model connects entities using stable identifiers, explicit relationships, and time-aware attributes." caption="Model relationships and time semantics explicitly for each consumer.">
+flowchart LR
+  ACCOUNT --> ORDER
+  ORDER --> LINE_ITEM
+  PRODUCT --> LINE_ITEM
+</MermaidDiagram>
+
+<Callout type="example">A monthly active customer metric needs a definition of customer identity, qualifying activity, calendar period, time zone, and treatment of test accounts. Publishing the definition beside the metric prevents teams from comparing incompatible numbers.</Callout>
+
+<KeyTakeaways><ul><li>Design structure around concrete questions and operations.</li><li>Define identifiers, relationships, and time semantics explicitly.</li><li>Include quality, lineage, access, and retention in the model.</li></ul></KeyTakeaways>
+
+## Select a shape for each workload
+
+For transactional work, model the facts needed to perform a valid change and preserve ownership. A customer request may refer to one account, several affected sites, and a responsible team. Keep relationships explicit so updates do not require guessing from display names. Use constraints to prevent invalid states where the database can enforce them, and put complex decisions behind operations that can explain why a change was rejected.
+
+For analytical work, clarify the grain before adding measures. A row might represent an order line, a daily account snapshot, or a single customer interaction. Measures such as count, revenue, and elapsed time mean different things at each grain. Joining tables with mismatched grain can multiply totals without causing an error. Write the grain in the model documentation and verify totals against a known source report.
+
+Sometimes a dimension changes over time. If a site moves regions, a historical report may need the region at the time of service rather than the current region. Decide whether the model should preserve prior versions, record effective dates, or derive history from events. Make the choice explicit and test a before-and-after example. The right strategy depends on audit and analytical needs, not a universal preference for one modeling style.
+
+## Make data quality actionable
+
+Quality checks should have an owner and a response. A uniqueness check can indicate duplicate source records or an incorrect key. A freshness check can reveal a missed export or a scheduler failure. A range check can identify a new legitimate value as well as corrupt input. When a check fails, provide enough context to investigate without dumping sensitive data into logs or alerts.
+
+Classify errors by whether they block a workflow, reduce confidence, or require later cleanup. Blocking all processing for one malformed record may be safer for a financial ledger but too disruptive for a noncritical analytics feed. Skipping every error may silently exclude a key customer. State the policy for each dataset and make partial completeness visible to downstream users.
+
+Reconciliation compares independent views of the same facts. Compare totals, record counts, or key subsets against a trusted system for a defined time range. Investigate differences rather than automatically forcing values to match. Sources can have legitimate timing differences or different definitions. A useful reconciliation report identifies the population, period, method, tolerance, and unresolved records.
+
+## Handle identity and privacy deliberately
+
+Identity resolution is often a business decision disguised as a technical join. Two records with the same email may belong to different people over time; one organization may have several legal accounts. Document which identifiers are stable, scoped, and authoritative. If records are matched probabilistically, preserve match evidence and confidence, and give a reviewer a way to correct a consequential merge.
+
+Data minimization starts with the consumer’s task. Do not copy every source field into a new store “for flexibility.” Identify required fields, purpose, access roles, retention period, and deletion behavior. Derived fields can still reveal sensitive information. Review exports, logs, analytics tools, and backups as part of the data flow, not just the primary database.
+
+## Review exercise
+
+Take a report with a total that users trust. State what one row represents and how the total is calculated. Draw the source entities and joins that create it. Change one relationship from one-to-many and inspect whether the total changes unexpectedly. Then model one historical correction and one deleted record. Ask a domain owner whether the report should reflect the original state, corrected state, or both.
+
+Use the exercise to write a small model contract: grain, key, source, update policy, time meaning, quality checks, permissions, and retention. Review it with a consumer and a data owner. A model is ready for implementation when its assumptions are visible and the people responsible can explain how a questionable record should be handled.
+
+## Make model changes safe to consume
+
+Treat schemas and definitions as interfaces. Communicate changes to downstream owners and provide a transition period when a field or meaning changes. Additive changes can still surprise consumers that reject unknown fields or assume a fixed set of values. Test representative consumers and monitor adoption before removing the old representation.
+
+Document deprecation with an owner, date, replacement, and evidence that active consumers have moved. If several teams use the same data, provide a way to discover usage before changing it. A change log can explain whether an alteration is structural, semantic, or both. Semantic changes deserve particular attention because the type may remain the same while the meaning shifts.
+
+Review models when customer workflows, policies, or source systems change. Ask a consumer to confirm that definitions still answer their questions and a data owner to confirm that lineage and access remain correct. Maintain a small set of known records and expected results as a regression check. This keeps the model aligned with work while allowing it to evolve without breaking trust.
+
+## Establish a practical model review
+
+Invite a consumer, source owner, and operator to review the model before a consequential release. Walk through a real task and ask each person what the model means for their responsibility. The consumer checks whether definitions answer the needed question; the source owner checks authority and lineage; the operator checks whether quality failures can be found and corrected.
+
+Repeat the review after significant policy or schema changes. Keep a small set of representative records and expected results as a regression check. If a definition changes, communicate whether historical values are restated or remain as originally calculated. These decisions prevent stakeholders from seeing a changed report and assuming the pipeline silently lost data.
+
+Choose an explicit owner for shared definitions such as customer, active account, or completed order. When departments use different definitions, publish both and explain which view supports which decision. Do not force a single definition merely to make a dashboard simpler. A governed distinction is more trustworthy than a hidden transformation that surprises one group.
+
+Review sample records with the people who create them. They can explain missing values, corrections, and local conventions that are invisible in a schema. Capture these meanings in documentation and tests. When the operational process changes, update the model and consumer guidance together so the data remains interpretable.
+
+If consumers derive different meanings from the same field, do not silently rename or overwrite it. Publish the accepted definition and provide a migration path for alternate views. Semantic clarity lets teams compare results honestly and makes data contracts more stable than relying on familiar field names alone.
+
+If a model supports regulated or contractual reporting, preserve the definition and version used for each published result. Consumers may need to explain why a value changed after a source correction. Historical reproducibility should be balanced with retention and privacy requirements and reviewed with the responsible owner.

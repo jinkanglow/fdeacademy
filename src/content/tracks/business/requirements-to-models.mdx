@@ -1,0 +1,89 @@
+---
+title: "Requirements to Models"
+description: "Turn ambiguous requests into observable behaviors, rules, and testable specifications."
+track: "business"
+order: 3
+readingTime: 10
+relatedArticles: [data-architecture/data-modeling]
+keywords: [requirements, specifications, acceptance criteria]
+lastUpdated: 2026-12-21
+draft: false
+---
+
+A request is not yet a requirement. “Make onboarding faster” expresses a desired outcome, but it does not say which people are affected, what counts as onboarding, or how the team will know the change worked. FDEs turn requests into models that engineers can build and customers can verify.
+
+## Start from an outcome
+
+Identify the user, the task, and the observable result. Ask what happens today, what should change, and what must remain true. “A reviewer can find the latest verified document without leaving the case” is more useful than “add document search” because it describes a person, a context, and a result.
+
+Break the outcome into scenarios. Include the ordinary path, missing information, stale data, permission failures, and recovery. For each scenario, name the trigger, relevant data, decision, and resulting state. These are the building blocks of a domain model and later become acceptance checks.
+
+## Separate rules from interface choices
+
+Customers may propose a screen because it is the most visible part of a problem. Capture the policy independently: who can approve, what evidence is required, and whether a change can be reversed. Then choose an interface that supports the policy. This distinction lets the team change the UI without accidentally changing the business rule.
+
+Write requirements so they can be challenged. Avoid “fast,” “easy,” and “intelligent” unless the group defines a measurable threshold. A useful requirement might say that a case search returns permitted records within two seconds for a specified dataset. Add examples that make edge cases clear, and confirm them with the people who own the process.
+
+<Callout type="warning">Do not turn every sentence from a workshop into a feature. Several requests may be workarounds for one underlying constraint, and the simplest useful model may remove the need for some of them.</Callout>
+
+## Validate with a thin model
+
+Use a table, sketch, or clickable prototype to make assumptions visible before committing to a large implementation. Show the proposed states and transitions. Ask a stakeholder to walk through a real case and point to what the model gets wrong. Update the specification when the example exposes a missing state or rule.
+
+Requirements evolve as the team learns. Keep a trace from desired outcome to scenario, rule, and acceptance evidence. This helps engineers explain why a feature exists and helps stakeholders decide which change to defer when time is limited.
+
+<MermaidDiagram alt="A business request is refined into an outcome, scenarios, rules, and acceptance evidence." caption="Trace each requirement back to an outcome and forward to evidence.">
+flowchart TD
+  A[Request] --> B[Outcome]
+  B --> C[Scenarios]
+  C --> D[Rules]
+  D --> E[Acceptance evidence]
+</MermaidDiagram>
+
+<KeyTakeaways><ul><li>Describe outcomes in terms of actors, tasks, and observable results.</li><li>Model scenarios and business rules separately from screen designs.</li><li>Validate the smallest useful model against real cases and edge conditions.</li></ul></KeyTakeaways>
+
+## Move from an outcome to a testable statement
+
+Write the desired outcome in terms of a person and a change in work. “Reviewers can identify a blocked order without opening three systems” gives the team a direction, but still needs boundaries. Which reviewers? Which orders? What does “blocked” mean? How current must the information be? What should happen when a source cannot respond? These questions convert an attractive statement into a specification that can guide implementation and evaluation.
+
+Separate user goals from system behavior. A user goal explains what someone needs to accomplish. System behavior states how software responds under defined conditions. Acceptance evidence describes how the team can observe that behavior. For example, the goal may be to find eligible cases quickly. Behavior may specify that a queue contains only cases the reviewer is authorized to see and displays the latest verified status. Evidence may include a set of role-based test cases and measured time to identify a case.
+
+Prefer examples over adjectives. “Easy to use” is difficult to test. A concrete example can state that a new reviewer completes a defined task without leaving the queue and can identify why a case is blocked. “Fast” needs a threshold, workload, and measurement point. “Accurate” needs an agreed source of truth and tolerance. If a term cannot yet be defined, mark it as an assumption and assign someone to resolve it rather than pretending it is precise.
+
+## Model scenarios and decision rules
+
+For each important user goal, write a scenario with a trigger, context, action, and outcome. Include at least one ordinary path and the failures likely to change the design. A submission may succeed, be rejected for missing evidence, or wait because a downstream service is unavailable. These outcomes can require different messages, audit records, permissions, and recovery paths.
+
+Rules should be explicit enough to test. State the condition, the decision, and any exception authority. A rule such as “a case requires review” is incomplete until the team agrees which cases, who reviews them, and what completes the review. If policy differs by region or customer tier, represent the variation and identify its owner. Avoid embedding policy only in code comments or user training.
+
+Use a decision table when several conditions interact. Columns can identify inputs, conditions, outcomes, and responsible roles. This format helps experts spot missing combinations and contradictory rules. Keep the table focused: an exhaustive matrix with every imaginable state can become harder to review than the system itself. Start with combinations that affect eligibility, money, safety, compliance, or user rights.
+
+## Prioritize uncertainty and risk
+
+Not all unanswered questions deserve equal attention. Rank assumptions by how likely they are to be wrong and how costly a wrong answer would be. A low-impact label can wait; an uncertain permission rule may block architecture and create a serious exposure. Validate high-risk assumptions before a team builds dependent work. Use a prototype, data sample, policy review, or technical spike chosen to produce evidence.
+
+Keep a trace from outcome to specification and test. A lightweight table can connect a customer goal to its scenarios, rules, implementation location, and verification evidence. This trace is especially useful when scope changes: the group can see which outcome a request supports and what existing behavior may be affected. Do not create administrative work for its own sake; the trace should answer real questions during delivery and review.
+
+## Review exercise
+
+Take a broad request such as “automate onboarding.” Identify the user groups, current start and finish points, and a measurable business outcome. Write three scenarios: the standard path, a missing-information case, and a dependency failure. For each, state the trigger, expected behavior, and evidence. Then write one business rule and identify its owner.
+
+Ask a domain expert to review the model using a recent case. Ask a system owner to identify integration or permission constraints. Compare what the proposed interface implies with what the rules require. Record unresolved assumptions and their owners. The exercise is complete when the group can explain what the first release will do, what it will defer, and how it will know the intended outcome occurred.
+
+## Manage change without losing intent
+
+New information is expected during customer delivery. Revisit a requirement when evidence changes, a policy owner clarifies a rule, or a prototype reveals that users cannot complete the task. Keep a short decision history so the group can see what changed and why. Do not silently replace an acceptance condition in a ticket; that hides the effect on prior work and test results.
+
+When a new request arrives, connect it to an outcome and estimate its consequences. Does it serve the same user and workflow? Does it introduce a new permission boundary, data source, or recovery path? Which current work should move if the request is urgent? A written tradeoff lets stakeholders choose whether to adjust scope, time, or quality. “We’ll fit it in” is not a plan if the team cannot explain what will be displaced.
+
+Keep requirements at the right level for the decision. Early discovery may use a broad outcome and a sketch. Before implementation, specify behaviors and constraints. Before release, identify evidence in the real environment. Excessive detail too early creates false precision; too little detail near a risky change creates rework. Add detail as uncertainty falls and the cost of ambiguity rises.
+
+## Separate acceptance from implementation
+
+Acceptance criteria describe observable behavior and relevant constraints, not internal code structure without a reason. “The case is visible to an authorized reviewer after the source update is confirmed” says more than “write to table X.” The implementation team can choose a maintainable design while meeting the requirement. If a technical constraint is essential, record the reason and supporting evidence.
+
+Conversely, an implementation can pass unit tests while failing the user’s outcome. Include end-to-end checks for permissions, freshness, and failure messages when they affect the task. Ask a user or process owner to review the acceptance evidence. Tests should demonstrate what the customer needs, not only that code behaves as its author expected.
+
+When evidence reveals that an outcome cannot be measured directly, choose a useful proxy and state its limits. For example, reduced time in an interface may not mean the customer�s full process is faster if work moved to another team. Ask who owns the end-to-end result and review whether the proxy creates an incentive to avoid complex cases.
+
+Review the requirement after the first release with the people who perform the task. Confirm that the acceptance evidence still reflects the intended outcome and revise future criteria if the process changed. This keeps specifications connected to customer value rather than preserving assumptions only because they were written first.

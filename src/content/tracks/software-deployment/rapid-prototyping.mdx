@@ -1,0 +1,92 @@
+---
+title: "Rapid Prototyping"
+description: "Build the smallest working artifact that can answer an important customer question."
+track: "software-deployment"
+order: 2
+readingTime: 9
+relatedArticles: [business/requirements-to-models]
+keywords: [prototype, iteration, validation]
+lastUpdated: 2026-12-21
+draft: false
+---
+
+A prototype is an experiment with an artifact. Its purpose is to reduce uncertainty about a workflow, interface, integration, or technical constraint. It is not a promise that the same code will become the production system.
+
+## Name the question first
+
+Before building, write down the question and the evidence that would change a decision. If the uncertainty is whether reviewers understand a queue, a clickable sketch may be enough. If it is whether a customer API supports a needed query, a thin integration spike is more useful. Match fidelity to the risk.
+
+Set a timebox and choose representative users or data. Keep the scope narrow enough to finish and show the result. A demo with realistic failure cases can surface more than a polished screen built against invented data. Explain what is simulated, what is real, and what remains unknown.
+
+## Protect learning from prototype shortcuts
+
+Shortcuts are acceptable only when their boundary is visible. Use fake data when production data access is not approved. Avoid copying credentials into code or exposing sensitive records in screenshots. Do not connect an experiment to a live workflow without an owner and rollback path.
+
+After feedback, record what was learned and which assumptions remain. If the prototype informs production work, rewrite the implementation around production needs: permissions, validation, observability, tests, accessibility, deployment, and support. Reusing a useful idea does not require reusing unsafe scaffolding.
+
+<Callout type="example">To test whether an analyst can resolve duplicate customer records, build a small screen with a handful of synthetic cases and clear match evidence. Observe decisions before investing in a full data integration.</Callout>
+
+<MermaidDiagram alt="A prototype experiment starts with a question, produces evidence, and informs a decision." caption="Build an artifact only after naming the decision it should inform.">
+flowchart LR
+  A[Question] --> B[Prototype]
+  B --> C[Evidence]
+  C --> D[Decision]
+</MermaidDiagram>
+
+<KeyTakeaways><ul><li>Choose a prototype to answer one consequential question.</li><li>Use the least fidelity needed to produce credible evidence.</li><li>Label shortcuts and treat production hardening as deliberate work.</li></ul></KeyTakeaways>
+
+## Select a prototype shape
+
+Match the artifact to the uncertainty. A paper sketch can test navigation and terminology. A clickable mock can test task order and discoverability. A thin vertical slice can test whether an integration, identity flow, or deployment path works. A data analysis can reveal whether records contain the fields a workflow needs. Building a full application when only a policy question is open consumes time without producing better evidence.
+
+Write the hypothesis in a form that can be challenged. ‚ÄúReviewers can identify a missing document in under a minute using the proposed queue‚Äù is more useful than ‚Äúusers will like the interface.‚Äù Define who will try it, which cases they will see, and what result would support or weaken the hypothesis. If a prototype cannot produce evidence either way, revise the experiment before coding.
+
+Limit the scope to the riskiest question. Use representative paths and avoid polish that implies readiness. Label fake data, simulated integrations, and nonfunctional controls. If a technical spike needs real credentials, request the narrowest approved access and set an expiry. Keep the prototype isolated from production workflows unless an owner has approved the impact and rollback.
+
+## Run useful sessions with users
+
+Give participants a realistic task and let them attempt it without coaching. Observe where they pause, what they expect, and what they misunderstand. Ask them to think aloud when that does not change the task. Avoid asking ‚ÄúDo you like this?‚Äù because politeness and personal preference are weak evidence. Ask what they would do next, what information they need, and how they would recover from a mistake.
+
+Collect observations consistently. Note task completion, assistance required, errors, time, and participant role. A small session will not prove broad statistical success, but it can reveal terminology and workflow problems. Distinguish a usability issue from a policy question or a missing data dependency. Route each finding to someone able to resolve it and record the product decision.
+
+Include cases where the ideal path fails. A user may have no matching record, insufficient permission, or conflicting evidence. Observe whether the prototype explains the condition and provides a useful next step. A polished empty state can be more valuable than another animation on the happy path because it shows how the product behaves under real customer conditions.
+
+## Keep the experiment safe and disposable
+
+Use synthetic or approved test data. Avoid copying production records into a developer environment without authorization. Keep credentials out of source code and browser recordings. If a prototype touches a customer system, document the operation, data changed, owner, and cleanup. Prefer read-only access when the question does not require writes. Make a clear reset path before inviting participants.
+
+Prototype code often skips authentication, validation, monitoring, accessibility, and error handling. Keep it in a clearly labeled branch or environment and prevent accidental deployment. If the team decides to reuse part of it, evaluate that part independently. The fact that a prototype worked once is not evidence that its architecture, security, or failure behavior is fit for production.
+
+## Synthesize findings into a decision
+
+After a session, compare observations with the hypothesis. Identify which evidence supports the idea, which weakens it, and what remains unknown. Do not count compliments as success. A prototype may reveal that the concept is useful but the proposed workflow is wrong, or that the value depends on a source integration the customer cannot provide.
+
+Share a short summary with the question, participants, evidence, limitations, and recommendation. State whether to continue, change direction, run another experiment, or stop. Link follow-up work to the finding that motivates it. This lets stakeholders understand why the team is building or declining a feature and prevents an experiment from becoming an unexamined commitment.
+
+## Practice exercise
+
+Choose a recent feature idea and identify its largest uncertainty. Write a hypothesis, define a result that would support it, and choose the smallest artifact that can test it. Prepare two ordinary tasks and one failure case. Recruit a few representative users and observe without explaining the intended solution.
+
+Afterward, separate direct observations from your interpretation. Identify a decision and one remaining question. Document any data or access used and remove temporary artifacts. If you decide to build, write the production concerns the experiment deliberately did not address. This turns speed into disciplined learning rather than a source of hidden technical debt.
+
+## Decide when a prototype has answered its question
+
+Set a stopping rule before building. The team may stop when users consistently complete the task, when an integration proves infeasible, or when evidence shows that the workflow has little value. Without a stopping rule, prototypes can accumulate polish because no one knows what ìenough learningî means. A timebox should end with a decision and evidence, not only a demonstration.
+
+Choose a next step that matches the finding. A successful interaction test may justify a technical spike; a successful spike may justify a production design. A failed experiment may point to a different user need or a process change. Write down what evidence is still required before production, including security, accessibility, data handling, support, and deployment. Keep the distinction clear for anyone who sees the artifact later.
+
+Archive or remove prototypes that are no longer used. Revoke temporary credentials, delete test data according to policy, and mark repositories or deployments as experimental. If a prototype is kept as a reference, document its limitations and owner. This prevents an old demo from being mistaken for a supported product.
+
+## Protect participants and interpret findings fairly
+
+Tell participants what the experiment is testing and how notes or recordings will be used. Obtain approval for any recording and avoid unnecessary personal data. Make clear that the prototype, not the participant, is being evaluated. Users should be able to stop without explanation. This improves both ethics and the quality of feedback because people are less likely to perform what they think the team wants to see.
+
+Recruit participants with varied roles and levels of experience. A workflow that works for an administrator may not work for a frontline user with limited permissions. A small convenience sample can reveal issues but should not stand in for every group. State who was represented and who was not when you share findings.
+
+During synthesis, separate direct observations from interpretations. ìThree participants missed the status labelî is an observation; ìthe workflow is confusingî is an interpretation that needs further investigation. Link each proposed change to evidence and define how the next experiment will test it. This prevents teams from treating a single opinion as a universal requirement.
+
+Use a prototype review to decide what should be discarded as well as what should be carried forward. Retain findings, validated workflow details, and useful examples; do not preserve unsafe shortcuts merely because they are already implemented. A clean production design can incorporate the learning without inheriting the prototypeís structure.
+
+Share prototype findings with people who were not in the test session. Include the question, evidence, limitations, and decision so results are not retold as a promise. Keep screenshots and recordings only when approved and useful, and store them under the customerís retention rules.
+
+Close the experiment with an explicit decision owner. Share the result with stakeholders who funded or depend on the work and ask them to confirm the next step. Archive the evidence and remove temporary access. A clear close prevents an unfinished prototype from continuing as an informal product without support.
