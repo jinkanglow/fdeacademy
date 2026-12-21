@@ -1,15 +1,12 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FDE Academy</title>
-  </head>
-  <body>
-    <h1>FDE Academy</h1>
-  </body>
-</html>
+<BaseLayout title="Home">
+  <div class="mx-auto max-w-[1200px] px-4 py-16">
+    <h1 class="text-[var(--text-3xl)] font-bold mb-4">FDE Academy</h1>
+    <p class="text-[var(--text-lg)] text-[var(--color-primary-700)]">
+      Learn what Forward Deployed Engineers do and how they think.
+    </p>
+  </div>
+</BaseLayout>

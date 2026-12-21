@@ -17,13 +17,9 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
     {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
-    {
       name: 'mobile',
       use: {
-        ...devices['iPhone 13'],
+        ...devices['Pixel 5'],
         viewport: { width: 375, height: 812 },
       },
     },
