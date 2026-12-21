@@ -7,11 +7,4 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   integrations: [mdx(), react(), sitemap()],
-  vite: {
-    css: {
-      postcss: {
-        plugins: [],
-      },
-    },
-  },
 });

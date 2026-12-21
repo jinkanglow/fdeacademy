@@ -48,6 +48,8 @@
       class="md:hidden p-2"
       aria-label="Open menu"
       id="mobile-menu-button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="4" x2="20" y1="12" y2="12"></line>
@@ -56,4 +58,49 @@
       </svg>
     </button>
   </div>
+
+  <div
+    id="mobile-menu"
+    class="fixed inset-0 top-16 z-40 bg-white md:hidden"
+    style="display: none;"
+    aria-hidden="true"
+  >
+    <nav aria-label="Mobile navigation" class="flex flex-col gap-4 p-6">
+      <a href="/glossary" class="text-lg font-medium text-gray-800 hover:text-blue-600">Glossary</a>
+      <a href="/about" class="text-lg font-medium text-gray-800 hover:text-blue-600">About</a>
+      <a href="/search" class="text-lg font-medium text-gray-800 hover:text-blue-600">Search</a>
+    </nav>
+  </div>
 </header>
+
+<script is:inline>
+  const btn = document.getElementById('mobile-menu-button');
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    function open() {
+      menu.style.display = '';
+      menu.setAttribute('aria-hidden', 'false');
+      btn.setAttribute('aria-expanded', 'true');
+      btn.setAttribute('aria-label', 'Close menu');
+    }
+    function close() {
+      menu.style.display = 'none';
+      menu.setAttribute('aria-hidden', 'true');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open menu');
+    }
+    btn.addEventListener('click', () => {
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      isOpen ? close() : open();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        close();
+        btn.focus();
+      }
+    });
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', close);
+    });
+  }
+</script>
