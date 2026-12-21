@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  track: string;
+  currentSlug: string;
+}
+
+const { track, currentSlug } = Astro.props;
+
+const allArticles = await getCollection('tracks');
+const trackArticles = allArticles
+  .filter((a) => a.data.track === track)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const trackMetas = await getCollection('trackMeta');
+const meta = trackMetas.find((m) => m.id === track);
+const trackTitle = meta?.data.title ?? track;
+---
+
+<nav aria-label="Track articles" class="w-60 sticky top-20 hidden lg:block shrink-0">
+  <a href={`/tracks/${track}`} class="font-semibold text-sm block mb-3 hover:underline">
+    {trackTitle}
+  </a>
+  <ul class="space-y-1 text-sm">
+    {trackArticles.map((article) => {
+      const slug = article.slug.split('/')[1];
+      const isCurrent = slug === currentSlug;
+      return (
+        <li>
+          <a
+            href={`/tracks/${track}/${slug}`}
+            class:list={[
+              'block px-3 py-1.5 rounded',
+              isCurrent
+                ? 'border-l-2 border-blue-600 bg-blue-50 font-medium text-blue-800'
+                : 'text-gray-600 hover:bg-gray-100',
+            ]}
+            aria-current={isCurrent ? 'page' : undefined}
+          >
+            {article.data.title}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>

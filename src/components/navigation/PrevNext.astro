@@ -1,0 +1,29 @@
+---
+interface NavItem {
+  title: string;
+  slug: string;
+  track: string;
+}
+
+interface Props {
+  prev?: NavItem;
+  next?: NavItem;
+}
+
+const { prev, next } = Astro.props;
+---
+
+<nav aria-label="Previous and next articles" class="flex flex-col sm:flex-row gap-4 mt-12 pt-8 border-t border-gray-200">
+  {prev ? (
+    <a href={`/tracks/${prev.track}/${prev.slug}`} class="flex-1 group p-4 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition">
+      <span class="text-sm text-gray-500">← Previous</span>
+      <span class="block font-medium mt-1 group-hover:text-blue-700">{prev.title}</span>
+    </a>
+  ) : <div class="flex-1" />}
+  {next ? (
+    <a href={`/tracks/${next.track}/${next.slug}`} class="flex-1 group p-4 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition text-right">
+      <span class="text-sm text-gray-500">Next →</span>
+      <span class="block font-medium mt-1 group-hover:text-blue-700">{next.title}</span>
+    </a>
+  ) : <div class="flex-1" />}
+</nav>

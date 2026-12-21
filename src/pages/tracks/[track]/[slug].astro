@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 
 export async function getStaticPaths() {
   const articles = await getCollection('tracks');
@@ -14,24 +14,9 @@ export async function getStaticPaths() {
 }
 
 const { article } = Astro.props;
-const { Content } = await article.render();
+const { Content, headings } = await article.render();
 ---
 
-<BaseLayout title={article.data.title} description={article.data.description}>
-  <article class="max-w-3xl mx-auto px-4 py-8">
-    <header class="mb-8">
-      <p class="text-sm text-gray-500 mb-2">
-        <a href={`/tracks/${article.data.track}`} class="hover:underline capitalize">
-          {article.data.track.replace(/-/g, ' ')}
-        </a>
-        · {article.data.readingTime} min read
-      </p>
-      <h1 class="text-3xl font-bold">{article.data.title}</h1>
-      <p class="text-lg text-gray-600 mt-2">{article.data.description}</p>
-    </header>
-
-    <div class="prose prose-lg max-w-none">
-      <Content />
-    </div>
-  </article>
-</BaseLayout>
+<ArticleLayout article={article} headings={headings}>
+  <Content />
+</ArticleLayout>

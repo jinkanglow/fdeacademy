@@ -1,0 +1,23 @@
+---
+interface Props {
+  track: string;
+  trackTitle: string;
+  articleTitle?: string;
+}
+
+const { track, trackTitle, articleTitle } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="text-sm text-gray-500 mb-4">
+  <ol class="flex items-center gap-1.5 flex-wrap">
+    <li><a href="/" class="hover:underline">FDE Academy</a></li>
+    <li class="before:content-['/'] before:mx-1.5">
+      <a href={`/tracks/${track}`} class="hover:underline">{trackTitle}</a>
+    </li>
+    {articleTitle && (
+      <li class="before:content-['/'] before:mx-1.5">
+        <span aria-current="page">{articleTitle}</span>
+      </li>
+    )}
+  </ol>
+</nav>
