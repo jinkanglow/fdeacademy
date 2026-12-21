@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const glossaryEntries = await getCollection('glossary');
+const sorted = glossaryEntries.sort((a, b) => a.data.term.localeCompare(b.data.term));
+---
+
+<BaseLayout title="Glossary" description="Key terms and definitions for Forward Deployed Engineers.">
+  <div class="max-w-3xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold mb-6">Glossary</h1>
+    <dl class="space-y-6">
+      {sorted.map((entry) => (
+        <div id={entry.id}>
+          <dt class="text-lg font-semibold">{entry.data.term}</dt>
+          <dd class="text-gray-600 mt-1">{entry.data.definition}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</BaseLayout>

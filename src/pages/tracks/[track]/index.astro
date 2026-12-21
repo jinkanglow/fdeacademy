@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const trackMetas = await getCollection('trackMeta');
+  return trackMetas.map((meta) => ({
+    params: { track: meta.id },
+    props: { meta },
+  }));
+}
+
+const { meta } = Astro.props;
+const allArticles = await getCollection('tracks');
+const trackArticles = allArticles
+  .filter((a) => a.data.track === meta.id)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title={meta.data.title} description={meta.data.description}>
+  <div class="max-w-3xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold mb-4">{meta.data.icon} {meta.data.title}</h1>
+    <p class="text-lg text-gray-600 mb-6">{meta.data.description}</p>
+
+    <section class="mb-8">
+      <h2 class="text-xl font-semibold mb-3">What You'll Learn</h2>
+      <ul class="list-disc pl-6 space-y-1">
+        {meta.data.whatYouLearn.map((item: string) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold mb-3">Articles</h2>
+      <ol class="space-y-3">
+        {trackArticles.map((article) => (
+          <li>
+            <a
+              href={`/tracks/${meta.id}/${article.slug.split('/')[1]}`}
+              class="text-blue-700 hover:underline font-medium"
+            >
+              {article.data.title}
+            </a>
+            <p class="text-sm text-gray-500">{article.data.description} · {article.data.readingTime} min read</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</BaseLayout>
