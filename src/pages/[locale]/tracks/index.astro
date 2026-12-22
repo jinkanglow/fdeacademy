@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { locales, localize, type Locale } from '../../../data/curriculum';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const tracks = (await getCollection('trackMeta')).sort((a, b) => a.data.order - b.data.order);
+const articles = await getCollection('tracks', ({ data }) => !data.draft && (data.locale ?? 'en') === locale);
+const enArticles = await getCollection('tracks', ({ data }) => !data.draft && (data.locale ?? 'en') === 'en');
+
+const zhTrackTitles: Record<string, { title: string; description: string }> = {
+  business: { title: '业务理解', description: '理解客户行业、发现需求、建模业务流程、量化价值。' },
+  'data-architecture': { title: '数据架构', description: '数据建模、管道设计、集成模式和系统架构。' },
+  'software-deployment': { title: '软件部署', description: '快速原型、部署策略、生产就绪和线上调试。' },
+  'ai-engineering': { title: 'AI 工程', description: '模型集成、提示工程、评估与信任、企业 AI 应用。' },
+  'enterprise-delivery': { title: '企业交付', description: '客户参与、范围管理、交付成果和部署后运维。' },
+};
+---
+
+<BaseLayout locale={locale} title={localize(locale, 'Learning Tracks', '学习赛道')} description={localize(locale, 'Explore the five FDE Academy learning tracks.', '探索 FDE Academy 的五个学习赛道。')} path="tracks">
+  <main class="mx-auto max-w-5xl px-4 py-12">
+    <h1 class="text-3xl font-bold text-[var(--color-primary-900)]">{localize(locale, 'Learning tracks', '学习赛道')}</h1>
+    <p class="mt-3 max-w-2xl text-[var(--color-primary-700)]">{localize(locale, 'Choose a discipline to see what you\'ll learn and follow its articles in order.', '选择一个领域，按顺序阅读其中的文章。')}</p>
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+      {tracks.map((track) => {
+        const localeArticles = articles.filter((a) => a.data.track === track.id);
+        const fallbackArticles = enArticles.filter((a) => a.data.track === track.id);
+        const count = localeArticles.length || fallbackArticles.length;
+        const zh = zhTrackTitles[track.id];
+        const title = locale === 'zh' && zh ? zh.title : track.data.title;
+        const desc = locale === 'zh' && zh ? zh.description : track.data.description;
+        const href = `/${locale}/tracks/${track.id}`;
+        return (
+          <a href={href} class="rounded-xl border border-[var(--color-gray-200)] p-6 hover:shadow-md">
+            <h2 class="text-xl font-semibold text-[var(--color-primary-900)]">{track.data.icon} {title}</h2>
+            <p class="mt-2 text-[var(--color-primary-700)]">{desc}</p>
+            <p class="mt-4 text-sm text-[var(--color-gray-500)]">{count} {count === 1 ? (locale === 'zh' ? '篇文章' : 'article') : (locale === 'zh' ? '篇文章' : 'articles')}</p>
+            {localeArticles.length === 0 && locale === 'zh' && <p class="mt-1 text-xs text-[var(--color-gray-400)]">暂为英文内容</p>}
+          </a>
+        );
+      })}
+    </div>
+  </main>
+</BaseLayout>

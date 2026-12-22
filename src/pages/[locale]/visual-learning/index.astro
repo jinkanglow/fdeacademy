@@ -7,7 +7,7 @@ import { locales, localize, type Locale } from '../../../data/curriculum';
 export function getStaticPaths(){ return locales.map(locale => ({ params: { locale } })); }
 const locale = Astro.params.locale as Locale;
 ---
-<BaseLayout title={localize(locale, 'Visual Learning', '可视化学习')} description={localize(locale, 'Interactive diagrams explaining FDE concepts — workflow lifecycle, enterprise architecture, and role comparison.', '通过交互式图解理解 FDE 核心概念——工作生命周期、企业架构和岗位对比。')}>
+<BaseLayout title={localize(locale, 'Visual Learning', '可视化学习')} description={localize(locale, 'Interactive diagrams explaining FDE concepts — workflow lifecycle, enterprise architecture, and role comparison.', '通过交互式图解理解 FDE 核心概念——工作生命周期、企业架构和岗位对比。')} locale={locale} path="visual-learning">
   <section class="visual-page">
     <h1>{localize(locale, 'Visual Learning Guide', '可视化学习指南')}</h1>
     <p class="lead">{localize(locale,

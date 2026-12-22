@@ -32,7 +32,7 @@ const zhTrackTitles: Record<string, string> = {
 const title = locale === 'zh' && zhTrackTitles[meta.id] ? zhTrackTitles[meta.id] : meta.data.title;
 ---
 
-<BaseLayout locale={locale} title={title} description={meta.data.description}>
+<BaseLayout locale={locale} title={title} description={meta.data.description} path={`tracks/${meta.id}`}>
   <div class="mx-auto max-w-4xl px-4 py-8">
     <header class="mb-10 mt-6">
       <p class="text-sm font-semibold uppercase tracking-wide text-[var(--color-accent-600)]">{localize(locale, 'Learning track', '学习赛道')}</p>
@@ -46,7 +46,7 @@ const title = locale === 'zh' && zhTrackTitles[meta.id] ? zhTrackTitles[meta.id]
         <ol class="space-y-3">
           {displayArticles.map((article) => {
             const slug = article.id.split('/').at(-1)!;
-            const href = isTranslated ? `/${locale}/tracks${meta.id}/${slug}` : `/tracks/${meta.id}/${slug}`;
+            const href = `/${locale}/tracks/${meta.id}/${slug}`;
             return (
               <li>
                 <a href={href} class="flex items-center gap-4 rounded-lg border border-[var(--color-gray-200)] bg-[var(--surface-raised)] p-5 transition-colors hover:border-[var(--color-accent-600)]">

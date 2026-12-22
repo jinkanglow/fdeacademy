@@ -10,15 +10,11 @@ import MermaidDiagram from '../../../../components/diagrams/MermaidDiagram.astro
 import { locales, localize, type Locale } from '../../../../data/curriculum';
 
 export async function getStaticPaths() {
-  const articles = await getCollection('tracks', ({ data }) => !data.draft && data.locale === 'zh');
-  return articles.flatMap((article) =>
-    locales
-      .filter((l) => l === article.data.locale)
-      .map((locale) => ({
-        params: { locale, track: article.data.track, slug: article.id.split('/').at(-1)! },
-        props: { article },
-      }))
-  );
+  const articles = await getCollection('tracks', ({ data }) => !data.draft);
+  return articles.map((article) => ({
+    params: { locale: article.data.locale ?? 'en', track: article.data.track, slug: article.id.split('/').at(-1)! },
+    props: { article },
+  }));
 }
 
 const locale = Astro.params.locale as Locale;
@@ -32,12 +28,12 @@ const prev = idx > 0 ? trackArticles[idx - 1] : undefined;
 const next = idx < trackArticles.length - 1 ? trackArticles[idx + 1] : undefined;
 ---
 
-<BaseLayout locale={locale} title={article.data.title} description={article.data.description} type="article">
+<BaseLayout locale={locale} title={article.data.title} description={article.data.description} type="article" path={`tracks/${article.data.track}/${Astro.params.slug}`}>
   <div class="mx-auto max-w-4xl px-4 py-8">
     <nav class="breadcrumbs mb-6" aria-label={localize(locale, 'Breadcrumb', '面包屑导航')}>
       <a href={`/${locale}/tracks`}>{localize(locale, 'Tracks', '赛道')}</a>
       <span aria-hidden="true">/</span>
-      <a href={`/${locale}/tracks${article.data.track}/`}>{article.data.track}</a>
+      <a href={`/${locale}/tracks/${article.data.track}`}>{article.data.track}</a>
     </nav>
     <header class="mb-8">
       <p class="text-sm text-gray-500 mb-2">{article.data.readingTime} {localize(locale, 'min read', '分钟阅读')}</p>
@@ -49,10 +45,10 @@ const next = idx < trackArticles.length - 1 ? trackArticles[idx + 1] : undefined
     </article>
     <nav class="lesson-pagination" aria-label={localize(locale, 'Article navigation', '文章导航')}>
       <div>
-        {prev && <a href={`/${locale}/tracks${prev.data.track}/${prev.id.split('/').at(-1)}`}><small>{localize(locale, '← Previous', '← 上一篇')}</small><span>{prev.data.title}</span></a>}
+        {prev && <a href={`/${locale}/tracks/${prev.data.track}/${prev.id.split('/').at(-1)}`}><small>{localize(locale, '← Previous', '← 上一篇')}</small><span>{prev.data.title}</span></a>}
       </div>
       <div>
-        {next && <a href={`/${locale}/tracks${next.data.track}/${next.id.split('/').at(-1)}`}><small>{localize(locale, 'Next →', '下一篇 →')}</small><span>{next.data.title}</span></a>}
+        {next && <a href={`/${locale}/tracks/${next.data.track}/${next.id.split('/').at(-1)}`}><small>{localize(locale, 'Next →', '下一篇 →')}</small><span>{next.data.title}</span></a>}
       </div>
     </nav>
   </div>
