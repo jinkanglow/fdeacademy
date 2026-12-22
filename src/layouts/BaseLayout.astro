@@ -15,8 +15,12 @@ interface Props {
   wide?: boolean;
 }
 
-const { title, description = 'Learn what Forward Deployed Engineers do and how they think.', ogImage, type = 'website', lastUpdated, locale, wide } = Astro.props;
+const { title, description = 'Learn what Forward Deployed Engineers do and how they think.', ogImage, type = 'website', lastUpdated, locale, path: pagePath, wide } = Astro.props;
 const pageTitle = title === 'Home' ? 'FDE Academy' : title.includes('FDE Academy') ? title : `${title} | FDE Academy`;
+const otherLocale = locale === 'en' ? 'zh' : 'en';
+const hrefBase = (pagePath || '').replace(/^\/+|\/+$/g, '');
+const selfHref = locale ? new URL(hrefBase ? `/${locale}/${hrefBase}` : `/${locale}`, Astro.site ?? Astro.url).href : '';
+const altHref = locale ? new URL(hrefBase ? `/${otherLocale}/${hrefBase}` : `/${otherLocale}`, Astro.site ?? Astro.url).href : '';
 ---
 
 <!DOCTYPE html>
@@ -27,6 +31,8 @@ const pageTitle = title === 'Home' ? 'FDE Academy' : title.includes('FDE Academy
     <title>{pageTitle}</title>
     <SEOHead title={pageTitle} description={description} canonicalUrl={new URL(Astro.url.pathname, Astro.site ?? Astro.url).href} ogImage={ogImage} type={type} article={lastUpdated ? { lastUpdated } : undefined} />
     {locale && <meta data-pagefind-filter="locale[content]" content={locale} />}
+    {locale && <link rel="alternate" hreflang={locale} href={selfHref} />}
+    {locale && <link rel="alternate" hreflang={otherLocale} href={altHref} />}
   </head>
   <body class="min-h-screen flex flex-col">
     <a
@@ -35,7 +41,7 @@ const pageTitle = title === 'Home' ? 'FDE Academy' : title.includes('FDE Academy
     >
       Skip to content
     </a>
-    <div data-pagefind-ignore><Header /></div>
+    <div data-pagefind-ignore><Header locale={locale || 'en'} /></div>
     <main id="main-content" class:list={["flex-1", wide && "locale-content-wide"]} data-pagefind-body>
       <slot />
     </main>

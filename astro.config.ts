@@ -8,4 +8,15 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   integrations: [mdx(), react(), sitemap()],
+  redirects: {
+    '/': '/en',
+    '/about': '/en/about',
+    '/glossary': '/en/glossary',
+    '/search': '/en/search',
+    '/start': '/en/start',
+    '/learn': '/en/learn',
+    '/explore': '/en/explore',
+    '/workflow': '/en/workflow',
+    '/tracks': '/en/tracks',
+  },
 });

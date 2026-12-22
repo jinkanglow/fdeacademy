@@ -1,0 +1,59 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Callout from '../../../../components/content/Callout.astro';
+import KeyTakeaways from '../../../../components/content/KeyTakeaways.astro';
+import ComparisonTable from '../../../../components/content/ComparisonTable.astro';
+import Term from '../../../../components/content/Term.astro';
+import Diagram from '../../../../components/diagrams/Diagram.astro';
+import MermaidDiagram from '../../../../components/diagrams/MermaidDiagram.astro';
+import { locales, localize, type Locale } from '../../../../data/curriculum';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('tracks', ({ data }) => !data.draft && data.locale === 'zh');
+  return articles.flatMap((article) =>
+    locales
+      .filter((l) => l === article.data.locale)
+      .map((locale) => ({
+        params: { locale, track: article.data.track, slug: article.id.split('/').at(-1)! },
+        props: { article },
+      }))
+  );
+}
+
+const locale = Astro.params.locale as Locale;
+const { article } = Astro.props;
+const { Content } = await render(article);
+
+const allArticles = await getCollection('tracks', ({ data }) => !data.draft && (data.locale ?? 'en') === locale);
+const trackArticles = allArticles.filter((a) => a.data.track === article.data.track).sort((a, b) => a.data.order - b.data.order);
+const idx = trackArticles.findIndex((a) => a.id === article.id);
+const prev = idx > 0 ? trackArticles[idx - 1] : undefined;
+const next = idx < trackArticles.length - 1 ? trackArticles[idx + 1] : undefined;
+---
+
+<BaseLayout locale={locale} title={article.data.title} description={article.data.description} type="article">
+  <div class="mx-auto max-w-4xl px-4 py-8">
+    <nav class="breadcrumbs mb-6" aria-label={localize(locale, 'Breadcrumb', '面包屑导航')}>
+      <a href={`/${locale}/tracks`}>{localize(locale, 'Tracks', '赛道')}</a>
+      <span aria-hidden="true">/</span>
+      <a href={`/${locale}/tracks${article.data.track}/`}>{article.data.track}</a>
+    </nav>
+    <header class="mb-8">
+      <p class="text-sm text-gray-500 mb-2">{article.data.readingTime} {localize(locale, 'min read', '分钟阅读')}</p>
+      <h1 class="text-3xl font-bold">{article.data.title}</h1>
+      <p class="text-lg text-gray-600 mt-2">{article.data.description}</p>
+    </header>
+    <article class="article-prose">
+      <Content components={{ Callout, KeyTakeaways, ComparisonTable, Term, Diagram, MermaidDiagram }} />
+    </article>
+    <nav class="lesson-pagination" aria-label={localize(locale, 'Article navigation', '文章导航')}>
+      <div>
+        {prev && <a href={`/${locale}/tracks${prev.data.track}/${prev.id.split('/').at(-1)}`}><small>{localize(locale, '← Previous', '← 上一篇')}</small><span>{prev.data.title}</span></a>}
+      </div>
+      <div>
+        {next && <a href={`/${locale}/tracks${next.data.track}/${next.id.split('/').at(-1)}`}><small>{localize(locale, 'Next →', '下一篇 →')}</small><span>{next.data.title}</span></a>}
+      </div>
+    </nav>
+  </div>
+</BaseLayout>

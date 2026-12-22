@@ -1,45 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import ArticleCard from '../../../components/content/ArticleCard.astro';
-import Breadcrumbs from '../../../components/navigation/Breadcrumbs.astro';
-
 export async function getStaticPaths() {
-  const trackMetas = await getCollection('trackMeta');
-  return trackMetas.map((meta) => ({ params: { track: meta.id }, props: { meta } }));
+  const metas = await getCollection('trackMeta');
+  return metas.map((m) => ({ params: { track: m.id } }));
 }
-
-const { meta } = Astro.props;
-const trackArticles = (await getCollection('tracks', ({ data }) => !data.draft))
-  .filter((article) => article.data.track === meta.id)
-  .sort((a, b) => a.data.order - b.data.order);
-const allArticles = await getCollection('tracks', ({ data }) => !data.draft);
-const related = trackArticles.flatMap((article) => article.data.relatedArticles)
-  .filter((reference) => !reference.id.startsWith(`${meta.id}/`))
-  .map((reference) => allArticles.find((candidate) => candidate.id === reference.id))
-  .filter((candidate): candidate is typeof allArticles[number] => Boolean(candidate))
-  .filter((article, index, items) => items.findIndex((candidate) => candidate.id === article.id) === index);
+return Astro.redirect(`/en/tracks/${Astro.params.track}`);
 ---
-
-<BaseLayout title={meta.data.title} description={meta.data.description} ogImage={`/og/${meta.id}.svg`}>
-  <div class="mx-auto max-w-4xl px-4 py-8">
-    <Breadcrumbs track={meta.id} trackTitle={meta.data.title} />
-    <header class="mb-10 mt-6">
-      <p class="text-sm font-semibold uppercase tracking-wide text-[var(--color-accent-600)]">Learning track</p>
-      <h1 class="mt-2 text-3xl font-bold text-[var(--color-primary-900)]">{meta.data.icon} {meta.data.title}</h1>
-      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-[var(--color-primary-700)]">{meta.data.description}</p>
-    </header>
-    <section class="mb-10 rounded-xl bg-[var(--color-primary-50)] p-6" aria-labelledby="learn-heading">
-      <h2 id="learn-heading" class="text-xl font-semibold text-[var(--color-primary-900)]">What you’ll learn</h2>
-      <ul class="mt-4 list-disc space-y-2 pl-6 text-[var(--color-primary-700)]">{meta.data.whatYouLearn.map((item: string) => <li>{item}</li>)}</ul>
-    </section>
-    <section aria-labelledby="articles-heading">
-      <h2 id="articles-heading" class="mb-4 text-xl font-semibold text-[var(--color-primary-900)]">Articles in this track</h2>
-      {trackArticles.length ? <ol class="space-y-3">{trackArticles.map((article) => <ArticleCard title={article.data.title} description={article.data.description} slug={article.slug.split('/').at(-1)!} track={meta.id} readingTime={article.data.readingTime} order={article.data.order} />)}</ol> : <p class="text-[var(--color-primary-700)]">Articles for this track are coming soon.</p>}
-    </section>
-    {related.length > 0 && <section class="mt-12 border-t border-[var(--color-gray-200)] pt-8" aria-labelledby="related-heading">
-      <h2 id="related-heading" class="text-xl font-semibold text-[var(--color-primary-900)]">Explore related tracks</h2>
-      <ul class="mt-4 grid gap-3 sm:grid-cols-2">{related.map((article) => <li><a class="block rounded-lg border border-[var(--color-gray-200)] p-4 hover:border-[var(--color-accent-600)]" href={`/tracks/${article.data.track}/${article.slug.split('/').at(-1)}`}><span class="text-xs font-semibold uppercase text-[var(--color-gray-500)]">{article.data.track}</span><span class="mt-1 block font-medium text-[var(--color-accent-600)]">{article.data.title}</span></a></li>)}</ul>
-    </section>}
-  </div>
-</BaseLayout>

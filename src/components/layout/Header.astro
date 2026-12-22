@@ -1,81 +1,48 @@
+﻿---
+interface Props { locale?: string }
+const { locale = 'en' } = Astro.props;
+const other = locale === 'zh' ? 'en' : 'zh';
+const prefix = `/${locale}`;
+const labels = locale === 'zh'
+  ? { learn: '学习', tracks: '赛道', glossary: '术语', about: '关于', search: '搜索', searchDialog: '搜索 FDE Academy', close: '关闭', open: '打开菜单', closem: '关闭菜单', placeholder: '搜索文章和术语', esc: '按 Escape 关闭' }
+  : { learn: 'Learn', tracks: 'Tracks', glossary: 'Glossary', about: 'About', search: 'Search', searchDialog: 'Search FDE Academy', close: 'Close', open: 'Open menu', closem: 'Close menu', placeholder: 'Search articles and terms', esc: 'Press Escape to close.' };
 ---
----
-<header class="sticky top-0 z-50 h-16 border-b border-[var(--color-gray-200)] bg-white">
+<header class="sticky top-0 z-50 h-16 border-b border-[var(--color-gray-200)] bg-[var(--surface-raised)]">
   <div class="mx-auto flex h-full max-w-7xl items-center justify-between px-4">
-    <a href="/" class="text-xl font-bold text-[var(--color-primary-900)]">
-      FDE Academy
-    </a>
-
+    <a href={prefix} class="text-xl font-bold text-[var(--color-primary-900)]">FDE Academy</a>
     <nav aria-label="Main navigation" class="hidden items-center gap-6 md:flex">
-      <div class="relative group">
-        <a
-          href="/tracks"
-          type="button"
-          class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150"
-          aria-expanded="false"
-        >
-          Tracks
-        </a>
-      </div>
-      <a
-        href="/glossary"
-        class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150"
-      >
-        Glossary
+      <a href={`${prefix}/learn`} class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150">{labels.learn}</a>
+      <a href={`${prefix}/tracks`} class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150">{labels.tracks}</a>
+      <a href={`${prefix}/glossary`} class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150">{labels.glossary}</a>
+      <a href={`${prefix}/about`} class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150">{labels.about}</a>
+      <a href={`${prefix}/search`} class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150" aria-label={labels.search}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
       </a>
-      <a
-        href="/about"
-        class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150"
-      >
-        About
-      </a>
-      <a
-        href="/search"
-        class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150"
-        aria-label="Search"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.3-4.3"></path>
-        </svg>
-      </a>
+      <span class="text-[var(--color-gray-300)]" aria-hidden="true">|</span>
+      <a href={`/${other}/`} class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150" lang={other}>{other === 'en' ? 'English' : '中文'}</a>
     </nav>
-
-    <button
-      type="button"
-      class="md:hidden p-2"
-      aria-label="Open menu"
-      id="mobile-menu-button"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="4" x2="20" y1="12" y2="12"></line>
-        <line x1="4" x2="20" y1="6" y2="6"></line>
-        <line x1="4" x2="20" y1="18" y2="18"></line>
-      </svg>
+    <button type="button" class="md:hidden p-2" aria-label={labels.open} id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
     </button>
   </div>
-
-  <div
-    id="mobile-menu"
-    class="fixed inset-0 top-16 z-40 bg-white md:hidden"
-    style="display: none;"
-    aria-hidden="true"
-  >
+  <div id="mobile-menu" class="fixed inset-0 top-16 z-40 bg-[var(--surface-raised)] md:hidden" style="display: none;" aria-hidden="true">
     <nav aria-label="Mobile navigation" class="flex flex-col gap-4 p-6">
-      <a href="/tracks" class="text-lg font-medium text-gray-800 hover:text-blue-600">Tracks</a>
-      <a href="/glossary" class="text-lg font-medium text-gray-800 hover:text-blue-600">Glossary</a>
-      <a href="/about" class="text-lg font-medium text-gray-800 hover:text-blue-600">About</a>
-      <a href="/search" class="text-lg font-medium text-gray-800 hover:text-blue-600">Search</a>
+      <a href={`${prefix}/learn`} class="text-lg font-medium text-[var(--color-primary-900)] hover:text-[var(--color-accent-600)]">{labels.learn}</a>
+      <a href={`${prefix}/tracks`} class="text-lg font-medium text-[var(--color-primary-900)] hover:text-[var(--color-accent-600)]">{labels.tracks}</a>
+      <a href={`${prefix}/glossary`} class="text-lg font-medium text-[var(--color-primary-900)] hover:text-[var(--color-accent-600)]">{labels.glossary}</a>
+      <a href={`${prefix}/about`} class="text-lg font-medium text-[var(--color-primary-900)] hover:text-[var(--color-accent-600)]">{labels.about}</a>
+      <a href={`${prefix}/search`} class="text-lg font-medium text-[var(--color-primary-900)] hover:text-[var(--color-accent-600)]">{labels.search}</a>
+      <div class="flex gap-4 pt-2 border-t border-[var(--color-gray-200)]">
+        <a href={`/${other}/`} class="text-base font-medium text-[var(--color-primary-900)] hover:text-[var(--color-accent-600)]" lang={other}>{other === 'en' ? 'English' : '中文'}</a>
+      </div>
     </nav>
   </div>
 </header>
 <div id="search-overlay" class="fixed inset-0 z-[100] hidden items-start justify-center bg-slate-950/50 p-4 pt-[15vh]" aria-hidden="true">
-  <section role="dialog" aria-modal="true" aria-labelledby="search-dialog-title" class="w-full max-w-xl rounded-xl bg-white p-5 shadow-2xl">
-    <div class="flex items-center justify-between"><h2 id="search-dialog-title" class="text-lg font-semibold">Search FDE Academy</h2><button id="search-overlay-close" type="button" class="min-h-11 rounded px-3 py-2 focus-visible:outline-2" aria-label="Close search">Close</button></div>
-    <form class="mt-4 flex gap-2" action="/search"><label class="sr-only" for="overlay-search">Search terms</label><input id="overlay-search" name="q" type="search" class="min-w-0 flex-1 rounded border border-slate-300 px-3 py-2" placeholder="Search articles and terms" /><button class="rounded bg-blue-600 px-4 py-2 font-medium text-white">Search</button></form>
-    <p class="mt-3 text-sm text-slate-600">Press Escape to close.</p>
+  <section role="dialog" aria-modal="true" aria-labelledby="search-dialog-title" class="w-full max-w-xl rounded-xl border border-[var(--color-gray-200)] bg-[var(--surface-raised)] p-5 shadow-2xl">
+    <div class="flex items-center justify-between"><h2 id="search-dialog-title" class="text-lg font-semibold">{labels.searchDialog}</h2><button id="search-overlay-close" type="button" class="min-h-11 rounded px-3 py-2 focus-visible:outline-2" aria-label={labels.close}>{labels.close}</button></div>
+    <form class="mt-4 flex gap-2" action={`${prefix}/search`}><label class="sr-only" for="overlay-search">{labels.search}</label><input id="overlay-search" name="q" type="search" class="min-w-0 flex-1 rounded border border-[var(--color-gray-300)] bg-[var(--surface-input)] px-3 py-2 text-[var(--color-primary-900)] placeholder:text-[var(--color-gray-500)]" placeholder={labels.placeholder} /><button class="rounded bg-[var(--color-accent-600)] px-4 py-2 font-medium text-[var(--color-on-accent)]">{labels.search}</button></form>
+    <p class="mt-3 text-sm text-[var(--color-gray-500)]">{labels.esc}</p>
   </section>
 </div>
 
@@ -87,67 +54,39 @@
       menu.style.display = '';
       menu.setAttribute('aria-hidden', 'false');
       btn.setAttribute('aria-expanded', 'true');
-      btn.setAttribute('aria-label', 'Close menu');
     }
     function close() {
       menu.style.display = 'none';
       menu.setAttribute('aria-hidden', 'true');
       btn.setAttribute('aria-expanded', 'false');
-      btn.setAttribute('aria-label', 'Open menu');
     }
-    btn.addEventListener('click', () => {
-      const isOpen = btn.getAttribute('aria-expanded') === 'true';
-      if (isOpen) close();
-      else open();
+    btn.addEventListener('click', function() {
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+      if (isOpen) close(); else open();
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
-        close();
-        btn.focus();
-      }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { close(); btn.focus(); }
     });
-    menu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', close);
-    });
+    menu.querySelectorAll('a').forEach(function(link) { link.addEventListener('click', close); });
   }
 
-  const overlay = document.getElementById('search-overlay');
-  const searchInput = document.getElementById('overlay-search');
-  const closeSearch = document.getElementById('search-overlay-close');
-  function openSearch() {
-    overlay.classList.remove('hidden');
-    overlay.classList.add('flex');
-    overlay.setAttribute('aria-hidden', 'false');
-    searchInput.focus();
-  }
-  function closeSearchDialog() {
-    overlay.classList.add('hidden');
-    overlay.classList.remove('flex');
-    overlay.setAttribute('aria-hidden', 'true');
-  }
+  var overlay = document.getElementById('search-overlay');
+  var searchInput = document.getElementById('overlay-search');
+  var closeSearch = document.getElementById('search-overlay-close');
+  function openSearch() { overlay.classList.remove('hidden'); overlay.classList.add('flex'); overlay.setAttribute('aria-hidden', 'false'); searchInput.focus(); }
+  function closeSearchDialog() { overlay.classList.add('hidden'); overlay.classList.remove('flex'); overlay.setAttribute('aria-hidden', 'true'); }
   function trapSearchFocus(event) {
     if (event.key !== 'Tab') return;
-    const focusable = [...overlay.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')];
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
+    var focusable = Array.from(overlay.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])'));
+    var first = focusable[0]; var last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   }
-  document.addEventListener('keydown', (event) => {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault();
-      openSearch();
-    }
+  document.addEventListener('keydown', function(event) {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); openSearch(); }
     if (event.key === 'Escape') closeSearchDialog();
     if (!overlay.classList.contains('hidden')) trapSearchFocus(event);
   });
   closeSearch.addEventListener('click', closeSearchDialog);
-  overlay.addEventListener('click', (event) => {
-    if (event.target === overlay) closeSearchDialog();
-  });
+  overlay.addEventListener('click', function(event) { if (event.target === overlay) closeSearchDialog(); });
 </script>

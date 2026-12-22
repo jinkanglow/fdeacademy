@@ -1,8 +1,46 @@
----
+﻿---
 interface Props { caption?: string; alt: string }
 const { caption, alt } = Astro.props;
 ---
-<figure class="my-8">
-  <pre class="overflow-x-auto rounded-lg border border-[var(--color-gray-200)] bg-white p-4 text-sm" role="img" aria-label={alt}><code><slot /></code></pre>
+<figure class="mermaid-figure my-8">
+  <div class="mermaid-container overflow-x-auto rounded-lg border border-[var(--color-gray-200)] bg-[var(--surface-raised)] p-4" role="img" aria-label={alt}>
+    <pre class="mermaid"><slot /></pre>
+  </div>
   {caption && <figcaption class="mt-2 text-center text-sm text-[var(--color-gray-500)]">{caption}</figcaption>}
 </figure>
+
+<style>
+  .mermaid-error { color: #8a2c20; white-space: normal; }
+</style>
+
+<script>
+  async function renderMermaid() {
+    document.querySelectorAll('pre.mermaid').forEach((el) => {
+      el.textContent = el.textContent
+        ?.replace(/[—–]>/g, '-->')
+        .replace(/\n{2,}/g, '\n')
+        .trim() ?? '';
+    });
+    const mermaidUrl = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    const { default: mermaid } = await import(/* @vite-ignore */ mermaidUrl);
+    mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose' });
+    const diagrams = [...document.querySelectorAll<HTMLElement>('pre.mermaid')];
+    for (const diagram of diagrams) {
+      const source = diagram.textContent ?? '';
+      try {
+        await mermaid.parse(source);
+        await mermaid.run({ nodes: [diagram] });
+      } catch (error) {
+        console.error('Unable to render Mermaid diagram:', source, error);
+        diagram.classList.add('mermaid-error');
+        diagram.setAttribute('role', 'status');
+        diagram.textContent = 'This diagram could not be rendered. Please refer to the surrounding explanation.';
+      }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaid);
+  } else {
+    renderMermaid();
+  }
+</script>
