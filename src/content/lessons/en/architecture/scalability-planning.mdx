@@ -1,0 +1,81 @@
+---
+title: Scalability and Performance Architecture
+description: How to plan for scale in enterprise systems — horizontal vs vertical scaling, caching, database strategies, and when scale actually matters.
+section: architecture
+order: 6
+difficulty: advanced
+estimatedMinutes: 12
+related: [technology-selection, architecture-evaluation]
+status: reviewed
+---
+
+Scalability is the ability of a system to handle increased load without proportional degradation in performance. It is one of the most discussed and most over-engineered aspects of enterprise software. An FDE needs to understand scaling patterns well enough to design systems that meet real requirements — and to push back when premature optimization threatens delivery timelines.
+
+## When scale matters
+
+Before designing for scale, establish whether it is a real constraint. Many enterprise systems serve hundreds or thousands of users, not millions. A well-designed single-server application handles more load than most enterprise workflows generate.
+
+Scale matters when:
+
+- The data volume exceeds what a single database instance can query efficiently
+- The user base or request rate is growing predictably and will exceed current capacity
+- Latency requirements are strict enough that geographic distribution is necessary
+- Batch processing windows are shrinking as data volumes grow
+
+Scale does not matter when the system serves a fixed team of fifty analysts, processes a few thousand transactions per day, or runs batch jobs overnight with hours of slack.
+
+## Vertical vs horizontal scaling
+
+**Vertical scaling** means adding resources to a single machine — more CPU, memory, faster disks. It is simpler: no distributed coordination, no data partitioning, no network overhead between nodes. For many enterprise workloads, a large server is the right answer.
+
+**Horizontal scaling** means adding more machines. It handles growth beyond what a single machine can provide, but introduces complexity: load balancing, data consistency across nodes, network partitions, and deployment coordination.
+
+Start vertical. Move to horizontal when you hit the ceiling of what a single machine can do, or when high availability requires redundancy.
+
+## Caching strategies
+
+Caching reduces load by serving frequently accessed data from fast storage instead of recomputing or re-fetching it. The challenge is keeping cached data consistent with the source.
+
+**Application-level caching** (Redis, Memcached) stores computed results, session data, or frequently queried records. Use time-based expiration for data that can be slightly stale. Use explicit invalidation for data that must be current.
+
+**CDN caching** serves static assets and sometimes API responses from edge servers close to users. Effective for globally distributed users but requires careful cache-control headers.
+
+**Database query caching** lets the database engine reuse query plans and result sets. Useful but opaque — monitor hit rates to verify it helps.
+
+The hardest caching problem is invalidation. Stale data causes subtle bugs that are difficult to reproduce and diagnose. When in doubt, cache less aggressively and add caching only where measured performance requires it.
+
+## Database scaling
+
+Databases are usually the first bottleneck in a growing system:
+
+**Read replicas** distribute read queries across multiple copies of the database. Writes go to the primary; reads go to replicas. This works well when reads far outnumber writes, which is common in reporting and analytics workloads. The trade-off is replication lag — replicas may be seconds behind the primary.
+
+**Partitioning (sharding)** splits data across multiple databases by a partition key — customer ID, geographic region, date range. Each shard handles a subset of the data. Sharding provides near-linear write scaling but makes cross-shard queries expensive or impossible. Choose the partition key carefully: changing it later requires migrating all data.
+
+**Connection pooling** (PgBouncer, ProxySQL) reduces the overhead of establishing database connections. This is often the first optimization to try — it is simple, low-risk, and surprisingly effective.
+
+## Asynchronous processing
+
+Not every operation needs an immediate response. Moving work to background queues (RabbitMQ, SQS, Celery) keeps the user-facing system responsive while expensive operations complete asynchronously.
+
+Common candidates: report generation, email sending, data import/export, ML inference on large batches. The pattern is: accept the request, return an acknowledgment, process in the background, notify when complete.
+
+Design async systems with idempotency — if a message is processed twice, the result should be the same. Message delivery guarantees vary by broker, and "at least once" delivery means duplicates will happen.
+
+## Capacity planning
+
+Capacity planning translates business projections into infrastructure requirements. The process:
+
+1. Measure current resource utilization (CPU, memory, disk I/O, network, database connections)
+2. Identify the growth driver (users, transactions, data volume)
+3. Model how resource usage scales with the growth driver
+4. Project when current capacity will be exhausted
+5. Plan upgrades with lead time for procurement, testing, and deployment
+
+For cloud deployments, auto-scaling handles some of this automatically. But auto-scaling is not free — understand the cost implications of scaling policies before enabling them.
+
+## Performance budgets
+
+A performance budget sets concrete limits: page load under 2 seconds, API response under 200ms at p95, batch job completes within the nightly window. Budgets make performance a design constraint rather than an afterthought.
+
+Measure against budgets in CI/CD — a deployment that breaks the performance budget should be investigated before it reaches production, just like a failing test.

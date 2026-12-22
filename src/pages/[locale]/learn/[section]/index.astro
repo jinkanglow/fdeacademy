@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChapterSidebar from '../../../../components/layout/ChapterSidebar.astro';
+import { getCollection } from 'astro:content';
+import { locales, sections, localize, type Locale } from '../../../../data/curriculum';
+export function getStaticPaths(){ return locales.flatMap(locale=>sections.map(section=>({params:{locale,section:section.id}}))); }
+const locale = Astro.params.locale as Locale; const section = sections.find(s=>s.id===Astro.params.section)!;
+const lessons = (await getCollection('lessons')).filter(entry=>entry.data.section===section.id && entry.id.startsWith(`${locale}/`)).sort((a,b)=>a.data.order-b.data.order);
+---
+<BaseLayout locale={locale} title={locale==='en'?section.en:section.zh} description={localize(locale,'FDE Academy learning chapter.','FDE Academy 学习章节。')} path={`learn/${section.id}`} wide><div class="reading-layout"><ChapterSidebar locale={locale} activeSection={section.id}/><section class="reading-main"><p class="eyebrow">{localize(locale,'LEARNING CHAPTER','学习章节')}</p><h1>{locale==='en'?section.en:section.zh}</h1><p class="lead">{localize(locale,'Explore the concepts in this chapter in reading order.','按照阅读顺序了解本章概念。')}</p>{lessons.length ? <ol class="lesson-cards">{lessons.map((entry,i)=><li><a href={`/${locale}/learn/${section.id}/${entry.id.split('/').slice(2).join('/')}`}><span class="chapter-number">{String(i+1).padStart(2,'0')}</span><span><strong>{entry.data.title}</strong>{entry.data.status === 'demonstration' && <em class="demo-tag">{localize(locale,'Demo','示例')}</em>}<small>{entry.data.description}</small></span><span aria-hidden="true">→</span></a></li>)}</ol> : <div class="empty-state"><h2>{localize(locale,'This chapter is being prepared','本章正在准备中')}</h2><p>{localize(locale,'The chapter is part of the curriculum; editorial lessons will be published after review.','该章节已列入学习目录，内容将在审校后发布。')}</p></div>}<p class="back-link"><a href={`/${locale}/learn`}>{localize(locale,'← All chapters','← 全部章节')}</a></p></section></div></BaseLayout>

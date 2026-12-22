@@ -1,0 +1,61 @@
+---
+title: Technology Selection
+description: Frameworks for evaluating technologies, build-vs-buy decisions, and managing technical risk in customer environments.
+section: architecture
+order: 2
+difficulty: intermediate
+estimatedMinutes: 10
+related: [solution-design, architecture-evaluation]
+status: reviewed
+---
+
+Technology selection is one of the highest-leverage decisions an FDE makes. The right choice accelerates delivery and reduces long-term cost. The wrong choice creates technical debt that the customer inherits after you leave.
+
+## Evaluation framework
+
+Evaluate technologies across five dimensions:
+
+**Fitness for purpose.** Does the technology solve the specific problem at hand? A technology that is excellent in general may be wrong for the customer's data volumes, latency requirements, or integration constraints.
+
+**Operational maturity.** Can the customer's team operate this technology after the engagement ends? A cutting-edge tool that requires specialized expertise is a liability if the customer cannot maintain it.
+
+**Ecosystem and support.** Is the technology well-documented? Does it have an active community? Is commercial support available? Technologies with thin ecosystems create isolation risk.
+
+**Total cost of ownership.** Include licensing, infrastructure, training, maintenance, and opportunity cost. A free open-source tool with high operational overhead may cost more than a managed service.
+
+**Strategic alignment.** Does the technology align with the customer's existing technology strategy? Introducing a new language, framework, or platform creates friction. The best solution within the existing stack usually wins over the technically optimal solution that requires new capabilities.
+
+## Build vs. buy
+
+The build-vs-buy decision is a spectrum, not a binary:
+
+- **Buy (SaaS/managed service)** — Fastest to deploy, least customization, ongoing subscription cost, vendor dependency
+- **Configure (low-code/platform)** — Moderate speed, moderate customization, platform constraints
+- **Integrate (open-source + custom code)** — Moderate speed, high customization, operational responsibility
+- **Build (custom development)** — Slowest to deploy, maximum control, highest development and maintenance cost
+
+Choose the option furthest toward "buy" that still meets the requirements. Custom development should be reserved for the parts of the solution that are truly unique to the customer's problem.
+
+## Technical risk assessment
+
+Every technology choice carries risk. Assess:
+
+- **Adoption risk** — Will the team successfully learn and use this technology?
+- **Scaling risk** — Will it handle projected growth in data, users, or transactions?
+- **Integration risk** — Will it connect reliably with existing systems?
+- **Vendor risk** — What happens if the vendor changes pricing, discontinues the product, or is acquired?
+- **Security risk** — Does it meet the customer's security and compliance requirements?
+
+Document risks and mitigations. For high-risk choices, define a fallback plan.
+
+## Decision documentation
+
+Technology selection decisions should be documented as Architecture Decision Records (ADRs):
+
+- **Context** — What problem are we solving?
+- **Decision** — What did we choose?
+- **Rationale** — Why this option over alternatives?
+- **Consequences** — What are the trade-offs and implications?
+- **Status** — Proposed, accepted, deprecated, or superseded
+
+ADRs create institutional memory. When someone asks "why did we use X?" six months later, the answer is documented.

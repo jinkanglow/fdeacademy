@@ -1,0 +1,78 @@
+---
+title: Stakeholder Mapping
+description: Techniques for identifying, categorizing, and engaging the people who shape an FDE engagement's success.
+section: workflow
+order: 2
+difficulty: beginner
+estimatedMinutes: 12
+related: [discovery-process, requirements-to-solution]
+status: reviewed
+---
+
+Every FDE engagement involves multiple stakeholders with different needs, different power, and different definitions of success. Mapping these stakeholders early prevents surprises later — the kind where a senior director blocks your deployment because nobody thought to include them in the conversation.
+
+## The stakeholder grid
+
+Classify each stakeholder on two axes: **influence** (their power to approve, block, or redirect the project) and **impact** (how much the solution affects their daily work).
+
+| | High Impact | Low Impact |
+|---|---|---|
+| **High Influence** | Key players — engage deeply and frequently | Keep satisfied — regular updates, involve in decisions |
+| **Low Influence** | Involve closely — their workflow knowledge is essential | Monitor — keep informed, escalate if their needs change |
+
+The most dangerous quadrant is high-influence, low-impact: these stakeholders do not feel the problem daily but can kill the project. They need to understand the value proposition in terms that matter to them, which are often different from the terms used by people who experience the problem.
+
+## Identifying hidden stakeholders
+
+The obvious stakeholders are the ones who attend the kickoff meeting. The hidden stakeholders are:
+
+- **IT and security teams** who must approve integrations and data access
+- **Compliance officers** who may impose constraints you have not considered
+- **End users** in adjacent teams who will be affected by workflow changes
+- **The person who built the current workaround** and may feel threatened by its replacement
+- **Budget holders** who were not in the room but control funding decisions
+
+Ask every stakeholder: "Who else should I talk to?" and "Who will be affected by changes in this area?" Follow the chain until you stop hearing new names.
+
+## Engagement strategies
+
+**For executives:** Communicate in outcomes and timelines. They want to know what will improve, by how much, and by when. Avoid technical details unless they ask. Provide written summaries they can forward to their peers.
+
+**For domain experts:** Show respect for their knowledge. Ask them to teach you their process. Use their terminology. Reflect back what you heard so they can correct misunderstandings. These conversations are where you learn what actually happens.
+
+**For technical counterparts:** Be direct about technical constraints and trade-offs. Share your architectural thinking early so they can flag issues you have not seen. Treat them as collaborators, not obstacles.
+
+**For end users:** Watch them work before you ask questions. When you do ask, focus on specific recent examples rather than general descriptions. Validate your understanding by showing them sketches or prototypes and asking "would this help?"
+
+## Common stakeholder archetypes
+
+Across engagements, certain archetypes recur:
+
+- **Executive sponsor** — Authorized the engagement and owns the budget. Needs clear ROI narrative. Rarely available, so every interaction must be efficient and outcome-focused.
+- **Technical gatekeeper** — Controls infrastructure access, security approvals, or architectural standards. Can delay or block deployment. Engage early with concrete integration plans, not vague promises.
+- **End user champion** — A front-line user who sees the value of the solution and advocates for it among peers. Invaluable for adoption. Identify them during discovery and give them early access.
+- **Change resistor** — Opposes the project for reasons ranging from legitimate concern to fear of displacement. Do not dismiss their objections — understand the root cause. Sometimes they identify real risks. Sometimes they need to see the solution work before they trust it.
+
+## RACI for FDE contexts
+
+For key decisions and deliverables, clarify roles using a lightweight RACI model:
+
+- **Responsible** — Who does the work (often the FDE)
+- **Accountable** — Who makes the final call (usually the executive sponsor or domain owner)
+- **Consulted** — Whose input is needed before the decision (domain experts, technical gatekeepers)
+- **Informed** — Who needs to know the outcome but does not decide (adjacent teams, compliance)
+
+You do not need a formal RACI matrix for every task, but for high-stakes decisions — scope changes, go-live timing, data access — unclear accountability creates delays. A quick verbal confirmation ("you are the decision-maker on this, correct?") prevents ambiguity.
+
+## Managing competing priorities
+
+When stakeholders disagree, the FDE's role is to surface the conflict, not to resolve it unilaterally:
+
+1. **Make the trade-off explicit.** Show both sides what they would gain and lose under each option.
+2. **Quantify where possible.** "Option A saves 200 hours per quarter but requires a 3-week delay" is more useful than "both options have trade-offs."
+3. **Escalate to the accountable person.** Present the options and your recommendation, then let the person with authority decide.
+4. **Document the decision.** Stakeholders forget what was agreed. A brief written record prevents revisiting settled decisions.
+
+## Maintaining the map
+
+Stakeholder maps are not static. As the engagement progresses, new stakeholders emerge, priorities shift, and influence dynamics change. Review and update your stakeholder map at every phase transition — after discovery, after prototyping, before deployment, and during adoption.

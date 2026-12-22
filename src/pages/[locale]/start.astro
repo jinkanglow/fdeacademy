@@ -1,0 +1,14 @@
+---
+import LocaleLayout from '../../layouts/LocaleLayout.astro';
+import { localeHref, locales, localize, type Locale } from '../../data/curriculum';
+export function getStaticPaths() { return locales.map((locale) => ({ params: { locale } })); }
+const locale = Astro.params.locale as Locale;
+const lesson = locale === 'en' ? 'What Is a Forward Deployed Engineer?' : '什么是前线部署工程师？';
+---
+<LocaleLayout locale={locale} title={localize(locale, 'Start Here', '从这里开始')} description={localize(locale, 'An introduction to the FDE role and its responsibilities.', '认识 FDE 岗位及其职责。')} path="start/">
+  <p class="locale-eyebrow">FDE Academy</p>
+  <h1>{localize(locale, 'Start with the role', '从岗位开始')}</h1>
+  <p class="locale-lead">{localize(locale, 'A Forward Deployed Engineer connects customer context with engineering implementation. The balance of responsibilities varies by company and project.', '前线部署工程师将客户情境与工程实现连接起来。具体职责会因组织和项目而异。')}</p>
+  <section class="locale-card"><h2>{lesson}</h2><p>{localize(locale, 'Learn what the role involves and why working close to real workflows matters.', '了解这一岗位的工作内容，以及贴近真实流程的意义。')}</p><a href={localeHref(locale, 'learn/introduction/what-is-fde')}>{localize(locale, 'Read the introduction', '阅读入门课程')} →</a></section>
+  <p><a href={localeHref(locale, 'learn')}>{localize(locale, 'Continue to the learning chapters', '继续查看学习章节')}</a></p>
+</LocaleLayout>

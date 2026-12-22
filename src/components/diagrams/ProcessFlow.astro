@@ -1,0 +1,5 @@
+---
+interface Props { steps: string[]; label: string; }
+const { steps, label } = Astro.props;
+---
+<figure class="process-figure"><figcaption>{label}</figcaption><ol class="process-flow">{steps.map((step, index) => <li><span class="step-index">{String(index + 1).padStart(2, '0')}</span><strong>{step}</strong></li>)}</ol></figure>

@@ -1,0 +1,64 @@
+---
+title: API Design Patterns
+description: Designing and integrating APIs in enterprise environments — REST, GraphQL, gRPC, and the practical considerations that determine which to use.
+section: data-systems
+order: 6
+difficulty: intermediate
+estimatedMinutes: 12
+related: [system-integration-patterns, event-driven-architecture]
+status: reviewed
+---
+
+APIs are the primary mechanism through which enterprise systems communicate. An FDE designs, consumes, and troubleshoots APIs constantly — connecting the customer's existing systems, exposing new capabilities, and integrating third-party services. Choosing the right API style and implementing it well determines whether an integration is reliable or a source of ongoing friction.
+
+## API styles and their trade-offs
+
+**REST (Representational State Transfer)** models APIs around resources and HTTP methods. GET retrieves, POST creates, PUT replaces, PATCH modifies, DELETE removes. REST is the most widely adopted style in enterprise environments because it is simple, well-understood, and works with standard HTTP infrastructure.
+
+REST works well for CRUD operations on well-defined resources. It struggles with complex queries that span multiple resources (leading to either over-fetching or multiple round trips) and with operations that do not map naturally to resource manipulation.
+
+**GraphQL** lets clients specify exactly which fields they need in a single request. This eliminates over-fetching and under-fetching at the cost of increased server complexity. GraphQL is valuable when clients have diverse data needs — a mobile app needs a subset of what the web dashboard requires — and when minimizing network round trips matters.
+
+The trade-off: GraphQL shifts complexity from the client to the server. Query optimization, authorization at the field level, and preventing expensive queries require careful implementation. In enterprise contexts, the operational maturity of the team matters — GraphQL is harder to monitor and cache than REST.
+
+**gRPC** uses Protocol Buffers for serialization and HTTP/2 for transport. It offers strong typing, code generation in multiple languages, bidirectional streaming, and significantly lower latency than JSON-based APIs. gRPC is the standard choice for high-performance service-to-service communication.
+
+The limitation: gRPC is not natively supported by browsers, making it unsuitable for direct client-to-server communication in web applications without a proxy layer. It also requires both client and server to share .proto definitions, which adds coordination overhead.
+
+## Versioning strategies
+
+APIs evolve, and breaking changes are inevitable. Versioning strategies manage this evolution:
+
+**URL versioning** (`/v1/orders`, `/v2/orders`) is the simplest approach. Each version is a distinct endpoint. It is easy to understand, easy to route, and easy to deprecate. The downside is that every version must be maintained until all consumers have migrated.
+
+**Header versioning** (`Accept: application/vnd.api.v2+json`) keeps URLs clean but makes the API harder to test in a browser and harder to cache.
+
+**Additive changes** avoid versioning altogether by only adding new fields and endpoints, never removing or renaming existing ones. This works well for stable APIs but eventually accumulates cruft.
+
+In enterprise environments, URL versioning with a documented deprecation policy is usually the most practical choice. Set a timeline for each version's end of life and enforce it.
+
+## Authentication and authorization
+
+Enterprise APIs use several authentication patterns:
+
+**API keys** are simple to implement and suitable for server-to-server communication where the calling system is trusted. They are inadequate for user-facing applications because they cannot represent individual user identity.
+
+**OAuth 2.0** is the standard for delegated authorization. The client obtains a token from an authorization server, then presents it with each request. OAuth supports different flows for different client types — authorization code for web applications, client credentials for service-to-service, device code for CLI tools.
+
+**JWT (JSON Web Tokens)** carry claims about the authenticated user, enabling stateless authorization. The server verifies the token's signature without consulting a session store. JWTs work well for microservices architectures where each service needs to verify identity independently.
+
+## Operational concerns
+
+**Rate limiting** protects APIs from abuse and ensures fair resource allocation. Implement rate limits per client, per endpoint, or per user. Return `429 Too Many Requests` with a `Retry-After` header so clients can back off gracefully.
+
+**Idempotency** ensures that retrying a failed request does not create duplicate side effects. For POST requests that create resources, accept a client-generated idempotency key and return the same response for repeated requests with the same key. This is essential for financial operations where a network timeout must not result in a double charge.
+
+**Pagination** is necessary for any endpoint that returns collections. Cursor-based pagination (using an opaque token that points to the next page) is more reliable than offset-based pagination, which breaks when items are added or removed between pages.
+
+**Documentation** using OpenAPI (Swagger) provides a machine-readable contract that enables code generation, automated testing, and interactive documentation. Maintain the OpenAPI spec as the source of truth — not as a document generated after the fact.
+
+## API gateways
+
+In enterprise environments, an API gateway sits between clients and backend services. It handles cross-cutting concerns — authentication, rate limiting, logging, request routing, SSL termination — so individual services do not need to implement them. Common choices include Kong, AWS API Gateway, and Apigee.
+
+An API gateway adds operational complexity but reduces duplication across services. For FDE engagements, the customer often already has a gateway; understanding how to register services with it is part of the integration work.

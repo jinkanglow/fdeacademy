@@ -1,0 +1,92 @@
+---
+title: Architecture Evaluation
+description: How to assess solution architectures for non-functional requirements, security, technical debt, and long-term viability.
+section: architecture
+order: 3
+difficulty: advanced
+estimatedMinutes: 16
+related: [solution-design, technology-selection]
+status: reviewed
+---
+
+Architecture evaluation is the practice of systematically assessing whether a solution design will meet its requirements — not just the functional requirements that define what the system does, but the non-functional requirements that define how well it does it.
+
+## Non-functional requirements
+
+Non-functional requirements (NFRs) determine whether a technically correct system is actually usable:
+
+**Performance** — Response time under normal and peak load. Define specific targets: "95th percentile API response time under 200ms at 1000 concurrent users."
+
+**Scalability** — How the system behaves as load increases. Identify which dimensions will grow (data volume, user count, request rate) and design for them.
+
+**Availability** — Uptime requirements and recovery time. A system that must be available 99.9% of the time needs different architecture than one that tolerates hours of downtime.
+
+**Security** — Authentication, authorization, data encryption, audit logging, and compliance with relevant standards (SOC 2, ISO 27001, HIPAA, GDPR).
+
+**Maintainability** — How easy is the system to change, debug, and operate? This matters most after the FDE engagement ends.
+
+## Security architecture assessment
+
+Security is not a feature to add later — it is a property of the architecture:
+
+- **Authentication** — How do users and systems prove their identity? Use established standards (OAuth 2.0, SAML, mTLS) rather than custom schemes.
+- **Authorization** — How is access controlled? Implement the principle of least privilege. Design authorization models that match the customer's organizational structure.
+- **Data protection** — Encrypt data in transit and at rest. Classify data by sensitivity and apply appropriate controls.
+- **Audit and compliance** — Log security-relevant events. Ensure logs are immutable and retained according to policy.
+- **Attack surface** — Minimize the number of entry points. Validate all inputs. Assume external data is hostile.
+
+## Technical debt evaluation
+
+Every system accumulates technical debt — shortcuts, workarounds, and design compromises that increase the cost of future changes. Evaluate:
+
+- **Intentional debt** — Trade-offs made knowingly for speed. These are acceptable if documented and planned for repayment.
+- **Accidental debt** — Design problems not recognized at the time. These are discovered through review and should be prioritized for correction.
+- **Environmental debt** — Dependencies that have become outdated, deprecated, or insecure. Regular dependency audits catch these.
+
+For FDE work, the critical question is: what technical debt will the customer inherit? Minimize debt that requires specialized knowledge to service.
+
+## Architecture review process
+
+Conduct architecture reviews at key decision points:
+
+1. **Design review** — Before implementation begins. Validate that the design meets requirements and that trade-offs are understood.
+2. **Implementation review** — During development. Verify that the implementation matches the design and that emerging issues are addressed.
+3. **Pre-deployment review** — Before going live. Confirm operational readiness, security posture, and rollback capability.
+4. **Post-deployment review** — After stabilization. Assess actual vs. expected performance and identify improvements.
+
+Reviews should include stakeholders from business, engineering, security, and operations. The goal is not approval — it is shared understanding and collective risk management.
+
+## Architecture Tradeoff Analysis Method (ATAM)
+
+ATAM is a structured approach to evaluating architecture decisions against quality attributes. While the full method is heavyweight for most FDE engagements, its core ideas are practical:
+
+1. **Identify quality attribute scenarios.** For each important NFR, write a concrete scenario: "When 500 users simultaneously submit claims during month-end processing, the system processes each claim within 3 seconds." Scenarios make abstract requirements testable.
+
+2. **Map scenarios to architecture decisions.** For each scenario, identify which architectural decisions affect it. A caching strategy affects performance scenarios. A microservices split affects scalability and maintainability scenarios.
+
+3. **Identify sensitivity points.** A sensitivity point is an architectural decision that strongly affects a quality attribute. If changing the database engine would significantly affect both performance and cost, that is a sensitivity point worth careful analysis.
+
+4. **Identify tradeoff points.** A tradeoff point is a decision that affects multiple quality attributes in opposite directions. Adding encryption at rest improves security but may affect performance. These tradeoffs must be explicit, not hidden.
+
+## Fitness functions for evolutionary architecture
+
+A fitness function is an automated check that verifies an architectural property remains true as the system evolves:
+
+- **Performance fitness:** Automated load tests that fail if p95 latency exceeds the target.
+- **Dependency fitness:** Checks that module boundaries are respected — no circular dependencies, no unauthorized cross-layer calls.
+- **Security fitness:** Automated scans that detect exposed credentials, missing encryption, or known vulnerability patterns.
+- **Coupling fitness:** Metrics that alert when a component's fan-in or fan-out exceeds a threshold, indicating it is becoming a bottleneck.
+
+Fitness functions are especially valuable in FDE work because they protect architectural decisions after the FDE leaves. The customer's team may not understand why a particular boundary exists, but a failing test will prevent them from accidentally violating it.
+
+## Practical evaluation checklist
+
+Before approving an architecture for implementation, verify:
+
+- [ ] Every critical quality attribute has at least one concrete scenario with measurable targets
+- [ ] Data flow from source to user is documented, including failure modes
+- [ ] Security controls cover authentication, authorization, encryption, and audit
+- [ ] The deployment approach supports rollback within a defined time window
+- [ ] Operational runbooks exist for the top 5 expected failure modes
+- [ ] Technical debt is documented with estimated repayment cost
+- [ ] The customer's team can operate the system after the engagement ends

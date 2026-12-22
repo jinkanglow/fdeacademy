@@ -1,0 +1,63 @@
+---
+import type { Locale } from '../../data/curriculum';
+import { localize } from '../../data/curriculum';
+import { getArchLayers } from '../../data/visuals';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const layers = getArchLayers(locale);
+---
+<figure class="arch-figure">
+  <figcaption class="visual-title">{localize(locale, 'Enterprise System Architecture', '企业系统架构')}</figcaption>
+  <p class="visual-subtitle">{localize(locale,
+    'A teaching abstraction of typical enterprise layers. Not every organization uses this exact structure.',
+    '这是典型企业层次的教学抽象，并非所有组织都采用完全相同的架构。')}</p>
+  <div class="arch-stack">
+    {layers.map((layer, i) => (
+      <div class="arch-layer" style={`--layer-index: ${i}`}>
+        <div class="layer-label">{layer.label}</div>
+        <div class="layer-items">
+          {layer.items.map(item => <span class="layer-item">{item}</span>)}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="arch-cross">
+    <span class="cross-label">{localize(locale, 'Operations', '运维')}</span>
+    <span class="cross-label">{localize(locale, 'Monitoring', '监控')}</span>
+    <span class="cross-label">{localize(locale, 'Audit', '审计')}</span>
+  </div>
+</figure>
+
+<style>
+  .arch-figure { margin: 2rem 0; }
+  .arch-stack { display: flex; flex-direction: column; gap: 2px; }
+  .arch-layer {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-surface, #f7f7f8);
+    border: 1px solid var(--color-border, #e2e2e5);
+    border-radius: 6px;
+  }
+  .layer-label {
+    min-width: 140px; font-weight: 600; font-size: 0.9rem;
+    color: var(--color-accent, #2563eb);
+  }
+  .layer-items { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .layer-item {
+    background: var(--color-bg, #fff);
+    border: 1px solid var(--color-border, #e2e2e5);
+    border-radius: 4px; padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+  }
+  .arch-cross {
+    margin-top: 0.75rem; display: flex; justify-content: center; gap: 2rem;
+    padding: 0.5rem; font-size: 0.85rem;
+    color: var(--color-text-secondary, #666);
+    border-top: 2px dashed var(--color-border, #e2e2e5);
+  }
+  .cross-label { font-weight: 500; }
+  @media (max-width: 640px) {
+    .arch-layer { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .layer-label { min-width: auto; }
+  }
+</style>

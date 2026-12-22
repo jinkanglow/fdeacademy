@@ -1,0 +1,10 @@
+---
+import type { Locale } from '../../data/curriculum';
+interface LinkItem { href: string; title: string; }
+interface Props { locale: Locale; previous?: LinkItem; next?: LinkItem; }
+const { locale, previous, next } = Astro.props;
+---
+<nav class="lesson-pagination" aria-label={locale === 'en' ? 'Lesson navigation' : '课程导航'}>
+  <div>{previous && <a rel="prev" href={previous.href}><small>{locale === 'en' ? '← Previous lesson' : '← 上一课'}</small><strong>{previous.title}</strong></a>}</div>
+  <div>{next && <a rel="next" href={next.href}><small>{locale === 'en' ? 'Next lesson →' : '下一课 →'}</small><strong>{next.title}</strong></a>}</div>
+</nav>

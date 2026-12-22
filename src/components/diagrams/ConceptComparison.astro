@@ -1,0 +1,54 @@
+---
+import type { Locale } from '../../data/curriculum';
+import { localize } from '../../data/curriculum';
+import { getComparisonRows } from '../../data/visuals';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const rows = getComparisonRows(locale);
+---
+<figure class="comparison-figure">
+  <figcaption class="visual-title">{localize(locale, 'FDE vs. Product Software Engineer', 'FDE 与产品软件工程师对比')}</figcaption>
+  <p class="visual-subtitle">{localize(locale,
+    'These are common tendencies, not absolute boundaries. Many engineers blend aspects of both roles.',
+    '以下是常见侧重点，并非绝对界限。许多工程师兼具两种角色的特征。')}</p>
+  <div class="comparison-table-wrap">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>{localize(locale, 'Dimension', '维度')}</th>
+          <th>{localize(locale, 'FDE Typical Focus', 'FDE 常见侧重点')}</th>
+          <th>{localize(locale, 'Product Engineer Typical Focus', '产品工程师常见侧重点')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(row => (
+          <tr>
+            <td class="dim-cell">{row.dimension}</td>
+            <td>{row.fde}</td>
+            <td>{row.productEng}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<style>
+  .comparison-figure { margin: 2rem 0; }
+  .comparison-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .comparison-table {
+    width: 100%; border-collapse: collapse; font-size: 0.9rem;
+  }
+  .comparison-table th,
+  .comparison-table td {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--color-border, #e2e2e5);
+    text-align: left;
+  }
+  .comparison-table th {
+    background: var(--color-surface, #f7f7f8);
+    font-weight: 600; font-size: 0.85rem;
+  }
+  .dim-cell { font-weight: 600; white-space: nowrap; }
+  .comparison-table tbody tr:nth-child(even) { background: var(--color-surface, #f7f7f8); }
+</style>

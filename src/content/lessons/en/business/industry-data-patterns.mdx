@@ -1,0 +1,56 @@
+---
+title: Industry Data Patterns
+description: How data structures, quality challenges, and integration patterns differ across industries — and why understanding them accelerates FDE work.
+section: business
+order: 5
+difficulty: intermediate
+estimatedMinutes: 10
+related: [industry-analysis, data-engineering-fundamentals]
+status: reviewed
+---
+
+Every industry generates and consumes data differently. The data models, quality challenges, and integration patterns in financial services bear little resemblance to those in healthcare or manufacturing. An FDE who understands these industry-specific patterns can move faster during discovery, ask better questions, and design solutions that fit the customer's data reality rather than fighting it.
+
+## Financial services data
+
+Financial data is characterized by high volume, strict accuracy requirements, and complex temporal relationships. A single trade generates events across multiple systems — order management, risk calculation, settlement, regulatory reporting — each with its own data model and timing requirements.
+
+Key patterns include double-entry accounting (every transaction has equal and opposite entries), time-series data for market prices and risk metrics, and reference data that maps instruments, counterparties, and accounts across systems. Financial data quality issues often stem from reconciliation failures between systems that should agree but do not.
+
+The challenge for FDEs: financial institutions maintain decades of legacy systems. Data integration typically means connecting systems that were never designed to work together, using formats that range from modern APIs to fixed-width flat files from the 1980s.
+
+## Healthcare data
+
+Healthcare data centers on the patient record, but that record is fragmented across systems — electronic health records (EHR), laboratory information systems, pharmacy systems, imaging archives (PACS), and billing systems. The HL7 FHIR standard is gaining adoption for interoperability, but many systems still communicate via HL7 v2 messages or proprietary formats.
+
+Clinical data includes structured elements (diagnoses coded in ICD-10, procedures in CPT) and unstructured elements (physician notes, radiology reports). The unstructured data often contains the most clinically relevant information but is the hardest to integrate.
+
+Data quality in healthcare is complicated by the fact that clinical data is entered by busy clinicians under time pressure. Missing fields, inconsistent coding, and free-text entries that contradict structured fields are common. Any FDE solution that depends on clean, complete clinical data needs a realistic data quality strategy.
+
+## Supply chain and manufacturing
+
+Supply chain data tracks the movement of physical goods through networks of suppliers, warehouses, and customers. The core data objects are orders, shipments, inventory positions, and bills of materials. Event data — when a shipment departed, when it crossed a checkpoint, when it was received — drives visibility and exception management.
+
+Manufacturing adds sensor data from production equipment (temperature, pressure, vibration, throughput) that arrives as high-frequency time-series streams. The volume can be enormous — a single production line may generate gigabytes of sensor data per day.
+
+The integration challenge in supply chain is that data crosses organizational boundaries. Your customer's data model meets their supplier's data model at every integration point, and the two rarely agree on identifiers, units, or timing conventions. EDI (Electronic Data Interchange) standards like EDIFACT and X12 handle some of this, but mapping between trading partners is still a significant engineering task.
+
+## Telecommunications
+
+Telecom data includes call detail records (CDRs), network event logs, subscriber profiles, and device telemetry. The distinguishing feature is scale: a mid-size carrier generates billions of CDRs per month. Data pipelines must handle sustained high throughput with low latency for real-time use cases like fraud detection.
+
+Network topology data — how base stations, switches, and routers connect — is essential for capacity planning and fault diagnosis. This data is inherently graph-structured and benefits from graph databases or specialized network modeling tools.
+
+## Why industry patterns matter for FDEs
+
+Understanding industry data patterns provides three practical advantages:
+
+**Faster discovery.** When you know the common data structures in an industry, you can ask specific questions: "How do you reconcile positions across your OMS and risk system?" is more productive than "Tell me about your data."
+
+**Better architecture decisions.** Industry patterns inform technology choices. Financial time-series data has different storage and query requirements than healthcare clinical data. Manufacturing sensor streams need different pipeline architectures than supply chain event data.
+
+**Realistic expectations.** Every industry has known data quality problems. If you understand them upfront, you can design solutions that handle imperfect data gracefully rather than discovering the problems during integration testing.
+
+## Building industry knowledge
+
+No FDE knows every industry. The practical approach is to invest in learning the data patterns of the industries you work in most, and to treat the first week of any engagement in a new industry as an intensive learning period. Read industry standards documentation, ask the customer's data engineers about their pain points, and examine actual data samples early in discovery.

@@ -1,0 +1,62 @@
+---
+title: Observability and Monitoring
+description: The three pillars of observability, effective alerting, and how FDEs build visibility into production systems.
+section: data-systems
+order: 7
+difficulty: intermediate
+estimatedMinutes: 12
+related: [platform-tooling, continuous-optimization]
+status: reviewed
+---
+
+Observability is the ability to understand what a system is doing by examining its outputs — logs, metrics, and traces. For an FDE, observability is not a post-deployment afterthought; it is a design consideration that determines whether you can diagnose problems, demonstrate value, and maintain the system after handoff. A system without observability is a system you cannot support.
+
+## The three pillars
+
+**Logs** record discrete events: a request was received, a database query executed, an error occurred. Structured logging — writing log entries as JSON with consistent fields like timestamp, service, severity, request_id, and message — makes logs searchable and parseable. Unstructured log lines ("Something went wrong in the payment module") are nearly useless at scale.
+
+Good logging practices: log at appropriate severity levels (DEBUG for development, INFO for routine events, WARN for recoverable problems, ERROR for failures requiring attention). Include correlation IDs that link related log entries across services. Avoid logging sensitive data — PII, credentials, and payment details must be excluded or masked.
+
+**Metrics** are numeric measurements collected over time: request count, response latency (p50, p95, p99), error rate, CPU utilization, queue depth. Metrics are cheap to collect, efficient to store, and effective for dashboards and alerting. They answer "is the system healthy?" and "is performance degrading?"
+
+The RED method (Rate, Errors, Duration) provides a minimal but effective metric set for any service: how many requests per second, what percentage are failing, and how long they take. The USE method (Utilization, Saturation, Errors) covers infrastructure resources. Together, they provide a solid baseline for most systems.
+
+**Traces** follow a single request as it passes through multiple services. A trace consists of spans — each span represents one operation in one service, with timing information and metadata. Distributed tracing is essential for diagnosing latency problems in microservices architectures, where a slow response might be caused by any of a dozen services in the call chain.
+
+OpenTelemetry has become the standard for instrumentation, providing vendor-neutral APIs for logs, metrics, and traces. Instrumenting with OpenTelemetry avoids lock-in to a specific observability vendor.
+
+## SLIs, SLOs, and SLAs
+
+These three concepts form a hierarchy for defining and measuring reliability:
+
+**Service Level Indicators (SLIs)** are the metrics that matter most to users. For a web service, the primary SLIs are typically availability (percentage of successful requests) and latency (percentage of requests faster than a threshold). Choose SLIs that reflect user experience, not internal system metrics.
+
+**Service Level Objectives (SLOs)** are targets for SLIs: "99.9% of requests will succeed" or "95% of requests will complete within 200ms." SLOs define the boundary between acceptable and unacceptable performance. They should be ambitious enough to satisfy users but realistic enough to be achievable without heroic effort.
+
+**Service Level Agreements (SLAs)** are contractual commitments with consequences for violation. SLAs should be less aggressive than SLOs — the SLO serves as an early warning, giving the team time to react before the SLA is breached.
+
+## Alerting strategy
+
+Poor alerting is worse than no alerting. Alert fatigue — when teams receive so many alerts that they start ignoring them — is the most common observability failure mode. Design alerts around these principles:
+
+**Alert on symptoms, not causes.** Alert when users are affected (error rate exceeds threshold, latency exceeds SLO) rather than on internal conditions that might or might not cause user impact (CPU at 80%, disk at 70%). Symptom-based alerts reduce noise and focus attention where it matters.
+
+**Every alert must be actionable.** If the person receiving the alert cannot do something about it immediately, it should not be an alert. Convert non-actionable alerts to dashboard metrics or periodic reports.
+
+**Set thresholds based on SLOs.** The alerting threshold should fire when the error budget is being consumed faster than expected, not when an arbitrary static threshold is crossed.
+
+## The tools landscape
+
+Observability tooling falls into several categories:
+
+- **Metrics collection and storage** — Prometheus (open source, pull-based), Datadog (SaaS), CloudWatch (AWS native)
+- **Log aggregation** — Elasticsearch/OpenSearch (self-hosted), Splunk (enterprise), CloudWatch Logs, Loki (Grafana ecosystem)
+- **Distributed tracing** — Jaeger (open source), Zipkin, Datadog APM, AWS X-Ray
+- **Dashboarding** — Grafana (open source, works with most backends), Datadog dashboards, Kibana
+- **Unified platforms** — Datadog, New Relic, Dynatrace offer all three pillars in one platform, trading flexibility for convenience
+
+For FDE engagements, the customer's existing tooling usually determines the choice. Understand what they already run, integrate with it, and avoid introducing new infrastructure unless the existing tools genuinely cannot meet the requirement.
+
+## Observability for FDE handoff
+
+A system that an FDE builds and hands off must be observable by the team that will operate it. This means: dashboards that answer the most common questions without investigation, runbooks that explain what to do when specific alerts fire, and documentation of what normal looks like so operators can recognize abnormal. Observability is part of the deliverable, not a nice-to-have.

@@ -1,0 +1,85 @@
+---
+title: Platform Tooling
+description: Development environments, CI/CD, monitoring, and infrastructure practices that enable rapid FDE delivery.
+section: data-systems
+order: 3
+difficulty: intermediate
+estimatedMinutes: 14
+related: [data-engineering-fundamentals, system-integration-patterns, observability-monitoring]
+status: reviewed
+---
+
+Platform tooling is what enables an FDE to move fast without breaking things. The right tooling setup means you can prototype in hours, deploy with confidence, and diagnose problems before customers report them.
+
+## Development environment
+
+A reproducible development environment eliminates "works on my machine" problems:
+
+- **Containerization** (Docker) packages your application with its dependencies, ensuring consistent behavior across development, testing, and production.
+- **Infrastructure-as-code** (Terraform, Pulumi) defines infrastructure declaratively, making environments reproducible and version-controlled.
+- **Environment parity** — Keep development, staging, and production as similar as possible. Differences between environments are where deployment bugs hide.
+
+For FDE work, the development environment must also be easy to set up. You may need to onboard new team members quickly or work from customer sites with restricted network access.
+
+## CI/CD pipelines
+
+Continuous integration and continuous deployment automate the path from code change to running software:
+
+**Continuous integration** runs tests and checks automatically when code is committed. This catches integration issues early, before they reach review or deployment.
+
+**Continuous deployment** automates the release process. Once code passes CI, it is deployed automatically — or staged for one-click deployment. This reduces the risk and effort of each release, enabling more frequent, smaller deployments.
+
+Key practices:
+
+- Run the full test suite on every commit
+- Automate security scanning (dependency vulnerabilities, secrets detection)
+- Use feature flags to decouple deployment from release
+- Implement rollback mechanisms for every deployment
+
+## Monitoring and observability
+
+Observability is the ability to understand what your system is doing by examining its outputs:
+
+**Metrics** — Numerical measurements over time (request latency, error rate, CPU usage). Set alerts on metrics that indicate user-facing problems.
+
+**Logs** — Structured event records. Use structured logging (JSON) with consistent fields so logs are searchable and parseable.
+
+**Traces** — End-to-end request paths through distributed systems. Essential for diagnosing latency issues and understanding system behavior.
+
+For FDE work, observability is particularly important because you are often deploying into environments you do not fully control. Good observability lets you diagnose issues quickly and demonstrate system health to stakeholders.
+
+## Rapid deployment patterns
+
+FDEs often need to deploy solutions faster than traditional enterprise timelines allow:
+
+- **Prototype on managed services** — Use cloud-managed databases, queues, and compute to avoid infrastructure setup time.
+- **Start with a monolith** — A single deployable unit is faster to build, deploy, and debug than a distributed system. Split into services only when you have a clear reason.
+- **Automate from day one** — Manual deployment steps accumulate risk and slow down iteration. Automate deployment even for prototypes.
+
+## Enterprise platform categories
+
+Beyond development infrastructure, FDEs encounter platform categories that shape how solutions are built and operated:
+
+**Workflow engines** (Temporal, Camunda, Step Functions) orchestrate multi-step business processes. Use them when a process has human approvals, retries, timeouts, or long-running operations that outlive a single request.
+
+**Low-code and integration platforms** (Power Platform, Retool, Appian) let domain experts build simple applications or dashboards without writing code. FDEs should know when these platforms are sufficient — and when their limitations will force a rewrite later.
+
+**Data catalogs** (DataHub, Amundsen, Collibra) help organizations discover and understand their data assets. When working with a customer's data landscape, check whether a catalog exists before manually mapping datasets.
+
+**Identity and access management** (Okta, Azure AD, Auth0) controls who can access what. Enterprise solutions almost always need to integrate with the customer's identity provider. Treat IAM as a first-class design concern, not an afterthought.
+
+**Secret management** (Vault, AWS Secrets Manager) stores credentials and API keys securely. Never embed secrets in code, configuration files, or container images.
+
+## Build vs. buy decisions
+
+A recurring FDE decision: should you build a component or use an existing product?
+
+| Factor | Build | Buy |
+|--------|-------|-----|
+| Fit | Exact fit to requirements | May require compromises or workarounds |
+| Time to value | Longer — development, testing, deployment | Shorter — configuration and integration |
+| Maintenance | Your team owns it permanently | Vendor handles updates and security patches |
+| Cost | Engineering time now, maintenance time later | License fees, potential vendor lock-in |
+| Risk | Implementation risk | Vendor viability risk, feature roadmap risk |
+
+The FDE heuristic: **buy the commodity, build the differentiator.** Use managed services and established products for infrastructure, authentication, and common workflows. Build custom solutions only for the parts that create unique value for the customer.

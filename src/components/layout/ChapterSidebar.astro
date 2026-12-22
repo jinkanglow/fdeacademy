@@ -1,0 +1,9 @@
+---
+import { localeHref, sections, type Locale } from '../../data/curriculum';
+interface Props { locale: Locale; activeSection?: string; }
+const { locale, activeSection } = Astro.props;
+---
+<nav class="chapter-sidebar" aria-label={locale === 'en' ? 'Learning chapters' : '学习章节'}>
+  <p class="sidebar-label">{locale === 'en' ? 'LEARNING PATH' : '学习路径'}</p>
+  <ol>{sections.map((section, index) => <li><a href={localeHref(locale, `learn/${section.id}`)} aria-current={activeSection === section.id ? 'page' : undefined}><span class="chapter-number">{String(index + 1).padStart(2, '0')}</span><span>{locale === 'en' ? section.en : section.zh}</span></a></li>)}</ol>
+</nav>

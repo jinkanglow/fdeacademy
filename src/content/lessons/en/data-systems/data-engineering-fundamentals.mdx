@@ -1,0 +1,84 @@
+---
+title: Data Engineering Fundamentals
+description: Core data engineering concepts for FDEs — pipelines, quality management, and the trade-offs between batch and real-time processing.
+section: data-systems
+order: 1
+difficulty: intermediate
+estimatedMinutes: 14
+related: [system-integration-patterns, platform-tooling]
+status: reviewed
+---
+
+Data engineering is the foundation of enterprise solutions. Almost every FDE engagement involves connecting to existing data sources, transforming data for new uses, and ensuring the data is reliable enough to support decisions. You do not need to be a data engineer, but you need to speak the language and understand the trade-offs.
+
+## Data pipeline architecture
+
+A data pipeline moves data from where it is to where it needs to be, transforming it along the way. The fundamental patterns are:
+
+### ETL (Extract, Transform, Load)
+
+Data is extracted from source systems, transformed into the target format, and loaded into the destination. ETL is the traditional pattern and works well when:
+
+- Transformations are complex and require significant compute
+- Data quality checks must happen before data enters the target system
+- The target system has strict schema requirements
+
+### ELT (Extract, Load, Transform)
+
+Data is extracted and loaded into the destination in raw form, then transformed in place. ELT is increasingly common because:
+
+- Cloud data warehouses make storage cheap and compute scalable
+- Transformations can be rerun as business logic changes
+- Raw data is preserved for future, unanticipated uses
+
+### Streaming
+
+Data flows continuously from source to destination with minimal latency. Streaming is appropriate when:
+
+- Decisions must be made within seconds of data arriving
+- The data source produces events continuously (sensors, transactions, user actions)
+- Downstream systems need real-time updates
+
+## Batch vs. real-time trade-offs
+
+| Dimension | Batch | Real-time |
+|-----------|-------|-----------|
+| Latency | Minutes to hours | Seconds to milliseconds |
+| Complexity | Lower — simpler error handling, easier replay | Higher — must handle ordering, deduplication, backpressure |
+| Cost | Lower — scheduled compute, no always-on infrastructure | Higher — persistent compute, message brokers, monitoring |
+| Correctness | Easier — full dataset available for validation | Harder — partial data, eventual consistency |
+
+Most enterprise solutions use a combination. Batch processing handles historical analysis and reporting; real-time processing handles alerts, dashboards, and time-sensitive decisions.
+
+## Data quality management
+
+Bad data produces wrong decisions. Data quality has six dimensions:
+
+- **Completeness** — Are all expected records present? Are required fields populated?
+- **Accuracy** — Does the data reflect reality? Are values within expected ranges?
+- **Consistency** — Do related records agree? Does the same entity have the same attributes across systems?
+- **Timeliness** — Is the data current enough for the decision it supports?
+- **Uniqueness** — Are there duplicate records? Can entities be reliably identified?
+- **Validity** — Does the data conform to defined formats, types, and business rules?
+
+Build data quality checks into pipelines, not as afterthoughts. Measure data quality metrics and make them visible. Poor data quality is the most common reason enterprise solutions fail to deliver value.
+
+## Data modeling for FDE contexts
+
+FDE data modeling differs from traditional data modeling in two ways:
+
+1. **You inherit schemas.** You rarely design from scratch — you work with existing databases, APIs, and file formats. Your job is to understand the existing models well enough to integrate with them.
+
+2. **You optimize for the question.** The data model should make it easy to answer the questions the solution needs to answer. This may mean denormalizing for query performance, creating materialized views, or building specialized indexes.
+
+## Key technologies
+
+FDEs should be conversant with:
+
+- **Relational databases** (PostgreSQL, SQL Server) for structured data and transactional workloads
+- **Data warehouses** (Snowflake, BigQuery, Redshift) for analytical workloads
+- **Message brokers** (Kafka, Pub/Sub) for event streaming
+- **Object storage** (S3, GCS, Azure Blob) for unstructured data and data lakes
+- **Orchestration tools** (Airflow, Dagster, Prefect) for pipeline management
+
+You do not need to master all of these, but you need to know when each is appropriate and how they connect.

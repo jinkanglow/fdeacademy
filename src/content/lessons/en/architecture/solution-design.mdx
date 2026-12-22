@@ -1,0 +1,84 @@
+---
+title: Solution Design
+description: End-to-end solution blueprinting — component architecture, data flow design, and balancing technical quality with customer constraints.
+section: architecture
+order: 1
+difficulty: intermediate
+estimatedMinutes: 14
+related: [technology-selection, architecture-evaluation]
+status: reviewed
+---
+
+Solution design is where business understanding meets technical capability. An FDE designs solutions that are not only technically sound but feasible within the customer's specific constraints — their infrastructure, their team's capabilities, their timeline, and their tolerance for change.
+
+## The design process
+
+### 1. Define the solution boundary
+
+Before designing anything, clarify what is in scope and what is not. A solution boundary specifies:
+
+- Which business processes the solution addresses
+- Which systems it integrates with (and which it does not)
+- Which user roles it serves
+- What it explicitly does not do
+
+A clear boundary prevents scope creep and sets expectations with stakeholders.
+
+### 2. Component architecture
+
+Break the solution into components, each with a defined responsibility:
+
+- **Data ingestion** — How data enters the system (APIs, file uploads, event streams, database connections)
+- **Processing** — How data is transformed, enriched, and validated
+- **Storage** — Where data is persisted and in what form (relational, document, time-series, object store)
+- **Application logic** — The business rules, workflows, and decision logic
+- **Presentation** — How users interact with the solution (web UI, API, reports, notifications)
+- **Integration** — How the solution connects to external systems
+
+For each component, define its inputs, outputs, and the contract it exposes to other components.
+
+### 3. Data flow design
+
+Trace the path of data through the system from source to consumption:
+
+- Where does each data element originate?
+- What transformations occur at each stage?
+- Where is data persisted and for how long?
+- What happens when data is late, missing, or incorrect?
+- How does data flow support the user workflows identified in discovery?
+
+Data flow diagrams are one of the most effective communication tools for aligning business and technical stakeholders.
+
+### 4. User experience considerations
+
+FDE solutions must be usable by the people who do the work. Design decisions that affect user experience:
+
+- **Workflow integration** — The solution should fit into existing work patterns, not require people to change how they operate
+- **Information hierarchy** — Surface the most important information first; hide complexity behind progressive disclosure
+- **Error handling** — Users should understand what went wrong and what to do about it
+- **Performance** — Response times must match the pace of the user's work; a 30-second load time for a decision that must be made in real-time is a design failure
+
+## Design trade-offs
+
+Every design involves trade-offs. Document them explicitly:
+
+| Trade-off | Option A | Option B |
+|-----------|----------|----------|
+| Build vs. buy | Full control, higher cost | Faster start, vendor dependency |
+| Monolith vs. services | Simpler operations, harder to scale parts | Independent scaling, operational complexity |
+| Real-time vs. batch | Lower latency, higher complexity | Simpler, higher latency |
+| Cloud vs. on-premise | Faster deployment, data leaves premises | Full control, longer setup |
+
+Present trade-offs to stakeholders as choices with consequences, not as technical decisions you made unilaterally.
+
+## Design documentation
+
+A solution design document should be readable by both business stakeholders and engineers. Include:
+
+- Solution overview (one paragraph)
+- Component diagram showing all components and their interactions
+- Data flow diagram
+- Integration points with external systems
+- Key design decisions and their rationale
+- Known risks and mitigations
+- Deployment and operations plan

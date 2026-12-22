@@ -1,0 +1,12 @@
+---
+import LocaleLayout from '../../layouts/LocaleLayout.astro';
+import { locales, localize, type Locale } from '../../data/curriculum';
+export function getStaticPaths() { return locales.map((locale) => ({ params: { locale } })); }
+const locale = Astro.params.locale as Locale;
+---
+<LocaleLayout locale={locale} title={localize(locale, 'About FDE Academy', '关于 FDE Academy')} description={localize(locale, 'About this bilingual, reading-first guide to forward deployed engineering.', '了解这个以阅读为主的双语前线部署工程指南。')} path="about/">
+  <p class="locale-eyebrow">FDE Academy</p>
+  <h1>{localize(locale, 'A guide to work at the customer and engineering boundary', '了解客户现场与工程实践之间的工作')}</h1>
+  <p class="locale-lead">{localize(locale, 'This site introduces the practices and connected disciplines involved in forward deployed engineering. It is a learning resource, not a universal job specification.', '本网站介绍前线部署工程涉及的实践与相关领域。这是一份学习资料，并非适用于所有组织的统一岗位说明。')}</p>
+  <p>{localize(locale, 'The site is built as static pages, with lessons authored as content and no user accounts or backend services.', '网站采用静态页面构建，课程以内容文件编写，不提供用户账户或后端服务。')}</p>
+</LocaleLayout>

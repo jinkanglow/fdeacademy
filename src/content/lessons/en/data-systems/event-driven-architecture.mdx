@@ -1,0 +1,78 @@
+---
+title: Event-Driven Architecture
+description: Designing systems around events — when to use event-driven patterns and how they change integration.
+section: data-systems
+order: 4
+difficulty: intermediate
+estimatedMinutes: 12
+related: [system-integration-patterns, data-engineering-fundamentals]
+status: reviewed
+---
+
+Event-driven architecture (EDA) structures systems around the production, detection, and reaction to events. An event is a record that something happened: an order was placed, a sensor reading exceeded a threshold, a user completed onboarding. EDA is central to enterprise integration because it decouples producers from consumers — the system that creates the event does not need to know who reacts to it.
+
+## Events, commands, and queries
+
+These three message types serve different purposes:
+
+- **Event** — A fact about something that happened. Immutable, past tense. "PaymentReceived," "InventoryUpdated." The producer does not dictate what happens next.
+- **Command** — A request for something to happen. Imperative. "ProcessPayment," "ReserveInventory." The sender expects a specific action.
+- **Query** — A request for information without side effects. "GetOrderStatus," "ListActiveUsers."
+
+Mixing these types causes design problems. If you model "ShipOrder" as an event, consumers cannot tell whether it is a request or a notification. Keep the distinction clear.
+
+## Core patterns
+
+### Publish-subscribe
+
+A producer publishes events to a topic or channel. Any number of consumers subscribe independently. Adding a new consumer does not require changing the producer. This is the foundation of most event-driven systems.
+
+### Event sourcing
+
+Instead of storing only current state, store the sequence of events that produced it. The current state is derived by replaying events. This provides a complete audit trail, enables temporal queries ("what was the account balance on March 15?"), and simplifies debugging because you can replay exactly what happened.
+
+Event sourcing adds complexity: event schemas must be versioned, replay performance must be managed, and the team must handle schema evolution over time. Use it when auditability or temporal queries are genuine requirements, not as a default.
+
+### CQRS (Command Query Responsibility Segregation)
+
+Separate the write model (commands that change state) from the read model (queries that return data). The write model is optimized for consistency and business rule enforcement. The read model is optimized for query performance and can be denormalized.
+
+CQRS pairs naturally with event sourcing: commands produce events, events update read models. But CQRS can also be used without event sourcing — any system that maintains separate write and read stores uses this pattern.
+
+## Message brokers
+
+Event-driven systems need infrastructure to transport events reliably:
+
+- **Apache Kafka** — Distributed log with ordering guarantees within partitions. High throughput, persistent storage, replay capability. The default choice for high-volume enterprise event streaming.
+- **Google Cloud Pub/Sub, AWS SNS/SQS, Azure Service Bus** — Managed messaging services. Lower operational burden, cloud-native integration, variable ordering guarantees.
+- **RabbitMQ** — Traditional message broker with flexible routing. Good for task queues and RPC patterns. Less suited to high-volume event streaming.
+
+Choose based on throughput needs, ordering requirements, operational capacity, and whether the customer already runs one of these.
+
+## Eventual consistency
+
+In event-driven systems, different parts of the system update at different times. After a payment is received, the order status, inventory, and financial ledger each update as they process the event. For a brief period, they may disagree.
+
+This is eventual consistency: given enough time without new events, all parts of the system converge to a consistent state. Design for it by:
+
+- Making operations idempotent so duplicate event delivery is harmless
+- Using correlation IDs to trace related events across services
+- Building UI that communicates processing state honestly ("Payment received, order being updated")
+- Defining SLAs for how quickly consistency must be achieved
+
+## The saga pattern
+
+When a business process spans multiple services, a saga coordinates the steps. Each service performs its local transaction and publishes an event. If a step fails, compensating actions undo previous steps.
+
+For example: booking a trip requires reserving a flight, hotel, and car. If the car reservation fails, the saga publishes compensating events to cancel the flight and hotel reservations. This replaces distributed transactions, which are fragile and slow in distributed systems.
+
+## When not to use EDA
+
+Event-driven architecture is not always the right choice:
+
+- **Simple CRUD applications** — Synchronous request-response is simpler and sufficient
+- **Strong consistency requirements** — When all data must be consistent at read time, eventual consistency adds complexity without benefit
+- **Small teams** — The operational overhead of message brokers, dead-letter queues, and event schema management can overwhelm a small team
+- **Debugging difficulty** — Tracing a request through asynchronous event chains is harder than following a synchronous call stack
+
+Start with the simplest architecture that meets requirements. Introduce events where decoupling, auditability, or independent scaling provide concrete value.

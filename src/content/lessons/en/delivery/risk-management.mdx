@@ -1,0 +1,68 @@
+---
+title: Project Risk Management
+description: How FDEs identify, assess, and mitigate risks in enterprise engagements with compressed timelines and high uncertainty.
+section: delivery
+order: 5
+difficulty: intermediate
+estimatedMinutes: 10
+related: [project-delivery, stakeholder-mapping]
+status: reviewed
+---
+
+Every FDE engagement carries risk. The customer's environment is partially understood, timelines are compressed, and requirements shift as discovery reveals new information. Effective risk management does not eliminate uncertainty — it makes uncertainty visible so you can act on it before it becomes a crisis.
+
+## Risk categories in FDE work
+
+Risks in forward-deployed engagements cluster into four categories:
+
+**Technical risks** arise from the systems you build on and integrate with. The customer's API may be undocumented, their data may be dirtier than described, or a critical dependency may lack the features you assumed. Technical risks are the easiest to identify through early prototyping and data inspection.
+
+**Organizational risks** involve the people and processes around the project. A key stakeholder may leave, budget approval may stall, or the team you depend on for data access may have competing priorities. These risks are harder to detect because they operate outside your direct control.
+
+**Schedule risks** emerge when the work takes longer than expected. In FDE engagements, schedule risk often compounds: a two-week delay in data access pushes integration testing into the window reserved for user training, which delays adoption, which threatens the business case.
+
+**Scope risks** occur when the problem turns out to be larger or different than initially understood. Discovery almost always reveals scope that was invisible at the start. The question is whether you manage scope deliberately or let it expand until the timeline breaks.
+
+## Assessing risks
+
+A risk assessment answers two questions: how likely is this risk to materialize, and how severe would the impact be? The combination determines priority.
+
+Use a simple matrix rather than elaborate scoring systems. High likelihood and high impact risks need immediate mitigation. Low likelihood and low impact risks need only monitoring. The danger zone is high impact but seemingly low likelihood — these are the risks that destroy projects when they materialize unexpectedly.
+
+For each significant risk, document:
+
+- What could go wrong, stated specifically
+- What would trigger it
+- How you would detect it early
+- What the impact would be on timeline, scope, or quality
+- What mitigation actions are available
+
+## Mitigation strategies
+
+Mitigation is not a plan to execute after a risk materializes — it is action taken now to reduce the probability or impact of a future event.
+
+**Avoidance** eliminates the risk entirely by changing the approach. If a legacy API is unreliable, build a data extraction pipeline that bypasses it. Avoidance is the strongest strategy when feasible.
+
+**Reduction** lowers probability or impact. Building a proof-of-concept before committing to a full integration reduces the technical risk of discovering incompatibilities late. Running a pilot with a small user group reduces the organizational risk of enterprise-wide rollout.
+
+**Transfer** shifts the risk to someone better positioned to handle it. If the customer's IT team owns the infrastructure, make infrastructure availability their responsibility with agreed SLAs. Transfer works when the other party has both the capability and incentive to manage the risk.
+
+**Acceptance** means acknowledging a risk and preparing a response plan rather than preventing it. Some risks are too unlikely or too expensive to mitigate proactively. Acceptance is a valid strategy only when you have consciously evaluated the alternatives.
+
+## The risk register
+
+A risk register is a living document that tracks identified risks, their current status, and assigned owners. Keep it simple — a shared spreadsheet or a section in your project tracker. The value is not the format but the discipline of reviewing it regularly.
+
+Update the register weekly at minimum. Add new risks as they emerge from discovery and implementation. Close risks that are no longer relevant. Escalate risks that are trending toward materialization.
+
+## Compressed timelines
+
+FDE engagements rarely have the luxury of extensive risk planning. Adapt by:
+
+- Identifying the three to five highest-impact risks in the first week of engagement
+- Building risk mitigation into your prototyping plan rather than treating it as a separate activity
+- Using daily standups to surface emerging risks quickly
+- Making risk discussions a standard part of stakeholder check-ins rather than a separate meeting
+- Accepting that some risks will materialize and planning response capacity into the schedule
+
+The goal is not a perfect risk plan. The goal is a team that sees risks early, communicates them honestly, and responds quickly when they materialize.

@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales, localize, type Locale } from '../../data/curriculum';
+export function getStaticPaths() { return locales.map((locale) => ({ params: { locale } })); }
+const locale = Astro.params.locale as Locale;
+const steps = locale === 'en'
+  ? ['Discover the need', 'Understand the system', 'Build & integrate', 'Validate the outcome']
+  : ['发现真实需求', '理解现有系统', '构建并集成', '验证业务结果'];
+const chapters = locale === 'en'
+  ? [
+      { id: 'introduction', n: '01', title: 'Understand the role', description: 'What FDEs do and where they work.', tag: 'THE ROLE' },
+      { id: 'data-systems', n: '02', title: 'Connect the systems', description: 'How data, APIs and architecture fit together.', tag: 'THE SYSTEMS' },
+      { id: 'delivery', n: '03', title: 'Deliver real outcomes', description: 'From a working prototype to operational adoption.', tag: 'THE OUTCOME' },
+    ]
+  : [
+      { id: 'introduction', n: '01', title: '理解 FDE 岗位', description: '了解 FDE 的职责和工作环境。', tag: '认识岗位' },
+      { id: 'data-systems', n: '02', title: '连接系统', description: '理解数据、API 与架构如何协作。', tag: '理解系统' },
+      { id: 'delivery', n: '03', title: '交付实际成果', description: '从可运行原型走向实际应用。', tag: '实现成果' },
+    ];
+---
+<BaseLayout locale={locale} title={localize(locale, 'Understand Forward Deployed Engineering', '理解前线部署工程')} description={localize(locale, 'An accessible field guide to Forward Deployed Engineering.', '一本清晰易读的前线部署工程指南。')} wide>
+  <div class="home-page">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="home-hero-copy">
+        <p class="home-kicker"><span></span>{localize(locale, 'THE FIELD GUIDE TO FDE', 'FDE 入门指南')}</p>
+        <h1 id="home-title">{localize(locale, 'Engineering that starts with the real problem.', '从真实问题出发的工程实践。')}</h1>
+        <p class="home-intro">{localize(locale, 'Understand what Forward Deployed Engineers do, how they connect business and technology, and why delivery matters.', '理解前线部署工程师的职责、他们如何连接业务与技术，以及交付成果为何重要。')}</p>
+        <div class="home-actions">
+          <a class="home-primary" href={`/${locale}/start`}>{localize(locale, 'Start here', '从这里开始')} <span aria-hidden="true">↗</span></a>
+          <a class="home-secondary" href={`/${locale}/learn`}>{localize(locale, 'Browse the curriculum', '浏览学习目录')} <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="home-proof">{localize(locale, 'A practical guide to the work between business, engineering and delivery.', '理解业务、工程与交付之间实践工作的指南。')}</p>
+      </div>
+      <div class="home-map" aria-label={localize(locale, 'Four stages of FDE work', 'FDE 工作的四个阶段')}>
+        <div class="home-map-head"><span>FDE</span><span>{localize(locale, 'FIELD NOTES · 01', '实践手册 · 01')}</span></div>
+        <p>{localize(locale, 'From the first question to lasting impact.', '从发现问题到持续创造价值。')}</p>
+        <ol>{steps.map((step, index) => <li><span class="home-map-index">0{index + 1}</span><strong>{step}</strong><span class="home-map-arrow" aria-hidden="true">↗</span></li>)}</ol>
+        <div class="home-map-foot"><span>BUSINESS</span><i></i><span>ENGINEERING</span><i></i><span>DELIVERY</span></div>
+      </div>
+    </section>
+
+    <section class="home-learning" aria-labelledby="learning-title">
+      <div class="home-section-heading">
+        <div><p class="home-kicker">{localize(locale, 'A GUIDED PATH', '循序学习')}</p><h2 id="learning-title">{localize(locale, 'One connected journey.', '一条连贯的学习路径。')}</h2></div>
+        <p>{localize(locale, 'Build your understanding from the role, through the systems, to the outcome.', '从岗位出发，理解系统，最终掌握如何交付成果。')}</p>
+      </div>
+      <div class="home-chapters">{chapters.map((chapter) => <a class="home-chapter" href={`/${locale}/learn/${chapter.id}`}><div class="home-chapter-top"><span>{chapter.n} / 08</span><span class="home-chapter-arrow" aria-hidden="true">↗</span></div><p class="home-chapter-tag">{chapter.tag}</p><h3>{chapter.title}</h3><p class="home-chapter-description">{chapter.description}</p><span class="home-chapter-link">{localize(locale, 'Explore chapter', '查看章节')} <span aria-hidden="true">→</span></span></a>)}</div>
+      <a class="home-all-chapters" href={`/${locale}/learn`}>{localize(locale, 'View all eight chapters', '查看全部八个章节')} <span aria-hidden="true">→</span></a>
+    </section>
+  </div>
+</BaseLayout>

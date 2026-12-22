@@ -1,0 +1,70 @@
+---
+title: Model Engineering
+description: Model selection, prompt engineering, fine-tuning strategies, and deployment patterns for enterprise AI.
+section: ai-engineering
+order: 2
+difficulty: advanced
+estimatedMinutes: 14
+related: [ai-application-design, ai-governance]
+status: reviewed
+---
+
+Model engineering is the practice of selecting, configuring, and deploying AI models that reliably serve enterprise use cases. The goal is not to train state-of-the-art models — it is to get the right model working well enough for the business problem, within the customer's operational constraints.
+
+## Model selection
+
+Choose models based on the task, not on hype:
+
+**Foundation models (LLMs)** are suitable for text generation, summarization, classification, extraction, and conversational interfaces. Use them when the task involves natural language understanding or generation.
+
+**Specialized models** (classification, regression, time-series, computer vision) outperform foundation models on well-defined tasks with structured training data. Use them when you have labeled data and need consistent, measurable performance.
+
+**Selection criteria:**
+
+- Task fit — Does the model handle the specific task type?
+- Performance — Does it meet accuracy requirements on representative examples?
+- Latency — Is inference fast enough for the user workflow?
+- Cost — What is the per-query cost at expected volume?
+- Data residency — Can the model run where the data is allowed to be?
+- Customizability — Can the model be adapted to domain-specific needs?
+
+## Prompt engineering for enterprise
+
+Enterprise prompt engineering differs from casual AI interaction:
+
+**Structure instructions precisely.** Separate the system prompt (role, constraints, output format) from user content and retrieved context. Use delimiters to prevent injection attacks.
+
+**Provide domain context.** Enterprise tasks often require domain-specific knowledge. Use retrieval-augmented generation (RAG) to supply relevant documents, definitions, and examples.
+
+**Define output schemas.** When downstream code consumes model outputs, specify exact formats (JSON schemas, XML structures). Validate outputs before use — models do not guarantee structural correctness.
+
+**Handle uncertainty explicitly.** Instruct the model to express confidence levels and to decline when information is insufficient. "I don't know" is better than a confident hallucination.
+
+**Version and test prompts.** Treat prompts as code: version-control them, test them against representative inputs, and measure performance metrics.
+
+## Fine-tuning strategies
+
+Fine-tuning adapts a model to domain-specific behavior:
+
+- **When to fine-tune:** When prompt engineering alone does not achieve required quality, when you have hundreds or thousands of labeled examples, and when the task is well-defined and stable.
+- **When not to fine-tune:** When the task changes frequently, when labeled data is scarce, or when RAG with better retrieval would solve the quality problem.
+- **Data requirements:** Quality matters more than quantity. Curate training data carefully — errors in training data become errors in model behavior.
+
+## Deployment patterns
+
+**API-based inference** — Call a hosted model service. Fastest to deploy, simplest to operate, requires data to leave the customer's environment (unless using a private endpoint).
+
+**Self-hosted inference** — Run the model on customer infrastructure. Required when data cannot leave premises. Higher operational complexity.
+
+**Edge inference** — Run lightweight models on devices or edge servers. Required for low-latency or offline scenarios. Limited by device capabilities.
+
+**Batch inference** — Process a dataset through the model in bulk. Appropriate for non-real-time use cases like document classification or data enrichment.
+
+## Evaluation and testing
+
+Model evaluation must reflect the real use case:
+
+- **Benchmark on domain data** — Generic benchmarks do not predict performance on customer-specific tasks.
+- **Test edge cases** — What happens with ambiguous inputs, adversarial inputs, or inputs outside the training distribution?
+- **Measure over time** — Model performance can degrade as the data distribution shifts. Establish monitoring for key metrics.
+- **Compare to baselines** — Always measure against the current process (human-only or rule-based) to quantify improvement.

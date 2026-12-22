@@ -1,0 +1,65 @@
+---
+import type { Locale } from '../../data/curriculum';
+import { localize } from '../../data/curriculum';
+import { getWorkflowSteps } from '../../data/visuals';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const steps = getWorkflowSteps(locale);
+---
+<figure class="workflow-figure">
+  <figcaption class="visual-title">{localize(locale, 'FDE Work Lifecycle', 'FDE 工作生命周期')}</figcaption>
+  <p class="visual-subtitle">{localize(locale,
+    'Each phase feeds into the next. Discovery insights inform design; delivery feedback drives optimization.',
+    '每个阶段环环相扣。探索阶段的洞察指导设计，交付反馈推动优化。')}</p>
+  <ol class="workflow-steps">
+    {steps.map((step, i) => (
+      <li class="workflow-step" data-phase={step.id}>
+        <div class="step-header">
+          <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+          <strong class="step-title">{step.title}</strong>
+        </div>
+        <p class="step-desc">{step.description}</p>
+        {i < steps.length - 1 && <span class="step-arrow" aria-hidden="true">→</span>}
+      </li>
+    ))}
+  </ol>
+  <div class="workflow-loop">
+    <span aria-hidden="true">↻</span>
+    {localize(locale, 'Iterative — feedback from later phases refines earlier ones', '迭代循环——后期反馈不断完善前期工作')}
+  </div>
+</figure>
+
+<style>
+  .workflow-figure { margin: 2rem 0; }
+  .visual-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .visual-subtitle { color: var(--color-text-secondary, #666); margin-bottom: 1.5rem; font-size: 0.95rem; }
+  .workflow-steps {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem;
+  }
+  .workflow-step {
+    background: var(--color-surface, #f7f7f8);
+    border: 1px solid var(--color-border, #e2e2e5);
+    border-radius: 8px; padding: 1rem;
+    position: relative;
+  }
+  .step-header { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .step-num { font-size: 0.8rem; font-weight: 600; color: var(--color-accent, #2563eb); font-variant-numeric: tabular-nums; }
+  .step-title { font-size: 1rem; }
+  .step-desc { font-size: 0.85rem; color: var(--color-text-secondary, #666); margin: 0; line-height: 1.5; }
+  .step-arrow {
+    position: absolute; right: -0.75rem; top: 50%; transform: translateY(-50%);
+    font-size: 1.25rem; color: var(--color-accent, #2563eb); z-index: 1;
+  }
+  .workflow-loop {
+    margin-top: 1rem; padding: 0.75rem 1rem;
+    background: var(--color-surface, #f7f7f8); border-radius: 6px;
+    font-size: 0.9rem; color: var(--color-text-secondary, #666);
+    text-align: center;
+  }
+  .workflow-loop span { margin-right: 0.5rem; font-size: 1.1rem; }
+  @media (max-width: 640px) {
+    .workflow-steps { grid-template-columns: 1fr; }
+    .step-arrow { display: none; }
+  }
+</style>

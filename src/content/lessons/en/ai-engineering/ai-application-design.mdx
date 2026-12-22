@@ -1,0 +1,69 @@
+---
+title: AI Application Design
+description: Identifying AI-suitable problems, designing human-AI workflows, and setting realistic expectations for AI features in enterprise contexts.
+section: ai-engineering
+order: 1
+difficulty: intermediate
+estimatedMinutes: 14
+related: [model-engineering, ai-governance]
+status: reviewed
+---
+
+AI augmentation is not about replacing people with models. It is about designing workflows where AI capabilities amplify human judgment, automate repetitive cognitive tasks, and surface patterns that would be invisible at scale.
+
+## When AI is the right tool
+
+AI is appropriate when:
+
+- The task involves pattern recognition across large datasets
+- The rules are too complex or numerous to encode manually
+- The task is repetitive and the cost of occasional errors is manageable
+- Human experts exist who can validate AI outputs and handle exceptions
+
+AI is not appropriate when:
+
+- Simple rule-based logic can solve the problem
+- The cost of a single error is catastrophic and unrecoverable
+- Insufficient training data exists
+- The decision requires ethical judgment or accountability that cannot be delegated
+
+## Designing human-AI workflows
+
+The most effective AI applications keep humans in the loop where their judgment matters most:
+
+### Augmentation patterns
+
+**AI suggests, human decides.** The model provides recommendations or rankings; the human reviews and acts. This works well for tasks like document triage, risk scoring, and anomaly detection.
+
+**AI drafts, human edits.** The model generates a first version; the human refines it. This works for report generation, data entry assistance, and communication drafting.
+
+**AI monitors, human investigates.** The model watches for anomalies or threshold breaches; the human investigates alerts. This works for fraud detection, system monitoring, and quality control.
+
+**AI automates, human audits.** The model handles routine cases end-to-end; the human reviews a sample and handles exceptions. This works for high-volume, low-risk processes.
+
+### Design principles
+
+**Define the handoff.** For each workflow, specify exactly when control passes between human and AI, what information is transferred, and what happens when the AI is uncertain.
+
+**Design for failure.** AI models will make mistakes. Design workflows that contain errors: human review for high-stakes decisions, automated validation for structured outputs, feedback loops for continuous improvement.
+
+**Manage expectations.** Communicate AI capabilities honestly. Overpromising creates distrust when the model fails. Set expectations using concrete examples of what the model can and cannot do.
+
+## Success metrics for AI features
+
+AI features need specific metrics:
+
+- **Task-level accuracy** — What percentage of AI outputs are correct? Measure against human-labeled ground truth.
+- **Time saved** — How much faster is the human-AI workflow compared to the human-only baseline?
+- **Coverage** — What percentage of cases can the AI handle? What falls through to human handling?
+- **User trust** — Do users actually use the AI feature? Do they override it frequently?
+- **Business impact** — Does the AI feature contribute to the business outcomes defined in the engagement?
+
+## Enterprise AI considerations
+
+Enterprise AI differs from consumer AI:
+
+- **Data sensitivity** — Enterprise data is often confidential. Model training, inference, and data handling must comply with the customer's data governance policies.
+- **Auditability** — Enterprises need to explain AI decisions to regulators, auditors, and affected parties. Design for explainability from the start.
+- **Integration** — AI features must integrate with existing enterprise systems, workflows, and security controls.
+- **Change management** — Introducing AI changes how people work. This requires training, communication, and gradual rollout.

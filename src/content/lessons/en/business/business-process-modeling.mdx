@@ -1,0 +1,73 @@
+---
+title: Business Process Modeling
+description: Techniques for translating customer operations into formal process models, entity relationships, and business rules.
+section: business
+order: 3
+difficulty: intermediate
+estimatedMinutes: 12
+related: [industry-analysis, value-quantification]
+status: reviewed
+---
+
+Business process modeling is the bridge between understanding a customer's operations and designing a technical solution. A good model captures enough detail to drive implementation without drowning in complexity.
+
+## Why model business processes
+
+Models serve three purposes for an FDE:
+
+1. **Shared understanding** — A visual model lets you verify your understanding with stakeholders. If the model is wrong, the solution will be wrong.
+2. **Gap identification** — Modeling the current state reveals inefficiencies, redundancies, and pain points that may not be obvious in conversation.
+3. **Solution design input** — The model directly informs system architecture, data models, and integration requirements.
+
+## Process mapping
+
+Start with the end-to-end process flow:
+
+**Identify the trigger.** What event starts the process? A customer order, a sensor reading, a regulatory deadline, a user action.
+
+**Map the activities.** For each step, capture: who performs it, what system they use, what data they need, what output they produce, and how long it takes.
+
+**Mark the decisions.** Where do people make choices? What information do they use? What are the possible outcomes? Decision points often reveal the most valuable opportunities for automation or augmentation.
+
+**Document the exceptions.** The happy path is easy to map. The value is in the exceptions: what happens when data is missing, when a step fails, when an urgent case jumps the queue. Exceptions often consume disproportionate time and cause the most errors.
+
+## Entity-relationship modeling
+
+Business domains consist of entities (customers, orders, products, shipments) connected by relationships (a customer places an order, an order contains products, a shipment fulfills an order). Entity-relationship modeling captures this structure:
+
+- **Identify core entities** from stakeholder conversations and process observations
+- **Define attributes** for each entity — what data describes it
+- **Map relationships** between entities — their type (one-to-one, one-to-many, many-to-many) and their rules
+- **Capture business rules** that govern entity behavior — constraints, validations, state transitions
+
+This model becomes the foundation for data modeling and API design.
+
+## Business rule formalization
+
+Business rules are the logic that governs how the organization operates:
+
+- **Validation rules** — "An order must have at least one line item"
+- **Derivation rules** — "Total cost equals sum of line items plus tax plus shipping"
+- **Constraint rules** — "A shipment cannot exceed the carrier's weight limit"
+- **Trigger rules** — "When inventory drops below threshold, generate a purchase order"
+
+Formalizing these rules is critical because they will become code. Ambiguous rules produce bugs. Contradictory rules produce system errors. Missing rules produce unexpected behavior.
+
+## Workflow automation identification
+
+Not every process step should be automated. Evaluate each step on two dimensions:
+
+- **Automation potential** — Is the step rule-based and repeatable? Does it have clear inputs and outputs? Is the data available digitally?
+- **Automation value** — Does automating this step save significant time, reduce errors, or enable scale?
+
+Steps that are high on both dimensions are candidates for automation. Steps that require human judgment, handle novel situations, or involve sensitive decisions may be better candidates for augmentation — giving the human better information to decide faster.
+
+## From model to specification
+
+A complete business process model provides the inputs needed for solution design:
+
+- The process map defines the user workflows the system must support
+- The entity-relationship model defines the data architecture
+- The business rules define the application logic
+- The exception handling defines the edge cases the system must handle
+- The automation assessment defines which components to build

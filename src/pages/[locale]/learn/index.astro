@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { locales, sections, localize, type Locale } from '../../../data/curriculum';
+export function getStaticPaths() { return locales.map((locale) => ({ params: { locale } })); }
+const locale = Astro.params.locale as Locale;
+---
+<BaseLayout locale={locale} title={localize(locale, 'Learning Chapters', '学习章节')} description={localize(locale, 'A guided FDE curriculum.', '循序渐进的 FDE 学习目录。')} path="learn" wide>
+  <div class="section-heading">
+    <p class="eyebrow">{localize(locale, 'THE CURRICULUM', '学习目录')}</p>
+    <h1>{localize(locale, 'A clear path through FDE engineering', '循序渐进地理解 FDE 工程')}</h1>
+    <p class="lead">{localize(locale, 'Eight connected chapters. Begin with the role and gradually discover how business, systems and delivery fit together.', '八个相互关联的章节。从岗位职责出发，逐步理解业务、系统和交付之间的联系。')}</p>
+  </div>
+  <ol class="chapter-grid">
+    {sections.map((section, index) => <li><a class="chapter-card" href={`/${locale}/learn/${section.id}`}><span class="chapter-number">{String(index + 1).padStart(2, '0')}</span><strong>{locale === 'en' ? section.en : section.zh}</strong><span class="chapter-arrow" aria-hidden="true">↗</span></a></li>)}
+  </ol>
+</BaseLayout>

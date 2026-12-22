@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import FDEWorkflow from '../../../components/diagrams/FDEWorkflow.astro';
+import EnterpriseArchitecture from '../../../components/diagrams/EnterpriseArchitecture.astro';
+import ConceptComparison from '../../../components/diagrams/ConceptComparison.astro';
+import { locales, localize, type Locale } from '../../../data/curriculum';
+export function getStaticPaths(){ return locales.map(locale => ({ params: { locale } })); }
+const locale = Astro.params.locale as Locale;
+---
+<BaseLayout title={localize(locale, 'Visual Learning', '可视化学习')} description={localize(locale, 'Interactive diagrams explaining FDE concepts — workflow lifecycle, enterprise architecture, and role comparison.', '通过交互式图解理解 FDE 核心概念——工作生命周期、企业架构和岗位对比。')}>
+  <section class="visual-page">
+    <h1>{localize(locale, 'Visual Learning Guide', '可视化学习指南')}</h1>
+    <p class="lead">{localize(locale,
+      'Three diagrams that explain core FDE concepts. Each is a teaching aid, not a prescriptive standard.',
+      '三幅图解核心 FDE 概念。每幅图都是教学辅助，而非硬性标准。')}</p>
+
+    <FDEWorkflow locale={locale} />
+
+    <EnterpriseArchitecture locale={locale} />
+
+    <ConceptComparison locale={locale} />
+  </section>
+</BaseLayout>
+
+<style>
+  .visual-page { max-width: 800px; }
+  .visual-page h1 { margin-bottom: 0.5rem; }
+  .lead { color: var(--color-text-secondary, #666); margin-bottom: 2rem; font-size: 1.05rem; }
+</style>

@@ -1,0 +1,87 @@
+---
+title: AI Governance
+description: Responsible AI frameworks, bias detection, model monitoring, and regulatory compliance for enterprise AI deployments.
+section: ai-engineering
+order: 3
+difficulty: advanced
+estimatedMinutes: 12
+related: [ai-application-design, model-engineering]
+status: reviewed
+---
+
+AI governance ensures that AI systems are deployed responsibly, operate fairly, and comply with regulatory requirements. For FDEs, governance is not a separate workstream — it is a design constraint that shapes how solutions are built and operated.
+
+## Why governance matters for FDEs
+
+An FDE who deploys an AI system that produces biased outcomes, violates regulations, or makes unexplainable decisions creates risk for the customer that may exceed the value delivered. Governance protects the customer, the end users affected by AI decisions, and the credibility of the engagement.
+
+## Responsible AI framework
+
+### Fairness
+
+AI systems must not discriminate against protected groups or perpetuate historical biases:
+
+- **Assess training data** for representation gaps and historical biases
+- **Test model outputs** across demographic groups and sensitive categories
+- **Define fairness metrics** appropriate for the use case (demographic parity, equalized odds, predictive parity)
+- **Document known limitations** and communicate them to stakeholders
+
+### Transparency
+
+Stakeholders must understand how AI decisions are made:
+
+- **Explainability** — Use interpretable models where possible. For black-box models, provide feature importance, attention analysis, or example-based explanations.
+- **Documentation** — Document model purpose, training data, known limitations, and expected performance ranges.
+- **User communication** — Users interacting with AI should know they are interacting with AI and understand what it can and cannot do.
+
+### Accountability
+
+Clear ownership and responsibility for AI outcomes:
+
+- **Define roles** — Who is responsible for model performance, data quality, incident response, and ongoing monitoring?
+- **Establish review processes** — How are model changes approved and tested?
+- **Create incident procedures** — What happens when the model produces harmful or incorrect outputs?
+
+## Bias detection and mitigation
+
+Bias can enter AI systems at multiple points:
+
+- **Data bias** — Training data that underrepresents certain groups or reflects historical discrimination
+- **Algorithm bias** — Model architectures or training procedures that amplify existing patterns
+- **Deployment bias** — Systems used in contexts they were not designed for, or by populations not represented in training
+
+Detection techniques:
+
+- Statistical parity testing across protected groups
+- Disparate impact analysis on model decisions
+- Error rate analysis by subgroup
+- Regular audits with updated data
+
+Mitigation approaches:
+
+- Rebalancing or augmenting training data
+- Applying fairness constraints during training
+- Post-processing model outputs to meet fairness criteria
+- Human review for high-stakes decisions
+
+## Model monitoring
+
+Deployed models require ongoing monitoring:
+
+- **Performance drift** — Model accuracy degrading over time as the data distribution changes
+- **Data drift** — Input data distributions shifting from what the model was trained on
+- **Concept drift** — The relationship between inputs and correct outputs changing
+- **Operational metrics** — Latency, error rates, throughput, and resource utilization
+
+Establish automated alerts for significant deviations and a process for model retraining or retirement.
+
+## Regulatory compliance
+
+AI regulation is evolving rapidly. Key frameworks FDEs should understand:
+
+- **EU AI Act** — Risk-based classification of AI systems with requirements proportional to risk level
+- **Industry regulations** — Financial services, healthcare, and other regulated industries have specific AI governance requirements
+- **Data protection laws** — GDPR, CCPA, and similar regulations govern how personal data is used in AI training and inference
+- **Sector-specific guidance** — Banking regulators, healthcare agencies, and other bodies issue AI-specific guidance
+
+Design AI systems to be auditable from the start. Retrofitting compliance is expensive and often impossible.

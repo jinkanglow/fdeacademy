@@ -1,0 +1,62 @@
+---
+title: Business Rule Formalization
+description: Extracting, structuring, and maintaining business rules — from stakeholder conversations to executable logic.
+section: business
+order: 6
+difficulty: intermediate
+estimatedMinutes: 10
+related: [business-process-modeling, domain-driven-design]
+status: reviewed
+---
+
+Business rules are the logic that governs how an organization operates: who can approve what, when an exception triggers, how a price is calculated, what conditions must be met before a shipment can proceed. These rules often live in people's heads, in spreadsheets, or scattered across policy documents. An FDE's job frequently involves extracting these rules, formalizing them into something precise enough to implement, and building systems that enforce them correctly.
+
+## Extracting rules from conversations
+
+Stakeholders rarely state business rules as clean conditional logic. Instead, they describe situations: "If the order is over $50,000, it needs VP approval, unless it's a renewal from an existing customer with a clean payment history — then the regional manager can approve it." Inside that sentence are at least three rules, two exceptions, and a dependency on data from another system.
+
+Extraction techniques that work in practice:
+
+**Decision mining** — Walk through recent real cases. "Show me the last five orders that needed special approval. What triggered it?" Specific examples reveal rules that general descriptions miss.
+
+**Exception focus** — Ask about what goes wrong. "When does this process break down?" Exception handling often contains the most complex and least documented business logic.
+
+**Boundary testing** — Probe edge cases. "What happens if the order is exactly $50,000? What if the customer's payment history has one late payment from three years ago?" These questions expose ambiguity in rules that stakeholders think are clear.
+
+## Structuring rules
+
+Once extracted, business rules need a formal representation. Several approaches work depending on complexity:
+
+**Decision tables** organize rules into rows of conditions and outcomes. Each row represents one rule. Columns represent input conditions and the resulting action. Decision tables make it easy to spot gaps (combinations of conditions with no defined outcome) and conflicts (the same conditions leading to different outcomes).
+
+For the approval example above, a decision table might have columns for order amount, customer type, payment history, and the required approver. Each row defines one approval path.
+
+**Decision trees** work better when rules have sequential dependencies — the answer to one question determines which question to ask next. They are easier for stakeholders to validate because they mirror how people actually think through decisions.
+
+**Rule catalogs** are structured lists of individual rules, each with an identifier, plain-language description, formal condition, action, and source (who defined this rule and when). Rule catalogs are useful for systems with hundreds of rules where the relationships between rules are loose.
+
+## Rules engines vs. code
+
+When implementing business rules, the choice between a rules engine and application code involves trade-offs:
+
+**Rules engines** (Drools, AWS Rules Engine, custom engines) externalize rules from application logic. Business users can potentially modify rules without code changes. This works well when rules change frequently, when non-technical stakeholders need to manage rules, or when regulatory requirements mandate that rules be auditable and separately versioned.
+
+**Application code** is simpler to develop, test, and debug. When rules are stable, deeply intertwined with application logic, or require complex data lookups, encoding them in code with good test coverage is often more practical than introducing a rules engine.
+
+The decision often comes down to change frequency. If rules change quarterly and require business approval, a rules engine provides a governed change process. If rules change with each release and are defined by engineers, code is simpler.
+
+## Maintaining rules as requirements evolve
+
+Business rules are not static. Regulations change, business strategies shift, and edge cases accumulate. A system that formalizes business rules needs a maintenance strategy:
+
+**Version control for rules.** Every rule change should be tracked — who changed it, when, why, and what the previous version was. This is essential for audit trails in regulated industries and useful everywhere for debugging.
+
+**Impact analysis.** Before changing a rule, understand what it affects. A rule that determines pricing may feed into invoicing, revenue recognition, and reporting. Changing it without updating downstream systems creates inconsistencies.
+
+**Testing.** Business rules need automated tests just like application code. For each rule, define test cases that cover the expected outcome, boundary conditions, and interactions with other rules. Run these tests before deploying rule changes.
+
+## Connecting rules to domain models
+
+Formalized business rules should reference the same entities and relationships defined in the domain model. If the domain model defines "Customer," "Order," and "Approval," the business rules should use those same terms — not synonyms or abbreviations that create ambiguity.
+
+This alignment between rules and domain models is where domain-driven design and business rule formalization intersect. The ubiquitous language that DDD establishes becomes the vocabulary for expressing business rules, ensuring that stakeholders, developers, and the system itself all use the same terms to mean the same things.

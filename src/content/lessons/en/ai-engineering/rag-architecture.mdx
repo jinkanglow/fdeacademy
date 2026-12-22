@@ -1,0 +1,94 @@
+---
+title: Retrieval-Augmented Generation
+description: Connecting language models to enterprise knowledge through retrieval — architecture, chunking, and evaluation.
+section: ai-engineering
+order: 4
+difficulty: advanced
+estimatedMinutes: 14
+related: [model-engineering, ai-application-design]
+status: reviewed
+---
+
+Retrieval-Augmented Generation (RAG) connects a language model to external knowledge by retrieving relevant documents before generating a response. Instead of relying solely on what the model learned during training, RAG supplies context from the customer's own data — policies, technical documentation, case histories, operational records — at inference time.
+
+## Why RAG instead of fine-tuning
+
+Fine-tuning bakes knowledge into model weights. RAG keeps knowledge external and queryable. The trade-offs determine which approach fits:
+
+| Dimension | RAG | Fine-tuning |
+|-----------|-----|-------------|
+| Knowledge updates | Immediate — update the document store | Slow — retrain or re-tune the model |
+| Data requirements | Documents in any format | Curated training examples |
+| Auditability | Retrieved sources can be cited | Model internals are opaque |
+| Cost | Retrieval infrastructure + LLM inference | Training compute + LLM inference |
+| Hallucination control | Grounds responses in retrieved evidence | Model may still hallucinate |
+
+For enterprise use cases where knowledge changes frequently and decisions must be traceable, RAG is usually the better starting point. Fine-tuning is better for teaching the model a consistent style or behavior pattern.
+
+## RAG pipeline architecture
+
+A production RAG system has three stages:
+
+### 1. Ingestion
+
+Documents are loaded, cleaned, split into chunks, converted to embeddings, and stored in a vector database. This happens offline, ahead of queries.
+
+**Chunking strategies** matter more than most teams realize:
+
+- **Fixed-size chunks** (e.g., 512 tokens with overlap) — Simple and predictable, but may split concepts mid-sentence
+- **Semantic chunks** — Split at paragraph or section boundaries to preserve meaning
+- **Hierarchical chunks** — Store both document-level summaries and detailed sections; retrieve at the appropriate level
+- **Sliding window with overlap** — Prevents losing context at chunk boundaries
+
+Chunk size affects retrieval quality directly. Chunks too small lose context. Chunks too large dilute relevance and consume model context window.
+
+### 2. Retrieval
+
+When a user asks a question, the system converts the query to an embedding and searches the vector database for the most similar chunks. The top results become context for the language model.
+
+**Hybrid search** combines vector similarity with keyword search (BM25). Vector search finds semantically similar content even when exact words differ. Keyword search finds exact matches that vector search may rank lower. Combining both improves recall significantly.
+
+**Reranking** applies a cross-encoder or other scoring model to the initial retrieval results, reordering them by relevance before passing to the LLM. This two-stage approach lets you retrieve broadly (fast, cheap) and then filter precisely (slower, more accurate).
+
+### 3. Generation
+
+The retrieved chunks are assembled into a prompt with the user's question. The language model generates a response grounded in the retrieved context. The prompt should instruct the model to:
+
+- Answer based on the provided context
+- Cite specific documents or sections
+- State when the context does not contain enough information to answer
+- Avoid adding information not present in the retrieved documents
+
+## Vector databases
+
+Embeddings need a database optimized for similarity search:
+
+- **Pinecone, Weaviate, Qdrant** — Purpose-built vector databases with filtering, metadata, and scaling features
+- **pgvector** — PostgreSQL extension; good when you already run Postgres and want to avoid a new service
+- **Elasticsearch with vector search** — Useful when you need both keyword and vector search in one system
+
+Choose based on scale, existing infrastructure, and operational simplicity. For most FDE engagements, pgvector or a managed service is sufficient.
+
+## Evaluation
+
+RAG systems need measurement at each stage:
+
+**Retrieval quality:**
+- **Recall@k** — What fraction of relevant documents appear in the top k results?
+- **Mean Reciprocal Rank** — How high does the first relevant result rank?
+- Build a test set of questions with known relevant documents and measure retrieval performance.
+
+**Generation quality:**
+- **Faithfulness** — Does the generated answer use only information from retrieved documents?
+- **Relevance** — Does the answer address the question?
+- **Completeness** — Does the answer cover the key points from the retrieved context?
+
+Automated evaluation frameworks (RAGAS, DeepEval) can measure these dimensions, but manual review remains essential for catching subtle errors.
+
+## Common failure modes
+
+- **Retrieval misses** — The relevant document exists but was not retrieved. Caused by poor chunking, missing metadata filters, or embedding model limitations.
+- **Context window overflow** — Too many chunks are stuffed into the prompt, exceeding the model's context window or diluting relevance.
+- **Hallucination despite context** — The model ignores retrieved context and generates from its training data. Mitigate with explicit grounding instructions and output validation.
+- **Stale data** — The document store is not updated when source documents change. Build ingestion pipelines that detect and re-index changes.
+- **Multi-hop reasoning failure** — The answer requires information from multiple documents that the model fails to synthesize. Consider query decomposition or iterative retrieval.

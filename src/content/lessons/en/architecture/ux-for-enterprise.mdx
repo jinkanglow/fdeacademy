@@ -1,0 +1,73 @@
+---
+title: User Experience in Enterprise Solutions
+description: Why UX matters for enterprise adoption and how FDEs design interfaces that fit real workflows, not consumer expectations.
+section: architecture
+order: 5
+difficulty: intermediate
+estimatedMinutes: 10
+related: [solution-design, change-management]
+status: reviewed
+---
+
+Enterprise software has a reputation for poor user experience. This reputation is often deserved — but the solution is not to copy consumer design patterns. Enterprise users have different needs, different contexts, and different definitions of "good." An FDE who understands these differences builds solutions that people actually use.
+
+## Enterprise users are not consumers
+
+Consumer applications optimize for first impressions and minimal learning curves. Enterprise applications serve people who use them eight hours a day, often under time pressure, with complex data and high-stakes decisions. What works for a shopping app fails in an operations center.
+
+Enterprise users typically value:
+
+- **Information density** over visual simplicity — a trader needs forty data points visible simultaneously, not a clean card layout with one metric each
+- **Keyboard efficiency** over discoverability — power users resent reaching for the mouse
+- **Predictability** over novelty — changing the interface disrupts muscle memory built over months
+- **Configurability** over opinionated defaults — different roles need different views of the same data
+
+## Workflow-first design
+
+The most common UX mistake in enterprise software is designing screens instead of workflows. A screen-first approach produces beautiful individual pages that force users to navigate back and forth to complete a single task.
+
+Workflow-first design starts by mapping the sequence of decisions and actions a user performs. For each workflow, ask: what information does the user need at each step? What action do they take? What happens next? Then design the interface to support that flow with minimal navigation.
+
+This often means putting more on a single screen than a consumer designer would consider acceptable. The measure is not aesthetic minimalism — it is whether the user can complete their task without leaving the page.
+
+## Information density and clarity
+
+High density does not mean clutter. The difference is structure:
+
+- **Visual hierarchy** directs attention — size, weight, color, and position signal what matters most
+- **Consistent alignment** reduces cognitive load — grids and columns let the eye scan predictably
+- **Progressive disclosure** manages complexity — show summary by default, detail on demand
+- **Meaningful whitespace** groups related information — space between groups, not between every element
+
+A well-designed dense interface feels calm despite showing a lot of data. A poorly designed sparse interface feels confusing despite showing little.
+
+## Designing for training and onboarding
+
+Enterprise software must be learnable, but "intuitive" is not the right goal. Complex domains require complex tools. The question is whether a new user can become productive within a reasonable training period.
+
+Design decisions that support learnability:
+
+- Consistent patterns across the application — once a user learns how filtering works in one view, it works the same everywhere
+- Contextual help that explains domain concepts, not just UI elements
+- Sensible defaults that work for common cases while allowing expert customization
+- Error messages that explain what went wrong and suggest what to do, not just "invalid input"
+
+## Dashboard and reporting patterns
+
+Dashboards are the most requested and most frequently misused pattern in enterprise software. A dashboard that shows everything is a dashboard that shows nothing.
+
+Effective enterprise dashboards follow a principle: **answer one question well.** An operations dashboard answers "is anything broken right now?" A management dashboard answers "are we on track this quarter?" Combining both into one screen serves neither audience.
+
+For reporting, let users define and save their own views rather than building dozens of pre-built reports. The reports you anticipate will never match the questions users actually ask.
+
+## Accessibility in enterprise
+
+Enterprise accessibility is a legal requirement in many jurisdictions, but more importantly, it is a practical one. Enterprise users include people with visual impairments, motor limitations, and cognitive differences. They also include people working on low-bandwidth connections, old hardware, or non-standard screen configurations.
+
+Minimum standards: semantic HTML, keyboard navigation for all actions, sufficient color contrast, screen reader compatibility for critical workflows. These are not add-ons — they are easier to build in from the start than to retrofit.
+
+## The FDE's role in UX
+
+FDEs are not UI designers, but they are often the closest observer of how users actually work. This makes them uniquely positioned to identify UX problems that a designer working from requirements documents would miss. When you see a user copy data from one screen to paste it into another, or keep a spreadsheet open alongside the application, you are seeing a UX failure that no wireframe review would catch.
+
+Document these observations. They are some of the highest-value inputs to solution design.

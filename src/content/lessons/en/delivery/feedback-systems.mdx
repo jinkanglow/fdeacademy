@@ -1,0 +1,63 @@
+---
+title: Feedback Systems and Continuous Iteration
+description: Building effective feedback loops that drive post-deployment improvement in enterprise solutions.
+section: delivery
+order: 7
+difficulty: intermediate
+estimatedMinutes: 10
+related: [continuous-optimization, training-enablement]
+status: reviewed
+---
+
+A deployed solution is a hypothesis. Users interact with it in ways you did not predict, edge cases emerge that discovery missed, and business conditions change. Feedback systems turn these signals into actionable improvements rather than accumulating frustration.
+
+## Feedback channels
+
+Different channels capture different types of information. No single channel gives a complete picture.
+
+**Usage analytics** show what users actually do, which often differs from what they say they do. Track core workflow completion rates, feature adoption, error rates, and time-on-task. Analytics reveal patterns across the user population but do not explain why users behave as they do.
+
+**Support tickets** capture friction points that users find severe enough to report. Categorize and trend tickets to identify systemic issues. A single complaint is anecdotal; ten tickets about the same workflow indicate a design problem.
+
+**Structured surveys** collect opinions at scale. Keep surveys short and focused — five questions targeting specific aspects of the experience. Long surveys suffer from response fatigue and selection bias. Run surveys at consistent intervals to track trends rather than snapshots.
+
+**User interviews** provide depth that quantitative channels miss. Interview a cross-section of users quarterly, including power users, struggling users, and people who stopped using the system. Ask about their actual workflow, not their opinions about features.
+
+**Stakeholder check-ins** capture the business perspective. Are the promised KPIs improving? Has the business context changed? Are new use cases emerging that the current solution could address?
+
+## Prioritizing feedback
+
+Not all feedback deserves the same response. Prioritize based on:
+
+**Impact** — How many users are affected, and how severely? A bug in the core workflow that every user encounters daily outranks a cosmetic issue in an admin panel.
+
+**Alignment** — Does addressing this feedback advance the solution's strategic goals? Feature requests that drift from the original value proposition may indicate scope creep rather than genuine improvement opportunities.
+
+**Effort** — What does it cost to address? Quick wins that improve daily experience build user trust and create goodwill for larger changes that take longer to deliver.
+
+**Urgency** — Is the problem getting worse? Feedback about data quality degradation or increasing error rates may indicate systemic issues that compound over time.
+
+A simple two-by-two of impact versus effort provides a reasonable starting framework. Address high-impact, low-effort items immediately. Plan high-impact, high-effort items for the next iteration cycle. Deprioritize low-impact items unless they cluster into a pattern.
+
+## Closing the feedback loop
+
+Collecting feedback without visible response erodes trust quickly. Users who report problems and see no change stop reporting. The feedback channel dies, and you lose visibility into the system's real performance.
+
+Close the loop by:
+
+- Acknowledging every piece of feedback, even if the response is "we have noted this but cannot address it this quarter"
+- Communicating what you changed and why, connecting improvements back to specific feedback
+- Explaining what you chose not to change and the reasoning behind that decision
+- Sharing metrics that show the impact of changes — "after the workflow redesign, task completion time dropped from 12 minutes to 4 minutes"
+
+## Enterprise-specific considerations
+
+**NPS and CSAT** are common satisfaction metrics, but interpret them carefully in enterprise contexts. Users of internal tools did not choose to use them and may not have alternatives. Low NPS does not necessarily indicate a bad solution — it may reflect organizational frustration or change resistance. Track trends rather than absolute scores.
+
+**A/B testing** is powerful in consumer products but complex in enterprise environments. Users often communicate with each other, contaminating test groups. Enterprise workflows are interconnected, making it difficult to change one element without affecting others. When A/B testing is feasible, keep the scope narrow and the test duration short.
+
+**Iteration cadence** in enterprise settings is typically longer than in consumer products. Users need stability — frequent changes to core workflows disrupt muscle memory and require retraining. Batch improvements into planned releases with adequate notice, training updates, and rollback procedures. Reserve out-of-cycle changes for critical bug fixes and security issues.
+
+## From feedback to learning
+
+The most valuable output of a feedback system is not a prioritized backlog — it is updated understanding of the problem space. Each iteration cycle should sharpen your model of how users work, what they value, and where the solution falls short of the operational reality. This learning feeds back into discovery and design for the next phase of the engagement.

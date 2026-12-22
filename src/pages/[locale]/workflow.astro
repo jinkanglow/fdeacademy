@@ -1,0 +1,14 @@
+---
+import LocaleLayout from '../../layouts/LocaleLayout.astro';
+import ProcessFlow from '../../components/diagrams/ProcessFlow.astro';
+import { localeHref, locales, localize, type Locale } from '../../data/curriculum';
+export function getStaticPaths() { return locales.map((locale) => ({ params: { locale } })); }
+const locale = Astro.params.locale as Locale;
+---
+<LocaleLayout locale={locale} title={localize(locale, 'FDE Workflow', 'FDE 工作流程')} description={localize(locale, 'A practical overview of common FDE work stages.', '了解 FDE 工作中常见的阶段。')} path="workflow/">
+  <p class="locale-eyebrow">{localize(locale, 'A working model', '工作参考模型')}</p>
+  <h1>{localize(locale, 'A workflow that can loop back', '一个会反复迭代的工作流程')}</h1>
+  <p class="locale-lead">{localize(locale, 'FDE projects often move through discovery, system understanding, design, integration, validation, and improvement. These stages help organize the work, but teams may revisit them as they learn.', 'FDE 项目通常会经历问题发现、系统理解、方案设计、集成、验证和改进。这些阶段有助于梳理工作，但团队会根据新信息反复调整。')}</p>
+  <ProcessFlow label={localize(locale, 'A useful way to organize the work', '梳理工作的一种参考方式')} steps={locale === 'en' ? ['Discover', 'Understand', 'Design', 'Integrate', 'Validate', 'Improve'] : ['发现', '理解', '设计', '集成', '验证', '改进']} />
+  <a href={localeHref(locale, 'learn')}>{localize(locale, 'Explore the learning chapters', '查看学习章节')}</a>
+</LocaleLayout>

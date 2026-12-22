@@ -1,0 +1,65 @@
+---
+title: Domain-Driven Design
+description: Using DDD concepts to bridge business understanding and software architecture in FDE work.
+section: architecture
+order: 4
+difficulty: intermediate
+estimatedMinutes: 12
+related: [solution-design, technology-selection]
+status: reviewed
+---
+
+Domain-Driven Design (DDD) is a set of principles for structuring software around the actual shape of a business domain. For FDEs, DDD matters because enterprise problems are domain problems — the complexity lives in the business rules, not in the technology.
+
+## Ubiquitous language
+
+The single most useful DDD idea is ubiquitous language: a shared vocabulary that business stakeholders and engineers use consistently in conversation, documentation, and code. When the code uses different terms than the business, every conversation requires translation, and translation creates errors.
+
+Build the language during discovery. When a customer says "case," find out whether that means a support ticket, a legal matter, or a shipping container. Write the agreed definitions down and use them in variable names, API endpoints, and database columns. If the team disagrees about a term, that disagreement usually signals a design decision that needs resolution.
+
+## Bounded contexts
+
+A bounded context is a boundary within which a particular model is consistent. Different parts of an enterprise often use the same word to mean different things. In a logistics company, "shipment" in the warehouse system tracks physical packages; in the billing system, it tracks invoiced deliveries. Forcing both into one model creates brittle, confusing software.
+
+Identify bounded contexts by watching where language diverges between teams or departments. Each context gets its own model, its own code, and clear interfaces to other contexts. FDEs frequently work at the seams between contexts — integrating systems that model the same reality differently.
+
+## Strategic vs. tactical DDD
+
+**Strategic DDD** is about deciding where to invest modeling effort. Not every part of a system deserves a rich domain model. Classify areas as:
+
+- **Core domain** — The competitive differentiator; invest in careful modeling
+- **Supporting subdomain** — Necessary but not differentiating; keep it simple
+- **Generic subdomain** — Commodity capability; buy or reuse
+
+FDEs use this classification to focus limited engagement time on the parts of the system that create the most business value.
+
+**Tactical DDD** provides implementation patterns:
+
+- **Entities** — Objects with identity that persists over time (an order, a patient, an account)
+- **Value objects** — Objects defined by their attributes, not identity (an address, a money amount, a date range)
+- **Aggregates** — Clusters of entities that change together and enforce invariants as a unit
+- **Domain events** — Records of something meaningful that happened in the domain ("OrderShipped," "ClaimApproved")
+
+## Aggregates and consistency
+
+An aggregate defines a consistency boundary. All changes within an aggregate happen atomically; changes across aggregates happen eventually. This matters for system design because it determines where you can use transactions and where you need eventual consistency.
+
+Choose aggregate boundaries by asking: "What data must be consistent at all times?" A purchase order and its line items are probably one aggregate. A purchase order and the customer's account balance are probably two — they can be consistent eventually.
+
+## Domain events in practice
+
+Domain events decouple parts of a system. When an order is shipped, the fulfillment context publishes a "ShipmentDispatched" event. The billing context subscribes and generates an invoice. Neither context needs to know the other's internals.
+
+This pattern is especially valuable in FDE work because enterprise integrations often cross organizational boundaries. Events provide a natural integration contract that respects each team's autonomy.
+
+## Applying DDD as an FDE
+
+You will rarely run a full DDD initiative during an engagement. Instead, use DDD concepts selectively:
+
+- Use ubiquitous language from day one to reduce miscommunication
+- Identify bounded contexts when integrating systems that model the same domain differently
+- Use strategic classification to focus your effort on the core domain
+- Apply aggregate boundaries when designing data models and APIs
+- Use domain events when you need loose coupling between systems or teams
+
+The goal is not to build a textbook DDD architecture. It is to use domain thinking to design software that fits the customer's actual business structure and evolves with it.

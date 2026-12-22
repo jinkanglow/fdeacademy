@@ -1,0 +1,59 @@
+---
+title: Written Communication
+description: Writing effectively for technical and business audiences — from design documents to status reports.
+section: fde-thinking
+order: 5
+difficulty: beginner
+estimatedMinutes: 8
+related: [executive-communication, knowledge-management]
+status: reviewed
+---
+
+FDEs write more than they present. Design documents, status reports, decision records, and technical briefs are the persistent artifacts of an engagement. Good writing accelerates alignment, reduces meetings, and creates a record that outlasts the engagement.
+
+## Principles
+
+**Write for the reader, not yourself.** Before writing, identify who will read this document and what they need from it. A status report for a project sponsor serves a different purpose than a technical brief for the integration team. Let the reader's needs determine the structure, length, and level of detail.
+
+**Lead with the conclusion.** State the most important information in the first paragraph. Busy readers may read only the first few sentences. If they stop there, they should still know the essential point.
+
+**Be specific.** "Performance improved significantly" tells the reader nothing. "P95 response time dropped from 2.3 seconds to 340 milliseconds" tells them exactly what happened. Specificity builds trust; vagueness erodes it.
+
+**Prefer short sentences.** Long sentences with multiple clauses force readers to hold several ideas in memory simultaneously. Break complex thoughts into separate sentences. If a sentence requires rereading, it is too long.
+
+## Document types
+
+### Design documents
+
+A design document explains what you plan to build, why, and how. It serves two purposes: aligning stakeholders before work begins and creating a record of decisions for future reference.
+
+Structure: problem statement, proposed solution, alternatives considered, trade-offs, timeline, and open questions. The alternatives section is critical — it demonstrates that you evaluated options rather than defaulting to the first idea.
+
+### Status reports
+
+Status reports answer three questions: what happened since the last report, what happens next, and what risks or blockers need attention. Keep them factual and concise. Use bullet points. Highlight changes from the plan rather than restating the entire plan.
+
+A common mistake is writing status reports that only describe progress. If nothing changed about risks, blockers, or the timeline, say so explicitly — silence is ambiguous.
+
+### Architecture Decision Records (ADRs)
+
+An ADR documents a single architectural decision: the context, the decision, the rationale, and the consequences. ADRs are valuable because they capture not just what was decided but why, which is the information most likely to be lost over time.
+
+Keep ADRs short — one page is usually sufficient. Store them alongside the code or in a shared knowledge base where future engineers will find them.
+
+### Technical briefs
+
+A technical brief explains a system, pattern, or finding for a mixed audience. Lead with what the reader needs to know, then provide technical depth for those who want it. Use diagrams sparingly but effectively — a well-labeled architecture diagram communicates more than paragraphs of description.
+
+## Writing for async teams
+
+In distributed teams, written communication replaces many conversations that would happen in person. This raises the stakes for clarity:
+
+- **Be explicit about action items.** "We should consider changing the API" is not an action item. "Maria will evaluate the API change and share a recommendation by Friday" is.
+- **Provide context.** The reader may encounter your message hours later in a different mental context. Include enough background that the message stands on its own.
+- **Use threading and formatting.** Long discussions in flat channels become unreadable. Use threads, headers, and bullet points to structure information.
+- **Distinguish requests from information.** Make clear whether you are asking someone to do something, requesting input, or simply sharing an update.
+
+## Editing
+
+First drafts are for getting ideas down. Second drafts are for the reader. After writing, set the document aside for at least an hour, then reread it from the reader's perspective. Cut every sentence that does not serve the reader's purpose. Remove qualifiers, hedging language, and unnecessary preamble. The goal is not elegance — it is clarity and speed of comprehension.

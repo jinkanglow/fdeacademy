@@ -1,0 +1,75 @@
+---
+title: System Integration Patterns
+description: API design, middleware, legacy system integration, and event-driven architecture for enterprise FDE work.
+section: data-systems
+order: 2
+difficulty: intermediate
+estimatedMinutes: 12
+related: [data-engineering-fundamentals, platform-tooling, api-design-patterns]
+status: reviewed
+---
+
+Enterprise environments are ecosystems of interconnected systems. An FDE's solution must integrate with what already exists — ERP systems, CRMs, custom databases, third-party services, and sometimes spreadsheets that run critical processes. Integration is where good designs meet messy reality.
+
+## Integration strategies
+
+### API-first integration
+
+Modern systems expose REST or GraphQL APIs. When APIs exist, they are the preferred integration path because they provide:
+
+- Defined contracts (request/response schemas)
+- Authentication and authorization controls
+- Rate limiting and versioning
+- Documentation (sometimes)
+
+Challenges: APIs may not expose the data you need, may have rate limits that constrain your use case, or may be poorly documented. Always test with real data before committing to an API-based design.
+
+### Database-level integration
+
+When no API exists, you may need to read from or write to databases directly. This is common with legacy systems. Risks include:
+
+- Breaking application logic that expects certain data patterns
+- Missing business rules that the application enforces but the database does not
+- Schema changes in the source system breaking your integration
+- Performance impact on the source system
+
+Use database-level integration as a last resort and isolate it behind an abstraction layer.
+
+### File-based integration
+
+Many enterprise processes still exchange data through files — CSV exports, Excel spreadsheets, XML feeds. File-based integration is common for:
+
+- Batch data exchanges between organizations
+- Legacy systems with no API or database access
+- Regulatory reporting with prescribed formats
+
+Design file-based integrations with robust error handling: files may be late, malformed, duplicated, or missing.
+
+### Event-driven integration
+
+Event-driven architecture decouples systems by communicating through events (messages). A system publishes an event when something happens; interested systems subscribe and react. Benefits:
+
+- Loose coupling — systems do not need to know about each other
+- Scalability — events can be processed in parallel
+- Resilience — if a consumer is down, events queue until it recovers
+
+Event-driven integration is particularly valuable when multiple systems need to react to the same business event (e.g., a new order triggers inventory checks, fulfillment planning, and billing).
+
+## Handling legacy systems
+
+Legacy systems are not problems to be solved — they are constraints to be respected. They often encode decades of business logic and handle critical processes. When integrating with legacy systems:
+
+- **Understand before you change.** Map what the legacy system does, including edge cases and undocumented behavior.
+- **Wrap, do not replace.** Build an integration layer around the legacy system rather than modifying it.
+- **Plan for failure.** Legacy systems may have unexpected downtime, slow response times, or data format quirks.
+- **Respect ownership.** The team that maintains the legacy system has context you do not. Collaborate with them.
+
+## Integration testing
+
+Integration points are where enterprise solutions most commonly fail. Test:
+
+- Happy path with realistic data volumes
+- Error conditions (network failures, timeouts, malformed data)
+- Performance under expected load
+- Authentication and authorization edge cases
+- Data type mismatches and encoding issues

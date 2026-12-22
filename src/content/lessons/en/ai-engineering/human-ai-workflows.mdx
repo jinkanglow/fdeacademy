@@ -1,0 +1,79 @@
+---
+title: Designing Human-AI Workflows
+description: How to design collaboration patterns between humans and AI systems — levels of automation, trust calibration, and fallback mechanisms.
+section: ai-engineering
+order: 5
+difficulty: intermediate
+estimatedMinutes: 12
+related: [ai-application-design, ai-governance]
+status: reviewed
+---
+
+AI systems rarely replace human decision-making entirely. In enterprise environments, the most effective AI applications augment human capabilities rather than automating them away. Designing these human-AI collaboration patterns is one of the most consequential decisions an FDE makes — it determines whether an AI feature is trusted, adopted, and valuable.
+
+## Levels of automation
+
+Not every task needs the same degree of AI involvement. A useful framework defines five levels:
+
+**Level 1: AI assists.** The human does the work; AI provides suggestions or information. Example: a search tool that surfaces relevant documents while an analyst writes a report. The human retains full control.
+
+**Level 2: AI recommends.** AI analyzes the situation and proposes an action. The human reviews and decides. Example: a fraud detection system that flags suspicious transactions for human review.
+
+**Level 3: AI acts with oversight.** AI takes action by default, but a human can override. Example: an automated email response system where a supervisor reviews a sample of outgoing messages.
+
+**Level 4: AI acts with exceptions.** AI handles routine cases autonomously. Humans handle only the cases AI cannot resolve or where confidence is low. Example: automated insurance claim processing that escalates complex claims.
+
+**Level 5: Full automation.** AI acts without human involvement. Appropriate only when errors are low-cost and reversible, or when the domain is narrow and well-understood. Example: automated spam filtering.
+
+Most enterprise AI applications should operate at Levels 2–4. The right level depends on the cost of errors, the reversibility of actions, and the domain's tolerance for mistakes.
+
+## Human-in-the-loop vs human-on-the-loop
+
+**Human-in-the-loop (HITL):** Every AI decision requires human approval before execution. This is appropriate when errors are costly and irreversible — medical diagnoses, financial transactions above a threshold, legal document review.
+
+**Human-on-the-loop (HOTL):** AI acts autonomously while humans monitor aggregate performance and intervene when needed. This scales better but requires good monitoring and clear escalation triggers.
+
+The choice between HITL and HOTL often changes over time. Start with HITL while the system builds a track record, then transition to HOTL as confidence grows and edge cases are addressed.
+
+## Trust calibration
+
+Users who over-trust AI accept bad recommendations without question. Users who under-trust AI ignore good recommendations and do everything manually. Neither extreme is productive.
+
+Design for appropriate trust:
+
+- **Show confidence levels.** When the model is 95% confident, say so. When it is 60% confident, say that too. Users learn to calibrate their review effort to the model's uncertainty.
+- **Explain the basis.** "This transaction is flagged because the amount is 10x the account's average and the merchant is new" is more trustworthy than "this transaction is flagged."
+- **Track accuracy visibly.** If users can see that the system is correct 94% of the time, they develop appropriate trust. If accuracy is hidden, trust becomes a matter of personal inclination.
+- **Make disagreement easy.** Users should be able to override AI recommendations without friction. If overriding requires three clicks and a justification, users will accept bad recommendations to save time.
+
+## Fallback mechanisms
+
+Every AI-augmented workflow needs a plan for when the AI fails:
+
+- **Graceful degradation** — the workflow continues without AI assistance, reverting to the manual process. This requires that the manual process still exists and people still know how to do it.
+- **Confidence thresholds** — below a configurable confidence level, the system does not make a recommendation and routes the case to a human.
+- **Circuit breakers** — if the model's error rate spikes, automatically disable AI recommendations and alert the operations team.
+- **Audit trails** — every AI recommendation, every human decision, and every override is logged. When something goes wrong, you need to reconstruct what happened and why.
+
+## Task decomposition for AI augmentation
+
+Not every part of a workflow benefits equally from AI. Decompose workflows into individual tasks and evaluate each:
+
+- **Structured, repetitive tasks** with clear success criteria are strong candidates for AI automation
+- **Tasks requiring domain expertise** benefit from AI-assisted information retrieval and analysis
+- **Tasks requiring judgment, empathy, or negotiation** are poorly suited for AI and should remain human-driven
+- **Tasks with legal or regulatory implications** require human accountability regardless of AI capability
+
+The best human-AI workflows assign each task to whoever — human or AI — does it best, with clear handoffs between them.
+
+## Measuring human+AI system performance
+
+Measure the combined system, not the AI model in isolation:
+
+- **End-to-end accuracy** — including both AI recommendations and human decisions
+- **Throughput** — how many cases the combined system processes per unit time
+- **Time to decision** — how long it takes to reach a final decision
+- **Override rate** — how often humans disagree with AI, and whether those overrides improve outcomes
+- **User satisfaction** — whether the people using the system find it helpful or frustrating
+
+A model with 90% accuracy that users ignore has 0% effective accuracy. A model with 80% accuracy that users trust and correct where needed has near-100% effective accuracy. The human-AI system is what matters.

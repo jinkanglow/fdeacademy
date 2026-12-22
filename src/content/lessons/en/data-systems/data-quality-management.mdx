@@ -1,0 +1,73 @@
+---
+title: Data Quality Management
+description: Measuring, monitoring, and improving data quality — the dimensions that matter and the strategies that work in enterprise environments.
+section: data-systems
+order: 5
+difficulty: intermediate
+estimatedMinutes: 12
+related: [data-engineering-fundamentals, platform-tooling]
+status: reviewed
+---
+
+Data quality is the foundation that determines whether a technical solution delivers value or generates confusion. An FDE can build a sophisticated analytics pipeline, but if the input data is incomplete, inconsistent, or stale, the outputs will be misleading. Understanding data quality is not an academic exercise — it is a practical skill that affects every engagement.
+
+## The dimensions of data quality
+
+Data quality is not a single metric. It has multiple dimensions, each relevant in different contexts:
+
+**Accuracy** — Does the data correctly represent the real-world entity or event it describes? An address field that contains a valid address format but the wrong address is accurate in format but inaccurate in content. Accuracy is often the hardest dimension to measure because it requires comparison against a trusted source of truth.
+
+**Completeness** — Are all expected values present? A customer record missing a phone number is incomplete. Completeness is usually measurable: count the null or empty values in required fields. But the threshold for acceptable completeness varies — 95% complete contact information might be fine for marketing, but 99.99% is required for regulatory reporting.
+
+**Timeliness** — Is the data current enough for its intended use? A warehouse inventory count from yesterday is timely for monthly reporting but not for real-time order fulfillment. Timeliness is relative to the business process that consumes the data.
+
+**Consistency** — Do different representations of the same entity agree? If the CRM says a customer is in New York and the billing system says they are in New Jersey, one of them is wrong. Consistency problems often indicate integration issues between systems.
+
+**Validity** — Does the data conform to expected formats and business rules? A date field containing "2024-13-45" is invalid. Validity checks are the easiest to automate and should be the first line of defense.
+
+**Uniqueness** — Is each entity represented exactly once? Duplicate records are common in systems that receive data from multiple sources. Deduplication is straightforward in concept but difficult in practice, especially when matching criteria are fuzzy (is "J. Smith" at "123 Main St" the same as "John Smith" at "123 Main Street"?).
+
+## Data profiling
+
+Before improving data quality, you need to understand its current state. Data profiling analyzes existing data to discover patterns, anomalies, and statistics:
+
+- **Column analysis** — For each field: data type distribution, null percentage, distinct value count, min/max/mean for numeric fields, most common values, pattern analysis for strings
+- **Cross-column analysis** — Correlations between fields, functional dependencies (does zip code always determine state?), referential integrity between tables
+- **Temporal analysis** — How data changes over time, arrival patterns, staleness distribution
+
+Profile data early in an engagement. The results often reveal problems that stakeholders are unaware of and that will affect solution feasibility.
+
+## Quality monitoring
+
+Data quality is not a one-time fix. It degrades continuously as source systems change, new data sources are added, and human data entry introduces errors. Continuous monitoring catches degradation before it impacts downstream systems.
+
+Effective monitoring strategies:
+
+**Statistical process control** — Establish baselines for key quality metrics (completeness percentage, duplicate rate, value distributions) and alert when metrics deviate beyond expected bounds. A sudden drop in completeness often signals a source system change.
+
+**Data contracts** — Formal agreements between data producers and consumers that specify the expected schema, quality thresholds, and freshness requirements. When a producer violates the contract, consumers are notified before they process bad data.
+
+**Validation at ingestion** — Check data quality as it enters your pipeline, not after it has propagated through multiple transformations. Reject or quarantine records that fail validation rules, and route them to a data quality review process.
+
+## Cleansing strategies
+
+When quality problems are identified, cleansing strategies depend on the nature of the issue:
+
+**Standardization** normalizes formats — converting dates to ISO 8601, addresses to a canonical format, names to consistent capitalization. This is mechanical and automatable.
+
+**Enrichment** fills gaps by joining with authoritative external sources — adding geographic coordinates from addresses, appending industry codes from business registries, resolving company names to canonical identifiers.
+
+**Deduplication** identifies and merges duplicate records. This requires defining match rules (exact match on email, fuzzy match on name and address), a merge strategy (which record's values win when duplicates disagree), and a survivorship policy for the merged record.
+
+**Manual review** is necessary when automated rules cannot resolve quality issues with sufficient confidence. Design workflows that route ambiguous cases to human reviewers with enough context to make decisions efficiently.
+
+## Organizational data governance
+
+Technical solutions alone do not sustain data quality. Organizations need governance structures:
+
+- **Data owners** who are accountable for the quality of specific data domains
+- **Quality metrics** that are regularly reported and reviewed
+- **Escalation paths** for quality issues that affect business operations
+- **Change management** processes that assess data quality impact before system changes
+
+An FDE typically does not establish governance structures — that is the customer's responsibility. But identifying the need for governance and recommending it as part of the solution design is part of the job.

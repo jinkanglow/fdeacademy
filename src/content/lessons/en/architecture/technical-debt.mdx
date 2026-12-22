@@ -1,0 +1,77 @@
+---
+title: Technical Debt Evaluation and Management
+description: Understanding types of technical debt, measuring its cost, and how FDEs handle inherited debt in client environments.
+section: architecture
+order: 7
+difficulty: intermediate
+estimatedMinutes: 10
+related: [architecture-evaluation, continuous-optimization]
+status: reviewed
+---
+
+Technical debt is the accumulated cost of past shortcuts, deferred maintenance, and design decisions that made sense at the time but now slow down development or increase risk. Every codebase has it. The question is not whether debt exists but whether you understand its cost and manage it deliberately.
+
+## The debt quadrant
+
+Martin Fowler's technical debt quadrant classifies debt along two axes: deliberate vs inadvertent, and prudent vs reckless.
+
+**Deliberate and prudent:** "We know this is not the ideal design, but shipping now and refactoring next quarter is the right trade-off." This is strategic debt — taken on consciously with a plan to repay.
+
+**Deliberate and reckless:** "We don't have time for good design." This creates compounding problems because no one tracks what was skipped or plans to fix it.
+
+**Inadvertent and prudent:** "Now that we understand the domain better, we realize the original design should have been different." This is unavoidable — you cannot design perfectly when you do not yet understand the problem.
+
+**Inadvertent and reckless:** "What's a design pattern?" This results from lack of skill or experience and is the hardest to address because the team may not recognize the debt.
+
+## Measuring technical debt
+
+Debt is real when it imposes measurable cost:
+
+- **Velocity impact** — features that should take days take weeks because the code is difficult to change safely
+- **Bug rate** — areas of the codebase that produce disproportionate defects
+- **Onboarding time** — new team members take months to become productive because the code is poorly organized or undocumented
+- **Deployment risk** — releases require extensive manual testing because automated tests are inadequate or absent
+- **Operational overhead** — manual processes that should be automated, monitoring gaps that cause incidents
+
+Quantify these where possible. "The authentication module has high technical debt" is a complaint. "Every change to authentication requires three days of manual regression testing because there are no automated tests" is a business case for investment.
+
+## When to pay it down
+
+Not all debt needs immediate repayment. Debt in stable, rarely-changed code costs little. Debt in actively-developed, business-critical code costs a lot and compounds.
+
+Pay down debt when:
+
+- You are about to build a significant feature in the affected area
+- The debt is causing production incidents
+- The debt measurably slows delivery of business-critical work
+- A team member is already working in the area and can address it incrementally
+
+Do not pay down debt when:
+
+- The code works, is stable, and nobody needs to change it
+- The system is being replaced within a known timeframe
+- The payoff is aesthetic rather than functional
+
+## FDEs and inherited debt
+
+FDEs routinely enter client environments with significant technical debt. This creates a specific challenge: you did not create the debt, you may not fully understand its history, and you need to deliver value despite it.
+
+Practical approaches:
+
+**Map before you judge.** Understand why the debt exists. A terrible-looking workaround may be there because a critical vendor API has an undocumented limitation. Removing it without understanding the context can cause production failures.
+
+**Work with the debt, not against it.** If the client's data pipeline uses a brittle ETL process, your solution should integrate with that process rather than requiring a pipeline rewrite as a prerequisite. Solve the problem they hired you for first.
+
+**Document what you find.** When you discover debt that affects reliability or security, document it clearly and communicate it to the client. This is not criticism — it is a service. Many clients know their systems have problems but have never had someone explain the specific risks and remediation options.
+
+**Make small improvements alongside delivery.** When you touch a module to add a feature, leave it slightly better than you found it — add a test, clarify a confusing name, extract a duplicated function. This pays down debt incrementally without requiring a dedicated refactoring effort.
+
+## Communicating debt to stakeholders
+
+Technical debt is invisible to non-technical stakeholders until it causes visible problems. Translate debt into business terms:
+
+- "This will delay the next feature by approximately two weeks" is clearer than "the codebase needs refactoring"
+- "There is a 30% chance of an outage if we don't address this in the next quarter" gets attention
+- "We can deliver this feature in one week if we address the testing gap first, or in four weeks working around it" presents the trade-off honestly
+
+Frame debt reduction as investment, not cost. "Spending two sprints on this now saves four sprints on every future feature in this area" is a compelling ROI calculation.

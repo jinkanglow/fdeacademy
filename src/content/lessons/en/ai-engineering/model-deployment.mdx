@@ -1,0 +1,90 @@
+---
+title: Model Deployment and Serving
+description: Patterns for deploying ML models to production — batch vs real-time inference, serving infrastructure, and cost management.
+section: ai-engineering
+order: 6
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-engineering, rag-architecture]
+status: reviewed
+---
+
+A model that runs in a notebook is not a product. Deploying models to production requires decisions about serving infrastructure, latency requirements, cost trade-offs, and release strategies. These decisions shape how the model delivers value — and how much it costs to operate.
+
+## Batch vs real-time inference
+
+The first decision is whether predictions are computed ahead of time or on demand.
+
+**Batch inference** processes a dataset on a schedule — nightly, hourly, or triggered by data arrival. Results are stored and served from a database or cache. Batch is appropriate when predictions do not need to reflect the latest data, when the input set is known in advance, and when latency is not critical.
+
+Examples: daily fraud risk scores for all accounts, weekly product recommendations, nightly report generation.
+
+Advantages: simpler infrastructure, easier to debug (you can inspect the full batch), cost-efficient for large volumes, no cold-start latency.
+
+**Real-time inference** computes predictions when a request arrives. The model must respond within a latency budget, typically 50–500 milliseconds for user-facing applications.
+
+Examples: chatbot responses, real-time fraud detection on transaction submission, dynamic pricing.
+
+Advantages: predictions reflect the latest data, supports interactive use cases, can personalize based on session context.
+
+The trade-off is infrastructure complexity. Real-time serving requires always-on model instances, load balancing, health checks, and latency monitoring. Batch requires only compute capacity during processing windows.
+
+## Serving infrastructure
+
+**Model serving frameworks** provide HTTP or gRPC endpoints for inference:
+
+- **TensorFlow Serving** — mature, optimized for TensorFlow models, supports model versioning and A/B testing natively
+- **TorchServe** — PyTorch's serving solution, flexible handler system, good for custom pre/post-processing
+- **vLLM** — optimized for large language model inference, implements PagedAttention for efficient GPU memory usage, high throughput for LLM serving
+- **Triton Inference Server** — NVIDIA's multi-framework server, supports TensorFlow, PyTorch, ONNX, and custom backends on GPU
+
+For simpler deployments, wrapping a model in a FastAPI or Flask application behind a reverse proxy works adequately. The dedicated frameworks add value at scale — model versioning, batching requests for GPU efficiency, health monitoring, and graceful model updates.
+
+## Containerization
+
+Containers (Docker) provide reproducible deployment environments. Package the model, its dependencies, and the serving code into a container image. This eliminates "works on my machine" problems and simplifies deployment across environments.
+
+A well-structured model container includes:
+
+- The model artifact (weights, configuration)
+- Runtime dependencies pinned to specific versions
+- A health check endpoint
+- Structured logging
+- Resource limits (memory, CPU/GPU)
+
+Container orchestration (Kubernetes) manages scaling, restarts, and resource allocation. For enterprise deployments, Kubernetes is the standard platform, but managed services (AWS SageMaker, GCP Vertex AI, Azure ML) abstract much of this complexity.
+
+## Release strategies for models
+
+Deploying a new model version carries risk — the new model may perform worse on real data than on test data. Strategies to manage this:
+
+**Shadow deployment** runs the new model alongside the current one. Both receive the same requests, but only the current model's predictions are served. Compare outputs to validate the new model before switching traffic.
+
+**Canary release** sends a small percentage of traffic (1–5%) to the new model. Monitor accuracy, latency, and error rates. If metrics hold, gradually increase traffic. If they degrade, roll back.
+
+**A/B testing** splits traffic between model versions with different user groups. This measures the new model's impact on business metrics, not just prediction accuracy. Use when you need to validate that a better model actually improves outcomes.
+
+**Blue-green deployment** maintains two complete environments. Switch traffic from the current (blue) to the new (green) all at once. Keep blue running for fast rollback. Simpler than canary but higher risk — problems affect all users simultaneously.
+
+## Latency vs throughput trade-offs
+
+Optimization for latency and throughput often conflicts:
+
+- **Batching requests** improves GPU utilization and throughput but increases latency for individual requests
+- **Model quantization** (reducing precision from FP32 to FP16 or INT8) reduces latency and memory but may reduce accuracy
+- **Model distillation** trains a smaller model to mimic a larger one, trading some accuracy for significant speed gains
+- **Caching predictions** for repeated inputs eliminates inference entirely for cache hits
+
+Profile your workload to find the right balance. An internal analytics tool can tolerate 2-second responses. A customer-facing chatbot cannot.
+
+## Cost management
+
+Model serving can be expensive, especially for GPU-intensive workloads:
+
+- **Right-size instances** — do not run a GPU instance for a model that runs adequately on CPU
+- **Auto-scaling** — scale down during low-traffic periods, scale up during peaks
+- **Spot/preemptible instances** — for batch inference, use cheaper interruptible instances with retry logic
+- **Model optimization** — quantized and distilled models use fewer resources per request
+- **Request batching** — grouping multiple requests into a single forward pass amortizes fixed costs
+
+Monitor cost per prediction as a key metric. As usage grows, cost optimization becomes as important as model accuracy.
