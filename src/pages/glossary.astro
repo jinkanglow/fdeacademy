@@ -4,23 +4,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const glossaryEntries = await getCollection('glossary');
 const sorted = glossaryEntries.sort((a, b) => a.data.term.localeCompare(b.data.term));
-const articles = await getCollection('tracks', ({ data }) => !data.draft);
+const articles = await getCollection('tracks', ({ data }) => !data.draft && (data.locale ?? 'en') === 'en');
+const lessons = (await getCollection('lessons')).filter(e => e.id.startsWith('en/'));
 ---
 
 <BaseLayout title="Glossary" description="Key terms and definitions for Forward Deployed Engineers.">
   <div class="max-w-3xl mx-auto px-4 py-8">
     <h1 class="text-3xl font-bold mb-6">Glossary</h1>
     <dl class="space-y-6">
-      {sorted.map((entry) => (
+      {sorted.map((entry) => {
+        const relatedLessonEntries = (entry.data.relatedLessons || [])
+          .map((slug: string) => lessons.find(l => l.id.endsWith('/' + slug)))
+          .filter(Boolean);
+
+        return (
         <div id={entry.id} data-testid="glossary-term">
-          <dt class="text-lg font-semibold text-[var(--color-primary-900)]">{entry.data.term}</dt>
+          <dt class="text-lg font-semibold text-[var(--color-primary-900)]">
+            {entry.data.term}
+            {entry.data.term_zh && <span class="text-sm font-normal text-gray-500 ml-2">({entry.data.term_zh})</span>}
+          </dt>
           <dd class="text-gray-600 mt-1">{entry.data.definition}</dd>
           {entry.data.relatedArticles.length > 0 && <dd class="mt-3"><ul class="flex flex-wrap gap-x-4 gap-y-2">{entry.data.relatedArticles.map((ref) => {
-            const article = articles.find((item) => item.slug === ref || item.slug.endsWith(`/${ref}`));
-            return article && <li><a data-testid="glossary-backlink" class="text-sm text-[var(--color-accent-600)] hover:underline" href={`/tracks/${article.data.track}/${article.slug.split('/').at(-1)}`}>{article.data.title}</a></li>;
+            const article = articles.find((item) => item.id === ref || item.id.endsWith(`/${ref}`));
+            return article && <li><a data-testid="glossary-backlink" class="text-sm text-[var(--color-accent-600)] hover:underline" href={`/tracks/${article.data.track}/${article.id.split('/').at(-1)}`}>{article.data.title}</a></li>;
           })}</ul></dd>}
+          {relatedLessonEntries.length > 0 && <dd class="mt-2"><ul class="flex flex-wrap gap-x-4 gap-y-2">{relatedLessonEntries.map((r: any) => <li><a class="text-sm text-[var(--color-accent-600)] hover:underline" href={`/en/learn/${r.id.split('/').slice(1).join('/')}/`}>{r.data.title}</a></li>)}</ul></dd>}
         </div>
-      ))}
+      )})}
     </dl>
   </div>
 </BaseLayout>

@@ -1,0 +1,71 @@
+---
+import LocaleLayout from '../../layouts/LocaleLayout.astro';
+import { getCollection } from 'astro:content';
+import { locales, localize, type Locale } from '../../data/curriculum';
+export function getStaticPaths() { return locales.map((locale) => ({ params: { locale } })); }
+const locale = Astro.params.locale as Locale;
+const entries = (await getCollection('glossary')).sort((a, b) => {
+  const termA = locale === 'zh' && a.data.term_zh ? a.data.term_zh : a.data.term;
+  const termB = locale === 'zh' && b.data.term_zh ? b.data.term_zh : b.data.term;
+  return termA.localeCompare(termB, locale === 'zh' ? 'zh' : 'en');
+});
+
+const lessons = (await getCollection('lessons')).filter(e => e.id.startsWith(`${locale}/`));
+
+function displayTerm(entry: typeof entries[0]) {
+  if (locale === 'zh' && entry.data.term_zh) return entry.data.term_zh;
+  return entry.data.term;
+}
+function otherTerm(entry: typeof entries[0]) {
+  if (locale === 'zh') return entry.data.term;
+  return entry.data.term_zh || '';
+}
+function displayDef(entry: typeof entries[0]) {
+  if (locale === 'zh' && entry.data.definition_zh) return entry.data.definition_zh;
+  return entry.data.definition;
+}
+
+const letters = [...new Set(entries.map(e => {
+  const term = displayTerm(e);
+  const first = term.charAt(0).toUpperCase();
+  return /[A-Z]/.test(first) ? first : '#';
+}))];
+---
+<LocaleLayout locale={locale} title={localize(locale, 'Glossary', '术语表')} description={localize(locale, 'Definitions for concepts used in FDE work.', '解释 FDE 工作中使用的概念。')} path="glossary">
+  <p class="locale-eyebrow">{localize(locale, 'Key concepts', '核心概念')}</p>
+  <h1>{localize(locale, 'Glossary', '术语表')}</h1>
+  <p class="locale-lead">{localize(locale, 'Short definitions help connect unfamiliar terms to the work they describe.', '简明定义帮助读者将陌生术语与其描述的实际工作联系起来。')}</p>
+
+  <nav aria-label="Alphabetical index" class="glossary-alpha-nav">
+    {letters.map(letter => <a href={`#letter-${letter}`}>{letter}</a>)}
+  </nav>
+
+  {entries.length ? <dl class="locale-glossary">{entries.map((entry, i) => {
+    const term = displayTerm(entry);
+    const other = otherTerm(entry);
+    const first = /[A-Z]/.test(term.charAt(0).toUpperCase()) ? term.charAt(0).toUpperCase() : '#';
+    const prevFirst = i > 0 ? (() => { const p = displayTerm(entries[i-1]); return /[A-Z]/.test(p.charAt(0).toUpperCase()) ? p.charAt(0).toUpperCase() : '#'; })() : '';
+    const showAnchor = first !== prevFirst;
+
+    const relatedLessonEntries = (entry.data.relatedLessons || [])
+      .map((slug: string) => lessons.find(l => l.id.endsWith('/' + slug)))
+      .filter(Boolean);
+
+    return <div id={entry.id}>
+      {showAnchor && <div id={`letter-${first}`} class="glossary-letter-anchor">{first}</div>}
+      <dt>{term}{other && <span class="locale-muted"> ({other})</span>}</dt>
+      <dd>{displayDef(entry)}</dd>
+      {entry.data.aliases.length > 0 && <dd class="locale-muted">{localize(locale, 'Also called: ', '也称：')}{entry.data.aliases.join(', ')}</dd>}
+      {relatedLessonEntries.length > 0 && <dd class="glossary-related"><span class="locale-muted">{localize(locale, 'Related: ', '相关：')}</span>{relatedLessonEntries.map((r: any, j: number) => <><a href={`/${locale}/learn/${r.id.split('/').slice(1).join('/')}/`}>{r.data.title}</a>{j < relatedLessonEntries.length - 1 && ', '}</>)}</dd>}
+    </div>
+  })}</dl> : <p class="locale-muted">{localize(locale, 'Glossary entries are being prepared.', '术语条目正在准备中。')}</p>}
+</LocaleLayout>
+
+<style>
+  .glossary-alpha-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1.5rem; }
+  .glossary-alpha-nav a { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 0.375rem; border: 1px solid var(--color-gray-200); font-weight: 600; font-size: 0.85rem; color: var(--color-primary-700); text-decoration: none; }
+  .glossary-alpha-nav a:hover { background: var(--color-accent-100); color: var(--color-accent-600); }
+  .glossary-letter-anchor { font-size: 1.25rem; font-weight: 700; color: var(--color-primary-900); margin-top: 2rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-gray-200); }
+  .glossary-related a { color: var(--color-accent-600); text-decoration: none; }
+  .glossary-related a:hover { text-decoration: underline; }
+</style>
