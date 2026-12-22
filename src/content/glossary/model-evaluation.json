@@ -1,0 +1,8 @@
+{
+  "term": "Model Evaluation",
+  "definition": "Measuring how well an AI model performs against defined criteria including accuracy, fairness, robustness, and fitness for the intended use case.",
+  "relatedArticles": [],
+  "aliases": [],
+  "term_zh": "模型评估",
+  "definition_zh": "评估AI模型的正确性、实用性和可靠性的系统方法，包括指标选择和测试设计。"
+}

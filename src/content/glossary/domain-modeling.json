@@ -1,0 +1,8 @@
+{
+  "term": "Domain Modeling",
+  "definition": "Representing the concepts, relationships, and rules of a business domain in a structured form that software can work with.",
+  "relatedArticles": [],
+  "aliases": [],
+  "term_zh": "领域建模",
+  "definition_zh": "通过分析业务领域的概念、规则和流程，创建反映真实业务逻辑的软件模型。"
+}

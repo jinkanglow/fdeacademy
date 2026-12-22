@@ -1,0 +1,10 @@
+{
+  "term": "Feature Flag",
+  "definition": "A technique that allows teams to enable or disable functionality without deploying new code, used for gradual rollouts and experimentation.",
+  "relatedArticles": [],
+  "aliases": [
+    "Feature Toggle"
+  ],
+  "term_zh": "功能开关",
+  "definition_zh": "允许在不重新部署代码的情况下，动态启用或禁用软件功能的技术机制。"
+}

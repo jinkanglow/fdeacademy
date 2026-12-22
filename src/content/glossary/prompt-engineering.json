@@ -1,0 +1,8 @@
+{
+  "term": "Prompt Engineering",
+  "definition": "Designing and refining the instructions given to a language model to produce accurate, useful, and consistent outputs.",
+  "relatedArticles": [],
+  "aliases": [],
+  "term_zh": "提示工程",
+  "definition_zh": "设计和优化输入提示（prompt），以引导语言模型生成准确、有用的输出的技术。"
+}

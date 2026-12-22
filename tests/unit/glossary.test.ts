@@ -17,4 +17,14 @@ describe('glossary terms', () => {
     }
     expect(missing).toEqual([]);
   });
+
+  it('every glossary entry has Chinese term and definition', () => {
+    const dir = join(root, 'glossary');
+    const missing: string[] = [];
+    for (const file of readdirSync(dir).filter(f => f.endsWith('.json'))) {
+      const data = JSON.parse(readFileSync(join(dir, file), 'utf8'));
+      if (!data.term_zh || !data.definition_zh) missing.push(file);
+    }
+    expect(missing).toEqual([]);
+  });
 });

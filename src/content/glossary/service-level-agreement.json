@@ -1,0 +1,10 @@
+{
+  "term": "Service-Level Agreement",
+  "definition": "A commitment between a service provider and a client defining expected performance, availability, and response times.",
+  "relatedArticles": [],
+  "aliases": [
+    "SLA"
+  ],
+  "term_zh": "服务级别协议",
+  "definition_zh": "服务提供者与客户之间关于服务质量、可用性和响应时间等指标的正式约定。"
+}

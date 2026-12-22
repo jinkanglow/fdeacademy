@@ -1,0 +1,10 @@
+{
+  "term": "Deployment Pattern",
+  "definition": "A repeatable approach to releasing software into production environments, such as blue-green, canary, or rolling deployments.",
+  "relatedArticles": [],
+  "aliases": [
+    "Deployment Strategy"
+  ],
+  "term_zh": "部署模式",
+  "definition_zh": "将软件变更安全发布到生产环境的策略和方法，如蓝绿部署、金丝雀发布等。"
+}

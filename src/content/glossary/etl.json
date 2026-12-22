@@ -1,0 +1,10 @@
+{
+  "term": "ETL",
+  "definition": "Extract, Transform, Load — a pattern for moving data from operational systems into analytical stores.",
+  "relatedArticles": [],
+  "aliases": [
+    "Extract Transform Load"
+  ],
+  "term_zh": "ETL（提取-转换-加载）",
+  "definition_zh": "从源系统提取数据、按业务规则转换、然后加载到目标系统的数据处理流程。"
+}

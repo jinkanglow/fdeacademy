@@ -1,0 +1,8 @@
+{
+  "term": "Production Readiness",
+  "definition": "The set of requirements a system must meet before serving real users, including reliability, monitoring, security, and operational procedures.",
+  "relatedArticles": [],
+  "aliases": [],
+  "term_zh": "生产就绪",
+  "definition_zh": "确保软件系统满足安全性、可靠性、可维护性等要求，可以在生产环境中稳定运行的状态。"
+}

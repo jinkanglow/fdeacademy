@@ -1,0 +1,8 @@
+{
+  "term": "Observability",
+  "definition": "The ability to understand a system's internal state from its external outputs — logs, metrics, and traces.",
+  "relatedArticles": [],
+  "aliases": [],
+  "term_zh": "可观测性",
+  "definition_zh": "通过日志、指标和追踪数据，理解系统内部状态和行为的能力。"
+}
