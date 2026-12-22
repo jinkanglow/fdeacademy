@@ -1,0 +1,30 @@
+---
+import LocaleLayout from '../../layouts/LocaleLayout.astro';
+import { locales, localize, type Locale } from '../../data/curriculum';
+export function getStaticPaths() { return locales.map((locale) => ({ params: { locale } })); }
+const locale = Astro.params.locale as Locale;
+---
+<LocaleLayout locale={locale} title={localize(locale, 'Search', '搜索')} description={localize(locale, 'Search FDE Academy lessons and glossary.', '搜索 FDE Academy 课程和术语。')} path="search">
+  <p class="locale-eyebrow">{localize(locale, 'Find what you need', '找到你需要的')}</p>
+  <h1>{localize(locale, 'Search', '搜索')}</h1>
+  <p class="locale-lead">{localize(locale, 'Search concepts, engineering mechanisms and FDE responsibilities.', '搜索概念、工程机制和 FDE 职责。')}</p>
+  <div id="search" data-locale={locale}></div>
+</LocaleLayout>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  (function() {
+    var el = document.getElementById('search');
+    if (!el) return;
+    var locale = el.getAttribute('data-locale');
+    new PagefindUI({
+      element: '#search',
+      showSubResults: true,
+      resetStyles: false,
+      translations: locale === 'zh' ? { placeholder: '搜索课程和术语…', zero_results: '没有找到相关结果' } : undefined,
+    });
+    var input = document.querySelector('.pagefind-ui__search-input');
+    if (input) input.setAttribute('aria-label', locale === 'zh' ? '搜索 FDE Academy' : 'Search FDE Academy');
+  })();
+</script>
