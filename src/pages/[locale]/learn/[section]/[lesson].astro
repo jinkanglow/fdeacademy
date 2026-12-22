@@ -17,7 +17,7 @@ const relatedCards = relatedLessons.map((r: any) => ({
   description: r.data.description,
   section: (locale === 'en' ? sections.find(s => s.id === r.data.section)?.en : sections.find(s => s.id === r.data.section)?.zh) || r.data.section,
   estimatedMinutes: r.data.estimatedMinutes,
-  href: `/${locale}/learn/${r.id.split('/').slice(1).join('/')}/`,
+  href: `/${locale}/learn/${r.id.split('/').slice(1).join('/')}`,
 }));
 ---
 <BaseLayout locale={locale} title={entry.data.title} description={entry.data.description} path={`learn/${section}/${Astro.params.lesson}`} wide>

@@ -22,6 +22,7 @@ const locale = Astro.params.locale as Locale;
       element: '#search',
       showSubResults: true,
       resetStyles: false,
+      filters: { locale: [locale] },
       translations: locale === 'zh' ? { placeholder: '搜索课程和术语…', zero_results: '没有找到相关结果' } : undefined,
     });
     var input = document.querySelector('.pagefind-ui__search-input');

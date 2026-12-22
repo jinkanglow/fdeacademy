@@ -26,6 +26,7 @@ const pageTitle = title === 'Home' ? 'FDE Academy' : title.includes('FDE Academy
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <SEOHead title={pageTitle} description={description} canonicalUrl={new URL(Astro.url.pathname, Astro.site ?? Astro.url).href} ogImage={ogImage} type={type} article={lastUpdated ? { lastUpdated } : undefined} />
+    {locale && <meta data-pagefind-filter="locale[content]" content={locale} />}
   </head>
   <body class="min-h-screen flex flex-col">
     <a
