@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import { localeHref, localize, type Locale } from '../data/curriculum';
+interface Props { locale: Locale; title: string; description: string; path?: string; wide?: boolean; }
+const { locale, title, description, path = '', wide = false } = Astro.props;
+const other = locale === 'en' ? 'zh' : 'en';
+const current = path.replace(/^\/+|\/+$/g, '').split('/')[0];
+const links = [
+  ['start', localize(locale, 'Start here', '从这里开始')],
+  ['learn', localize(locale, 'Learn', '学习')],
+  ['workflow', localize(locale, 'Workflow', '工作流程')],
+  ['visual-learning', localize(locale, 'Visual', '图解')],
+  ['explore', localize(locale, 'Explore', '探索')],
+  ['glossary', localize(locale, 'Glossary', '术语')],
+  ['about', localize(locale, 'About', '关于')],
+];
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} | FDE Academy</title>
+    <link rel="canonical" href={new URL(localeHref(locale, path), Astro.site)} />
+    <link rel="alternate" hreflang={other} href={new URL(localeHref(other, path), Astro.site)} />
+    <meta data-pagefind-filter="locale[content]" content={locale} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{localize(locale, 'Skip to content', '跳至正文')}</a>
+    <header class="locale-header" data-pagefind-ignore><div class="locale-shell">
+      <a class="locale-brand" href={localeHref(locale)}>FDE Academy</a>
+      <nav aria-label={localize(locale, 'Main navigation', '主导航')}>
+        {links.map(([href, label]) => <a href={localeHref(locale, href)} aria-current={current === href ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <a class="locale-switch" href={localeHref(other, path)} lang={other}>{other === 'en' ? 'English' : '中文'}</a>
+    </div></header>
+    <main id="main-content" data-pagefind-body class:list={['locale-content', wide && 'locale-content-wide']}><slot /></main>
+    <footer class="locale-footer" data-pagefind-ignore><div class="locale-shell">FDE Academy · {localize(locale, 'A guide to forward deployed engineering', '前线部署工程入门指南')}</div></footer>
+  </body>
+</html>

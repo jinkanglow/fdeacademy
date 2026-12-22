@@ -10,14 +10,17 @@ interface Props {
   ogImage?: string;
   type?: 'website' | 'article';
   lastUpdated?: string;
+  locale?: string;
+  path?: string;
+  wide?: boolean;
 }
 
-const { title, description = 'Learn what Forward Deployed Engineers do and how they think.', ogImage, type = 'website', lastUpdated } = Astro.props;
+const { title, description = 'Learn what Forward Deployed Engineers do and how they think.', ogImage, type = 'website', lastUpdated, locale, wide } = Astro.props;
 const pageTitle = title === 'Home' ? 'FDE Academy' : title.includes('FDE Academy') ? title : `${title} | FDE Academy`;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={locale || 'en'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,10 +34,10 @@ const pageTitle = title === 'Home' ? 'FDE Academy' : title.includes('FDE Academy
     >
       Skip to content
     </a>
-    <Header />
-    <main id="main-content" class="flex-1">
+    <div data-pagefind-ignore><Header /></div>
+    <main id="main-content" class="flex-1" data-pagefind-body>
       <slot />
     </main>
-    <Footer />
+    <div data-pagefind-ignore><Footer /></div>
   </body>
 </html>
