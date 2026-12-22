@@ -1,0 +1,26 @@
+---
+import LocaleLayout from '../../layouts/LocaleLayout.astro';
+import ExploreFilters from '../../components/discovery/ExploreFilters.astro';
+import { getCollection } from 'astro:content';
+import { locales, sections, localize, type Locale } from '../../data/curriculum';
+export function getStaticPaths() { return locales.map((locale) => ({ params: { locale } })); }
+const locale = Astro.params.locale as Locale;
+const allLessons = (await getCollection('lessons'))
+  .filter(e => e.id.startsWith(`${locale}/`))
+  .sort((a, b) => sections.findIndex(s => s.id === a.data.section) - sections.findIndex(s => s.id === b.data.section) || a.data.order - b.data.order);
+
+const lessonItems = allLessons.map(e => ({
+  title: e.data.title,
+  section: e.data.section,
+  sectionLabel: (locale === 'en' ? sections.find(s => s.id === e.data.section)?.en : sections.find(s => s.id === e.data.section)?.zh) || e.data.section,
+  difficulty: e.data.difficulty,
+  estimatedMinutes: e.data.estimatedMinutes,
+  href: `/${locale}/learn/${e.id.split('/').slice(1).join('/')}/`,
+}));
+---
+<LocaleLayout locale={locale} title={localize(locale, 'Explore FDE topics', '探索 FDE 主题')} description={localize(locale, 'Browse connected topics in the FDE learning path.', '浏览 FDE 学习路径中的相关主题。')} path="explore" wide>
+  <p class="locale-eyebrow">{localize(locale, 'Curriculum explorer', '课程探索')}</p>
+  <h1>{localize(locale, 'Explore all lessons', '探索所有课程')}</h1>
+  <p class="locale-lead">{localize(locale, 'Filter by chapter and difficulty. Click a lesson to start reading.', '按章节和难度筛选。点击课程开始阅读。')}</p>
+  <ExploreFilters locale={locale} lessons={lessonItems} />
+</LocaleLayout>
