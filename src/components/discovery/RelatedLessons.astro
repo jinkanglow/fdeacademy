@@ -1,0 +1,41 @@
+---
+import { localize, type Locale } from '../../data/curriculum';
+interface LessonCard {
+  title: string;
+  description: string;
+  section: string;
+  estimatedMinutes: number;
+  href: string;
+}
+interface Props {
+  locale: Locale;
+  lessons: LessonCard[];
+}
+const { locale, lessons } = Astro.props;
+---
+{lessons.length > 0 && (
+  <nav class="related-nav" aria-label={localize(locale, 'Related lessons', '相关课程')}>
+    <p class="sidebar-label">{localize(locale, 'RELATED LESSONS', '相关课程')}</p>
+    <div class="related-grid">
+      {lessons.map((lesson) => (
+        <a href={lesson.href} class="related-card">
+          <span class="related-section">{lesson.section}</span>
+          <strong class="related-title">{lesson.title}</strong>
+          <span class="related-desc">{lesson.description.length > 80 ? lesson.description.slice(0, 80) + '…' : lesson.description}</span>
+          <span class="related-meta">{lesson.estimatedMinutes} {localize(locale, 'min read', '分钟阅读')}</span>
+        </a>
+      ))}
+    </div>
+  </nav>
+)}
+
+<style>
+  .related-nav { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--color-gray-200); }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .related-card { display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem; border: 1px solid var(--color-gray-200); border-radius: 0.5rem; background: white; text-decoration: none; color: inherit; transition: border-color 0.15s; }
+  .related-card:hover { border-color: var(--color-accent-600); }
+  .related-section { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-primary-500); }
+  .related-title { font-size: 0.95rem; color: var(--color-primary-900); }
+  .related-desc { font-size: 0.82rem; color: var(--color-gray-500); line-height: 1.4; }
+  .related-meta { font-size: 0.75rem; color: var(--color-gray-500); }
+</style>

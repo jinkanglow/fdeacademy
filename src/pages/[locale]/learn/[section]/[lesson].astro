@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ChapterSidebar from '../../../../components/layout/ChapterSidebar.astro';
+import LessonNavigation from '../../../../components/learning/LessonNavigation.astro';
+import RelatedLessons from '../../../../components/discovery/RelatedLessons.astro';
+import { getCollection, render } from 'astro:content';
+import { locales, sections, localize, type Locale } from '../../../../data/curriculum';
+export async function getStaticPaths(){ const entries = await getCollection('lessons'); return entries.flatMap(entry => { const [locale, section, ...rest] = entry.id.split('/'); if (!locales.includes(locale as Locale) || !sections.some(s=>s.id===section) || rest.length !== 1) return []; return [{params:{locale,section,lesson:rest[0]},props:{entry}}]; }); }
+const {entry} = Astro.props; const locale = Astro.params.locale as Locale; const section = Astro.params.section as string; const { Content } = await render(entry);
+const all = (await getCollection('lessons')).filter(e=>e.id.startsWith(`${locale}/`)).sort((a,b)=>sections.findIndex(s=>s.id===a.data.section)-sections.findIndex(s=>s.id===b.data.section)||a.data.order-b.data.order);
+const idx=all.findIndex(e=>e.id===entry.id);
+const toItem=(e:typeof entry)=>({href:`/${locale}/learn/${e.id.split('/').slice(1).join('/')}/`,title:e.data.title});
+const previous=idx>0?toItem(all[idx-1]):undefined;const next=idx>=0&&idx<all.length-1?toItem(all[idx+1]):undefined;
+const relatedLessons = (entry.data.related || []).map((slug: string) => all.find(e => e.id.endsWith('/' + slug))).filter(Boolean);
+const relatedCards = relatedLessons.map((r: any) => ({
+  title: r.data.title,
+  description: r.data.description,
+  section: (locale === 'en' ? sections.find(s => s.id === r.data.section)?.en : sections.find(s => s.id === r.data.section)?.zh) || r.data.section,
+  estimatedMinutes: r.data.estimatedMinutes,
+  href: `/${locale}/learn/${r.id.split('/').slice(1).join('/')}/`,
+}));
+---
+<BaseLayout locale={locale} title={entry.data.title} description={entry.data.description} path={`learn/${section}/${Astro.params.lesson}`} wide>
+  <div class="reading-layout"><ChapterSidebar locale={locale} activeSection={section}/><div class="reading-main"><nav class="breadcrumbs" aria-label={localize(locale,'Breadcrumb','面包屑导航')}><a href={`/${locale}/learn`}>{localize(locale,'Learn','学习')}</a><span aria-hidden="true">/</span><a href={`/${locale}/learn/${section}`}>{locale==='en'?sections.find(s=>s.id===section)?.en:sections.find(s=>s.id===section)?.zh}</a></nav><div class="lesson-header"><p class="eyebrow">{localize(locale,'LESSON','课程')} · {entry.data.estimatedMinutes} {localize(locale,'MIN READ','分钟阅读')}</p><h1>{entry.data.title}</h1><p class="lead">{entry.data.description}</p></div><article class="locale-article">{entry.data.status === 'demonstration' && <p class="demo-notice" role="note">{localize(locale,'Demonstration lesson — editorial review pending.','示例课程——内容尚待编辑审校。')}</p>}<Content /></article><RelatedLessons locale={locale} lessons={relatedCards} /><LessonNavigation locale={locale} previous={previous} next={next}/><p class="back-link"><a href={`/${locale}/learn/${section}`}>{localize(locale,'← Back to chapter','← 返回章节')}</a></p></div><aside class="reading-aside"><p class="sidebar-label">{localize(locale,'ABOUT THIS LESSON','关于本课')}</p><p>{localize(locale,'Read at your own pace. Concepts are introduced before their technical details.','按自己的节奏阅读。先理解概念，再深入技术细节。')}</p></aside></div>
+</BaseLayout>
