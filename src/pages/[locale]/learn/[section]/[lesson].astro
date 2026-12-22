@@ -11,7 +11,7 @@ const all = (await getCollection('lessons')).filter(e=>e.id.startsWith(`${locale
 const idx=all.findIndex(e=>e.id===entry.id);
 const toItem=(e:typeof entry)=>({href:`/${locale}/learn/${e.id.split('/').slice(1).join('/')}/`,title:e.data.title});
 const previous=idx>0?toItem(all[idx-1]):undefined;const next=idx>=0&&idx<all.length-1?toItem(all[idx+1]):undefined;
-const relatedLessons = (entry.data.related || []).map((slug: string) => all.find(e => e.id.endsWith('/' + slug))).filter(Boolean);
+const relatedLessons = (entry.data.related || []).map((slug: string) => all.find(e => e.id === `${locale}/${section}/${slug}` || e.id.endsWith('/' + slug))).filter(Boolean);
 const relatedCards = relatedLessons.map((r: any) => ({
   title: r.data.title,
   description: r.data.description,

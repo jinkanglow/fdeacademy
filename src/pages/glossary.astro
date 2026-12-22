@@ -14,7 +14,7 @@ const lessons = (await getCollection('lessons')).filter(e => e.id.startsWith('en
     <dl class="space-y-6">
       {sorted.map((entry) => {
         const relatedLessonEntries = (entry.data.relatedLessons || [])
-          .map((slug: string) => lessons.find(l => l.id.endsWith('/' + slug)))
+          .map((slug: string) => lessons.find(l => l.id.split('/').pop()?.replace(/\.mdx$/, '') === slug))
           .filter(Boolean);
 
         return (

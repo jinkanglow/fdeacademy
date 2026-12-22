@@ -1,5 +1,5 @@
 import { defineCollection, z } from 'astro:content';
-import { glob, file } from 'astro/loaders';
+import { glob } from 'astro/loaders';
 
 const lessons = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: 'src/content/lessons' }),

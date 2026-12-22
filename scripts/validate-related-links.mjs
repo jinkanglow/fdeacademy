@@ -18,9 +18,15 @@ for (const locale of locales) {
   for (const dir of dirs) {
     for (const file of readdirSync(join(localeDir, dir.name)).filter(f => f.endsWith('.mdx'))) {
       const content = readFileSync(join(localeDir, dir.name, file), 'utf8');
-      const match = content.match(/^related:\s*\[([^\]]*)\]/m);
-      if (match) {
-        const slugs = match[1].split(',').map(s => s.trim().replace(/['"]/g, '')).filter(Boolean);
+      const inlineMatch = content.match(/^related:\s*\[([^\]]*)\]/m);
+      const multilineMatch = content.match(/^related:\s*\n((?:\s+-\s+.+\n?)*)/m);
+      let slugs = [];
+      if (inlineMatch) {
+        slugs = inlineMatch[1].split(',').map(s => s.trim().replace(/['"]/g, '')).filter(Boolean);
+      } else if (multilineMatch) {
+        slugs = multilineMatch[1].match(/^\s+-\s+(.+)/gm)?.map(s => s.replace(/^\s+-\s+/, '').replace(/['"]/g, '').trim()) || [];
+      }
+      if (slugs.length > 0) {
         for (const slug of slugs) {
           if (!allSlugs.has(slug)) {
             console.error(`BROKEN: ${locale}/${dir.name}/${file} → related: ${slug}`);

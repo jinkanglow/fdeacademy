@@ -48,7 +48,7 @@ const letters = [...new Set(entries.map(e => {
     const showAnchor = first !== prevFirst;
 
     const relatedLessonEntries = (entry.data.relatedLessons || [])
-      .map((slug: string) => lessons.find(l => l.id.endsWith('/' + slug)))
+      .map((slug: string) => lessons.find(l => l.id.split('/').pop()?.replace(/\.mdx$/, '') === slug))
       .filter(Boolean);
 
     return <div id={entry.id}>

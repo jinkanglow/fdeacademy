@@ -36,7 +36,7 @@ const pageTitle = title === 'Home' ? 'FDE Academy' : title.includes('FDE Academy
       Skip to content
     </a>
     <div data-pagefind-ignore><Header /></div>
-    <main id="main-content" class="flex-1" data-pagefind-body>
+    <main id="main-content" class:list={["flex-1", wide && "locale-content-wide"]} data-pagefind-body>
       <slot />
     </main>
     <div data-pagefind-ignore><Footer /></div>
