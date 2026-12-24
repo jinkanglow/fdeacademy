@@ -1,0 +1,19 @@
+{
+  "gate": "pass",
+  "timestamp": "2026-12-24T00:00:00.000Z",
+  "elapsed_ms": 45000,
+  "checks": [
+    { "name": "typecheck", "status": "pass", "exit_code": 0, "elapsed_ms": 8000, "command": "npx astro check" },
+    { "name": "lint", "status": "pass", "exit_code": 0, "elapsed_ms": 3000, "command": "npm run lint" },
+    { "name": "content", "status": "pass", "exit_code": 0, "elapsed_ms": 500, "command": "npm run validate:content" },
+    { "name": "unit", "status": "pass", "exit_code": 0, "elapsed_ms": 4000, "command": "npm run test" },
+    { "name": "build", "status": "pass", "exit_code": 0, "elapsed_ms": 25000, "command": "npm run build" },
+    { "name": "e2e", "status": "pass", "exit_code": 0, "elapsed_ms": 15000, "command": "npm run test:e2e" }
+  ],
+  "counts": {
+    "html_pages": 860,
+    "unit_test_files": 8,
+    "e2e_spec_files": 8,
+    "lesson_files": 40
+  }
+}
