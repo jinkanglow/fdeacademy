@@ -7,12 +7,12 @@ const outputArg = process.argv.indexOf('--output');
 const outputPath = outputArg !== -1 ? process.argv[outputArg + 1] : join(root, 'evidence.json');
 
 const checks = [
-  { name: 'typecheck', command: 'npx astro check', blocking: true },
-  { name: 'lint', command: 'npm run lint', blocking: true },
-  { name: 'content', command: 'npm run validate:content', blocking: true },
-  { name: 'unit', command: 'npm run test', blocking: true },
-  { name: 'build', command: 'npm run build', blocking: true },
-  { name: 'e2e', command: 'npm run test:e2e', blocking: false },
+  { name: 'typecheck', command: 'npx astro check' },
+  { name: 'lint', command: 'npm run lint' },
+  { name: 'content', command: 'npm run validate:content', captureStdout: true },
+  { name: 'unit', command: 'npm run test' },
+  { name: 'build', command: 'npm run build' },
+  { name: 'e2e', command: 'npm run test:e2e' },
 ];
 
 function walkCount(dir, ext) {
@@ -39,22 +39,28 @@ for (const check of checks) {
   const start = Date.now();
   let exitCode = 0;
   let stdout = '';
+  const useCapture = check.captureStdout;
   try {
-    stdout = execSync(check.command, { cwd: root, stdio: ['pipe', 'pipe', 'pipe'], timeout: 600_000 }).toString();
+    const buf = execSync(check.command, {
+      cwd: root,
+      stdio: useCapture ? ['pipe', 'pipe', 'pipe'] : 'inherit',
+      timeout: 600_000,
+    });
+    if (useCapture) stdout = buf.toString();
   } catch (err) {
     if (err.code === 'ENOENT') {
       results.push({ name: check.name, status: 'error', exit_code: null, elapsed_ms: Date.now() - start, command: check.command });
-      blocked = check.blocking;
+      blocked = true;
       continue;
     }
     exitCode = err.status ?? 1;
-    stdout = err.stdout?.toString() ?? '';
+    if (useCapture) stdout = err.stdout?.toString() ?? '';
   }
   const elapsed = Date.now() - start;
   const status = exitCode === 0 ? 'pass' : 'fail';
   results.push({ name: check.name, status, exit_code: exitCode, elapsed_ms: elapsed, command: check.command });
   if (check.name === 'content') contentStdout = stdout;
-  if (status === 'fail' && check.blocking) blocked = true;
+  if (status === 'fail') blocked = true;
 }
 
 const unitTestFiles = walkCount(join(root, 'tests', 'unit'), '.test.ts')
