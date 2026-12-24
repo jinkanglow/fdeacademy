@@ -4,7 +4,15 @@ import { join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const outputArg = process.argv.indexOf('--output');
-const outputPath = outputArg !== -1 ? process.argv[outputArg + 1] : join(root, 'evidence.json');
+let outputPath = join(root, 'evidence.json');
+if (outputArg !== -1) {
+  const val = process.argv[outputArg + 1];
+  if (!val || val.startsWith('--')) {
+    console.error('Usage: evidence-gate.mjs [--output <path>]');
+    process.exit(3);
+  }
+  outputPath = val;
+}
 
 const checks = [
   { name: 'typecheck', command: 'npx astro check' },
