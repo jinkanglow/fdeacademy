@@ -1,0 +1,45 @@
+---
+title: "BPE 合并机制"
+description: "BPE 从语料学习频繁相邻对的合并。"
+section: ai-roadmap
+order: 207
+difficulty: intermediate
+estimatedMinutes: 12
+related: [model-engineering, model-selection-and-inference, roadmap-tokenization-in-llms, roadmap-what-are-embeddings]
+status: reviewed
+---
+
+## 底层机制
+
+BPE 从语料学习频繁相邻对的合并。合并顺序及词表决定切分，变体可从字节或字符开始。常见片段成为单词元，罕见形式拆成多个。
+
+## 客户场景中的判断与验证
+
+玩具语料若重复 ab，首次可能合并 ab，再合并重复片段。改变词表会破坏权重期待的 ID。更换分词器前评估罕见编号及混合语言成本。
+
+## 工程判断检查点
+
+迁移测试：比较两个分词器字节字符往返及归一化文本。若权重按旧 ID 训练，未兼容适配不能直接搭新词表。
+
+## 常见问题与进阶实例
+
+词级词表难处理生僻词，字符级序列长，BPE 合并频繁片段平衡两者。词表规模依模型，可达数万数十万；更大词表用嵌入输出头容量换较少词元。学习的 BPE 按实现应用合并优先级，并非通用最长子串贪心。
+
+玩具频次中 xy、xz 重复，若 xy 最常见先合并 x+y→xy，再据更新语料学习后续。字节级通常避免未知词，字符词表覆盖不足可用未知或回退词元。验证字节文本往返与特殊词元处理，避免假定变体对 Unicode 均一样。
+
+### 可复现实验与校验
+
+计算邻接对频次并在示例字符语料完成一次合并，生产字节分词另有规则。
+
+```python
+from collections import Counter
+words = [list(w) for w in ["xy", "xy", "xz", "xy"]]
+pairs = Counter(pair for word in words for pair in zip(word, word[1:]))
+assert pairs.most_common(1)[0] == (("x", "y"), 3)
+merged = [["xy"] if w == ["x", "y"] else w for w in words]
+assert merged == [["xy"], ["xy"], ["x", "z"], ["xy"]]
+```
+
+## 实例推演与验证
+
+- 语料ab ab ac中ab两次ac一次，先合并ab；若无后续合并abc编码ab,c。平局须确定性规则。字符词表可能漏新Unicode，字节覆盖编码输入。比较词表大小、实际词元数、多语言覆盖与输出矩阵。

@@ -1,0 +1,37 @@
+---
+title: "MCP 主机客户端与服务端"
+description: "MCP 标准化模型宿主客户端与提供工具、资源或提示的服务端交互。"
+section: ai-roadmap
+order: 616
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-how-does-chatgpt-remember-you, roadmap-mcp-vs-api]
+status: reviewed
+---
+
+## 底层机制
+
+MCP 标准化模型宿主客户端与提供工具、资源或提示的服务端交互。发现与传输简化集成。授权、租户范围及工具信任依赖宿主、服务端和部署。
+
+## 客户场景中的判断与验证
+
+连接限制用户身份范围的只读文档服务端。测试未授权资源、畸形调用及恶意工具描述；协议兼容不会自动授权。
+
+## 工程判断检查点
+
+集成门槛：固定协议服务端版本，发现工具与白名单比对，测试直接间接注入。声明能力须独立绑定调用用户身份及政策。
+
+## 常见问题与进阶实例
+
+MCP 起源 Anthropic，为标准模型接口非替代业务 API。函数调用是模型向宿主结构提议，MCP 是宿主客户端服务端交换。模型不直接访问 GitHub，宿主调用批准服务端，后者可用受限身份 API。
+
+安全依实现认证可信元数据隔离。列仓库文件：初始化发现、提类型参数、宿主查范围、服务端取并返，恶意描述及错组织须失败。按正式规范核协议版本传输凭据。
+
+
+## 实例推演与验证
+
+- 五宿主十集成逐对适配可达50，共协议减少重复接口但鉴权语义仍需做。追踪连接、能力协商、工具发现调用结果；验模式范围处理断连。
+
+## 参考资料
+
+- [Anthropic – Introducing MCP](https://www.anthropic.com/news/model-context-protocol)

@@ -1,0 +1,32 @@
+---
+title: "How does an NPU work?"
+description: "NPU refers broadly to accelerators specialized for neural operations such as matrix multiply and convolution."
+section: ai-roadmap
+order: 1208
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-deployment, model-selection-and-inference, roadmap-how-does-an-lpu-work, roadmap-cloud-vs-on-device-model-deployment]
+status: reviewed
+---
+
+## Underlying mechanism
+
+NPU refers broadly to accelerators specialized for neural operations such as matrix multiply and convolution. Supported operators, quantization, compiler and memory placement influence actual benefit; unsupported operators may fall back to CPU/GPU.
+
+## Customer decision and evidence
+
+For an on-device assistant, test supported model conversion, RAM, startup, thermal and battery. Detect fallback paths and measure quality after quantization. Choose device deployment only if task, privacy and update requirements are satisfied.
+
+## Decision checkpoint
+
+Device gate — Inspect actual operator placement and fallback; compare energy per successful request, temperature, memory and response tail after sustained use. A peak TOPS claim is insufficient.
+
+## Common questions and worked examples
+
+NPU complements CPU/GPU, offloading supported neural operators; general control and unsupported layers run elsewhere. Low-bit arithmetic can reduce memory bandwidth/energy and improve throughput, not all NPUs use only 8-bit. LLM inference may be possible if architecture/operators, quantization and memory supported; large data-center accelerators sometimes called NPUs, names vary.
+
+Example mobile model split preprocess CPU, matrix ops NPU, unsupported attention CPU fallback; measure end-to-end latency, energy and heat instead of nominal TOPS. Test conversion, accuracy and sustained performance under real device battery/thermal limits.
+
+## Applied example verification
+
+- A mobile image classifier converts pixels to tensors and executes MAC-heavy layers. Dot (2,4,6) with (1,3,5)=44; a 256×256 array has 65536 illustrative MAC cells. On-chip reuse reduces memory traffic; unsupported ops may fall back to CPU/GPU. Measure end-to-end latency, energy, accuracy and thermal throttling on actual device.

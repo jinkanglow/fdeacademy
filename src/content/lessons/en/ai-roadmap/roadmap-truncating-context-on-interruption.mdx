@@ -1,0 +1,32 @@
+---
+title: "How does a voice agent truncate its memory to only what the user actually heard?"
+description: "Generated text, synthesized audio and played audio are distinct."
+section: ai-roadmap
+order: 1316
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-stopping-speech-on-interruption, roadmap-false-interruption-recovery]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Generated text, synthesized audio and played audio are distinct. If interrupted, future model context should reflect what the caller likely heard rather than entire generated response. Alignment accuracy depends on playback acknowledgements and synthesis metadata.
+
+## Customer decision and evidence
+
+If a response mentions two options but only first is played, do not assume the caller heard the second. Store heard prefix and confirmed business facts separately. Test partial words and interrupted confirmations.
+
+## Decision checkpoint
+
+State test — Stop midway through a list or confirmation. Ask a follow-up that refers to the omitted item; agent should clarify rather than assume it was heard. Keep confirmed transactions independent of audio alignment.
+
+## Common questions and worked examples
+
+Without word timestamps, estimate heard text from aligned audio chunk boundaries or playback progress, but mark uncertainty; do not assume text length proportional to audio. Mid-word truncation may leave incomplete semantic value, so use last verified complete phrase or clarification rather than invent completion. Sent audio can remain queued or lost, playback is relevant boundary.
+
+Cough/backchannel may only pause/resume, no truncation unless output actually abandoned; preserve heard prefix. Example options A then B, interruption after A; subsequent context cannot assume B heard, confirmation of B invalid unless explicitly given. Test audio delay and partial phrase with transaction state separate.
+
+## Applied example verification
+
+- If response playback starts at 10.0 s and stops at 12.4 s, played duration is 2400 ms. Map playback acknowledgments to TTS alignment timestamps and retain complete heard clauses; conservative fallback for mid-word and uncertain timing. Use provider-supported truncation or rebuild history, preserving tool state separately. Test confirmations interrupted before question was spoken.

@@ -1,6 +1,6 @@
 ---
 title: Conflict Resolution
-description: Navigating disagreements and organizational politics in cross-functional FDE engagements.
+description: Resolving disagreements and organizational politics in cross-functional FDE engagements.
 section: fde-thinking
 order: 7
 difficulty: intermediate
@@ -9,7 +9,99 @@ related: [team-collaboration, executive-communication]
 status: reviewed
 ---
 
-Conflict is a normal part of FDE work. You operate at the intersection of technical teams, business stakeholders, and customer organizations — groups with different incentives, vocabularies, and definitions of success. The skill is not avoiding conflict but resolving it in ways that preserve relationships and advance the project.
+Disagreement often exposes an unresolved allocation of risk, resources or decision authority. Identify the decision each party can make and the constraint they must protect, then compare options against shared evidence.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="cr-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="cr-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+  </defs>
+  {/* BASE */}
+  <g transform="translate(360,400)">
+    <ellipse cx="0" cy="10" rx="260" ry="30" fill="#080c12" opacity="0.4"/>
+    <path d="M-100,0 L0,-30 L100,0 L0,30 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-100,0 L-100,10 L0,40 L0,30 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M100,0 L100,10 L0,40 L0,30 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
+  {/* CENTRAL PILLAR */}
+  <g transform="translate(360,250)">
+    <rect x="-8" y="-10" width="16" height="130" rx="3" fill="url(#cr-steel)" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Fulcrum point */}
+    <path d="M-20,-10 L0,-25 L20,-10 Z" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+  </g>
+  {/* BEAM — the balance arm */}
+  <g transform="translate(360,230)">
+    {/* Beam tilted slightly (showing imbalance being resolved) */}
+    <line x1="-200" y1="10" x2="200" y2="-5" stroke="#c8a84a" stroke-width="4" stroke-linecap="round"/>
+    {/* Pivot bearing */}
+    <circle cx="0" cy="2" r="8" fill="url(#cr-brass)" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="0" cy="2" r="4" fill="#a08030"/>
+  </g>
+  {/* LEFT PAN — hanging from chains */}
+  <g transform="translate(160,280)">
+    {/* Chains */}
+    <line x1="-30" y1="-40" x2="-20" y2="0" stroke="#a08030" stroke-width="1" stroke-dasharray="2,1"/>
+    <line x1="30" y1="-40" x2="20" y2="0" stroke="#a08030" stroke-width="1" stroke-dasharray="2,1"/>
+    <line x1="0" y1="-45" x2="0" y2="-10" stroke="#a08030" stroke-width="1" stroke-dasharray="2,1"/>
+    {/* Pan */}
+    <ellipse cx="0" cy="5" rx="45" ry="12" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <ellipse cx="0" cy="2" rx="45" ry="12" fill="#d8b85a" stroke="#a08030" stroke-width="0.5"/>
+    {/* Weights on pan (perspective A) */}
+    <rect x="-20" y="-10" width="15" height="10" rx="1" fill="#4a9eff" opacity="0.6" stroke="#2a7ae0" stroke-width="0.3"/>
+    <rect x="-2" y="-12" width="12" height="10" rx="1" fill="#4a9eff" opacity="0.5" stroke="#2a7ae0" stroke-width="0.3"/>
+    <text x="0" y="25" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">PERSPECTIVE A</text>
+  </g>
+  {/* RIGHT PAN */}
+  <g transform="translate(560,268)">
+    <line x1="-30" y1="-40" x2="-20" y2="0" stroke="#a08030" stroke-width="1" stroke-dasharray="2,1"/>
+    <line x1="30" y1="-40" x2="20" y2="0" stroke="#a08030" stroke-width="1" stroke-dasharray="2,1"/>
+    <line x1="0" y1="-45" x2="0" y2="-10" stroke="#a08030" stroke-width="1" stroke-dasharray="2,1"/>
+    <ellipse cx="0" cy="5" rx="45" ry="12" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <ellipse cx="0" cy="2" rx="45" ry="12" fill="#d8b85a" stroke="#a08030" stroke-width="0.5"/>
+    {/* Weights (perspective B) */}
+    <rect x="-15" y="-8" width="12" height="8" rx="1" fill="#ff6b4a" opacity="0.6" stroke="#cc4422" stroke-width="0.3"/>
+    <rect x="2" y="-10" width="14" height="8" rx="1" fill="#ff6b4a" opacity="0.5" stroke="#cc4422" stroke-width="0.3"/>
+    <text x="0" y="25" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b4a">PERSPECTIVE B</text>
+  </g>
+  {/* SPIRIT LEVEL — on the beam */}
+  <g transform="translate(360,210)">
+    <rect x="-30" y="-6" width="60" height="12" rx="4" fill="#1a2030" stroke="#354050" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="4" fill="#0d1117" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Bubble (slightly off-center, resolution in progress) */}
+    <circle cx="2" cy="0" r="2.5" fill="#4aff8b" opacity="0.5"/>
+  </g>
+  {/* FINE ADJUSTMENT KNOB — below fulcrum */}
+  <g transform="translate(360,310)">
+    <circle cx="0" cy="0" r="14" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="10" fill="#2a3040" stroke="#354050" stroke-width="0.4"/>
+    {/* Knurling */}
+    <line x1="-13" y1="-4" x2="-13" y2="4" stroke="#4a5a6e" stroke-width="0.3"/>
+    <line x1="-11" y1="-8" x2="-11" y2="8" stroke="#4a5a6e" stroke-width="0.3"/>
+    <line x1="11" y1="-8" x2="11" y2="8" stroke="#4a5a6e" stroke-width="0.3"/>
+    <line x1="13" y1="-4" x2="13" y2="4" stroke="#4a5a6e" stroke-width="0.3"/>
+    {/* Position indicator */}
+    <line x1="0" y1="-10" x2="0" y2="-6" stroke="#e8ecf0" stroke-width="0.8"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">ADJUST</text>
+  </g>
+  {/* COUNTERWEIGHT SET — beside the scale */}
+  <g transform="translate(100,380)">
+    <circle cx="0" cy="0" r="10" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="6" fill="#806020">1</text>
+    <circle cx="22" cy="0" r="8" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    <text x="22" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#806020">2</text>
+    <circle cx="40" cy="0" r="6" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    <text x="40" y="2" text-anchor="middle" font-family="monospace" font-size="4" fill="#806020">5</text>
+    <text x="20" y="18" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">EVIDENCE</text>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 13</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THE PRECISION BALANCE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Weigh each perspective with calibrated evidence — the spirit level shows when balance is found</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4aff8b">2 perspectives · evidence weights · fine adjustment</text>
+</svg>
+<figcaption>Conflict resolution as a precision balance: each perspective sits in its own pan, weighted with evidence. The spirit level shows alignment progress. A fine adjustment knob enables incremental corrections. Calibrated counterweights (evidence) are added until the beam levels — resolution comes from measurement, not force.</figcaption>
+</figure>
 
 ## Common sources of conflict
 
@@ -25,9 +117,9 @@ Conflict is a normal part of FDE work. You operate at the intersection of techni
 
 When a disagreement becomes heated, the immediate priority is lowering the emotional temperature so rational discussion can resume.
 
-**Acknowledge the other person's concern.** "I understand that the timeline is a serious concern for your team" is not agreement — it is recognition that their worry is legitimate. People who feel heard become more willing to explore solutions.
+**Acknowledge the other person's concern.** "I understand that the timeline is a serious concern for your team" is not agreement, it is recognition that their worry is legitimate. People who feel heard become more willing to explore solutions.
 
-**Separate the problem from the person.** Frame disagreements as shared problems to solve, not positions to defend. "We have a gap between the timeline and the scope — how do we close it?" is more productive than "your scope expectations are unrealistic."
+**Separate the problem from the person.** Frame disagreements as shared problems to solve, not positions to defend. "We have a gap between the timeline and the scope, how do we close it?" is more productive than "your scope expectations are unrealistic."
 
 **Slow down.** In a heated moment, suggest a short break or offer to continue the discussion after both parties have had time to think. Decisions made under emotional pressure are often regretted.
 
@@ -35,7 +127,7 @@ When a disagreement becomes heated, the immediate priority is lowering the emoti
 
 ## Finding shared ground
 
-Most conflicts in FDE work are not zero-sum. Both parties want the project to succeed — they disagree about how. Finding shared ground starts with identifying the underlying interests behind stated positions.
+Most conflicts in FDE work are not zero-sum. Both parties want the project to succeed, they disagree about how. Finding shared ground starts with identifying the underlying interests behind stated positions.
 
 A customer who insists on ten features by the deadline may actually need three features that demonstrate enough value to justify continued investment. A team that resists a technical approach may be concerned about maintenance after the FDE leaves. When you understand the interest behind the position, creative solutions become visible.
 
@@ -45,23 +137,27 @@ Techniques for finding shared ground:
 - **Present options, not ultimatums.** "We could deliver features A, B, and C by the deadline, or all ten features in two phases" gives the other party agency
 - **Look for trades.** You may be able to concede on something you care less about in exchange for something critical to your project's success
 
+## Reversible decisions under ambiguity
+
+When evidence is incomplete, separate facts, assumptions, and value judgments. Identify the decision owner and the cost of delay, then ask which small test would reduce the most consequential uncertainty. Prefer a reversible option only when its downside is bounded and it preserves a safe return path. Set a threshold or date for review, name the evidence that would trigger a change, and record who will act. If choices cross a safety, legal, security, or irreversible customer-impact boundary, pause for the required authority rather than disguising a high-stakes choice as an experiment.
+
 ## When to escalate
 
 Not every conflict can be resolved at your level. Escalate when:
 
-- The disagreement involves organizational authority you do not have — budget allocation, team assignments, policy changes
+- The disagreement involves organizational authority you do not have, budget allocation, team assignments, policy changes
 - Repeated attempts at resolution have failed and the conflict is blocking progress
 - The stakes are high enough that a wrong decision would significantly damage the project or relationship
 
 Escalate effectively by presenting the situation factually, the options you have explored, and what you need from the person with authority. Do not escalate by complaining about the other party.
 
-## Navigating organizational politics
+## Working with organizational decision rights
 
 Enterprise organizations have political dynamics that affect FDE work. Teams compete for resources, leaders protect their domains, and historical conflicts create invisible boundaries.
 
 Navigate politics by:
 
-- **Understanding the landscape** before proposing changes. Ask your customer sponsor about organizational dynamics. Who supports this initiative? Who might resist? Why?
+- **Identify sponsors and blockers** before proposing changes. Ask your customer sponsor about organizational dynamics. Who supports this initiative? Who might resist? Why?
 - **Building alliances** with people whose support your project needs. Invest time in understanding their priorities and showing how your work aligns with their goals.
 - **Avoiding taking sides** in internal disputes. The FDE is an outsider who works with all parties. Perceived bias toward one faction alienates the others.
 - **Respecting boundaries.** If a team has ownership of a system, involve them in decisions about it. Circumventing established authority may save time initially but creates resistance that costs more later.

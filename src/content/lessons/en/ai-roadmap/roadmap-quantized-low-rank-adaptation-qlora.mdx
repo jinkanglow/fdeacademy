@@ -1,0 +1,32 @@
+---
+title: "How does QLoRA fine-tune on one GPU?"
+description: "QLoRA keeps quantized base weights frozen and backpropagates through them into higher-precision LoRA adapters."
+section: ai-roadmap
+order: 1105
+difficulty: advanced
+estimatedMinutes: 12
+related: [evaluation-security-and-adaptation, model-runtime-and-adaptation, roadmap-lora-low-rank-adaptation-of-llms, roadmap-how-does-prefix-tuning-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+QLoRA keeps quantized base weights frozen and backpropagates through them into higher-precision LoRA adapters. Quantization scheme, dequantization, optimizer state and activations influence memory. Training footprint differs from final inference footprint.
+
+## Customer decision and evidence
+
+Before renting one GPU, estimate base, adapter, gradients, optimizer and activation memory at real sequence length. Profile a batch and check loss/quality versus higher precision baseline. Retain exact base and adapter artifacts.
+
+## Decision checkpoint
+
+Memory test — Measure actual allocated/reserved VRAM during backward pass at target sequence length; gradient accumulation cannot shrink one oversized example. Test final adapter in deployed precision/configuration.
+
+## Common questions and worked examples
+
+QLoRA may preserve comparable task quality to higher-precision adaptation but quantization/data/model matter. A 7B ideal 4-bit base ~3.5 GB before quantization metadata, activations, gradients and optimizer, so some consumer GPUs fit constrained sequence/batch and others do not. Dequantization and memory/compute tradeoffs can make QLoRA slower or feasible where full precision impossible.
+
+Typically save trainable adapter and config, exact base reference; merge/export separately if supported. Libraries such as PEFT, Transformers and bitsandbytes may support workflows depending on versions. Profile target batch backward pass; compare held-out outputs and deployment artifact before promising single-GPU feasibility.
+
+## Applied example verification
+
+- Keep frozen base in supported 4-bit representation, dequantize for compute as needed and train low-rank adapters in higher precision. NF4 code points reflect a normal-like weight distribution. For rank 16 on square 4096 projection adapters have 131072 trainable values. Report optimizer, activation, adapter and base memory; compare accuracy and stability to unquantized LoRA.

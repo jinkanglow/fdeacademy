@@ -1,0 +1,141 @@
+---
+title: "How does Temperature control LLM output?"
+description: "Temperature divides logits by a positive T before softmax."
+section: ai-roadmap
+order: 215
+difficulty: intermediate
+estimatedMinutes: 12
+related: [model-engineering, model-selection-and-inference, roadmap-greedy-decoding-vs-beam-search, roadmap-how-do-top-k-and-top-p-sampling-work]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="tp-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="tp-mercury" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff4040"/><stop offset="100%" stop-color="#cc2020"/></linearGradient>
+    <linearGradient id="tp-heat" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#ff6b4a" stop-opacity="0.3"/><stop offset="100%" stop-color="#ff6b4a" stop-opacity="0"/></linearGradient>
+    <filter id="tp-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <path d="M-220,0 L0,-50 L220,0 L0,50 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-220,0 L-220,10 L0,60 L0,50 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M220,0 L220,10 L0,60 L0,60 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <circle cx="-190" cy="-5" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="190" cy="-5" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+  </g>
+  {/* THERMOSTAT HOUSING — large central dial */}
+  <g transform="translate(360,260)">
+    {/* Housing box */}
+    <path d="M-70,0 L0,-35 L70,0 L0,35 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-70,0 L-70,80 L0,115 L0,35 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M70,0 L70,80 L0,115 L0,35 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Dial face */}
+    <circle cx="0" cy="40" r="45" fill="#1e2430" stroke="#3d4a5c" stroke-width="1"/>
+    <circle cx="0" cy="40" r="40" fill="#0d1117"/>
+    {/* Temperature scale markings */}
+    <text x="-30" y="15" font-family="monospace" font-size="6" fill="#4a9eff">0.0</text>
+    <text x="-38" y="35" font-family="monospace" font-size="6" fill="#4a9eff">0.3</text>
+    <text x="-35" y="58" font-family="monospace" font-size="6" fill="#c8a84a">0.7</text>
+    <text x="-20" y="75" font-family="monospace" font-size="6" fill="#ff6b4a">1.0</text>
+    <text x="12" y="78" font-family="monospace" font-size="6" fill="#ff6b4a">1.5</text>
+    <text x="28" y="60" font-family="monospace" font-size="6" fill="#ff6b4a">2.0</text>
+    {/* Scale ticks */}
+    <line x1="-14" y1="2" x2="-10" y2="6" stroke="#5a6b80" stroke-width="0.5"/>
+    <line x1="-30" y1="22" x2="-26" y2="24" stroke="#5a6b80" stroke-width="0.5"/>
+    <line x1="-30" y1="45" x2="-26" y2="44" stroke="#5a6b80" stroke-width="0.5"/>
+    <line x1="-18" y1="62" x2="-15" y2="59" stroke="#5a6b80" stroke-width="0.5"/>
+    <line x1="8" y1="68" x2="6" y2="64" stroke="#5a6b80" stroke-width="0.5"/>
+    <line x1="25" y1="52" x2="22" y2="49" stroke="#5a6b80" stroke-width="0.5"/>
+    {/* Dial pointer (currently at ~0.7) */}
+    <line x1="0" y1="40" x2="-28" y2="52" stroke="#e8ecf0" stroke-width="2"/>
+    <circle cx="0" cy="40" r="5" fill="url(#tp-brass)" stroke="#806020" stroke-width="0.5"/>
+    {/* Knurled adjustment ring */}
+    <circle cx="0" cy="40" r="38" fill="none" stroke="url(#tp-brass)" stroke-width="2.5"/>
+    {/* Zone labels */}
+    <text x="-15" y="92" font-family="monospace" font-size="5" fill="#4a9eff">FOCUSED</text>
+    <text x="20" y="92" font-family="monospace" font-size="5" fill="#ff6b4a">CREATIVE</text>
+  </g>
+  {/* MERCURY THERMOMETER — left side */}
+  <g transform="translate(180,250)">
+    {/* Glass tube */}
+    <rect x="-4" y="-80" width="8" height="130" rx="4" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    {/* Mercury column */}
+    <rect x="-2" y="-20" width="4" height="68" rx="2" fill="url(#tp-mercury)"/>
+    {/* Bulb */}
+    <circle cx="0" cy="52" r="6" fill="#cc2020"/>
+    {/* Scale ticks */}
+    <line x1="6" y1="-60" x2="12" y2="-60" stroke="#5a6b80" stroke-width="0.4"/>
+    <line x1="6" y1="-40" x2="10" y2="-40" stroke="#5a6b80" stroke-width="0.3"/>
+    <line x1="6" y1="-20" x2="12" y2="-20" stroke="#5a6b80" stroke-width="0.4"/>
+    <line x1="6" y1="0" x2="10" y2="0" stroke="#5a6b80" stroke-width="0.3"/>
+    <line x1="6" y1="20" x2="12" y2="20" stroke="#5a6b80" stroke-width="0.4"/>
+    <line x1="6" y1="40" x2="10" y2="40" stroke="#5a6b80" stroke-width="0.3"/>
+    <text x="18" y="-57" font-family="monospace" font-size="5" fill="#5a6b80">T=0</text>
+    <text x="18" y="-17" font-family="monospace" font-size="5" fill="#5a6b80">T=1</text>
+    <text x="18" y="23" font-family="monospace" font-size="5" fill="#5a6b80">T=2</text>
+  </g>
+  {/* OUTPUT DISTRIBUTION PANELS — right side */}
+  {/* Low T: sharp/peaked */}
+  <g transform="translate(540,180)">
+    <rect x="-45" y="-30" width="90" height="55" rx="2" fill="#1e2430" stroke="#4a9eff" stroke-width="0.5"/>
+    <text x="0" y="-20" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">T = 0.1</text>
+    {/* Sharp peak bar chart */}
+    <rect x="-30" y="-5" width="10" height="4" fill="#4a9eff" opacity="0.2"/>
+    <rect x="-15" y="-5" width="10" height="20" fill="#4a9eff" opacity="0.9"/>
+    <rect x="0" y="-5" width="10" height="3" fill="#4a9eff" opacity="0.15"/>
+    <rect x="15" y="-5" width="10" height="2" fill="#4a9eff" opacity="0.1"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">deterministic</text>
+  </g>
+  {/* Medium T */}
+  <g transform="translate(540,270)">
+    <rect x="-45" y="-30" width="90" height="55" rx="2" fill="#1e2430" stroke="#c8a84a" stroke-width="0.5"/>
+    <text x="0" y="-20" text-anchor="middle" font-family="monospace" font-size="6" fill="#c8a84a">T = 0.7</text>
+    <rect x="-30" y="-5" width="10" height="8" fill="#c8a84a" opacity="0.4"/>
+    <rect x="-15" y="-5" width="10" height="15" fill="#c8a84a" opacity="0.8"/>
+    <rect x="0" y="-5" width="10" height="10" fill="#c8a84a" opacity="0.5"/>
+    <rect x="15" y="-5" width="10" height="5" fill="#c8a84a" opacity="0.3"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">balanced</text>
+  </g>
+  {/* High T: flat/uniform */}
+  <g transform="translate(540,360)">
+    <rect x="-45" y="-30" width="90" height="55" rx="2" fill="#1e2430" stroke="#ff6b4a" stroke-width="0.5"/>
+    <text x="0" y="-20" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b4a">T = 2.0</text>
+    <rect x="-30" y="-5" width="10" height="10" fill="#ff6b4a" opacity="0.5"/>
+    <rect x="-15" y="-5" width="10" height="11" fill="#ff6b4a" opacity="0.55"/>
+    <rect x="0" y="-5" width="10" height="10" fill="#ff6b4a" opacity="0.5"/>
+    <rect x="15" y="-5" width="10" height="9" fill="#ff6b4a" opacity="0.45"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff6b4a">random</text>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 13</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THERMOSTAT DIAL</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Turn the dial: low = focused/peaked, high = creative/flat distribution</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">T ∈ [0, 2] · softmax sharpening · token distribution</text>
+</svg>
+<figcaption>Temperature as a thermostat dial: low settings sharpen the probability distribution (focused, deterministic output), high settings flatten it (creative, random). The mercury thermometer shows current level, and the output panels show how token distributions change.</figcaption>
+</figure>
+
+## Underlying mechanism
+
+Temperature divides logits by a positive T before softmax. Lower temperature sharpens the distribution; higher temperature flattens it. Zero temperature is typically implemented as a special deterministic selection rule, not division by zero.
+
+## Customer decision and evidence
+
+For logits (2,1), T=1 gives top probability .731; T=.5 gives .881. Factual correctness is not a monotonic function of temperature. Benchmark repeatability and task-level accuracy with fixed prompts and model versions.
+
+## Decision checkpoint
+
+Experiment — Repeat the same labeled prompts across temperatures with fixed seed where supported and identical settings otherwise. Compare distribution of exact task outcomes rather than one favorable sample.
+
+## Common questions and worked examples
+
+Positive temperature rescales differences without changing logit order; it changes sampling mass. Top-p truncates a probability distribution, while temperature reshapes it before sampling (implementation order matters). With logits (3,1), T=1 gives p_top=.881, T=.5 gives .982, T=2 gives .731.
+
+Lower T may improve consistency for some tasks but can lock in confident wrong answers and does not add factual evidence. Default temperature varies by model/API and may be unsupported. Hold model, prompt and other sampling settings fixed across repeated trials; compare exact answers, citations and output variance.
+
+Zero temperature is special behavior, not mathematically valid division by zero.
+
+## Applied example verification
+
+- For logits (2,0), the first token probability is about 0.982 at temperature 0.5, 0.881 at 1 and 0.731 at 2. Temperature rescales logits before softmax; zero is handled as greedy in many APIs. Measure repeated diversity and factual error rather than treating temperature as truth calibration.

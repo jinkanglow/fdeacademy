@@ -1,0 +1,217 @@
+---
+title: "Incident learning, just culture and resilience experiments"
+description: "Learn from system failures and safely test recovery mechanisms using bounded experiments."
+section: delivery
+order: 46
+difficulty: intermediate
+estimatedMinutes: 18
+related: [devops-operational-readiness-and-oncall, change-program-and-competency, risk-management]
+status: reviewed
+---
+
+## Incidents expose interacting conditions
+
+Complex systems fail through combinations of normal decisions, latent weaknesses, unexpected demand and changing dependencies. A post-incident review should reconstruct what happened, what people knew at each point, why decisions made sense then, what defenses failed and which conditions can be improved. A just culture supports candid reporting while retaining accountability for deliberate violations and unsafe behavior. Blame-free inquiry does not remove the need for objective evidence or responsible action.
+
+Capture timeline, impact, detection/response, contributing factors, effective defenses and specific follow-up actions with owner and verification. Distinguish restoring service from fixing underlying causes. A single root-cause statement can obscure multiple contributing conditions. Publish appropriately redacted lessons and check completion of changes, not just documentation.
+
+## Resilience and fault experiments
+
+Reliability engineering tests whether systems maintain or recover desired behavior under failure. A game day rehearses roles and failure procedures. Chaos experiments inject controlled faults with explicit hypothesis, scope, approval, safeguards, abort criteria and recovery plan. Start in isolated environments and expand only when confidence and authorization permit. Production experiments require impact bounds and monitoring; do not inject faults indiscriminately.
+
+## Worked exercise
+
+A knowledge assistant depends on a vector service. Hypothesis: when retrieval times out, users receive an explicit fallback within agreed latency and no unsupported answer or duplicate write. Simulate dependency failure on test traffic, verify timeout, circuit breaker, fallbacks, alerts and recovery under load. Observe that retry policy amplifies dependency demand. Cap retries with backoff/jitter, enforce deadlines, test again and document residual capacity.
+
+After a real incident, compare design expectations with actual observed actions. If responders needed credentials unavailable during incident, fix just-in-time access and drill. Do not assign "be more careful" as the primary corrective action. Measure detection, restoration, repeat failure and system-level improvements.
+
+## Judgment checkpoint
+
+A team boasts zero incidents. Check whether reporting is safe and whether low-severity signals are visible. Encourage early reporting and controlled learning, preserve incident severity criteria, and avoid incentives to hide failures.
+
+## Case analysis and visual interpretation
+
+- **Chapter 4 · 01** — Build safety culture by making risk reporting welcome, reserving improvement time and turning defects into experiments and reusable checks. Westrum's typology is about information handling: test whether bad news travels to people who can act, cooperation occurs and lessons spread. Classifying a company from one survey is unreliable. Practice recovery in bounded conditions and measure action effectiveness.
+
+- **Chapter 4 · 02** — Bell Labs history emphasizes cross-disciplinary learning and access to expertise. Pair service engineers with security, domain and reliability specialists to solve a real problem, publish a reusable artifact and test transfer to another team. A research culture requires protected time and a mechanism for applying findings, not simply hiring specialists.
+
+- **Table 4.1** — Compare information flow, cooperation, responsibility and response to failure across teams. The typology describes observed behaviors and is useful for a diagnostic conversation; one label cannot establish performance or causality.
+
+- **Chapter 19 · 01** — AWS/Netflix historical failure illustrates region/dependency failure and evidence-led recovery. Map affected failure domains, timeline, signal and actions; reconstruct what responders knew. Publish redacted postmortem with owners and verified corrective actions. Just culture supports candor and accountability, not declaring every action acceptable.
+
+- **Chapter 19 · 02** — Learn from weak signals and controlled failure. Define near-miss reporting, severity and response. In isolated test, simulate dependency timeout and verify bounded retry, fallback, alerts and recovery; game day tests human coordination. Production fault injection needs authorized scope, abort, blast radius and recovery evidence. Track repeat failure.
+
+- **Chapter 19 · 03** — CSG outage case illustrates response capacity limits and multiple perspectives. Form incident roles, shared state and synchronized evidence; after restoration interview participants and identify failed defenses/communication. Rehearse revised plans and verify detection, mitigation and user recovery; avoid a single hindsight explanation.
+
+## Paragraph-level engineering judgments
+
+
+### Chapter 4
+
+**Section 1**
+
+- 01. Convert operational experience into tested shared improvements; learning needs a transfer mechanism beyond individual memory.
+
+- 02. Rigid procedures without improvement authority can preserve defects; identify where workers can propose and test authorized changes.
+
+- 03. Punitive reporting incentives hide weak signals; measure reporting conditions and resolve valid concerns with evidence.
+
+- 04. Stable standard work provides a baseline for controlled experiments; update standards when results justify the change.
+
+- 05. Pair evidence-based experiments with explicit risk limits and reusable artifacts; verify both local outcome and transfer conditions.
+
+- 06. Measure workload and collaboration alongside system performance; employee benefits require actual capacity and support.
+
+- 07. Historical survey associations motivate checking sustained satisfaction and operational load locally; do not assume identical effect size.
+
+- 08. Culture studies suggest association with developer capability; test organizational incentives and technical constraints together.
+
+- 09. Reserve improvement capacity and run bounded fault exercises with recovery readiness; uncontrolled stress is not a learning method.
+
+- 10. Evaluate adaptability through response to new requirements and failures, not the number of experiments performed.
+
+**Section 2**
+
+- 01. State uncertainty and residual risk in design; interactions can produce unexpected outcomes despite precautions.
+
+- 02. Investigate system conditions and failed defenses before assigning root cause; approval additions need concrete protection evidence.
+
+- 03. Perceived unfair incident response discourages evidence sharing; create transparent review and accountability procedures.
+
+- 04. Low reported incident counts can hide fear or weak detection; compare telemetry, near misses and anonymous feedback.
+
+- 05. Use information-handling culture typology to diagnose behaviors, not to certify a whole organization's safety.
+
+- 06. Hoarding or distortion of risk signals requires protected reporting and independent evidence; check whether bad news reaches authority.
+
+- 07. Rule-driven organizations may process failure consistently but create functional queues; inspect decision timeliness and actual control effectiveness.
+
+- 08. Shared responsibility and inquiry enable learning when roles, authority and remediation ownership are explicit.
+
+- 09. Transfer culture research cautiously across domains; verify reporting behavior, delivery and user outcome locally.
+
+- 10. After incident redesign failed control and test it under realistic conditions, while separately handling deliberate violations appropriately.
+
+- 14. Postmortem documents impact, timeline, context and specific verified follow-up; assign remediation ownership and review date.
+
+- 15. Candid reporting depends on leaders' response and protected channels; measure evidence quality and prevention effectiveness.
+
+- 16. A self-improving team detects, diagnoses and verifies fixes without repeated external escalation; measure recurring faults and independent capability.
+
+- 17. Learning organization outcomes should be measured through customer quality, decision evidence and staff workload, not training counts.
+
+**Section 3**
+
+- 01. Grant bounded improvement authority and capacity; process degradation can occur as demand and dependencies change.
+
+- 02. Track time spent on workarounds and recurring failures; if they crowd out development, fund systematic remediation.
+
+- 03. Reserve recurring capacity or focused improvement event for risk-ranked debt and defects; verify lasting improvement afterward.
+
+- 04. After recurring defects resolve, lower detection threshold for weaker signals where useful; measure signal precision and response burden.
+
+- 05. Alcoa history illustrates explicit safety outcome as strategic direction; adapt to domain-specific harm indicators and workforce coverage.
+
+- 06. Prompt incident reporting creates executive visibility and learning; evaluate response quality and exposure-normalized injury/failure rates.
+
+- 07. Near-miss reporting extends learning before harm, but distinguish reporting growth from deteriorating safety; prioritize by potential impact.
+
+- 08. Expert interpretation provides a mechanism hypothesis; corroborate with observed decisions and results.
+
+- 09. Replace repeated firefighting with problem investigation, experiment and standard update; verify less recurring manual work.
+
+- 10. Safety improvement can improve business performance through reduced disruption and retained skills; test outcomes rather than attributing all gains causally.
+
+- 11. Expand retrospective scope from severe incidents to meaningful near misses as capacity permits; prioritize learning value and potential severity.
+
+**Section 4**
+
+- 01. Convert tacit skill into teachable procedure, fixture or code, then let another person perform it independently to test transfer.
+
+- 02. Naval-reactor case illustrates cumulative procedural knowledge in a highly controlled domain; verify comparability before generalizing historical safety statistics.
+
+- 03. Capture departures from expected procedure, investigate cause and update design/standard through authorized review.
+
+- 04. Onboard new operators using validated shared experience and require feedback from actual work to update it.
+
+- 05. Store searchable redacted postmortems and supported reusable components; test adoption and maintenance ownership across teams.
+
+**Section 5**
+
+- 01. Inventory buffers can prevent starvation but raise WIP and delay; size buffers from actual variability and recovery needs.
+
+- 02. Added equipment or people may increase resilience but recurring cost and common-mode dependencies matter; compare alternatives.
+
+- 03. Improve reliability through measured process changes rather than assuming added capacity always solves disruption.
+
+- 04. Aisin two-line experiment uses spare independent recovery capacity; test overload only within safe limits and verified fallback.
+
+- 05. Controlled stress may expose design weaknesses and improve response; distinguish actual improvement from endurance under harmful overload.
+
+- 06. Improve delivery speed and validation by targeting concrete bottlenecks; ensure test coverage, runtime and reliability remain balanced.
+
+- 07. Rehearse or inject faults with explicitly scoped authority, monitoring, abort and recovery criteria; test isolated environments first.
+
+**Section 6**
+
+- 01. Leader responsibilities include goals, resources, incentives and response to bad news; evaluate decisions by team outcomes.
+
+- 02. Leaders create conditions for teams to solve problems; delegate within authority and coach evidence rather than prescribing every implementation.
+
+- 03. Combine frontline observations with management context and authority to resolve cross-boundary problems; conduct joint review.
+
+- 04. Set compelling direction and measurable intermediate target conditions, including safety constraints.
+
+- 05. Convert long-term goal into near-term target with baseline, window and guardrails; avoid promising an unmeasured percentage.
+
+- 06. Specify hypothesis, intervention, comparison and expected outcome before acting; update plan from results.
+
+- 07. Coaching questions elicit evidence and decisions; ask them consistently rather than using them as status-report rituals.
+
+- 08. Record last action and actual observation, separating planned from performed work.
+
+- 09. Identify what evidence changed the hypothesis and what remains unknown.
+
+- 10. Measure current condition with a stable boundary and known uncertainty before setting the next target.
+
+- 11. Define next measurable target condition and timebox without committing to a premature solution.
+
+- 12. Select the current obstacle with greatest evidence of limiting progress; assign an owner.
+
+- 13. Choose a small reversible next step to test the obstacle mechanism.
+
+- 14. State predicted result, quality guardrails and uncertainty before execution.
+
+- 15. Set the evidence review date and stop/adapt criteria, so experiments do not become permanent by inertia.
+
+- 16. Teach repeatable problem-solving behaviors and evaluate independent application; culture depends on practiced routines.
+
+- 17. Use the same experimental discipline for product hypotheses and operational improvement, with appropriate distinct success measures.
+
+**Section 7**
+
+- 01. Historical invention and awards demonstrate output, but do not independently explain cultural cause; examine mechanisms and context.
+
+- 02. Cross-disciplinary research supported statistical and process learning; apply controlled measurement and iterative improvement to technical work.
+
+- 03. Create accessible spaces for diverse expertise to jointly solve bounded problems; preserve individual attribution and accountability.
+
+- 04. Collective learning emerges from interaction and shared artifacts; test whether collaboration improves actual solution quality.
+
+- 05. Connect research discoveries to practical outcomes with validation, ownership and adoption; innovation activity alone does not guarantee value.
+
+- 06. Protect safe hypothesis failure within agreed bounds, separating experimental result from preventable harm or misconduct.
+
+- 07. Reliability testing and automated recovery are transferable mechanisms; historic availability claims require defined service boundary and measurement.
+
+- 08. Historical continuity of learning practices suggests relevance, but adapt to current architecture, team and governance conditions.
+
+- 09. Support vertical leadership connection and horizontal peer collaboration; measure decision and knowledge transfer latency.
+
+- 10. Combine candid problem reporting, reserved improvement capacity, transfer and controlled resilience experiments; measure effects separately.
+
+- 11. Treat flow, feedback and learning as interdependent experimental loops with explicit target, hypothesis and observed outcome.
+
+## Source
+
+Gene Kim, Jez Humble, Patrick Debois, John Willis, and Nicole Forsgren, *The DevOps Handbook*, 2nd ed., IT Revolution Press, 2021, Chapter 19.

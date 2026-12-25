@@ -1,0 +1,34 @@
+---
+title: "How does a voice agent hide the delay of a slow tool call?"
+description: "Slow tools introduce an external critical path, and voice users need truthful progress, bounded waiting and cancellation semantics."
+section: ai-roadmap
+order: 1325
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-filler-phrases-in-voice-agents, roadmap-voice-agent-system-prompt]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Slow tools introduce an external critical path, and voice users need truthful progress, bounded waiting and cancellation semantics. Fetching independent facts in parallel or prefetching eligible data can help; writes require confirmation.
+
+## Customer decision and evidence
+
+Inventory API takes 5 seconds. Acknowledge briefly, enforce deadline and offer handoff on failure; if a booking times out after submit, reconcile status before retry. Measure time-to-useful-answer and duplicated effects.
+
+## Decision checkpoint
+
+External deadline — Set tool timeout below complete-task deadline with room for retry or handoff. Track uncertain commit separately from definite failure; reconcile authoritative transaction status after interruption or disconnect.
+
+## Common questions and worked examples
+
+Short acknowledgement is useful when perceptible wait expected, not before every fast call; speaking concurrently doesn't accelerate tool execution. Eligible read-only data with stable scope can prefetch, writes require authorization and final fields. If user asks before result, say still pending and don't invent.
+
+Vary progress only when meaningful, avoid false state. For 5s lookup set deadline 3s with approved fallback, send acknowledgement then on timeout reconcile if write uncertain; support cancellation and pending tool IDs. Measure time-to-useful-result, duplicate actions and user experience.
+
+Test late result after user changed task, ignore stale response unless needed for reconciliation.
+
+## Applied example verification
+
+- For a slow order lookup, send one progress acknowledgement, run with deadline/cancellation, then report verified result or explicit timeout and next option. Start early only for safe reads on stable input; writes require committed request and authorization. Test status unknown after timeout, retries and interrupted calls.

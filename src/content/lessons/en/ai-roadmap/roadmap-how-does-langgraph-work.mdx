@@ -1,0 +1,32 @@
+---
+title: "How does LangGraph work?"
+description: "LangGraph provides stateful graph-style workflow abstractions with nodes, edges and persistence capabilities depending on configuration."
+section: ai-roadmap
+order: 705
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-execution-and-harness, fde-case-exercise, roadmap-how-does-langchain-work, roadmap-langchain-vs-langgraph-vs-langsmith]
+status: reviewed
+---
+
+## Underlying mechanism
+
+LangGraph provides stateful graph-style workflow abstractions with nodes, edges and persistence capabilities depending on configuration. State reducers and checkpoint semantics determine concurrent updates and recovery. External effects are not rolled back by restoring a checkpoint.
+
+## Customer decision and evidence
+
+After a tool commits payment but checkpoint writing fails, restarting may replay the call. Use stable action IDs and query authoritative transaction status. Test recovery across checkpoints and concurrent branch merges.
+
+## Decision checkpoint
+
+Checkpoint gate — Simulate crash between side effect and persisted checkpoint. Graph recovery must reconcile authoritative state before node replay. Test reducer behavior for parallel branch conflicts.
+
+## Common questions and worked examples
+
+LangChain focuses composable calls and integration, LangGraph stateful graph orchestration; they can be combined. Simple single-call QA may not need graph. Nodes normally transform shared explicit state and graph runtime schedules successor edges rather than calling each other ad hoc; cycles are allowed within termination/budget.
+
+Persistent checkpointing allows interrupt/resume with state depending on configuration; external effects need idempotency and reconciliation. Example graph classify→retrieve→draft→approve→execute, reject route terminal/revise; simulate crash after execute before checkpoint, ensure one write. Verify reducer and interrupt behavior in exact installed version.
+
+## Applied example verification
+
+- Build a support graph with typed state, classify node, authorized lookup, draft, approval and terminal nodes. Conditional edges handle uncertain labels and errors. Persist by thread ID, resume from checkpoint with validated approval, test parallel reducers and duplicate resume; bound rewrite loops.

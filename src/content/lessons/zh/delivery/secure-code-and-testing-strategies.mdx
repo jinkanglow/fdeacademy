@@ -1,0 +1,40 @@
+---
+title: "安全默认代码与对抗性测试"
+description: "通过框架、契约及独立验证使安全行为成为编码和测试默认。"
+section: delivery
+order: 71
+difficulty: advanced
+estimatedMinutes: 18
+related: [devops-automated-testing-and-ci, devops-continuous-security-and-supply-chain, secure-understandable-evolvable-systems]
+status: reviewed
+---
+
+## 设计安全接口
+
+框架可编码参数化查询上下文输出编码认证路由结构输入验范围权限默认。安全行为成常路，例外显审。框架是依赖可共模缺陷；评更新政策失效语义成熟测试。简路径减意外副作用。
+
+常见漏洞类注入破访问控制内存安全秘密处理不安解析。限不可信输入资源，信任边界验语义用适合库，避文本构可执行命令。每操作验资源所有权勿依UI限。
+
+## 互补测试
+
+| 方法 | 机制 | 边界 |
+|---|---|---|
+| 单元性质 | 已知生成输入验局部不变量 | 集成有限 |
+| 集成契约 | 验交互真实授权 | 夹具环境代表性 |
+| 静态分析 | 查源码字节码模式 | 误漏运行上下文有限 |
+| 动态分析 | 测输入观运行 | 路径覆盖依执行 |
+| 模糊测试 | 畸意外输入发现崩溃违不变量 | 覆盖工具分诊重要 |
+
+安全合成解析fuzz限随机输入，断资源限合法拒或良构无跨范围。隔离跑可复种子最小失败助修。崩证失败不自动可利用，调查修。
+
+## 应用
+
+FDE工单行动类型模式服务端权限验。单元合法非法，集成他租户即知ID也禁，生成输入测畸超大，动态看错误脱敏日志。回归加失败夹具修机制重跑路径。
+
+## 判断检查
+
+扫描无发现，发布前查威胁模型覆盖。保障来自不同证据层。失败关闭安全默认权限变退依赖均一等案例。
+
+## 参考书籍
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapters 12–13.

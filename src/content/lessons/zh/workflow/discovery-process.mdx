@@ -3,21 +3,61 @@ title: FDE 探索发现流程
 description: FDE 如何运用结构化发现流程，挖掘真实问题、映射干系人需求并界定方案边界。
 section: workflow
 order: 1
-difficulty: beginner
-estimatedMinutes: 10
+difficulty: intermediate
+estimatedMinutes: 22
 related: [stakeholder-mapping, requirements-to-solution]
-status: reviewed
+status: demonstration
 ---
 
-探索发现是每个 FDE 项目的第一阶段。在这里，你将了解客户的问题到底是什么——这通常与他们最初描述的不同。一个高质量的发现阶段能防止数周的无效工程投入，并建立交付成功所需的信任。
+调研要确认问题是否值得投入工程资源。承诺开发前检查真实工作、历史尝试、损失证据与变更权限。战略重点缺乏实际运营责任人也意味着没有上线方向。
 
 ## 为什么发现如此重要
 
-客户描述的是方案，而非问题。"我们需要一个仪表盘"意味着有人无法看到做决策所需的信息。"我们需要一个 AI 助手"意味着某个流程对于人工处理来说太慢或太不一致。FDE 在发现阶段的任务，是从表面请求逆向推导到底层的运营问题。
+客户可能在问题尚未弄清前就先描述方案。“我们需要一个仪表盘”是一个提议；底层问题可能是决策延迟、责任不清或数据不可靠。“我们需要一个 AI 助手”同样只是一个假设。应从请求回溯到可观察的工作及其后果，再决定采用什么技术。
 
-跳过或匆忙完成发现阶段，是 FDE 项目失败最常见的原因。构建错误事物的代价，永远高于多花一周理解问题的代价。
+跳过发现可能造成昂贵返工，但发现本身也有成本。围绕风险最大的假设设定时间范围，寻找足以改变决策的证据。如果访谈重复同一偏差样本，或没有检验重要的不确定性，访谈更多人也不会自动让结论更可靠。
 
 ## 发现框架的五个维度
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="slc-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#3a2818"/></linearGradient>
+    <linearGradient id="slc-water" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2a6a9a" stop-opacity="0.6"/><stop offset="100%" stop-color="#1a3a5a" stop-opacity="0.3"/></linearGradient>
+  </defs>
+  <g transform="translate(360,280)">
+    <path d="M-280,-30 L-100,-90 L280,30 L100,90 Z" fill="url(#slc-wood)" stroke="#2a1808" stroke-width="0.5"/>
+    <path d="M-280,-30 L-280,-10 L100,110 L100,90 Z" fill="#3a2818" stroke="#2a1808" stroke-width="0.5"/>
+    <path d="M280,30 L280,50 L100,110 L100,90 Z" fill="#2a1808" stroke="#1a0808" stroke-width="0.5"/>
+    <path d="M-260,-28 L-80,-88 L260,28 L80,88 Z" fill="url(#slc-water)" opacity="0.4"/>
+    {[-160,-60,40,140].map((x, i) => {
+      const labels = ['干系人', '问题', '证据', '优先级'];
+      const colors = ['#4a9eff', '#4aff8b', '#ffe87a', '#c8a84a'];
+      const ox = x * 0.7;
+      const oy = x * 0.35;
+      return (
+        <g key={`rf${i}`}>
+          <path d={`M${ox-30},${oy+15} L${ox+10},${oy-5} L${ox+16},${oy-2} L${ox-24},${oy+18} Z`} fill="#5a4030" stroke="#3a2818" stroke-width="0.4"/>
+          <circle cx={ox-8} cy={oy+8} r="3" fill={colors[i]} opacity="0.8"/>
+          <circle cx={ox+2} cy={oy+3} r="2" fill={colors[i]} opacity="0.6"/>
+          <text x={ox-5} y={oy+30} text-anchor="middle" font-family="monospace" font-size="6" fill={colors[i]}>{labels[i]}</text>
+        </g>
+      );
+    })}
+    <circle cx="88" cy="78" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="78" cy="82" r="3" fill="#ffe87a" stroke="#c8a84a" stroke-width="0.4"/>
+    <circle cx="95" cy="74" r="2.5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+  </g>
+  <path d="M60,160 Q80,180 100,190" fill="none" stroke="#4a9eff" stroke-width="2" stroke-dasharray="4,3" opacity="0.5"/>
+  <text x="40" y="155" font-family="monospace" font-size="7" fill="#4a9eff">提问</text>
+  <text x="520" y="400" font-family="monospace" font-size="7" fill="#c8a84a">已验证洞察</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">发现淘金槽</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">提问像水一样流过四道挡板——每个阶段捕获并验证不同类型的洞察</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">干系人 · 问题 · 证据 · 优先级</text>
+</svg>
+<figcaption>发现过程如淘金者的淘金槽：提问像水一样流入，通过四道挡板——干系人识别、问题界定、证据收集和优先级排序。金块（已验证洞察）在每个阶段沉积并在出口汇聚。</figcaption>
+</figure>
 
 ### 1. 干系人识别
 
@@ -49,7 +89,88 @@ status: reviewed
 
 在提出任何方案之前，与客户就"成功是什么样子"达成一致。定义可衡量的结果：节省的时间、减少的错误、加速的决策、获取的收入。避免模糊的成功标准如"提升效率"——它们使日后无法证明价值。
 
+## 在投入开发前验证优先级
+
+问题可解决，并不代表它必然值得投入或能够部署。确认它对应哪项当前业务优先事项、谁能赞助这项变更、谁负责相关流程，以及谁可能阻止数据访问或上线。请赞助人把项目与近期的具体目标联系起来，并说明自己能批准哪些资源或决策。如果项目没有明确负责人，或尚无可信路径通过安全、法务、运营和采购评审，应先将其记录为交付风险，而不是因为技术可行就直接决定开发。
+
+用过去发生的行为作为证据。请一线人员逐步讲述最近一次案例；在权限允许时，现场观察真实案例。比较正式流程与实际工作中的变通方式、队列等待、异常处理和工具使用。把客户提出的方案与问题陈述分开：“增加 AI 助手”是一个提议；反复返工或未达到服务目标才是需要调查的证据。
+
+最终决定可以是开发、缩小验证范围、不使用 AI 的流程改进，或不继续推进。发现阶段的成功标准是：团队能说明所选问题为何重要、有哪些证据支持，以及还有什么未解决条件可能阻碍交付。
+
+## 设计能够产生证据的问题
+
+准备一份精简的学习议程，而不是推销材料。列出少数会改变决策的不确定因素：问题发生频率、当前处理方式、成本或后果、流程负责人、过去尝试过什么，以及变更受阻的原因。按决策影响和不确定程度排序，不要试图在一次会谈中验证所有功能想法。
+
+询问最近一次具体事件，让对方按过程回忆：“最近一次发生这种情况是什么时候？是什么触发的？接下来你做了什么？涉及哪些系统或人员？每一步花了多久？出错时发生了什么？”沿着时间线追问；在获得许可时查看相关材料或观察实际工作。具体回忆仍可能不准确，但通常比对想象中的未来做预测更有信息量。
+
+避免引导对方表示礼貌、赞同或猜测的问题，例如“你会用这个吗？”“你喜欢我们的想法吗？”和“你愿意为它付费吗？”赞美和笼统的热情是弱信号，因为表达它们几乎不需要付出。改为中性询问当前行为、替代办法、后果、决策权，以及过去投入的资金或精力。先介绍方案再让对方确认，会锚定答案，并掩盖其他解释。
+
+让对话保持平衡。询问什么情况下问题并不重要、它何时没有发生、哪些变通办法可以接受，以及什么证据与最初说法矛盾。沉默和开放式问题往往比连续的诱导式是非题更能揭示信息。坦诚说明你正在了解情况，并未承诺功能或交付日期。不要施压要求参与者泄露受限数据，也不要要求他们赞同项目发起人的判断。
+
+## 谨慎解读承诺与推进信号
+
+区分**兴趣、证据和承诺**。“听起来有用”是兴趣。对方讲述近期案例、展示可观察流程或记录，属于证据。与流程负责人安排后续、授权数据访问、投入试点人员时间或批准预算，属于承诺。承诺因占用稀缺资源而是更强信号，但仍不能证明产品与市场契合，也不能保证采用。
+
+请求能检验最大风险假设的最小下一步：获准观察流程、提供脱敏样本、引荐真正的操作者或审批人，或开展由明确负责人和成功度量支持的限时试点。如果对方无法承诺，弄清阻碍它的是哪项决策、权限、风险或竞争优先事项。不要把“现在不行”一概当成问题不存在；这可能揭示时机或治理限制。同样，也不要把每次拒绝都解释成采购流程问题。记录行为实际支持什么结论，以及还有哪些未知。
+
+## 记录证据，不把个案当总体事实
+
+每次会谈后尽快记录参与者的角色和背景、所回忆案例的情境与时间、观察事实和转述事实的区别、频率与影响估计、当前变通办法、过去尝试、决策权、承诺、矛盾信息和未解问题。把直接引语与自己的解释分开。还要记录参与者如何被招募、哪些受影响岗位缺席；只访谈容易接触且热情的支持者，可能系统性夸大需求。
+
+跨案例和群体比较证据。不要把一个戏剧性故事变成普遍程度估算。频率、数量、成本和错误率应尽量通过记录或运营指标核实，并注明分母和时间窗口。寻找反例、用其他方式解决问题的用户，以及已放弃该流程的人。一次访谈可以揭示问题机制，却很少足以证明这种机制有多普遍。
+
+每轮发现结束时维护一份决策记录：当前问题假设、支持和反驳证据、置信程度、未解决假设、成本最低且信息量最大的下一项测试、负责人，以及停止/重审条件。只有当问题和受影响流程已有足够证据、责任人有权采取行动，并且数据访问、安全、运营与成功度量都有可信路径时，才推进开发。否则应缩小测试、解决阻碍、继续发现或停止。这样，“暂不开发”是有依据的结论，而不是迟迟不做决定。
+
 ## 发现阶段的产出
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="dft-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  <g transform="translate(360,350)">
+    <ellipse cx="0" cy="20" rx="280" ry="30" fill="#080c12" opacity="0.4"/>
+    <path d="M-260,-10 L0,-75 L260,-10 L0,55 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-260,-10 L-260,10 L0,75 L0,55 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M260,-10 L260,10 L0,75 L0,55 Z" fill="#3a2820" stroke="#2a1810" stroke-width="0.5"/>
+    <rect x="-248" y="10" width="6" height="40" fill="#4a3828"/>
+    <rect x="242" y="10" width="6" height="40" fill="#3a2820"/>
+    <rect x="-4" y="58" width="6" height="40" fill="#3a2820"/>
+  </g>
+  <g transform="translate(320,290)">
+    <path d="M-120,10 L20,-35 L160,10 L20,55 Z" fill="#d8d0c0" stroke="#b0a890" stroke-width="0.4"/>
+    <path d="M-110,0 L30,-45 L150,0 L10,45 Z" fill="#e0d8c8" stroke="#b0a890" stroke-width="0.4"/>
+    <path d="M-100,-10 L40,-55 L140,-10 L0,35 Z" fill="#e8e0d0" stroke="#c0b8a0" stroke-width="0.4"/>
+    <circle cx="20" cy="-15" r="3" fill="#4a9eff" opacity="0.5"/>
+    <circle cx="60" cy="-25" r="3" fill="#ffe87a" opacity="0.5"/>
+  </g>
+  <g transform="translate(180,250)">
+    <rect x="-80" y="-2" width="160" height="4" rx="1" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-80" y="-12" width="8" height="24" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+  </g>
+  <g transform="translate(500,220)">
+    <path d="M-50,0 Q-50,-40 0,-50 Q50,-40 50,0 Z" fill="none" stroke="url(#dft-brass)" stroke-width="2.5"/>
+    <path d="M-45,0 Q-45,-35 0,-45 Q45,-35 45,0 Z" fill="#c8a84a" opacity="0.1"/>
+    <line x1="-40" y1="0" x2="40" y2="0" stroke="#c8a84a" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="2" fill="#c8a84a"/>
+  </g>
+  <g transform="translate(560,310)">
+    <ellipse cx="0" cy="0" rx="14" ry="7" fill="#2a2a2a" stroke="#1a1a1a" stroke-width="0.4"/>
+    <ellipse cx="0" cy="-3" rx="14" ry="7" fill="#3a3a3a" stroke="#2a2a2a" stroke-width="0.4"/>
+    <ellipse cx="0" cy="-3" rx="8" ry="4" fill="#1a2a4a" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="5" y1="-10" x2="30" y2="-60" stroke="#c0b8a0" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M30,-60 L35,-70 L28,-62 Z" fill="#c0b8a0" stroke="#a0988a" stroke-width="0.3"/>
+  </g>
+  <text x="150" y="345" font-family="monospace" font-size="6" fill="#5a6b80">干系人地图</text>
+  <text x="170" y="330" font-family="monospace" font-size="6" fill="#5a6b80">流程地图</text>
+  <text x="190" y="315" font-family="monospace" font-size="6" fill="#4a9eff">优先级矩阵</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">制图师的桌面</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">发现产出分层地图——干系人、流程和优先级——用精密仪器绘制</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">绘图 · 测量 · 记录 · 决策</text>
+</svg>
+<figcaption>发现产出如制图师的绘图桌：黄铜量角器和丁字尺旁是层叠的地图——干系人地图、流程地图和优先级矩阵。墨水瓶和羽毛笔代表让发现成果持久的文档工作。</figcaption>
+</figure>
 
 一个完整的发现阶段应产出：
 

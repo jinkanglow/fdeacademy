@@ -1,0 +1,58 @@
+---
+title: "敏捷度量与概率预测"
+description: "使用流动指标、经验预测与客户结果指导交付判断。"
+section: delivery
+order: 13
+difficulty: intermediate
+estimatedMinutes: 16
+related: [agile-flow-and-kanban, value-quantification, feedback-systems]
+status: reviewed
+---
+
+## 度量支持决策
+
+有用度量把观察与行动相连。面板区分需求流动质量业务价值。吞吐为区间完成项数；周期分布描述可比工作实际耗时；WIP及年龄揭示未完。燃尽显示限时内剩余估计工作，燃起区分已交付与变化范围。累积流揭示状态积压。
+
+| 指标 | 支持决策 | 误用 |
+|---|---|---|
+| 吞吐周期 | 容量预测 | 跨不同项大小团队比较 |
+| WIP年龄 | 完成或解除何种阻塞 | 看板外隐藏阻塞 |
+| 缺陷逃逸恢复 | 质量投资 | 少报告缺陷当质量证明 |
+| 结果采用 | 继续调整停止投资 | 活动计为收益 |
+| 评审反馈 | 下个假设 | 满意度作为唯一证据 |
+
+## 概率预测
+
+近期周吞吐4、5、6、3、5、7、4、6，均值5项每周。20可比项按均值4周，另计变化依赖。预测需要分布。反复从历史周吞吐重采样，累计至20完成，算中位及85百分位完成周。假设历史具代表性且无重大状态变化。
+
+```python
+from random import Random
+from statistics import median
+
+rng = Random(42)
+history = [4, 5, 6, 3, 5, 7, 4, 6]
+finish_weeks = []
+for _ in range(10000):
+    completed = weeks = 0
+    while completed < 20:
+        completed += rng.choice(history)
+        weeks += 1
+    finish_weeks.append(weeks)
+finish_weeks.sort()
+print(median(finish_weeks), finish_weeks[8499])
+assert min(finish_weeks) >= 3
+```
+
+这是经验预测示例。范围可用性依赖变化需独立情景。模型不能推出真实项大小差异及时间相关。按承诺选择置信目标，随新证据更新。
+
+## 因果结果度量
+
+FDE分诊基线处理中位12分钟，上线采用者8分钟，但案例结构及量变。比较可比群配对案例，跟踪错误返工并谨慎归因。时长降但下游纠正增可能是假收益。
+
+## 判断检查
+
+赞助人要求速度承诺时转成预测区间假设可演示里程碑。范围扩张展示待办增长对预测影响；避免将其归因团队低绩效。保护指标免激励扭曲。
+
+## 参考书籍
+
+Project Management Institute and Agile Alliance, *Agile Practice Guide* (2017), Sections 5.4–5.4.1.

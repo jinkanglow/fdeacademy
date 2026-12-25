@@ -9,17 +9,113 @@ related: [executive-communication, value-quantification]
 status: reviewed
 ---
 
-An FDE's technical work only creates value when stakeholders understand it well enough to support, adopt, and sustain it. Technical storytelling is the skill of translating complex engineering into narratives that drive decisions and build confidence.
+A technical presentation should demonstrate a change in the customer's workflow and the evidence that supports it. Follow the path the audience can inspect, including failure handling and the next decision required to put it into service.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="ts-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="ts-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a4a38"/><stop offset="100%" stop-color="#3a2a1a"/></linearGradient>
+    <radialGradient id="ts-lamp"><stop offset="0%" stop-color="#ffa040" stop-opacity="0.8"/><stop offset="30%" stop-color="#ff6b4a" stop-opacity="0.3"/><stop offset="100%" stop-color="#ff6b4a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ts-beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffa040" stop-opacity="0.3"/><stop offset="100%" stop-color="#ffa040" stop-opacity="0"/></linearGradient>
+  </defs>
+  {/* BASE */}
+  <g transform="translate(360,420)">
+    <path d="M-300,0 L0,-75 L300,0 L0,75 Z" fill="#1a2030" stroke="#2a3040" stroke-width="0.3"/>
+  </g>
+  {/* PROJECTOR BODY — ornate brass and wood box */}
+  <g transform="translate(240,290)">
+    {/* Main body */}
+    <path d="M-50,0 L0,-25 L50,0 L0,25 Z" fill="url(#ts-wood)" stroke="#2a1a0a" stroke-width="0.5"/>
+    <path d="M-50,0 L-50,40 L0,65 L0,25 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
+    <path d="M50,0 L50,40 L0,65 L0,25 Z" fill="#2a1a0a" stroke="#1a0a00" stroke-width="0.5"/>
+    {/* Top plate */}
+    <path d="M-50,0 L0,-25 L50,0 L0,25 Z" fill="#4a3a28" stroke="#3a2a1a" stroke-width="0.4"/>
+    {/* Brass trim */}
+    <path d="M-48,2 L0,-22 L48,2" fill="none" stroke="#c8a84a" stroke-width="0.5"/>
+    {/* Chimney / heat vent */}
+    <rect x="-8" y="-45" width="16" height="20" rx="2" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <ellipse cx="0" cy="-45" rx="8" ry="4" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Heat wisps */}
+    <path d="M-3,-50 C-5,-58 2,-55 0,-63" fill="none" stroke="#5a6b80" stroke-width="0.4" opacity="0.3"/>
+    <path d="M3,-48 C5,-56 -2,-53 0,-60" fill="none" stroke="#5a6b80" stroke-width="0.3" opacity="0.2"/>
+    {/* Lamp inside (glow) */}
+    <circle cx="0" cy="10" r="12" fill="url(#ts-lamp)"/>
+    <circle cx="0" cy="10" r="5" fill="#ffa040" opacity="0.7"/>
+    {/* Glass slide slot */}
+    <rect x="45" y="-5" width="4" height="20" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    {/* Brass corner fittings */}
+    <circle cx="-45" cy="2" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="45" cy="2" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    {/* Feet */}
+    <circle cx="-35" cy="62" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="35" cy="62" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+  </g>
+  {/* PROJECTION LENS — brass tube extending right */}
+  <g transform="translate(320,282)">
+    {/* Lens barrel */}
+    <rect x="0" y="-8" width="60" height="16" rx="8" fill="url(#ts-brass)" stroke="#806020" stroke-width="0.5"/>
+    {/* Lens rings */}
+    <ellipse cx="10" cy="0" rx="2" ry="8" fill="none" stroke="#806020" stroke-width="0.4"/>
+    <ellipse cx="30" cy="0" rx="2" ry="9" fill="none" stroke="#806020" stroke-width="0.4"/>
+    {/* Front lens element */}
+    <ellipse cx="60" cy="0" rx="4" ry="10" fill="#4a9eff" opacity="0.15" stroke="#c8a84a" stroke-width="0.5"/>
+    {/* Focus ring */}
+    <ellipse cx="45" cy="0" rx="3" ry="10" fill="none" stroke="#a08030" stroke-width="0.8"/>
+  </g>
+  {/* LIGHT BEAM — projecting to screen */}
+  <g>
+    <path d="M380,272 L570,200 L570,340 Z" fill="url(#ts-beam)" opacity="0.15"/>
+    <line x1="380" y1="282" x2="570" y2="270" stroke="#ffa040" stroke-width="0.3" opacity="0.2"/>
+  </g>
+  {/* PROJECTION SCREEN — right side, standing */}
+  <g transform="translate(600,250)">
+    {/* Screen frame */}
+    <rect x="-50" y="-80" width="100" height="150" rx="3" fill="#e8dcc8" stroke="#b0a888" stroke-width="0.8"/>
+    {/* Projected content — a diagram! */}
+    {/* Simple projected architecture diagram */}
+    <rect x="-35" y="-60" width="70" height="12" rx="2" fill="#4a9eff" opacity="0.3" stroke="#2a7ae0" stroke-width="0.3"/>
+    <text x="0" y="-52" text-anchor="middle" font-family="monospace" font-size="5" fill="#2a7ae0">API LAYER</text>
+    <line x1="0" y1="-48" x2="0" y2="-38" stroke="#2a7ae0" stroke-width="0.5" opacity="0.5"/>
+    <rect x="-35" y="-38" width="30" height="12" rx="2" fill="#4aff8b" opacity="0.2" stroke="#2ab060" stroke-width="0.3"/>
+    <text x="-20" y="-30" text-anchor="middle" font-family="monospace" font-size="5" fill="#2ab060">SERVICE</text>
+    <rect x="5" y="-38" width="30" height="12" rx="2" fill="#ff6b4a" opacity="0.2" stroke="#cc4422" stroke-width="0.3"/>
+    <text x="20" y="-30" text-anchor="middle" font-family="monospace" font-size="5" fill="#cc4422">CACHE</text>
+    <line x1="-20" y1="-26" x2="-20" y2="-16" stroke="#2ab060" stroke-width="0.5" opacity="0.5"/>
+    <line x1="20" y1="-26" x2="20" y2="-16" stroke="#cc4422" stroke-width="0.5" opacity="0.5"/>
+    <rect x="-35" y="-16" width="70" height="12" rx="2" fill="#c8a84a" opacity="0.2" stroke="#a08030" stroke-width="0.3"/>
+    <text x="0" y="-8" text-anchor="middle" font-family="monospace" font-size="5" fill="#a08030">DATABASE</text>
+    {/* Screen stand */}
+    <rect x="-4" y="70" width="8" height="40" rx="1" fill="#5a6b80" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Tripod legs */}
+    <line x1="0" y1="110" x2="-30" y2="140" stroke="#5a6b80" stroke-width="1.5"/>
+    <line x1="0" y1="110" x2="30" y2="140" stroke="#5a6b80" stroke-width="1.5"/>
+  </g>
+  {/* GLASS SLIDES — stack beside projector */}
+  <g transform="translate(180,360)">
+    <rect x="-20" y="-3" width="40" height="6" rx="1" fill="#1a2a4a" stroke="#2a4a7a" stroke-width="0.3" opacity="0.6"/>
+    <rect x="-20" y="-7" width="40" height="6" rx="1" fill="#2a1a3a" stroke="#4a2a5a" stroke-width="0.3" opacity="0.6"/>
+    <rect x="-20" y="-11" width="40" height="6" rx="1" fill="#1a3a2a" stroke="#2a5a3a" stroke-width="0.3" opacity="0.6"/>
+    <text x="0" y="12" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">SLIDES</text>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 15</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THE MAGIC LANTERN</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">The lamp illuminates, the lens focuses, the screen reveals — storytelling projects ideas into understanding</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ffa040">illuminate · focus · project · understand</text>
+</svg>
+<figcaption>Technical storytelling as a magic lantern projector: the oil lamp (your insight) illuminates glass slides (your evidence), the brass lens focuses the beam, and the screen reveals a clear projected diagram the audience can inspect. Different slides serve different audiences. The chimney carries away complexity heat.</figcaption>
+</figure>
 
 ## The pyramid principle
 
-Start with the conclusion, then support it with evidence. Most engineers present work chronologically — "first we investigated, then we tried, then we found, and therefore we recommend." Executives and decision-makers want the recommendation first, then enough evidence to trust it.
+Start with the conclusion, then support it with evidence. Most engineers present work chronologically, "first we investigated, then we tried, then we found, and therefore we recommend." Executives and decision-makers want the recommendation first, then enough evidence to trust it.
 
 Structure every presentation as:
 
-1. **The answer** — What you recommend and what it achieves
-2. **The supporting arguments** — Three to five reasons the recommendation is sound
-3. **The evidence** — Data, prototypes, or analysis that back each argument
+1. **The answer**. What you recommend and what it achieves
+2. **The supporting arguments**. Three to five reasons the recommendation is sound
+3. **The evidence**. Data, prototypes, or analysis that back each argument
 
 This structure respects the audience's time. Stakeholders who agree with the recommendation can stop early. Those who need convincing can dive into the evidence. Those who disagree can challenge specific arguments rather than waiting through a lengthy buildup.
 
@@ -31,7 +127,7 @@ The same technical achievement requires fundamentally different presentations fo
 
 **Technical leadership** wants to understand architecture, trade-offs, and risks. They need enough detail to assess whether the approach is sound and sustainable. Focus on design decisions, what alternatives you considered, and why you chose this path. Be honest about limitations.
 
-**End users** care about their daily workflow. Show, do not tell. Walk through the exact screens and steps they will use. Address their specific pain points by name. Demonstrate how the solution handles the edge cases they worry about. Use their terminology, not yours.
+**End users** care about their daily workflow. Show, do not tell. Walk through the exact screens and steps they will use. Address their specific operating problems by name. Demonstrate how the solution handles the edge cases they worry about. Use their terminology, not yours.
 
 **Mixed audiences** are the hardest. Layer the presentation: start with business impact for executives, then show a workflow demo for users, then offer a technical appendix for engineers. Signal transitions explicitly so each group knows when their section begins.
 
@@ -44,9 +140,13 @@ Charts and diagrams are powerful when they clarify, and destructive when they co
 - **Choose the right form.** Bar charts compare quantities. Line charts show trends. Tables present exact values. Pie charts are almost never the right choice.
 - **Remove decoration.** Gridlines, 3D effects, background colors, and unnecessary borders are noise. The data should be the most prominent element.
 
+## Build a solution storyline
+
+A decision-ready solution narrative connects evidence to an implementable choice: observed workflow and baseline; the user or business consequence; the proposed change and why its mechanism addresses the cause; a concrete scenario demonstrating the change; architecture, security, and operating constraints; alternatives rejected and the criteria used; unresolved risks and the decision needed now. For data-driven claims, state the population, denominator, period, source, and uncertainty. Separate measured outcomes from forecasts and correlation from causal attribution. The story should let a listener trace each recommendation to evidence and each open risk to an owner or next test.
+
 ## Demo techniques
 
-A live demo is the most convincing form of technical storytelling — and the most dangerous. A failed demo undermines hours of careful work.
+A live demo is the most convincing form of technical storytelling, and the most dangerous. A failed demo undermines hours of careful work.
 
 **Script the demo** around a specific scenario, not a feature tour. "Let me show you what happens when a shipment is flagged as delayed" is more compelling than "here is the alerts dashboard."
 
@@ -60,9 +160,9 @@ Questions during a presentation are a sign of engagement, not interruption. Hand
 
 - **Restate the question** so everyone hears it and you confirm understanding
 - **Answer directly** before providing context or caveats
-- **Defer honestly** when you do not have the answer — "I will follow up with the specific numbers by Thursday" is stronger than a vague answer
+- **Defer honestly** when you do not have the answer, "I will follow up with the specific numbers by Thursday" is stronger than a vague answer
 - **Redirect scope questions** to a follow-up discussion rather than letting them derail the presentation
-- **Watch for the question behind the question** — "how long will this take?" often means "I am worried about the timeline"
+- **Watch for the question behind the question**, "how long will this take?" often means "I am worried about the timeline"
 
 ## Practice
 

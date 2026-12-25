@@ -1,0 +1,34 @@
+---
+title: "How do simulated callers test a voice agent automatically?"
+description: "A simulated caller has scenario goals, known attributes, permitted behavior and stopping conditions."
+section: ai-roadmap
+order: 1344
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-voice-agent-evaluation, roadmap-voice-agent-metrics]
+status: reviewed
+---
+
+## Underlying mechanism
+
+A simulated caller has scenario goals, known attributes, permitted behavior and stopping conditions. It exercises real audio and runtime paths, but simulated behavior can differ from human behavior and share model errors. Repeat stochastic scenarios and validate effects deterministically.
+
+## Customer decision and evidence
+
+Scenario asks to correct a booking after interruption; verify one appointment with final date. Run multiple seeds, varied noise and speech rates, plus representative human samples under consent rules. Distinguish simulator failures from agent failures.
+
+## Decision checkpoint
+
+Scenario contract — Store initial goal, allowed user actions, gold business state and terminal condition. Simulate caller deviations explicitly; if simulator violates its scenario, classify failure there rather than model under test.
+
+## Common questions and worked examples
+
+Simulation complements real-human testing; synthetic speech/behavior may not represent accents, hesitations or unusual intent. Repeat stochastic scenarios to estimate variability; use seeds when supported and sample counts tied to confidence. Text tests can validate intent/tools cheaply, audio tests needed for ASR/TTS/turning/media.
+
+Max turns prevents two agents looping. Simulator may violate scenario or invent facts, classify separately with deterministic goal/state validation. Example simulated caller corrects date after interruption, scenario expects one final booking.
+
+Run multiple noise/pacing variants and real consented samples; verify side effects, stopping and failure attribution.
+
+## Applied example verification
+
+- Create scenario fixture with persona, hidden objective, utterance constraints, expected database outcome and allowed actions. Drive real audio pipeline with synthetic or prerecorded voices, include pauses, interruptions, noise and tool errors. Deterministic assertions check state and audio timing; calibrated human/judge rubric checks naturalness. Vary seeds and avoid overfitting simulation.

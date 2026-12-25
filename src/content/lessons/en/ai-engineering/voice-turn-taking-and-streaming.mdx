@@ -1,0 +1,42 @@
+---
+title: Voice Turn-Taking, Streaming and Interruption
+description: Design a conversation state machine using measured audio deadlines and cancellation.
+section: ai-engineering
+order: 19
+difficulty: advanced
+estimatedMinutes: 25
+related: [voice-agent-systems, agent-protocols-and-state, model-deployment]
+status: reviewed
+---
+
+## Architecture and media transport
+
+A cascaded voice pipeline has independent ASR, language model and TTS interfaces. It is easier to inspect transcripts and independently replace components, while each boundary adds processing and buffering. Direct speech-to-speech systems can preserve acoustic signals and emotional cues but may expose less intermediate text depending on the implementation. Choose on evaluated field accuracy, responsiveness, cost, privacy and supportability. Full duplex captures incoming speech while output is playing; half duplex alternates channel access. Full duplex requires echo cancellation and interruption semantics.
+
+WebRTC supplies real-time media capabilities including jitter buffering and congestion handling. WebSocket is a bidirectional messaging protocol atop reliable ordered transport; a lost TCP segment can delay later audio. For server-to-server streaming either may be suitable. Test packet loss, jitter, clock drift and reconnect. A client may buffer 100 ms of audio even if synthesis returns immediately. Measure the actual audible boundary.
+
+## End of turn is a hypothesis
+
+Voice activity detection identifies speech-like frames, endpointing decides when the user is likely done, and turn-taking policy decides whether to respond. Maintain a provisional transcript and committed transcript. A silence-based endpoint uses a threshold; model-based detection incorporates linguistic or acoustic context. Dynamic endpointing can increase waiting time for hesitant users or incomplete entities and reduce it for clearly finished turns. Example policy: short silence plus completed question permits response; an unfinished digit sequence increases waiting time. Treat particular thresholds as workload parameters, not universal constants.
+
+For a 600 ms pause, one user may be thinking and another may have finished. Track false endpoints, premature cutoffs, missed end of turn and added delay. Include accents, long pauses, background speakers, disfluencies and multilingual speech in the test suite. A high frame-level VAD score can coexist with poor turn segmentation.
+
+## Barge-in and completion state
+
+Maintain three independent facts: generated text, synthesized/queued audio, and audio actually played. A playback acknowledgement or sample offset can bound the heard prefix. On an interruption candidate, pause or cancel output according to confidence. Classify short backchannels such as agreement and breathing separately from a change of intent. Genuine interruption cancels output and clears buffers, then creates a new user turn. Generation callbacks carry a monotonically increasing turn ID so late chunks from an old turn cannot play. External transactions maintain their own state and are reconciled independently.
+
+False interruption recovery may resume the unplayed suffix when it remains coherent, or generate a short continuation using the heard prefix. Never replay completed actions simply because playback stopped. For speech-to-speech systems that expose fewer internal alignment signals, measure cancellation and audible state through the available interfaces; do not assume transcript alignment is exact.
+
+## Latency as a critical path
+
+Instrument user speech end, endpoint decision, ASR final or stable revision, first committed LLM text, first synthesized PCM, first packet sent and first audible sample. Their differences locate delay. Sentence or phrase chunking lets synthesis start after a complete spoken unit instead of the whole answer. Very short chunks can cause discontinuities, while long chunks postpone first audio. Streaming synthesis may still require lookahead for pronunciation and prosody.
+
+Example: endpointing and ASR finalization finish 320 ms after the utterance, model first useful phrase arrives at 650 ms, TTS first audio at 800 ms and jitter-buffer playback at 920 ms. First-audio latency is 920 ms. Do not add all stage spans if they overlap. Speculative generation can start from a stable partial transcript before endpointing; invalidate on revision and prevent speculative writes. Slow tool calls should yield a truthful progress acknowledgement, then resume on result or timeout. Repeated filler hides little and can degrade trust. Set a silence deadline and escalation path.
+
+## Release criteria
+
+Measure p50/p95 first audio, time to useful response, false interruption, cutoff rate, recovery success, repeated words and confirmed task outcomes. A shorter endpoint threshold reduces waiting but can increase corrections and total resolution time. Select threshold policies by conversation class, and monitor regressions on noisy and accessibility-relevant slices.
+
+## References
+
+- [AWS Machine Learning Blog – Real-time voice streaming with WebRTC](https://aws.amazon.com/blogs/machine-learning/build-real-time-voice-streaming-applications-with-amazon-nova-sonic-and-webrtc/)

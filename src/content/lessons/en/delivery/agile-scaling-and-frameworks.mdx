@@ -1,0 +1,50 @@
+---
+title: "Scaling agile and selecting frameworks"
+description: "Choose team-level and multi-team practices based on integration, risk and coordination constraints."
+section: delivery
+order: 16
+difficulty: intermediate
+estimatedMinutes: 16
+related: [agile-team-design, agile-flow-and-kanban, agile-organizational-change]
+status: reviewed
+---
+
+## Scale the outcome, then the coordination
+
+A program of n teams can have n(n-1)/2 pairwise relationships when all depend on one another. Six teams can have fifteen such relationships; ten can have forty-five. This is a potential communication burden, not a prediction that every relationship is necessary. Architecture boundaries, shared interfaces, integrated release and clear ownership reduce dependencies.
+
+Create a dependency map with provider, consumer, need date, interface and validation evidence. Shared integration tests expose mismatches early. A coordination meeting is useful when it makes cross-team decisions or resolves dependencies. If it merely collects status, replace that function with visible data and focus meeting time on decisions.
+
+## Framework selection
+
+| Approach | Central mechanism | Practical fit and trade-off |
+|---|---|---|
+| Scrum | Timeboxed product inspection and team accountability | Product evolution with regular review; requires coherent product goal and usable increments |
+| Kanban | Flow control and evolutionary improvement | Continuous/variable demand; explicit flow policies matter |
+| XP | Technical feedback and sustainable change | Software where regression and integration risks dominate |
+| Crystal | Tailor communication and rigor to team size and criticality | Context-specific lightweight delivery, escalating assurance with risk |
+| Scrumban | Combine selected iterative practices and flow control | Useful during transition; preserve clear decision rights and cadence |
+| Feature-driven development | Domain modeling and delivery by small features | Domain-rich systems with definable features; guard cross-feature integration |
+| DSDM | Time and cost discipline with prioritized, flexible requirements | Fixed timeboxes with negotiable scope and strong business participation |
+| Agile Unified Process | Iterative, risk-focused development across lifecycle phases | Engineering projects needing lifecycle structure; avoid excessive artifacts |
+| Scrum of Scrums | Cross-team coordination | Resolve inter-team dependencies; does not itself create shared ownership |
+| SAFe | Coordinated planning across teams and broader investment levels | Large coordinated programs; assess additional overhead and autonomy |
+| LeSS | Multiple teams sharing a product goal/backlog and integrated increment | One coherent product; requires organizational simplification |
+| Enterprise Scrum | Extend empirical management beyond individual software teams | Organization-wide adaptation; clarify local implementation |
+| Disciplined Agile | Context-sensitive process choices | Diverse constraints; choices require experience and measurable feedback |
+
+These descriptions identify the approaches discussed in the 2017 guide. Framework specifications and names evolve. Choose by the mechanism and current implementation rather than treating a historical label as a current certification definition.
+
+## Tailoring experiment
+
+A product has three feature teams and a platform team. The largest delay is shared API integration. Introduce versioned API contracts, independent test environments and weekly integrated review before adding another coordination ceremony. Measure dependency age, integrated increment frequency and defects. If teams still wait on a single gate, change the gate's capacity or ownership.
+
+For large or high-criticality work, add independent validation and stronger traceability while keeping learning cycles small. Regulatory/assurance evidence should be designed into increments. Distributed teams need overlap for decisions, durable notes and shared environments. Inexperienced teams need coaching and a small number of stable practices before extensive tailoring.
+
+## Judgment checkpoint
+
+Compare whether multiple small teams need a shared product backlog or merely synchronized integration agreements. The choice depends on product ownership, architecture and the ability to deliver value independently. Adding a scaling framework cannot repair a tightly coupled architecture by itself.
+
+## Source
+
+Project Management Institute and Agile Alliance, *Agile Practice Guide* (2017), Sections 6.5–6.7, Annexes A1–A3 and Appendices X2–X3.

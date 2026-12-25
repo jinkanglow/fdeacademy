@@ -1,0 +1,393 @@
+---
+title: Systems Thinking for FDEs
+description: Read system structure, feedback, delays, and leverage to make safer decisions beyond local optimization.
+section: business
+order: 7
+difficulty: advanced
+estimatedMinutes: 28
+related: [business-process-modeling, continuous-optimization, feedback-systems, value-quantification, data-intensive-systems, discovery-process, organizational-learning-in-practice]
+status: reviewed
+---
+
+Systems thinking is a way to explain behavior produced by connected parts over time. It asks not only “what happened?” but “what structure, information, incentives, and delays made this pattern likely?” The goal is not to draw a complicated diagram. It is to improve a decision by exposing feedback, accumulation, time lag, and consequences outside the immediate boundary.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="st-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="st-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <path d="M-280,0 L0,-70 L280,0 L0,70 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,10 L0,80 L0,70 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M280,0 L280,10 L0,80 L0,70 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <circle cx="-240" cy="-8" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="240" cy="-8" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+  </g>
+
+  {/* MAIN DRIVE GEAR (center) */}
+  <g transform="translate(320,240)">
+    <circle cx="0" cy="0" r="65" fill="#2a3040" stroke="#4a5a6e" stroke-width="1"/>
+    <circle cx="0" cy="0" r="58" fill="#354050" stroke="#3d4a5c" stroke-width="0.5"/>
+    {/* Gear teeth */}
+    <g stroke="#4a5a6e" stroke-width="1.5" fill="none">
+      <line x1="0" y1="-65" x2="0" y2="-72"/>
+      <line x1="22" y1="-61" x2="25" y2="-68"/>
+      <line x1="42" y1="-49" x2="47" y2="-55"/>
+      <line x1="56" y1="-33" x2="63" y2="-37"/>
+      <line x1="63" y1="-12" x2="71" y2="-14"/>
+      <line x1="63" y1="12" x2="71" y2="14"/>
+      <line x1="56" y1="33" x2="63" y2="37"/>
+      <line x1="42" y1="49" x2="47" y2="55"/>
+      <line x1="22" y1="61" x2="25" y2="68"/>
+      <line x1="0" y1="65" x2="0" y2="72"/>
+      <line x1="-22" y1="61" x2="-25" y2="68"/>
+      <line x1="-42" y1="49" x2="-47" y2="55"/>
+      <line x1="-56" y1="33" x2="-63" y2="37"/>
+      <line x1="-63" y1="12" x2="-71" y2="14"/>
+      <line x1="-63" y1="-12" x2="-71" y2="-14"/>
+      <line x1="-56" y1="-33" x2="-63" y2="-37"/>
+      <line x1="-42" y1="-49" x2="-47" y2="-55"/>
+      <line x1="-22" y1="-61" x2="-25" y2="-68"/>
+    </g>
+    {/* Hub */}
+    <circle cx="0" cy="0" r="12" fill="#4a5a6e" stroke="#5a6b80" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="4" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.5"/>
+    {/* Spokes */}
+    <line x1="0" y1="-12" x2="0" y2="-50" stroke="#3d4a5c" stroke-width="1.5"/>
+    <line x1="12" y1="0" x2="50" y2="0" stroke="#3d4a5c" stroke-width="1.5"/>
+    <line x1="-12" y1="0" x2="-50" y2="0" stroke="#3d4a5c" stroke-width="1.5"/>
+    <line x1="0" y1="12" x2="0" y2="50" stroke="#3d4a5c" stroke-width="1.5"/>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">STOCK</text>
+  </g>
+
+  {/* REINFORCING LOOP GEAR (upper right, smaller) */}
+  <g transform="translate(470,160)">
+    <circle cx="0" cy="0" r="40" fill="#2a3040" stroke="#4a9eff" stroke-width="1"/>
+    <circle cx="0" cy="0" r="34" fill="#354050" stroke="#3d4a5c" stroke-width="0.5"/>
+    <g stroke="#4a9eff" stroke-width="1.2" fill="none">
+      <line x1="0" y1="-40" x2="0" y2="-46"/><line x1="20" y1="-35" x2="23" y2="-40"/>
+      <line x1="35" y1="-20" x2="40" y2="-23"/><line x1="40" y1="0" x2="46" y2="0"/>
+      <line x1="35" y1="20" x2="40" y2="23"/><line x1="20" y1="35" x2="23" y2="40"/>
+      <line x1="0" y1="40" x2="0" y2="46"/><line x1="-20" y1="35" x2="-23" y2="40"/>
+      <line x1="-35" y1="20" x2="-40" y2="23"/><line x1="-40" y1="0" x2="-46" y2="0"/>
+      <line x1="-35" y1="-20" x2="-40" y2="-23"/><line x1="-20" y1="-35" x2="-23" y2="-40"/>
+    </g>
+    <circle cx="0" cy="0" r="8" fill="#4a5a6e" stroke="#5a6b80" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="3" fill="#0d1117"/>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">R+</text>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">REINFORCE</text>
+  </g>
+
+  {/* BALANCING LOOP GEAR (lower left, smaller) */}
+  <g transform="translate(170,320)">
+    <circle cx="0" cy="0" r="40" fill="#2a3040" stroke="#ff6b4a" stroke-width="1"/>
+    <circle cx="0" cy="0" r="34" fill="#354050" stroke="#3d4a5c" stroke-width="0.5"/>
+    <g stroke="#ff6b4a" stroke-width="1.2" fill="none">
+      <line x1="0" y1="-40" x2="0" y2="-46"/><line x1="20" y1="-35" x2="23" y2="-40"/>
+      <line x1="35" y1="-20" x2="40" y2="-23"/><line x1="40" y1="0" x2="46" y2="0"/>
+      <line x1="35" y1="20" x2="40" y2="23"/><line x1="20" y1="35" x2="23" y2="40"/>
+      <line x1="0" y1="40" x2="0" y2="46"/><line x1="-20" y1="35" x2="-23" y2="40"/>
+      <line x1="-35" y1="20" x2="-40" y2="23"/><line x1="-40" y1="0" x2="-46" y2="0"/>
+      <line x1="-35" y1="-20" x2="-40" y2="-23"/><line x1="-20" y1="-35" x2="-23" y2="-40"/>
+    </g>
+    <circle cx="0" cy="0" r="8" fill="#4a5a6e" stroke="#5a6b80" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="3" fill="#0d1117"/>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff6b4a">B−</text>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b4a">BALANCE</text>
+  </g>
+
+  {/* DELAY SPRING (connecting balance gear to main) */}
+  <g transform="translate(230,275)">
+    <path d="M0,0 C8,-6 4,-12 12,-18 C20,-24 16,-30 24,-36 C32,-42 28,-48 36,-54" fill="none" stroke="#c8a84a" stroke-width="2" stroke-linecap="round"/>
+    <text x="10" y="-58" font-family="monospace" font-size="6" fill="#a08030">DELAY</text>
+  </g>
+
+  {/* ESCAPEMENT (governor on top) */}
+  <g transform="translate(320,120)">
+    {/* Anchor arm */}
+    <line x1="-25" y1="0" x2="25" y2="0" stroke="#c8a84a" stroke-width="2"/>
+    <line x1="0" y1="0" x2="0" y2="20" stroke="#c8a84a" stroke-width="2"/>
+    {/* Pallets */}
+    <rect x="-28" y="-4" width="8" height="8" rx="1" fill="url(#st-brass)" stroke="#806020" stroke-width="0.4"/>
+    <rect x="20" y="-4" width="8" height="8" rx="1" fill="url(#st-brass)" stroke="#806020" stroke-width="0.4"/>
+    {/* Pivot */}
+    <circle cx="0" cy="0" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    <text x="0" y="-14" text-anchor="middle" font-family="monospace" font-size="7" fill="#a08030">LEVERAGE</text>
+  </g>
+
+  {/* BALANCE WHEEL (top right, pendulum-like) */}
+  <g transform="translate(530,100)">
+    <circle cx="0" cy="0" r="28" fill="none" stroke="#5a6b80" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="24" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="5" fill="#4a5a6e" stroke="#5a6b80" stroke-width="0.4"/>
+    {/* Hairspring */}
+    <path d="M5,0 C8,8 12,4 15,10 C18,16 10,18 12,24" fill="none" stroke="#c8a84a" stroke-width="0.8"/>
+    {/* Weights */}
+    <circle cx="0" cy="-22" r="3.5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="22" cy="0" r="3.5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="0" cy="22" r="3.5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="-22" cy="0" r="3.5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">BOUNDARY</text>
+  </g>
+
+  {/* ENERGY FLOW ARROWS */}
+  <g opacity="0.6">
+    {/* Main to reinforcing */}
+    <path d="M380,200 Q420,170 435,165" fill="none" stroke="#4a9eff" stroke-width="1.5" marker-end="url(#st-arrow-b)"/>
+    {/* Reinforcing back to main */}
+    <path d="M435,195 Q420,220 390,230" fill="none" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="3,2"/>
+    {/* Main to balancing */}
+    <path d="M270,280 Q230,300 210,310" fill="none" stroke="#ff6b4a" stroke-width="1.5"/>
+    {/* Balancing back to main */}
+    <path d="M205,285 Q230,260 260,250" fill="none" stroke="#ff6b4a" stroke-width="1.5" stroke-dasharray="3,2"/>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">CLOCKWORK MECHANISM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Gears mesh: reinforcing loops amplify, balancing loops stabilize, delays spring between</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">R+ loop · B− loop · delay spring · leverage escapement</text>
+</svg>
+<figcaption>Systems thinking as clockwork: the central stock gear drives a reinforcing loop (R+, blue) that amplifies change and a balancing loop (B−, red) that counteracts it. A coil spring represents delay between cause and effect. The escapement at the top is the leverage point where small interventions shift the whole system's behavior.</figcaption>
+</figure>
+
+## Define the system before explaining its behavior
+
+A system has elements, interconnections, and a purpose or function that can be inferred from what it consistently produces. The stated goal may differ from the operational goal revealed by incentives and outcomes. A support organization may say its goal is resolution quality while its queue policy rewards short handling time; observe what the system selects for, not just what leaders say it values.
+
+A system boundary is an analytical choice. It determines which actors, costs, effects, and time horizons are visible. If a team “improves” its queue by rejecting difficult cases, its local metric rises while customer harm and downstream cost move outside the boundary. Name who benefits, who pays, what is excluded, and who can change the rules. Boundaries are useful simplifications, not proof that excluded effects do not matter.
+
+Start with a behavior over time: backlog growth, repeated missed service targets, adoption that decays, or error rates that rise after volume increases. Record the time series and segment by case type. A snapshot tells you the current state; a pattern over time helps distinguish a persistent structure from a temporary event.
+
+## Distinguish stocks, flows, and feedback
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="st1-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a5a8a" stop-opacity="0.8"/><stop offset="100%" stop-color="#1a3a5a" stop-opacity="0.5"/></linearGradient>
+    <linearGradient id="st1-tank" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+  </defs>
+  {/* TANK (Stock) */}
+  <g transform="translate(360,260)">
+    {/* Tank body left */}
+    <path d="M-80,-80 L0,-120 L0,60 L-80,20 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Tank body right */}
+    <path d="M80,-80 L0,-120 L0,60 L80,20 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Tank top */}
+    <path d="M-80,-80 L0,-120 L80,-80 L0,-40 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Water level inside */}
+    <path d="M-75,-30 L0,-55 L75,-30 L0,-5 Z" fill="url(#st1-water)"/>
+    {/* Level markings */}
+    {[-60,-40,-20,0,10].map((y, i) => (
+      <line key={`m${i}`} x1="-78" y1={y} x2="-70" y2={y} stroke="#5a6b80" stroke-width="0.5" opacity="0.6"/>
+    ))}
+    {/* Float gauge */}
+    <line x1="0" y1="-55" x2="0" y2="-100" stroke="#c8a84a" stroke-width="1.5"/>
+    <circle cx="0" cy="-55" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    <rect x="-3" y="-108" width="6" height="12" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="80" text-anchor="middle" font-family="monospace" font-size="9" fill="#4a9eff" font-weight="bold">STOCK</text>
+  </g>
+  {/* INFLOW PIPE + VALVE */}
+  <g transform="translate(140,200)">
+    <rect x="-60" y="-6" width="100" height="12" rx="4" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <line x1="-50" y1="-3" x2="30" y2="-3" stroke="#2a5a8a" stroke-width="4" opacity="0.4"/>
+    {/* Valve wheel */}
+    <circle cx="20" cy="-20" r="10" fill="none" stroke="#c8a84a" stroke-width="2"/>
+    <line x1="20" y1="-30" x2="20" y2="-10" stroke="#c8a84a" stroke-width="1.5"/>
+    <line x1="10" y1="-20" x2="30" y2="-20" stroke="#c8a84a" stroke-width="1.5"/>
+    <rect x="17" y="-8" width="6" height="8" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="-10" y="-35" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">INFLOW</text>
+  </g>
+  {/* Flow arrow inflow */}
+  <path d="M100,197 L80,197" fill="none" stroke="#4a9eff" stroke-width="1.5"/>
+  <polygon points="80,197 86,194 86,200" fill="#4a9eff"/>
+  {/* OUTFLOW PIPE + VALVE */}
+  <g transform="translate(530,300)">
+    <rect x="-20" y="-6" width="100" height="12" rx="4" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <line x1="-10" y1="-3" x2="70" y2="-3" stroke="#2a5a8a" stroke-width="4" opacity="0.3"/>
+    {/* Valve wheel */}
+    <circle cx="30" cy="-20" r="10" fill="none" stroke="#c8a84a" stroke-width="2"/>
+    <line x1="30" y1="-30" x2="30" y2="-10" stroke="#c8a84a" stroke-width="1.5"/>
+    <line x1="20" y1="-20" x2="40" y2="-20" stroke="#c8a84a" stroke-width="1.5"/>
+    <rect x="27" y="-8" width="6" height="8" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="50" y="-35" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">OUTFLOW</text>
+  </g>
+  {/* Flow arrow outflow */}
+  <path d="M610,297 L630,297" fill="none" stroke="#4aff8b" stroke-width="1.5"/>
+  <polygon points="630,297 624,294 624,300" fill="#4aff8b"/>
+  {/* FEEDBACK PIPE — from outflow back to inflow valve */}
+  <path d="M560,320 Q580,400 360,410 Q140,400 120,250 L120,210" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="6,4" opacity="0.6"/>
+  <polygon points="120,210 117,218 123,218" fill="#ff6b6b" opacity="0.6"/>
+  <text x="360" y="430" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b6b">FEEDBACK LOOP</text>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">STOCK-AND-FLOW TANK</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">A stock accumulates; flows change it; feedback connects outflow back to the inflow valve</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">stock · inflow · outflow · feedback</text>
+</svg>
+<figcaption>Stocks, flows, and feedback as a water tank system: the tank (stock) accumulates water. An inflow pipe with a valve adds water; an outflow pipe drains it. A float gauge measures the level, and a feedback pipe from the outflow adjusts the inflow valve.</figcaption>
+</figure>
+
+A **stock** is an accumulation measured at a point in time: open cases, available capacity, cash, trained users, or unresolved defects. A **flow** changes a stock over time: arrivals and completions, hiring and attrition, spending and income. In a simplified accounting model, change in stock over a period is inflow minus outflow. A stock cannot jump merely because a desired target changes; the relevant flows must change, and that takes time.
+
+This distinction explains why a high processing rate does not guarantee a shrinking queue: arrivals may be higher, or completions may not count as resolved outcomes. It also explains why deployment does not instantly create adoption, and why removing a defect from new code does not erase the existing defect backlog. Name the stock, units, boundary, and every inflow/outflow before selecting a metric.
+
+A **feedback loop** exists when a change in a condition eventually affects that same condition through a chain of consequences. A reinforcing loop amplifies change: growth can attract resources that enable more growth, while decline can trigger a loss spiral. A balancing loop counteracts change relative to some goal or constraint, such as service capacity responding to a growing backlog. “Reinforcing” does not mean beneficial, and “balancing” does not mean safe or effective. Loop labels describe causal direction, not moral value.
+
+In causal-loop diagrams, an arrow marked positive means the variables tend to move in the same direction, all else equal; negative means they tend to move in opposite directions. Neither sign means good/bad. A loop's behavior depends on its delays, strength, nonlinear limits, and interactions with other loops. A causal diagram expresses a hypothesis about relationships; it does not by itself prove causation or quantify system dynamics.
+
+## Treat delays and nonlinearities as structural causes
+
+Information, decisions, hiring, integration, and physical or organizational capacity all take time. When a response is based on stale information, a well-intended balancing loop can overcorrect and create oscillation. For example, a team that adds reviewers only after a visible queue surge may keep hiring after demand has already fallen, then cut too late and recreate shortages. Record the delay between signal, decision, action, and observable effect.
+
+Relationships are often nonlinear. A small increase in load near capacity can cause a disproportionate rise in waiting; past a threshold, users may abandon the workflow; a policy that works in ordinary cases may fail under exceptional volume. Averages and proportional assumptions conceal these thresholds. Compare segments, tails, saturation points, and historical transitions. Treat the point at which behavior changes as a testable hypothesis.
+
+Several dynamic shapes are useful questions during diagnosis. Exponential growth suggests a reinforcing process has not yet met an effective limit. Goal-seeking behavior suggests a balancing process responding to a gap, though delay can cause overshoot and oscillation. S-shaped growth often combines early reinforcement with later limits. Overshoot and collapse can occur when growth consumes a resource faster than delayed feedback reveals depletion. These shapes are clues to structure, not diagnoses by themselves; different structures can produce similar curves.
+
+## Understand why systems persist
+
+Systems can be **resilient**: they absorb disturbance and continue functioning. They can **self-organize**: their components form new structures or behaviors without one central designer specifying every detail. They are also **hierarchical**: subsystems are nested within larger systems and often have some autonomy. These properties help explain adaptation, but resilience can preserve harmful behavior, self-organization can produce exclusion or instability, and hierarchy can create coordination benefits or suppress useful local information.
+
+When a system behaves unexpectedly, inspect not only its formal design but also the informal adaptation people created to keep work moving. A workaround may be a useful local response and a signal that the official system is mismatched. Removing it without understanding the function it serves can make the larger system fail. Conversely, an adaptation that protects one unit may export costs to another. Map purpose and consequence across levels before standardizing or eliminating local behavior.
+
+## Recognize recurring system traps
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="st2-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#3a2820"/></linearGradient>
+  </defs>
+  {/* BOARD BASE */}
+  <g transform="translate(360,380)">
+    <path d="M-280,0 L0,-55 L280,0 L0,55 Z" fill="#3a2820" stroke="#2a1810" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,63 L0,55 Z" fill="#2a1810" stroke="#1a0a00" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,63 L0,55 Z" fill="#1a0a00" stroke="#1a0a00" stroke-width="0.5"/>
+    <path d="M-280,0 L0,-55 L280,0 L0,55 Z" fill="url(#st2-wood)" stroke="#2a1810" stroke-width="0.5"/>
+  </g>
+  {/* TRAP 1 — SET: Fixes That Fail */}
+  <g transform="translate(150,310)">
+    {/* Base plate */}
+    <path d="M-35,-8 L0,-22 L35,-8 L0,6 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.4"/>
+    <path d="M-35,-8 L-35,2 L0,16 L0,6 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <path d="M35,-8 L35,2 L0,16 L0,6 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Spring bar — SET (arched up) */}
+    <path d="M-20,-5 Q0,-40 20,-5" fill="none" stroke="#c8a84a" stroke-width="2"/>
+    {/* Trigger */}
+    <rect x="-3" y="-10" width="6" height="6" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    {/* Status dot */}
+    <circle cx="0" cy="-45" r="3" fill="#ff6b6b" opacity="0.8"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b6b">FIXES THAT</text>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b6b">FAIL</text>
+    <text x="25" y="-20" font-family="monospace" font-size="5" fill="#5a6b80">SET</text>
+  </g>
+  {/* TRAP 2 — SPRUNG: Shifting the Burden */}
+  <g transform="translate(360,290)">
+    {/* Base plate */}
+    <path d="M-35,-8 L0,-22 L35,-8 L0,6 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.4"/>
+    <path d="M-35,-8 L-35,2 L0,16 L0,6 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <path d="M35,-8 L35,2 L0,16 L0,6 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Spring bar — SPRUNG (flat) */}
+    <line x1="-20" y1="-10" x2="20" y2="-10" stroke="#c8a84a" stroke-width="2"/>
+    {/* Trigger flipped */}
+    <rect x="-3" y="-14" width="6" height="4" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    {/* Status dot */}
+    <circle cx="0" cy="-20" r="3" fill="#ffe87a" opacity="0.8"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#ffe87a">SHIFTING</text>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="6" fill="#ffe87a">THE BURDEN</text>
+    <text x="25" y="-15" font-family="monospace" font-size="5" fill="#5a6b80">SPRUNG</text>
+  </g>
+  {/* TRAP 3 — SET: Limits to Growth */}
+  <g transform="translate(540,320)">
+    {/* Base plate */}
+    <path d="M-35,-8 L0,-22 L35,-8 L0,6 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.4"/>
+    <path d="M-35,-8 L-35,2 L0,16 L0,6 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <path d="M35,-8 L35,2 L0,16 L0,6 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Spring bar — SET */}
+    <path d="M-20,-5 Q0,-38 20,-5" fill="none" stroke="#c8a84a" stroke-width="2"/>
+    {/* Trigger */}
+    <rect x="-3" y="-10" width="6" height="6" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    {/* Status dot */}
+    <circle cx="0" cy="-43" r="3" fill="#ff6b6b" opacity="0.8"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">LIMITS TO</text>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">GROWTH</text>
+    <text x="25" y="-20" font-family="monospace" font-size="5" fill="#5a6b80">SET</text>
+  </g>
+  {/* TRAP 4 — SPRUNG: Tragedy of the Commons */}
+  <g transform="translate(260,340)">
+    <path d="M-30,-6 L0,-18 L30,-6 L0,6 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.4"/>
+    <path d="M-30,-6 L-30,2 L0,14 L0,6 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <path d="M30,-6 L30,2 L0,14 L0,6 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <line x1="-18" y1="-8" x2="18" y2="-8" stroke="#c8a84a" stroke-width="2"/>
+    <rect x="-3" y="-12" width="6" height="4" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="0" cy="-18" r="3" fill="#ffe87a" opacity="0.8"/>
+    <text x="0" y="26" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">TRAGEDY OF</text>
+    <text x="0" y="36" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">THE COMMONS</text>
+    <text x="22" y="-12" font-family="monospace" font-size="5" fill="#5a6b80">SPRUNG</text>
+  </g>
+  {/* Legend */}
+  <circle cx="50" cy="210" r="4" fill="#ff6b6b" opacity="0.8"/>
+  <text x="62" y="213" font-family="monospace" font-size="7" fill="#5a6b80">SET — latent, waiting to trigger</text>
+  <circle cx="50" cy="230" r="4" fill="#ffe87a" opacity="0.8"/>
+  <text x="62" y="233" font-family="monospace" font-size="7" fill="#5a6b80">SPRUNG — already activated</text>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">SYSTEM TRAP BOARD</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Each trap is a recurring archetype — some set and latent, some already sprung</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff6b6b">diagnose the pattern · find the lever</text>
+</svg>
+<figcaption>System traps as mouse traps on a board: each trap represents a recurring archetype. Some are set (latent, waiting to trigger) while others have already sprung (active). Recognizing the pattern is the first step to finding leverage.</figcaption>
+</figure>
+
+Common system archetypes are diagnostic prompts, not templates to impose on every case:
+
+- **Fixes that fail:** a quick remedy reduces a symptom but creates a delayed side effect that worsens the original problem. Track both immediate relief and downstream effects.
+- **Shifting the burden:** a symptomatic fix reduces pressure to build the fundamental capability, so dependency on the fix grows. Ask whether short-term support is paired with a credible capacity-building path.
+- **Limits to growth:** a reinforcing growth process eventually meets a balancing constraint. Identify what is limiting growth before pushing harder on the growth loop.
+- **Tragedy of the commons:** individually reasonable use depletes a shared resource. Make ownership, access rules, feedback, and replenishment explicit.
+- **Success to the successful:** resources flow toward an already advantaged activity, causing alternatives to decay. Check allocation rules and whether early wins are being mistaken for permanent superiority.
+- **Escalation:** parties react to each other's moves, creating a self-reinforcing race. Change the shared rules or information conditions rather than merely increasing your own response.
+- **Policy resistance:** actors adapt to an intervention in ways that defeat its goal. Include their incentives, knowledge, and ability to respond in the model.
+- **Drift to low performance:** a declining standard becomes the new reference point, so gradual deterioration is normalized. Preserve an independent baseline and review trends against the original purpose.
+- **Rule beating:** people meet a measured target while defeating its intent. Pair outcome measures with quality and downstream checks, and investigate abrupt metric gains for displaced work.
+
+An archetype is a way to generate questions about feedback and delay. Verify its mechanism with evidence and ask who bears the side effects. Do not label a team as “the problem” when the structure rewards the behavior.
+
+## Choose leverage with evidence and humility
+
+A leverage point is a place where a change can shift system behavior. Meadows's twelve places, arranged from generally lower to higher leverage, are:
+
+1. **Parameters and numbers:** thresholds, rates, subsidies, taxes, or standards.
+2. **Buffer sizes:** stabilizing stock relative to the flow it must absorb.
+3. **Material stock-and-flow structures:** physical and technical arrangements that may be costly to change.
+4. **Delays:** the time between actions, signals, and consequences relative to the rate of change.
+5. **Balancing-loop strength:** the capacity of corrective feedback relative to the disturbance it must counter.
+6. **Reinforcing-loop strength:** the gain that amplifies growth or decline.
+7. **Information flows:** who receives which information, when, and with what visibility.
+8. **Rules:** incentives, constraints, permissions, and penalties that shape behavior.
+9. **Power to change system structure:** who can create, revise, or remove rules and connections.
+10. **System goals:** what outcomes the system is actually organized to produce.
+11. **Paradigms:** the assumptions and beliefs from which goals and structures arise.
+12. **Ability to transcend paradigms:** recognizing that any one frame is partial and remaining able to question it.
+
+This ordering is a heuristic, not a guaranteed ranking for every system. Parameters and local settings are often easier to change but may have limited effect when underlying rules and feedback remain. Higher-level changes may affect more behavior, yet be harder to implement, slower to observe, politically contested, or capable of causing greater harm. Do not jump to “change the mindset” when a missing data flow or perverse incentive explains the behavior; select the lowest-cost intervention that can plausibly change the system pattern and test its effects.
+
+Choose interventions by asking: what mechanism should change; which actors can make it change; what side effect could appear; how long until the result is observable; and how will we reverse course if the hypothesis fails? Prefer reversible tests when uncertainty is high. Change one meaningful mechanism where practical, while acknowledging that coupled systems make clean isolation difficult. Protect users and essential service with guardrails.
+
+Mental models are part of system structure because they shape what people notice, measure, and permit. Make assumptions visible and invite people with different roles to challenge the boundary and causal story. Systems models are maps, not the territory. Their value is in improving questions and decisions, not predicting every future state with certainty.
+
+## A practical systems analysis sequence
+
+1. State the outcome, affected groups, decision owner, time horizon, and system boundary.
+2. Describe the observed behavior over time, using a defined population and units.
+3. Identify stocks, inflows, outflows, feedback loops, delays, thresholds, and the incentives shaping behavior.
+4. Draw a causal hypothesis and separately specify any stock-flow quantities or equations needed to test it.
+5. Look for counterexamples, displaced costs, policy resistance, and side effects beyond the local metric.
+6. Choose a leverage point and a reversible intervention with leading signals, lagging outcomes, and safety/quality guardrails.
+7. Observe after enough time for the relevant delays, compare against a credible baseline, and revise the model when results disagree.
+
+For a customer support backlog, faster intake automation may increase arrivals into the queue without increasing resolution capacity. A balancing response—hiring more agents—may be delayed; a reinforcing loop can then emerge as backlogs worsen staff stress, errors, and rework, which further reduce effective capacity. Map reopened cases as flows back into work, not as “new demand” without explanation. First test whether missing information or avoidable repeat contacts are consuming constrained capacity. Pace intake, improve first-contact resolution where evidence supports it, and make policy exceptions visible. Measure resolved cases, aging distribution, reopen rate, customer impact, and staff load together. If the queue improves only because complex cases are rejected, the chosen boundary and goal were wrong.
+
+The deeper judgment is that visible outcomes are often delayed products of structure, not direct reflections of effort. Local actors can behave rationally under their own incentives and still produce a harmful system result. Better intervention begins by changing the feedback, information, rules, or goal that repeatedly recreates the problem—and by staying willing to revise the model when the system surprises you.

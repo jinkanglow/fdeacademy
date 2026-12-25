@@ -1,0 +1,34 @@
+---
+title: "Why does a voice agent cut people off mid-sentence?"
+description: "Cutoffs can result from VAD missing quiet speech, incorrect endpointing, slow transcript revision, or turn policy starting before the user finished."
+section: ai-roadmap
+order: 1309
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-dynamic-endpointing, roadmap-long-pauses-in-voice-agents]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Cutoffs can result from VAD missing quiet speech, incorrect endpointing, slow transcript revision, or turn policy starting before the user finished. Distinguish audio capture failure from decision timing using synchronized events.
+
+## Customer decision and evidence
+
+Align recording, VAD frames, transcript revisions and endpoint event. If waveform contains speech after VAD turns silent, inspect audio processing; if correct speech state but early endpoint, tune policy. Replay the failed situation before release.
+
+## Decision checkpoint
+
+Regression replay — Use the exact failed audio and a variant with a similar short pause but completed sentence. A correction should reduce cutoffs without delaying genuine completed turns excessively.
+
+## Common questions and worked examples
+
+Silence threshold is consecutive inactivity duration before endpoint candidate. VAD distinguishes speech from non-speech imperfectly; short acknowledgement/backchannel is different from actual interruption. Speakerphone echo can feed agent audio into microphone, triggering self-interruption without echo cancellation.
+
+Turn models may consume acoustic/prosodic inputs, transcript or both, depending on design. Diagnose audio recording vs VAD frames, stable transcript and endpoint/interrupt event. Example user quiet after 'because' but continues, fix VAD if missing waveform or semantic endpoint if speech captured.
+
+Replay both hesitation and completed short reply to avoid excessive delay.
+
+## Applied example verification
+
+- Replay slow speakers, hesitation and multi-part identifiers using fixed 500 ms threshold versus semantic/dynamic endpoint. Mark actual completed-turn timestamps manually; false cutoff occurs when output starts before intended completion. Measure disparity across accents and speaking rates; resume listening and merge corrected transcript.

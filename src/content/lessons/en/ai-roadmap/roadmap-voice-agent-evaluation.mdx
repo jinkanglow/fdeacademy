@@ -1,0 +1,45 @@
+---
+title: "How do you evaluate a voice AI agent?"
+description: "Voice evaluation spans speech recognition, turn timing, audible quality, semantic response, action completion and safety."
+section: ai-roadmap
+order: 1343
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-call-transfer-with-context, roadmap-simulated-caller-testing]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Voice evaluation spans speech recognition, turn timing, audible quality, semantic response, action completion and safety. Transcript-only evaluation omits latency, cutoff and prosody. Use real or simulated audio under representative conditions.
+
+## Customer decision and evidence
+
+For scheduling measure exact date and identity, confirmed downstream record, first useful audio, interruption recovery and safe refusal. Compare to current process across accents, noise and language slices. Require critical safety gates independent of average scores.
+
+## Decision checkpoint
+
+Release rubric — Combine objective data fixtures with human listening ratings and automated timings. Require lower confidence bound for critical outcome performance, and independent failure gates for unauthorized actions.
+
+## Common questions and worked examples
+
+Word error rate=(substitutions+deletions+insertions)/reference words, acceptable WER depends language/noise/task and critical field cost. Low WER can hide wrong amount. P95 reveals tail but report full distribution/slices.
+
+LLM judge may assist semantic rubric but cannot replace listening, objective audio timestamps or verified state. Direct speech models still evaluate end-to-end audio, task and safety; internal transcript availability differs. Example correct 99 of 100 words but wrong appointment date =&gt; critical error.
+
+Evaluate gold fields, downstream ID, false cutoff, interruption, latency and human listening with blinded rubric; select thresholds with customer baseline.
+
+### Reproducible calculation and test
+
+Calculate word error rate from known counts, and separately test a critical business field.
+
+```python
+substitutions, deletions, insertions, reference_words = 1, 0, 0, 100
+wer = (substitutions + deletions + insertions) / reference_words
+assert wer == .01
+assert "Tuesday" != "Thursday"  # a critical date still failed
+```
+
+## Applied example verification
+
+- Normalize transcript under declared rules, compute WER=(substitutions+deletions+insertions)/reference words and critical field exact match. Use simulated and sampled real calls with backend ground truth. Evaluate task success, tool validity, playback interruption, human-reviewed naturalness and p95 TTFA. Track transfer reasons and compare versions on paired scenarios.

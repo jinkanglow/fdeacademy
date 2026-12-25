@@ -1,0 +1,34 @@
+---
+title: "What is LLM Routing? How to Send Each Query to the Right LLM"
+description: "A router chooses a model or pipeline using task classification, rules, available budget or measured uncertainty."
+section: ai-roadmap
+order: 309
+difficulty: intermediate
+estimatedMinutes: 12
+related: [model-selection-and-inference, model-runtime-and-adaptation, roadmap-vision-language-model-vlm]
+status: reviewed
+---
+
+## Underlying mechanism
+
+A router chooses a model or pipeline using task classification, rules, available budget or measured uncertainty. Its own inference adds cost and errors; retries and fallback change the expected cost. Permissions constrain viable destinations.
+
+## Customer decision and evidence
+
+If 80% route to a .01 model and 20% to a .10 model, nominal mean .028 excluding routing and retries. A 10% misroute causing expensive corrections can erase savings. Evaluate all outcomes, route-specific slices and failover under provider outages.
+
+## Decision checkpoint
+
+Financial decision — Include route cost, fallback probability, rework and missed deadlines. Establish per-route quality floor and log why each request was routed, while protecting sensitive content.
+
+## Common questions and worked examples
+
+Routing selects a model or pipeline; orchestration coordinates broader workflows, state, tools and decisions. Router latency should be small relative to savings or quality gain, not a fixed universal number. A frontier model can route but may cost more than executing easy requests.
+
+Length alone is weak complexity signal: short legal questions can be hard and long deterministic extraction easy. Compare rule, cheap classifier, embedding, confidence/fallback and cascaded routes under fixed policy. For route .005 plus 90% × .01 and 10% × .10 gives .024 nominal, before retries.
+
+Include misrouting and escalation, select on verified task cost and deadlines; record route reasons and authorized destinations.
+
+## Applied example verification
+
+- Route tickets by task, data sensitivity and estimated difficulty. For 1000 requests, 700 simple requests at 1 cost unit and 300 complex at 5 cost units cost 2200 versus 5000 all-large. Include router cost, false cheap routing and escalation; compare quality per cost and latency by segment.

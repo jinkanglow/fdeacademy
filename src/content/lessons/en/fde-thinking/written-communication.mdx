@@ -1,6 +1,6 @@
 ---
 title: Written Communication
-description: Writing effectively for technical and business audiences — from design documents to status reports.
+description: Writing effectively for technical and business audiences, from design documents to status reports.
 section: fde-thinking
 order: 5
 difficulty: beginner
@@ -9,7 +9,7 @@ related: [executive-communication, knowledge-management]
 status: reviewed
 ---
 
-FDEs write more than they present. Design documents, status reports, decision records, and technical briefs are the persistent artifacts of an engagement. Good writing accelerates alignment, reduces meetings, and creates a record that outlasts the engagement.
+Write the artifact that lets somebody act when the author is absent. Decision records preserve the reason and trade-off, status reports identify deviations and owners, and operating documents explain recovery.
 
 ## Principles
 
@@ -27,23 +27,27 @@ FDEs write more than they present. Design documents, status reports, decision re
 
 A design document explains what you plan to build, why, and how. It serves two purposes: aligning stakeholders before work begins and creating a record of decisions for future reference.
 
-Structure: problem statement, proposed solution, alternatives considered, trade-offs, timeline, and open questions. The alternatives section is critical — it demonstrates that you evaluated options rather than defaulting to the first idea.
+Structure: problem statement, proposed solution, alternatives considered, trade-offs, timeline, and open questions. The alternatives section is critical, it demonstrates that you evaluated options rather than defaulting to the first idea.
 
 ### Status reports
 
 Status reports answer three questions: what happened since the last report, what happens next, and what risks or blockers need attention. Keep them factual and concise. Use bullet points. Highlight changes from the plan rather than restating the entire plan.
 
-A common mistake is writing status reports that only describe progress. If nothing changed about risks, blockers, or the timeline, say so explicitly — silence is ambiguous.
+A common mistake is writing status reports that only describe progress. If nothing changed about risks, blockers, or the timeline, say so explicitly, silence is ambiguous.
 
-### Architecture Decision Records (ADRs)
+### Architecture decision records (ADRs)
 
-An ADR documents a single architectural decision: the context, the decision, the rationale, and the consequences. ADRs are valuable because they capture not just what was decided but why, which is the information most likely to be lost over time.
+An ADR documents a single architectural decision: the context, the decision, the rationale, and the consequences. ADRs preserve the reasoning behind a decision, which is often lost when the people who made it move on.
 
-Keep ADRs short — one page is usually sufficient. Store them alongside the code or in a shared knowledge base where future engineers will find them.
+Keep ADRs short, one page is usually sufficient. Store them alongside the code or in a shared knowledge base where future engineers will find them.
 
 ### Technical briefs
 
-A technical brief explains a system, pattern, or finding for a mixed audience. Lead with what the reader needs to know, then provide technical depth for those who want it. Use diagrams sparingly but effectively — a well-labeled architecture diagram communicates more than paragraphs of description.
+A technical brief explains a system, pattern, or finding for a mixed audience. Lead with what the reader needs to know, then provide technical depth for those who want it. Use diagrams sparingly but effectively, a well-labeled architecture diagram communicates more than paragraphs of description.
+
+## A decision-ready technical proposal
+
+A proposal should make a bounded decision possible. State the customer problem and evidence, target outcome and measures, in-scope workflow and explicit exclusions, assumptions and customer-provided dependencies, proposed architecture and alternatives, deliverables with acceptance evidence, security and operational responsibilities, milestones and decision gates, risks and fallback, and the commercial or resource estimate with its basis. Distinguish confirmed facts from estimates. Put customer obligations beside the milestone they affect. Do not promise a production outcome where access, data, policy approval, or operating ownership is unresolved.
 
 ## Writing for async teams
 
@@ -56,4 +60,4 @@ In distributed teams, written communication replaces many conversations that wou
 
 ## Editing
 
-First drafts are for getting ideas down. Second drafts are for the reader. After writing, set the document aside for at least an hour, then reread it from the reader's perspective. Cut every sentence that does not serve the reader's purpose. Remove qualifiers, hedging language, and unnecessary preamble. The goal is not elegance — it is clarity and speed of comprehension.
+First drafts are for getting ideas down. Second drafts are for the reader. After writing, set the document aside for at least an hour, then reread it from the reader's perspective. Cut every sentence that does not serve the reader's purpose. Remove qualifiers, hedging language, and unnecessary preamble. The goal is not elegance, it is clarity and speed of comprehension.

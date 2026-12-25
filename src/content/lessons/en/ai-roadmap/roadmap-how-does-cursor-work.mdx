@@ -1,0 +1,37 @@
+---
+title: "How does Cursor work?"
+description: "AI-enabled editors combine language-model inference with code context, completion, retrieval and agentic editing."
+section: ai-roadmap
+order: 708
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-execution-and-harness, fde-case-exercise, roadmap-how-does-claude-code-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+AI-enabled editors combine language-model inference with code context, completion, retrieval and agentic editing. Index freshness, selected files and user/organization settings determine available context. The editor's suggestion is a candidate change.
+
+## Customer decision and evidence
+
+Ask for a scoped bug fix and inspect imports, caller behavior and tests on the actual branch. Compare code suggestions with runtime evidence and reject unrelated edits. Check configuration-specific code privacy before connecting customer repositories.
+
+## Decision checkpoint
+
+Workflow check — Compare selected file context and repository-wide references before accepting a refactor. Verify index updates after branch switch and run actual build/tests rather than relying on editor suggestions.
+
+## Common questions and worked examples
+
+Cursor is an AI-enabled editor built on a VS Code-derived codebase, with product behavior varying by version and subscription. The model may run remotely through selected provider or supported local paths; do not assume all inference local. Context can include selected files, search/index snippets and conversation rather than necessarily entire repository, but actual data flow/settings must be verified.
+
+Chat and Agent modes differ in tool/edits capability depending on current UI; permission configuration controls autonomous changes. For customer repo, inspect code privacy settings and approved providers, scope selected files, review diff and run tests. Test behavior after branch switch and index update.
+
+
+## Applied example verification
+
+- Compare inline completion, conversational explanation and multi-file agent edits on a controlled repo. Retrieve symbol definitions, references and semantic candidates under context budget; inspect stale indexing and ignored files. Apply targeted patch to feature, run tests and review diff for conflicts. Measure correct edits, latency and unintended modifications.
+
+## References
+
+- [Cursor engineering blog – Codebase indexing](https://cursor.com/blog/secure-codebase-indexing)

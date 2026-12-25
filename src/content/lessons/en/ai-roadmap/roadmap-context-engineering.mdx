@@ -1,0 +1,32 @@
+---
+title: "What is Context Engineering?"
+description: "Context engineering assembles relevant instructions, examples, evidence, user state and tool results for inference."
+section: ai-roadmap
+order: 408
+difficulty: intermediate
+estimatedMinutes: 12
+related: [training-and-context-mechanics, agent-execution-and-harness, roadmap-how-does-tree-of-thoughts-work, roadmap-prompt-engineering-vs-context-engineering]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Context engineering assembles relevant instructions, examples, evidence, user state and tool results for inference. It is constrained by tokens, data authorization, freshness and position effects. The context is a constructed view of durable state.
+
+## Customer decision and evidence
+
+A customer-specific answer needs the correct tenant, current policy and question. Retrieve only authorized chunks and include provenance, compact history and reserve output. Measure evidence recall, costs and invalid source use.
+
+## Decision checkpoint
+
+Context manifest — Record ordered input sections, source version, auth scope, token counts and truncation reason. Reconstruct a failed request without leaking unrelated customer data.
+
+## Common questions and worked examples
+
+Larger context can include more distractors, cost and position sensitivity; better evidence can let weaker models outperform stronger ones on particular tasks. Standard calls do not inherently retain earlier requests; the application must reconstruct history or durable state. Important instructions should reside in trusted roles and prioritized positions tested on actual model, without relying on textual placement for enforcement.
+
+Requesting JSON is insufficient: use supported structured decoding and validate semantic fields. Example budget 12k: 1k trusted instructions, 1k current task, 2k state, 2k output leaves 6k for authorized evidence; prioritize gold facts and retain version IDs. Measure correct source inclusion and task outcome, not context volume.
+
+## Applied example verification
+
+- For a repair assistant, assemble current goal, active asset identity, approved manual passages, relevant tool schemas and recent state. Label origin and freshness, and distinguish data from instructions. Compare prompt-only versus context changes using identical questions and measure evidence recall, answer accuracy and token budget.

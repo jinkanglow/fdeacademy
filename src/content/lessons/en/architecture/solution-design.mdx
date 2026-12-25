@@ -1,6 +1,6 @@
 ---
 title: Solution Design
-description: End-to-end solution blueprinting — component architecture, data flow design, and balancing technical quality with customer constraints.
+description: End-to-end solution blueprinting, component architecture, data flow design, and balancing technical quality with customer constraints.
 section: architecture
 order: 1
 difficulty: intermediate
@@ -9,7 +9,114 @@ related: [technology-selection, architecture-evaluation]
 status: reviewed
 ---
 
-Solution design is where business understanding meets technical capability. An FDE designs solutions that are not only technically sound but feasible within the customer's specific constraints — their infrastructure, their team's capabilities, their timeline, and their tolerance for change.
+Start the solution at the business action and trace its dependencies back through data, identity, services and operational ownership. A feasible design fits the customer's existing constraints and exposes the interfaces where failures or changes cross team boundaries.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="sd-wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5a4a35"/><stop offset="50%" stop-color="#4a3a28"/><stop offset="100%" stop-color="#3a2a1e"/></linearGradient>
+    <linearGradient id="sd-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d8dce8"/><stop offset="100%" stop-color="#c0c8d8"/></linearGradient>
+    <linearGradient id="sd-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a9ab0"/><stop offset="100%" stop-color="#5a6b80"/></linearGradient>
+  </defs>
+
+  {/* DRAFTING TABLE — tilted surface on legs */}
+  <g transform="translate(320,320)">
+    {/* Table legs */}
+    <line x1="-180" y1="10" x2="-170" y2="80" stroke="#4a3a28" stroke-width="4" stroke-linecap="round"/>
+    <line x1="180" y1="10" x2="170" y2="80" stroke="#4a3a28" stroke-width="4" stroke-linecap="round"/>
+    <line x1="-100" y1="50" x2="-90" y2="80" stroke="#4a3a28" stroke-width="3" stroke-linecap="round"/>
+    <line x1="100" y1="50" x2="90" y2="80" stroke="#4a3a28" stroke-width="3" stroke-linecap="round"/>
+    {/* Cross brace */}
+    <line x1="-140" y1="60" x2="140" y2="60" stroke="#3a2a1e" stroke-width="2"/>
+
+    {/* Table surface — tilted isometric plane */}
+    <path d="M-200,0 L0,-80 L200,0 L0,80 Z" fill="url(#sd-wood)" stroke="#3a2a1e" stroke-width="1"/>
+    {/* Table edge thickness */}
+    <path d="M-200,0 L-200,8 L0,88 L0,80 Z" fill="#3a2a1e" stroke="#2a1a10" stroke-width="0.5"/>
+    <path d="M200,0 L200,8 L0,88 L0,80 Z" fill="#2a1a10" stroke="#2a1a10" stroke-width="0.5"/>
+
+    {/* BLUEPRINT PAPER — large sheet on table */}
+    <path d="M-140,-10 L0,-55 L140,-10 L0,35 Z" fill="#182848" stroke="#2a4a7a" stroke-width="0.5" opacity="0.9"/>
+    {/* Blueprint grid lines */}
+    <line x1="-100" y1="-20" x2="40" y2="25" stroke="#2a4a7a" stroke-width="0.3" opacity="0.5"/>
+    <line x1="-60" y1="-35" x2="80" y2="10" stroke="#2a4a7a" stroke-width="0.3" opacity="0.5"/>
+    <line x1="-20" y1="-48" x2="120" y2="-5" stroke="#2a4a7a" stroke-width="0.3" opacity="0.5"/>
+    <line x1="-120" y1="-5" x2="-20" y2="-48" stroke="#2a4a7a" stroke-width="0.3" opacity="0.5"/>
+    <line x1="-80" y1="15" x2="20" y2="-28" stroke="#2a4a7a" stroke-width="0.3" opacity="0.5"/>
+    <line x1="-40" y1="28" x2="60" y2="-15" stroke="#2a4a7a" stroke-width="0.3" opacity="0.5"/>
+    {/* Blueprint component boxes */}
+    <rect x="-60" y="-30" width="30" height="18" rx="1" fill="none" stroke="#4a9eff" stroke-width="0.6" transform="skewY(-27) skewX(0)"/>
+    <rect x="-15" y="-30" width="30" height="18" rx="1" fill="none" stroke="#4a9eff" stroke-width="0.6" transform="skewY(-27)"/>
+    <rect x="30" y="-30" width="30" height="18" rx="1" fill="none" stroke="#4a9eff" stroke-width="0.6" transform="skewY(-27)"/>
+    {/* Connection arrows on blueprint */}
+    <line x1="-28" y1="-22" x2="-18" y2="-22" stroke="#4a9eff" stroke-width="0.5" transform="skewY(-27)"/>
+    <line x1="17" y1="-22" x2="27" y2="-22" stroke="#4a9eff" stroke-width="0.5" transform="skewY(-27)"/>
+
+    {/* T-SQUARE — horizontal ruler across table */}
+    <path d="M-170,30 L10,-25 L14,-23 L-166,32 Z" fill="url(#sd-metal)" stroke="#4a5a6e" stroke-width="0.4"/>
+    {/* T-square head */}
+    <rect x="-175" y="25" width="12" height="18" rx="1" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.4"/>
+    {/* Ruler ticks */}
+    <line x1="-140" y1="22" x2="-140" y2="25" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="-110" y1="13" x2="-110" y2="16" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="-80" y1="4" x2="-80" y2="7" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="-50" y1="-5" x2="-50" y2="-2" stroke="#2a3040" stroke-width="0.3"/>
+
+    {/* TRIANGLE — set square */}
+    <path d="M60,-20 L100,-8 L70,5 Z" fill="none" stroke="#8a9ab0" stroke-width="0.8" opacity="0.7"/>
+
+    {/* COMPASS — drafting compass */}
+    <g transform="translate(130,-30)">
+      <circle cx="0" cy="0" r="1.5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+      <line x1="0" y1="0" x2="-8" y2="12" stroke="#a08030" stroke-width="1"/>
+      <line x1="0" y1="0" x2="8" y2="12" stroke="#a08030" stroke-width="1"/>
+      <circle cx="-8" cy="12" r="0.8" fill="#5a6b80"/>
+      <circle cx="8" cy="12" r="0.8" fill="#5a6b80"/>
+    </g>
+
+    {/* PENCIL HOLDER — small cup with pencils */}
+    <g transform="translate(-160,-30)">
+      <ellipse cx="0" cy="0" rx="10" ry="5" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+      <path d="M-10,0 L-10,15 L10,15 L10,0" fill="#2a3040" stroke="#2a3040" stroke-width="0.4"/>
+      <ellipse cx="0" cy="15" rx="10" ry="5" fill="#354050" stroke="#2a3040" stroke-width="0.4"/>
+      {/* Pencils */}
+      <line x1="-4" y1="-2" x2="-6" y2="-22" stroke="#c8a84a" stroke-width="1.5"/>
+      <line x1="0" y1="-3" x2="2" y2="-25" stroke="#ff6b4a" stroke-width="1.5"/>
+      <line x1="4" y1="-2" x2="5" y2="-20" stroke="#4a9eff" stroke-width="1.5"/>
+    </g>
+
+    {/* SCALE RULER — triangular cross section */}
+    <g transform="translate(50,45)">
+      <path d="M-60,0 L60,0 L60,3 L-60,3 Z" fill="#e8ecf0" stroke="#b0b8c0" stroke-width="0.3"/>
+      <line x1="-50" y1="0" x2="-50" y2="3" stroke="#8a9ab0" stroke-width="0.2"/>
+      <line x1="-30" y1="0" x2="-30" y2="3" stroke="#8a9ab0" stroke-width="0.2"/>
+      <line x1="-10" y1="0" x2="-10" y2="3" stroke="#8a9ab0" stroke-width="0.2"/>
+      <line x1="10" y1="0" x2="10" y2="3" stroke="#8a9ab0" stroke-width="0.2"/>
+      <line x1="30" y1="0" x2="30" y2="3" stroke="#8a9ab0" stroke-width="0.2"/>
+      <line x1="50" y1="0" x2="50" y2="3" stroke="#8a9ab0" stroke-width="0.2"/>
+    </g>
+  </g>
+
+  {/* SMALL MODEL BUILDING — beside the table */}
+  <g transform="translate(590,310)">
+    <path d="M-20,10 L0,0 L20,10 L0,20 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M-20,10 L-20,-20 L0,-30 L0,0 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M20,10 L20,-20 L0,-30 L0,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M-20,-20 L0,-30 L20,-20 L0,-10 Z" fill="#5a6b80" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Miniature windows */}
+    <rect x="-15" y="-14" width="6" height="5" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.2" transform="skewY(27)"/>
+    <rect x="-15" y="-5" width="6" height="5" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.2" transform="skewY(27)"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a5a6e">MODEL</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">ARCHITECT'S DRAFTING TABLE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Blueprint traces business actions through components and boundaries</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">blueprint · T-square · compass · scale</text>
+</svg>
+<figcaption>Solution design as an architect's drafting table: the blueprint maps business actions to component boundaries. The T-square enforces alignment, the compass traces dependencies, the scale ruler measures constraints, and the model building beside the table is the working prototype that tests the design.</figcaption>
+</figure>
 
 ## The design process
 
@@ -28,12 +135,12 @@ A clear boundary prevents scope creep and sets expectations with stakeholders.
 
 Break the solution into components, each with a defined responsibility:
 
-- **Data ingestion** — How data enters the system (APIs, file uploads, event streams, database connections)
-- **Processing** — How data is transformed, enriched, and validated
-- **Storage** — Where data is persisted and in what form (relational, document, time-series, object store)
-- **Application logic** — The business rules, workflows, and decision logic
-- **Presentation** — How users interact with the solution (web UI, API, reports, notifications)
-- **Integration** — How the solution connects to external systems
+- **Data ingestion**. How data enters the system (APIs, file uploads, event streams, database connections)
+- **Processing**. How data is transformed, enriched, and validated
+- **Storage**. Where data is persisted and in what form (relational, document, time-series, object store)
+- **Application logic**. The business rules, workflows, and decision logic
+- **Presentation**. How users interact with the solution (web UI, API, reports, notifications)
+- **Integration**. How the solution connects to external systems
 
 For each component, define its inputs, outputs, and the contract it exposes to other components.
 
@@ -53,10 +160,10 @@ Data flow diagrams are one of the most effective communication tools for alignin
 
 FDE solutions must be usable by the people who do the work. Design decisions that affect user experience:
 
-- **Workflow integration** — The solution should fit into existing work patterns, not require people to change how they operate
-- **Information hierarchy** — Surface the most important information first; hide complexity behind progressive disclosure
-- **Error handling** — Users should understand what went wrong and what to do about it
-- **Performance** — Response times must match the pace of the user's work; a 30-second load time for a decision that must be made in real-time is a design failure
+- **Workflow integration**. The solution should fit into existing work patterns, not require people to change how they operate
+- **Information hierarchy**. Surface the most important information first; hide complexity behind progressive disclosure
+- **Error handling**. Users should understand what went wrong and what to do about it
+- **Performance**. Response times must match the pace of the user's work; a 30-second load time for a decision that must be made in real-time is a design failure
 
 ## Design trade-offs
 
@@ -70,6 +177,10 @@ Every design involves trade-offs. Document them explicitly:
 | Cloud vs. on-premise | Faster deployment, data leaves premises | Full control, longer setup |
 
 Present trade-offs to stakeholders as choices with consequences, not as technical decisions you made unilaterally.
+
+## Platformization and product evolution
+
+Platformize only after a customer-specific slice reveals a stable capability boundary. Extract the repeated contract, ownership, authorization, configuration surface, observability, and extension points; keep customer policy, data, and one-off exceptions outside the shared core unless they are deliberately reviewed as product behavior. Define compatibility and deprecation rules so downstream teams can evolve independently. A reusable platform capability needs a named product owner, adoption evidence from more than one workflow, and a support and upgrade path. Copying a pilot into a shared service without those conditions spreads hidden assumptions faster than it creates reuse.
 
 ## Design documentation
 

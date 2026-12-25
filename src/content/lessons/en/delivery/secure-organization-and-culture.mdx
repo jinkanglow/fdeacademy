@@ -1,0 +1,32 @@
+---
+title: "Security and reliability organization, roles and culture"
+description: "Make security and reliability shared engineering responsibilities supported by specialist expertise and leadership."
+section: delivery
+order: 75
+difficulty: advanced
+estimatedMinutes: 18
+related: [change-program-and-competency, sre-engagement-and-organizational-adoption, devops-organization-and-operating-model]
+status: reviewed
+---
+
+## Shared responsibility requires clear accountability
+
+Security specialists provide threat expertise, reusable defenses, investigation capability and review; product/service teams own secure reliable implementation and operation; platform teams provide paved paths and defaults; assurance owners define required controls and authorization; leaders set priorities, funding and incentives. Distributed responsibility fails when nobody has decision authority or when specialists become a bottleneck for routine changes.
+
+The Chrome security team case illustrates specialized work embedded in a broader product, layered defenses, rapid updates, user protection and transparent engagement. Generalize the mechanism: design shared protections that make the ordinary user path safe, partner with product teams, reduce patch latency and maintain feedback from researchers and users. Specific historical implementation details should be treated in their version context.
+
+## Culture in practice
+
+A healthy culture invites reported risks and errors, uses evidence rather than blame, supports diverse perspectives and makes good practices easy. Respond to vulnerability reports and incident findings constructively, set clear escalation and disclosure channels, and prioritize remediation by actual exposure. Transparency must be scoped to avoid leaking sensitive data. Leaders should allocate capacity for security/reliability and recognize preventive work, not only visible feature delivery.
+
+## Applied organizational design
+
+A customer has one security reviewer and six engineering teams. Routine approvals wait weeks; serious design risks are discovered late. Create reusable secure service templates with validated defaults and automated low-risk controls. Embed threat review at design stage for sensitive changes, keep independent authorization where needed and use office hours for coaching. Compare queue age, defect severity, audit completeness, response time and user outcomes. Transfer capability instead of simply redirecting tickets.
+
+## Judgment checkpoint
+
+When leadership wants to improve security by purchasing a tool, identify threat and workflow constraint, owner and desired behavior. Compare tool capability with process/architecture improvements. Set measurable adoption and protection evidence; revisit if alerts or compliance activities rise without reducing exposure. Pair organizational change principles with technical safeguards.
+
+## Source
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapters 19–21.

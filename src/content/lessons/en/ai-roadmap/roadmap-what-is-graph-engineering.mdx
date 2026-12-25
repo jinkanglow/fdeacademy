@@ -1,0 +1,32 @@
+---
+title: "What is Graph Engineering?"
+description: "Graph engineering models tasks as stateful nodes and conditional edges with explicit dependencies and checkpoints."
+section: ai-roadmap
+order: 703
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-execution-and-harness, fde-case-exercise, roadmap-what-is-loop-engineering, roadmap-how-does-langchain-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Graph engineering models tasks as stateful nodes and conditional edges with explicit dependencies and checkpoints. Cycles represent controlled repetition; fan-out and joins require concurrency and merge semantics. Graphs improve visibility while adding configuration cost.
+
+## Customer decision and evidence
+
+A workflow retrieves two documents in parallel, validates both then proceeds only if required evidence exists. Test partial failures, stale state and replays. A linear flow may be more maintainable for simple tasks.
+
+## Decision checkpoint
+
+State-machine review — Enumerate unreachable nodes, cycles without exits, concurrent writers and terminal conditions. Use deterministic tests for transitions; apply model only where choice depends on uncertain semantic input.
+
+## Common questions and worked examples
+
+Prompt chaining is linear call composition; graph engineering can add conditional edges, cycles, fan-out/join and durable state. Model may select transitions only where appropriate; deterministic nodes handle checks, data transformations and side effects. LangGraph is one implementation, not the concept.
+
+Parallel nodes writing same key need defined merge/reducer or single writer; last-writer-wins can lose updates. Example two independent evidence searches write separate result slots, join deduplicates and validates all required facts, condition routes to answer or bounded retry. Test concurrent conflicting updates, checkpoint replay and unreachable/looping states.
+
+## Applied example verification
+
+- Represent evidence workflow as nodes for retrieval, validation, response and abstention with typed edges. Conditional branch on missing evidence, bounded cycles and explicit terminal conditions. Verify reachable states, invalid transition rejection and replay recovery.

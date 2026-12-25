@@ -1,0 +1,39 @@
+---
+title: "上下文化检索与段落作用域"
+description: "上下文化检索在索引前补充文档元数据或生成描述以恢复作用域。"
+section: ai-roadmap
+order: 515
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-chunking-strategies-for-rag, roadmap-how-does-hyde-work]
+status: reviewed
+---
+
+## 底层机制
+
+上下文化检索在索引前补充文档元数据或生成描述以恢复作用域。补充可改善匹配，但生成解释可能错误，不能成为权威证据。
+
+## 客户场景中的判断与验证
+
+段落仅有“30 天”时附政策 ID、章节、生效日期及核实上下文。索引增强文本但引用原文。测试歧义段落，防止补充泄漏受限父文档。
+
+## 工程判断检查点
+
+故障测试：故意给排名器错误生成块上下文，验证引用声明仍依原权威文本。评价新增上下文是否改善检索且不污染证据。
+
+## 常见问题与进阶实例
+
+上下文增强增初索引及存储；线上可相近但更重嵌入重排变延迟。注释需准确作用域不必前沿模型，日期 ID 常确定元数据更好。增强稠密检索可不 BM25 重排若评估达标。
+
+源变更重生成受影响块及注释、派生索引缓存失效。非所有任务需 RAG 增强。片段“例外六个月后失效”补已核政策名有效版本及前节规则。
+
+对照基础、仅元数据、生成注释；引用用原段，注释不能虚构权威。
+
+
+## 实例推演与验证
+
+- 对模糊块前置识别报告期、实体及章节的简短上下文再词法稠密索引。兼召精确码及语义再重排。生成上下文与原证据分存；核元数据并测虚构注释索引成本召回。
+
+## 参考资料
+
+- [Anthropic – Contextual retrieval](https://www.anthropic.com/research/contextual-retrieval)

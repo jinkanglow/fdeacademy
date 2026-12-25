@@ -1,0 +1,50 @@
+---
+title: Machine Learning and Decision Foundations
+description: Connect statistical learning to reliable operational decisions.
+section: ai-engineering
+order: 8
+difficulty: advanced
+estimatedMinutes: 30
+related: [model-engineering, model-monitoring, ai-application-design]
+status: reviewed
+---
+
+## Start with the decision
+A classifier estimates a score from observed features. A decision policy converts that score into an action. Supervised learning fits labeled examples; unsupervised learning discovers structure under a chosen objective. Neither establishes causality. A historical approval label may encode an old policy rather than the outcome the business wants.
+
+Features represent available information at decision time. One-hot encoding represents categories without an artificial ordinal relationship. Fit preprocessing on training data alone and handle unseen categories explicitly. Split by customer, time or entity when those boundaries match deployment. Random row splits can leak repeated customers or future information.
+
+## Optimization and generalization
+A neural network composes affine transformations and nonlinear activations. Without nonlinearities, stacked affine layers collapse to one affine transformation. Softmax maps logits to a normalized categorical distribution. Gradient descent updates parameters in the direction of decreasing loss. A batch is one set of examples for an update, an epoch is a pass through the training dataset. Small batches produce noisier gradient estimates. Validation selects hyperparameters; the untouched test set estimates performance after selection. Repeatedly tuning against the test set converts it into validation data.
+
+Bias and variance describe systematic errors and sensitivity to sampled training data. Additional capacity may reduce underfitting while increasing sensitivity to noise. Plot learning curves and test representative slices before paying for a larger network.
+
+## Convert scores into a policy
+Suppose 1,000 claims contain 20 fraudulent claims. A detector flags 50, of which 15 are fraud. Precision is 15/50 = 30%, recall is 15/20 = 75%. There are 35 false alarms and 5 missed frauds. Predicting every claim as legitimate reaches 98% accuracy while finding zero fraud. Evaluate against a baseline with the same prevalence.
+
+If missing fraud costs 500 dollars and an investigation costs 20 dollars per alert, the measured direct cost is 5 × 500 + 50 × 20 = 3,500 dollars. This excludes downstream effects and assumes each caught case prevents the stated loss. Compare thresholds using actual investigation capacity, calibrated probabilities and uncertainty intervals. A ranking model can be useful even when its scores are poorly calibrated, but those scores cannot safely be treated as probabilities.
+
+## Judgment at the customer site
+| Evidence | Decision | Reversal condition |
+|---|---|---|
+| Stable deterministic policy | Encode rules | Exceptions become too varied to maintain |
+| Reliable labels and stable categories | Train a classifier | Label quality or operating distribution changes |
+| Open-ended interpretation | Evaluate a language model | Conventional extraction meets the same target |
+| No reliable outcome labels | Establish measurement and human review | Representative delayed outcomes become available |
+
+Reinforcement learning optimizes expected reward through interactions. Reward is a proxy for business value; exploiting an incomplete reward can hurt the customer. Before adopting an adaptive policy, establish permitted actions, feedback delay and an offline or simulated safety baseline.
+
+Ask who owns the decision threshold, where labels originate, whether outcomes arrive late, and what happens when the model abstains. A model is useful only if someone can act on its output within operational constraints.
+
+## Walk through learning from raw inputs to deployment scores
+
+Reuse training algorithms, but establish a separate target, feature contract and acceptance condition for each task. To illustrate a numerical training step, consider a linear predictor y=w1×x1+w2×x2 with input (2,3), target 8 and initial weights (1,1). Prediction 5 gives squared loss 9. Gradients are (-12,-18); learning rate 0.01 yields weights (1.12,1.18) and a new prediction 5.78. The training example improves, but future performance depends on generalization. A multilayer network applies weighted sums and nonlinear activations; without nonlinearities, affine layers collapse into an affine map. A classifier's final logits are unconstrained scores, transformed by sigmoid for binary or softmax for mutually exclusive classes. For logits (2,1,0), stable softmax subtracts the maximum before exponentiation and produces approximately (0.665,0.245,0.090). These normalized scores still require held-out calibration.
+
+Feature engineering determines what the model is able to learn. Categorical identifiers cannot be treated as ordered quantities without reason. One-hot encoding creates a fixed indicator per category, with a defined unknown policy; high-cardinality data may need sparse storage, hashing or embeddings tested on held-out entities. Fit scaling, encoding and feature selection on training only, reconstruct features as of the decision timestamp and test online/offline parity. In a 2%-positive fraud dataset, a 500-case test group contains only about ten positives on average, so a high aggregate score has substantial uncertainty.
+
+The decision owner must specify false-positive and false-negative costs, review capacity and abstention handling. A confusion matrix exposes which errors produce rework; precision is TP/(TP+FP), recall TP/(TP+FN), F1 is 2PR/(P+R) and specificity is TN/(TN+FP). A threshold selected on an independent validation set can trade coverage against cost; a better model can improve both rates. Reinforcement learning instead optimizes expected reward over interaction, where exploration, delayed rewards and reward design affect outcomes. A reward for shorter calls can incentivize premature termination. Validate actual resolution and policy compliance, alongside learned reward, before permitting autonomous adaptation.
+
+## References
+
+- [Géron, Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow, 3rd ed.](https://www.oreilly.com/library/view/hands%E2%80%90on%E2%80%90machine%E2%80%90learning/9781098125967/)
+- [Goodfellow, Bengio and Courville, Deep Learning](https://mitpress.mit.edu/9780262337373/deep-learning/)

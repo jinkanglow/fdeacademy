@@ -1,0 +1,34 @@
+---
+title: "How does the voice-to-voice latency of a voice agent get measured?"
+description: "Voice-to-voice latency measures from user speech end to first audible agent response."
+section: ai-roadmap
+order: 1319
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-voice-agent-latency-budget, roadmap-time-to-first-audio]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Voice-to-voice latency measures from user speech end to first audible agent response. Server timestamps alone omit endpoint delay, network and client jitter buffer; aligned recording or synchronized events improve measurement.
+
+## Customer decision and evidence
+
+Inject known audio and detect first returned audible sample, then correlate with server spans. Separate first acknowledgement from first useful content, report p50/p95 and packet-loss slices. Repeated calls expose tail behavior.
+
+## Decision checkpoint
+
+Clock check — Validate source and sink clocks or use same recorded audio reference. Separate user speech end detected by system from annotated actual speech end, because inaccurate endpoint labels bias apparent latency.
+
+## Common questions and worked examples
+
+Clock starts at annotated actual user end, stops at first audible agent speech; system-detected end is diagnostic, not identical. Biggest latency stage varies by workload. Client/server timestamps require synchronization or same-clock recording/probes; clock offset biases subtraction.
+
+Two-channel recording useful even direct speech models separates caller and assistant audio and overlap. Test calls often cleaner, nearer, less concurrent and more controlled than real traffic. Compare real permitted samples, noise/device/region/volume slices.
+
+Align waveform and trace, distinguish first acknowledgement from useful response and total outcome; report p50/p95 plus cutoff/retry rates.
+
+## Applied example verification
+
+- On a synchronized recording, caller final speech at 2.35 s and assistant first audible speech at 3.10 s yields 750 ms. Use independent channel VAD plus manually validated boundaries, reject echo overlap and distinguish filler from substantive speech. Correlate monotonic spans; report p50/p95/p99 across many turns.

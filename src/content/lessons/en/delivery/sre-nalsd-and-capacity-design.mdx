@@ -1,0 +1,28 @@
+---
+title: "Non-abstract large system design and capacity reasoning"
+description: "Translate architecture into explicit demand, storage, bandwidth, redundancy and failure assumptions."
+section: delivery
+order: 59
+difficulty: advanced
+estimatedMinutes: 18
+related: [scalability-planning, data-intensive-systems, sre-load-control-and-overload-recovery]
+status: reviewed
+---
+
+## NALSD moves from abstraction to quantities
+
+Start with functional requirements, SLOs and demand, then sketch a simple design and quantify resource needs. Iterate from one process toward partitions, replicas and regional failure domains only as required. Capacity calculations expose assumptions and bottlenecks. Distinguish order-of-magnitude exploration from procurement sizing; real benchmark and headroom determine production capacity.
+
+## Worked service sizing
+
+A document API serves 2,000 requests/s peak with average 10 KiB request and 40 KiB response. Payload ingress is about 19.5 MiB/s and egress 78.1 MiB/s, before protocol overhead. If a single instance handles 250 requests/s at required p95, eight instances cover peak with zero headroom; if target utilization 70%, ceil(2000/(250×0.7))=12 instances. To tolerate losing one of three equally sized zones and still serve at 70%, remaining zones need 12 instances, so provision 18 (six per zone) under this simplified model.
+
+If 10 million records average 2 KiB, raw data is about 19.1 GiB; three replicas 57.2 GiB before indexing, metadata, compression and backups. Measure read/write skew, cache hit rate, replication bandwidth and rebuild time. Availability depends on common-mode failures and quorum, not replica count alone.
+
+## Judgment checkpoint
+
+A design that assumes perfectly balanced demand may fail on hot keys. Test realistic distributions, failover and degraded dependencies. State throughput, tail latency, resource budget, partition scheme, consistency requirements, recovery targets and unknowns. Revise architecture when quantitative reasoning exposes a constraint.
+
+## Source
+
+Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne (eds.), *The Site Reliability Workbook*, O’Reilly Media, 2018, Chapter 12.

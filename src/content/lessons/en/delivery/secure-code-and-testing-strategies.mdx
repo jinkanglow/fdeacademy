@@ -1,0 +1,40 @@
+---
+title: "Secure-by-default code and adversarial testing"
+description: "Write and test systems so safe behavior follows from frameworks, contracts and independent validation."
+section: delivery
+order: 71
+difficulty: advanced
+estimatedMinutes: 18
+related: [devops-automated-testing-and-ci, devops-continuous-security-and-supply-chain, secure-understandable-evolvable-systems]
+status: reviewed
+---
+
+## Design safe interfaces
+
+Frameworks can encode defaults such as parameterized database queries, context-aware output encoding, authenticated routing, structured input validation and scoped access. Teams benefit when secure behavior is the ordinary path, with explicit reviewed exceptions. Frameworks are dependencies and may create common-mode defects; evaluate their update policy, failure semantics, maturity and testing. Simplify code paths and minimize surprising side effects.
+
+Common vulnerability classes include injection, broken access control, memory safety errors, insecure handling of secrets and unsafe parsing. Bound untrusted input and resource use; validate semantics at trust boundaries, use appropriate libraries and avoid constructing executable commands from text. Check every operation's resource ownership rather than relying on UI restrictions.
+
+## Complementary testing strategies
+
+| Method | Mechanism | Boundary |
+|---|---|---|
+| Unit and property checks | Verify local invariants across known/generated inputs | Limited integration coverage |
+| Integration and contract | Verify interacting systems and real authorization | Fixture/environment representativeness |
+| Static analysis | Inspect source/bytecode for patterns | False positives/negatives; runtime context limited |
+| Dynamic analysis | Observe runtime behavior with test inputs | Paths covered depend on execution |
+| Fuzzing | Generate malformed/unexpected inputs to discover crashes or invariant violations | Coverage, harness and triage quality matter |
+
+A safe synthetic parser fuzz harness can use bounded random inputs and assert resource limits, valid rejection or well-formed output, and no cross-scope access. Run in isolated environment; reproducible seed and minimized failing case support remediation. A crash is evidence of failure, not automatically exploitable; investigate and fix.
+
+## Applied example
+
+An FDE implements ticket action with typed schema and server-side entitlement checks. Unit tests cover valid/invalid values; integration tests ensure another tenant's ticket cannot be accessed even if ID is known; generated input tests check malformed and oversized requests; dynamic tests observe errors and redacted logs. On regression, add failing fixture, fix mechanism and rerun affected paths.
+
+## Judgment checkpoint
+
+When scanning shows no findings, inspect threat model and coverage before release. Security assurance comes from distinct layers of evidence, not a single tool score. Test fail-closed behavior, safe defaults, permission changes and degraded dependencies as first-class cases.
+
+## Source
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapters 12–13.

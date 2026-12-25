@@ -1,0 +1,48 @@
+---
+title: "What is an AI Agent Loop?"
+description: "A loop observes current state, asks the model for a next decision, validates and executes, then updates state."
+section: ai-roadmap
+order: 609
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-constrained-decoding, roadmap-react-agent]
+status: reviewed
+---
+
+## Underlying mechanism
+
+A loop observes current state, asks the model for a next decision, validates and executes, then updates state. Define maximum steps, deadline, cost budget and success verifier. Without explicit limits, repeated failures can consume work.
+
+## Customer decision and evidence
+
+A search tool returns no result three times. Rather than loop indefinitely, change strategy within budget or abstain. Record observations, action IDs and stopping reason; test failure and restart paths.
+
+## Decision checkpoint
+
+Loop trace — Log goal, step count, observation, selected action, token/time cost and terminal code. Detect repeated identical state/actions and break when no measurable progress; test budget exhaustion.
+
+## Common questions and worked examples
+
+LLM sees previous loop steps only if host includes/retrieves observations or state. A generic loop need not follow ReAct textual reasoning; implementations can use structured tool roles. Minimal loop code may be small, production reliability requires permissions, persistence, timeout, budget and failure handling.
+
+Frequent step-limit hits signal missing capability, unclear goal, loop repeats or insufficient budget; diagnose rather than blindly raise. Tool output accumulation consumes context; select compact observations and durable exact state. Example loop search→inspect→retrieve missing page→verify→finish; test repeated no-result, malformed tool call and restart, preserve action IDs and result provenance.
+
+### Reproducible calculation and test
+
+A repeated state without progress triggers a terminal condition rather than unlimited calls.
+
+```python
+observations = ["no-result", "no-result", "no-result"]
+previous = None
+status = "budget-exhausted"
+for result in observations:
+    if result == previous:
+        status = "repeated-no-progress"
+        break
+    previous = result
+assert status == "repeated-no-progress"
+```
+
+## Applied example verification
+
+- Define states for goal, observations, pending call IDs and remaining budget. Search eligible products, compare, refine if missing constraints, and terminate on validated shortlist or bounded failure. Parallel independent lookups return out of order, so correlate results with IDs. Test loop cap, cancellation and repeated tool error.

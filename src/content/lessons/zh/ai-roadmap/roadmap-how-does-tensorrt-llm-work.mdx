@@ -1,0 +1,37 @@
+---
+title: "TensorRT-LLM 核优化与部署约束"
+description: "TensorRT-LLM 提供面向 NVIDIA 的优化推理，含支持的计算核、并行与服务配置。"
+section: ai-roadmap
+order: 1016
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-how-does-sglang-work]
+status: reviewed
+---
+
+## 底层机制
+
+TensorRT-LLM 提供面向 NVIDIA 的优化推理，含支持的计算核、并行与服务配置。编译引擎构建、精度及硬件支持影响部署性能，版本支持有差异。
+
+## 客户场景中的判断与验证
+
+在目标 GPU 用精确版本及量化测代表性模型。测构建耗时、引擎产物可复现、内存、P95 及吞吐。按相同质量及负载比较 vLLM 或托管服务。
+
+## 工程判断检查点
+
+工程选择：基准纳入构建产物、兼容矩阵及运营维护。若排队或网络主导，更快的计算核也未必改善端到端请求延迟。
+
+## 常见问题与进阶实例
+
+TensorRT-LLM 面向 NVIDIA 推理优化非通用训练框架。硬件编译运行时兼容定部署；编译引擎可特定 GPU 架构设置，不同于通用检查点不能假定可移。精确推测目标保分布，实际实现精度仍验证。
+
+支持服务层版本可能 OpenAI 兼容，需测等价。目标精确 GPU 精度上下文批构建测试，记录产物冷启动，比较质量 P95 有效吞吐与构建维护。
+
+
+## 实例推演与验证
+
+- 面目标GPU编译配置支持执行，融合运算减中间访存，用支持精度分页推测。相同负载比基线优化引擎，测数值一致构建时间内存TTFT吞吐。测不支持形状及回退。
+
+## 参考资料
+
+- [NVIDIA Technical Blog – Chunked prefill](https://developer.nvidia.com/blog/streamlining-ai-inference-performance-and-deployment-with-nvidia-tensorrt-llm-chunked-prefill/)

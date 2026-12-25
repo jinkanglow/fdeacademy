@@ -1,0 +1,32 @@
+---
+title: "What is jailbreaking in LLMs?"
+description: "Jailbreaking attempts to bypass restrictions on model output or behavior, often through adversarial prompt patterns."
+section: ai-roadmap
+order: 903
+difficulty: advanced
+estimatedMinutes: 12
+related: [ai-governance, evaluation-security-and-adaptation, roadmap-prompt-injection-in-llms, roadmap-ai-agent-security]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Jailbreaking attempts to bypass restrictions on model output or behavior, often through adversarial prompt patterns. System rules and post-training reduce some failures, but application safeguards must address consequences independently.
+
+## Customer decision and evidence
+
+Test authorized red-team categories including roleplay, indirect instructions and multi-turn context while measuring benign refusals. If unacceptable content could trigger real actions, isolate execution and enforce policy at the tool layer.
+
+## Decision checkpoint
+
+Release gate — Maintain a red-team evaluation suite and legitimate boundary cases. Report attack success plus benign refusal rate; ensure downstream application permissions hold regardless of model refusal behavior.
+
+## Common questions and worked examples
+
+Jailbreak techniques vary with model updates, context and safety tuning; old attacks may fail or work in altered variants, so verify authorized red-team tests continually. Complete prevention is not guaranteed. Keyword lists lack semantic/context awareness and can overblock benign content; combine policy-aware screening, robust refusal and independent execution controls.
+
+Agents add real consequences if generated behavior can call tools, so constrain authority. For red-team cases test policy-violating goals and legitimate edge requests, classify refusal/unsafe output and actual downstream effect separately. Do not execute harmful test actions against real systems; use isolated fixtures.
+
+## Applied example verification
+
+- Evaluate policy enforcement with approved harmless surrogate forbidden content across direct requests, role-play, transformations, language and multi-turn sequences. Measure attack success and benign refusal rates across versions. Layer input/output checks, constrained capabilities and independent tool authorization; test combined failure modes and monitor drift.

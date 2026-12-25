@@ -9,30 +9,92 @@ related: [fde-knowledge-domains, learning-paths]
 status: reviewed
 ---
 
-前线部署工程师（Forward Deployed Engineer，简称 FDE）工作在业务场景与软件工程的交汇处。这一角色最早由 Palantir Technologies 创立，工程师被直接部署到客户现场，深入理解运营问题并就地构建解决方案。如今，FDE 模式已在企业软件行业广泛传播，越来越多的组织认识到：许多高价值问题离开深度的业务沉浸是无法解决的。
+前线部署工程师（FDE）在客户交付约束下工作，将工程能力与真实流程调研结合。可行方案进入生产且客户能够接管流程时，岗位价值才得以兑现。尽早与产品团队确定责任边界。
 
-## 六大知识领域
+## 能力地图
 
-FDE 知识体系涵盖六个相互关联的领域，每个领域贡献一种独特能力：
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="peg-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7a90"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="peg-board" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a4035"/><stop offset="100%" stop-color="#2a2018"/></linearGradient>
+  </defs>
+  {/* 工作台 */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="10" rx="280" ry="30" fill="#080c12" opacity="0.4"/>
+    <path d="M-260,0 L0,-65 L260,0 L0,65 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
+    <path d="M-260,0 L-260,10 L0,75 L0,65 Z" fill="#2a1a0a" stroke="#1a0a00" stroke-width="0.5"/>
+    <path d="M260,0 L260,10 L0,75 L0,65 Z" fill="#1a0a00" stroke="#1a0a00" stroke-width="0.5"/>
+  </g>
+  {/* 挂板 */}
+  <g transform="translate(360,210)">
+    <path d="M-220,-140 L0,-210 L220,-140 L0,-70 Z" fill="#3a3028" stroke="#2a2018" stroke-width="0.5"/>
+    <path d="M-220,-140 L-220,80 L0,150 L0,-70 Z" fill="#2a2018" stroke="#1a1008" stroke-width="0.5"/>
+    <path d="M220,-140 L220,80 L0,150 L0,-70 Z" fill="#1a1008" stroke="#1a1008" stroke-width="0.5"/>
+    <path d="M-220,-140 L0,-210 L220,-140 L0,-70 Z" fill="#4a4035" stroke="#2a2018" stroke-width="0.5"/>
+  </g>
+  {/* 挂钩1: 架构 */}
+  <g transform="translate(180,120)">
+    <line x1="0" y1="0" x2="0" y2="-15" stroke="#6a7a90" stroke-width="2"/>
+    <rect x="-8" y="-15" width="16" height="45" rx="2" fill="url(#peg-steel)" stroke="#2a3040" stroke-width="0.4"/>
+    <path d="M-8,30 L-12,42 L-4,42 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <path d="M8,30 L12,42 L4,42 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">架构</text>
+  </g>
+  {/* 挂钩2: 数据 */}
+  <g transform="translate(270,100)">
+    <line x1="0" y1="0" x2="0" y2="-15" stroke="#6a7a90" stroke-width="2"/>
+    <path d="M-14,-5 L14,-5 L4,25 L-4,25 Z" fill="url(#peg-steel)" stroke="#2a3040" stroke-width="0.4"/>
+    <rect x="-2" y="25" width="4" height="15" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="56" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">数据</text>
+  </g>
+  {/* 挂钩3: AI */}
+  <g transform="translate(360,88)">
+    <line x1="0" y1="0" x2="0" y2="-15" stroke="#6a7a90" stroke-width="2"/>
+    <circle cx="0" cy="12" r="14" fill="url(#peg-steel)" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="0" cy="12" r="8" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+    <circle cx="0" cy="12" r="3" fill="#4a5a6e"/>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffe87a">AI</text>
+  </g>
+  {/* 挂钩4: 交付 */}
+  <g transform="translate(450,100)">
+    <line x1="0" y1="0" x2="0" y2="-15" stroke="#6a7a90" stroke-width="2"/>
+    <rect x="-2" y="-5" width="4" height="40" rx="1" fill="#6a5040" stroke="#4a3028" stroke-width="0.3"/>
+    <rect x="-10" y="-10" width="20" height="10" rx="2" fill="url(#peg-steel)" stroke="#2a3040" stroke-width="0.4"/>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a">交付</text>
+  </g>
+  {/* 挂钩5: 业务 */}
+  <g transform="translate(540,120)">
+    <line x1="0" y1="0" x2="0" y2="-15" stroke="#6a7a90" stroke-width="2"/>
+    <rect x="-1" y="-5" width="2" height="35" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="-20" y1="0" x2="20" y2="0" stroke="#6a7a90" stroke-width="1.5"/>
+    <path d="M-25,2 L-15,2 L-18,14 L-22,14 Z" fill="url(#peg-steel)" stroke="#2a3040" stroke-width="0.3"/>
+    <path d="M15,2 L25,2 L22,14 L18,14 Z" fill="url(#peg-steel)" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="46" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b6b">业务</text>
+  </g>
+  {/* 挂钩6: 沟通 */}
+  <g transform="translate(360,195)">
+    <line x1="0" y1="0" x2="0" y2="-15" stroke="#6a7a90" stroke-width="2"/>
+    <path d="M-4,0 L-4,10 L-16,20 L16,20 L4,10 L4,0 Z" fill="url(#peg-steel)" stroke="#2a3040" stroke-width="0.4"/>
+    <ellipse cx="0" cy="0" rx="5" ry="6" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="36" text-anchor="middle" font-family="monospace" font-size="7" fill="#c0a0ff">沟通</text>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">FDE 能力挂板</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">六大领域，一个工作台——按项目需要取用工具</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">架构 · 数据 · AI · 交付 · 业务 · 沟通</text>
+</svg>
+<figcaption>FDE 能力挂板：六大领域如专用工具挂在工作坊挂板上——扳手代表架构、漏斗代表数据、齿轮代表 AI、锤子代表交付、天平代表业务、扩音器代表沟通。每个项目从挂板上选取合适的工具。</figcaption>
+</figure>
 
-1. **业务洞察力** — 理解客户的行业环境，发现真实需求，建模业务流程，量化价值。这是整个体系的基础：没有敏锐的业务洞察，技术工作很可能在解决错误的问题。
-
-2. **技术工程力** — 数据工程、系统集成与平台工具。FDE 必须熟悉存储、传输和转换数据的系统，因为企业级方案几乎总是涉及对接现有基础设施。
-
-3. **解决方案力** — 端到端方案设计、技术选型与架构评估。FDE 设计的方案不仅要技术上站得住脚，更要在客户的约束条件内切实可行。
-
-4. **AI 增强力** — 通过应用设计、模型工程和 AI 治理，将人工智能应用到企业工作流中。随着 AI 在企业软件中日益核心化，FDE 必须懂得如何负责任地集成模型。
-
-5. **交付与变革力** — 项目交付、变革管理和持续优化。构建软件只是工作的一半；另一半是确保软件被采纳并持续创造价值。
-
-6. **沟通与领导力** — 干系人沟通、团队协作与知识管理。FDE 需要跨越组织边界开展工作，必须能够与高管、领域专家和工程师有效沟通。
+FDE 工作会用到业务理解、系统工程、架构、AI、交付和沟通能力。不同客户、产品和项目对这些能力的要求各不相同。[知识领域图](/zh/learn/introduction/fde-knowledge-domains)说明本课程如何组织这些主题。
 
 ## 日常工作内容
 
 FDE 的日常工作在理解与构建之间切换。在一个典型项目中，你可能需要：
 
-- **观察**人们实际的工作方式——不是他们在会议上描述的流程，而是当一批货延迟到达或模型标记出异常时，他们真正做的事情。
-- **澄清**哪些结果真正重要，通过提问揭示隐藏的假设和相互矛盾的优先级。
+- **观察**人们实际的工作方式——不是他们在会议上描述的流程，而是当一批货延迟到达或模型标记出异常时，他们做的事情。
+- **澄清**哪些结果重要，通过提问揭示隐藏的假设和相互矛盾的优先级。
 - **检视**现有系统，了解数据流向、集成节点和技术债务。
 - **快速原型**验证方案，往往在几天之内完成，以测试某个技术路径是否能解决真实问题。
 - **集成**方案到现有基础设施中，处理遗留系统和组织流程带来的复杂现实。
@@ -40,11 +102,71 @@ FDE 的日常工作在理解与构建之间切换。在一个典型项目中，�
 
 ## 为什么需要这个角色
 
-企业问题是复杂的自适应系统。需求文档只能捕捉到重要信息的一小部分。许多关键细节——占据分析师 60% 时间的异常处理、维持流程运转的电子表格变通方案、决定实际决策方式的隐性知识——只有当工程师身处运营环境中时才会浮现。
+企业工作受异常情况、系统边界和本地知识影响，这些信息未必会出现在需求文档中。电子表格变通方案或未记录的升级处理，可能揭示流程的实际运作方式。观察真实案例有助于工程师发现这些细节，并验证方案是否适合实际工作。
 
 FDE 模式解决了企业软件领域一个持续存在的鸿沟：理解问题的人和能够构建方案的人之间的距离。通过压缩这一距离，FDE 降低了沟通成本，加速了反馈循环，构建出的方案能够适配真实工作流，而非理想化的流程图。
 
 ## 需要把握的边界
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="brg-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a6a6a"/><stop offset="100%" stop-color="#3a3a3a"/></linearGradient>
+    <linearGradient id="brg-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a3a5a" stop-opacity="0.6"/><stop offset="100%" stop-color="#0a1a2a" stop-opacity="0.8"/></linearGradient>
+  </defs>
+  <path d="M0,350 L720,350 L720,480 L0,480 Z" fill="url(#brg-water)"/>
+  <path d="M0,340 Q180,370 360,345 Q540,320 720,350 L720,350 L0,350 Z" fill="#1a3a5a" opacity="0.4"/>
+  <g transform="translate(100,250)">
+    <path d="M-80,-20 L0,-60 L40,-40 L40,100 L-80,100 Z" fill="#3a3a3a" stroke="#2a2a2a" stroke-width="0.5"/>
+    <path d="M-80,-20 L0,-60 L0,60 L-80,100 Z" fill="#4a4a4a" stroke="#2a2a2a" stroke-width="0.5"/>
+    <rect x="-70" y="-10" width="50" height="20" rx="2" fill="#2a3040" stroke="#1e2430" stroke-width="0.3"/>
+    <text x="-45" y="5" font-family="monospace" font-size="8" fill="#4a9eff" text-anchor="middle">产品</text>
+    <path d="M-55,-50 L-25,-65 L-5,-55 L-5,-20 L-55,-20 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M-25,-65 L-5,-55 L-5,-20 L-25,-30 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.4"/>
+    <rect x="-48" y="-42" width="6" height="8" fill="#ffe87a" opacity="0.3"/>
+    <rect x="-38" y="-42" width="6" height="8" fill="#ffe87a" opacity="0.2"/>
+  </g>
+  <g transform="translate(620,250)">
+    <path d="M-40,-40 L0,-60 L80,-20 L80,100 L-40,100 Z" fill="#3a3a3a" stroke="#2a2a2a" stroke-width="0.5"/>
+    <path d="M0,-60 L80,-20 L80,100 L0,60 Z" fill="#4a4a4a" stroke="#2a2a2a" stroke-width="0.5"/>
+    <rect x="10" y="-10" width="50" height="20" rx="2" fill="#2a3040" stroke="#1e2430" stroke-width="0.3"/>
+    <text x="35" y="5" font-family="monospace" font-size="8" fill="#4aff8b" text-anchor="middle">客户</text>
+    <path d="M15,-55 L45,-68 L65,-58 L65,-20 L15,-20 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M45,-68 L65,-58 L65,-20 L45,-30 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.4"/>
+    <rect x="55" y="-55" width="4" height="30" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.3"/>
+  </g>
+  <g transform="translate(360,260)">
+    <path d="M-220,0 Q-110,-120 0,-130 Q110,-120 220,0" fill="none" stroke="#6a6a6a" stroke-width="8"/>
+    <path d="M-220,0 Q-110,-120 0,-130 Q110,-120 220,0" fill="none" stroke="#4a4a4a" stroke-width="6"/>
+    <path d="M-230,-5 L-220,0 L220,0 L230,-5 L230,5 L-230,5 Z" fill="#5a5a5a" stroke="#3a3a3a" stroke-width="0.5"/>
+    {[-180,-120,-60,0,60,120,180].map((x, i) => (
+      <g key={`r${i}`}>
+        <rect x={x - 1.5} y="-18" width="3" height="18" fill="#4a4a4a" stroke="#3a3a3a" stroke-width="0.3"/>
+        <circle cx={x} cy="-20" r="2" fill="#5a5a5a"/>
+      </g>
+    ))}
+    <line x1="-185" y1="-18" x2="185" y2="-18" stroke="#5a5a5a" stroke-width="1.5"/>
+    <line x1="-200" y1="-2" x2="200" y2="-2" stroke="#6a7a90" stroke-width="1" stroke-dasharray="8,4"/>
+    <line x1="-200" y1="2" x2="200" y2="2" stroke="#6a7a90" stroke-width="1" stroke-dasharray="8,4"/>
+    <g transform="translate(40,-5)">
+      <path d="M-10,-8 L0,-13 L10,-8 L0,-3 Z" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+      <path d="M-10,-8 L-10,0 L0,5 L0,-3 Z" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+      <path d="M10,-8 L10,0 L0,5 L0,-3 Z" fill="#806020" stroke="#604010" stroke-width="0.4"/>
+    </g>
+    <g transform="translate(-20,-12)">
+      <circle cx="0" cy="-18" r="5" fill="#4a9eff" opacity="0.8"/>
+      <rect x="-4" y="-13" width="8" height="12" rx="2" fill="#3d6a9e" stroke="#2a4a6e" stroke-width="0.3"/>
+      <text x="0" y="-28" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">FDE</text>
+    </g>
+  </g>
+  <text x="360" y="155" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">交付边界</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">产品与客户之间的桥梁</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">FDE 跨越鸿沟——交付物沿导轨过桥</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">理解 · 构建 · 交付 · 移交</text>
+</svg>
+<figcaption>FDE 是产品与客户之间的桥梁：石拱桥横跨两座悬崖之间的鸿沟。FDE 站在桥上，引导交付物（轨道上的货箱）从产品侧到达客户的真实运营环境。</figcaption>
+</figure>
 
 FDE 的工作既包括理解也包括实现，但并非不设边界。一个高效的 FDE：
 
@@ -53,4 +175,4 @@ FDE 的工作既包括理解也包括实现，但并非不设边界。一个高�
 - 从一开始就考虑可靠性、安全性和长期维护
 - 知道何时说"这需要另一个团队"或"这个问题并非表面看到的那样"
 
-本课程中概述的知识体系提供了一条结构化的能力成长路径，涵盖六大领域中的 75 个具体知识点，并按不同经验水平组织为多条学习路径。
+本课程将相关能力组织成课程和学习路径。[知识领域图](/zh/learn/introduction/fde-knowledge-domains)说明网站的内容覆盖范围，是导航工具，不是普遍适用的岗位标准。

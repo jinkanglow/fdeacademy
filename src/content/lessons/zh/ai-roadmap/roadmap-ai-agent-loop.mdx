@@ -1,0 +1,48 @@
+---
+title: "智能体循环与停止条件"
+description: "循环观察状态、请求模型决策、校验执行并更新状态。"
+section: ai-roadmap
+order: 609
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-constrained-decoding, roadmap-react-agent]
+status: reviewed
+---
+
+## 底层机制
+
+循环观察状态、请求模型决策、校验执行并更新状态。定义最大步骤、期限、成本预算及成功验证器。无限制时重复失败可持续耗费资源。
+
+## 客户场景中的判断与验证
+
+搜索工具三次无结果时在预算内换策略或拒答，避免无限循环。记录观察、行动 ID 和停止原因，测试失败及重启路径。
+
+## 工程判断检查点
+
+循环追踪：记录目标、步数、观察、行动、词元时间成本及终止码。检测重复相同状态行动，无可测进展即退出；测试预算耗尽。
+
+## 常见问题与进阶实例
+
+LLM 仅在宿主包含检索观察状态时见之前步骤。通用循环不需 ReAct 文字，可结构工具角色。最小代码少，生产需权限持久化超时预算故障。
+
+常触步限提示缺能力目标模糊重复或预算不足，诊断而非盲增。工具输出累积耗上下文，选择紧凑观察与持久精确状态。例搜→查→缺页检索→验→终止；测重复无结果、畸形工具及重启，保行动 ID 来源。
+
+### 可复现实验与校验
+
+重复无进展状态触发终止而非无限调用。
+
+```python
+observations = ["no-result", "no-result", "no-result"]
+previous = None
+status = "budget-exhausted"
+for result in observations:
+    if result == previous:
+        status = "repeated-no-progress"
+        break
+    previous = result
+assert status == "repeated-no-progress"
+```
+
+## 实例推演与验证
+
+- 状态含目标、观察、待调用ID及剩余预算。搜合格商品、比较、缺约束再细化，验证清单或限界失败终止。独立并行查乱序返回按ID关联。测循环上限取消及重复工具错误。

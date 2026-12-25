@@ -1,0 +1,32 @@
+---
+title: "How does a voice agent handle accents and noisy environments?"
+description: "Noise reduction, echo cancellation, VAD, codec quality and ASR training coverage affect recognition of noisy or accented speech."
+section: ai-roadmap
+order: 1335
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-keyword-boosting-in-asr, roadmap-language-switching-in-voice-agents]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Noise reduction, echo cancellation, VAD, codec quality and ASR training coverage affect recognition of noisy or accented speech. Performance can vary by environment and speaker, and aggressive filtering may remove quiet speech.
+
+## Customer decision and evidence
+
+Collect authorized samples by acoustic environment and speech pattern, evaluate WER and critical-field exact match, and use confirmation or alternate input for poor confidence. Avoid inferring personal identity or nationality from accent.
+
+## Decision checkpoint
+
+Fairness/quality gate — Report WER and important field accuracy by acoustic environment and speaker variation, not only aggregate. Test noise suppression on quiet speech, and verify accessible fallback channels.
+
+## Common questions and worked examples
+
+Aggressive suppression can remove quiet speech or alter phonetic cues, worsening ASR. Echo cancellation reduces agent output leaking into microphone and false turns. Training augmentation adds representative noise, reverberation or speed variation to improve robustness, not universal; validate realistic distribution.
+
+Keypad/text may be preferable for critical digits in noise under secure approved input path. Example indoor clean vs street noise vs speakerphone, compare raw/processed audio WER, exact field accuracy and false interruptions by speaker group; monitor worst slices and avoid inferring identity from accent.
+
+## Applied example verification
+
+- Create consented and synthetic recordings stratified by accent, microphone, SNR and speech rate. Compare ASR model/locale and noise suppression on WER, critical entity exact match and task success. Use context to propose correction but confirm high-impact ambiguous values; measure subgroup disparity and avoid rewriting valid accents.

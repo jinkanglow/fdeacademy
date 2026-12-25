@@ -6,10 +6,20 @@ order: 3
 difficulty: intermediate
 estimatedMinutes: 14
 related: [data-engineering-fundamentals, system-integration-patterns, observability-monitoring]
-status: reviewed
+status: demonstration
 ---
 
-平台工具链是让 FDE 能够快速行动而不引发故障的基础。正确的工具配置意味着你可以在数小时内完成原型、自信地部署，并在客户发现问题之前诊断和修复。
+平台工具的价值在于缩短从已验证变更到可恢复发布的路径。部署客户负载前，评估身份、数据血缘、版本控制、测试及部署边界如何协同。
+
+## DevOps交付与可靠性学习路径
+
+- [可复现环境与部署管线基础](/zh/learn/delivery/devops-reproducible-environments)
+- [自动化测试与持续集成](/zh/learn/delivery/devops-automated-testing-and-ci)
+- [低风险部署与发布模式](/zh/learn/delivery/devops-low-risk-release-patterns)
+- [支持独立发布的演进式架构](/zh/learn/delivery/devops-evolutionary-architecture)
+- [生产遥测与可行动可观测性](/zh/learn/delivery/devops-telemetry-and-observability)
+- [遥测分析、SLO与可靠性判断](/zh/learn/delivery/devops-telemetry-analysis-and-reliability)
+- [运行就绪与共同值班责任](/zh/learn/delivery/devops-operational-readiness-and-oncall)
 
 ## 开发环境
 
@@ -69,6 +79,43 @@ FDE 经常需要比传统企业时间线更快地部署方案：
 **身份和访问管理**（Okta、Azure AD、Auth0）控制谁可以访问什么。企业方案几乎总是需要与客户的身份提供者集成。将 IAM 作为一等设计关注点，而非事后补丁。
 
 **密钥管理**（Vault、AWS Secrets Manager）安全存储凭证和 API 密钥。永远不要在代码、配置文件或容器镜像中嵌入密钥。
+
+## 追踪四类企业集成边界
+
+将 AI 工作流连接到企业系统前，应先梳理四类边界。API 调用成功本身，并不能说明数据、身份、策略和审计证据足以支撑安全运营。
+
+| 边界 | 上线前需要回答的问题 |
+|---|---|
+| 数据 | 哪个系统是事实来源？需要何种新鲜度和血缘信息？哪些字段可以进入模型、可以在哪里处理？更正或删除如何传播？ |
+| 身份 | 每次读写由哪个用户、服务或 agent 主体发起？权限如何限定、复核，并在用户或部署变更时撤销？ |
+| 治理 | 哪个模型、Prompt、工具、策略和评测版本已获批准？谁能更改它们？升级版本需要哪些证据？ |
+| 审计 | 运维人员能否把用户请求与数据读取、工具调用、人工审批和最终副作用关联起来？谁能查看记录？适用什么保留期限？ |
+
+在可行时优先使用客户的系统记录来源和身份提供方。如果需要临时访问例外，应限定时间和最小权限，指定负责人，记录目的和恢复路径，并设定日期，以便将其纳入标准流程或移除。不能借试点建立一条没有负责人的永久控制绕行路径。
+
+## 平台掌握从追踪一条纵向链路开始
+
+理解客户平台时，沿着一个真实运营案例从源数据追踪到用户操作。记录每项转换由什么资源负责、血缘和权限如何传递、哪个应用消费结果，以及由谁发布变更。这样才能看清平台在客户环境中的真实系统边界；单纯列功能清单做不到这一点。
+
+对于 Foundry，可以用这条主线理解工作流：**数据接入与管道 → Ontology 语义层 → 运营应用与操作 → 监控中的工作流**。Ontology 将源数据映射为业务对象、关联、属性和操作。Workshop 可以用这些语义元素构建交互式流程，而不仅是只读仪表盘。FDE 应与领域负责人共同核对对象含义和操作效果，再验证用户对对象与操作的访问是否符合预期策略。Ontology 不是简单改名的数据库结构：它是面向业务的接口，语义和权限都会影响下游应用。
+
+可以使用分支测试管道、Ontology 资源和受支持应用之间的协同变更，而不把实验直接写入线上主分支。随后通过提案运行检查，并按配置的审批策略审查后再合并。不同资源和应用对分支的支持并不相同，因此不能假设所有资源都被隔离，或都会一起部署；应核实具体集成与合并行为。
+
+对于 AIP Logic 工作流，应追踪有类型的输入、处理块或工具、输出，以及任何拟议的 Ontology 编辑。使用有代表性和对抗性的案例测试函数，检查运行日志，并区分“生成了一项拟议编辑”和“经授权的操作实际应用了编辑”。执行范围、函数所有者的权限、已启用功能和部署控制都会影响实际行为。若操作后果重大或政策要求审批，应保留人工确认环节；不能假设模型响应本身会执行权限控制。
+
+
+权限检查要区分 Ontology 资源与数据实例。对象类型、链接类型和动作类型上的权限控制 schema 资源；对象和链接实例的访问则取决于数据访问权以及已配置的对象/属性策略。执行动作还可能要求调用者拥有动作类型及其编辑的 Ontology 类型的权限。应使用有权和无权的代表性身份测试真实读写路径，不能从 Workshop 按钮可见与否推断运行时安全性。隐藏按钮只是界面控制，本身不足以构成授权。参考[对象权限](https://www.palantir.com/docs/foundry/object-permissioning/overview)与[动作权限检查](https://www.palantir.com/docs/foundry/object-edits/permission-checks)。
+
+对 AIP Logic，应记录执行模式。用户范围执行使用调用用户的权限；项目范围执行使用函数所在项目的权限，并改变谁可以查看执行日志。读取时控制会过滤提供给模型的数据，但不会自动保护后续生成的输出或拟议编辑；应配置适当的标记/分类，并单独测试写入授权。审查日志内容和保留策略，因为提示和输出可能包含敏感信息。参考[AIP Logic 执行模式](https://www.palantir.com/docs/foundry/logic/execution-mode-settings)、[AIP Logic 安全概览](https://www.palantir.com/docs/foundry/logic/overview)和[AIP 可观测性](https://www.palantir.com/docs/foundry/aip-observability/overview)。
+这些平台机制会演进，而且不同客户环境中的配置可能不同。编写实现指导前，应核对最新产品行为和客户启用的能力。参考[Ontology 概览](https://www.palantir.com/docs/foundry/ontologies)、[Workshop 应用概览](https://www.palantir.com/docs/foundry/app-building/overview/)、[Global Branching 概览](https://www.palantir.com/docs/foundry/global-branching/overview)和[AIP Logic 概览](https://www.palantir.com/docs/foundry/logic/overview)。
+
+## 围绕受治理的对象与操作构建 Workshop 工作流
+
+先明确用户需要的业务对象和操作，再设计仪表板布局。确认 Ontology 属性与链接暴露了正确源数据，且每项操作都有明确前置条件、副作用和负责人。在 Workshop 中建模用户经过的状态：展示哪些证据、允许编辑什么、何时需要审批，以及异常如何退回更正。
+
+如果 AIP Logic 提供模型生成的建议，应为输入和输出定义类型，并在建议进入操作前校验。后果重大的写入前必须设置人工审批或策略检查。使用应允许和应拒绝的角色分别测试同一工作流。依赖分支或部署语义前，应先在客户的 Foundry 环境中确认资源支持和审批行为。
+
+**构建顺序：** 数据源与血缘 → Ontology 语义 → Workshop 状态与视图 → 已校验操作 → 授权与审计测试 → 用户走查。这样能暴露一种常见的隐性故障：界面看起来正确，实际操作却使用了错误身份，或以无法审计和恢复的方式修改记录。
 
 ## 自建还是外购
 

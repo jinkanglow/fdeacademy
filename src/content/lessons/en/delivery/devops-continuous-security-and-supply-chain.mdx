@@ -1,0 +1,66 @@
+---
+title: "Continuous security and software supply chain integrity"
+description: "Integrate security controls into source, build, deployment and production evidence across the delivery lifecycle."
+section: delivery
+order: 48
+difficulty: intermediate
+estimatedMinutes: 18
+related: [enterprise-security, devops-reproducible-environments, devops-peer-review-and-change-control]
+status: reviewed
+---
+
+## Security is a continuous engineering property
+
+Threats enter through code, dependencies, build infrastructure, configuration, runtime identity, data handling and external integrations. Design threat boundaries with security specialists early, define security acceptance and test at each relevant pipeline stage. Shift-left checks find defects earlier; production telemetry and response remain necessary because environment and attacker behavior change.
+
+| Boundary | Controls and evidence |
+|---|---|
+| Source | Reviewed changes, branch access, secret scanning, threat model |
+| Dependencies | Lock versions, inventory/SBOM, provenance and vulnerability assessment |
+| Build | Isolated runner, scoped short-lived credentials, artifact digest and attestations |
+| Application | Static/dynamic tests, authorization checks, adversarial fixtures |
+| Infrastructure | Reviewed IaC, configuration policy, network and identity boundaries |
+| Deployment | Verified artifact, authorized promotion, separation of duties where required |
+| Production | Security events, access audit, detection/response and periodic review |
+
+Scan findings need severity, exploitability, exposure and remediation ownership. A scanner passing cannot establish absence of vulnerabilities. Provenance identifies where artifact came from; a signature does not alone establish that its contents are safe. Verify dependency licenses and customer data permissions.
+
+## Worked scenario
+
+A CI runner builds an external pull request with production credentials. Untrusted build commands could access protected resources. Run untrusted jobs in isolated environments without privileged secrets; review and integrate through controlled branch, build trusted artifact with scoped identity, verify provenance and promote only with policy. Rotate/revoke exposed credentials through authorized response, investigate access logs and test that untrusted job cannot reach sensitive endpoints.
+
+For AI systems include model/dataset/configuration provenance, prompt/tool injection tests, authorized retrieval and model access, redacted logs and output validation. A model/prompt/index update is a versioned security-relevant change. Define release gates based on exposure and risk, and monitor unsafe behavior in production.
+
+## Judgment checkpoint
+
+When a vulnerability is found, evaluate actual exploit path and impact, prioritize mitigation/remediation, verify patch and monitor residual risk. Avoid automatic severity-only decisions and never bypass required controls to achieve deployment frequency. Record approved exceptions with owner, expiration and compensating measures.
+
+## Case analysis and visual interpretation
+
+- **Chapter 22 · 01** — Twitter static analysis example illustrates shifting feedback to developer workflow; integrate security reviewers in design/demo and postmortem, shared safe libraries and pipeline checks. Scanner trend figure measures findings under its detection scope, not actual total vulnerability. Prioritize exploitable findings and independent validation; test authorization and runtime behavior.
+
+- **Chapter 22 · 02** — Supply-chain figures relate dependency update/remediation time and behavioral clusters. Inventory dependencies, versions, provenance and reachability; compare maintenance cadence, known vulnerability exposure and upgrade burden. A fast update alone does not prove secure code; verify supported artifact, regression and policy. Maintain explicit exceptions and expiry.
+
+- **Chapter 22 · 03** — 18F compliance automation case illustrates generating control evidence from repeatable delivery actions. Design versioned environment policies and evaluate actual state; trace requirement to enforced check, result and authorized exception. Automated evidence reduces manual collection, but assurance owner must accept control interpretation and independently review sensitive changes.
+
+- **Chapter 22 · 04** — Etsy security telemetry and Fannie Mae shift-left cases illustrate detection closer to source and feedback to owners. Instrument authenticated actor, resource, authorization outcome and safe event metadata, detect abnormal behavior without leaking secrets; test alerts and response. Combine preventive pipeline checks with runtime signals and monitor exposure and remediation, not only scan totals.
+
+- **Figure 22.1** — Pipeline dashboard shows security stages and their timing/results. Test that failing mandatory controls block promotion and identify actionable findings.
+
+- **Figure 22.2** — A declining static-analysis warning count may reflect fixes, changed rules or scope. Confirm rule/version stability, severity and validated remediation.
+
+- **Figure 22.3** — Cumulative update/remediation curves show distributions and lags, not individual project guarantees; use dependency-specific risk and supported release evidence.
+
+- **Figure 22.4** — A popularity-versus-release-frequency scatter has clusters and exceptions. Assess maintenance and security evidence; popularity alone does not establish safety.
+
+- **Figure 22.5** — Potential injection telemetry is a detection signal; confirm actual request/authorization outcome, avoid logging sensitive payloads and measure detection/response.
+
+## Distinct case transfer decisions
+
+- Etsy: correlate abnormal process termination, application/database errors and suspicious-input indicators with actual authorization outcomes. Heuristic patterns produce false positives and must not become sole injection defenses. Validate parameterized access, telemetry redaction and exact incident response on synthetic fixtures.
+
+- Fannie Mae: transform handoff-generated security defect lists into early developer-accessible feedback and supported default paths. Train on interpreting results, run mandatory checks in versioned CI, route unresolved findings to specialists, and compare corrected exposure, wait, failure and support load.
+
+## Source
+
+Gene Kim, Jez Humble, Patrick Debois, John Willis, and Nicole Forsgren, *The DevOps Handbook*, 2nd ed., IT Revolution Press, 2021, Chapter 22.

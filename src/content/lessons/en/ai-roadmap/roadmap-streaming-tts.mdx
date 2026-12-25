@@ -1,0 +1,32 @@
+---
+title: "How does a TTS model start speaking before the full sentence arrives?"
+description: "Streaming TTS produces audio incrementally from partial text or a full phrase depending on model interface."
+section: ai-roadmap
+order: 1322
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-sentence-chunking-for-tts, roadmap-speculative-generation-in-voice-agents]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Streaming TTS produces audio incrementally from partial text or a full phrase depending on model interface. Linguistic lookahead can improve pronunciation and prosody but adds buffering. Server return time differs from audible playout.
+
+## Customer decision and evidence
+
+Test first audio for long sentences at different chunk lengths and network conditions. Include names, numbers and punctuation. Flush or cancel on turn change; verify stale chunks cannot play. Measure total speech intelligibility alongside speed.
+
+## Decision checkpoint
+
+Capacity check — Measure TTS first PCM, real-time factor (generation duration/audio duration), queued audio and playout jitter. A generator slower than real time may underrun even after a fast first chunk.
+
+## Common questions and worked examples
+
+TTS first audio metric measures time from submitted text to first waveform chunk or audible playback depending on definition. Prosody requires context for rhythm/intonation; speech tokens are learned discrete acoustic/semantic representations in some models, not all synthesis. Lookahead word count depends architecture and language, no fixed number.
+
+CosyVoice 2 research unifies streaming/nonstreaming generation with text/speech token interleaving and special fill/turn tokens controlling reading/generation; verify original paper rather than assume every TTS. Example model generates audio .4s for 1s speech (RTF .4), but first chunk .2s plus jitter buffer determines onset. Test chunk sizing, mispronunciation and buffer underrun/cancel.
+
+## Applied example verification
+
+- With a text producer at 15 tokens/s and synthesized speech consumed at variable speed, use bounded text/audio buffers and minimum semantic lookahead. Chunking reduces startup but can harm prosody. Test underruns, long queues, backpressure and punctuation/number pronunciation; record first audio and stop latency.

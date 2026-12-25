@@ -1,0 +1,34 @@
+---
+title: "LLM vs AI Agent: What is the Difference?"
+description: "An LLM predicts tokens."
+section: ai-roadmap
+order: 603
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-agentic-ai-vs-generative-ai, roadmap-ai-agent-vs-chatbot]
+status: reviewed
+---
+
+## Underlying mechanism
+
+An LLM predicts tokens. An agent wraps inference in stateful control, observation and tool execution. External knowledge, memory and execution are supplied by the application, not intrinsic guarantees of the model.
+
+## Customer decision and evidence
+
+A model can describe a database query; an agent can submit it only through an authorized connection. Limit tools, validate arguments and inspect database results. Use simple functions for predictable tasks before introducing loops.
+
+## Decision checkpoint
+
+Trace test — Force the model to return a nonexistent tool name or forbidden operation. Runtime should reject and produce a bounded recovery or escalation, never assume natural language output is execution.
+
+## Common questions and worked examples
+
+An agent need not use different weights; it combines model decisions with tools, state and control. Tool execution happens in host/runtime or integrated service, not token generation itself. Additional reasoning/tool calls may be slower/costlier, but deterministic substeps and caching can help.
+
+A fixed workflow defines transitions, an agent dynamically selects among allowed transitions; systems may mix both. For account balance, model output alone is unsupported; authorize read, validate account ID and fetch result. For money movement, bind consent, validate limits and reconcile exactly once.
+
+Compare cost per verified task and unauthorized-action tests; restrictive permissions are independent of model quality.
+
+## Applied example verification
+
+- A sales digest can use a deterministic scheduled query, summarization and approved delivery workflow. Add a bounded agent only when unexpected data needs adaptive investigation. Evaluate truthful aggregation, permissions and delivery receipts; an LLM completion alone lacks external execution state.

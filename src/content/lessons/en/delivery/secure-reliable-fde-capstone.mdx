@@ -1,0 +1,36 @@
+---
+title: "FDE capstone: secure and reliable AI service"
+description: "Integrate user-centered SLOs, security boundaries, deployment evidence and crisis recovery into an enterprise design."
+section: delivery
+order: 76
+difficulty: advanced
+estimatedMinutes: 18
+related: [sre-slo-engineering, secure-reliable-design-and-threat-models, secure-crisis-response-and-recovery]
+status: reviewed
+---
+
+## Scenario
+
+An enterprise policy assistant serves 300 requests/s peak, reads confidential tenant documents and can create support cases. It depends on identity, retrieval, model and ticket system. The sponsor wants fast releases and 99.9% correct timely responses over 30 days. Critical privacy violations are unacceptable regardless of aggregate SLO. Two regions share identity and deployment control plane. The customer requires auditable authorization and recovery.
+
+## Design and evidence
+
+Define eligible journeys and correctness/latency/freshness criteria. Create resource/data boundary diagram, threat model and scoped identities. Retrieval enforces tenant access before context assembly; tool host validates authorized action and parameters, treats model output as untrusted and uses idempotency. If identity unavailable restrict sensitive actions, preserve approved public help. Design region/cell isolation and test shared failure dependencies; size capacity from actual request cost with failover headroom.
+
+A versioned pipeline binds source, model, prompts, index and test results to artifact/config revision. Verify provenance, review security-sensitive changes and deploy staged candidate with critical-error stop. Monitor good/eligible events, freshness, authorization failures, saturation, version and business outcomes. Configure multiwindow burn alerts and distinct hard privacy incident signals. Test monitoring failure.
+
+## Quantitative release decision
+
+With 500,000 eligible requests, 99.9% target permits 500 bad. Assume 300 bad already, remaining 200. A candidate 5,000 eligible has 25 bad (0.5%). Observed burn is 5×, but traffic and time windows determine actual budget consumption. If one critical cross-tenant exposure is confirmed, immediately contain candidate and escalate through security response even if aggregate budget remains. Record affected scope, rotate credentials if required and preserve evidence. Restore from verified known-good configuration and use authorized fallback.
+
+## Resilience drill
+
+Simulate retrieval latency and identity outage separately; verify deadline propagation, bounded retry, overload response, fail-closed sensitive actions, safe alternative and measured task success. Simulate suspected credential compromise; practice independent emergency access, revocation/rotation, clean restore and stage reopen. Record actual recovery time, data recovery point and unresolved shared dependencies.
+
+## Operating model and assessment
+
+Agreement specifies service owner, SLO/error-budget policy, security owner, incident command, customer escalation, release/rollback authority, engagement exit and improvement capacity. Use review feedback and adoption evidence to prioritize backlog. Produce a decision memo with threat model, capacity, SLO contract, release gates, response and recovery plan, ownership and acceptance. Pass requires explicit handling of the critical privacy failure and credible recovery evidence, not just good average metrics.
+
+## Source
+
+Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne (eds.), *The Site Reliability Workbook*, O’Reilly Media, 2018, Chapters 1–21, Appendices A–C; Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapters 1–21; original integrated FDE scenario.

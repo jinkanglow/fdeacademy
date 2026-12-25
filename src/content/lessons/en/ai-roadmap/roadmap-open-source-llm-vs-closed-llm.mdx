@@ -1,0 +1,34 @@
+---
+title: "Open-Source LLM vs Closed LLM: What is the Difference?"
+description: "Open weights make parameters accessible under a license."
+section: ai-roadmap
+order: 301
+difficulty: intermediate
+estimatedMinutes: 12
+related: [model-selection-and-inference, model-runtime-and-adaptation, roadmap-small-language-models-slms]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Open weights make parameters accessible under a license. True reproducibility may additionally need training data, code and recipes. Hosted proprietary services expose an interface with provider-managed infrastructure. Neither category establishes privacy or quality automatically.
+
+## Customer decision and evidence
+
+Compare deployment rights, update policy, data processing terms, GPU availability and ownership of incident response. For a regulated customer, test locally runnable artifacts and approved hosted APIs under the same evaluation and total cost assumptions.
+
+## Decision checkpoint
+
+Procurement artifact — Record exact license, permitted deployment and redistribution, API data terms, support lifecycle and tested artifact hash. Compare feasible options using cost per successful task rather than advertised token price.
+
+## Common questions and worked examples
+
+Closed-model providers may offer hosted fine-tuning subject to model support and data terms; access to weights is not required. Open weights are not automatically free for any use: license restrictions, hardware, hosting, maintenance and support matter. Laptop feasibility depends on parameter count, precision, available RAM/VRAM and speed expectations; an open model can also run on managed hosted GPUs.
+
+A company may combine local sensitive-task routing with approved hosted complex-task routing, provided authorization and evaluation hold. A 7B model at ideal 4-bit weights needs about 3.5 GB before runtime and cache; measure actual memory. Compare vendor lock-in, update and rollback control, data terms and verified total cost per task.
+
+## Applied example verification
+
+- Weights define learned parameters; possession allows local inference and possible adaptation, subject to model license and tooling. Audit redistribution, commercial-use and derivative conditions per version. Benchmark a frozen baseline against a fine-tuned version on withheld domain records and inspect privacy leakage.
+
+- Compare hosted cost per validated request with local GPU amortization, utilization, maintenance and redundancy. For 1,000 requests/hour, classify locally and escalate uncertain cases only where data policy permits. Measure escalation recall, overall p95, offline availability and failure recovery; private hosting still requires access control and logs policy.

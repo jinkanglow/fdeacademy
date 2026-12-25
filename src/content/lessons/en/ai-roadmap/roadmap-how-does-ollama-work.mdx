@@ -1,0 +1,34 @@
+---
+title: "How does Ollama work?"
+description: "Ollama provides local model management and an inference API over supported runtimes."
+section: ai-roadmap
+order: 1013
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-how-does-llama-cpp-run-llms-on-everyday-hardware, roadmap-how-does-vllm-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Ollama provides local model management and an inference API over supported runtimes. Model manifests, quantized artifacts, context configuration and GPU/CPU resources affect behavior. Local endpoints still require deployment access controls.
+
+## Customer decision and evidence
+
+For a demo, load a model under actual RAM/VRAM constraints and call the API from the real app. Test cold start, parallel requests and exposure of network interfaces. Verify licensing and data handling; local execution is not automatic production readiness.
+
+## Decision checkpoint
+
+Operational test — Pin local model tag and immutable artifact where available, test service restart and API timeouts. If model management convenience is not enough to meet service controls, add appropriate gateway/runtime supervision.
+
+## Common questions and worked examples
+
+Local Ollama software and individual model licenses/prices differ; local compute still costs. Download model/setup may need internet, while compatible preloaded local inference can work offline; cloud features differ. CPU-only is possible but may be slow.
+
+Some OpenAI-compatible endpoints exist depending on version, but feature/parameter semantics may differ from hosted APIs. First reply often includes model load/cold start, cache or compilation; profile rather than assume. Example client sends same prompt twice, measure cold/warm responses and exact API output, stop reasons and streaming.
+
+Test offline restart, memory, authorization and model artifact identity.
+
+## Applied example verification
+
+- For two model configurations sharing identical weights, content-addressed layers can reuse weight blobs; prompts and parameters differ. Inspect actual model version/configuration, storage and runtime memory separately. Test local API access control, offline operation, model unload and cold start; operating locally still uses electricity and hardware.

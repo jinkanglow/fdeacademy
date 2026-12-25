@@ -1,0 +1,223 @@
+---
+title: Database Internals and Distributed Storage
+description: Reason from pages, indexes, logs, and concurrency through replication, repair, transactions, and consensus.
+section: data-systems
+order: 14
+difficulty: advanced
+estimatedMinutes: 34
+related: [data-intensive-systems, systems-performance-engineering, data-engineering-fundamentals, event-driven-architecture, system-integration-patterns, operating-systems-fundamentals]
+status: reviewed
+---
+
+A database is not a single table abstraction. It is a set of protocols and structures that turn logical reads and writes into memory operations, page changes, durable logs, recovery work, and sometimes messages between machines. Performance and correctness follow from those mechanisms. Product names conceal the details that matter: what is acknowledged, what is durable, what is isolated, and how the system repairs after interruption.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="db-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a4030"/><stop offset="50%" stop-color="#4a3020"/><stop offset="100%" stop-color="#3a2418"/></linearGradient>
+    <linearGradient id="db-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+
+  {/* CABINET BODY — tall wooden card catalog */}
+  <g transform="translate(360,240)">
+    {/* Back panel */}
+    <path d="M-120,-160 L0,-200 L120,-160 L120,120 L0,160 L-120,120 Z" fill="#3a2418" stroke="#2a1810" stroke-width="0.5"/>
+    {/* Left panel */}
+    <path d="M-120,-160 L-120,120 L0,160 L0,-200 Z" fill="#4a3020" stroke="#2a1810" stroke-width="0.5"/>
+    {/* Right panel */}
+    <path d="M120,-160 L120,120 L0,160 L0,-200 Z" fill="#3a2418" stroke="#2a1810" stroke-width="0.5"/>
+    {/* Top */}
+    <path d="M-120,-160 L0,-200 L120,-160 L0,-120 Z" fill="#5a4030" stroke="#2a1810" stroke-width="0.5"/>
+
+    {/* DRAWER ROWS — B-tree structure: root at top, leaves at bottom */}
+    {/* Root level (1 wide drawer) */}
+    <g transform="translate(0,-140)">
+      <path d="M-80,0 L0,-20 L80,0 L0,20 Z" fill="#5a4030" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M-80,0 L-80,18 L0,38 L0,20 Z" fill="#4a3020" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M80,0 L80,18 L0,38 L0,20 Z" fill="#3a2418" stroke="#3a2418" stroke-width="0.4"/>
+      {/* Brass pull */}
+      <ellipse cx="0" cy="10" rx="8" ry="3" fill="url(#db-brass)" stroke="#806020" stroke-width="0.3"/>
+      {/* Label plate */}
+      <rect x="-20" y="-8" width="40" height="10" rx="1" fill="url(#db-brass)" stroke="#806020" stroke-width="0.3"/>
+      <text x="0" y="-1" text-anchor="middle" font-family="monospace" font-size="5" fill="#3a2418">ROOT A-Z</text>
+    </g>
+
+    {/* Branch level (2 drawers) */}
+    <g transform="translate(-45,-85)">
+      <path d="M-35,0 L0,-12 L35,0 L0,12 Z" fill="#5a4030" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M-35,0 L-35,16 L0,28 L0,12 Z" fill="#4a3020" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M35,0 L35,16 L0,28 L0,12 Z" fill="#3a2418" stroke="#3a2418" stroke-width="0.4"/>
+      <ellipse cx="0" cy="8" rx="6" ry="2.5" fill="url(#db-brass)" stroke="#806020" stroke-width="0.3"/>
+      <rect x="-14" y="-6" width="28" height="8" rx="1" fill="url(#db-brass)" stroke="#806020" stroke-width="0.3"/>
+      <text x="0" y="0" text-anchor="middle" font-family="monospace" font-size="5" fill="#3a2418">A-M</text>
+    </g>
+    <g transform="translate(45,-85)">
+      <path d="M-35,0 L0,-12 L35,0 L0,12 Z" fill="#5a4030" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M-35,0 L-35,16 L0,28 L0,12 Z" fill="#4a3020" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M35,0 L35,16 L0,28 L0,12 Z" fill="#3a2418" stroke="#3a2418" stroke-width="0.4"/>
+      <ellipse cx="0" cy="8" rx="6" ry="2.5" fill="url(#db-brass)" stroke="#806020" stroke-width="0.3"/>
+      <rect x="-14" y="-6" width="28" height="8" rx="1" fill="url(#db-brass)" stroke="#806020" stroke-width="0.3"/>
+      <text x="0" y="0" text-anchor="middle" font-family="monospace" font-size="5" fill="#3a2418">N-Z</text>
+    </g>
+
+    {/* Leaf level (4 drawers) — one pulled open */}
+    <g transform="translate(-70,-30)">
+      <path d="M-22,0 L0,-8 L22,0 L0,8 Z" fill="#5a4030" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M-22,0 L-22,14 L0,22 L0,8 Z" fill="#4a3020" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M22,0 L22,14 L0,22 L0,8 Z" fill="#3a2418" stroke="#3a2418" stroke-width="0.4"/>
+      <ellipse cx="0" cy="6" rx="4" ry="2" fill="url(#db-brass)" stroke="#806020" stroke-width="0.2"/>
+      <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="4" fill="#a08030">A-D</text>
+    </g>
+    {/* OPEN DRAWER — pulled out, showing index cards */}
+    <g transform="translate(-20,-30)">
+      {/* Drawer extended forward */}
+      <path d="M-22,0 L0,-8 L22,0 L0,8 Z" fill="#5a4030" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M-22,0 L-22,14 L0,22 L0,8 Z" fill="#4a3020" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M22,0 L22,14 L0,22 L0,8 Z" fill="#3a2418" stroke="#3a2418" stroke-width="0.4"/>
+      <ellipse cx="0" cy="6" rx="4" ry="2" fill="url(#db-brass)" stroke="#806020" stroke-width="0.2"/>
+      <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="4" fill="#a08030">E-H</text>
+      {/* Extended tray with cards */}
+      <g transform="translate(0,22)">
+        <path d="M-20,0 L0,-7 L20,0 L0,7 Z" fill="#6a5040" stroke="#3a2418" stroke-width="0.3"/>
+        <path d="M-20,0 L-20,20 L0,27 L0,7 Z" fill="#5a4030" stroke="#3a2418" stroke-width="0.3"/>
+        <path d="M20,0 L20,20 L0,27 L0,7 Z" fill="#4a3020" stroke="#3a2418" stroke-width="0.3"/>
+        {/* Index cards (white tabs) */}
+        <rect x="-14" y="-4" width="4" height="10" rx="0.5" fill="#e8ecf0" opacity="0.8" transform="rotate(-3,-12,1)"/>
+        <rect x="-8" y="-5" width="4" height="10" rx="0.5" fill="#e8ecf0" opacity="0.7" transform="rotate(-1,-6,0)"/>
+        <rect x="-2" y="-5" width="4" height="10" rx="0.5" fill="#e8ecf0" opacity="0.8"/>
+        <rect x="4" y="-4" width="4" height="10" rx="0.5" fill="#e8ecf0" opacity="0.7" transform="rotate(1,6,1)"/>
+        <rect x="10" y="-3" width="4" height="10" rx="0.5" fill="#e8ecf0" opacity="0.8" transform="rotate(3,12,2)"/>
+        {/* Highlighted card */}
+        <rect x="-2" y="-8" width="4" height="6" rx="0.5" fill="#4a9eff" opacity="0.9"/>
+      </g>
+    </g>
+    <g transform="translate(25,-30)">
+      <path d="M-22,0 L0,-8 L22,0 L0,8 Z" fill="#5a4030" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M-22,0 L-22,14 L0,22 L0,8 Z" fill="#4a3020" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M22,0 L22,14 L0,22 L0,8 Z" fill="#3a2418" stroke="#3a2418" stroke-width="0.4"/>
+      <ellipse cx="0" cy="6" rx="4" ry="2" fill="url(#db-brass)" stroke="#806020" stroke-width="0.2"/>
+      <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="4" fill="#a08030">I-M</text>
+    </g>
+    <g transform="translate(70,-30)">
+      <path d="M-22,0 L0,-8 L22,0 L0,8 Z" fill="#5a4030" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M-22,0 L-22,14 L0,22 L0,8 Z" fill="#4a3020" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M22,0 L22,14 L0,22 L0,8 Z" fill="#3a2418" stroke="#3a2418" stroke-width="0.4"/>
+      <ellipse cx="0" cy="6" rx="4" ry="2" fill="url(#db-brass)" stroke="#806020" stroke-width="0.2"/>
+      <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="4" fill="#a08030">N-Q</text>
+    </g>
+
+    {/* Bottom row: more leaf drawers */}
+    <g transform="translate(-50,30)">
+      <path d="M-22,0 L0,-8 L22,0 L0,8 Z" fill="#5a4030" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M-22,0 L-22,14 L0,22 L0,8 Z" fill="#4a3020" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M22,0 L22,14 L0,22 L0,8 Z" fill="#3a2418" stroke="#3a2418" stroke-width="0.4"/>
+      <ellipse cx="0" cy="6" rx="4" ry="2" fill="url(#db-brass)" stroke="#806020" stroke-width="0.2"/>
+      <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="4" fill="#a08030">R-T</text>
+    </g>
+    <g transform="translate(0,30)">
+      <path d="M-22,0 L0,-8 L22,0 L0,8 Z" fill="#5a4030" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M-22,0 L-22,14 L0,22 L0,8 Z" fill="#4a3020" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M22,0 L22,14 L0,22 L0,8 Z" fill="#3a2418" stroke="#3a2418" stroke-width="0.4"/>
+      <ellipse cx="0" cy="6" rx="4" ry="2" fill="url(#db-brass)" stroke="#806020" stroke-width="0.2"/>
+      <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="4" fill="#a08030">U-W</text>
+    </g>
+    <g transform="translate(50,30)">
+      <path d="M-22,0 L0,-8 L22,0 L0,8 Z" fill="#5a4030" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M-22,0 L-22,14 L0,22 L0,8 Z" fill="#4a3020" stroke="#3a2418" stroke-width="0.4"/>
+      <path d="M22,0 L22,14 L0,22 L0,8 Z" fill="#3a2418" stroke="#3a2418" stroke-width="0.4"/>
+      <ellipse cx="0" cy="6" rx="4" ry="2" fill="url(#db-brass)" stroke="#806020" stroke-width="0.2"/>
+      <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="4" fill="#a08030">X-Z</text>
+    </g>
+
+    {/* B-tree branching lines (behind drawers) */}
+    <g stroke="#a08030" stroke-width="0.5" opacity="0.3" fill="none">
+      <path d="M0,-118 L-45,-90"/>
+      <path d="M0,-118 L45,-90"/>
+      <path d="M-45,-68 L-70,-35"/>
+      <path d="M-45,-68 L-20,-35"/>
+      <path d="M45,-68 L25,-35"/>
+      <path d="M45,-68 L70,-35"/>
+    </g>
+
+    {/* Decorative crown molding */}
+    <path d="M-125,-165 L0,-207 L125,-165" fill="none" stroke="#5a4030" stroke-width="2"/>
+  </g>
+
+  {/* WAL LEDGER — write-ahead log book on shelf beside cabinet */}
+  <g transform="translate(560,310)">
+    <path d="M-25,0 L0,-10 L25,0 L0,10 Z" fill="#3a2020" stroke="#2a1810" stroke-width="0.4"/>
+    <path d="M-25,0 L-25,8 L0,18 L0,10 Z" fill="#301818" stroke="#2a1810" stroke-width="0.4"/>
+    <path d="M25,0 L25,8 L0,18 L0,10 Z" fill="#281414" stroke="#2a1810" stroke-width="0.4"/>
+    {/* Book pages (edge view) */}
+    <line x1="-20" y1="2" x2="20" y2="2" stroke="#e8ecf0" stroke-width="2" opacity="0.3"/>
+    {/* Bookmark */}
+    <rect x="15" y="-5" width="3" height="12" fill="#ff6b4a" opacity="0.7"/>
+    <text x="0" y="28" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">WAL</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 6</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">LIBRARY CARD CATALOG</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">B-tree branching: root → branches → leaf drawers with index cards</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">3 levels · brass pulls · WAL ledger · open drawer lookup</text>
+</svg>
+<figcaption>Database internals as a library card catalog: drawers are organized in a B-tree hierarchy — one root drawer (A–Z) branches into two range drawers, which branch into leaf drawers holding index cards. Pulling open a drawer performs a lookup. The WAL ledger beside the cabinet records every change before cards are filed.</figcaption>
+</figure>
+
+## Follow a write from API to durable state
+
+A write usually passes through validation and concurrency control, modifies in-memory structures or pages, creates recovery information, and eventually reaches persistent storage. A database may acknowledge before data pages are flushed if its log contains enough information to recover the committed change. The exact guarantee depends on configuration, storage behavior, replication policy, and failure model.
+
+Pages are the common unit of storage-engine organization and I/O. Slotted pages can store variable-length records while allowing movement within a page without changing every external reference. Page headers, checksums, free-space tracking, record identifiers, and versioned encodings make a file navigable and recoverable. Page size and layout affect write amplification, cache efficiency, fragmentation, and compatibility. Corruption detection is not the same as corruption repair.
+
+Write-ahead logging (WAL) requires recovery-relevant log records to be durable before corresponding data pages are allowed to reach storage. Recovery replays or undoes work according to the engine’s protocol so committed changes survive and incomplete changes do not violate consistency. Checkpoints bound recovery work but create I/O and latency trade-offs. A successful application response is only as durable as the configured acknowledgement contract and the storage stack beneath it.
+
+## Choose an index from access and update behavior
+
+B-trees keep ordered keys in balanced pages and support point and range access with bounded tree height. Splits, merges, rebalancing, and page writes maintain that structure; append-heavy workloads and variable-size values create their own costs. Indexes accelerate selected reads by adding structures that must be updated, cached, backed up, and rebuilt. Every additional index spends write throughput and storage to improve a particular query family.
+
+Log-structured merge (LSM) trees buffer writes and merge sorted runs through compaction. This can turn random updates into sequential writes, but creates read, write, and space amplification. Compaction competes for I/O and CPU, can cause tail-latency spikes, and must be considered in capacity planning. Bloom filters and caches reduce some reads but have memory and false-positive trade-offs. Neither B-tree nor LSM is universally faster; compare the actual key distribution, read/write mix, value size, range scans, durability settings, and maintenance behavior.
+
+File formats, checksums, compression, tombstones, and versioning determine compatibility and repair options. A storage migration is not merely a file rewrite when old and new binaries, backups, or replicas may coexist. Define upgrade order, rollback, verification, and how obsolete data is reclaimed.
+
+## Understand buffers, concurrency, and recovery together
+
+The buffer pool or page cache avoids repeated storage reads, but dirty-page eviction must respect the log and recovery protocol. Cache hit rate alone can mislead if misses are cheap or the working set shifts. Memory pressure, scan pollution, pinning, and eviction policy affect both latency and storage traffic.
+
+Concurrency control protects isolation and invariants using locks, multiversion concurrency control (MVCC), optimistic validation, or combinations. MVCC lets readers observe versions without blocking some writers, but old versions require cleanup and long transactions can retain history. Locks can be simple and strong, yet deadlocks and lock contention become availability and latency concerns. Isolation labels are not enough: identify concrete anomalies that the business invariant forbids and verify the engine’s behavior under concurrent schedules.
+
+Recovery, concurrency, and durability are one design. A crash during a page split, compaction, transaction commit, or checkpoint must leave a state the engine can reconstruct. Test crash recovery and backup restoration, not only process restart. Replication does not replace backups: it can faithfully copy logical deletion or corruption. Recovery objectives must account for log retention, replica state, restore time, and validation after restore.
+
+## Separate replication, consistency, and repair
+
+Replication creates copies; consistency defines which values and orderings clients may observe. Leader-based replication centralizes write ordering but depends on leader detection and failover. Leaderless replication can accept operations across more nodes but must define conflict resolution, quorum behavior, and repair. A quorum is meaningful only relative to replica placement, failure independence, read/write protocol, and membership changes.
+
+Failure detectors make suspicions from incomplete network evidence; a slow node can look failed. Leader election selects a coordinator, but does not by itself ensure safe history or prevent stale leaders from writing. Fencing tokens, terms/epochs, leases with explicit clock assumptions, or consensus-backed authority may be required. A timeout means uncertainty, not proof that an operation did not commit.
+
+Consistency models define observable guarantees: linearizability respects real-time ordering of operations; sequential consistency requires a single order consistent with each client’s program order; causal consistency preserves cause-before-effect; eventual consistency promises convergence under stated assumptions. Session guarantees such as read-your-writes can be important even when global linearizability is unnecessary. Stronger coordination can increase latency and reduce progress during partitions. Choose guarantees from invariants and user experience, not from a vague “strong versus eventual” label.
+
+Anti-entropy and dissemination repair divergence. Read repair, hinted handoff, gossip, digest comparisons, Merkle trees, and version vectors each address particular replica and bandwidth conditions. Repair is not free: it consumes resources, can expose conflict policy, and may not fix semantic errors. Measure convergence and repair backlog, and preserve enough version/context information to distinguish stale data from concurrent updates.
+
+## Place transactions and consensus at justified boundaries
+
+Two-phase commit coordinates a distributed transaction across participants but can block when the coordinator or required participants are unavailable. Three-phase commit relies on stronger timing assumptions. Deterministic ordering systems and consensus-based databases use different trade-offs around scheduling, replication, and coordination. Consensus protocols such as Paxos or Raft can replicate an ordered decision under defined crash and network assumptions; they do not make application invariants correct or remove the need to understand membership and reconfiguration.
+
+Partitioning distributes data and workload but creates routing, rebalancing, cross-partition query, and transaction costs. A shard key influences locality, skew, and future migration. Avoid partitioning based solely on current size when a simpler engine has adequate headroom. If a transaction crosses shards, state whether atomicity is required or whether a business workflow with durable intermediate states and compensation is acceptable.
+
+Coordination avoidance can improve availability and scale when operations commute or can be partitioned safely. CRDTs are useful for specific mergeable state, but their algebraic properties and business semantics must match. A counter that merges safely does not imply that a financial balance or unique reservation can be updated without coordination.
+
+## Diagnose storage cost and operational symptoms
+
+Read/write/space amplification describes extra work performed relative to logical operations or useful data. A system can show low query latency while compaction debt, cache pressure, replica lag, or disk growth accumulates. Track queueing, cache behavior, compaction/checkpoint work, WAL growth, lock waits, replication lag, repair backlog, and recovery time alongside user-visible latency and errors.
+
+Benchmark realistic mixes and state: warm versus cold cache, small versus large values, skewed keys, range scans, updates/deletes, compaction, failover, and concurrent workloads. Measure tail latency and resource cost, not only operations per second. Compare a storage-engine change against a baseline with the same durability and consistency guarantees; a faster benchmark that weakens the contract is a different product behavior.
+
+## Core judgments
+
+- Trace durability from acknowledgement to log, page, storage device, replica, and recovery contract.
+- Treat indexes, caches, compaction, and replicas as maintained structures with explicit amplification and repair costs.
+- Choose B-tree, LSM, and partitioning from workload shape and operational evidence, not generic rankings.
+- State isolation and consistency through observable guarantees and invariants, not labels alone.
+- Separate failure suspicion, leader election, consensus, replication, repair, and backup; each solves a different problem.
+- Test crashes, restore, failover, and reconfiguration because normal-path performance does not expose recovery semantics.
+- Coordination can be reduced only when the invariant permits it; mergeable data structure does not imply mergeable business meaning.

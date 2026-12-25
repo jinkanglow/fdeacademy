@@ -1,0 +1,34 @@
+---
+title: "What is Reinforcement Learning?"
+description: "An agent acts in an environment, observes state transitions and receives rewards."
+section: ai-roadmap
+order: 115
+difficulty: beginner
+estimatedMinutes: 12
+related: [ml-decision-foundations, training-and-context-mechanics, roadmap-math-behind-gradient-descent]
+status: reviewed
+---
+
+## Underlying mechanism
+
+An agent acts in an environment, observes state transitions and receives rewards. A policy maximizes expected discounted return under interaction dynamics. Exploration, delayed rewards and distribution shift make the objective distinct from labeled prediction.
+
+## Customer decision and evidence
+
+Optimizing support call duration can reward premature disconnection. Evaluate resolved outcomes, complaints and constraints in simulation or logged data; restrict high-impact exploration and inspect reward hacking before deployment.
+
+## Decision checkpoint
+
+Release gate — Evaluate reward, actual outcome, constraint violations and exploration side effects separately. Offline policy estimates require overlap with logged behavior; unseen actions lack trustworthy counterfactual evidence.
+
+## Common questions and worked examples
+
+RL defines states, actions, transition dynamics, reward, policy and often value. A reward may come from human labels/preferences, so RL is not synonymous with no human supervision. In language-model RL a state includes prompt plus generated prefix; actions are tokens or tool decisions and reward may evaluate the completed response.
+
+PPO is a policy optimization family commonly used with actor-critic: actor selects actions, critic estimates returns; clipped objective constrains updates, without guaranteeing safety. Sparse delayed rewards make credit assignment difficult. For a robot or expensive customer action, real-world exploration can damage outcomes; simulations/world models may help but introduce simulation-to-real error.
+
+Compare offline support, safety constraints and human-supervised pilot results rather than blindly maximizing reward.
+
+## Applied example verification
+
+- A selection policy explores uncertain actions to learn their rewards and exploits known high returns. If two service routes currently estimate reward 0.7 and 0.8, occasionally trying an uncertain permissible route may refine estimates, but real-customer exploration incurs costs and constraints. Define state/action/reward, compare with logged or simulated outcomes and use safe review; do not equate reward maximization with policy compliance.

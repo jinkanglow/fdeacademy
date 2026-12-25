@@ -1,0 +1,46 @@
+---
+title: "How do CUDA Kernels work?"
+description: "CUDA kernels run threads grouped into blocks and grids on supported NVIDIA hardware."
+section: ai-roadmap
+order: 1205
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-deployment, model-selection-and-inference, roadmap-how-does-a-gpu-work-for-deep-learning, roadmap-how-does-a-google-tpu-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+CUDA kernels run threads grouped into blocks and grids on supported NVIDIA hardware. Efficient memory coalescing, shared memory, occupancy and fusion affect performance. Kernel launch and data transfer overhead can dominate small operations.
+
+## Customer decision and evidence
+
+Profile a representative tensor operation and distinguish compute stalls from memory transfer or launch overhead. Test fused kernels for target shapes and precision with correctness tolerances. Verify supported GPU architecture and version.
+
+## Decision checkpoint
+
+Benchmark correctness — Synchronize GPU for timing, separate warm-up and compilation, compare shaped tensors against reference within tolerance. Faster asynchronous launch measurement cannot prove lower execution latency.
+
+## Common questions and worked examples
+
+PyTorch commonly invokes existing CUDA kernels; custom code only for specialized performance/operations. Grid launches often round up thread count, so bounds check such as i less than n prevents out-of-range memory access. Threads/block maximum device-dependent (often 1024 on many CUDA GPUs), inspect device properties.
+
+Warps executing divergent branches may serialize paths and reduce efficiency; memory access/coalescing matters too. CUDA compilation may use nvcc or framework JIT, exact toolchain/hardware support. Example n=1000, block256 gives ceil(1000/256)=4 blocks=1024 threads, last24 must skip.
+
+Synchronize for timing, compare results to CPU reference; account launch overhead.
+
+### Reproducible calculation and test
+
+Round grid size up and count extra threads requiring bounds checks.
+
+```python
+from math import ceil
+n, block = 1000, 256
+grid = ceil(n / block)
+assert grid == 4
+assert grid * block - n == 24
+```
+
+## Applied example verification
+
+- Vector add for 1000000 elements at 256 threads/block launches ceil(1000000/256)=3907 blocks; guard index below N. For float32 each element reads 8 bytes and writes 4, low arithmetic intensity. Test boundary lengths, correctness against CPU and GPU timing with synchronization; profile coalescing, occupancy and launch overhead.

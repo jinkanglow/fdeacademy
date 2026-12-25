@@ -1,0 +1,32 @@
+---
+title: "What are Large Reasoning Models (LRMs) and How Are They Different from LLMs?"
+description: "Reasoning-oriented models may use additional inference computation and training objectives that improve certain multi-step problems."
+section: ai-roadmap
+order: 303
+difficulty: intermediate
+estimatedMinutes: 12
+related: [model-selection-and-inference, model-runtime-and-adaptation, roadmap-small-language-models-slms, roadmap-test-time-compute]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Reasoning-oriented models may use additional inference computation and training objectives that improve certain multi-step problems. The mechanism and exposed traces vary by model. Returned reasoning text is not a verified execution trace.
+
+## Customer decision and evidence
+
+Compare direct generation and a reasoning model on executable tasks with known outputs. Track accuracy, cost, latency and deadline failures. Use extra reasoning when verified improvement exceeds cost; simple deterministic arithmetic may still be best implemented in code.
+
+## Decision checkpoint
+
+Verification — Evaluate reasoning-model outputs with known answers or executable checks. Reasoning length and apparent detail are secondary; measure additional verified successes per token and deadline.
+
+## Common questions and worked examples
+
+Reasoning-focused LLMs are generally still neural language models; training and inference budgets may bias toward longer problem solving. Whether a reasoning trace is exposed varies by interface; generated summaries are not a faithful internal audit. Reinforcement learning from verifiable rewards (RLVR) can use automatic correctness checks rather than per-answer human ratings, but humans may design objectives and tests.
+
+Some model families expose thinking/nonthinking modes or adaptive budgets; exact behavior is version-specific. Use a verified coding/constraint benchmark, compare quality at fixed token/time budgets, and assess the verifier for reward loopholes. Extra reasoning helps only when enough correct information and a meaningful validation objective exist.
+
+## Applied example verification
+
+- Evaluate a set of multi-step problems with fixed model and several reasoning budgets. Plot verified solve rate against total tokens, wall time and cost. Route trivial tasks to low budget, cap difficult tasks and define timeout fallback; more computation can repeat incorrect assumptions.

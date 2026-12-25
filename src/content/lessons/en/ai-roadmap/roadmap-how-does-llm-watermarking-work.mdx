@@ -1,0 +1,34 @@
+---
+title: "How Does LLM Watermarking Work?"
+description: "Some watermark schemes bias token sampling toward pseudorandom subsets keyed by context, allowing statistical detection over enough generated text."
+section: ai-roadmap
+order: 906
+difficulty: advanced
+estimatedMinutes: 12
+related: [ai-governance, evaluation-security-and-adaptation, roadmap-data-poisoning]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Some watermark schemes bias token sampling toward pseudorandom subsets keyed by context, allowing statistical detection over enough generated text. Detection trades false positives and false negatives; editing, translation and output length affect signal.
+
+## Customer decision and evidence
+
+A high watermark score may support provenance under a validated scheme but cannot uniquely establish authorship or authorization. Calibrate detection on human, model and edited samples; combine with signed records and avoid sole-score decisions.
+
+## Decision checkpoint
+
+Statistical check — Estimate detection false-positive rate on unrelated human text and detection power on modified generated text. Use minimum-length constraints for the chosen scheme and combine provenance signals; never infer guilt from score alone.
+
+## Common questions and worked examples
+
+Detector access depends on scheme; some require secret key/configuration, some public verification, and original prompt/copy requirements vary. Token-statistical methods may detect sufficient marked text without original prompt, but only for compatible generator/scheme, not all AI text. Mixed text can use sliding windows with adequate sample length, yet multiple testing raises false positives and editing weakens detection.
+
+A watermark score is probabilistic, not conclusive authorship proof. Evaluate detector on marked, unmarked, paraphrased and mixed texts with known lengths, report operating point, false positives and uncertainty. Combine with signed records and provenance; avoid decisions based solely on watermark.
+
+## Applied example verification
+
+- A keyed context-dependent preferred-token set can receive a logit bias during generation. This changes probability mass while leaving some alternatives possible; quality impact depends on bias and entropy. Verify detection with matching key/tokenizer and compare perplexity and task accuracy on marked/unmarked outputs.
+
+- Under ideal independent null with preferred fraction 0.25, 1000 tokens expect 250 preferred and standard deviation sqrt(187.5)=13.69. Observing 300 gives z≈3.65. Actual correlated tokens, key reuse, editing and multiple window tests change false positive behavior. Calibrate on human and other-model texts, test paraphrase and short lengths; watermark is probabilistic evidence.

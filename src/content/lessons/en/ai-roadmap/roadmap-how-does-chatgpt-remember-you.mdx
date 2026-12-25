@@ -1,0 +1,32 @@
+---
+title: "How does ChatGPT remember you?"
+description: "Within a chat, model inputs can include past turns or summaries; across chats, a product may retrieve saved preferences or history depending on settings and implementation."
+section: ai-roadmap
+order: 615
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-ai-agent-memory, roadmap-what-is-mcp-model-context-protocol]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Within a chat, model inputs can include past turns or summaries; across chats, a product may retrieve saved preferences or history depending on settings and implementation. Context capacity and product persistence are separate.
+
+## Customer decision and evidence
+
+To assess enterprise memory, verify account settings and product documentation, test a fresh conversation and a deleted fact. Make retention, access and revocation requirements explicit; do not infer storage semantics from a remembered response.
+
+## Decision checkpoint
+
+Product verification — Test in a controlled account with a synthetic preference; inspect documented controls, remove it and retest. Never use sensitive customer data simply to probe memory.
+
+## Common questions and worked examples
+
+Product memory controls are version/account dependent and should be checked against current official documentation. Saved memories generally act as context rather than changing base model weights. Deleting a conversation may not automatically delete a separately stored memory; deleting one source may not remove other retained forms, check documented controls.
+
+Some settings may let product save useful facts automatically; retrieval need not send all chats. Custom instructions are a distinct user-managed configuration, not assume autonomous edits. Synthetic test: record a preference, open new chat, inspect applicable settings, remove it and test retrieval; avoid sensitive inputs and verify each deletion scope rather than infer from one answer.
+
+## Applied example verification
+
+- Distinguish within-conversation state, explicit saved preferences, retrieved history and custom instructions; availability depends on product and settings. Test with a synthetic preference across fresh conversations, after editing/deletion and in temporary mode. Use product controls and observe behavior; avoid assuming absence from replies proves deletion.

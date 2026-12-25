@@ -1,0 +1,207 @@
+---
+title: Retrieval Engineering and Search Decisions
+description: Understand retrieval algorithms and measure failure at the evidence boundary.
+section: ai-engineering
+order: 10
+difficulty: advanced
+estimatedMinutes: 35
+related: [rag-architecture, model-engineering, model-monitoring]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="re-rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a5040"/><stop offset="100%" stop-color="#3a3028"/></linearGradient>
+    <linearGradient id="re-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe87a"/><stop offset="100%" stop-color="#c8a84a"/></linearGradient>
+    <filter id="re-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* MOUNTAIN / DATA SOURCE — left side */}
+  <g transform="translate(120,200)">
+    {/* Mountain shape */}
+    <path d="M-80,120 L0,-40 L80,120 Z" fill="#3a3028" stroke="#2a2018" stroke-width="0.5"/>
+    <path d="M0,-40 L80,120 L40,120 Z" fill="#2a2018" stroke="#2a2018" stroke-width="0.5"/>
+    {/* Mine entrance */}
+    <path d="M-25,80 L0,60 L25,80 L25,100 L-25,100 Z" fill="#0d1117" stroke="#2a2018" stroke-width="0.5"/>
+    {/* Entrance timber frame */}
+    <rect x="-28" y="58" width="4" height="44" fill="#6a5040" stroke="#4a3028" stroke-width="0.3"/>
+    <rect x="24" y="58" width="4" height="44" fill="#6a5040" stroke="#4a3028" stroke-width="0.3"/>
+    <rect x="-28" y="58" width="56" height="4" fill="#5a4535" stroke="#4a3028" stroke-width="0.3"/>
+    <text x="0" y="130" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">DATA SOURCE</text>
+  </g>
+
+  {/* RAIL TRACKS — from mine to processing */}
+  <g>
+    <line x1="145" y1="310" x2="380" y2="340" stroke="#5a6b80" stroke-width="1.5"/>
+    <line x1="145" y1="318" x2="380" y2="348" stroke="#5a6b80" stroke-width="1.5"/>
+    {/* Rail ties */}
+    <line x1="180" y1="308" x2="180" y2="322" stroke="#4a3828" stroke-width="2"/>
+    <line x1="220" y1="314" x2="220" y2="328" stroke="#4a3828" stroke-width="2"/>
+    <line x1="260" y1="320" x2="260" y2="334" stroke="#4a3828" stroke-width="2"/>
+    <line x1="300" y1="326" x2="300" y2="340" stroke="#4a3828" stroke-width="2"/>
+    <line x1="340" y1="332" x2="340" y2="346" stroke="#4a3828" stroke-width="2"/>
+  </g>
+
+  {/* MINE CART — on tracks, loaded with ore */}
+  <g transform="translate(260,305)">
+    {/* Cart body */}
+    <path d="M-20,-15 L-15,-25 L15,-25 L20,-15 Z" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.5"/>
+    <path d="M-20,-15 L-20,-5 L20,-5 L20,-15 Z" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.4"/>
+    {/* Ore chunks in cart */}
+    <circle cx="-8" cy="-20" r="4" fill="url(#re-rock)"/>
+    <circle cx="5" cy="-22" r="5" fill="#5a5040"/>
+    <circle cx="0" cy="-18" r="3" fill="#6a6050"/>
+    {/* Gold specks in ore */}
+    <circle cx="-6" cy="-21" r="1" fill="#ffe87a" filter="url(#re-glow)"/>
+    <circle cx="7" cy="-20" r="1" fill="#ffe87a" filter="url(#re-glow)"/>
+    {/* Wheels */}
+    <circle cx="-12" cy="-3" r="4" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="12" cy="-3" r="4" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <text x="0" y="12" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">CHUNKS</text>
+  </g>
+
+  {/* SIEVE / SCREEN — filtering station */}
+  <g transform="translate(430,280)">
+    {/* Frame */}
+    <path d="M-40,-10 L0,-25 L40,-10 L0,5 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-40,-10 L-40,10 L0,25 L0,5 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M40,-10 L40,10 L0,25 L0,5 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Screen mesh (grid pattern) */}
+    <g opacity="0.4">
+      <line x1="-25" y1="-7" x2="25" y2="-7" stroke="#5a6b80" stroke-width="0.3"/>
+      <line x1="-25" y1="-3" x2="25" y2="-3" stroke="#5a6b80" stroke-width="0.3"/>
+      <line x1="-25" y1="1" x2="25" y2="1" stroke="#5a6b80" stroke-width="0.3"/>
+      <line x1="-15" y1="-12" x2="-15" y2="3" stroke="#5a6b80" stroke-width="0.3"/>
+      <line x1="-5" y1="-14" x2="-5" y2="1" stroke="#5a6b80" stroke-width="0.3"/>
+      <line x1="5" y1="-14" x2="5" y2="1" stroke="#5a6b80" stroke-width="0.3"/>
+      <line x1="15" y1="-12" x2="15" y2="3" stroke="#5a6b80" stroke-width="0.3"/>
+    </g>
+    {/* Items falling through (filtered) */}
+    <circle cx="-5" cy="30" r="2" fill="#5a5040" opacity="0.4"/>
+    <circle cx="8" cy="35" r="2" fill="#5a5040" opacity="0.3"/>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">FILTER</text>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a5a6e">BM25 / dense</text>
+  </g>
+
+  {/* PANNING STATION — gold pan for relevance scoring */}
+  <g transform="translate(580,250)">
+    {/* Pan (shallow dish) */}
+    <ellipse cx="0" cy="0" rx="40" ry="18" fill="#354050" stroke="#2a3040" stroke-width="0.5"/>
+    <ellipse cx="0" cy="-3" rx="35" ry="14" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Water in pan */}
+    <ellipse cx="0" cy="-3" rx="30" ry="10" fill="#1a3a5a" opacity="0.4"/>
+    {/* Gold nuggets (relevant results) */}
+    <circle cx="-10" cy="-5" r="3" fill="url(#re-gold)" filter="url(#re-glow)"/>
+    <circle cx="5" cy="-3" r="4" fill="url(#re-gold)" filter="url(#re-glow)"/>
+    <circle cx="12" cy="-6" r="2.5" fill="url(#re-gold)" filter="url(#re-glow)"/>
+    {/* Handle */}
+    <rect x="35" y="-5" width="20" height="4" rx="1" fill="#6a5040" stroke="#4a3028" stroke-width="0.3"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">RERANKER</text>
+    <text x="0" y="38" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">gold = relevant</text>
+  </g>
+
+  {/* FLOW ARROWS */}
+  <g opacity="0.5">
+    <path d="M170,290 L240,300" fill="none" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <polygon points="240,300 234,296 234,304" fill="#4a9eff"/>
+    <path d="M290,310 L400,300" fill="none" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <polygon points="400,300 394,296 394,304" fill="#4a9eff"/>
+    <path d="M470,290 L540,270" fill="none" stroke="#4aff8b" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <polygon points="540,270 534,267 534,274" fill="#4aff8b"/>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">MINING OPERATION</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Mine (source) → Cart (chunks) → Sieve (filter) → Pan (rerank) → Gold (evidence)</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">OCR · chunk · embed · rank · rerank</text>
+</svg>
+<figcaption>Retrieval engineering as a mining operation: raw data is extracted from the mountain (source), loaded into mine carts (chunks), passed through a sieve screen (BM25/dense filtering), and panned for gold (reranking). Each stage is a lossy transformation — some valuable material is lost at every step.</figcaption>
+</figure>
+
+## The retrieval pipeline as a sequence of lossy transformations
+
+OCR turns pixels into text. Preserve page coordinates, confidence and table structure alongside the recognized text. A missing decimal point can change a contract amount. Chunking creates retrieval units, embedding maps those units into a learned vector space, and ranking chooses evidence under a budget. Each transformation can discard information. Measure exact field accuracy on scanned forms before optimizing search.
+
+An inverted index maps terms to postings lists of documents. BM25 rewards term frequency with saturation, weights rare terms more heavily, and normalizes for document length. Dense embeddings encode learned similarity; cosine similarity is the dot product divided by both vector norms. If vectors are unit normalized, cosine ranking equals dot-product ranking. Sparse representations preserve lexical distinctions. Dense representations may retrieve paraphrases while missing exact part numbers.
+
+## Index and ranking choices
+
+Exact vector search scores every candidate. Approximate nearest-neighbor search sacrifices some recall to limit work. HNSW builds a layered proximity graph, navigating sparse upper levels and exploring more neighbors near the query at lower levels. Increasing search breadth generally raises recall and compute; graph connectivity affects build cost and memory. Benchmark ANN recall against exact search under realistic permission filters. A vector index may perform poorly when only a tiny fraction of the corpus is authorized.
+
+Hybrid retrieval merges lexical and semantic candidates. Reciprocal rank fusion combines ranks without assuming scores are calibrated across systems. A cross-encoder reranker reads query and passage jointly; it can improve ordering but cannot recover discarded candidates. ColBERT-style late interaction retains token-level embeddings and compares token similarities, trading storage and compute for finer matching.
+
+| Failure observed | Intervention | Evidence needed |
+|---|---|---|
+| Product code missing | Exact or lexical retrieval | Recall on identifiers |
+| Paraphrase missing | Dense or hybrid retrieval | Recall on paraphrases |
+| Correct passage ranked low | Rerank | Rank change and end-task accuracy |
+| Relevant evidence split | Parent-child chunks or contextual metadata | Multi-section questions |
+| Ambiguous query | Rewrite, multi-query or HyDE | Recall improvement without scope expansion |
+
+HyDE embeds a generated hypothetical answer as a search query. It can help bridge vocabulary differences, but fabricated details can steer retrieval away from authoritative evidence. Query rewrites must preserve negation, entity and time constraints. Image embeddings support visual similarity, while OCR and structured extraction are needed for precise textual values.
+
+## Decide how knowledge is accessed
+
+Graph retrieval supports relationship traversal where typed edges and provenance are reliable. Graph construction adds entity resolution and freshness obligations. Vectorless retrieval can use lexical search, structured metadata or hierarchical document navigation. Text-to-SQL requires an approved schema, read-only scoped credentials, query budgets and result validation. Cached context can work for small stable corpora; semantic answer caching requires authorization, version and semantic equivalence checks. Embedding caches need model and preprocessing version keys.
+
+Suppose vector recall@20 is 0.75 and exact search reaches 0.9. Investigate ANN parameters and filtering before changing the language model. If retrieval recall is 0.95 but answer correctness is 0.65, inspect evidence placement, conflicting versions and generation. A retrieval average can hide severe misses for rare document types, languages and restricted users.
+
+The deliverable is an evidence contract: source version, access scope, passages, ranking trace, abstention condition and measured quality by query class. The customer needs reliable evidence at decision time.
+
+## Build and test the end-to-end RAG contract
+
+A production RAG request begins with identity and scope, not a vector query. At ingestion, parse and version source documents, record owner, effective dates, permissions and deletion state, split into evidence units, encode those units, and build the chosen indexes. At query time, resolve the user's intent, restrict the searchable corpus to authorized current evidence, generate candidates, rank and assemble evidence into a bounded context. Generation must return supported claims and source/version identifiers, or abstain if essential evidence is missing.
+
+Suppose the customer asks whether a discontinued valve is eligible for a warranty exception. A product ID match locates the right record, lexical search finds the exception terminology, semantic search retrieves paraphrased conditions, and metadata constrains effective date and jurisdiction. The useful evidence is the current warranty clause plus the documented exception, not simply the passage closest to the question. Compare ordinary retrieval with an oracle run supplied the correct two passages. Success only in the oracle run identifies a retrieval problem. Failure in both runs points toward context assembly, claim interpretation or output validation.
+
+## Choose exact vector search, IVF or HNSW by workload
+
+Exact search evaluates every eligible vector under a defined distance metric. It is useful for small corpora, narrow filters and evaluation ground truth. At one million 768-dimensional float32 embeddings, the vectors alone occupy approximately 3.07 GB decimal before index metadata and replicas. A brute-force dot-product query may read much of this memory, so bandwidth and candidate count matter. An approximate index reduces search work in exchange for the possibility of missing true neighbors.
+
+IVF clusters vectors into partitions. At query time, the index searches selected partitions (nprobe); increasing nprobe generally improves top-k recall at higher cost. A query near a partition boundary may miss neighbors from an unvisited cell. HNSW navigates coarse upper graph layers and expands a candidate queue in the lowest layer. Its graph degree and construction breadth influence memory and build work; search breadth influences recall and latency. Unlike theoretical complexity claims, actual behavior depends on vector distribution, filtering, update patterns and implementation.
+
+For a labeled query, if an approximate top-ten result contains eight of the ten exact nearest neighbors under the same authorization filter, ANN recall@10 is 0.8. This measures index approximation, not whether the eight are useful business evidence. Benchmark both index recall and evidence recall, latency percentiles, index memory and rebuild/update time. Highly selective customer ACLs may warrant filtered exact search or an implementation with efficient permission-aware traversal. Pre-filter or verified scope must prevent any disallowed passage from reaching the model.
+
+## Hybrid retrieval, fusion and reranking
+
+Run two candidate generators against the same corpus and access scope. BM25 matches words, specialized identifiers and rare terms using corpus statistics. A dense encoder finds similar meanings even with different words. A learned sparse encoder can provide lexical expansion. Their raw scores have different distributions, so combining scores directly without calibration is usually unjustified.
+
+Reciprocal rank fusion assigns each candidate a contribution of 1/(k+r) for its rank r in each result list; absent candidates contribute zero. With k=60, a passage ranking 2 and 8 receives 1/62+1/68 ≈ 0.0308. A passage ranking first in only one list receives 1/61 ≈ 0.0164. Agreement can outweigh a single high rank, but k and candidate budgets require task evaluation. Weighted normalized-score fusion is an alternative when enough representative labels establish stable calibration.
+
+A bi-encoder independently embeds query and passage, making precomputed search practical. A cross-encoder reranker jointly reads each query-passage pair to make a more precise relevance judgment. ColBERT-style late interaction stores token-level vectors and sums per-query-token maximum similarity, retaining finer term distinctions at additional index cost. Reranking cannot recover evidence that never entered the candidate pool. If recall@50 is deficient, repair retrieval first; if gold evidence is present but buried, compare ranking models on the same fifty candidates and measure whether final supported answers improve. The reranker must justify its latency and compute cost.
+
+## Select chunk boundaries by question and source type
+
+A chunk is an independently addressable evidence unit. Fixed token windows are simple but split sections, tables or definitions; overlap reduces boundary misses while duplicating retrieval and storage. Structure-aware paragraph/section chunks preserve headings and semantic boundaries. Parent-child retrieval can rank short focused units, then expand to the surrounding authoritative section. Keep code blocks, table rows and headers together or preserve explicit parent references.
+
+For an exception clause spanning a definition, eligibility condition and effective date, a small chunk may match terminology while lacking the decisive condition. A large chunk may contain all facts but rank poorly and consume too much context. Create tests requiring cross-boundary evidence, exact dates, rare identifiers and table row associations. Sweep chunk sizes and overlaps under the same context budget, measure unique relevant evidence, duplicate tokens, citations and downstream accuracy. An embedding encoder has its own input limit; a chunk larger than that limit may be silently truncated. Changing chunk logic changes content/IDs and requires versioned reindexing, not a configuration-only rollout.
+
+Contextual retrieval adds verified section metadata or a generated descriptive prefix before indexing. Keep the original passage separate from enrichment. A generated note can be wrong; it may help search but is not a source for claims.
+
+## Query rewriting, HyDE and image retrieval
+
+A rewrite should preserve the original entity, time range, exclusions and permissions. Multi-query retrieval generates bounded variants, unions unique candidates and reranks against original intent. HyDE generates a hypothetical answer or document and embeds it as a retrieval query; because questions and relevant passages may be linguistically different, a hypothetical passage can bridge the gap. It can also hallucinate a date, product or jurisdiction, biasing retrieval. Keep the original query as an independent path and never cite hypothetical text as evidence. Test false-premise questions and rare product IDs, measure additional evidence recall against extra inference latency and irrelevant candidates.
+
+Image embeddings use learned visual features or aligned image-text representations. Two pictures with similar shape may have different serial numbers, voltage ratings or defects. Raw-pixel distance is sensitive to lighting and perspective, while embedding distance follows the training objective. An aligned vision/text encoder enables a textual query to rank images; exact field recognition requires OCR, table/label extraction or trusted inventory metadata. Preserve page/image coordinates and source identity. Evaluate positive pairs from multiple viewpoints as well as near-identical different-ID negatives; never authenticate an asset from visual similarity alone.
+
+## Distinguish the two caches and make reuse safe
+
+An embedding cache maps an exact normalized input and encoder configuration to a computed vector. Its key must include model/version, tokenizer or text preprocessing, input type and appropriate tenant scope. On encoder replacement, old vectors cannot be compared in a new space merely because dimensions match. A cache hit should reproduce the same vector as an uncached computation within runtime tolerances. If 40% of 1,000 requests repeat exact eligible inputs, up to roughly 400 encoding calls may be avoided before eviction, warm-up and infrastructure costs.
+
+A semantic answer cache operates at the task level. It retrieves a similar prior question and may reuse the answer only if relevant intent, entities, dates, permissions, knowledge version and required freshness are equivalent. Two queries asking warranty terms for different jurisdictions can be highly similar and have different correct answers. Treat similarity as candidate selection, then enforce scope and equivalence gates; uncertainty is a miss. Test unauthorized and stale candidates, revocations, hard negatives and model/index migration. Optimize net savings after false-hit corrections and cache infrastructure, with explicit false-reuse risk limits.
+
+## GraphRAG and the meaning of multi-hop evidence
+
+GraphRAG uses extracted or curated entities, relationships and sometimes hierarchical community summaries to organize retrieval. Local questions may follow known nodes and typed relations; global questions may combine representative community summaries. An embedding neighbor alone can miss relationships spread over several documents. For example, finding which distributor sources a restricted part through a subcontractor requires a path distributor → supplier → subcontractor → material, with effective dates and evidence for each edge.
+
+The graph is a derived representation, so entity resolution errors, unsupported extracted relationships and obsolete edges can produce confident wrong paths. Keep source identifiers and relationship validity, avoid treating generated community summaries as transaction truth, and test both edge accuracy and final answers. A relational join can be simpler when authoritative structured relationships already exist. A graph is justified when it improves multi-hop or corpus-level tasks enough to cover construction, updates, provenance and maintenance costs.
+
+## References
+
+- [Elastic Engineering – Hybrid retrieval with RRF](https://www.elastic.co/search-labs/blog/improving-information-retrieval-elastic-stack-hybrid)
+- [Elastic Engineering – Exact versus approximate kNN](https://www.elastic.co/search-labs/blog/knn-exact-vs-approximate-search)
+- [Anthropic – Contextual retrieval](https://www.anthropic.com/research/contextual-retrieval)
+- [Microsoft Research – GraphRAG global retrieval](https://www.microsoft.com/en-us/research/blog/graphrag-improving-global-search-via-dynamic-community-selection/)
+- [AWS – Semantic caching in a Text-to-SQL system](https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/)

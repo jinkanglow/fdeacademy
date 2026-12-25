@@ -9,19 +9,34 @@ related: [platform-tooling, continuous-optimization]
 status: reviewed
 ---
 
-Observability is the ability to understand what a system is doing by examining its outputs — logs, metrics, and traces. For an FDE, observability is not a post-deployment afterthought; it is a design consideration that determines whether you can diagnose problems, demonstrate value, and maintain the system after handoff. A system without observability is a system you cannot support.
+Observability lets an operator follow a failed business action across components. Correlate logs, metrics and traces with a request or record identifier, then retain enough context to distinguish a source failure from a downstream symptom.
+
+## Site reliability engineering learning path
+
+- [SRE service-level engineering and error-budget policy](/en/learn/delivery/sre-slo-engineering)
+- [Multiwindow error-budget burn-rate alerting](/en/learn/delivery/sre-multiwindow-burn-alerting)
+- [Monitoring design and trustworthy operational signals](/en/learn/delivery/sre-monitoring-and-observation-design)
+- [Toil elimination and simplicity engineering](/en/learn/delivery/sre-toil-and-simplicity)
+- [On-call health and incident command](/en/learn/delivery/sre-oncall-incident-command)
+- [Postmortem quality and systemic incident analysis](/en/learn/delivery/sre-postmortem-analysis)
+- [Capacity, load shedding and overload recovery](/en/learn/delivery/sre-load-control-and-overload-recovery)
+- [Non-abstract large system design and capacity reasoning](/en/learn/delivery/sre-nalsd-and-capacity-design)
+- [Data pipeline SLOs, correctness and recoverable processing](/en/learn/delivery/sre-data-pipeline-reliability)
+- [Configuration engineering and safe rollout](/en/learn/delivery/sre-configuration-engineering)
+- [Canarying releases and statistical decision gates](/en/learn/delivery/sre-canary-analysis)
+- [SRE engagement, team lifecycle and customer partnership](/en/learn/delivery/sre-engagement-and-organizational-adoption)
 
 ## The three pillars
 
-**Logs** record discrete events: a request was received, a database query executed, an error occurred. Structured logging — writing log entries as JSON with consistent fields like timestamp, service, severity, request_id, and message — makes logs searchable and parseable. Unstructured log lines ("Something went wrong in the payment module") are nearly useless at scale.
+**Logs** record discrete events: a request was received, a database query executed, an error occurred. Structured logging (writing log entries as JSON with consistent fields like timestamp, service, severity, request_id, and message) makes logs searchable and parseable. Unstructured log lines ("Something went wrong in the payment module") are nearly useless at scale.
 
-Good logging practices: log at appropriate severity levels (DEBUG for development, INFO for routine events, WARN for recoverable problems, ERROR for failures requiring attention). Include correlation IDs that link related log entries across services. Avoid logging sensitive data — PII, credentials, and payment details must be excluded or masked.
+Good logging practices: log at appropriate severity levels (DEBUG for development, INFO for routine events, WARN for recoverable problems, ERROR for failures requiring attention). Include correlation IDs that link related log entries across services. Avoid logging sensitive data, PII, credentials, and payment details must be excluded or masked.
 
 **Metrics** are numeric measurements collected over time: request count, response latency (p50, p95, p99), error rate, CPU utilization, queue depth. Metrics are cheap to collect, efficient to store, and effective for dashboards and alerting. They answer "is the system healthy?" and "is performance degrading?"
 
 The RED method (Rate, Errors, Duration) provides a minimal but effective metric set for any service: how many requests per second, what percentage are failing, and how long they take. The USE method (Utilization, Saturation, Errors) covers infrastructure resources. Together, they provide a solid baseline for most systems.
 
-**Traces** follow a single request as it passes through multiple services. A trace consists of spans — each span represents one operation in one service, with timing information and metadata. Distributed tracing is essential for diagnosing latency problems in microservices architectures, where a slow response might be caused by any of a dozen services in the call chain.
+**Traces** follow a single request as it passes through multiple services. A trace consists of spans, each span represents one operation in one service, with timing information and metadata. Distributed tracing is essential for diagnosing latency problems in microservices architectures, where a slow response might be caused by any of a dozen services in the call chain.
 
 OpenTelemetry has become the standard for instrumentation, providing vendor-neutral APIs for logs, metrics, and traces. Instrumenting with OpenTelemetry avoids lock-in to a specific observability vendor.
 
@@ -33,11 +48,11 @@ These three concepts form a hierarchy for defining and measuring reliability:
 
 **Service Level Objectives (SLOs)** are targets for SLIs: "99.9% of requests will succeed" or "95% of requests will complete within 200ms." SLOs define the boundary between acceptable and unacceptable performance. They should be ambitious enough to satisfy users but realistic enough to be achievable without heroic effort.
 
-**Service Level Agreements (SLAs)** are contractual commitments with consequences for violation. SLAs should be less aggressive than SLOs — the SLO serves as an early warning, giving the team time to react before the SLA is breached.
+**Service Level Agreements (SLAs)** are contractual commitments with consequences for violation. SLAs should be less aggressive than SLOs, the SLO serves as an early warning, giving the team time to react before the SLA is breached.
 
 ## Alerting strategy
 
-Poor alerting is worse than no alerting. Alert fatigue — when teams receive so many alerts that they start ignoring them — is the most common observability failure mode. Design alerts around these principles:
+Poor alerting is worse than no alerting. Alert fatigue (when teams receive so many alerts that they start ignoring them) is the most common observability failure mode. Design alerts around these principles:
 
 **Alert on symptoms, not causes.** Alert when users are affected (error rate exceeds threshold, latency exceeds SLO) rather than on internal conditions that might or might not cause user impact (CPU at 80%, disk at 70%). Symptom-based alerts reduce noise and focus attention where it matters.
 
@@ -45,15 +60,15 @@ Poor alerting is worse than no alerting. Alert fatigue — when teams receive so
 
 **Set thresholds based on SLOs.** The alerting threshold should fire when the error budget is being consumed faster than expected, not when an arbitrary static threshold is crossed.
 
-## The tools landscape
+## Tool selection
 
 Observability tooling falls into several categories:
 
-- **Metrics collection and storage** — Prometheus (open source, pull-based), Datadog (SaaS), CloudWatch (AWS native)
-- **Log aggregation** — Elasticsearch/OpenSearch (self-hosted), Splunk (enterprise), CloudWatch Logs, Loki (Grafana ecosystem)
-- **Distributed tracing** — Jaeger (open source), Zipkin, Datadog APM, AWS X-Ray
-- **Dashboarding** — Grafana (open source, works with most backends), Datadog dashboards, Kibana
-- **Unified platforms** — Datadog, New Relic, Dynatrace offer all three pillars in one platform, trading flexibility for convenience
+- **Metrics collection and storage**. Prometheus (open source, pull-based), Datadog (SaaS), CloudWatch (AWS native)
+- **Log aggregation**. Elasticsearch/OpenSearch (self-hosted), Splunk (enterprise), CloudWatch Logs, Loki (Grafana ecosystem)
+- **Distributed tracing**. Jaeger (open source), Zipkin, Datadog APM, AWS X-Ray
+- **Dashboarding**. Grafana (open source, works with most backends), Datadog dashboards, Kibana
+- **Unified platforms**. Datadog, New Relic, Dynatrace offer all three pillars in one platform, trading flexibility for convenience
 
 For FDE engagements, the customer's existing tooling usually determines the choice. Understand what they already run, integrate with it, and avoid introducing new infrastructure unless the existing tools genuinely cannot meet the requirement.
 

@@ -1,0 +1,45 @@
+---
+title: "How do Human-in-the-Loop agents work?"
+description: "Human-in-the-loop inserts review at policy, uncertainty or consequence boundaries."
+section: ai-roadmap
+order: 613
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-reflection-agent, roadmap-ai-agent-memory]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Human-in-the-loop inserts review at policy, uncertainty or consequence boundaries. Human approval should bind to exact proposed effect, identity and input version. A changed proposal invalidates relevant consent.
+
+## Customer decision and evidence
+
+A human approves refund of 60 for account A, then account info changes. Require revalidation or fresh approval before submission. Evaluate review burden, turnaround, reviewer errors and safe fallback if approval never arrives.
+
+## Decision checkpoint
+
+Audit gate — Record approver, time, exact fields, policy version and authorized scope. Simulate changes after approval and revoked reviewer authority; enforce expiry and escalation.
+
+## Common questions and worked examples
+
+Approvals belong at consequence/uncertainty boundaries rather than every trivial read. Rejection should cancel proposal, request corrections or escalate within authority; timeout must move to pending/expired/alternative state without assuming consent. In interrupt/resume runtimes such as LangGraph, code before an interruption may execute again on resume depending on version/checkpoint semantics, so perform side effects only once approval is validated and use idempotency.
+
+Example refund proposal displays amount/account and policy; rejection writes no refund, correction generates new proposal. Test resumption after crash, stale approval and changed fields using durable records.
+
+### Reproducible calculation and test
+
+Bind approval to exact version and effect rather than a conversational yes.
+
+```python
+proposal = ("refund", "acct-7", 60, 3)
+approval = proposal
+changed = ("refund", "acct-7", 100, 4)
+assert approval == proposal
+assert approval != changed
+# Runtime must require a new approval for the changed effect.
+```
+
+## Applied example verification
+
+- For an ambiguous travel date or high-value refund, pause with exact proposed action, amount, target and expiry. Persist checkpoint and version; on resume validate approver authority, freshness, unchanged parameters and idempotency before execution. Test rejected or duplicate approvals, process crash and expired quotes.

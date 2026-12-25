@@ -1,0 +1,42 @@
+---
+title: "What is OKF (Open Knowledge Format)?"
+description: "Knowledge bundle formats aim to make structured, navigable domain knowledge portable across tools."
+section: ai-roadmap
+order: 622
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-mcp-vs-agent-skills, roadmap-multi-agent-systems]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Knowledge bundle formats aim to make structured, navigable domain knowledge portable across tools. OKF is a particular proposed format; validate its specification and adoption separately from the general need for portable knowledge. Keep provenance, version and permissions.
+
+## Customer decision and evidence
+
+Export onboarding knowledge with explicit document identifiers, links, owners and effective dates. Test import round-trips and stale links. Portable format is useful if it preserves semantics and access controls rather than merely serializing Markdown.
+
+## Decision checkpoint
+
+Concrete contract — OKF uses Markdown concept files with YAML metadata; the original format requires a type field, with optional descriptive metadata, relative cross-links and index pages. Specify metric grain and owner, test link validity and freshness; the bundle is knowledge about data, not an authoritative transaction store.
+
+## Common questions and worked examples
+
+Google's data-cloud team introduced OKF as a portable Markdown/YAML knowledge bundle with one concept per file. It stores semantic knowledge about datasets, metrics, APIs or runbooks rather than raw transactional data. In the proposed format, type metadata is required; titles, descriptions, timestamps and resource links may be optional.
+
+Folder index and cross-links support navigation, similar to an LLM wiki but with shared convention. It does not replace MCP: a tool retrieves or acts, knowledge guides interpretation. Example orders metric file records grain, excluded status and owner, links source table and policy; test link freshness and meaning against approved report.
+
+Adoption/version should be verified from actual spec.
+
+The later OKF v0.3 publication retains type as the required field and documents the move to a standalone project organization; check the exact revision when producing a bundle.
+
+
+## Applied example verification
+
+- Represent sales metric definitions, schema links, business rules and owners in versioned machine-readable knowledge files. Retrieve the relevant definition before querying last-week sales; validate against approved timezone and exclusions. Test stale definitions and conflicting owners; format interoperability depends on implementation.
+
+## References
+
+- [Google Cloud – Open Knowledge Format](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing)
+- [Google Cloud – OKF v0.3](https://cloud.google.com/blog/products/data-analytics/introducing-okf-v0-3)

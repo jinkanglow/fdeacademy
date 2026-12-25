@@ -1,0 +1,129 @@
+---
+title: "KV Cache in LLMs"
+description: "Autoregressive attention reuses past key/value projections rather than recomputing them."
+section: ai-roadmap
+order: 1005
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-gpu-memory-for-70b-model, roadmap-paged-attention-in-llms]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="kv-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="kv-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5030"/><stop offset="100%" stop-color="#3a2818"/></linearGradient>
+    <filter id="kv-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  {/* WORKBENCH */}
+  <g transform="translate(360,390)">
+    <path d="M-300,0 L0,-65 L300,0 L0,65 Z" fill="#4a3828" stroke="#2a1810" stroke-width="0.5"/>
+    <path d="M-300,0 L-300,14 L0,79 L0,65 Z" fill="#3a2818" stroke="#2a1810" stroke-width="0.5"/>
+    <path d="M300,0 L300,14 L0,79 L0,65 Z" fill="#2a1810" stroke="#2a1810" stroke-width="0.5"/>
+    {/* Legs */}
+    <rect x="-270" y="10" width="10" height="55" rx="1" fill="#3a2818" stroke="#2a1810" stroke-width="0.4"/>
+    <rect x="260" y="10" width="10" height="55" rx="1" fill="#2a1810" stroke="#2a1810" stroke-width="0.4"/>
+  </g>
+  {/* COMPOSING STICK — the KV cache */}
+  <g transform="translate(300,310)">
+    {/* Stick body (long tray) */}
+    <path d="M-180,0 L0,-30 L180,0 L0,30 Z" fill="#5a6b80" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-180,0 L-180,10 L0,40 L0,30 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M180,0 L180,10 L0,40 L0,30 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Knee / end-stop */}
+    <path d="M-180,0 L-180,10 L-170,15 L-170,5 Z" fill="url(#kv-brass)" stroke="#806020" stroke-width="0.3"/>
+    {/* Cached type blocks (K/V pairs already set) — these stay locked */}
+    <g opacity="0.9">
+      <rect x="-155" y="-5" width="22" height="18" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.4"/>
+      <text x="-144" y="8" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">K₁</text>
+      <rect x="-130" y="-10" width="22" height="18" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.4"/>
+      <text x="-119" y="3" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">V₁</text>
+      <rect x="-105" y="-15" width="22" height="18" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.4"/>
+      <text x="-94" y="-2" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">K₂</text>
+      <rect x="-80" y="-20" width="22" height="18" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.4"/>
+      <text x="-69" y="-7" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">V₂</text>
+      <rect x="-55" y="-24" width="22" height="18" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.4"/>
+      <text x="-44" y="-11" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">K₃</text>
+      <rect x="-30" y="-28" width="22" height="18" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.4"/>
+      <text x="-19" y="-15" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">V₃</text>
+    </g>
+    {/* New type being added (lit accent) */}
+    <rect x="-5" y="-32" width="22" height="18" rx="1" fill="#1e2430" stroke="#4a9eff" stroke-width="1" filter="url(#kv-glow)"/>
+    <text x="6" y="-19" text-anchor="middle" font-family="monospace" font-size="7" fill="#e8ecf0">K₄</text>
+    {/* Arrow indicating insertion */}
+    <path d="M25,-45 L10,-35" fill="none" stroke="#4a9eff" stroke-width="1" marker-end="url(#kv-arr)"/>
+    <text x="45" y="-45" font-family="monospace" font-size="7" fill="#4a9eff">new token</text>
+    {/* Lock icon on cached portion */}
+    <text x="-110" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">◀ cached (reused) ▶</text>
+  </g>
+  {/* TYPE CASE DRAWERS — below and left */}
+  <g transform="translate(130,370)">
+    {/* Cabinet frame */}
+    <path d="M-55,0 L0,-28 L55,0 L0,28 Z" fill="#4a3828" stroke="#2a1810" stroke-width="0.5"/>
+    <path d="M-55,0 L-55,70 L0,98 L0,28 Z" fill="#3a2818" stroke="#2a1810" stroke-width="0.5"/>
+    <path d="M55,0 L55,70 L0,98 L0,28 Z" fill="#2a1810" stroke="#2a1810" stroke-width="0.5"/>
+    {/* Drawer rows on front face */}
+    <rect x="-48" y="8" width="44" height="10" rx="1" fill="#2a1810" stroke="#1a1008" stroke-width="0.3"/>
+    <circle cx="-26" cy="13" r="1.5" fill="url(#kv-brass)"/>
+    <rect x="-48" y="22" width="44" height="10" rx="1" fill="#2a1810" stroke="#1a1008" stroke-width="0.3"/>
+    <circle cx="-26" cy="27" r="1.5" fill="url(#kv-brass)"/>
+    <rect x="-48" y="36" width="44" height="10" rx="1" fill="#2a1810" stroke="#1a1008" stroke-width="0.3"/>
+    <circle cx="-26" cy="41" r="1.5" fill="url(#kv-brass)"/>
+    <rect x="-48" y="50" width="44" height="10" rx="1" fill="#2a1810" stroke="#1a1008" stroke-width="0.3"/>
+    <circle cx="-26" cy="55" r="1.5" fill="url(#kv-brass)"/>
+    <text x="0" y="-35" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">TYPE CASE</text>
+  </g>
+  {/* INK ROLLER — right side */}
+  <g transform="translate(560,350)">
+    <ellipse cx="0" cy="0" rx="12" ry="25" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <ellipse cx="0" cy="0" rx="10" ry="22" fill="#354050"/>
+    <line x1="0" y1="-28" x2="0" y2="28" stroke="#5a6b80" stroke-width="1.5"/>
+    <rect x="-2" y="-32" width="4" height="4" rx="1" fill="url(#kv-brass)"/>
+    <rect x="-2" y="28" width="4" height="4" rx="1" fill="url(#kv-brass)"/>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">COMPOSING STICK</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Previously set type (cached K/V) stays locked · new tokens append at the end</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">6 cached pairs · 1 new token · layer 1</text>
+</svg>
+<figcaption>KV cache as a typesetter's composing stick: previously computed key-value pairs stay locked in place like set type. Each new token only adds its K/V block at the end, avoiding recomputation of the entire sequence.</figcaption>
+</figure>
+
+## Underlying mechanism
+
+Autoregressive attention reuses past key/value projections rather than recomputing them. For conventional cache layout, bytes ≈2 × layers × KV heads × head dimension × tokens × sequences × element bytes. Model-specific representations may differ.
+
+## Customer decision and evidence
+
+32 layers, 8 KV heads, dimension 128, BF16 yields 128 KiB per token per sequence; 8192 tokens≈1 GiB. Track context and concurrency jointly. Cache ownership and prefix eligibility matter for tenant isolation.
+
+## Decision checkpoint
+
+Trade-off — Grouped-query attention reduces KV heads relative to query heads, potentially lowering KV storage. Use actual architecture and cache precision; changing cache representation can affect quality and support.
+
+## Common questions and worked examples
+
+New token still computes projections, attention to cached keys/values, feed-forward and output logits; cache avoids recomputing earlier K/V. Cross-request reuse possible for exact eligible shared prefixes under supported runtime and security scope, not arbitrary similar conversations. Bound growth with context limits, sliding/eviction, compaction or session restart; preserving authoritative state outside cache.
+
+KV improves compute at memory cost and may become bottleneck for long concurrency. Example 128 KiB/token per sequence, doubling 4k to 8k doubles conventional cache .5 to 1 GiB. Compare actual layout/precision, prefix hit, eviction and task quality, especially after context truncation.
+
+### Reproducible calculation and test
+
+Calculate cache bytes from architecture and workload rather than parameter count.
+
+```python
+layers, kv_heads, head_dim, bytes_per = 32, 8, 128, 2
+per_token = 2 * layers * kv_heads * head_dim * bytes_per
+assert per_token == 128 * 1024
+assert per_token * 8192 == 1024**3
+```
+
+
+## Applied example verification
+
+- Cache past projected keys and values per layer; the current query still attends to those positions. With 32 layers, eight KV heads, 128 dimensions and FP16, each token costs 131072 bytes, 4096 tokens 512 MiB. Test cached versus uncached logits within tolerance and isolate request state.
+
+## References
+
+- [NVIDIA Technical Blog – Inference optimization](https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/)

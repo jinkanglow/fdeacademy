@@ -1,0 +1,30 @@
+---
+title: "Security crisis command and trusted recovery"
+description: "Coordinate containment, evidence, communication and staged return to service during severe security incidents."
+section: delivery
+order: 74
+difficulty: advanced
+estimatedMinutes: 18
+related: [secure-recovery-and-disaster-planning, secure-investigation-and-auditability, sre-oncall-incident-command]
+status: reviewed
+---
+
+## A crisis changes coordination requirements
+
+A severe incident can exceed normal team authority and require security, operations, executive, legal/privacy, communications and customer-facing coordination. Use a defined escalation process, incident commander, technical and communication leads and protected incident records. Establish immediate objectives: safety, containment, preserve essential function, maintain evidence and understand scope. Avoid broad uncoordinated changes that destroy evidence or interrupt unaffected services.
+
+Communication must be timely, factual, scoped and authorized. Distinguish observed facts, hypotheses, unknowns, impact and actions. Use alternate communication if ordinary identity/chat systems may be compromised. Notification obligations and timing depend on applicable requirements and designated responsible owners; route decisions to them. Maintain decision log and regular update cadence.
+
+## Worked crisis timeline
+
+Suspicious production credential use indicates possible compromise. Declare and scope incident; isolate affected identities/workloads and prevent further exposure; collect independent logs and identify affected artifacts/data. Plan recovery from known-good source, rotate affected trust material in dependency order, validate clean environment and business correctness, route limited traffic, monitor and expand only after agreed conditions. A naive simultaneous key revocation can break recovery access; coordinate stages and preserve emergency authority.
+
+Recovery is a program, not a single restore command. Define preconditions, owners, dependency order, RTO/RPO estimates, backup integrity, new credentials, controls, confirmation and fallback. Verify no unresolved attacker persistence within assessed scope, acknowledging uncertainty. After recovery, monitor, close temporary elevated access, reconcile configurations, conduct review and track improvements and customer communication.
+
+## Judgment checkpoint
+
+A sponsor requests immediate full reopen before scope is known. Present risk-bounded options: essential safe function in clean environment, staged reopen with verified controls, delay sensitive operations pending evidence. Record authorized decision, residual risk and next evidence. Recovery speed must respect confidentiality and integrity as well as availability.
+
+## Source
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapters 17–18.

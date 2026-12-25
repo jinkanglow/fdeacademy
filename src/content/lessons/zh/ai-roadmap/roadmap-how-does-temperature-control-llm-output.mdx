@@ -1,0 +1,34 @@
+---
+title: "温度与采样分布"
+description: "温度在 softmax 前用正 T 除 logits，低温使分布更尖锐，高温使其更平。"
+section: ai-roadmap
+order: 215
+difficulty: intermediate
+estimatedMinutes: 12
+related: [model-engineering, model-selection-and-inference, roadmap-greedy-decoding-vs-beam-search, roadmap-how-do-top-k-and-top-p-sampling-work]
+status: reviewed
+---
+
+## 底层机制
+
+温度在 softmax 前用正 T 除 logits，低温使分布更尖锐，高温使其更平。零温通常是特殊确定性选择规则，不是除以零。
+
+## 客户场景中的判断与验证
+
+logits (2,1)，T=1 最高概率 .731，T=.5 为 .881。事实准确性不随温度单调变化。使用固定提示及模型版本测可重复性与任务准确率。
+
+## 工程判断检查点
+
+实验：在支持时固定种子、其他设置一致，用相同标注提示跨温度重复。比较精确任务结果分布而非一次有利样本。
+
+## 常见问题与进阶实例
+
+正温度重缩分差不改 logits 排名，却改变采样质量。Top-p 截断概率分布，温度重塑分布，具体处理顺序重要。logits (3,1) 时 T=1 首概率 .881，T=.5 为 .982，T=2 为 .731。
+
+低温对某任务提高一致，却可能固化错误且不供应事实。默认值依模型 API，可能不支持。固定模型提示及其他采样参数重复比较精确回答、引用和方差。
+
+零温属于特殊行为，不是数学上除零。
+
+## 实例推演与验证
+
+- logits(2,0)在温度0.5、1、2时首词元概率约0.982、0.881、0.731。温度在softmax前缩放，许多API零温作贪心。重复测多样性与事实错率，事实校准另做。

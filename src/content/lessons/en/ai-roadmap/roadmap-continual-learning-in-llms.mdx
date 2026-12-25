@@ -1,0 +1,32 @@
+---
+title: "What is Continual Learning in LLMs? Solving Catastrophic Forgetting"
+description: "Continual learning updates models as new tasks or distributions arrive."
+section: ai-roadmap
+order: 1109
+difficulty: advanced
+estimatedMinutes: 12
+related: [evaluation-security-and-adaptation, model-runtime-and-adaptation, roadmap-synthetic-data-for-llms, roadmap-reinforcement-learning-from-human-feedback-rlhf]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Continual learning updates models as new tasks or distributions arrive. New gradients can degrade old behavior; rehearsal, regularization or modular adapters mitigate some tradeoffs. Evaluation must retain representative previous tasks.
+
+## Customer decision and evidence
+
+A support model learns new product terminology but loses refusal behavior for old policies. Compare old/new slices, monitor data rights of rehearsal examples and preserve rollback. For rapidly changing facts consider retrieval before frequent retraining.
+
+## Decision checkpoint
+
+Release gate — Require no critical regression on prior tasks, including safety behavior and core customer functionality. Version adapters and retained data; if new data is factual rather than behavioral, test index update.
+
+## Common questions and worked examples
+
+RAG updates external evidence without changing weights, continual learning changes model/adapter over time. Scratch retraining can recover global mix but costly and rights/data availability constrained. LoRA can isolate task adapters and reduce trainable memory but sequential updates may still forget and adapter management grows.
+
+EWC (Elastic Weight Consolidation) penalizes changes to parameters estimated important to earlier tasks, often using Fisher-information approximation; tradeoffs depend on tasks. Compare old/new slices after learning product terminology, replay permitted past data or use modular adapter, test prior refusal behavior. For current facts prefer index updates with versioned provenance.
+
+## Applied example verification
+
+- Train sequentially on new domain and measure old/new held-out tasks after each stage. Compare naive update, replay and frozen-base adapters; adapters may require routing and can still degrade behavior when activated. Use retrieval for changing facts when freshness matters; monitor forgetting and forward transfer.

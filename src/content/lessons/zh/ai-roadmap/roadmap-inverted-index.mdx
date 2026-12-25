@@ -1,0 +1,51 @@
+---
+title: "倒排索引、词项与位置"
+description: "倒排索引将词项映射到文档 ID 列表，可保存频次和位置。"
+section: ai-roadmap
+order: 508
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-does-semantic-search-work, roadmap-bm25]
+status: reviewed
+---
+
+## 底层机制
+
+倒排索引将词项映射到文档 ID 列表，可保存频次和位置。分析器决定匹配行为，列表交集实现合取，位置支持短语。索引段及合并影响更新成本。
+
+## 客户场景中的判断与验证
+
+SKU X-123 若被分析器按标点拆分，可能混淆相近编号。编号保留精确字段，并测试多语言切词。测更新删除可见性及权限过滤。
+
+## 工程判断检查点
+
+结构检查：保存分析文本及必要的未分词精确字段。比较短语与词项合取，测试停用词对领域否定及标识的影响。
+
+## 常见问题与进阶实例
+
+倒排列表关联词项与文档 ID，可含频次位置。查询文档用兼容分析：大小写、词干分词保领域语义。停用词可选，否定短语有风险。
+
+排序列表可高效合并交集及 ID 差压缩。Elasticsearch 词汇字段用 Lucene 倒排，另有向量结构。玩具 alpha→[1,3,8]、beta→[2,3,8,9]，AND 交 [3,8]；短语需位置不同于合取。
+
+测大小写语言分析、精确编号、删更新可见及权限。
+
+### 可复现实验与校验
+
+列表求交后用位置验证真正短语，不假定词相邻。
+
+```python
+postings = {"alpha": {1, 3, 8}, "beta": {2, 3, 8, 9}}
+positions = {3: {"alpha": [0], "beta": [3]}, 8: {"alpha": [1], "beta": [2]}}
+both = postings["alpha"] & postings["beta"]
+phrase = {doc for doc in both
+          if any(i + 1 in positions[doc]["beta"]
+                 for i in positions[doc]["alpha"])}
+assert both == {3, 8}
+assert phrase == {8}
+```
+
+## 实例推演与验证
+
+- 文档red pump fails及pump runs，pump倒排含两个ID，red仅第一。索引查询分析一致；大小写折叠词干或停用词会改义时保料号及否定。比较倒排大小及查询成本与全扫描。
+
+- AND交有序倒排OR并集。A中pump位置2 fails位置3匹配短语pump fails；2与5不匹配。测短语顺序、重复词及分析器位置空隙。

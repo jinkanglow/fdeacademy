@@ -1,0 +1,34 @@
+---
+title: "How does a deep research agent work?"
+description: "A research agent decomposes questions, retrieves sources, extracts claims, handles contradictions and synthesizes cited results."
+section: ai-roadmap
+order: 631
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-how-do-browser-agents-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+A research agent decomposes questions, retrieves sources, extracts claims, handles contradictions and synthesizes cited results. Search breadth, source trust, recency and relevance determine evidence quality. Stop criteria should specify required evidence, not only time.
+
+## Customer decision and evidence
+
+For a technical recommendation, compare primary docs and implementation versions; flag conflicting evidence and unsupported claims. Evaluate citation entailment and missing key sources. Budget search and avoid reproducing entire copyrighted articles.
+
+## Decision checkpoint
+
+Evidence contract — A research answer lists claim, supporting source, source date and uncertainty. Track primary-source coverage and contradictions; a citation merely associated with the topic is not sufficient support.
+
+## Common questions and worked examples
+
+Research time depends on sources, depth, tool latency and budget; no fixed duration. Citations may be real but irrelevant or stale, so inspect passages and dates. Stop when specified evidence coverage is reached, key conflicts resolved or budget exhausted; disclose gaps.
+
+Multi-agent research can speed independent source collection but adds token/coordination cost, and sources may be duplicated. Example market/task technical research plan primary docs, gather claim-level passages, reconcile contradictory versions, write synthesis with links. Verify citation entails claim, note uncertainty and avoid quoting excessive source text.
+
+Compare single and parallel evidence quality and actual cost.
+
+## Applied example verification
+
+- For infrastructure migration, build evidence questions for cost, security, effort, data transfer and exit options. Record claim-source-date triples and source authority. Identify unanswered questions and perform bounded targeted retrieval; compare recommendation sensitivity to assumptions and explicitly mark unresolved evidence.

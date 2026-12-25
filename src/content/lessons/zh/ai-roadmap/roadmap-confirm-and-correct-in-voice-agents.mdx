@@ -1,0 +1,32 @@
+---
+title: "误听确认与纠正策略"
+description: "ASR 置信度依模型且可能失准。"
+section: ai-roadmap
+order: 1329
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-structured-inputs-in-voice-agents, roadmap-conversation-state-in-voice-agents]
+status: reviewed
+---
+
+## 底层机制
+
+ASR 置信度依模型且可能失准。显式确认复述重要字段并问是非；隐式确认复述上下文并继续。按后果、不确定性及对话负担选择。
+
+## 客户场景中的判断与验证
+
+退款复述金额和收款人并要求肯定回应。发生纠正时使旧确认失效，重算拟议效果。追踪字段错及不必要确认，提供拼读或按键。
+
+## 工程判断检查点
+
+政策：不可逆高影响字段显式确认，仅批准低风险上下文可隐式确认。评价错误接受、错误拒绝及轮数，按后果选阈值。
+
+## 常见问题与进阶实例
+
+LLM 接不完美转录未必知声学歧义，置信可能失准。N-best 提备选识别，领域约束有益非真值。反复失败提供拼读按键文字人工。
+
+相关低风险可一起确认，高影响字段需明确同意避免歧义。ASR 听 fifteen/fifty，针对澄清再复述金额，不能从历史猜。写前测置信阈值及纠正，测误接受复核轮负担。
+
+## 实例推演与验证
+
+- 用ASR备选字段验证定位歧义数字，让用户仅纠正不确定后缀保已验前缀。标注音频校准置信，按行动风险定确认。最终预订合读日期时间人数，纠正使旧批准失效。测修正成功及额外轮次。

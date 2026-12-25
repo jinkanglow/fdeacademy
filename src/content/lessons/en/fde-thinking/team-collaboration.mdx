@@ -5,11 +5,11 @@ section: fde-thinking
 order: 2
 difficulty: intermediate
 estimatedMinutes: 10
-related: [executive-communication, knowledge-management]
+related: [executive-communication, knowledge-management, team-topologies]
 status: reviewed
 ---
 
-An FDE works across organizational boundaries — between the customer's business team, their IT department, their executives, and their own engineering team. Effective collaboration is not a soft skill; it is a core technical capability that determines whether solutions get built, deployed, and adopted.
+Coordination fails at shared dependencies when teams disagree about contracts or ownership. Record interface changes, integration deadlines and decision rights where the affected teams can resolve them before release.
 
 ## Cross-functional team facilitation
 
@@ -24,9 +24,13 @@ The FDE often becomes the connective tissue between these groups. This requires:
 
 **Translating between vocabularies.** The same concept may have different names in different departments. A "customer" in sales is a "counterparty" in compliance and an "account" in the CRM. Map terminology explicitly and use the audience's language.
 
-**Facilitating shared understanding.** Bring stakeholders together around concrete artifacts — process maps, data flows, prototypes — rather than abstract discussions. Shared artifacts reduce miscommunication.
+**Facilitating shared understanding.** Bring stakeholders together around concrete artifacts (process maps, data flows, prototypes) rather than abstract discussions. Shared artifacts reduce miscommunication.
 
-**Managing competing priorities.** Different stakeholders want different things. The business wants speed, IT wants security, users want simplicity. Surface these tensions explicitly and facilitate trade-off decisions rather than letting them remain implicit conflicts.
+**Managing competing priorities.** Different stakeholders want different things. The business wants speed, IT wants security, users want simplicity. Surface these tensions explicitly and help teams decide on trade-offs rather than letting them remain implicit conflicts.
+
+Choose the collaboration mode to match the dependency. **Collaborate** when two teams have unresolved shared work and need frequent joint learning; keep this time-bounded because constant coordination is expensive. Offer **X-as-a-service** when a team can provide a stable interface or capability that another team can consume with little coordination. Use **facilitation** when one team needs another's expertise to gain a capability, then reduce the dependency as knowledge transfers. These modes describe how teams interact around a service or piece of work. If an FDE is repeatedly translating every request or approving every change, treat that as a signal that the interface, ownership, or team boundary needs repair.
+
+Use the [team topology lesson](/en/learn/fde-thinking/team-topologies/) to decide which durable responsibility belongs with a stream-aligned, platform, enabling, or complicated-subsystem team. Keep the distinction clear: topology names a team's responsibility; an interaction mode names how two teams work together now. Repeated collaboration can be appropriate during discovery, but if it persists around routine work, identify the contract, capability, or decision right that would let the receiving team move independently.
 
 ## Remote collaboration
 
@@ -34,17 +38,17 @@ Many FDE engagements involve distributed teams. Remote collaboration requires de
 
 - **Over-communicate context.** What is obvious when you share a room is invisible when you work remotely. Document decisions, share progress visually, and explain the reasoning behind changes.
 - **Use asynchronous communication effectively.** Write clear, self-contained messages. Include context, the question or decision needed, and a deadline. Do not assume people read Slack in real-time.
-- **Schedule synchronous time deliberately.** Use meetings for decisions, alignment, and relationship-building — not for status updates that can be read.
+- **Schedule synchronous time deliberately.** Use meetings for decisions, alignment, and relationship-building, not for status updates that can be read.
 - **Create visual shared spaces.** Shared dashboards, project boards, and documentation repositories keep distributed teams aligned.
 
 ## Conflict resolution
 
 Conflict is normal in cross-functional work. Common sources:
 
-- **Priority conflicts** — Different teams value different outcomes
-- **Resource conflicts** — Multiple projects compete for the same people or systems
-- **Technical disagreements** — Different approaches with legitimate trade-offs
-- **Cultural conflicts** — Different working styles, communication norms, or decision-making processes
+- **Priority conflicts**. Different teams value different outcomes
+- **Resource conflicts**. Multiple projects compete for the same people or systems
+- **Technical disagreements**. Different approaches with legitimate trade-offs
+- **Cultural conflicts**. Different working styles, communication norms, or decision-making processes
 
 Resolution approaches:
 
@@ -58,9 +62,9 @@ Resolution approaches:
 
 FDE work generates knowledge that must be shared effectively:
 
-- **Decision logs** — Why was this approach chosen? What alternatives were considered?
-- **Technical documentation** — Architecture, integration patterns, operational procedures
-- **Lessons learned** — What worked, what did not, and what should be done differently next time
-- **Domain knowledge** — Industry patterns, customer-specific context, and stakeholder relationships
+- **Decision logs**. Why was this approach chosen? What alternatives were considered?
+- **Technical documentation**. Architecture, integration patterns, operational procedures
+- **Lessons learned**. What worked, what did not, and what should be done differently next time
+- **Domain knowledge**. Industry patterns, customer-specific context, and stakeholder relationships
 
 Share knowledge through durable artifacts (documents, wikis, code comments) rather than through conversations alone. Conversations are ephemeral; documents persist.

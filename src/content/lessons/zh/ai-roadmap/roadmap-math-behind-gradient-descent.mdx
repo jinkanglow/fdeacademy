@@ -1,0 +1,45 @@
+---
+title: "梯度下降的优化判断"
+description: "梯度下降从 w 减去学习率乘损失梯度。"
+section: ai-roadmap
+order: 114
+difficulty: beginner
+estimatedMinutes: 12
+related: [ml-decision-foundations, training-and-context-mechanics, roadmap-logits-in-machine-learning, roadmap-reinforcement-learning]
+status: reviewed
+---
+
+## 底层机制
+
+梯度下降从 w 减去学习率乘损失梯度。导数描述局部敏感度，不保证全局最优。批梯度近似总体目标，优化器状态改变更新行为。
+
+## 客户场景中的判断与验证
+
+L=(w-3)^2 在 w=0 导数为 -6，学习率 0.1 后 w=0.6。过大学习率可能振荡或发散。观察损失、梯度范数与验证指标；停滞时检查标签和掩码。
+
+## 工程判断检查点
+
+诊断：提高学习率后损失发散，减小步长并检查梯度范数。若初始即停滞，先查冻结参数、目标掩码、数据和梯度流，不急于归咎容量。
+
+## 常见问题与进阶实例
+
+L=(w-4)^2、w=1 梯度 -6；η=.1 更新 1.6 再 2.08，趋 4。η=.8 在该二次函数上交替收敛，η=1 无衰减振荡。减梯度在局部下降，有限步长仍可能越过。
+
+MSE 平方残差防抵消且强调大误差，离群值时 MAE 或 Huber 或更适合。SGD 是随机估计，框架常指小批；自动微分用链式法则，优化器可加入动量自适应状态。学习率默认值只是实验起点，观察损失梯度验证，合理时用裁剪调度。
+
+### 可复现实验与校验
+
+用已知凸目标的损失收敛检查步长。
+
+```python
+def train(w, rate, steps):
+    for _ in range(steps):
+        w -= rate * 2 * (w - 4)
+    return w
+assert abs(train(1, .1, 30) - 4) < .01
+assert abs(train(1, 1, 30) - 4) == 3
+```
+
+## 实例推演与验证
+
+- L=(w1+2w2-5)^2在(1,1)残差-2，偏导(-4,-8)，.1更新(1.4,1.8)残差0损失0。其他组合亦最小，参数未必唯一物理效果。全批用全部、随机单样本、小批子集；框架常称SGD。导数局敏，有限步噪批需诊断。

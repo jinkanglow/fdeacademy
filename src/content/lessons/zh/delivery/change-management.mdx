@@ -4,12 +4,21 @@ description: 组织就绪评估、干系人对齐、培训赋能计划，以及�
 section: delivery
 order: 2
 difficulty: intermediate
-estimatedMinutes: 10
+estimatedMinutes: 18
 related: [project-delivery, continuous-optimization, training-enablement]
 status: reviewed
 ---
 
-构建可用的软件是必要条件，让组织采纳它才是更难的问题。变革管理是引导组织从当前状态转向新工作方式的学科，也是许多技术上成功的 FDE 项目未能产生持久价值的原因所在。
+采用率取决于新流程是否符合使用者的激励、权限和日常工作负担。观察用户在哪里退回旧工具，消除使这种选择合理的阻力。
+
+## 变革领导与采用学习路径
+
+- [组织变革领导力：动员与持续](/zh/learn/delivery/change-leadership-and-mobilization)
+- [人的变革与收益实现](/zh/learn/delivery/change-adoption-economics)
+- [ADKAR个人变革诊断与干预](/zh/learn/delivery/change-individual-adkar)
+- [组织变革项目、赞助与能力建设](/zh/learn/delivery/change-program-and-competency)
+- [变革底层机制：沟通、抵触与过渡](/zh/learn/delivery/change-behavior-and-communication)
+- [企业FDE实战：项目与变革综合判断](/zh/learn/delivery/project-change-integrated-case)
 
 ## 为什么变革管理重要
 
@@ -22,6 +31,55 @@ status: reviewed
 
 ## 组织就绪评估
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="cm1-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="cm1-oak" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#3a2818"/></linearGradient>
+  </defs>
+  <g transform="translate(360,240)">
+    <path d="M-180,-180 L0,-230 L180,-180 L0,-130 Z" fill="#5a4535" stroke="#3a2818" stroke-width="0.5"/>
+    <path d="M-180,-180 L-180,100 L0,150 L0,-130 Z" fill="#4a3828" stroke="#3a2818" stroke-width="0.5"/>
+    <path d="M180,-180 L180,100 L0,150 L0,-130 Z" fill="#3a2818" stroke="#2a1808" stroke-width="0.5"/>
+  </g>
+  <g transform="translate(280,160)">
+    <circle cx="0" cy="0" r="80" fill="#1e2430" stroke="#c8a84a" stroke-width="3"/>
+    <circle cx="0" cy="0" r="75" fill="#0d1117" stroke="#806020" stroke-width="1"/>
+    <path d="M0,0 L-70,-28 A75,75 0 0,1 -28,-70 Z" fill="#5a2020" opacity="0.3"/>
+    <path d="M0,0 L-28,-70 A75,75 0 0,1 28,-70 Z" fill="#5a5a20" opacity="0.3"/>
+    <path d="M0,0 L28,-70 A75,75 0 0,1 70,-28 Z" fill="#205a20" opacity="0.3"/>
+    <path d="M0,0 L70,-28 A75,75 0 0,1 75,0 Z" fill="#204a5a" opacity="0.3"/>
+    <text x="-55" y="-40" font-family="monospace" font-size="6" fill="#ff6b6b" transform="rotate(-60,-55,-40)">抵触</text>
+    <text x="-10" y="-62" font-family="monospace" font-size="6" fill="#ffe87a">谨慎</text>
+    <text x="38" y="-48" font-family="monospace" font-size="6" fill="#4aff8b" transform="rotate(30,38,-48)">就绪</text>
+    <text x="58" y="-15" font-family="monospace" font-size="6" fill="#4a9eff" transform="rotate(60,58,-15)">热切</text>
+    <line x1="0" y1="0" x2="50" y2="-45" stroke="#c8a84a" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="6" fill="url(#cm1-brass)" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="2.5" fill="#c8a84a"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">就绪度</text>
+  </g>
+  <g transform="translate(480,200)">
+    <rect x="-6" y="-100" width="12" height="160" rx="6" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="70" r="14" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    <rect x="-3" y="-60" width="6" height="130" rx="3" fill="#d04040"/>
+    <circle cx="0" cy="70" r="10" fill="#d04040"/>
+    <text x="0" y="-110" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">温度</text>
+  </g>
+  <g transform="translate(520,100)">
+    <rect x="-2" y="-40" width="4" height="50" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <path d="M0,-45 L20,-35 L0,-25 Z" fill="url(#cm1-brass)" stroke="#806020" stroke-width="0.4"/>
+    <path d="M0,-45 L-12,-38 L0,-25 Z" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+    <circle cx="0" cy="-45" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">情绪</text>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">变革就绪气象站</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">气压计读取组织就绪度；风向标追踪情绪方向</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">抵触 · 谨慎 · 就绪 · 热切</text>
+</svg>
+<figcaption>组织就绪度如气象站：黄铜气压计在四个区域（抵触、谨慎、就绪、热切）读取就绪水平，温度计测量组织温度，风向标追踪干系人情绪方向。</figcaption>
+</figure>
+
 部署方案前，评估组织的变革就绪度：
 
 **意识** — 干系人是否理解变革为什么发生？
@@ -30,7 +88,34 @@ status: reviewed
 **能力** — 他们是否能在日常工作中实际执行新流程？
 **强化** — 是否有机制来维持变革的持续？
 
-以上任何方面的缺口都预示采纳失败。需要主动应对。
+任何一环的薄弱都可能增加采用风险，但不能单凭该信号推断原因；要结合岗位、具体任务和真实工作证据诊断。
+
+应把这五个条件当作诊断链条，而不是五种可以互相替代的培训任务。如果用户不理解工作流为何改变，再多教程也无法建立认知。如果用户理解了变化，但新流程与激励相冲突或增加了未被抵消的工作量，问题可能出在意愿或方案设计。如果用户愿意改变却无法完成任务，应检查知识和练习条件。如果用户在培训中能操作、在生产环境却做不到，就要检查访问权限、工作负荷、权限配置和管理支持：实际能力取决于真实工作环境。若上线后使用率下降，可能缺少强化措施，也可能是新流程没有兑现承诺的收益。先与受影响用户核实失败发生在哪一环，再决定干预方式。
+
+ADKAR 是个人变革模型：这些字母描述一个人经历变革所需的条件，而不是整个组织一次性完成的五条工作流。项目可以用它区分证据，并协调沟通、赞助、辅导、培训和强化活动。它是诊断视角，不是因果证明，也不保证完成五类活动就一定产生采用。
+
+### 先诊断障碍，再选择活动
+
+| 观察到的信号 | 需要追问的问题 | 有用的证据 | 优先考虑的干预 |
+|---|---|---|---|
+| “我不知道为什么要改”；谣言填补信息空白 | 变革理由是否可信、具体，且与此岗位相关？ | 按岗位访谈、理解度检查、提出的问题、赞助者口径一致性 | 说明为何必须改变、不改变的后果、已决定事项和未确定事项；为经理提供一致且双向的沟通要点 |
+| 人们理解原因，但回避、拖延或破坏新流程 | 哪些个人或团队成本压过了预期收益？异议关乎损失、信任、负荷、激励还是不安全设计？ | 工作流观察、工作量对比、激励审查、保密反馈、按岗位归纳的阻力主题 | 处理真实损失和设计摩擦；让受影响者参与；使经理行为、工作容量和激励保持一致；不要试图说服人们忽略有效风险 |
+| 人们支持变革，却说不清或做不出新步骤 | 哪项任务、规则、例外或决策尚不清楚？ | 任务级评估、错误模式、情境题、支持请求 | 针对实际任务提供指导、工作辅助材料、示例和练习 |
+| 人们能讲清任务，却不能稳定完成 | 生产环境是否提供足够练习、时间、权限、访问、反馈和专家支持？ | 真实工作观察、实际条件下的熟练度、权限/访问检查、队列和错误数据 | 提供带教练习、受保护的时间、主管支持和专家协助，并移除系统或流程障碍 |
+| 初期开始使用，随后回到旧行为 | 变革是否实现了承诺结果？本地信号是否仍在奖励旧行为？ | 重复使用和结果趋势、例外路径、经理行为、用户反馈、绕行方式审查 | 先修复价值或工作流问题，再通过反馈、认可、责任机制和有用的结果可见性强化正确行为 |
+
+这些只是待验证的假设，并非一一对应。即使用户愿意且受过培训，功能不可用、集成故障、工作流不匹配或缺少权限也会造成低使用率。应按岗位、地点、经理、任务和上线时间分组；组织平均值会掩盖障碍所在。询问近期真实工作案例，而不只是对“阻力”的看法。
+
+### 把 ADKAR 用作一组连续检验
+
+1. **定义行为和结果。** 说明具体人员或岗位、要改变的动作、发生环境和业务结果。“采用平台”还不够可观察。
+2. **按受影响群体建立基线。** 结合访谈、观察、工作流与结果度量、访问检查。区分能力证据、态度和信息接触程度。
+3. **找到最早未满足的条件。** 尚未接受变革理由的人，未必能从高级操作培训中受益。同时检查其背后是否存在技术或组织障碍。
+4. **按障碍和责任人匹配行动。** 沟通可建立认知；可见的赞助者和经理可影响意愿与强化；培训支持知识；练习、访问、时间和辅导建立能力。没有单一角色负责整条链。
+5. **在真实工作中检验并复评。** 定义一个小而可观察的信号和复查日期。若信号未改善，应重新诊断，而不是重复同一种干预。
+6. **只强化能创造价值的行为。** 追踪持续、安全的任务表现和业务结果，而不是点击量或形式化合规。保留反馈渠道以发现意外后果。
+
+模型的诊断顺序是连续的，但个人和组织并非流水线。条件可能在上线后减弱、因任务而异，也可能被系统依赖阻断。环境改变时要重新评估；不要永久给某人贴上“缺乏意愿”或“没有能力”的标签。
 
 ## 干系人对齐策略
 
@@ -50,6 +135,10 @@ status: reviewed
 - **培训师培训** 项目在内部培养能支持同事的推广大使
 
 围绕用户的实际工作流设计培训，而不是围绕系统功能。用户关心的是如何完成他们的工作，而不是系统的架构。
+
+## 内部推动者与采用证据
+
+内部推动者能促进同伴学习和反馈，但不能证明工作流适用于所有人。邀请受影响岗位的代表，确保参与自愿，并提供直接报告摩擦和不安全绕行方式的渠道。通过说明哪些反馈已改变设计、哪些未采纳及原因，闭合反馈环。采用情况应结合任务完成率、重复使用、异常率、支持负担及不同岗位的结果来衡量；不能仅凭培训出席或积极评价推断采用成功。如果推动者只能靠额外且不可见的劳动维持使用，运营模式仍有缺口。
 
 ## 管理阻力
 
@@ -71,6 +160,62 @@ status: reviewed
 
 ## 渐进式推广
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <g transform="translate(360,380)">
+    <path d="M-300,0 L0,-35 L300,0 L0,35 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
+    <path d="M-300,0 L-300,10 L0,45 L0,35 Z" fill="#2a1a0a" stroke="#1a0a00" stroke-width="0.5"/>
+  </g>
+  <g transform="translate(160,310)">
+    <ellipse cx="0" cy="40" rx="18" ry="6" fill="#080c12" opacity="0.4"/>
+    <path d="M-14,40 Q-16,20 -12,0 Q-8,-20 0,-30 Q8,-20 12,0 Q16,20 14,40 Z" fill="#d04040" stroke="#901818" stroke-width="0.5"/>
+    <circle cx="0" cy="-22" r="12" fill="#f0d8c0" stroke="#c0a888" stroke-width="0.4"/>
+    <circle cx="-3" cy="-24" r="1.5" fill="#2a2018"/>
+    <circle cx="3" cy="-24" r="1.5" fill="#2a2018"/>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">试点</text>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="6" fill="#3d4a5c">5-10人</text>
+  </g>
+  <g transform="translate(300,290)">
+    <ellipse cx="0" cy="55" rx="24" ry="8" fill="#080c12" opacity="0.4"/>
+    <path d="M-20,55 Q-22,28 -16,0 Q-10,-25 0,-38 Q10,-25 16,0 Q22,28 20,55 Z" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="0" cy="-28" r="15" fill="#f0d8c0" stroke="#c0a888" stroke-width="0.4"/>
+    <circle cx="-4" cy="-30" r="1.8" fill="#2a2018"/>
+    <circle cx="4" cy="-30" r="1.8" fill="#2a2018"/>
+    <text x="0" y="73" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffe87a">先行者</text>
+    <text x="0" y="83" text-anchor="middle" font-family="monospace" font-size="6" fill="#3d4a5c">10-15%</text>
+  </g>
+  <g transform="translate(450,265)">
+    <ellipse cx="0" cy="72" rx="32" ry="10" fill="#080c12" opacity="0.4"/>
+    <path d="M-26,72 Q-30,36 -22,0 Q-14,-30 0,-48 Q14,-30 22,0 Q30,36 26,72 Z" fill="#4aff8b" stroke="#2a9e5a" stroke-width="0.5"/>
+    <circle cx="0" cy="-36" r="18" fill="#f0d8c0" stroke="#c0a888" stroke-width="0.4"/>
+    <circle cx="-5" cy="-38" r="2" fill="#2a2018"/>
+    <circle cx="5" cy="-38" r="2" fill="#2a2018"/>
+    <text x="0" y="90" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">多数</text>
+    <text x="0" y="100" text-anchor="middle" font-family="monospace" font-size="6" fill="#3d4a5c">60-70%</text>
+  </g>
+  <g transform="translate(600,235)">
+    <ellipse cx="0" cy="92" rx="40" ry="12" fill="#080c12" opacity="0.4"/>
+    <path d="M-34,92 Q-38,46 -28,0 Q-18,-38 0,-60 Q18,-38 28,0 Q38,46 34,92 Z" fill="#4a9eff" stroke="#2a5a9e" stroke-width="0.5"/>
+    <circle cx="0" cy="-45" r="22" fill="#f0d8c0" stroke="#c0a888" stroke-width="0.4"/>
+    <circle cx="-6" cy="-48" r="2.2" fill="#2a2018"/>
+    <circle cx="6" cy="-48" r="2.2" fill="#2a2018"/>
+    <text x="0" y="112" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">后进者</text>
+    <text x="0" y="122" text-anchor="middle" font-family="monospace" font-size="6" fill="#3d4a5c">15-20%</text>
+  </g>
+  <path d="M195,330 L260,315" fill="none" stroke="#5a6b80" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <polygon points="263,314 255,310 255,318" fill="#5a6b80" opacity="0.5"/>
+  <path d="M345,310 L410,295" fill="none" stroke="#5a6b80" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <polygon points="413,294 405,290 405,298" fill="#5a6b80" opacity="0.5"/>
+  <path d="M500,290 L560,270" fill="none" stroke="#5a6b80" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <polygon points="563,269 555,265 555,273" fill="#5a6b80" opacity="0.5"/>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">推广波次——套娃</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">从小开始，逐步扩大——每波包含对下一波的经验</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">试点 · 先行者 · 多数 · 后进者</text>
+</svg>
+<figcaption>渐进式推广如套娃：每个嵌套娃娃代表一个波次——试点（最小，红色）、先行者（琥珀色）、多数（绿色）和后进者（最大，蓝色）。每波从前一波的经验中成长。</figcaption>
+</figure>
+
 先部署给小范围试点组，再逐步扩展：
 
 1. **试点** — 部署给一小群愿意尝试的早期采纳者。收集反馈、修复问题、完善培训材料。
@@ -79,3 +224,11 @@ status: reviewed
 4. **稳定** — 监控采纳指标、处理遗留问题、过渡到稳态运营。
 
 每个阶段都积累方案可行的证据，使下一次扩展更容易。
+
+### 案例诊断：新的案件管理流程
+
+新系统上线后，分析师仍在旁边维护电子表格。培训出席率很高，大多数人也能演示正常流程。但权限申请需要数天，复杂案件必须在系统外找经理审批，而团队考核仍奖励案件数量，并不奖励记录完整性。
+
+这些证据不足以支持“先增加培训”。常规案件的任务知识看起来已经足够；能力受到访问权限和不符合真实工作流的审批路径限制。由于绩效指标奖励速度而不是新的质量目标，意愿也可能受到削弱。交付负责人应先缩短权限开通路径，配置或明确支持审批例外，并调整经理的衡量指标。随后观察包含例外情况的代表性案件，按岗位比较完成时间、返工、电子表格使用和记录完整率。只有证据显示某项具体任务存在知识缺口时，才增加相应指导。强化措施应认可准确完成，并验证承诺的返工减少是否真的发生。
+
+其言外之意是：采用由人员、工作流、激励、权限和系统行为共同产生。让员工替有缺陷的运营模式兜底，可能让仪表盘更好看，却增加隐性劳动和风险。

@@ -1,0 +1,30 @@
+---
+title: "PKI and high-assurance service design"
+description: "Understand certificate trust, key protection, issuance lifecycle and build-versus-buy decisions for critical trust services."
+section: delivery
+order: 70
+difficulty: advanced
+estimatedMinutes: 18
+related: [secure-least-privilege-and-safe-proxies, project-procurement-and-vendor-control, secure-recovery-and-disaster-planning]
+status: reviewed
+---
+
+## Trust is encoded in a chain
+
+Public-key infrastructure binds public keys to identities through certificate issuance and validation. A relying party verifies a chain to a trusted root, signature, identity/name, validity period and applicable constraints. Revocation and trust-store behavior depend on protocol and client implementation. A certificate is not proof that application behavior is safe. A publicly trusted CA has demanding issuance, key management, audit and availability requirements; the chapter's historical design case illustrates why trust services require security and reliability together.
+
+Protect root and intermediate signing keys with appropriate hardened storage and scoped access, multi-party approval where required, audit and contingency. Separate issuance workflow from authorization and key usage. Automate routine certificate lifecycle with renewal before expiry, monitoring, validation and safe rotation. Maintain emergency revocation and replacement procedures. Avoid creating broad trust roots or bypassing validation to fix an outage.
+
+## Worked decision
+
+An enterprise has 800 internal service certificates with 90-day validity. Evenly distributed expiration implies roughly nine renewals/day, but deployments may cluster, creating spikes. Manual rotation risks expiry; implement authorized automated issuance/renewal, overlap trust during controlled migration, monitor days-to-expiry and verify clients validate expected identity. Test issuer outage, failed renewal, wrong SAN and revoked/expired chain in fixtures.
+
+Build-versus-buy: compare expertise, platform requirements, key custody, certification/audit obligations, lifecycle control, recovery and supplier dependency. For public trust, use appropriately established capabilities and assurance rather than assuming internal certificate infrastructure can become publicly trusted by configuration. Confirm applicable requirements with responsible security owners.
+
+## Judgment checkpoint
+
+A certificate expiry causes outage. Restore using authorized valid certificate, check identity, chain and deployment propagation; do not disable TLS verification. Investigate renewal, monitoring and ownership failures. Design redundancy and alerting around trust lifecycle.
+
+## Source
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapter 11.

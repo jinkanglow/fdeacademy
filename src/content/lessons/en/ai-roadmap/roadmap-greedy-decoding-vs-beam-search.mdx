@@ -1,0 +1,45 @@
+---
+title: "How do Greedy Decoding and Beam Search differ?"
+description: "Greedy picks a highest-probability token at each step."
+section: ai-roadmap
+order: 214
+difficulty: intermediate
+estimatedMinutes: 12
+related: [model-engineering, model-selection-and-inference, roadmap-evolution-of-llm-architecture, roadmap-how-does-temperature-control-llm-output]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Greedy picks a highest-probability token at each step. Beam search retains several prefixes ranked by accumulated score, often length adjusted. Locally optimal tokens need not maximize sequence probability; beam width raises compute.
+
+## Customer decision and evidence
+
+If first token A has p=.6 then best continuation .4, joint .24; B has p=.4 then .9, joint .36. Greedy loses B. Compare exact task success, repetition and latency; beam search is not a general factuality method.
+
+## Decision checkpoint
+
+Release check — For deterministic extraction, assess constrained greedy against beam with equal schema and evidence. Beam may improve sequence objective but lower business accuracy; compare full output validation and cost.
+
+## Common questions and worked examples
+
+Beam width one is typically greedy if scoring/ties and end handling match, but length penalties or implementation choices can differ. Wider beam maintains top cumulative prefix scores and can prune paths that later become optimal; even global maximum likelihood may produce generic output. Algorithms are deterministic under fixed scores, tie behavior and runtime, not across changing systems.
+
+For prefix probabilities A=.65, B=.35, next best A→p=.25 and B→q=.8, width two considers .1625 versus .28 and retains B. Creative replies often use sampling to increase diversity; structured prediction may prefer constrained decoding. In Hugging Face-style generation, verify version-specific num_beams and do_sample settings; test EOS, length and schema behavior before changing defaults.
+
+### Reproducible calculation and test
+
+A locally higher probability can have a worse full sequence likelihood.
+
+```python
+prefixes = {"A": .65, "B": .35}
+continuation = {"A": .25, "B": .8}
+greedy = max(prefixes, key=prefixes.get)
+best = max(prefixes, key=lambda x: prefixes[x] * continuation[x])
+assert greedy == "A"
+assert best == "B"
+```
+
+## Applied example verification
+
+- First branches have probabilities 0.6 and 0.4; best continuation probabilities 0.3 and 0.9 yield sequence scores 0.18 and 0.36. Greedy loses the higher scoring sequence, width-two beam can retain it. Sum natural log probabilities, define length normalization and EOS policy. Compare beam width, output quality, latency and memory on held-out examples.

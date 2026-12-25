@@ -1,0 +1,32 @@
+---
+title: "Secure debugging, forensics and auditability"
+description: "Collect actionable investigation evidence while protecting sensitive data and privileged debugging access."
+section: delivery
+order: 73
+difficulty: advanced
+estimatedMinutes: 18
+related: [devops-telemetry-and-observability, secure-least-privilege-and-safe-proxies, sre-postmortem-analysis]
+status: reviewed
+---
+
+## Debugging and investigation have different trust assumptions
+
+Debugging seeks why a system behaves incorrectly; security investigation may need to determine unauthorized actions while system components, logs or operators could be compromised. Define evidence provenance, time synchronization, access scope and retention. Store important logs outside the system being investigated where appropriate, with integrity protections and independent access. A missing event may mean no event, sampling, failure or tampering. Avoid overclaiming certainty.
+
+Log authentication/authorization decisions, administrative changes, sensitive actions, deployment/credential events and outcomes with correlation identifiers and timestamps. Redact secrets and unnecessary customer data. Design searchable structured records, consistent severity, version and actor/resource context. Test logs for completeness and safe behavior. Limit high-cardinality/sensitive exposure and set retention based on authorized policy.
+
+## Safe debugging access
+
+Expose read-only/range-scoped diagnostic APIs or proxies rather than broad direct production access when feasible. For exceptional inspection use time-limited authorized access, independent logging, least privilege and evidence handling. Do not edit evidence casually; preserve relevant snapshots and integrity hashes according to incident process. Investigators need clear distinction between observation, hypothesis and verified finding.
+
+## Worked investigation
+
+A user reports access to another tenant's document. Contain exposure, identify affected request IDs, verify authorization decision logs, retrieval filters, model context assembly and deployment version. Compare records with expected ownership and test synthetic reproduction. If logs lack document IDs, add scoped trace metadata after containment. Avoid sharing sensitive documents in broad channels. Determine known impact and uncertainty; escalate to authorized security/privacy owners.
+
+## Judgment checkpoint
+
+When investigating potential compromise, decide which systems can be trusted and which evidence requires independent confirmation. Preserve facts and timeline before destructive cleanup when safe; urgent containment can take precedence where required. Verify recovery using known-good sources and report remaining uncertainty.
+
+## Source
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapter 15.

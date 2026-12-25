@@ -1,0 +1,48 @@
+---
+title: "偏差方差与泛化"
+description: "在平方损失与标准假设下，期望预测误差可分为偏差平方、方差及不可约噪声。"
+section: ai-roadmap
+order: 106
+difficulty: beginner
+estimatedMinutes: 12
+related: [ml-decision-foundations, training-and-context-mechanics, roadmap-train-validation-test-split, roadmap-epoch-batch-and-iteration]
+status: reviewed
+---
+
+## 底层机制
+
+在平方损失与标准假设下，期望预测误差可分为偏差平方、方差及不可约噪声。更灵活模型可能降低近似偏差，却增加对采样的敏感度。
+
+## 客户场景中的判断与验证
+
+训练与验证误差均高，应检查缺失特征及欠拟合；训练误差低而验证波动，检查方差或泄漏。改变架构前比较学习曲线。
+
+## 工程判断检查点
+
+诊断：固定架构增加样本。验证差距缩小则更多代表性数据可能有益；若两曲线在不可接受误差处收敛，检查特征、目标或容量。
+
+## 常见问题与进阶实例
+
+对带噪二次函数，线性拟合不论样本数都缺曲率；高阶多项式可能追逐噪声且外推失稳。在多样本量下拟合不同阶数，绘制含不确定区间的训练验证曲线。偏差与方差可同时较高，尤其表征差且估计不稳。
+
+更多数据能改善估计但未必消除近似偏差；减正则或有用特征可帮助。延长训练只在优化未收敛时有用。零训练误差是警示非泛化必差的证明，现代过参数模型有时能泛化。
+
+不可约噪声相对于可用预测变量，增加缺失预测量可降低有效噪声下限。
+
+### 可复现实验与校验
+
+样本均值估计常数预测器，更多训练样本降低估计方差但不能表达曲线。
+
+```python
+from statistics import mean
+xs = [-2, -1, 0, 1, 2]
+ys = [x*x for x in xs]
+constant = mean(ys)
+mse = mean((y-constant)**2 for y in ys)
+assert mse > 0
+assert mean((y-x*x)**2 for x,y in zip(xs,ys)) == 0
+```
+
+## 实例推演与验证
+
+- 同噪声样本和多样本量比直线二次高灵活。直线缺曲率，高阶可拟噪声外推不稳。训验差大提示估计泄漏，两高可容量缺特征优化。验证调正则特征再跨种子核非盲复杂。

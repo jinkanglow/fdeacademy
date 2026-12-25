@@ -1,0 +1,49 @@
+---
+title: "RAG 的证据流与更新机制"
+description: "RAG 检索外部证据并据此生成。"
+section: ai-roadmap
+order: 501
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-embedding-model]
+status: reviewed
+---
+
+## 底层机制
+
+RAG 检索外部证据并据此生成。摄取构建可搜索表征，查询检索选择授权来源，生成综合声明。各阶段可能独立失败。
+
+## 客户场景中的判断与验证
+
+政策变化时发布新版本、重建索引、使缓存失效并测试生效日期查询。分别测证据召回与声明支持。索引时效和权限撤销属于服务契约。
+
+## 工程判断检查点
+
+发布产物：版本化来源清单、索引版本、检索来源 ID 及声明校验。强制撤权并保证旧段落与缓存在约定时效内消失。
+
+## 常见问题与进阶实例
+
+RAG 无须重训生成器，以推理输入增强。索引通常离线增量，查询嵌入与检索实时。多块补互补事实，但 k 增干扰和词元成本。
+
+引用需来源 ID 及逐声明校验，检索引用本身不证明支持。退货政策摄取版本化章节，租户日期过滤查询，取政策与例外再双来源生成。比较无检索、普通检索、金段。
+
+强制更新撤权，验证搜索缓存时效，缺必要证据拒答，分别评检索与答案。
+
+### 可复现实验与校验
+
+标注检索夹具区分证据覆盖与回答正确。
+
+```python
+required = {"policy-v7", "exception-v2"}
+retrieved = {"policy-v7", "glossary"}
+recall = len(required & retrieved)/len(required)
+assert recall == .5
+assert not required.issubset(retrieved)
+# A system requiring both sources must abstain or retrieve again.
+```
+
+## 实例推演与验证
+
+- 使用昨日变更答案的版本化内部政策。比较闭卷生成与检索授权最新版，评答对、引用支持和缺记录时弃答。检索不需更新模型权重即可访问证据。
+
+- 按章节索引源偏移、元数据与嵌入。双条款问题测top1与top5双证据召回，再测上下文噪音及最终有据正确率。返回块前鉴权并重索引变更章节。

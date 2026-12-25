@@ -1,0 +1,30 @@
+---
+title: "Secure recovery, disaster planning and emergency readiness"
+description: "Design trustworthy recovery when production, management systems or credentials may be compromised."
+section: delivery
+order: 68
+difficulty: advanced
+estimatedMinutes: 18
+related: [secure-resilience-and-blast-radius, sre-oncall-incident-command, project-risk-and-uncertainty]
+status: reviewed
+---
+
+## Recovery requires a trustworthy starting point
+
+Availability recovery restores service; security recovery must also restore trust in code, credentials, configuration, data and control systems. A compromised backup or orchestration system can reintroduce an attacker. Establish recovery objectives: RTO is target time to restore agreed service, RPO target tolerated data loss measured in time. Validate against business impact and dependencies. Restore tests must prove usable and authorized data, not merely completed copying.
+
+Design independent recovery channels: protected known-good artifacts, versioned infrastructure, isolated backups with integrity and appropriate access, separate emergency identities, communications and control-plane alternatives. Protect backups against unauthorized modification/deletion and test key availability. Consider disaster scenarios affecting people, facilities, regional services, suppliers, identity or management infrastructure.
+
+## Worked disaster drill
+
+A cloud account loses normal administrative access while a suspected compromised deployment remains active. Escalate via preapproved emergency path, contain exposure, preserve appropriate evidence and use independently protected credentials to establish a clean recovery environment. Rebuild from verified artifact/configuration, restore backup with integrity and point-in-time validation, rotate affected secrets, verify authorization and business correctness, then stage traffic. Avoid restoring compromised state blindly.
+
+If backups are taken every 15 minutes, that interval is only a nominal RPO; replication failure or corruption can make actual recoverable point older. If transfer 500 GiB over effective 100 MiB/s, minimum copy time 5,120 seconds (85.3 minutes) plus verification, rebuild and traffic cutover. A 30-minute RTO is infeasible under this path. Consider alternate replica, smaller critical dataset or faster recovery design and reassess RPO.
+
+## Disaster planning judgment
+
+Map scenarios, critical functions, response team, decision authority, communication alternatives, prestaged capacity and resource access. Run tabletop and practical restore exercises with changing conditions and unavailable participants. Record drill results, gaps and remediate. Choose recovery order from critical dependencies and security integrity, not just system labels.
+
+## Source
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapters 9 and 16.

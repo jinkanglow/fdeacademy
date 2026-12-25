@@ -1,85 +1,150 @@
 ---
-title: 六大知识领域
-description: 详细解读 FDE 六大知识领域、十九个二级主题及其相互关联，构成完整的能力模型。
+title: FDE 知识领域
+description: 我如何将 FDE 能力组织为六个领域、十九个主题和相互关联的课程。
 section: introduction
 order: 2
 difficulty: beginner
-estimatedMinutes: 10
+estimatedMinutes: 12
 related: [what-is-fde, learning-paths]
-status: reviewed
+status: demonstration
 ---
 
-FDE 知识体系由六个一级领域、十九个二级主题和七十五个三级知识点组成。这一结构并非随意设定——它反映了在企业环境中有效开展前线部署工作所需的真实能力。
+我将 FDE 能力分为六大领域、十九个主题。客户流程决策决定数据与工程需求，架构决定哪些变更仍可负担，交付与沟通决定技术能力能否进入日常业务。
 
-## 领域一：业务洞察力
+## 六个领域与十九个主题
 
-业务洞察力是深入理解客户世界、识别技术创造价值切入点的能力。包含四个二级主题：
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="hex-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a8a9a"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="hex-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a2a3a" stop-opacity="0.8"/><stop offset="100%" stop-color="#0d1117" stop-opacity="0.9"/></linearGradient>
+  </defs>
+  <g transform="translate(360,260)">
+    <ellipse cx="0" cy="140" rx="280" ry="30" fill="#080c12" opacity="0.4"/>
+    <path d="M-260,120 L0,50 L260,120 L260,140 L0,210 L-260,140 Z" fill="#2a2a2a" stroke="#1a1a1a" stroke-width="0.5"/>
+    <path d="M-260,120 L0,50 L260,120 L0,190 Z" fill="#3a3a3a" stroke="#2a2a2a" stroke-width="0.5"/>
+  </g>
+  <g transform="translate(220,140)">
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="0" y1="4" x2="-15" y2="-26" stroke="#ff6b6b" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b6b">业务</text>
+  </g>
+  <g transform="translate(500,140)">
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="0" y1="4" x2="10" y2="-28" stroke="#4a9eff" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">架构</text>
+  </g>
+  <g transform="translate(140,270)">
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="0" y1="4" x2="26" y2="-15" stroke="#4aff8b" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">数据</text>
+  </g>
+  <g transform="translate(360,270)">
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="0" y1="4" x2="-26" y2="-15" stroke="#ffe87a" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#ffe87a">AI</text>
+  </g>
+  <g transform="translate(580,270)">
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="0" y1="4" x2="28" y2="-10" stroke="#c8a84a" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#c8a84a">交付</text>
+  </g>
+  <g transform="translate(360,400)">
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="0" y1="4" x2="0" y2="-30" stroke="#c0a0ff" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#c0a0ff">沟通</text>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">领域仪表盘</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">每个仪表读取项目对该能力的需求——指针随项目变化</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">6 领域 · 19 主题 · 1 仪表盘</text>
+</svg>
+<figcaption>六大 FDE 知识领域组成仪表盘：每个仪表读取项目对该能力的需求。指针位置随项目变化——没有两个项目的读数相同。</figcaption>
+</figure>
 
-**需求发现**涵盖在表面请求背后挖掘真实问题的技巧。核心知识点包括干系人访谈方法、痛点分析、需求优先级框架，以及显性需求与隐性需求的区分。
+| 领域 | 我框架中的主题 | 我用来培养该能力的课程 |
+|---|---|---|
+| **业务洞察力** | 行业领域知识；需求分析与问题定义；价值识别与量化 | [行业分析](/zh/learn/business/industry-analysis)、[行业数据模式](/zh/learn/business/industry-data-patterns)、[问题发现](/zh/learn/workflow/discovery-process)、[需求转化](/zh/learn/workflow/requirements-to-solution)、[流程建模](/zh/learn/business/business-process-modeling)、[价值量化](/zh/learn/business/value-quantification) |
+| **技术工程力** | 数据工程；平台深度掌握；全栈快速原型开发 | [数据工程](/zh/learn/data-systems/data-engineering-fundamentals)、[数据质量](/zh/learn/data-systems/data-quality-management)、[系统集成](/zh/learn/data-systems/system-integration-patterns)、[平台工具](/zh/learn/data-systems/platform-tooling)、[快速原型赛道](/zh/tracks/software-deployment) |
+| **解决方案力** | 架构设计思维；售前与方案叙事；从 PoC 到规模化 | [方案设计](/zh/learn/architecture/solution-design)、[架构评估](/zh/learn/architecture/architecture-evaluation)、[技术叙事](/zh/learn/fde-thinking/technical-storytelling)、[范围与交付赛道](/zh/tracks/enterprise-delivery) |
+| **AI 增强力** | AI 工具链应用；提示工程；AI 驱动的交付加速 | [模型工程](/zh/learn/ai-engineering/model-engineering)、[人机协作工作流](/zh/learn/ai-engineering/human-ai-workflows)、[AI 工程赛道](/zh/tracks/ai-engineering) |
+| **交付与变革力** | 敏捷交付管理；用户采纳与变革推动；一线问题解决 | [项目交付](/zh/learn/delivery/project-delivery)、[变革管理](/zh/learn/delivery/change-management)、[反馈系统](/zh/learn/delivery/feedback-systems)、[生产可观测性](/zh/learn/data-systems/observability-monitoring) |
+| **沟通与领导力** | 跨层级沟通；写作与文档能力；演讲与汇报；现场决策与应变 | [高管沟通](/zh/learn/fde-thinking/executive-communication)、[书面沟通](/zh/learn/fde-thinking/written-communication)、[技术叙事](/zh/learn/fde-thinking/technical-storytelling)、[冲突解决](/zh/learn/fde-thinking/conflict-resolution) |
 
-**行业认知**关注 FDE 在特定垂直行业有效工作所需的领域知识。包括行业价值链分析、监管与合规意识、竞争格局理解和行业特有的数据模式。
+我把这些领域看作彼此连接的能力，而不是一张待勾选的清单。例如，原型只有在数据可信、操作符合客户权限、工作流负责人能够持续运营时才有价值。平台专属说明会链接到当前官方文档；实际行为仍取决于客户环境的配置和授权模型。
 
-**业务建模**聚焦于将业务运营翻译为正式模型。知识点覆盖业务流程映射、业务领域的实体关系建模、工作流自动化识别和业务规则形式化。
+## 如何使用本页
 
-**价值量化**致力于衡量和传达技术方案的业务影响。包括 ROI 计算框架、KPI 定义与衡量、商业论证构建和价值实现追踪。
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="cmp-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  <g transform="translate(360,380)">
+    <ellipse cx="0" cy="12" rx="280" ry="30" fill="#080c12" opacity="0.4"/>
+    <path d="M-260,0 L0,-65 L260,0 L0,65 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
+    <path d="M-260,0 L-260,10 L0,75 L0,65 Z" fill="#2a1a0a" stroke="#1a0a00" stroke-width="0.5"/>
+    <path d="M260,0 L260,10 L0,75 L0,65 Z" fill="#1a0a00" stroke="#1a0a00" stroke-width="0.5"/>
+  </g>
+  <g transform="translate(360,330)">
+    <path d="M-180,-10 L0,-55 L180,-10 L0,35 Z" fill="#e8e0d0" stroke="#c0b8a0" stroke-width="0.5"/>
+    <ellipse cx="-40" cy="-5" rx="60" ry="20" fill="none" stroke="#8a9070" stroke-width="0.5" opacity="0.6"/>
+    <ellipse cx="-40" cy="-5" rx="45" ry="15" fill="none" stroke="#8a9070" stroke-width="0.5" opacity="0.5"/>
+    <ellipse cx="-40" cy="-5" rx="30" ry="10" fill="none" stroke="#8a9070" stroke-width="0.5" opacity="0.4"/>
+    <ellipse cx="60" cy="5" rx="50" ry="16" fill="none" stroke="#8a9070" stroke-width="0.5" opacity="0.5"/>
+    <ellipse cx="60" cy="5" rx="35" ry="11" fill="none" stroke="#8a9070" stroke-width="0.5" opacity="0.4"/>
+    <circle cx="-80" cy="10" r="3" fill="#4a9eff" opacity="0.7"/>
+    <circle cx="-10" cy="-15" r="3" fill="#4aff8b" opacity="0.7"/>
+    <circle cx="80" cy="-5" r="3" fill="#ffe87a" opacity="0.7"/>
+    <circle cx="40" cy="15" r="3" fill="#c8a84a" opacity="0.7"/>
+    <path d="M-80,10 Q-45,-5 -10,-15" fill="none" stroke="#4a9eff" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+    <path d="M-10,-15 Q35,-10 80,-5" fill="none" stroke="#4aff8b" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+    <path d="M80,-5 Q60,8 40,15" fill="none" stroke="#ffe87a" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+  </g>
+  <g transform="translate(360,200)">
+    <circle cx="0" cy="0" r="80" fill="#2a3040" stroke="url(#cmp-brass)" stroke-width="3"/>
+    <circle cx="0" cy="0" r="74" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.5"/>
+    {[0,90,180,270].map((a, i) => (
+      <line key={`cd${i}`} x1={Math.sin(a*Math.PI/180)*60} y1={-Math.cos(a*Math.PI/180)*60} x2={Math.sin(a*Math.PI/180)*70} y2={-Math.cos(a*Math.PI/180)*70} stroke="#c8a84a" stroke-width="2"/>
+    ))}
+    {[45,135,225,315].map((a, i) => (
+      <line key={`mn${i}`} x1={Math.sin(a*Math.PI/180)*62} y1={-Math.cos(a*Math.PI/180)*62} x2={Math.sin(a*Math.PI/180)*70} y2={-Math.cos(a*Math.PI/180)*70} stroke="#5a6b80" stroke-width="1"/>
+    ))}
+    <text x="0" y="-48" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a9eff" font-weight="bold">基础</text>
+    <text x="52" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">数据</text>
+    <text x="0" y="56" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffe87a">交付</text>
+    <text x="-52" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#c0a0ff">AI</text>
+    <path d="M0,-42 L4,10 L0,6 L-4,10 Z" fill="#d04040" stroke="#901818" stroke-width="0.3"/>
+    <path d="M0,42 L4,-10 L0,-6 L-4,-10 Z" fill="#e8e0d0" stroke="#c0b8a0" stroke-width="0.3" opacity="0.5"/>
+    <circle cx="0" cy="0" r="6" fill="url(#cmp-brass)" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="3" fill="#c8a84a"/>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">课程罗盘</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">按目标定向——罗盘在课程地图上指出四个学习方向</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">基础 · 数据 · AI · 交付</text>
+</svg>
+<figcaption>课程罗盘：黄铜罗盘在等高线课程地图上指出四个学习方向——基础（北）、数据（东）、交付（南）、AI（西）。地图上的路径标记是不同学习路线上的路标。</figcaption>
+</figure>
 
-## 领域二：技术工程力
+我建议先读[什么是 FDE？](/zh/learn/introduction/what-is-fde)了解岗位边界，再从[学习路径](/zh/learn/introduction/learning-paths)中选择路线。你可以用上表找到支撑各项能力的课程。我有时会把一个主题拆到多篇课里，因为真实工作会跨越业务、数据和交付边界。
 
-技术工程力涵盖 FDE 构建和集成方案所需的系统与基础设施技能：
-
-**数据工程** — 数据管道设计、ETL/ELT 模式、数据质量管理，以及实时处理与批处理的权衡。
-
-**系统集成** — API 设计与消费、中间件模式、遗留系统集成策略和事件驱动架构。
-
-**平台工具** — 开发环境搭建、CI/CD 流水线、监控与可观测性，以及用于快速部署的基础设施即代码。
-
-## 领域三：解决方案力
-
-解决方案力在业务需求与技术实现之间架起桥梁：
-
-**方案设计** — 端到端方案蓝图、组件架构、数据流设计和用户体验考量。
-
-**技术选型** — 框架与工具评估、自建与外购分析、技术风险评估和可扩展性规划。
-
-**架构评估** — 架构评审流程、非功能需求验证、安全架构评估和技术债评估。
-
-## 领域四：AI 增强力
-
-AI 增强力关注人工智能在企业方案中日益增长的作用：
-
-**AI 应用设计** — 识别适合 AI 的问题、设计人机协作工作流、定义 AI 功能的成功指标、管理用户预期。
-
-**模型工程** — 模型选择与评估、提示词工程、微调策略和模型部署模式。
-
-**AI 治理** — 负责任 AI 框架、偏差检测与缓解、模型监控与漂移检测、AI 系统的合规要求。
-
-## 领域五：交付与变革力
-
-交付与变革力确保技术方案转化为持久的组织价值：
-
-**项目交付** — 企业环境中的敏捷交付、里程碑规划与追踪、风险管理和质量保证流程。
-
-**变革管理** — 组织准备度评估、干系人对齐策略、培训与赋能计划和阻力管理。
-
-**持续优化** — 部署后监控、迭代改进循环、反馈收集系统和价值实现衡量。
-
-## 领域六：沟通与领导力
-
-沟通与领导力是让所有其他领域有效运转的结缔组织：
-
-**干系人沟通** — 高管沟通、技术到业务的翻译、演示与叙事、面向不同受众的书面沟通。
-
-**团队协作** — 跨职能团队促进、远程协作实践、冲突解决和知识共享。
-
-**知识管理** — 文档实践、经验教训捕获、机构知识转移和实践社区建设。
-
-## 领域间的关联
-
-六大领域并非孤立运作。知识体系定义了知识点之间的 238 种关系，形成了一张相互关联的能力网络。例如：
-
-- 业务建模（领域一）为方案设计（领域三）提供输入
-- 数据工程（领域二）为 AI 应用设计（领域四）提供支撑
-- 变革管理（领域五）依赖于干系人沟通（领域六）
-- 架构评估（领域三）反馈到价值量化（领域一）
-
-理解这些关联，是区分一个能执行任务的 FDE 和一个能设计并交付完整方案的 FDE 的关键。
+我也会用依赖、约束、组合、扩展、演进、类比和对比等关系来思考课程结构。这些关系能解释为什么某个概念应先于或伴随另一个概念。网站会在有助于学习时链接课程；这些链接是导航辅助，不代表每条关系都已编码成正式知识图谱。

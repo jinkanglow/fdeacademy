@@ -1,0 +1,42 @@
+---
+title: "ColBERT 后期交互"
+description: "ColBERT 独立编码查询和文档词元，后期交互对每个查询词元选文档词元最大相似度再求和。"
+section: ai-roadmap
+order: 518
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-do-query-rewriting-and-multi-query-retrieval-work, roadmap-how-do-image-embeddings-work]
+status: reviewed
+---
+
+## 底层机制
+
+ColBERT 独立编码查询和文档词元，后期交互对每个查询词元选文档词元最大相似度再求和。词元表征保留更细匹配但增加索引成本。
+
+## 客户场景中的判断与验证
+
+查询 red、valve 最大相似 .9、.8 得 1.7，可能来自无关短语。验证合取与否定。对比稠密双编码器加重排的召回及存储。
+
+## 工程判断检查点
+
+索引测算：统计每段存储词元向量数、维度及精度，估计相对每段单向量占用。扩语料前验证 MaxSim 在精确词与否定测试上的区别收益。
+
+## 常见问题与进阶实例
+
+ColBERT 独立编码文档查询词元，文档向量可预计算；交叉编码联合注意依两者。后期交互可超单向量细匹配但增存储查询，不普遍优。适当索引剪枝可首阶段或重排用于 RAG；兼容词元图块可扩其他模态。
+
+两查询词元三文档相似行 [.8,.1,.3]、[.2,.6,.4]，MaxSim=.8+.6=1.4。比较压缩索引及双/交叉编码器在精确实体否定；独立最大值不保证邻接。
+
+### 可复现实验与校验
+
+每查询词元贡献最大相似而非平均，此分不落实短语邻接。
+
+```python
+similarities = [[.8, .1, .3], [.2, .6, .4]]
+maxsim = sum(max(row) for row in similarities)
+assert abs(maxsim - 1.4) < 1e-9
+```
+
+## 实例推演与验证
+
+- 两个查询词元最佳文档相似0.9及0.7，MaxSim和1.6，额外无关词不变。另一文档最大0.8和0.4得1.2，双路softmax正例概率约0.599损失0.513纳特。测缺精确词、长段、多向量存储。

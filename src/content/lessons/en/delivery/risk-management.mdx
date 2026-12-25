@@ -9,7 +9,112 @@ related: [project-delivery, stakeholder-mapping]
 status: reviewed
 ---
 
-Every FDE engagement carries risk. The customer's environment is partially understood, timelines are compressed, and requirements shift as discovery reveals new information. Effective risk management does not eliminate uncertainty — it makes uncertainty visible so you can act on it before it becomes a crisis.
+Record risks at the dependency or decision that can cause a measurable loss. Assign the person able to act, the earliest observable warning, and the intervention that limits damage while preserving a recovery path.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="rm-boiler" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="rm-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="rm-pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+  </defs>
+  {/* BASE */}
+  <g transform="translate(360,410)">
+    <ellipse cx="0" cy="10" rx="290" ry="30" fill="#080c12" opacity="0.4"/>
+    <path d="M-270,0 L0,-67 L270,0 L0,67 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-270,0 L-270,10 L0,77 L0,67 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M270,0 L270,10 L0,77 L0,67 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
+  {/* BOILER — large cylindrical vessel */}
+  <g transform="translate(300,220)">
+    {/* Body */}
+    <rect x="-70" y="-80" width="140" height="160" rx="10" fill="url(#rm-boiler)" stroke="#1e2430" stroke-width="0.8"/>
+    {/* Rivet lines */}
+    <circle cx="-55" cy="-65" r="1.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="-35" cy="-65" r="1.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="-15" cy="-65" r="1.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="5" cy="-65" r="1.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="25" cy="-65" r="1.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="45" cy="-65" r="1.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="55" cy="-65" r="1.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Seam lines */}
+    <line x1="-70" y1="-20" x2="70" y2="-20" stroke="#2a3040" stroke-width="0.5"/>
+    <line x1="-70" y1="40" x2="70" y2="40" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Top dome */}
+    <ellipse cx="0" cy="-80" rx="70" ry="15" fill="#6a7d94" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Firebox glow at bottom */}
+    <rect x="-50" y="60" width="100" height="20" rx="3" fill="#3a1a0a" stroke="#5a2020" stroke-width="0.4"/>
+    <rect x="-40" y="63" width="80" height="14" rx="2" fill="#ff6b4a" opacity="0.15"/>
+  </g>
+  {/* PRESSURE GAUGE — large, prominent */}
+  <g transform="translate(300,120)">
+    <circle cx="0" cy="0" r="30" fill="#354050" stroke="#1e2430" stroke-width="1"/>
+    <circle cx="0" cy="0" r="25" fill="#0d1117" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Gauge face markings */}
+    <path d="M-20,-10 A22,22 0 0,1 20,-10" fill="none" stroke="#4aff8b" stroke-width="1" opacity="0.4"/>
+    <path d="M15,-15 A22,22 0 0,1 22,5" fill="none" stroke="#c8a84a" stroke-width="1" opacity="0.4"/>
+    <path d="M20,5 A22,22 0 0,1 10,20" fill="none" stroke="#ff4444" stroke-width="1.5" opacity="0.5"/>
+    {/* Needle — in warning zone */}
+    <line x1="0" y1="3" x2="16" y2="-10" stroke="#ff4444" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    <text x="0" y="14" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">PSI</text>
+    {/* Connecting pipe to boiler */}
+    <line x1="0" y1="30" x2="0" y2="55" stroke="#5a6b80" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  {/* SAFETY VALVE 1 — spring-loaded relief */}
+  <g transform="translate(430,160)">
+    {/* Valve body */}
+    <rect x="-12" y="-20" width="24" height="30" rx="3" fill="url(#rm-brass)" stroke="#806020" stroke-width="0.5"/>
+    {/* Spring coils */}
+    <path d="M-6,-30 L6,-27 L-6,-24 L6,-21" fill="none" stroke="#c8a84a" stroke-width="1" stroke-linecap="round"/>
+    {/* Cap */}
+    <rect x="-10" y="-38" width="20" height="8" rx="2" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+    {/* Relief pipe out */}
+    <path d="M12,0 L50,0 L50,20" fill="none" stroke="url(#rm-pipe)" stroke-width="6" stroke-linecap="round"/>
+    {/* Steam wisps */}
+    <path d="M50,20 C55,10 60,15 55,5" fill="none" stroke="#8a9ab0" stroke-width="0.5" opacity="0.4"/>
+    <path d="M52,18 C58,8 63,12 58,2" fill="none" stroke="#8a9ab0" stroke-width="0.4" opacity="0.3"/>
+    <text x="0" y="20" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">VALVE 1</text>
+  </g>
+  {/* SAFETY VALVE 2 */}
+  <g transform="translate(430,250)">
+    <rect x="-12" y="-15" width="24" height="25" rx="3" fill="url(#rm-brass)" stroke="#806020" stroke-width="0.5"/>
+    <path d="M-6,-22 L6,-19 L-6,-16" fill="none" stroke="#c8a84a" stroke-width="1" stroke-linecap="round"/>
+    <rect x="-10" y="-28" width="20" height="6" rx="2" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+    <path d="M12,0 L40,0" fill="none" stroke="#5a6b80" stroke-width="5" stroke-linecap="round"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">VALVE 2</text>
+  </g>
+  {/* WARNING BELL */}
+  <g transform="translate(180,150)">
+    <ellipse cx="0" cy="10" rx="18" ry="10" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <path d="M-18,10 C-18,-10 18,-10 18,10" fill="#d8b85a" stroke="#a08030" stroke-width="0.5"/>
+    <line x1="0" y1="10" x2="0" y2="18" stroke="#a08030" stroke-width="1.5"/>
+    <circle cx="0" cy="20" r="3" fill="#806020"/>
+    {/* Mount bracket */}
+    <line x1="0" y1="-10" x2="0" y2="-30" stroke="#5a6b80" stroke-width="2"/>
+    <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#c8a84a">ALERT</text>
+  </g>
+  {/* TEMPERATURE PROBE */}
+  <g transform="translate(200,300)">
+    <rect x="-4" y="-40" width="8" height="50" rx="4" fill="#5a6b80" stroke="#2a3040" stroke-width="0.4"/>
+    <rect x="-3" y="-35" width="6" height="40" rx="3" fill="#ff6b4a" opacity="0.3"/>
+    <rect x="-3" y="-10" width="6" height="15" rx="3" fill="#ff6b4a" opacity="0.5"/>
+    <circle cx="0" cy="14" r="5" fill="#ff4444" opacity="0.4"/>
+    <text x="0" y="28" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff6b4a">TEMP</text>
+  </g>
+  {/* CONNECTING PIPES */}
+  <path d="M370,180 L420,180 L420,160" fill="none" stroke="#5a6b80" stroke-width="4" stroke-linecap="round"/>
+  <path d="M370,250 L420,250" fill="none" stroke="#5a6b80" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="370" cy="180" rx="4" ry="2.5" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+  <ellipse cx="370" cy="250" rx="4" ry="2.5" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 6</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">PRESSURE RELIEF SYSTEM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">When pressure exceeds threshold, spring-loaded valves open and the warning bell rings</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff4444">pressure in warning zone · 2 valves · 1 alert</text>
+</svg>
+<figcaption>Risk management as a pressure relief system: the boiler holds project pressure. A gauge reads current risk levels (green/amber/red zones). Spring-loaded safety valves release pressure automatically when thresholds are exceeded. Temperature probes and warning bells provide early detection.</figcaption>
+</figure>
 
 ## Risk categories in FDE work
 
@@ -27,7 +132,7 @@ Risks in forward-deployed engagements cluster into four categories:
 
 A risk assessment answers two questions: how likely is this risk to materialize, and how severe would the impact be? The combination determines priority.
 
-Use a simple matrix rather than elaborate scoring systems. High likelihood and high impact risks need immediate mitigation. Low likelihood and low impact risks need only monitoring. The danger zone is high impact but seemingly low likelihood — these are the risks that destroy projects when they materialize unexpectedly.
+Use a simple matrix rather than elaborate scoring systems. High likelihood and high impact risks need immediate mitigation. Low likelihood and low impact risks need only monitoring. The danger zone is high impact but seemingly low likelihood, these are the risks that destroy projects when they materialize unexpectedly.
 
 For each significant risk, document:
 
@@ -39,7 +144,7 @@ For each significant risk, document:
 
 ## Mitigation strategies
 
-Mitigation is not a plan to execute after a risk materializes — it is action taken now to reduce the probability or impact of a future event.
+Mitigation is not a plan to execute after a risk materializes, it is action taken now to reduce the probability or impact of a future event.
 
 **Avoidance** eliminates the risk entirely by changing the approach. If a legacy API is unreliable, build a data extraction pipeline that bypasses it. Avoidance is the strongest strategy when feasible.
 
@@ -51,9 +156,13 @@ Mitigation is not a plan to execute after a risk materializes — it is action t
 
 ## The risk register
 
-A risk register is a living document that tracks identified risks, their current status, and assigned owners. Keep it simple — a shared spreadsheet or a section in your project tracker. The value is not the format but the discipline of reviewing it regularly.
+A risk register is a living document that tracks identified risks, their current status, and assigned owners. Keep it simple, a shared spreadsheet or a section in your project tracker. The value is not the format but the discipline of reviewing it regularly.
 
 Update the register weekly at minimum. Add new risks as they emerge from discovery and implementation. Close risks that are no longer relevant. Escalate risks that are trending toward materialization.
+
+## Workarounds, root fixes, and uncertain decisions
+
+A workaround is justified when it reduces immediate harm while a root fix is being prepared. Record its owner, affected scope, compensating control, detection method, expiry or review date, and the condition for removal. Decide explicitly whether to accept residual risk, narrow the workflow, or stop the affected operation. Create a root-cause item with an owner and verification test; otherwise the workaround quietly becomes permanent architecture. Under ambiguity, prefer a reversible choice when it preserves learning and does not cross a safety, legal, or security boundary. State what evidence would change the decision and when to revisit it. A reversible decision is not an excuse to bypass mandatory approval.
 
 ## Compressed timelines
 

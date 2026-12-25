@@ -1,0 +1,188 @@
+---
+title: Organizational Learning in Practice
+description: Build a repeatable cycle for surfacing assumptions, testing explanations, learning across roles, and changing the conditions that reproduce problems.
+section: business
+order: 10
+difficulty: advanced
+estimatedMinutes: 22
+related: [systems-thinking, feedback-systems, change-management, team-topologies]
+status: reviewed
+---
+
+Organizations learn when experience changes what they notice, how they explain results, and what they do next. A retrospective that produces no changed decision, experiment, policy, or capability is information sharing, not yet organizational learning. The practical question is whether the organization can detect a consequential gap, test its explanation safely, and retain what it learns when people or conditions change.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="ol-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="ol-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a9eff" stop-opacity="0.2"/><stop offset="100%" stop-color="#2a5e9e" stop-opacity="0.08"/></linearGradient>
+  </defs>
+
+  {/* LAB BENCH (long table) */}
+  <g transform="translate(360,350)">
+    <path d="M-290,-20 L0,-75 L290,-20 L0,35 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-290,-20 L-290,-10 L0,45 L0,35 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M290,-20 L290,-10 L0,45 L0,35 Z" fill="#1e2430" stroke="#0d1117" stroke-width="0.5"/>
+    {/* Legs */}
+    <rect x="-270" y="-14" width="6" height="60" fill="#2a3040" stroke="#1e2430" stroke-width="0.3"/>
+    <rect x="264" y="-14" width="6" height="60" fill="#1e2430" stroke="#0d1117" stroke-width="0.3"/>
+  </g>
+
+  {/* CHALKBOARD on wall */}
+  <g transform="translate(360,100)">
+    <rect x="-200" y="-60" width="400" height="120" rx="2" fill="#1a2820" stroke="#2a3828" stroke-width="1"/>
+    {/* Chalk tray */}
+    <rect x="-180" y="58" width="360" height="6" rx="1" fill="#3a2818" stroke="#2a1808" stroke-width="0.3"/>
+    {/* Chalk pieces */}
+    <rect x="-160" y="56" width="12" height="4" rx="1" fill="#e8ecf0" opacity="0.3"/>
+    <rect x="-140" y="56" width="8" height="4" rx="1" fill="#c8a84a" opacity="0.3"/>
+    {/* Written formulas */}
+    <text x="-160" y="-30" font-family="monospace" font-size="9" fill="#c8dcc8" opacity="0.7">Single-loop: action → result → adjust</text>
+    <text x="-160" y="-10" font-family="monospace" font-size="9" fill="#c8dcc8" opacity="0.7">Double-loop: action → result → question assumptions</text>
+    {/* Feedback loop diagram on board */}
+    <circle cx="120" cy="-10" r="25" fill="none" stroke="#4aff8b" stroke-width="0.8" opacity="0.5" stroke-dasharray="3,2"/>
+    <polygon points="145,-10 140,-15 140,-5" fill="#4aff8b" opacity="0.5"/>
+    <circle cx="120" cy="-10" r="12" fill="none" stroke="#4a9eff" stroke-width="0.8" opacity="0.5" stroke-dasharray="3,2"/>
+    <polygon points="132,-10 128,-14 128,-6" fill="#4a9eff" opacity="0.5"/>
+    <text x="120" y="25" text-anchor="middle" font-family="monospace" font-size="6" fill="#c8dcc8" opacity="0.5">loops</text>
+  </g>
+
+  {/* MICROSCOPE (experiment station left) */}
+  <g transform="translate(180,280)">
+    {/* Base */}
+    <ellipse cx="0" cy="0" rx="20" ry="8" fill="#354050" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Arm */}
+    <rect x="-3" y="-60" width="6" height="60" rx="1" fill="url(#ol-metal)" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Head */}
+    <rect x="-8" y="-70" width="16" height="12" rx="2" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.4"/>
+    {/* Eyepiece */}
+    <rect x="-4" y="-80" width="8" height="12" rx="2" fill="#3d4a5c" stroke="#4a5a6e" stroke-width="0.3"/>
+    <ellipse cx="0" cy="-80" rx="5" ry="2.5" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.3"/>
+    {/* Stage */}
+    <rect x="-12" y="-20" width="24" height="4" rx="1" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.3"/>
+    {/* Slide on stage */}
+    <rect x="-8" y="-22" width="16" height="2" fill="url(#ol-glass)" stroke="#4a9eff" stroke-width="0.2"/>
+    {/* Focus knob */}
+    <circle cx="12" cy="-40" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="16" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">EXAMINE</text>
+  </g>
+
+  {/* EXPERIMENT: beaker with liquid (center) */}
+  <g transform="translate(360,280)">
+    {/* Beaker */}
+    <path d="M-14,0 L-18,-40 L18,-40 L14,0 Z" fill="url(#ol-glass)" stroke="#4a9eff" stroke-width="0.5"/>
+    {/* Liquid inside */}
+    <path d="M-16,-10 L-17,-30 L17,-30 L16,-10 Z" fill="#4a9eff" opacity="0.15"/>
+    {/* Bubbles */}
+    <circle cx="-4" cy="-20" r="2" fill="none" stroke="#4a9eff" stroke-width="0.3" opacity="0.4"/>
+    <circle cx="6" cy="-25" r="1.5" fill="none" stroke="#4a9eff" stroke-width="0.3" opacity="0.3"/>
+    {/* Graduated marks */}
+    <line x1="-16" y1="-15" x2="-12" y2="-15" stroke="#4a9eff" stroke-width="0.3" opacity="0.5"/>
+    <line x1="-17" y1="-25" x2="-13" y2="-25" stroke="#4a9eff" stroke-width="0.3" opacity="0.5"/>
+    <text x="0" y="16" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">TEST</text>
+  </g>
+
+  {/* NOTEBOOKS (shared knowledge, right) */}
+  <g transform="translate(540,280)">
+    {/* Stack of notebooks */}
+    <rect x="-20" y="-5" width="40" height="30" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.4"/>
+    <rect x="-18" y="-8" width="40" height="30" rx="1" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <rect x="-16" y="-11" width="40" height="30" rx="1" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.4"/>
+    {/* Writing on top notebook */}
+    <line x1="-8" y1="-2" x2="16" y2="-2" stroke="#5a6b80" stroke-width="0.3"/>
+    <line x1="-8" y1="3" x2="12" y2="3" stroke="#5a6b80" stroke-width="0.3"/>
+    <line x1="-8" y1="8" x2="14" y2="8" stroke="#5a6b80" stroke-width="0.3"/>
+    {/* Pencil */}
+    <line x1="26" y1="-14" x2="34" y2="6" stroke="#c8a84a" stroke-width="1.5" stroke-linecap="round"/>
+    <polygon points="34,6 36,10 32,8" fill="#1e2430"/>
+    <text x="4" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">RETAIN</text>
+  </g>
+
+  {/* CYCLE ARROWS (learn loop) */}
+  <g transform="translate(360,310)" opacity="0.4">
+    <path d="M-120,0 C-120,-30 -80,-40 -40,-35" fill="none" stroke="#4a9eff" stroke-width="1"/>
+    <polygon points="-40,-35 -45,-30 -35,-30" fill="#4a9eff"/>
+    <path d="M40,-35 C80,-30 120,-20 120,0" fill="none" stroke="#4a9eff" stroke-width="1"/>
+    <polygon points="120,0 115,-5 125,-5" fill="#4a9eff"/>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 10</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">SCHOOL LABORATORY</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Examine assumptions → test hypotheses → retain learning in shared notebooks</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">microscope · beaker · notebooks · chalkboard loops</text>
+</svg>
+<figcaption>Organizational learning as a school laboratory: the chalkboard displays single-loop and double-loop feedback formulas. A microscope examines assumptions closely, beaker experiments test hypotheses, and shared notebooks retain what the organization learns. The cycle arrows show the continuous learn-test-retain loop.</figcaption>
+</figure>
+
+## Distinguish adaptation from learning
+
+Single-loop learning adjusts action while keeping goals and governing assumptions fixed: a service team changes a queue threshold to reduce delay. Double-loop learning also asks whether the target, incentives, boundary, or belief behind that action is sound: perhaps the delay metric rewards premature closure and hides customer harm. Both are useful. Reopening assumptions on every incident wastes attention; never reopening them creates persistent local fixes.
+
+Use an escalation test:
+
+1. Is the observed gap real, consequential, and measured against a meaningful outcome?
+2. Can the current policy or execution explain it without changing the goal or assumptions?
+3. Has the same gap recurred after a local fix, or does the fix shift costs elsewhere?
+4. Which assumption, incentive, authority boundary, information delay, or resource condition could reproduce the pattern?
+5. What evidence would distinguish that explanation from plausible alternatives?
+
+Move to the deeper question when the same failure recurs, local optimization causes system harm, or actors cannot succeed within the current rules. A powerful story is a hypothesis. Compare it with timelines, case samples, counterexamples, and affected roles before institutionalizing a diagnosis.
+
+## Make a learning loop operational
+
+Use a small, durable loop tied to a real decision:
+
+`intended outcome → action → observable result → comparison → explanation → bounded test → decision and memory`
+
+For each cycle, record the outcome and boundary, baseline and time window, intervention, expected mechanism, leading and lagging signals, disconfirming evidence, owner, review date, and resulting decision. Separate what happened, what people inferred, and what they value. This prevents an interpretation from quietly becoming a fact.
+
+| Loop element | Review question | Common trap |
+|---|---|---|
+| Outcome | Who should benefit, and what harm must not rise? | Choosing a convenient proxy as the purpose |
+| Observation | What changed, for whom, and compared with what? | Aggregates hiding case mix or excluded users |
+| Explanation | What causal mechanism connects action to result? | Treating sequence or correlation as proof |
+| Test | What small change could separate competing explanations? | Scaling a pilot with no counterfactual or safety boundary |
+| Decision | Continue, adapt, stop, or escalate? Who can decide? | Collecting learning without changing action |
+| Memory | Where is the decision, evidence, and expiry or revisit condition stored? | Lessons trapped in a meeting or one person's memory |
+
+Use reversible tests when uncertainty is high and consequences are bounded. For irreversible or high-harm decisions, strengthen evidence, independent review, and containment before action. A pilot is not automatically representative: its people, incentives, workload, and data may differ from the future operating environment.
+
+## Expose the assumptions behind conclusions
+
+People select a small subset of available facts, interpret them through prior experience, and then act as if the interpretation were directly observed. In review conversations, make this chain visible:
+
+`observation → selected data → interpretation → assumption → conclusion → action`
+
+Ask what data led to the conclusion, what was omitted, how another role would read it, and what would change the speaker's mind. Distinguish advocacy (state a view and its evidence) from inquiry (seek another person's evidence and reasoning). A useful discussion can do both. “Be curious” is not enough if authority, incentives, or retaliation make candor unsafe.
+
+When disagreeing, state the observable event first, share your interpretation tentatively, ask how the other person reached theirs, and jointly check facts and consequences. Separate disagreement about facts, methods, goals, and values. A facilitator should name the level of disagreement and the decision owner; dialogue is not a substitute for a decision when action is required.
+
+## Build a shared vision that can govern trade-offs
+
+A shared vision is a meaningful direction people can connect to, not merely a slogan approved by executives. Test whether people can explain whose outcome matters, what trade-offs the organization accepts, what behavior should change, and what evidence would show progress. If a vision has no implications for resource allocation, policy, or what the organization will stop doing, it is not yet a governing choice.
+
+Build vision with inquiry into the organization's history, current pressures, stakeholders, losses, capabilities, and desired contribution. Preserve legitimate differences and name unresolved conflicts. A forced consensus can silence the information needed to make the vision viable. Translate the chosen direction into a small set of strategic priorities, owners, constraints, and review signals.
+
+## Learn across functions without losing context
+
+Cross-functional learning is difficult because each group sees different data, works at a different time scale, and is rewarded for different outcomes. Create shared review conditions: a common case or process boundary, definitions for key measures, source links, the same time window, and participation from the people who do and receive the work. Avoid inviting only senior sponsors or only the central team.
+
+Use system maps and process maps as conversation aids, not objective photographs. Mark contested links, delays, missing data, and who bears the cost. Compare the map with cases and operating evidence. If teams use incompatible definitions, resolve semantic ownership before combining metrics. If they use compatible definitions but different incentives, name the conflict instead of averaging it away.
+
+Preserve organizational memory through decision records, runbooks, examples, rationale, and named stewards. Include when the conclusion should be revisited. Memory without context becomes ritual; memory without ownership decays; memory that cannot be challenged can preserve outdated assumptions.
+
+## Avoid the measurement trap
+
+Measures help people notice change, but an easy-to-count measure can crowd out the result it was meant to represent. Before adopting a metric, name its construct, intended decision, denominator, exclusions, data latency, and likely gaming response. Pair a leading indicator with a delayed outcome and a guardrail for harm or burden. Review disaggregated cases where the aggregate can conceal unequal effects.
+
+When a target improves while the outcome worsens, treat this as evidence that the model of performance is incomplete. Check for substitution, shifting work, threshold gaming, selection effects, and delayed consequences. Keep a metric only while it informs a real decision. More dashboards do not create more learning if ownership and response are absent.
+
+## Core judgments
+
+- Adaptation changes action under current assumptions; organizational learning can also revise goals and assumptions. Choose the depth that matches recurrence, consequence, and evidence.
+- A plausible causal story earns a test, not automatic belief. Seek counterexamples and observations from people who bear different consequences.
+- Psychological safety helps evidence surface; decision rights and incentives determine whether it can change action.
+- Shared vision becomes operational through trade-offs, priorities, resources, and stop decisions.
+- Measures shape behavior. Treat metric gaming and displaced harm as system responses, not simply individual misconduct.
+- Capture the rationale and revisit condition, not just the final answer. The organization must be able to learn again when context changes.

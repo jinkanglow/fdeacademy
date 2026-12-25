@@ -1,0 +1,43 @@
+---
+title: "预填充解码分离与 KV 传输"
+description: "分离将预填充与解码工作池拆开以减少争用并独立扩容。"
+section: ai-roadmap
+order: 1009
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-speculative-decoding, roadmap-how-does-model-quantization-work]
+status: reviewed
+---
+
+## 底层机制
+
+分离将预填充与解码工作池拆开以减少争用并独立扩容。KV 状态需跨节点移动或可访问，引入网络、路由与故障复杂度。
+
+## 客户场景中的判断与验证
+
+1 GiB 缓存有效链路 10 GiB/s 传输约 100 毫秒未计额外开销。对比隔离后 P95 收益与传输延迟和利用率。测试传输丢失、过载及合并服务回退。
+
+## 工程判断检查点
+
+故障模拟：输入处理成功后杀预填充节点、中断 KV 传输、压满解码池。定义重试重算，保证原请求身份与输出流一致。
+
+## 常见问题与进阶实例
+
+多 GPU 增容量但同置调度仍可能互扰；分块预填充交错是低复杂替代。分离传共享大 KV 块需带宽低延迟。节点可异加速配置若模型缓存表征传输兼容，增运营。
+
+解码中崩可能按提示已输出前缀重建 KV、重路由或失败重试带稳定 ID。2 GiB/20 GiB/s 理想 .1s 未计开销。相同负载比同池分块分离，追缓存传输及流恢复无重复工具副作用。
+
+### 可复现实验与校验
+
+理想 KV 传输时间与调度协议额外开销分开测。
+
+```python
+cache_gib, bandwidth_gib_s = 2, 20
+ideal_ms = 1000 * cache_gib/bandwidth_gib_s
+assert ideal_ms == 100
+# Actual measurements include routing, queueing and serialization.
+```
+
+## 实例推演与验证
+
+- 长提示干扰交互解码时分预填解码工作者。4000词元每128KiB KV，传约500MiB，10GiB/s有效链路至少约49ms另开销。比共置分离TTFT/TPOT、缓存传输排队资源失衡，测传输失败。

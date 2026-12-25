@@ -1,0 +1,50 @@
+---
+title: "Deployment pipeline governance and continuous assurance"
+description: "Make release controls verifiable, traceable and proportionate to risk while protecting the delivery pipeline."
+section: delivery
+order: 49
+difficulty: intermediate
+estimatedMinutes: 18
+related: [devops-continuous-security-and-supply-chain, project-quality-and-assurance, agile-contracts-and-governance]
+status: reviewed
+---
+
+## The pipeline is both an asset and a control surface
+
+A pipeline can modify infrastructure and production, so compromise may bypass normal application defenses. Protect runner identity, repositories, artifact stores, signing keys, environment approvals and audit logs. Limit who can change pipeline policy itself; separate policy changes from ordinary application changes. Enforce environment-specific credentials, short-lived privileges, access reviews and controlled emergency paths.
+
+Compliance evidence should be produced as work occurs. Link approved requirement/control to commit, review, artifact digest, automated check results, deployment, configuration version, actor and outcome. Evidence must be tamper-resistant, accessible to appropriate auditors and retained according to applicable requirements. A template or screenshot alone cannot demonstrate enforcement. Specific controls vary with industry, agreement and jurisdiction; obtain authoritative interpretation from the designated assurance owner.
+
+## Risk-based change classification
+
+Repeated low-risk changes may qualify for preauthorized standard procedures when criteria, automation and auditability are agreed with governance owners. Normal changes follow proportionate review. High-impact or exceptional changes need additional authorization and assurance. Separation of duties can be implemented through independent review and protected pipeline approvals where applicable; evaluate actual control objective rather than presuming developer deployment can always replace independent authorization.
+
+## Example evidence chain
+
+An approved change modifies a non-sensitive service configuration within bounded schema. Source review confirms allowed values; policy test rejects out-of-range changes; CI produces artifact/config digest; promotion checks authorization; deployment records target and actor; post-deploy smoke test and telemetry verify health. An auditor can follow the chain to the approved control and reconstruct what ran. If policy validation fails or trail is incomplete, block the release or route to authorized exception handling.
+
+A migration that deletes historical fields does not qualify under the routine pattern. Require backup/recovery plan, validated transformation, stakeholder authorization and staged verification. Emergency recovery may use a separate approved procedure, with documented evidence and later review.
+
+## Judgment checkpoint
+
+When compliance is treated as a once-yearly document exercise, identify controls that can be continuously verified through versioned evidence and monitor exceptions. Preserve human judgment for ambiguous risk and legally required approvals. Measure both delivery lead time and control effectiveness (failed unauthorized attempts, evidence completeness, recovery tests).
+
+## Case analysis and visual interpretation
+
+- **Chapter 23 · 01** — Salesforce standard-change story illustrates approved low-risk automation as a release path. Classify recurring change with understood impact, validated procedure, authorization, evidence and recovery; use normal review for new/high-risk changes. Compare lead time, control failures and recovery. Preauthorization requires designated governance agreement, not developer self-classification.
+
+- **Chapter 23 · 02** — Etsy PCI separation-of-duties case warns against interpreting controls solely as siloed job titles. Map actual policy and independent authorization objective; protected review/promotion, scoped identities and tamper-resistant evidence may satisfy when accepted by assurance owner. Keep mandatory segregation and test unauthorized attempts. No universal compliance exemption.
+
+- **Chapter 23 · 03** — Capital One and regulated-environment evidence cases connect business, technology and audit. Align on objective, risk taxonomy and traceable evidence chain before rollout; map change to test, approvals, artifact digest and deployed outcome. Demonstrate control effectiveness and exception handling with auditors. Deployment count cannot substitute for control evidence.
+
+- **Chapter 23 · 04** — ATM telemetry case illustrates using operational evidence in constrained environments. Track availability, transaction integrity, error/rollback and software/config version; correlate with change without collecting sensitive transaction data unnecessarily. Verify alarms, reconciliation and recovery with authorized tests. Monitoring supports assurance but cannot replace required authorization.
+
+## Distinct case transfer decisions
+
+- Capital One: modernizing an aging service platform requires customer segmentation and value validation alongside cyber-risk and expected lifecycle value. Pilot one segment, review security/operations with business owners and assess legacy coexistence. A target of ten releases per day is not appropriate for every change class.
+
+- Regulated cloud evidence: ephemeral infrastructure is poorly represented by a one-time screenshot sample. Use versioned configuration policies, actual runtime inventory and immutable event evidence; agree population, sampling period and exception handling with control owners. Reconcile deployed state against declared state and test evidence availability.
+
+## Source
+
+Gene Kim, Jez Humble, Patrick Debois, John Willis, and Nicole Forsgren, *The DevOps Handbook*, 2nd ed., IT Revolution Press, 2021, Chapters 22–23.

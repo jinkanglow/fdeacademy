@@ -1,0 +1,34 @@
+---
+title: "How does GGUF work?"
+description: "GGUF packages tensor data and metadata for compatible inference runtimes, including model architecture and tokenizer-related fields."
+section: ai-roadmap
+order: 1011
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-how-does-model-quantization-work, roadmap-how-does-llama-cpp-run-llms-on-everyday-hardware]
+status: reviewed
+---
+
+## Underlying mechanism
+
+GGUF packages tensor data and metadata for compatible inference runtimes, including model architecture and tokenizer-related fields. Quantization formats inside artifacts vary. It is a file representation, not a training or serving engine.
+
+## Customer decision and evidence
+
+Before local deployment, verify exact architecture, quantization type, context configuration and tokenizer against runtime support. Test sample outputs and memory. Version artifact checksums; conversion can change metadata or numerical behavior.
+
+## Decision checkpoint
+
+Artifact gate — Check file hash, architecture metadata, tokenizer/template, tensor quantization and runtime version; compare reference prompts against expected outputs. Do not confuse a valid file with a working deployment.
+
+## Common questions and worked examples
+
+GGML refers to a tensor library/ecosystem and older file format naming, GGUF a newer artifact representation used by compatible runtimes. Choose quantization based on quality/memory/hardware benchmark, not name alone. Quantized quality can degrade on some tasks but magnitude empirical.
+
+GGUF often embeds tokenizer metadata, yet chat template/runtime configuration and model-specific files may matter; verify conversion and exact runtime. Ollama/LM Studio support compatible GGUF workflows depending on versions. For a GGUF 4-bit model, real file size includes tensors/metadata and mixed tensors; compare checksums and outputs with known reference.
+
+Test loading, non-English text and stop markers.
+
+## Applied example verification
+
+- Inspect GGUF metadata for architecture, tensor types, tokenizer and quantization; runtime must support the model. A 7B 16-bit raw weight set is ~14 GB, 4-bit ~3.5 GB before block metadata. Memory mapping avoids explicit full-file copying but page faults and resident set still matter. Test checksum, cold start, peak RAM and output quality.

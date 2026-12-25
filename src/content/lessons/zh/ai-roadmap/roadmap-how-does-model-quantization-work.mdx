@@ -1,0 +1,44 @@
+---
+title: "模型量化与精度误差"
+description: "量化以缩放、可能的零点或码本将高精度值映射到低位表示。"
+section: ai-roadmap
+order: 1010
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-prefill-decode-disaggregation, roadmap-how-does-gguf-work]
+status: reviewed
+---
+
+## 底层机制
+
+量化以缩放、可能的零点或码本将高精度值映射到低位表示。权重、激活和 KV 量化不同。速度依赖计算核支持，离群值可产生更大误差。
+
+## 客户场景中的判断与验证
+
+范围 0–1 均匀 4 位、16 级间距约 1/15。重建误差受量化假设约束，但网络输出误差可能累积。在目标硬件测任务质量、内存及吞吐。
+
+## 工程判断检查点
+
+量化测试：在罕见数值与安全案例比较分组缩放精度及代表性校准数据。测真实硬件速度，反量化及不支持核可能抵消内存收益。
+
+## 常见问题与进阶实例
+
+量化通常有损，反量化近似原值。位宽按模型敏感性核支持 RAM 准确率，4/8位常见非普适。初学用可信已量化产物核许可分词或支持工具再基准。
+
+蒸馏训练学生行为，量化改数值表征，可组合。区间[-1,1]对称8位约scale=1/127，.31→q39，重建.307误约.003；实分组码本离群不同。对照原量化关键任务显存吞吐，核校准及回退核。
+
+### 可复现实验与校验
+
+玩具对称量化验证重建误差，不保证网络准确。
+
+```python
+scale = 1 / 127
+value = .31
+quantized = round(value / scale)
+reconstruction = quantized * scale
+assert abs(value - reconstruction) <= scale / 2
+```
+
+## 实例推演与验证
+
+- 无符号8位[0,255]映[-1,1]，尺度2/255约0.00784零点约128；舍入裁剪后尺度乘码减零点重建。INT4原7B权重3.5GB另尺度元数据。比逐通道组尺度与全局对异常值，目标硬件测准确速度实际内存。

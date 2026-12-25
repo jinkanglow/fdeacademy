@@ -1,0 +1,45 @@
+---
+title: "How Does Gradient Descent Work?"
+description: "Gradient descent updates w by subtracting learning-rate times the gradient of a loss."
+section: ai-roadmap
+order: 114
+difficulty: beginner
+estimatedMinutes: 12
+related: [ml-decision-foundations, training-and-context-mechanics, roadmap-logits-in-machine-learning, roadmap-reinforcement-learning]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Gradient descent updates w by subtracting learning-rate times the gradient of a loss. A derivative captures local sensitivity, not a global optimum guarantee. Batch gradients approximate the population objective and optimizer state changes update behavior.
+
+## Customer decision and evidence
+
+For L=(w-3)^2 at w=0, derivative is -6; with rate 0.1 next w=0.6. Too large a rate may oscillate or diverge. Plot loss, gradient norms and validation metrics; inspect labels and masks if optimization stalls.
+
+## Decision checkpoint
+
+Diagnostic — If loss diverges after increasing learning rate, reduce step size and inspect gradient norms. If loss flatlines from the start, check frozen parameters, target masks, data and gradient flow before blaming capacity.
+
+## Common questions and worked examples
+
+For L=(w-4)^2 and w=1, gradient -6; η=.1 updates to 1.6, then 2.08, approaching 4. η=.8 gives alternating values converging for this quadratic; η=1 gives oscillation without decay. Subtract gradient for locally decreasing objective; a finite step can still overshoot. MSE squares residuals to avoid cancellation and emphasizes large errors; MAE or Huber may better suit outliers.
+
+SGD strictly refers to stochastic estimates, commonly minibatches in frameworks; automatic differentiation uses chain rule, but optimizers add momentum/adaptive state. Learning-rate defaults are only starting experiments, not transferable guarantees; inspect loss, gradients and validation, use clipping/schedule where justified.
+
+### Reproducible calculation and test
+
+Use loss convergence to check step size for one known convex objective.
+
+```python
+def train(w, rate, steps):
+    for _ in range(steps):
+        w -= rate * 2 * (w - 4)
+    return w
+assert abs(train(1, .1, 30) - 4) < .01
+assert abs(train(1, 1, 30) - 4) == 3
+```
+
+## Applied example verification
+
+- For L=(w1+2w2-5)^2 at (1,1), residual=-2, partial derivatives (-4,-8); update by .1 to (1.4,1.8) gives residual 0 and loss 0. Other combinations achieve the same minimum, so parameter values need not identify a unique physical effect. Full-batch uses all example gradients, stochastic one sample, minibatch a subset; frameworks often label minibatch optimizer SGD. Derivative expresses local sensitivity; finite steps and noisy minibatches require learning diagnostics.

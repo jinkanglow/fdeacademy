@@ -1,0 +1,32 @@
+---
+title: "How does Prompt Caching work?"
+description: "Prompt-prefix caching reuses eligible model computation from identical prefix tokens when supported."
+section: ai-roadmap
+order: 411
+difficulty: intermediate
+estimatedMinutes: 12
+related: [training-and-context-mechanics, agent-execution-and-harness, roadmap-how-does-context-compaction-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Prompt-prefix caching reuses eligible model computation from identical prefix tokens when supported. Cache scope, model version, prefix length, reuse and eviction determine cost benefit. Cached computation cannot substitute for current authorization checks.
+
+## Customer decision and evidence
+
+Place stable system instructions before changing request data when compatible. Measure hit rate, TTFT and billing against actual provider semantics. Tenant-specific data requires isolation or policy-aware scope; permission change must prevent stale reuse.
+
+## Decision checkpoint
+
+Revenue check — For eligible repeated prefix, compare actual cache billing and p95 with uncached baseline over the same traffic; account for warm-up, evictions and privacy scope before forecasting savings.
+
+## Common questions and worked examples
+
+Prefix caching reuses eligible exact-prefix computation; semantic caching reuses prior answers for similar questions and requires stronger equivalence/freshness checks. Correct cache execution should preserve inference semantics, but numerical/runtime differences can exist; verify outputs on deployed stack. Misses may result from dynamic text before stable prefix, model variation, minimum cacheable length, eviction or provider scope.
+
+Savings depend on traffic reuse and pricing, including storage/writes/TTL where applicable. Test identical vs one-token-changed prefixes, inspect actual cached token counters/billing and TTFT, then vary tenant scope and model version. Do not instrument by assuming repeated prompt always hits; measure and account for sensitivity.
+
+## Applied example verification
+
+- Place stable policy and tool schemas before dynamic dates and user input when compatible with provider semantics. For 100 calls with 2000 stable tokens, 99 successful prefix hits can avoid repeated prefill for 198000 token positions, subject to cache scope, lifetime and billing. Track actual cached token metrics, p95 and cold misses; version changed instructions and respect tenant boundaries.

@@ -1,6 +1,6 @@
 ---
 title: What Is a Forward Deployed Engineer?
-description: A comprehensive introduction to the FDE role — its origins, six knowledge domains, and how it bridges business problems with technical solutions.
+description: The FDE role, customer workflow, engineering responsibilities, and delivery boundaries.
 section: introduction
 order: 1
 difficulty: beginner
@@ -9,29 +9,194 @@ related: [fde-knowledge-domains, learning-paths]
 status: reviewed
 ---
 
-A Forward Deployed Engineer (FDE) works at the intersection of business context and software engineering. The role originated at Palantir Technologies, where engineers were deployed directly to customer sites to understand operational problems and build software that solved them in situ. Today the FDE model has spread across the enterprise software industry as organizations recognize that many high-value problems cannot be solved without deep domain immersion.
+A Forward Deployed Engineer (FDE) works inside the customer's delivery constraints, combining engineering with discovery of how work actually happens. The role earns its value when a viable solution enters production and the customer can own the resulting workflow. Agree on the boundary with the product team early.
 
-## The six knowledge domains
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="fde-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a9ab0"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="fde-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d04040"/><stop offset="100%" stop-color="#901818"/></linearGradient>
+    <linearGradient id="fde-lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a9eff" stop-opacity="0.35"/><stop offset="100%" stop-color="#2a5e9e" stop-opacity="0.15"/></linearGradient>
+    <filter id="fde-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  {/* WORKBENCH BASE */}
+  <g transform="translate(360,390)">
+    <ellipse cx="0" cy="14" rx="310" ry="35" fill="#080c12" opacity="0.5"/>
+    <path d="M-290,0 L0,-72 L290,0 L0,72 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
+    <path d="M-290,0 L-290,14 L0,86 L0,72 Z" fill="#2a1a0a" stroke="#1a0a00" stroke-width="0.5"/>
+    <path d="M290,0 L290,14 L0,86 L0,72 Z" fill="#1a0a00" stroke="#1a0a00" stroke-width="0.5"/>
+    {/* Wood grain lines */}
+    <line x1="-200" y1="-20" x2="200" y2="-20" stroke="#4a3a2a" stroke-width="0.3" opacity="0.4"/>
+    <line x1="-180" y1="-10" x2="180" y2="-10" stroke="#4a3a2a" stroke-width="0.3" opacity="0.3"/>
+    <line x1="-160" y1="0" x2="160" y2="0" stroke="#4a3a2a" stroke-width="0.3" opacity="0.3"/>
+  </g>
+  {/* SWISS ARMY KNIFE — opened, tools fanning out */}
+  <g transform="translate(360,260)">
+    {/* Main body / handle */}
+    <path d="M-30,20 L0,5 L30,20 L0,35 Z" fill="url(#fde-red)" stroke="#701010" stroke-width="0.5"/>
+    <path d="M-30,20 L-30,32 L0,47 L0,35 Z" fill="#901818" stroke="#701010" stroke-width="0.5"/>
+    <path d="M30,20 L30,32 L0,47 L0,35 Z" fill="#701010" stroke="#501010" stroke-width="0.5"/>
+    {/* Cross emblem */}
+    <rect x="-4" y="13" width="8" height="3" rx="0.5" fill="#e8e8e8" opacity="0.8"/>
+    <rect x="-1.5" y="10.5" width="3" height="8" rx="0.5" fill="#e8e8e8" opacity="0.8"/>
+    {/* Pivot screw */}
+    <circle cx="0" cy="20" r="3" fill="#5a6b80" stroke="#2a3040" stroke-width="0.5"/>
+    <circle cx="0" cy="20" r="1.5" fill="#3d4a5c"/>
 
-The FDE knowledge system spans six interconnected domains, each contributing a distinct capability:
+    {/* BLADE 1: CODE — top-left, long blade */}
+    <g transform="rotate(-55) translate(0,-5)">
+      <path d="M-3,0 L-2,-80 L2,-80 L3,0 Z" fill="url(#fde-steel)" stroke="#2a3040" stroke-width="0.4"/>
+      <path d="M-2,-80 L0,-90 L2,-80 Z" fill="#8a9ab0" stroke="#2a3040" stroke-width="0.3"/>
+      <line x1="0" y1="-10" x2="0" y2="-75" stroke="#a8b8c8" stroke-width="0.3" opacity="0.4"/>
+      <text x="6" y="-45" font-family="monospace" font-size="7" fill="#4a9eff" transform="rotate(55)">CODE</text>
+    </g>
 
-1. **Business Insight (业务洞察力)** — Understanding the customer's industry, discovering real requirements, modeling business processes, and quantifying value. This is the foundation: without sharp business insight, technical work risks solving the wrong problem.
+    {/* BLADE 2: DESIGN — top */}
+    <g transform="rotate(-28) translate(0,-5)">
+      <path d="M-3,0 L-2,-70 L2,-70 L3,0 Z" fill="url(#fde-steel)" stroke="#2a3040" stroke-width="0.4"/>
+      <path d="M-2,-70 L0,-78 L2,-70 Z" fill="#8a9ab0" stroke="#2a3040" stroke-width="0.3"/>
+      <text x="6" y="-38" font-family="monospace" font-size="7" fill="#4aff8b" transform="rotate(28)">DESIGN</text>
+    </g>
 
-2. **Technical Engineering (技术工程力)** — Data engineering, system integration, and platform tooling. FDEs must be fluent in the systems that store, move, and transform data, because enterprise solutions almost always involve connecting existing infrastructure.
+    {/* BLADE 3: COMMUNICATE — top-right */}
+    <g transform="rotate(0) translate(0,-5)">
+      <path d="M-2.5,0 L-1.5,-65 L1.5,-65 L2.5,0 Z" fill="url(#fde-steel)" stroke="#2a3040" stroke-width="0.4"/>
+      <circle cx="0" cy="-65" r="3" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+      <text x="6" y="-35" font-family="monospace" font-size="7" fill="#ff6b4a">COMMUNICATE</text>
+    </g>
 
-3. **Solution Architecture (解决方案力)** — Designing end-to-end solutions, selecting technologies, and evaluating architectural trade-offs. An FDE designs solutions that are not only technically sound but feasible within the customer's constraints.
+    {/* BLADE 4: DEPLOY — bottom-right fan */}
+    <g transform="rotate(28) translate(0,-5)">
+      <path d="M-2.5,0 L-2,-60 L2,-60 L2.5,0 Z" fill="url(#fde-steel)" stroke="#2a3040" stroke-width="0.4"/>
+      <path d="M-4,-55 L0,-60 L4,-55 L0,-50 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+      <text x="6" y="-30" font-family="monospace" font-size="7" fill="#c8a84a" transform="rotate(-28)">DEPLOY</text>
+    </g>
 
-4. **AI Augmentation (AI增强力)** — Applying AI to enterprise workflows through application design, model engineering, and AI governance. As AI becomes central to enterprise software, FDEs must know how to integrate models responsibly.
+    {/* BLADE 5: SUPPORT — bottom */}
+    <g transform="rotate(55) translate(0,-5)">
+      <path d="M-2,0 L-1.5,-55 L1.5,-55 L2,0 Z" fill="url(#fde-steel)" stroke="#2a3040" stroke-width="0.4"/>
+      <path d="M-5,-50 L0,-55 L5,-50 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+      <text x="6" y="-25" font-family="monospace" font-size="7" fill="#b080e0" transform="rotate(-55)">SUPPORT</text>
+    </g>
+  </g>
 
-5. **Delivery & Change Management (交付与变革力)** — Project delivery, change management, and continuous optimization. Building software is only half the job; the other half is ensuring it gets adopted and delivers sustained value.
+  {/* MAGNIFYING GLASS — hovering over CODE blade */}
+  <g transform="translate(185,135)">
+    <line x1="25" y1="25" x2="55" y2="55" stroke="#a08030" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="30" fill="url(#fde-lens)" stroke="#c8a84a" stroke-width="2"/>
+    <circle cx="0" cy="0" r="28" fill="none" stroke="#a08030" stroke-width="0.5"/>
+    {/* Magnified detail inside lens */}
+    <text x="0" y="-8" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff" opacity="0.9">prototype</text>
+    <text x="0" y="0" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff" opacity="0.9">integrate</text>
+    <text x="0" y="8" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff" opacity="0.9">debug</text>
+    <text x="0" y="16" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff" opacity="0.7">ship</text>
+    {/* Lens screws */}
+    <circle cx="-28" cy="0" r="1.5" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="28" cy="0" r="1.5" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+  </g>
 
-6. **Communication & Leadership (沟通与领导力)** — Stakeholder communication, team collaboration, and knowledge management. An FDE operates across organizational boundaries and must communicate effectively with executives, domain experts, and engineers alike.
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THE FDE MULTI-TOOL</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Five core capabilities open from one pivot — the engineer adapts to the engagement</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">5 blades · 1 engineer · any engagement</text>
+</svg>
+<figcaption>The FDE as a Swiss army knife: five core capabilities — code, design, communicate, deploy, support — fan open from a single pivot. A magnifying glass reveals the depth within each blade. The right tool deploys for each engagement.</figcaption>
+</figure>
+
+## The capability map
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="peg-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7a90"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="peg-board" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a4035"/><stop offset="100%" stop-color="#2a2018"/></linearGradient>
+  </defs>
+  {/* WORKBENCH */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="10" rx="280" ry="30" fill="#080c12" opacity="0.4"/>
+    <path d="M-260,0 L0,-65 L260,0 L0,65 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
+    <path d="M-260,0 L-260,10 L0,75 L0,65 Z" fill="#2a1a0a" stroke="#1a0a00" stroke-width="0.5"/>
+    <path d="M260,0 L260,10 L0,75 L0,65 Z" fill="#1a0a00" stroke="#1a0a00" stroke-width="0.5"/>
+  </g>
+  {/* PEGBOARD — upright panel */}
+  <g transform="translate(360,210)">
+    {/* Board back */}
+    <path d="M-220,-140 L0,-210 L220,-140 L0,-70 Z" fill="#3a3028" stroke="#2a2018" stroke-width="0.5"/>
+    <path d="M-220,-140 L-220,80 L0,150 L0,-70 Z" fill="#2a2018" stroke="#1a1008" stroke-width="0.5"/>
+    <path d="M220,-140 L220,80 L0,150 L0,-70 Z" fill="#1a1008" stroke="#1a1008" stroke-width="0.5"/>
+    {/* Board top */}
+    <path d="M-220,-140 L0,-210 L220,-140 L0,-70 Z" fill="#4a4035" stroke="#2a2018" stroke-width="0.5"/>
+    {/* Peg holes grid */}
+    {[...Array(7)].map((_, i) => [...Array(4)].map((_, j) => (
+      <circle key={`h${i}${j}`} cx={-90 + i * 30} cy={-160 + j * 25} r="1.5" fill="#1a1008" opacity="0.5"/>
+    )))}
+  </g>
+  {/* HOOK 1: ARCHITECTURE — wrench */}
+  <g transform="translate(180,120)">
+    <line x1="0" y1="0" x2="0" y2="-15" stroke="#6a7a90" stroke-width="2"/>
+    <rect x="-8" y="-15" width="16" height="45" rx="2" fill="url(#peg-steel)" stroke="#2a3040" stroke-width="0.4"/>
+    <path d="M-8,30 L-12,42 L-4,42 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <path d="M8,30 L12,42 L4,42 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">ARCHITECTURE</text>
+  </g>
+  {/* HOOK 2: DATA — funnel */}
+  <g transform="translate(270,100)">
+    <line x1="0" y1="0" x2="0" y2="-15" stroke="#6a7a90" stroke-width="2"/>
+    <path d="M-14,-5 L14,-5 L4,25 L-4,25 Z" fill="url(#peg-steel)" stroke="#2a3040" stroke-width="0.4"/>
+    <rect x="-2" y="25" width="4" height="15" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="56" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">DATA</text>
+  </g>
+  {/* HOOK 3: AI — gear */}
+  <g transform="translate(360,88)">
+    <line x1="0" y1="0" x2="0" y2="-15" stroke="#6a7a90" stroke-width="2"/>
+    <circle cx="0" cy="12" r="14" fill="url(#peg-steel)" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="0" cy="12" r="8" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+    <circle cx="0" cy="12" r="3" fill="#4a5a6e"/>
+    {[0,60,120,180,240,300].map((a, i) => (
+      <rect key={`t${i}`} x="-3" y="-4" width="6" height="8" rx="1" fill="#5a6b80" transform={`translate(0,12) rotate(${a}) translate(0,-16)`}/>
+    ))}
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffe87a">AI</text>
+  </g>
+  {/* HOOK 4: DELIVERY — hammer */}
+  <g transform="translate(450,100)">
+    <line x1="0" y1="0" x2="0" y2="-15" stroke="#6a7a90" stroke-width="2"/>
+    <rect x="-2" y="-5" width="4" height="40" rx="1" fill="#6a5040" stroke="#4a3028" stroke-width="0.3"/>
+    <rect x="-10" y="-10" width="20" height="10" rx="2" fill="url(#peg-steel)" stroke="#2a3040" stroke-width="0.4"/>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a">DELIVERY</text>
+  </g>
+  {/* HOOK 5: BUSINESS — scales */}
+  <g transform="translate(540,120)">
+    <line x1="0" y1="0" x2="0" y2="-15" stroke="#6a7a90" stroke-width="2"/>
+    <rect x="-1" y="-5" width="2" height="35" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="-20" y1="0" x2="20" y2="0" stroke="#6a7a90" stroke-width="1.5"/>
+    <path d="M-25,2 L-15,2 L-18,14 L-22,14 Z" fill="url(#peg-steel)" stroke="#2a3040" stroke-width="0.3"/>
+    <path d="M15,2 L25,2 L22,14 L18,14 Z" fill="url(#peg-steel)" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="46" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b6b">BUSINESS</text>
+  </g>
+  {/* HOOK 6: COMMUNICATION — megaphone */}
+  <g transform="translate(360,195)">
+    <line x1="0" y1="0" x2="0" y2="-15" stroke="#6a7a90" stroke-width="2"/>
+    <path d="M-4,0 L-4,10 L-16,20 L16,20 L4,10 L4,0 Z" fill="url(#peg-steel)" stroke="#2a3040" stroke-width="0.4"/>
+    <ellipse cx="0" cy="0" rx="5" ry="6" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="36" text-anchor="middle" font-family="monospace" font-size="7" fill="#c0a0ff">COMMS</text>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">FDE CAPABILITY PEGBOARD</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Six domains, one workbench — each tool ready for the engagement at hand</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">architecture · data · ai · delivery · business · comms</text>
+</svg>
+<figcaption>The FDE capability pegboard: six domains hang as specialized tools on a workshop pegboard — a wrench for architecture, a funnel for data, a gear for AI, a hammer for delivery, scales for business, and a megaphone for communication. Each engagement selects the right tools from the board.</figcaption>
+</figure>
+
+FDE work draws on business understanding, systems engineering, architecture, AI, delivery, and communication. The balance changes with the customer, product, and engagement. The [knowledge-domain map](/en/learn/introduction/fde-knowledge-domains) explains how this curriculum groups those topics.
 
 ## What the work involves
 
 An FDE's daily work shifts between understanding and building. In a typical engagement, you might:
 
-- **Observe** how people actually work — not how they describe their work in a meeting, but what they do when a shipment is late or a model flags an anomaly.
+- **Observe** how people actually work, not how they describe their work in a meeting, but what they do when a shipment is late or a model flags an anomaly.
 - **Clarify** what outcome matters by asking questions that expose hidden assumptions and competing priorities.
 - **Inspect** existing systems to understand data flows, integration points, and technical debt.
 - **Prototype** solutions rapidly, often within days, to test whether a technical approach solves the real problem.
@@ -40,11 +205,86 @@ An FDE's daily work shifts between understanding and building. In a typical enga
 
 ## Why the role matters
 
-Enterprise problems are complex adaptive systems. Requirements documents capture a fraction of what matters. Many critical details — the exception handling that takes 60% of an analyst's time, the spreadsheet workaround that keeps a process running, the tribal knowledge that determines how decisions are actually made — only emerge when an engineer is present in the operating environment.
+Enterprise work is shaped by exceptions, system boundaries, and local knowledge that may not appear in a requirements document. A spreadsheet workaround or an undocumented escalation can reveal how the process actually operates. Observing real cases helps an engineer discover these details and check whether a proposed solution fits.
 
 The FDE model addresses a persistent gap in enterprise software: the distance between the people who understand the problem and the people who can build the solution. By collapsing that distance, FDEs reduce the cost of miscommunication, accelerate feedback loops, and build solutions that fit real workflows rather than idealized process diagrams.
 
 ## A useful boundary
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="brg-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a6a6a"/><stop offset="100%" stop-color="#3a3a3a"/></linearGradient>
+    <linearGradient id="brg-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a3a5a" stop-opacity="0.6"/><stop offset="100%" stop-color="#0a1a2a" stop-opacity="0.8"/></linearGradient>
+  </defs>
+  {/* GORGE / WATER */}
+  <path d="M0,350 L720,350 L720,480 L0,480 Z" fill="url(#brg-water)"/>
+  <path d="M0,340 Q180,370 360,345 Q540,320 720,350 L720,350 L0,350 Z" fill="#1a3a5a" opacity="0.4"/>
+  {/* LEFT CLIFF (PRODUCT) */}
+  <g transform="translate(100,250)">
+    <path d="M-80,-20 L0,-60 L40,-40 L40,100 L-80,100 Z" fill="#3a3a3a" stroke="#2a2a2a" stroke-width="0.5"/>
+    <path d="M-80,-20 L0,-60 L0,60 L-80,100 Z" fill="#4a4a4a" stroke="#2a2a2a" stroke-width="0.5"/>
+    <rect x="-70" y="-10" width="50" height="20" rx="2" fill="#2a3040" stroke="#1e2430" stroke-width="0.3"/>
+    <text x="-45" y="5" font-family="monospace" font-size="8" fill="#4a9eff" text-anchor="middle">PRODUCT</text>
+    {/* Building on cliff */}
+    <path d="M-55,-50 L-25,-65 L-5,-55 L-5,-20 L-55,-20 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M-25,-65 L-5,-55 L-5,-20 L-25,-30 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.4"/>
+    <rect x="-48" y="-42" width="6" height="8" fill="#ffe87a" opacity="0.3"/>
+    <rect x="-38" y="-42" width="6" height="8" fill="#ffe87a" opacity="0.2"/>
+  </g>
+  {/* RIGHT CLIFF (CLIENT) */}
+  <g transform="translate(620,250)">
+    <path d="M-40,-40 L0,-60 L80,-20 L80,100 L-40,100 Z" fill="#3a3a3a" stroke="#2a2a2a" stroke-width="0.5"/>
+    <path d="M0,-60 L80,-20 L80,100 L0,60 Z" fill="#4a4a4a" stroke="#2a2a2a" stroke-width="0.5"/>
+    <rect x="10" y="-10" width="50" height="20" rx="2" fill="#2a3040" stroke="#1e2430" stroke-width="0.3"/>
+    <text x="35" y="5" font-family="monospace" font-size="8" fill="#4aff8b" text-anchor="middle">CLIENT</text>
+    {/* Factory on cliff */}
+    <path d="M15,-55 L45,-68 L65,-58 L65,-20 L15,-20 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M45,-68 L65,-58 L65,-20 L45,-30 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.4"/>
+    <rect x="55" y="-55" width="4" height="30" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.3"/>
+  </g>
+  {/* BRIDGE ARCH */}
+  <g transform="translate(360,260)">
+    {/* Stone arch */}
+    <path d="M-220,0 Q-110,-120 0,-130 Q110,-120 220,0" fill="none" stroke="#6a6a6a" stroke-width="8"/>
+    <path d="M-220,0 Q-110,-120 0,-130 Q110,-120 220,0" fill="none" stroke="#4a4a4a" stroke-width="6"/>
+    {/* Bridge deck */}
+    <path d="M-230,-5 L-220,0 L220,0 L230,-5 L230,5 L-230,5 Z" fill="#5a5a5a" stroke="#3a3a3a" stroke-width="0.5"/>
+    {/* Railing posts */}
+    {[-180,-120,-60,0,60,120,180].map((x, i) => (
+      <g key={`r${i}`}>
+        <rect x={x - 1.5} y="-18" width="3" height="18" fill="#4a4a4a" stroke="#3a3a3a" stroke-width="0.3"/>
+        <circle cx={x} cy="-20" r="2" fill="#5a5a5a"/>
+      </g>
+    ))}
+    {/* Top rail */}
+    <line x1="-185" y1="-18" x2="185" y2="-18" stroke="#5a5a5a" stroke-width="1.5"/>
+    {/* RAIL TRACK on bridge */}
+    <line x1="-200" y1="-2" x2="200" y2="-2" stroke="#6a7a90" stroke-width="1" stroke-dasharray="8,4"/>
+    <line x1="-200" y1="2" x2="200" y2="2" stroke="#6a7a90" stroke-width="1" stroke-dasharray="8,4"/>
+    {/* CRATE (deliverable) on track */}
+    <g transform="translate(40,-5)">
+      <path d="M-10,-8 L0,-13 L10,-8 L0,-3 Z" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+      <path d="M-10,-8 L-10,0 L0,5 L0,-3 Z" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+      <path d="M10,-8 L10,0 L0,5 L0,-3 Z" fill="#806020" stroke="#604010" stroke-width="0.4"/>
+    </g>
+    {/* FDE FIGURE on the bridge */}
+    <g transform="translate(-20,-12)">
+      <circle cx="0" cy="-18" r="5" fill="#4a9eff" opacity="0.8"/>
+      <rect x="-4" y="-13" width="8" height="12" rx="2" fill="#3d6a9e" stroke="#2a4a6e" stroke-width="0.3"/>
+      <text x="0" y="-28" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">FDE</text>
+    </g>
+  </g>
+  {/* Keystone label */}
+  <text x="360" y="155" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">DELIVERY BOUNDARY</text>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THE BRIDGE BETWEEN PRODUCT AND CLIENT</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">The FDE spans the gap — deliverables cross the bridge on a guided rail</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">understand · build · deliver · hand off</text>
+</svg>
+<figcaption>The FDE as a bridge between product and client: a stone arch spans the gap between two cliffs. The FDE stands on the bridge, guiding deliverables (crates on a rail) from the product side to the client's real operating environment.</figcaption>
+</figure>
 
 FDE work includes both understanding and implementation, but it is not unlimited scope. An effective FDE:
 
@@ -53,4 +293,4 @@ FDE work includes both understanding and implementation, but it is not unlimited
 - Considers reliability, security, and long-term ownership from the start
 - Knows when to say "this needs a different team" or "this problem is not what it appears"
 
-The knowledge system outlined in this curriculum provides a structured path through these capabilities, with 75 specific knowledge points across the six domains, organized into learning paths for different experience levels.
+The curriculum organizes these capabilities into lessons and learning paths. The [knowledge-domain map](/en/learn/introduction/fde-knowledge-domains) describes the site's coverage; it is a navigation aid, not a universal job standard.

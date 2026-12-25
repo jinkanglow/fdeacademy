@@ -1,0 +1,45 @@
+---
+title: "FDE DevOps capstone: from change to reliable outcome"
+description: "Integrate flow, release engineering, telemetry, learning and security into a customer delivery operating model."
+section: delivery
+order: 50
+difficulty: intermediate
+estimatedMinutes: 18
+related: [devops-three-ways-and-flow, devops-pipeline-governance-and-compliance, project-change-integrated-case]
+status: reviewed
+---
+
+## Scenario
+
+A customer operates an AI knowledge service with weekly manual release, nine-day median change lead time, intermittent stale-policy answers, and overloaded operations. The product sponsor wants daily safe delivery, shorter support handling time and auditable controls. The service has two legacy data sources, a shared identity platform, and a required independent review for high-impact data changes.
+
+## Map and prioritize
+
+Observe one change from request to outcome. Example: clarification and implementation 8 hours, automated checks 1 hour, deployment 1 hour, waiting 86 hours (total 96 working hours under this illustrative boundary). Flow efficiency 10/96 ≈10.4%. Identify the largest queue and root constraints. If shared environments cause delay, create self-service approved fixtures; if approval is the constraint, propose a risk-based authorized standard path. Do not eliminate required high-impact review.
+
+Create an owning product/service team with platform support. Use short-integrated changes, versioned infrastructure, immutable artifact promotion, compatibility testing and rollout with feature exposure gates. Define a safe rollback or forward-recovery plan for data transitions. Include realistic AI evaluation and eligibility constraints.
+
+## Evidence and operational policy
+
+| Decision | Evidence | Failure action |
+|---|---|---|
+| Merge | Fast checks, compatible interfaces, review | Block and restore trustworthy mainline |
+| Promote | Artifact provenance, representative eval, policy checks | Repair or authorized exception |
+| Expose | Canary quality, latency, availability and support | Pause, disable or recover |
+| Operate | Service SLO, on-call, access and support | Restore, investigate and learn |
+| Expand | Adoption, verified task value and residual risk | Adjust or hold |
+| Transfer | Runbooks, recovery drill, ownership and evidence chain | Resolve readiness gap |
+
+At baseline, assume 20 releases in a quarter and 5 require remediation, change failure proportion 25%. The next quarter has 40 releases and 4 failures, 10%. Lead time improves, but compare severity, customer downtime, work mix, definition of failure and team toil before attributing success. A higher release count may include smaller changes, which is part of the mechanism. Track recovery and actual business outcomes.
+
+## Learning and transfer
+
+After an incident, review stale data provenance, alerts, fallback and recovery. Convert recurring fix into reusable freshness checks and contract tests, share sanitized template across teams and verify setup/quality improvement. Reserve capacity for reliability and debt reduction. Monitor adoption speed, utilization and actual proficiency alongside technical delivery metrics.
+
+## Decision exercise
+
+Build a two-month transformation plan with value-stream map, constraint experiment, pipeline gate design, release policy, SLO and failure drill, security evidence chain, sponsor decision and operational handoff. Define measurable thresholds and owners. A credible answer improves flow while preserving safety, quality, user outcomes and sustainable workload.
+
+## Source
+
+Gene Kim, Jez Humble, Patrick Debois, John Willis, and Nicole Forsgren, *The DevOps Handbook*, 2nd ed., IT Revolution Press, 2021, Chapters 1–23; original integrated FDE scenario.

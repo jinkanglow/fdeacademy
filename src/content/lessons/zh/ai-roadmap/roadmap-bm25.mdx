@@ -1,0 +1,53 @@
+---
+title: "BM25 的饱和与长度归一化"
+description: "BM25 结合逆文档频率、饱和词频和长度归一化。"
+section: ai-roadmap
+order: 509
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-inverted-index, roadmap-sparse-vs-dense-embeddings]
+status: reviewed
+---
+
+## 底层机制
+
+BM25 结合逆文档频率、饱和词频和长度归一化。k1 与 b 控制饱和及长度校正，具体实现有差异。适用于罕见词及精确词汇匹配。
+
+## 客户场景中的判断与验证
+
+k1=1.2、b=.75、平均长度文档词频 3 的 IDF 前贡献 1.57，频次 6 为 1.83。重复边际收益降低。用代表性查询调参，保留精确编号匹配。
+
+## 工程判断检查点
+
+调优检查：评估编号与一般语言分组；词项在摄取缺失或破碎时先调分析器再调 k1/b。排名超参找不回摄取丢掉的词。
+
+## 常见问题与进阶实例
+
+BM 即 best matching 的 Okapi BM25 排名家族；常规 BM25 用词统计及参数词汇打分，无神经训练 GPU。结合逆文档频率、饱和频次及长度，通常按倒排而非全扫。常用 IDF=ln(1+(N-df+.5)/(df+.5))，N=1000、df=10 约4.56，df=500约.693。
+
+频次2、k1=1.2、b=.75、平均长度因子4.4/3.2=1.375，再乘 IDF。同义需分析扩展、改写或语义检索。按标签调 k1,b，精确实现依引擎。
+
+### 可复现实验与校验
+
+小语料同时计算 IDF 与长度归一词频，只展示打分函数，真实引擎还用分析和高效索引。
+
+```python
+from math import log
+docs = ["valve red valve", "blue valve", "red label", "repair pump"]
+tokens = [d.split() for d in docs]
+avgdl = sum(map(len, tokens)) / len(tokens)
+def score(doc, terms, k1=1.2, b=.75):
+    result = 0
+    for term in terms:
+        df = sum(term in d for d in tokens)
+        idf = log(1 + (len(tokens)-df+.5)/(df+.5))
+        f = doc.count(term)
+        result += idf * f*(k1+1)/(f+k1*(1-b+b*len(doc)/avgdl))
+    return result
+ranking = sorted(range(len(docs)), key=lambda i: -score(tokens[i], ["red","valve"]))
+assert ranking[0] == 0
+```
+
+## 实例推演与验证
+
+- N=100词文档频5，平滑IDF ln(1+95.5/5.5)约2.91。k1=1.2,b=0.75平均长度文档词频1系数1，词频10约1.96，饱和减少重复优势。同词频比较半及双平均长度，用标注排序调参保稀有标识。

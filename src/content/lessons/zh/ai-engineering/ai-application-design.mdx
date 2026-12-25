@@ -6,12 +6,57 @@ order: 1
 difficulty: intermediate
 estimatedMinutes: 14
 related: [model-engineering, ai-governance]
-status: reviewed
+status: demonstration
 ---
 
-AI 增强不是用模型替代人，而是设计让 AI 能力放大人类判断、自动化重复性认知任务、在规模化场景中发现隐藏模式的工作流。
+先确定决策，再选择模型。根据工作发生时的证据、错误行动的代价和纠错主体划定任务边界，用可测量的验收标准确定上线条件。
 
 ## 何时使用 AI
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="gst-tray" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="gst-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4a9eff"/><stop offset="100%" stop-color="#2a6ecc"/></linearGradient>
+  </defs>
+  <g transform="translate(360,430)">
+    <path d="M-300,0 L0,-30 L300,0 L0,30 Z" fill="#1e2430" stroke="#0d1117" stroke-width="0.5"/>
+  </g>
+  <g transform="translate(360,240)">
+    <rect x="-240" y="-80" width="480" height="180" rx="6" fill="url(#gst-tray)" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-230" y="-70" width="460" height="160" rx="4" fill="#1e2430" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="-75" y1="-70" x2="-75" y2="90" stroke="#3d4a5c" stroke-width="1.5"/>
+    <line x1="80" y1="-70" x2="80" y2="90" stroke="#3d4a5c" stroke-width="1.5"/>
+    <polygon points="-180,-20 -170,-40 -160,-20" fill="url(#gst-gem)" opacity="0.9"/>
+    <polygon points="-140,0 -130,-20 -120,0" fill="url(#gst-gem)" opacity="0.7"/>
+    <polygon points="-200,10 -190,-10 -180,10" fill="url(#gst-gem)" opacity="0.8"/>
+    <polygon points="-160,30 -150,10 -140,30" fill="url(#gst-gem)" opacity="0.6"/>
+    <text x="-152" y="70" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a9eff" font-weight="bold">适合 AI</text>
+    <text x="-152" y="82" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">模式 · 规模 · 可重复</text>
+    <polygon points="-10,-15 0,-35 10,-15" fill="#ffe87a" opacity="0.7"/>
+    <polygon points="20,5 30,-15 40,5" fill="#ffe87a" opacity="0.5"/>
+    <rect x="-30" y="10" width="12" height="12" rx="1" fill="#5a6b80" opacity="0.4"/>
+    <text x="3" y="70" text-anchor="middle" font-family="monospace" font-size="8" fill="#ffe87a" font-weight="bold">需评估</text>
+    <text x="3" y="82" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">成本 · 数据 · 风险</text>
+    <rect x="110" y="-20" width="14" height="14" rx="1" fill="#5a6b80" opacity="0.5"/>
+    <rect x="140" y="-5" width="12" height="12" rx="1" fill="#5a6b80" opacity="0.4"/>
+    <rect x="125" y="15" width="16" height="10" rx="1" fill="#5a6b80" opacity="0.3"/>
+    <text x="155" y="70" text-anchor="middle" font-family="monospace" font-size="8" fill="#ff6b6b" font-weight="bold">不适合 AI</text>
+    <text x="155" y="82" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">规则 · 伦理 · 灾难性</text>
+  </g>
+  <g transform="translate(360,110)">
+    <circle cx="0" cy="0" r="25" fill="none" stroke="#8a9ab0" stroke-width="2"/>
+    <circle cx="0" cy="0" r="22" fill="#0d1117" opacity="0.5"/>
+    <line x1="17" y1="17" x2="35" y2="35" stroke="#8a9ab0" stroke-width="3" stroke-linecap="round"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#8a9ab0">评估</text>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">宝石分拣盘</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">用放大镜评估每个任务，然后分入正确的槽位</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">适用性 · 评估 · 排除</text>
+</svg>
+<figcaption>宝石鉴定师的分拣盘，三个隔间：适合 AI 的任务（切割宝石——模式识别、规模化、可重复）放左侧；待评估案例（原石——需评估成本/数据/风险）放中间；应保持人工的任务（普通石头——规则型、伦理型、灾难性失败）放右侧。上方放大镜代表适用性评估。</figcaption>
+</figure>
 
 AI 适用于以下场景：
 
@@ -28,6 +73,56 @@ AI 不适用于以下场景：
 - 决策需要不可委托的伦理判断或责任
 
 ## 人机协作工作流设计
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="tan-frame" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="tan-wheel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a9ab0"/><stop offset="100%" stop-color="#4a5a6e"/></linearGradient>
+  </defs>
+  <g transform="translate(360,430)">
+    <path d="M-300,0 L0,-20 L300,0 L0,20 Z" fill="#1e2430" stroke="#0d1117" stroke-width="0.5"/>
+  </g>
+  <g transform="translate(360,280)">
+    <circle cx="-200" cy="40" r="55" fill="none" stroke="url(#tan-wheel)" stroke-width="2.5"/>
+    <circle cx="-200" cy="40" r="8" fill="#3d4a5c" stroke="#5a6b80" stroke-width="1"/>
+    <circle cx="200" cy="40" r="55" fill="none" stroke="url(#tan-wheel)" stroke-width="2.5"/>
+    <circle cx="200" cy="40" r="8" fill="#3d4a5c" stroke="#5a6b80" stroke-width="1"/>
+    <line x1="-200" y1="40" x2="-80" y2="-40" stroke="url(#tan-frame)" stroke-width="4" stroke-linecap="round"/>
+    <line x1="-80" y1="-40" x2="80" y2="-40" stroke="url(#tan-frame)" stroke-width="4" stroke-linecap="round"/>
+    <line x1="80" y1="-40" x2="200" y2="40" stroke="url(#tan-frame)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-200" y1="40" x2="0" y2="40" stroke="url(#tan-frame)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="40" x2="200" y2="40" stroke="url(#tan-frame)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-80" y1="-40" x2="-80" y2="40" stroke="url(#tan-frame)" stroke-width="3"/>
+    <line x1="80" y1="-40" x2="80" y2="40" stroke="url(#tan-frame)" stroke-width="3"/>
+    <line x1="80" y1="-40" x2="100" y2="-65" stroke="#8a9ab0" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="85" y1="-65" x2="115" y2="-65" stroke="#8a9ab0" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-95" y="-52" width="30" height="6" rx="3" fill="#4a9eff"/>
+    <text x="-80" y="-58" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a9eff" font-weight="bold">人类</text>
+    <text x="-80" y="-70" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">掌舵 · 决策</text>
+    <rect x="65" y="-52" width="30" height="6" rx="3" fill="#4aff8b"/>
+    <text x="80" y="-58" text-anchor="middle" font-family="monospace" font-size="8" fill="#4aff8b" font-weight="bold">AI</text>
+    <text x="80" y="-70" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">出力 · 起草</text>
+    <ellipse cx="-80" cy="40" rx="12" ry="12" fill="none" stroke="#c8a84a" stroke-width="1.5"/>
+    <ellipse cx="80" cy="40" rx="12" ry="12" fill="none" stroke="#c8a84a" stroke-width="1.5"/>
+    <line x1="-68" y1="40" x2="68" y2="40" stroke="#c8a84a" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="6" fill="#c8a84a">共享链条</text>
+  </g>
+  <g transform="translate(360,400)">
+    <text x="-250" y="0" font-family="monospace" font-size="7" fill="#4a9eff">建议</text>
+    <text x="-150" y="0" font-family="monospace" font-size="7" fill="#4aff8b">起草</text>
+    <text x="-50" y="0" font-family="monospace" font-size="7" fill="#4a9eff">审查</text>
+    <text x="50" y="0" font-family="monospace" font-size="7" fill="#4aff8b">监控</text>
+    <text x="150" y="0" font-family="monospace" font-size="7" fill="#4a9eff">决策</text>
+    <text x="230" y="0" font-family="monospace" font-size="7" fill="#4aff8b">自动化</text>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">双人自行车</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">人类掌握方向；AI 提供动力——共踩一条链</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">增强 · 起草 · 监控 · 自动化</text>
+</svg>
+<figcaption>双人自行车：人类骑手坐后座掌握车把——负责方向和决策。AI 坐前座——提供踩踏动力（起草、监控、自动化）。两位骑手共享同一条链条，代表共同的工作流。路面下方展示人机交替协作模式。</figcaption>
+</figure>
 
 最有效的 AI 应用在人类判断最重要的环节保持人在回路中：
 
@@ -67,3 +162,28 @@ AI 功能需要专门的评估指标：
 - **可审计性** — 企业需要向监管机构、审计师和受影响方解释 AI 决策。从一开始就为可解释性而设计。
 - **系统集成** — AI 功能必须与现有企业系统、工作流和安全控制集成。
 - **变革管理** — 引入 AI 会改变人们的工作方式，需要培训、沟通和渐进式推广。
+
+## 选择边界清晰的首个切片
+
+试点应覆盖一个完整的用户结果，而不是一组彼此割裂的 AI 功能。选择一个范围狭窄的案例，明确用户、获准使用的输入数据、可衡量的当前基线，以及安全处理不确定性的方式。沿端到端路径验证：数据经过获批边界进入系统，模型生成有类型约束的建议，确定性检查负责校验，人员或获授权的系统决定下一步，遥测记录最终结果。
+
+如果步骤和决策规则已知，应使用常规工作流。只有当任务需要灵活解释，或需要从多个工具中选择，而固定步骤难以表达时，才加入 agent。对 agent 只开放少量允许调用的工具，并为输入定义类型和副作用边界。授权必须由工具或系统记录执行；Prompt 不是访问控制边界。对后果重大的写入操作要求明确审批，并在允许重试前保证操作幂等或能够核对。
+
+Agent 循环存在多个故障点：模型可能选错工具，参数可能无效，工具可能返回过期或不完整数据，重试可能重复副作用。工具输出应视为不可信输入，在传给下一步前进行校验。设置最大轮次、时间、token/工具预算和明确停止条件。写入操作应使用幂等键或对账步骤；超时并不能告诉调用方远程写入到底是否成功。每个工具只使用所需的最小身份权限和记录范围，并在执行时重新检查授权。要对检索页面和文件中的间接提示注入进行对抗测试，因为不可信内容即使面对完善的系统提示，也可能试图引导工具调用。
+
+确定性且需要审计的序列使用固定工作流；范围有限的解释任务使用一次模型调用；只有当运行时工具选择带来经过测量的价值时，才使用 Agent。自主性越高，动作空间越大、路径越难预测，因此潜在影响越大，监控、审批和回滚要求也应越严格。Agent 能调用某个工具，不等于它有权执行相应业务操作。
+
+发票审核需要提取供应商、金额和采购订单引用，对照获批记录校验，并将不匹配项转交获授权审核人员。除非政策负责人明确批准自动化，否则保留现有付款与审批控制。测量单案耗时、分案例类型的匹配质量、异常率、纠错量、延迟和成本。保留人工回退和停止阈值。真实用户完成切片且故障恢复得到验证后再扩大范围。
+
+## 将 AI 工具用作工程助手
+
+AI 工具可以加快发现和实现，但生成内容只是待审方案，仍须通过与人工编写内容相同的控制。采用有边界的流程：明确任务及代码库或数据集背景，限制工具权限，检查代码差异或查询，运行独立检查，并记录验收证据。不要把客户密钥或受监管数据粘贴到未经批准的工具中。
+
+| 工程任务 | 可提供的帮助 | 必须进行的验证 |
+|---|---|---|
+| 需求与数据探索 | 聚类访谈笔记、起草问题、解释 schema、将源字段映射到候选领域概念，并建议数据画像和质量检查 | 对照源记录核验主张；先以只读方式运行查询；保留数据权限和抽样限制 |
+| 代码与测试 | 起草小型函数、迁移或具有独立预期行为的测试用例；解释陌生代码 | 审查每项改动，运行测试和静态检查，检查安全与错误路径，并按真实接口契约测试 |
+| 文档 | 根据获批资料起草运行手册、变更说明或 schema 描述 | 对照系统核实每个操作步骤、链接、版本、负责人和限制 |
+| 原型 | 生成初始界面或集成切片，用于验证用户问题 | 测试空值、错误、权限和恢复状态；标注临时做法；不要把生成的界面当作可用性证据 |
+
+高风险操作应保留人工审核和版本控制。将生成结果视为未受信任输入：模型可能遗漏约束、编造 API，或生成一个只验证自身错误实现的测试。收益来自缩短草稿周期，同时保留独立验证，而不是取消工程判断。

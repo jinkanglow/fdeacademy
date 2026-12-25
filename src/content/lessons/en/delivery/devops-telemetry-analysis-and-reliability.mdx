@@ -1,0 +1,54 @@
+---
+title: "Telemetry analysis, SLOs and reliability decisions"
+description: "Interpret distributions, anomalies and error budgets to decide whether to release, investigate or restore."
+section: delivery
+order: 42
+difficulty: intermediate
+estimatedMinutes: 18
+related: [devops-telemetry-and-observability, scalability-planning, project-risk-and-uncertainty]
+status: reviewed
+---
+
+## Metrics require a statistical model
+
+Mean and standard deviation can summarize approximately stable symmetric measurements, but network latency and traffic are often skewed, seasonal and correlated. A threshold of mean plus three standard deviations does not have a reliable universal false-alert probability. Use percentiles, robust baselines, time-of-day and workload segmentation; compare against service objectives and investigate changes in distributions. An anomaly may be harmless or important; known unacceptable outcomes should alert directly.
+
+Define an SLI with good events divided by eligible events. An SLO is an objective over a window. An error budget is the allowed fraction of bad events. For an illustrative availability SLO of 99.9% over 1,000,000 eligible requests, budget is 1,000 failed requests. If 700 are consumed in the first quarter of the window, only 300 remain. Error-budget policy can defer risky changes and direct capacity to reliability, but does not imply every failure is acceptable or that a severe security incident can be averaged away.
+
+## Worked telemetry decision
+
+A service has p50 latency 120 ms and p95 900 ms after release, previously 120 and 400. Mean may shift little. Inspect request classes, concurrency, queueing, downstream saturation and version. If p95 exceeds agreed 600 ms for a sustained interval, stop exposure based on policy and examine cause. Do not scale blindly: a slow external dependency may become worse with added concurrency.
+
+Track burn rate as bad-event fraction divided by allowed fraction. At 1% bad events against 0.1% allowable, burn is 10× for that measurement interval. Use sufficient sample sizes and multiple windows to avoid false positives and catch rapid exhaustion. Define alert action, owner, severity and escalation.
+
+## Judgment checkpoint
+
+When anomaly detection flags an unusual CPU spike but customer SLIs remain healthy, assess capacity headroom and downstream risks before paging. A customer-impact alert requires a clear response. Validate alert precision and missed incident rate using historical events and controlled experiments, not just number of alerts.
+
+## Case analysis and visual interpretation
+
+- **Chapter 15 · 01** — Netflix node comparison and Gaussian/non-Gaussian figures illustrate baseline assumptions. For comparable nodes, an outlier may identify unhealthy instance; segment by hardware/traffic first. Normal independent sample ±3 standard deviations covers about 99.73% theoretically, but skew, seasonality and correlation invalidate that rule. Alert directly on user harm and validate false-positive and missed-event rates.
+
+- **Chapter 15 · 02** — Netflix forecast/autoscaling figures and moving-average example illustrate smoothing recurring demand and avoiding rapid scale-down after outage. Forecast next peak, preserve floor capacity and use cooldown/hysteresis; compare actual demand, resource availability and failed requests. Moving average lags abrupt shifts, so retain short-window safeguards.
+
+- **Chapter 15 · 03** — Transaction-volume figures compare threshold and distribution-sensitive detection. A KS-style test compares empirical cumulative distributions using maximum vertical difference; use matched reference windows and account for sample size/serial dependence. A statistically different distribution can be harmless. Require operational effect, test on labeled incidents and route action.
+
+- **Figure 15.1** — For an ideal normal distribution, central ±1 sigma contains about 68.3%; the figure's tails depend on model assumptions. Test distribution before using sigma rules.
+
+- **Figure 15.2** — Frequent firing around a fixed threshold suggests poor alert precision or an unstable process. Compare event labels and user impact before changing threshold.
+
+- **Figure 15.3** — A right-skewed histogram invalidates symmetric bell-curve assumptions. Use empirical percentiles and seasonal baseline when appropriate.
+
+- **Figure 15.4** — Repeated daily demand peaks support time-based capacity forecasting; assess changing peak height and exceptional events.
+
+- **Figure 15.5** — Forecast and capacity plan are distinct curves. Provision lead time, headroom and forecast error determine when capacity changes occur.
+
+- **Figure 15.6** — A moving average smooths noise but lags rapid shifts; compare delay and false alarm trade-offs across window lengths.
+
+- **Figure 15.7** — A high variance threshold may miss sustained lower-volume degradation even when occasional peaks trigger alerts. Check relative baseline and user outcome.
+
+- **Figure 15.8** — Distribution comparison can detect sustained shape shifts missed by point thresholds; calibrate on matched windows and account for correlated samples.
+
+## Source
+
+Gene Kim, Jez Humble, Patrick Debois, John Willis, and Nicole Forsgren, *The DevOps Handbook*, 2nd ed., IT Revolution Press, 2021, Chapter 15.

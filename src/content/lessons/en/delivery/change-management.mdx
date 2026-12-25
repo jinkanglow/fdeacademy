@@ -4,12 +4,119 @@ description: Organizational readiness, stakeholder alignment, training programs,
 section: delivery
 order: 2
 difficulty: intermediate
-estimatedMinutes: 10
+estimatedMinutes: 18
 related: [project-delivery, continuous-optimization, training-enablement]
 status: reviewed
 ---
 
-Building software that works is necessary. Getting an organization to adopt it is the harder problem. Change management is the discipline of guiding organizations from their current state to a new way of working, and it is where many technically successful FDE engagements fail to deliver lasting value.
+Adoption depends on whether the new workflow fits the incentives, permissions and daily workload of the people expected to use it. Observe where users return to previous tools and remove the specific friction that makes doing so rational.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="cm-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a4a38"/><stop offset="100%" stop-color="#3a2a1a"/></linearGradient>
+    <linearGradient id="cm-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  {/* BASE — binnacle stand */}
+  <g transform="translate(360,400)">
+    <ellipse cx="0" cy="10" rx="200" ry="30" fill="#080c12" opacity="0.4"/>
+    <path d="M-50,0 L0,-25 L50,0 L0,25 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-50,0 L-50,10 L0,35 L0,25 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M50,0 L50,10 L0,35 L0,25 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Pedestal */}
+    <rect x="-15" y="-100" width="30" height="100" rx="3" fill="url(#cm-wood)" stroke="#2a1a0a" stroke-width="0.5"/>
+    <rect x="-20" y="-105" width="40" height="12" rx="2" fill="#5a4a38" stroke="#3a2a1a" stroke-width="0.4"/>
+  </g>
+  {/* SHIP'S WHEEL — large brass wheel */}
+  <g transform="translate(360,210)">
+    {/* Outer rim */}
+    <circle cx="0" cy="0" r="80" fill="none" stroke="#c8a84a" stroke-width="6"/>
+    <circle cx="0" cy="0" r="80" fill="none" stroke="#a08030" stroke-width="4"/>
+    {/* Hub */}
+    <circle cx="0" cy="0" r="18" fill="url(#cm-brass)" stroke="#806020" stroke-width="1"/>
+    <circle cx="0" cy="0" r="10" fill="#a08030" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="4" fill="#806020"/>
+    {/* Spokes (8) */}
+    <line x1="0" y1="-18" x2="0" y2="-80" stroke="#a08030" stroke-width="3"/>
+    <line x1="0" y1="18" x2="0" y2="80" stroke="#a08030" stroke-width="3"/>
+    <line x1="-18" y1="0" x2="-80" y2="0" stroke="#a08030" stroke-width="3"/>
+    <line x1="18" y1="0" x2="80" y2="0" stroke="#a08030" stroke-width="3"/>
+    <line x1="-13" y1="-13" x2="-57" y2="-57" stroke="#a08030" stroke-width="3"/>
+    <line x1="13" y1="-13" x2="57" y2="-57" stroke="#a08030" stroke-width="3"/>
+    <line x1="-13" y1="13" x2="-57" y2="57" stroke="#a08030" stroke-width="3"/>
+    <line x1="13" y1="13" x2="57" y2="57" stroke="#a08030" stroke-width="3"/>
+    {/* Handle pegs */}
+    <circle cx="0" cy="-80" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="0" cy="80" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="-80" cy="0" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="80" cy="0" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="-57" cy="-57" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="57" cy="-57" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="-57" cy="57" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="57" cy="57" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+  </g>
+  {/* COMPASS — below wheel, in binnacle */}
+  <g transform="translate(360,340)">
+    <circle cx="0" cy="0" r="25" fill="#1a2030" stroke="#c8a84a" stroke-width="1"/>
+    <circle cx="0" cy="0" r="20" fill="#0d1117" stroke="#2a3040" stroke-width="0.4"/>
+    <line x1="0" y1="-16" x2="0" y2="16" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="-16" y1="0" x2="16" y2="0" stroke="#2a3040" stroke-width="0.3"/>
+    <path d="M0,-14 L3,0 L0,2 L-3,0 Z" fill="#ff4444" stroke="#cc2222" stroke-width="0.3"/>
+    <path d="M0,14 L3,0 L0,-2 L-3,0 Z" fill="#e8ecf0" stroke="#b0b8c0" stroke-width="0.3"/>
+    <circle cx="0" cy="0" r="2" fill="#c8a84a"/>
+    <text x="0" y="-22" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">N</text>
+    <text x="22" y="2" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">E</text>
+  </g>
+  {/* ENGINE TELEGRAPH — to the right */}
+  <g transform="translate(560,250)">
+    {/* Telegraph body */}
+    <rect x="-30" y="-60" width="60" height="100" rx="5" fill="#2a3040" stroke="#1e2430" stroke-width="0.8"/>
+    {/* Dial face */}
+    <circle cx="0" cy="-20" r="22" fill="#1a2030" stroke="#354050" stroke-width="0.5"/>
+    {/* Speed labels around dial */}
+    <text x="0" y="-36" text-anchor="middle" font-family="monospace" font-size="4" fill="#ff4444">FULL</text>
+    <text x="-18" y="-28" text-anchor="middle" font-family="monospace" font-size="4" fill="#c8a84a">HALF</text>
+    <text x="-20" y="-15" text-anchor="middle" font-family="monospace" font-size="4" fill="#4aff8b">SLOW</text>
+    <text x="-15" y="-3" text-anchor="middle" font-family="monospace" font-size="4" fill="#5a6b80">STOP</text>
+    <text x="18" y="-28" text-anchor="middle" font-family="monospace" font-size="4" fill="#c8a84a">HALF</text>
+    <text x="20" y="-15" text-anchor="middle" font-family="monospace" font-size="4" fill="#4aff8b">SLOW</text>
+    {/* Lever */}
+    <line x1="0" y1="-20" x2="-12" y2="-36" stroke="#e8ecf0" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="0" cy="-20" r="3" fill="#c8a84a"/>
+    {/* Handle */}
+    <rect x="-5" y="18" width="10" height="20" rx="3" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">TELEGRAPH</text>
+  </g>
+  {/* NAVIGATION CHART — to the left */}
+  <g transform="translate(150,300)">
+    <path d="M-50,-20 L0,-40 L50,-20 L0,0 Z" fill="#e8dcc8" stroke="#b0a888" stroke-width="0.4" opacity="0.7"/>
+    {/* Chart lines */}
+    <line x1="-30" y1="-20" x2="30" y2="-20" stroke="#6a5a40" stroke-width="0.3" opacity="0.4"/>
+    <line x1="-20" y1="-10" x2="20" y2="-10" stroke="#6a5a40" stroke-width="0.3" opacity="0.3"/>
+    {/* Course line */}
+    <path d="M-20,-25 L10,-30 L35,-22" fill="none" stroke="#ff4444" stroke-width="0.6" opacity="0.5"/>
+    {/* Running lights (port red, starboard green) */}
+    <circle cx="-80" cy="-10" r="4" fill="#ff4444" opacity="0.5"/>
+    <circle cx="80" cy="-10" r="4" fill="#4aff8b" opacity="0.5"/>
+    <text x="0" y="10" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a4a38">CHART</text>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 9</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THE SHIP'S HELM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">The wheel steers direction, the compass holds bearing, the telegraph controls pace</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#c8a84a">steer · navigate · communicate · arrive</text>
+</svg>
+<figcaption>Change management as a ship's helm: the wheel steers organizational direction, the binnacle compass maintains bearing toward the goal, the engine telegraph communicates pace to the team, and navigation charts show the planned course. Port and starboard running lights signal the vessel's heading to others.</figcaption>
+</figure>
+
+## Change leadership and adoption learning path
+
+- [Leading organizational change: mobilize and sustain](/en/learn/delivery/change-leadership-and-mobilization)
+- [People-side change and benefit realization](/en/learn/delivery/change-adoption-economics)
+- [Individual change diagnostics with ADKAR](/en/learn/delivery/change-individual-adkar)
+- [Organizational change program and capability](/en/learn/delivery/change-program-and-competency)
+- [Change mechanisms: communication, resistance and transition](/en/learn/delivery/change-behavior-and-communication)
+- [Enterprise FDE capstone: integrated project and change judgment](/en/learn/delivery/project-change-integrated-case)
 
 ## Why change management matters
 
@@ -22,15 +129,110 @@ A solution that nobody uses delivers zero value regardless of its technical qual
 
 ## Organizational readiness assessment
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="cm1-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="cm1-oak" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#3a2818"/></linearGradient>
+  </defs>
+  {/* OAK BACKBOARD */}
+  <g transform="translate(360,240)">
+    <path d="M-180,-180 L0,-230 L180,-180 L0,-130 Z" fill="#5a4535" stroke="#3a2818" stroke-width="0.5"/>
+    <path d="M-180,-180 L-180,100 L0,150 L0,-130 Z" fill="#4a3828" stroke="#3a2818" stroke-width="0.5"/>
+    <path d="M180,-180 L180,100 L0,150 L0,-130 Z" fill="#3a2818" stroke="#2a1808" stroke-width="0.5"/>
+  </g>
+  {/* BAROMETER — large brass dial */}
+  <g transform="translate(280,160)">
+    {/* Outer ring */}
+    <circle cx="0" cy="0" r="80" fill="#1e2430" stroke="#c8a84a" stroke-width="3"/>
+    <circle cx="0" cy="0" r="75" fill="#0d1117" stroke="#806020" stroke-width="1"/>
+    {/* Dial zones — four arcs */}
+    <path d="M0,0 L-70,-28 A75,75 0 0,1 -28,-70 Z" fill="#5a2020" opacity="0.3"/>
+    <path d="M0,0 L-28,-70 A75,75 0 0,1 28,-70 Z" fill="#5a5a20" opacity="0.3"/>
+    <path d="M0,0 L28,-70 A75,75 0 0,1 70,-28 Z" fill="#205a20" opacity="0.3"/>
+    <path d="M0,0 L70,-28 A75,75 0 0,1 75,0 Z" fill="#204a5a" opacity="0.3"/>
+    {/* Zone labels */}
+    <text x="-55" y="-40" font-family="monospace" font-size="6" fill="#ff6b6b" transform="rotate(-60,-55,-40)">RESISTANT</text>
+    <text x="-10" y="-62" font-family="monospace" font-size="6" fill="#ffe87a">CAUTIOUS</text>
+    <text x="38" y="-48" font-family="monospace" font-size="6" fill="#4aff8b" transform="rotate(30,38,-48)">READY</text>
+    <text x="58" y="-15" font-family="monospace" font-size="6" fill="#4a9eff" transform="rotate(60,58,-15)">EAGER</text>
+    {/* Tick marks */}
+    {[-120,-105,-90,-75,-60,-45,-30,-15,0].map((a, i) => (
+      <line key={`tk${i}`} x1={Math.cos(a * Math.PI/180) * 68} y1={Math.sin(a * Math.PI/180) * 68} x2={Math.cos(a * Math.PI/180) * 75} y2={Math.sin(a * Math.PI/180) * 75} stroke="#806020" stroke-width={i % 2 === 0 ? "1.5" : "0.8"}/>
+    ))}
+    {/* Needle — pointing to READY zone */}
+    <line x1="0" y1="0" x2="50" y2="-45" stroke="#c8a84a" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="6" fill="url(#cm1-brass)" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="2.5" fill="#c8a84a"/>
+    {/* Label */}
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">READINESS</text>
+  </g>
+  {/* THERMOMETER — right side */}
+  <g transform="translate(480,200)">
+    <rect x="-6" y="-100" width="12" height="160" rx="6" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="70" r="14" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    {/* Mercury column */}
+    <rect x="-3" y="-60" width="6" height="130" rx="3" fill="#d04040"/>
+    <circle cx="0" cy="70" r="10" fill="#d04040"/>
+    {/* Scale marks */}
+    {[-80,-60,-40,-20,0,20,40].map((y, i) => (
+      <g key={`tm${i}`}>
+        <line x1="8" y1={y} x2="14" y2={y} stroke="#5a6b80" stroke-width="0.5"/>
+      </g>
+    ))}
+    <text x="0" y="-110" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">TEMP</text>
+  </g>
+  {/* WIND VANE — top right */}
+  <g transform="translate(520,100)">
+    <rect x="-2" y="-40" width="4" height="50" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <path d="M0,-45 L20,-35 L0,-25 Z" fill="url(#cm1-brass)" stroke="#806020" stroke-width="0.4"/>
+    <path d="M0,-45 L-12,-38 L0,-25 Z" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+    <circle cx="0" cy="-45" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">SENTIMENT</text>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">CHANGE READINESS WEATHER STATION</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">The barometer reads organizational readiness; the vane tracks sentiment direction</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">resistant · cautious · ready · eager</text>
+</svg>
+<figcaption>Organizational readiness as a weather station: a brass barometer reads the readiness level across four zones (Resistant, Cautious, Ready, Eager), a thermometer measures organizational temperature, and a wind vane tracks the direction of stakeholder sentiment.</figcaption>
+</figure>
+
 Before deploying a solution, assess the organization's readiness for change:
 
-**Awareness** — Do stakeholders understand why the change is happening?
-**Desire** — Do the affected people want the change? What is in it for them?
-**Knowledge** — Do users know how to operate the new system?
-**Ability** — Can they actually perform the new workflows in their daily work?
-**Reinforcement** — Are there mechanisms to sustain the change over time?
+**Awareness**. Do stakeholders understand why the change is happening?
+**Desire**. Do the affected people want the change? What is in it for them?
+**Knowledge**. Do users know how to operate the new system?
+**Ability**. Can they actually perform the new workflows in their daily work?
+**Reinforcement**. Are there mechanisms to sustain the change over time?
 
-Gaps in any of these areas predict adoption failures. Address them proactively.
+ADKAR is an individual change model: the letters describe conditions a person needs to move through a change, not five workstreams to complete once for an entire organization. A program can use it to segment evidence and coordinate communications, sponsorship, coaching, training, and reinforcement. It is a diagnostic lens, not a causal proof or a guarantee that completing five activities will create adoption.
+
+Treat these five conditions as a diagnostic chain, not five interchangeable training tasks. If a user does not see why the workflow is changing, another tutorial cannot create awareness. If the case is understood but the new process conflicts with incentives or adds unremoved work, the issue is desire or design. If people want the change but cannot perform a task, investigate knowledge and practice conditions. If they can perform it during training but cannot do so in production, check access, workload, permissions, and manager support: ability depends on the real environment. If use falls after launch, reinforcement may be missing, or the new workflow may not deliver the promised benefit. Check the failure point with affected users before choosing an intervention.
+
+### Diagnose the barrier before choosing an activity
+
+| Observed signal | Likely question | Useful evidence | First intervention to consider |
+|---|---|---|---|
+| “I do not know why this is changing”; rumors fill the gap | Is the business reason credible, specific, and relevant to this role? | Role-specific interviews, comprehension checks, questions raised, sponsor consistency | Explain why change is needed, what happens if nothing changes, what is decided, and what remains uncertain; give managers a consistent two-way message |
+| People understand the reason but avoid, delay, or undermine the new workflow | What personal or team cost outweighs the expected benefit? Is the objection about loss, trust, workload, incentives, or an unsafe design? | Workflow observation, workload comparison, incentive review, confidential feedback, resistance themes by role | Address real losses and design friction; involve affected users; align manager behavior, capacity, and incentives; do not try to persuade away a valid risk |
+| People support the change but cannot explain or perform the new steps | Which task, rule, exception, or decision is unknown? | Task-level assessment, error patterns, scenario questions, support requests | Provide targeted instruction, job aids, examples, and practice for the actual task |
+| People can explain the task but cannot perform it reliably | Is there enough practice, time, authority, access, feedback, and expert support in the production setting? | Observed work, proficiency under realistic conditions, permission/access checks, queue and error data | Provide coached practice, protected time, supervisor support, expert help, and remove system or process blockers |
+| Initial use occurs, then old behavior returns | Did the change produce its promised result, and are local signals still rewarding the old behavior? | Repeat-use and outcome trends, exception paths, manager actions, user feedback, audit of workarounds | Fix value or workflow failures first; then reinforce desired behavior with feedback, recognition, accountability, and useful outcome visibility |
+
+These are hypotheses, not one-to-one mappings. Low use can come from an unavailable feature, a broken integration, poor workflow fit, or lack of authority even when users are willing and trained. Segment by role, location, manager, task, and time since launch; an organization-wide average hides where the barrier sits. Ask for recent examples of work, not only opinions about “resistance.”
+
+### Apply ADKAR as a sequence of tests
+
+1. **Name the behavior and outcome.** Describe the specific person or role, changed action, context, and business result. “Adopt the platform” is not observable enough.
+2. **Gather a baseline by affected group.** Use interviews, observation, workflow and outcome measures, and access checks. Separate capability evidence from sentiment and exposure.
+3. **Find the earliest unmet condition.** A person who has not accepted the reason may not benefit from advanced task training. Work on the earliest credible barrier, while checking whether technical or organizational blockers sit underneath it.
+4. **Match action to barrier and owner.** Communications may build awareness; visible sponsors and managers can shape desire and reinforcement; training supports knowledge; practice, access, time, and coaching build ability. No single role owns the whole chain.
+5. **Test in real work and reassess.** Define a small observable signal and a review date. If it does not move, revisit the diagnosis instead of repeating the same intervention.
+6. **Reinforce only the behavior that creates value.** Track sustained, safe task performance and business outcomes, not clicks or compliance theater. Preserve feedback channels for unintended consequences.
+
+The model is sequential in diagnosis but people and organizations are not assembly lines. Conditions can weaken after launch, vary by task, or be blocked by a system dependency. Reassess as the environment changes; do not label a person permanently as “low desire” or “unable.”
 
 ## Stakeholder alignment strategies
 
@@ -42,7 +244,7 @@ Gaps in any of these areas predict adoption failures. Address them proactively.
 
 ## Training and enablement
 
-Training is not a one-time event — it is a program:
+Training is not a one-time event, it is a program:
 
 - **Pre-deployment training** familiarizes users with the new system before they need to use it in production
 - **Go-live support** provides hands-on help during the transition period
@@ -50,6 +252,10 @@ Training is not a one-time event — it is a program:
 - **Train-the-trainer** programs create internal champions who can support their peers
 
 Design training around the user's actual workflow, not around the system's features. Users care about how to do their job, not about the system's architecture.
+
+## Champions and evidence of adoption
+
+Internal champions can make peer learning and feedback easier, but they are not proof that a workflow works for everyone. Invite champions from affected roles, make participation voluntary, and give them a direct route to report friction and unsafe workarounds. Close the loop by publishing what changed, what did not, and why. Measure adoption through task completion, repeat use, exception rates, support burden, and outcomes across roles; do not infer adoption from attendance or enthusiastic testimonials alone. If champions succeed only by doing extra invisible work, the operating model still has a gap.
 
 ## Managing resistance
 
@@ -71,11 +277,90 @@ Do not dismiss resistance as irrational. It often contains valuable information 
 
 ## Gradual rollout
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="cm2-doll" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d04040"/><stop offset="100%" stop-color="#901818"/></linearGradient>
+  </defs>
+  {/* SHELF */}
+  <g transform="translate(360,380)">
+    <path d="M-300,0 L0,-35 L300,0 L0,35 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
+    <path d="M-300,0 L-300,10 L0,45 L0,35 Z" fill="#2a1a0a" stroke="#1a0a00" stroke-width="0.5"/>
+    <path d="M300,0 L300,10 L0,45 L0,35 Z" fill="#1a0a00" stroke="#1a0a00" stroke-width="0.5"/>
+  </g>
+  {/* DOLL 1 — Pilot (smallest) */}
+  <g transform="translate(160,310)">
+    <ellipse cx="0" cy="40" rx="18" ry="6" fill="#080c12" opacity="0.4"/>
+    <path d="M-14,40 Q-16,20 -12,0 Q-8,-20 0,-30 Q8,-20 12,0 Q16,20 14,40 Z" fill="#d04040" stroke="#901818" stroke-width="0.5"/>
+    <circle cx="0" cy="-22" r="12" fill="#f0d8c0" stroke="#c0a888" stroke-width="0.4"/>
+    <circle cx="-3" cy="-24" r="1.5" fill="#2a2018"/>
+    <circle cx="3" cy="-24" r="1.5" fill="#2a2018"/>
+    <path d="M-3,-19 Q0,-17 3,-19" fill="none" stroke="#2a2018" stroke-width="0.4"/>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">PILOT</text>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="6" fill="#3d4a5c">5-10 users</text>
+  </g>
+  {/* DOLL 2 — Early Adopters */}
+  <g transform="translate(300,290)">
+    <ellipse cx="0" cy="55" rx="24" ry="8" fill="#080c12" opacity="0.4"/>
+    <path d="M-20,55 Q-22,28 -16,0 Q-10,-25 0,-38 Q10,-25 16,0 Q22,28 20,55 Z" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="0" cy="-28" r="15" fill="#f0d8c0" stroke="#c0a888" stroke-width="0.4"/>
+    <circle cx="-4" cy="-30" r="1.8" fill="#2a2018"/>
+    <circle cx="4" cy="-30" r="1.8" fill="#2a2018"/>
+    <path d="M-3,-24 Q0,-22 3,-24" fill="none" stroke="#2a2018" stroke-width="0.4"/>
+    <text x="0" y="73" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffe87a">EARLY</text>
+    <text x="0" y="83" text-anchor="middle" font-family="monospace" font-size="6" fill="#3d4a5c">10-15%</text>
+  </g>
+  {/* DOLL 3 — Majority */}
+  <g transform="translate(450,265)">
+    <ellipse cx="0" cy="72" rx="32" ry="10" fill="#080c12" opacity="0.4"/>
+    <path d="M-26,72 Q-30,36 -22,0 Q-14,-30 0,-48 Q14,-30 22,0 Q30,36 26,72 Z" fill="#4aff8b" stroke="#2a9e5a" stroke-width="0.5"/>
+    <circle cx="0" cy="-36" r="18" fill="#f0d8c0" stroke="#c0a888" stroke-width="0.4"/>
+    <circle cx="-5" cy="-38" r="2" fill="#2a2018"/>
+    <circle cx="5" cy="-38" r="2" fill="#2a2018"/>
+    <path d="M-4,-32 Q0,-30 4,-32" fill="none" stroke="#2a2018" stroke-width="0.5"/>
+    <text x="0" y="90" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">MAJORITY</text>
+    <text x="0" y="100" text-anchor="middle" font-family="monospace" font-size="6" fill="#3d4a5c">60-70%</text>
+  </g>
+  {/* DOLL 4 — Laggards (largest) */}
+  <g transform="translate(600,235)">
+    <ellipse cx="0" cy="92" rx="40" ry="12" fill="#080c12" opacity="0.4"/>
+    <path d="M-34,92 Q-38,46 -28,0 Q-18,-38 0,-60 Q18,-38 28,0 Q38,46 34,92 Z" fill="#4a9eff" stroke="#2a5a9e" stroke-width="0.5"/>
+    <circle cx="0" cy="-45" r="22" fill="#f0d8c0" stroke="#c0a888" stroke-width="0.4"/>
+    <circle cx="-6" cy="-48" r="2.2" fill="#2a2018"/>
+    <circle cx="6" cy="-48" r="2.2" fill="#2a2018"/>
+    <path d="M-5,-40 Q0,-38 5,-40" fill="none" stroke="#2a2018" stroke-width="0.5"/>
+    <text x="0" y="112" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">LAGGARDS</text>
+    <text x="0" y="122" text-anchor="middle" font-family="monospace" font-size="6" fill="#3d4a5c">15-20%</text>
+  </g>
+  {/* Expansion arrows */}
+  <path d="M195,330 L260,315" fill="none" stroke="#5a6b80" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <polygon points="263,314 255,310 255,318" fill="#5a6b80" opacity="0.5"/>
+  <path d="M345,310 L410,295" fill="none" stroke="#5a6b80" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <polygon points="413,294 405,290 405,298" fill="#5a6b80" opacity="0.5"/>
+  <path d="M500,290 L560,270" fill="none" stroke="#5a6b80" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <polygon points="563,269 555,265 555,273" fill="#5a6b80" opacity="0.5"/>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">ROLLOUT WAVES — MATRYOSHKA</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Start small, grow outward — each wave contains lessons for the next</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">pilot · early · majority · laggards</text>
+</svg>
+<figcaption>Gradual rollout as matryoshka dolls: each nesting doll represents a wave — Pilot (smallest, red), Early Adopters (amber), Majority (green), and Laggards (largest, blue). Each wave grows from the lessons of the smaller one before it.</figcaption>
+</figure>
+
 Deploy to a small pilot group first, then expand:
 
-1. **Pilot** — Deploy to a small group of willing early adopters. Collect feedback, fix issues, refine training materials.
-2. **Expand** — Roll out to additional groups, incorporating lessons from the pilot.
-3. **Full deployment** — Complete the rollout with established procedures and support structures.
-4. **Stabilize** — Monitor adoption metrics, address remaining issues, and transition to steady-state operations.
+1. **Pilot**. Deploy to a small group of willing early adopters. Collect feedback, fix issues, refine training materials.
+2. **Expand**. Roll out to additional groups, incorporating lessons from the pilot.
+3. **Full deployment**. Complete the rollout with established procedures and support structures.
+4. **Stabilize**. Monitor adoption metrics, address remaining issues, and transition to steady-state operations.
 
 Each phase builds evidence that the solution works, which makes the next expansion easier.
+
+### Worked diagnosis: a new case-management workflow
+
+After launch, analysts keep a spreadsheet alongside the new case system. Training attendance is high, and most analysts can demonstrate the happy path. However, permission requests take days, complex cases require manager approval outside the system, and the team is still rewarded for case volume rather than complete records.
+
+The evidence does not support “more training” as the first fix. Task knowledge appears adequate for routine cases; ability is constrained by access and an approval path that does not fit the real workflow. Desire may also be weakened because the performance measure rewards speed over the new quality goal. The delivery lead should shorten the access path, configure or explicitly support the approval exception, and align the manager’s measures. Then observe representative cases, including exceptions, and compare completion time, rework, spreadsheet use, and record completeness by role. Only a demonstrated task-specific knowledge gap calls for more instruction. Reinforcement should recognize accurate completion and report whether the promised reduction in rework actually occurs.
+
+The implication is that adoption is jointly produced by people, workflow, incentives, authority, and system behavior. Training people to compensate for a broken operating model can make the dashboard look better while increasing hidden labor and risk.

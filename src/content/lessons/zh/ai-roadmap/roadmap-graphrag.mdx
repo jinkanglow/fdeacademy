@@ -1,0 +1,37 @@
+---
+title: "GraphRAG 的关系证据"
+description: "图检索构建或查询实体、类型关系及可能的社区摘要。"
+section: ai-roadmap
+order: 524
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-agentic-rag, roadmap-vectorless-rag]
+status: reviewed
+---
+
+## 底层机制
+
+图检索构建或查询实体、类型关系及可能的社区摘要。图完整度及来源充足时支持关系遍历与全局主题。实体消歧及更新可引入错误。
+
+## 客户场景中的判断与验证
+
+询问哪个供应商依赖某受限分包商，追踪类型化路径和日期、核实边的来源。对比数据库连接或文本检索；图维护成本须由多跳提升证明。
+
+## 工程判断检查点
+
+图验证：抽查实体合并及关系边对应来源。记录关系类型、时间有效性及来源。若图错误主导回答失败，先修实体消歧再增生成算力。
+
+## 常见问题与进阶实例
+
+GraphRAG 补嵌入词汇结构搜索，可多跳路径或语料全局摘要但依实体边质量工程。多跳需组合关系，如供应商使用来自某地点材料。新文需实体消歧边来源及社区摘要更新，增量重建依实现。
+
+图可由结构库、本体、规则或 LLM 构建。可信夹具对比图路径与 SQL 连接，逐边来源时效核实，实体合并错误与生成分报。
+
+
+## 实例推演与验证
+
+- 抽实体关系三元组带文档偏移，消歧别名存时间有效性。客户项目供应商题限路径遍历并引用边；全库主题比较社区摘要及抽样原文。与混合检索比缺边假边、实体歧义、多跳召回及建图更新成本。
+
+## 参考资料
+
+- [Microsoft Research – GraphRAG global retrieval](https://www.microsoft.com/en-us/research/blog/graphrag-improving-global-search-via-dynamic-community-selection/)

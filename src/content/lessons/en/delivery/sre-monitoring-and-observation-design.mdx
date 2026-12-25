@@ -1,0 +1,30 @@
+---
+title: "Monitoring design and trustworthy operational signals"
+description: "Build purposeful metrics, logs and alert tests that expose customer-impacting failures."
+section: delivery
+order: 54
+difficulty: advanced
+estimatedMinutes: 18
+related: [devops-telemetry-and-observability, sre-multiwindow-burn-alerting, observability-monitoring]
+status: reviewed
+---
+
+## Measurement costs and information value
+
+Use metrics for frequent aggregate queries and alerts, logs for detailed event context, traces for causal paths across distributed calls. Monitoring speed includes collection delay, query time and alert evaluation. A control loop cannot respond faster than evidence arrives. If error logs arrive five minutes late, a one-minute alert window cannot reliably detect current impact. Instrument request result counters directly when timely aggregation matters; keep detailed events for investigation.
+
+Create purposeful measurement groups: intended changes (version and config), dependencies (success, latency, queue), saturation (capacity, memory, backlog), served traffic (eligible requests, good outcomes). Define units and aggregation; histograms can aggregate distributions across instances when bucket boundaries match, while averaging percentiles is generally invalid.
+
+## Worked diagnostic
+
+Two instances serve 100 and 900 requests; errors 10 and 9. Instance error ratios 10% and 1%; mean 5.5% is misleading. Correct aggregate 19/1000=1.9%. Compare cohorts independently to find hotspot. High cardinality labels such as request ID create cost; preserve them in traces/logs with restricted access, not ordinary metrics.
+
+Manage monitoring config as code with reviewed rules, ownership and automated tests. Alert testing includes synthetic sequences, deployment changes, missing samples and routing. Prefer loose coupling between collection, analysis and notification to isolate failures, but monitor the monitoring pipeline itself. Use a secondary independent external probe for critical availability when justified.
+
+## Judgment checkpoint
+
+An incident has no metric spike but users report failure. Inspect eligibility and sampling at user boundary, verify logging delay, reproduce journey and add missing outcome instrumentation. Do not infer user reliability from infrastructure dashboards alone. Balance fast detection with privacy, retention and cost.
+
+## Source
+
+Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne (eds.), *The Site Reliability Workbook*, O’Reilly Media, 2018, Chapter 4.

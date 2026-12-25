@@ -1,0 +1,260 @@
+---
+title: "DevOps constraints, safety patterns and operating trade-offs"
+description: "Synthesize the handbook appendices into practical methods for resolving chronic delivery conflicts and improving resilience."
+section: delivery
+order: 51
+difficulty: intermediate
+estimatedMinutes: 18
+related: [devops-three-ways-and-flow, devops-incident-learning-and-resilience, devops-peer-review-and-change-control]
+status: reviewed
+---
+
+## Why the same conflict repeats
+
+Development wants changes to reach users, operations wants stable service. If every release is large, manually coordinated and hard to reverse, both local goals rationally reinforce a downward spiral: delays increase batch size, large batches increase risk, failures drive stricter approvals and longer queues. Resolve underlying assumptions through small verified changes, reproducible environments and production feedback. This is a system-design problem rather than a permanent conflict between people.
+
+Theory of constraints focuses on the system constraint: identify the bottleneck, exploit existing capacity, subordinate other work, elevate when justified and repeat when it moves. A chronic conflict can be mapped as competing needs and assumptions. For example, stability needs controlled change and speed needs rapid change. Evidence that low-risk repeatable changes can be well controlled and released frequently weakens the assumption that every change must wait for the same manual committee.
+
+## Practices from the converging movements
+
+| Mechanism | Application in FDE |
+|---|---|
+| Lean, kanban and constraint management | Expose queues, cap WIP, reduce handoffs and measure end-to-end flow |
+| Agile and continuous delivery | Use representative increments and build deployable artifacts frequently |
+| Agile infrastructure and operations communities | Reproducible environments and shared operating knowledge |
+| Toyota Kata and Lean Startup | Establish target condition, hypothesize, run bounded experiment, inspect evidence |
+| Lean UX | Test actual user workflow with small prototypes and feedback |
+| Rugged computing and industrial safety | Treat security/reliability as design properties and learn from system defenses |
+
+## Stop the line, then restore flow
+
+The Andon-style mechanism makes abnormalities visible and authorizes immediate response. If a critical pipeline check fails, block promotion, notify the owner, swarm on the problem and resume after evidence restores confidence. Define what qualifies as critical and who can release the stop. Investigate why the defect crossed earlier boundaries and push quality closer to the point of creation. Do not penalize the person surfacing a valid problem.
+
+Handoffs lose information and create waiting. If a downstream validation team must correct 20 of 100 incoming items, it spends effort on rework. Improve upstream acceptance examples, contract checks and shared feedback. Evaluate first-pass completion and downstream burden. Avoid optimizing upstream throughput at the expense of downstream reliability.
+
+## Commercial software and operational transparency
+
+Commercial off-the-shelf (COTS) software may constrain source control, build reproducibility and deployment automation. Treat versioned packages, vendor release notes, configuration, integration contracts and test evidence as controllable artifacts. Use representative upgrade rehearsals, rollback or forward-recovery plan and vendor support agreements. Do not assume third-party updates are always safe or alter proprietary software without authority.
+
+Transparent uptime reporting needs defined service boundaries, measurement windows and incident disclosure appropriate to customers. Separate provider availability from actual user journey success. A public or internal status page should reflect verified impact and recovery, while protecting sensitive context. Run resilience rehearsals and fault-injection experiments (the Simian Army is a historical example) only with bounded scope and approved safeguards.
+
+## Judgment exercise
+
+A release delay causes management to add approval steps, increasing batches and incidents. Draw the reinforcing causal loop; identify which assumptions can be tested through a low-risk automated standard change path. Include incident retrospective, recovery exercise, clear uptime metrics and a reassessment date. Preserve mandated controls while testing whether the redesigned process improves both stability and flow.
+
+## Case analysis and visual interpretation
+
+- **Chapter 3 · 01** — Complex systems require visible abnormalities and authority to respond. If integration feedback takes five days, changes accumulate and diagnosis expands; a ten-minute check narrows candidate causes. On critical failure halt affected promotion, swarm with relevant owners, restore a verified state and learn why earlier controls missed it.
+
+- **Chapter 3 · 02** — Excella's Andon experiment illustrates increasing willingness to surface impediments. In a customer team, mark blocker and trigger help within agreed time, measure time blocked, cycle time and false/noisy stops. More pulls can signal improved reporting rather than worse quality; compare effects over time.
+
+- **Chapter 3 · 03** — If a downstream security reviewer rejects 20 of 100 changes for the same missing metadata, enforce metadata validation before review and share examples with developers. Monitor first-pass acceptance, rework time and actual control effectiveness; source quality should reduce downstream burden and preserve protection.
+
+- **Figure 3.1** — Unit checks provide fast feedback; end-to-end production outcomes supply broader evidence later. Combine loops rather than assuming fast tests replace customer validation.
+
+- **Figure 3.2** — Two axes compare cycle time and Andon-pull frequency over time. Investigate lag, case mix and confounders before attributing cycle change to more pulls.
+
+- **Appendix · 01** — Convergence of Lean, Agile, Velocity, infrastructure, continuous delivery, Kata, Lean Startup/UX and Rugged computing combines small-batch flow, experiments, user feedback, reproducibility and security. Choose a real bottleneck and test a mechanism instead of adopting every practice as a checklist. Keep customer outcome and risk safeguards in evaluation.
+
+- **Appendix · 02** — Chronic conflict and downward-spiral diagrams express reinforcing assumptions: slower approvals increase batch size, larger changes increase risk, incidents increase controls. In an ideal M/M/1 queue with service rate 10/hour, mean time 1/(10−arrival) hours rises from 0.2 at arrival 5 to 1 at 9; actual variability may differ. Test smaller verified changes and capacity buffering while preserving controls.
+
+- **Appendix · 03** — Industrial safety myth table, Andon figure and retrospective guidance emphasize understanding system conditions and making abnormal work visible. Establish stop authority, shared incident state, evidence timeline and verified corrective actions; investigate why normal work made sense, retain accountability and test defense effectiveness.
+
+- **Appendix · 04** — For COTS packages, retain approved versioned binaries/config, vendor provenance, contracts and upgrade/restore tests. Source may be unavailable; test actual integration, security patch and rollback compatibility. Track support lifecycle and vendor dependency as decision constraints.
+
+- **Appendix · 05** — Simian Army and uptime transparency illustrate learning and communicating failure. Simulate bounded failure only after authorization and recovery readiness; verify user outcome, restore and record gaps. Define eligible availability and status communication, distinguish partial degradation from total outage and protect confidential details.
+
+- **Figure A.1** — Map conflicting needs for speed and stability to assumptions and test whether small verified releases satisfy both.
+
+- **Table A.1** — Map operations and development responses as a reinforcing system; identify where incentives and batch size feed delays and failures, then test a joint improvement.
+
+- **Figure A.2** — Queue delay rises nonlinearly near saturation under variable demand. Check actual arrival/service distribution and reserve capacity for recovery.
+
+- **Table A.2** — Compare hindsight explanations with the information and constraints available at incident time; investigate failed defenses and test corrective actions with accountability.
+
+- **Figure A.3** — A stop signal makes abnormality visible, summons assistance and provides a defined resumption condition. Design equivalent response ownership in software delivery.
+
+## Paragraph-level engineering judgments
+
+
+### Chapter 3
+
+**Section 1**
+
+- 01. Design feedback paths from customer and operations to decision owners; measure speed and action rather than message volume.
+
+- 02. High-consequence systems require explicit safety invariants and independent protective layers; fast feedback alone cannot prevent every catastrophe.
+
+- 03. Software failures can propagate into privacy, service and financial harm; model these impacts and detect weak signals before escalation.
+
+- 04. Feedback and feedforward expose actual behavior and predicted risk; respond with containment, verified correction and learning, retaining accountability.
+
+**Section 2**
+
+- 01. Distributed systems exhibit emergent behavior; map interfaces and shared failure domains, then test combinations beyond component correctness.
+
+- 02. Tight coupling accelerates cascading failures; deploy isolation, bounded retries and degraded modes, then test correlated failures.
+
+- 03. Repeated action can differ under changed workload and state. Treat checklists as support and validate assumptions continuously.
+
+- 04. Expect faults and create detection, containment and recovery capability; protect staff reporting and verify defenses.
+
+- 05. A safety model is a set of mechanisms to test under realistic conditions, not a proof of perfect safety.
+
+- 06. Reveal design/operating deviations via tests, telemetry and direct observation with explicit expected state.
+
+- 07. Mobilize relevant expertise, contain the event and record tested countermeasures as new knowledge.
+
+- 08. Transfer discovered controls across relevant services with scope and verification; avoid copying context-specific fixes blindly.
+
+- 09. Build leadership capacity by delegating bounded decisions, coaching evidence review and evaluating independent improvements.
+
+- 10. Use all four mechanisms together and measure where feedback, response, transfer or leadership capacity breaks down.
+
+**Section 3**
+
+- 01. Turn design assumptions into testable predictions and monitor actual divergence; shorten observation delay and improve causal traceability.
+
+- 02. Map reinforcing and balancing loops; a feedforward capacity signal can prevent overload before error feedback arrives.
+
+- 03. Assembly failures illustrate missing verification and response; translate to pre-promotion tests and explicit failure ownership.
+
+- 04. Instrument each meaningful boundary and respond to deviations locally; avoid collecting metrics without response authority.
+
+- 05. Late testing expands the change search space and defect repair cost; integrate representative checks during development.
+
+- 06. Connect feedback across product, engineering, assurance and operations; use automatic build validation to protect deployable state.
+
+- 07. Instrument both components and actual journey, share appropriate signals and preserve correlation; avoid equating component uptime with user success.
+
+- 08. Turn recurring fault observations into preventive controls and verify reduction in recurrence; detection alone is incomplete improvement.
+
+- 09. Testing is one feedback source; independently compare implementation with stakeholder intent and actual outcomes.
+
+- 10. Classify feedback by uncertainty reduced, audience and time-to-evidence; avoid ranking all feedback by speed alone.
+
+- 11. Use a layered feedback design with complementary questions at each level, not a fixed taxonomy test count.
+
+- 12. Local tests verify intended behavior on specified inputs; include boundary and counterexample cases.
+
+- 13. CI tests verify compatibility with shared baseline and other changes; protect a deployable mainline.
+
+- 14. Exploration discovers unexpected interactions and usability issues that scripted checks may miss; record hypotheses and evidence.
+
+- 15. Acceptance tests compare agreed expected behavior with actual delivery; resolve ambiguity with business owner.
+
+- 16. Stakeholder review checks goal and priority alignment, not only technical completion; update backlog based on evidence.
+
+- 17. User feedback checks observed use, satisfaction and outcome; sample representative cohorts rather than vocal users only.
+
+- 18. Use quick lower-level checks and longer real-world learning loops jointly; fast local success cannot replace outcome validation.
+
+**Section 4**
+
+- 01. Detection needs immediate accountable response and appropriate expertise; define escalation and action deadline.
+
+- 02. Contain before wider impact, diagnose contributing conditions and verify durable fix; retain incident evidence.
+
+- 03. Define abnormal signals and stop authority for workers; time overruns or missing inputs can reveal early failures.
+
+- 04. Specify response window and wider escalation if unresolved; software stop boundaries depend on severity and affected scope.
+
+- 05. Do not normalize workarounds; prioritize recurring defects by risk and validate correction instead of indefinitely deferring.
+
+- 06. Evaluate swarming by containment benefit, recurrence reduction and interruption cost, not universal interruption for every symptom.
+
+- 07. Stop defective output before downstream use when possible; compare prevented rework and critical harm rather than assuming exponential cost always applies.
+
+- 08. Freeze affected new work to preserve diagnostic clarity; allow independent safe tasks with verified isolation.
+
+- 09. Repeated operation under unresolved cause may multiply harm; use verified workaround or stop path with responsible authority.
+
+- 10. Collect time-sensitive context before state changes, protect evidence and coordinate scope; weigh immediate restoration against investigation needs.
+
+- 11. Run rapid plan–do–check–act iterations with explicit hypothesis and verification; avoid multiple conflicting fixes.
+
+- 12. Near misses and low-severity failures are opportunities for prevention; define response proportionate to potential consequences.
+
+- 13. Create pipeline stop mechanism and reporting culture; test notification, authority and recovery using known failure.
+
+- 14. On critical failed checks block affected promotion, diagnose smallest change set and resume only on verified evidence.
+
+- 15. Continuous delivery depends on trusted integration; passing automated tests are necessary evidence but release may need additional authorization.
+
+**Section 5**
+
+- 01. Excella's reported experiment motivates a local blocker-response trial with cycle time, collaboration and safe reporting measures.
+
+- 02. Repeated almost-completed items suggest hidden uncertainty; examine actual state, remaining checks and item age.
+
+- 03. Enable immediate help request rather than waiting for scheduled meeting; measure blocker-to-help time.
+
+- 04. Define trigger and expected response with proportionate scope; avoid full-team interruption for trivial questions.
+
+- 05. A chat notification enables rapid visibility; ensure reliable routing and alternative when service unavailable, avoid decorative signals as sole mechanism.
+
+- 06. Select cycle time and unresolved-blocker counts plus workload and quality guardrails; compare matched time periods.
+
+- 07. Reported temporal changes are suggestive; compare case mix, demand and intervention timing before causal claim.
+
+- 08. Help-seeking friction can reflect psychological safety and interruption norms; interview and observe actual behavior.
+
+- 09. Broader consultation trigger lowers threshold for collaboration; tune signal type to urgency and appropriate responders.
+
+- 10. A simultaneous rise in pulls and shorter cycle time supports hypothesis but requires adjustment for confounders.
+
+- 11. Scale a demonstrated mechanism with context-specific severity policy; monitor false activations, response capacity and outcome.
+
+- 13. Measure psychological safety via confidential input and observed speaking-up behavior, without turning reports into performance quotas.
+
+- 14. Leadership commentary supplies interpretation; check measured outcomes and alternative explanations.
+
+- 15. Interrupting local focus may improve shared completion when it resolves a constraint; compare total team cycle time and disruption cost.
+
+- 16. Combine early blocker visibility, proportionate response and measurement to validate transfer; a notification tool alone is insufficient.
+
+**Section 6**
+
+- 01. More remote approvals can weaken context and slow feedback, but independent approval remains necessary where required; assess control objective and evidence.
+
+- 02. Clarify decision owner, execution responsibility and authority at the actual work boundary; verify escalation for unresolved conflicts.
+
+- 03. Assess quality controls by observed value and unique protection, identifying redundant handoffs before changing them.
+
+- 04. Automate stable repetitive tasks with scoped authority and tested outcomes; retain specialist intervention for exceptions.
+
+- 05. A reviewer needs enough time, context and expertise for meaningful scrutiny; test approval effectiveness and delay.
+
+- 06. Version decision-relevant documentation alongside work and maintain ownership; retire stale documents responsibly.
+
+- 07. Small coherent review batches reduce queue and review effort; coordinate approvals whose dependencies require grouping.
+
+- 08. Embed quality ownership where changes originate, with escalation and independent assurance when applicable.
+
+- 09. Provide on-demand automated assurance and qualified peer review; define residual risk and production authorization separately.
+
+- 10. Make security and reliability shared engineering objectives with named specialists and accountable service owners.
+
+- 11. Deliver defect feedback while context remains available, using reproducible evidence rather than delayed blame.
+
+**Section 7**
+
+- 01. Mistake-proof interfaces via type constraints, idempotency and safe defaults; verify invalid states are rejected.
+
+- 02. Include downstream operators in design discovery alongside external users; measure their actual work burden.
+
+- 03. Optimize inputs for immediate downstream consumer while respecting end-user outcome; ask receiving team for actual correction burden.
+
+- 04. Include performance, reliability, security, testability and configurability in acceptance criteria and design trade-offs.
+
+- 05. Encode recurring nonfunctional requirements in reusable templates and tests, maintaining owner and scope-specific exceptions.
+
+**Section 8**
+
+- 01. Evaluate feedback as a combination of visibility, response, upstream quality and downstream usability.
+
+- 02. Translate feedback practices into a learning system with action ownership and verified outcomes.
+
+## Source
+
+Gene Kim, Jez Humble, Patrick Debois, John Willis, and Nicole Forsgren, *The DevOps Handbook*, 2nd ed., IT Revolution Press, 2021, Appendices 1–10 and Chapters 2–4.

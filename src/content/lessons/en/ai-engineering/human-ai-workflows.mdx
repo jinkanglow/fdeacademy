@@ -1,6 +1,6 @@
 ---
 title: Designing Human-AI Workflows
-description: How to design collaboration patterns between humans and AI systems — levels of automation, trust calibration, and fallback mechanisms.
+description: How to design collaboration patterns between humans and AI systems, levels of automation, trust calibration, and fallback mechanisms.
 section: ai-engineering
 order: 5
 difficulty: intermediate
@@ -9,7 +9,120 @@ related: [ai-application-design, ai-governance]
 status: reviewed
 ---
 
-AI systems rarely replace human decision-making entirely. In enterprise environments, the most effective AI applications augment human capabilities rather than automating them away. Designing these human-AI collaboration patterns is one of the most consequential decisions an FDE makes — it determines whether an AI feature is trusted, adopted, and valuable.
+Design the handoff wherever the cost of a model error exceeds the cost of review. Reviewers need the source evidence, proposed action and a way to correct it. Track resolution time and downstream errors, including the work transferred to reviewers.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="hw-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3d4a5c"/><stop offset="50%" stop-color="#4a5a6e"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <filter id="hw-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* CONVEYOR BELT — runs across the full width */}
+  <g transform="translate(360,300)">
+    {/* Belt surface */}
+    <path d="M-310,0 L-200,-35 L200,-35 L310,0 L200,35 L-200,35 Z" fill="url(#hw-belt)" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Belt side */}
+    <path d="M-310,0 L-310,8 L-200,43 L200,43 L310,8 L310,0 L200,35 L-200,35 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Belt rollers */}
+    <ellipse cx="-280" cy="4" rx="12" ry="6" fill="#354050" stroke="#2a3040" stroke-width="0.4"/>
+    <ellipse cx="280" cy="4" rx="12" ry="6" fill="#354050" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Belt segments */}
+    <line x1="-180" y1="-32" x2="-180" y2="32" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="-100" y1="-34" x2="-100" y2="34" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="-20" y1="-35" x2="-20" y2="35" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="60" y1="-35" x2="60" y2="35" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="140" y1="-34" x2="140" y2="34" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Work items on belt */}
+    <rect x="-160" y="-18" width="22" height="14" rx="2" fill="#4a9eff" opacity="0.6"/>
+    <rect x="-60" y="-20" width="22" height="14" rx="2" fill="#4a9eff" opacity="0.6"/>
+    <rect x="80" y="-19" width="22" height="14" rx="2" fill="#4aff8b" opacity="0.6"/>
+    <rect x="180" y="-17" width="22" height="14" rx="2" fill="#4aff8b" opacity="0.6"/>
+  </g>
+
+  {/* HUMAN STATION 1 — left */}
+  <g transform="translate(140,220)">
+    {/* Desk */}
+    <path d="M-30,-5 L0,-18 L30,-5 L0,8 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.4"/>
+    <path d="M-30,-5 L-30,5 L0,18 L0,8 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.4"/>
+    {/* Chair */}
+    <ellipse cx="-5" cy="-30" rx="12" ry="7" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Person silhouette (simple) */}
+    <circle cx="-5" cy="-55" r="8" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.4"/>
+    <path d="M-13,-45 L-15,-30 L5,-30 L3,-45 Z" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.3"/>
+    {/* Monitor on desk */}
+    <rect x="5" y="-22" width="18" height="12" rx="1" fill="#0d1117" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="7" y="-20" width="14" height="8" rx="0.5" fill="#1e2430"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">HUMAN</text>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a5a6e">review</text>
+  </g>
+
+  {/* ROBOT STATION 1 — center-left */}
+  <g transform="translate(300,200)">
+    {/* Base plate */}
+    <path d="M-25,0 L0,-12 L25,0 L0,12 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Robot arm base */}
+    <circle cx="0" cy="-5" r="10" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Arm segment 1 */}
+    <rect x="-3" y="-55" width="6" height="45" rx="2" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.4"/>
+    {/* Joint */}
+    <circle cx="0" cy="-55" r="5" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.4"/>
+    {/* Arm segment 2 */}
+    <rect x="-3" y="-55" width="30" height="5" rx="2" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.4" transform="rotate(-25,0,-55)"/>
+    {/* Gripper */}
+    <path d="M25,-64 L30,-68 L30,-58 Z" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <path d="M25,-60 L30,-58 L30,-52 Z" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    {/* Status LED */}
+    <circle cx="0" cy="-2" r="3" fill="#4aff8b" opacity="0.6" filter="url(#hw-glow)"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">AI</text>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a5a6e">classify</text>
+  </g>
+
+  {/* HUMAN STATION 2 — center-right */}
+  <g transform="translate(460,210)">
+    <path d="M-30,-5 L0,-18 L30,-5 L0,8 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.4"/>
+    <path d="M-30,-5 L-30,5 L0,18 L0,8 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.4"/>
+    <ellipse cx="-5" cy="-30" rx="12" ry="7" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="-5" cy="-55" r="8" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.4"/>
+    <path d="M-13,-45 L-15,-30 L5,-30 L3,-45 Z" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.3"/>
+    <rect x="5" y="-22" width="18" height="12" rx="1" fill="#0d1117" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="7" y="-20" width="14" height="8" rx="0.5" fill="#1e2430"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">HUMAN</text>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a5a6e">approve</text>
+  </g>
+
+  {/* ROBOT STATION 2 — right */}
+  <g transform="translate(600,195)">
+    <path d="M-25,0 L0,-12 L25,0 L0,12 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    <circle cx="0" cy="-5" r="10" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <rect x="-3" y="-55" width="6" height="45" rx="2" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.4"/>
+    <circle cx="0" cy="-55" r="5" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.4"/>
+    <rect x="-3" y="-55" width="30" height="5" rx="2" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.4" transform="rotate(-25,0,-55)"/>
+    <path d="M25,-64 L30,-68 L30,-58 Z" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <path d="M25,-60 L30,-58 L30,-52 Z" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="0" cy="-2" r="3" fill="#4a9eff" opacity="0.6" filter="url(#hw-glow)"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">AI</text>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a5a6e">execute</text>
+  </g>
+
+  {/* HANDOFF TRAYS between stations */}
+  <g opacity="0.5">
+    <path d="M175,260 L260,245" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <polygon points="260,245 254,242 254,248" fill="#4a9eff"/>
+    <path d="M340,250 L420,255" stroke="#4aff8b" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <polygon points="420,255 414,252 414,258" fill="#4aff8b"/>
+    <path d="M500,255 L560,245" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <polygon points="560,245 554,242 554,248" fill="#4a9eff"/>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">ASSEMBLY LINE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Human review → AI classify → Human approve → AI execute</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">handoff · review · automation levels</text>
+</svg>
+<figcaption>Human-AI workflows as an assembly line: work items flow on a conveyor belt between alternating human workstations (review, approve) and robotic arm stations (classify, execute). Handoff trays bridge each station, ensuring evidence and corrections travel with the work.</figcaption>
+</figure>
 
 ## Levels of automation
 
@@ -29,7 +142,7 @@ Most enterprise AI applications should operate at Levels 2–4. The right level 
 
 ## Human-in-the-loop vs human-on-the-loop
 
-**Human-in-the-loop (HITL):** Every AI decision requires human approval before execution. This is appropriate when errors are costly and irreversible — medical diagnoses, financial transactions above a threshold, legal document review.
+**Human-in-the-loop (HITL):** Every AI decision requires human approval before execution. This is appropriate when errors are costly and irreversible, medical diagnoses, financial transactions above a threshold, legal document review.
 
 **Human-on-the-loop (HOTL):** AI acts autonomously while humans monitor aggregate performance and intervene when needed. This scales better but requires good monitoring and clear escalation triggers.
 
@@ -41,7 +154,7 @@ Users who over-trust AI accept bad recommendations without question. Users who u
 
 Design for appropriate trust:
 
-- **Show confidence levels.** When the model is 95% confident, say so. When it is 60% confident, say that too. Users learn to calibrate their review effort to the model's uncertainty.
+- **Explain uncertainty honestly.** Show a confidence score only when it has been evaluated and is meaningful for this task. A raw model score is not automatically a calibrated probability. Give users evidence, known limitations, and a clear abstention or escalation path.
 - **Explain the basis.** "This transaction is flagged because the amount is 10x the account's average and the merchant is new" is more trustworthy than "this transaction is flagged."
 - **Track accuracy visibly.** If users can see that the system is correct 94% of the time, they develop appropriate trust. If accuracy is hidden, trust becomes a matter of personal inclination.
 - **Make disagreement easy.** Users should be able to override AI recommendations without friction. If overriding requires three clicks and a justification, users will accept bad recommendations to save time.
@@ -50,10 +163,10 @@ Design for appropriate trust:
 
 Every AI-augmented workflow needs a plan for when the AI fails:
 
-- **Graceful degradation** — the workflow continues without AI assistance, reverting to the manual process. This requires that the manual process still exists and people still know how to do it.
-- **Confidence thresholds** — below a configurable confidence level, the system does not make a recommendation and routes the case to a human.
-- **Circuit breakers** — if the model's error rate spikes, automatically disable AI recommendations and alert the operations team.
-- **Audit trails** — every AI recommendation, every human decision, and every override is logged. When something goes wrong, you need to reconstruct what happened and why.
+- **Graceful degradation**. The workflow continues without AI assistance, reverting to the manual process. This requires that the manual process still exists and people still know how to do it.
+- **Confidence thresholds**. Below a configurable confidence level, the system does not make a recommendation and routes the case to a human.
+- **Circuit breakers**. If the model's error rate spikes, automatically disable AI recommendations and alert the operations team.
+- **Audit trails**. Every AI recommendation, every human decision, and every override is logged. When something goes wrong, you need to reconstruct what happened and why.
 
 ## Task decomposition for AI augmentation
 
@@ -64,16 +177,16 @@ Not every part of a workflow benefits equally from AI. Decompose workflows into 
 - **Tasks requiring judgment, empathy, or negotiation** are poorly suited for AI and should remain human-driven
 - **Tasks with legal or regulatory implications** require human accountability regardless of AI capability
 
-The best human-AI workflows assign each task to whoever — human or AI — does it best, with clear handoffs between them.
+The best human-AI workflows assign each task to whoever (human or AI) does it best, with clear handoffs between them.
 
 ## Measuring human+AI system performance
 
 Measure the combined system, not the AI model in isolation:
 
-- **End-to-end accuracy** — including both AI recommendations and human decisions
-- **Throughput** — how many cases the combined system processes per unit time
-- **Time to decision** — how long it takes to reach a final decision
-- **Override rate** — how often humans disagree with AI, and whether those overrides improve outcomes
-- **User satisfaction** — whether the people using the system find it helpful or frustrating
+- **End-to-end accuracy**. Including both AI recommendations and human decisions
+- **Throughput**. How many cases the combined system processes per unit time
+- **Time to decision**. How long it takes to reach a final decision
+- **Override rate**. How often humans disagree with AI, and whether those overrides improve outcomes
+- **User satisfaction**. Whether the people using the system find it helpful or frustrating
 
-A model with 90% accuracy that users ignore has 0% effective accuracy. A model with 80% accuracy that users trust and correct where needed has near-100% effective accuracy. The human-AI system is what matters.
+Model accuracy does not translate directly into workflow accuracy. If users ignore useful suggestions, the feature may have little impact; if they over-trust wrong suggestions, it can increase harm. Measure end-to-end outcomes, overrides, missed errors, and user behavior on representative cases.

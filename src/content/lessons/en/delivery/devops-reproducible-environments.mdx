@@ -1,0 +1,47 @@
+---
+title: "Reproducible environments and deployment pipeline foundations"
+description: "Treat infrastructure, configuration and application artifacts as versioned inputs to reproducible delivery."
+section: delivery
+order: 37
+difficulty: intermediate
+estimatedMinutes: 18
+related: [platform-tooling, devops-organization-and-operating-model, agile-engineering-quality]
+status: reviewed
+---
+
+## Environment drift is a hidden failure source
+
+Running code depends on runtime versions, packages, network, identity, configuration, schemas and infrastructure state. If test and production differ silently, passing tests supply limited confidence. Define declarative environment state, pin versions and store configuration templates, pipeline definitions, migration code and application sources under reviewable version control. Secrets and actual regulated customer data belong in approved secure stores rather than source code.
+
+An immutable build artifact has a unique digest and provenance. Build once, promote the verified artifact across environments, and inject environment-specific approved configuration at runtime. Infrastructure as code allows repeatable provisioning, drift detection and peer-reviewed change. State management and concurrency still matter; a failed apply may leave partial infrastructure and must be reconciled.
+
+## Deployment pipeline design
+
+| Stage | Evidence and invariant |
+|---|---|
+| Source | Reviewed revision, dependencies locked, traceable change |
+| Build | Reproducible inputs, artifact digest, build metadata |
+| Fast verification | Unit/contract checks, static and dependency analysis |
+| Representative environment | Provisioned from versioned definitions, integration and security tests |
+| Promotion | Same verified artifact, scoped credentials, approved policy |
+| Deployment verification | Health, business smoke tests, telemetry and rollback reference |
+
+Ensure production-like environments match relevant behavior and constraints, not necessarily scale or real data. Test isolated representative fixtures; evaluate load with appropriate infrastructure. Different credentials should enforce separation. A definition of done includes tested operation in a representative environment and observability, not a successful local build.
+
+## Applied example
+
+A service uses a schema migration and environment variable. Developer machines have the new schema, integration remains old. A pipeline creates a clean database from versioned migrations, tests both upgrading a legacy fixture and new initialization, then runs the same application digest with staging configuration. A deployment refuses incompatible schema versions. After an emergency repair, record the authorized change back into reviewed source and re-establish the desired state.
+
+## Judgment checkpoint
+
+If environment creation takes days, measure wait, manual steps, variance and failure. Provide a self-service environment template with constrained quotas and access, then test rebuild time, cost and parity. Automating an unreliable manual sequence without validating actual state reproduces defects faster.
+
+## Case analysis and visual interpretation
+
+- **Chapter 9 · 01** — The enterprise data warehouse case connects environment wait and drift to delivery failures. Build a reproducible environment from versioned infrastructure, migration, locked dependencies and sanitized fixtures. Compare actual production artifact/config digest to desired state; test rebuild after drift. Measure provisioning lead time and escaped environment defects; source control excludes plaintext secrets.
+
+- **Chapter 9 · 02** — The hotel container case suggests packaging/application portability can support stable large-scale operation when orchestration and state management are designed. Test image promotion, resource limits, restart and durable state recovery in production-like environment; containers do not automatically guarantee parity or reliability. Include these tests in completion criteria.
+
+## Source
+
+Gene Kim, Jez Humble, Patrick Debois, John Willis, and Nicole Forsgren, *The DevOps Handbook*, 2nd ed., IT Revolution Press, 2021, Chapter 9.

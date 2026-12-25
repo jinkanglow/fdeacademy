@@ -1,0 +1,127 @@
+---
+title: "Security and reliability design judgment"
+description: "Balance confidentiality, integrity and availability by identifying adversaries, assets, trust boundaries and emergent behavior."
+section: delivery
+order: 64
+difficulty: advanced
+estimatedMinutes: 18
+related: [enterprise-security, architecture-evaluation, sre-slo-engineering]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="vt-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7d94"/><stop offset="50%" stop-color="#4a5a6e"/><stop offset="100%" stop-color="#2d3848"/></linearGradient>
+    <linearGradient id="vt-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#080c12" opacity="0.4"/>
+    <path d="M-280,0 L0,-60 L280,0 L0,60 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,68 L0,60 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,68 L0,60 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
+  {/* VAULT FRAME (outer wall) */}
+  <g transform="translate(340,200)">
+    {/* Wall left */}
+    <path d="M-150,-130 L-150,130 L0,200 L0,-60 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Wall right */}
+    <path d="M150,-130 L150,130 L0,200 L0,-60 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Top */}
+    <path d="M-150,-130 L0,-200 L150,-130 L0,-60 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
+  {/* VAULT DOOR (massive circular) */}
+  <g transform="translate(340,180)">
+    {/* Door circle */}
+    <circle cx="0" cy="0" r="90" fill="url(#vt-steel)" stroke="#4a5a6e" stroke-width="1"/>
+    <circle cx="0" cy="0" r="82" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Locking bars (4 radial) */}
+    <rect x="-4" y="-80" width="8" height="30" rx="2" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.4"/>
+    <rect x="-4" y="50" width="8" height="30" rx="2" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.4"/>
+    <rect x="-80" y="-4" width="30" height="8" rx="2" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.4"/>
+    <rect x="50" y="-4" width="30" height="8" rx="2" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.4"/>
+    {/* Diagonal bars */}
+    <rect x="30" y="-62" width="8" height="28" rx="2" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.4" transform="rotate(45,34,-48)"/>
+    <rect x="-38" y="34" width="8" height="28" rx="2" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.4" transform="rotate(45,-34,48)"/>
+    <rect x="-62" y="-38" width="28" height="8" rx="2" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.4" transform="rotate(45,-48,-34)"/>
+    <rect x="34" y="30" width="28" height="8" rx="2" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.4" transform="rotate(45,48,34)"/>
+    {/* Inner mechanism ring */}
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#4a5a6e" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="35" fill="none" stroke="#2a3040" stroke-width="0.4"/>
+    {/* COMBINATION DIAL */}
+    <circle cx="0" cy="0" r="28" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="23" fill="#0d1117" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Dial ticks */}
+    <line x1="0" y1="-21" x2="0" y2="-17" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="10" y1="-18" x2="8" y2="-15" stroke="#3d4a5c" stroke-width="0.4"/>
+    <line x1="18" y1="-10" x2="15" y2="-8" stroke="#3d4a5c" stroke-width="0.4"/>
+    <line x1="21" y1="0" x2="17" y2="0" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="18" y1="10" x2="15" y2="8" stroke="#3d4a5c" stroke-width="0.4"/>
+    <line x1="10" y1="18" x2="8" y2="15" stroke="#3d4a5c" stroke-width="0.4"/>
+    <line x1="0" y1="21" x2="0" y2="17" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="-10" y1="18" x2="-8" y2="15" stroke="#3d4a5c" stroke-width="0.4"/>
+    <line x1="-18" y1="10" x2="-15" y2="8" stroke="#3d4a5c" stroke-width="0.4"/>
+    <line x1="-21" y1="0" x2="-17" y2="0" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="-18" y1="-10" x2="-15" y2="-8" stroke="#3d4a5c" stroke-width="0.4"/>
+    <line x1="-10" y1="-18" x2="-8" y2="-15" stroke="#3d4a5c" stroke-width="0.4"/>
+    {/* Dial center knob */}
+    <circle cx="0" cy="0" r="6" fill="url(#vt-brass)" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="3" fill="#c8a84a"/>
+  </g>
+  {/* GUARD STATION (bottom left) */}
+  <g transform="translate(130,340)">
+    <path d="M-25,0 L0,-12 L25,0 L0,12 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-25,0 L-25,25 L0,37 L0,12 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M25,0 L25,25 L0,37 L0,12 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Guard window */}
+    <rect x="-15" y="-25" width="18" height="22" rx="1" fill="#0d1117" stroke="#4a5a6e" stroke-width="0.3"/>
+    <rect x="-12" y="-22" width="12" height="16" rx="1" fill="#1e2430"/>
+    <text x="0" y="48" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">GUARD</text>
+  </g>
+  {/* SURVEILLANCE CAMERA (top right) */}
+  <g transform="translate(560,100)">
+    <rect x="-10" y="-6" width="20" height="12" rx="2" fill="#354050" stroke="#4a5a6e" stroke-width="0.4"/>
+    <circle cx="12" cy="0" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.3"/>
+    <circle cx="12" cy="0" r="2" fill="#ff4444" opacity="0.6"/>
+    {/* Mount arm */}
+    <line x1="-10" y1="0" x2="-30" y2="-20" stroke="#5a6b80" stroke-width="1.5"/>
+    <circle cx="-30" cy="-20" r="3" fill="#4a5a6e"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">CAM</text>
+  </g>
+  {/* ALARM SYSTEM (top left) */}
+  <g transform="translate(120,100)">
+    <rect x="-18" y="-12" width="36" height="24" rx="3" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="-6" cy="0" r="4" fill="#4aff8b" opacity="0.7"/>
+    <circle cx="6" cy="0" r="4" fill="#ff4444" opacity="0.3"/>
+    <text x="0" y="-16" text-anchor="middle" font-family="monospace" font-size="5" fill="#4aff8b">ARMED</text>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">ALARM</text>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">BANK VAULT</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Multi-layer defense: combination dial · locking bars · guard · camera · alarm</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">defense in depth · trust boundaries · threat model</text>
+</svg>
+<figcaption>Security and reliability design as a bank vault: the combination dial represents authentication, the radial locking bars represent authorization controls, the guard station enforces trust boundaries, the camera provides auditability, and the alarm system detects threats. Each layer defends independently.</figcaption>
+</figure>
+
+## Security and reliability share system design
+
+Confidentiality protects information from unauthorized disclosure, integrity protects correctness and authorized change, availability supports legitimate use. An available service with corrupted decisions is not a dependable business system. Security controls can themselves create availability failures; failed-open behavior can preserve availability while violating confidentiality/integrity. Define what is unacceptable for each operation rather than assuming one global fail-open or fail-closed choice.
+
+Threat modeling identifies assets, actors, entry points, trust boundaries, assumptions and attack paths. Consider adversaries with different goals and capabilities: opportunistic automation, criminal actors, insiders, commercial competitors, activism or sophisticated targeted actors. Do not rely on speculation about a specific attacker when shared controls can reduce exposure. Prioritize plausible paths based on impact, likelihood, access and existing defenses.
+
+## Worked threat model
+
+An enterprise AI assistant retrieves confidential documents and can submit tickets. Assets include documents, tenant identity, policy, credentials and ticket integrity. Entry points include user prompt, retrieved text, tool arguments and deployment pipeline. Boundaries separate user/session, host, model, retrieval index and tool system. A malicious document may induce an unauthorized tool request. Controls: scope retrieval before context, treat retrieved content as data, validate authorization for each action in host code, constrain tool inputs and preserve audit evidence. Test synthetic cross-tenant and injection cases without real secrets.
+
+Design for safe degradation: if authorization service unavailable, sensitive reads/writes fail closed with a clear status; a public help endpoint can continue from approved public cache. A dependency outage can affect both security and availability. Document business trade-off and recovery path.
+
+## Decision review
+
+Distinguish feature requirements from emergent properties such as end-to-end security, reliability and scalability. These arise from interactions and need system tests. A design review should record desired guarantee, architecture, adversary/failure assumptions, alternatives, residual risks, measurable acceptance and owner. Prefer sustainable velocity by making safe paths easy; shortcuts that create hidden security debt slow later change.
+
+## Source
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapters 1–2 and 4.

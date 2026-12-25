@@ -1,0 +1,46 @@
+---
+title: "Operational readiness and shared on-call ownership"
+description: "Connect release verification, incident response and ownership transfer to safe production operation."
+section: delivery
+order: 43
+difficulty: intermediate
+estimatedMinutes: 18
+related: [devops-low-risk-release-patterns, devops-telemetry-analysis-and-reliability, project-integration-and-governance]
+status: reviewed
+---
+
+## Development must follow work downstream
+
+Developers understand design decisions; operators understand real failure and workload. Shared responsibility can shorten feedback by ensuring developers see production behavior and participate in restoring service. Design an on-call arrangement with training, explicit escalation, access and sustainable load. Simply assigning pager duty without staffing, authority and recovery skills transfers burden.
+
+Before release, conduct a readiness review proportionate to risk. Check service owner, dependencies, SLOs, capacity, telemetry, runbooks, alerts, access, support, rollback, backup/restore evidence and data handling. Verify normal and degraded workflows including business exceptions. For an early service, the development team may operate it until a sustainable handoff, with agreed transition criteria.
+
+## Worked release and incident
+
+A new retrieval API begins serving traffic. Monitor candidate/version error rate, p95, grounded answer checks and queue saturation. If timeout rises after rollout, stop expansion, check dependency and rollback compatibility, restore service and verify outcome. Record deployed artifact, time, impact and restoration evidence. A successful rollback command does not prove service health; measure user-facing SLIs and pending work.
+
+When an incident occurs, assign incident coordination, technical diagnosis, communication and scribe roles as appropriate. Triage severity, contain impact, restore, then investigate contributing factors. Track detection delay, time to mitigate, time to restore and recurrence; distinguish repair from verified recovery. Avoid exposing sensitive information in incident channels.
+
+## Handoff decision
+
+A team accepts service support after observing alert handling and recovery drills, confirming runbooks, access, dependency contracts, escalation and owners. If the system frequently pages due to fragile design, invest in engineering and reduce toil before handing burden to operations. Keep service/product ownership clear after delivery to avoid orphaned systems.
+
+## Exercise
+
+Draft a readiness checklist and simulate a provider outage during canary release. Specify stop signal, fallback, on-call decision rights, customer communication and verification of recovery. Identify which evidence remains unknown after the drill.
+
+## Case analysis and visual interpretation
+
+- **Chapter 16 · 01** — Etsy deployment-warning figure shows release markers correlated with abnormal behavior. During rollout compare version/cohort error, recover if guardrail crossed and verify user outcome. Shared pager duty and following work downstream expose operational costs to developers. Ensure training, authority, support and workload limits.
+
+- **Chapter 16 · 02** — Google service handback and readiness review figures distinguish build-stage ownership, launch review and later operational handoff. Agree SLO, monitoring, capacity, runbook, escalation, dependency, backup/recovery and ownership gates. If toil or reliability exceeds agreement, return responsibility through planned transition or additional engineering. Verify a recovery drill before acceptance.
+
+- **Figure 16.1** — An error rise after deploy and fall after corrective deploy support a causal hypothesis; validate with version-specific evidence and user restoration.
+
+- **Figure 16.2** — Handback diagram indicates ownership can change when stability degrades; set transfer criteria, supporting resources and planned reacceptance.
+
+- **Figure 16.3** — Launch readiness and operational handoff are distinct reviews with different evidence. A live pilot can accumulate service experience before handoff.
+
+## Source
+
+Gene Kim, Jez Humble, Patrick Debois, John Willis, and Nicole Forsgren, *The DevOps Handbook*, 2nd ed., IT Revolution Press, 2021, Chapter 16.

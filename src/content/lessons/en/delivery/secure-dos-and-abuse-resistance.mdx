@@ -1,0 +1,30 @@
+---
+title: "Denial-of-service resistance and abuse-aware capacity"
+description: "Protect legitimate traffic and stateful resources with cost-aware admission, isolation and degradation."
+section: delivery
+order: 69
+difficulty: advanced
+estimatedMinutes: 18
+related: [sre-load-control-and-overload-recovery, secure-resilience-and-blast-radius, enterprise-security]
+status: reviewed
+---
+
+## Resource exhaustion is both security and reliability risk
+
+Availability attacks exploit bandwidth, connection state, compute, database work, costly requests or downstream dependencies. Legitimate traffic spikes and internal retry storms can create equivalent resource exhaustion. Defenses must preserve access for legitimate users while limiting expensive or abusive work. Model cost at each boundary, limit unbounded allocation and enforce policy before costly operations where possible.
+
+Use layered defenses: edge/provider capacity and traffic filtering, authentication where appropriate, rate and concurrency quotas by tenant/identity, bounded request size and complexity, timeouts, caching safe results, priority and shedding. A single IP identifier may represent many legitimate users or be distributed; use multiple signals and risk-aware policy. Avoid relying entirely on hidden rules.
+
+## Worked case
+
+A public AI service receives 100 ordinary requests/s and 20 extremely long requests/s. Ordinary estimated workload 1 unit each, long 30 each– aggregate 700 units/s against capacity 500. Simple per-request rate limits miss asymmetry. Bound token budget, meter cost-weighted admission, scope concurrency and isolate expensive jobs. Retain capacity for critical authorized operations and explicitly reject overload. Measure good completed tasks, false blocks, latency, cost and attack impact.
+
+Adaptive defense must handle changing conditions without amplifying harm. Roll out new rate policy gradually, monitor legitimate rejection by cohort and provide controlled exceptions. Do not disclose sensitive detection parameters in user-facing errors. Test defenses on authorized synthetic traffic; include dependency saturation, hot tenants and cache misses.
+
+## Judgment checkpoint
+
+When adding infrastructure raises cost but attacks persist, identify constrained resource and marginal cost of admission. A fail-closed authorization dependency can itself become a DoS target; preserve safe public capability and plan redundant or cached authorized decisions consistent with policy. Evaluate recovery and fairness, not only blocked traffic.
+
+## Source
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapter 10.

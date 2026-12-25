@@ -1,0 +1,34 @@
+---
+title: "What are Logits in Machine Learning?"
+description: "Logits are raw scores used by stable fused losses."
+section: ai-roadmap
+order: 113
+difficulty: beginner
+estimatedMinutes: 12
+related: [ml-decision-foundations, training-and-context-mechanics, roadmap-softmax-function, roadmap-math-behind-gradient-descent]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Logits are raw scores used by stable fused losses. In binary logistic regression a scalar logit equals log odds under the model; multiclass logits are identifiable only up to a common shift. Softmax converts relative differences to probabilities.
+
+## Customer decision and evidence
+
+A binary logit of 2 gives sigmoid ≈0.881. A score of 2 is not 200% confidence. Preserve logits for calibration and compare the same labels, models and temperatures; threshold only using validated score meaning.
+
+## Decision checkpoint
+
+Numerical check — Use framework cross-entropy on raw logits instead of softmax then logarithm. The stable log-sum-exp formulation avoids underflow of tiny probabilities and accidental double normalization.
+
+## Common questions and worked examples
+
+Logits can be unrestricted negative or positive values. In a binary model z=0 maps to .5, z=-2 to .119 and z=2 to .881; .5 is a model score, not necessarily epistemic uncertainty. For multiclass logits, only relative scores affect softmax: (4,1) and (104,101) give identical distribution.
+
+Argmax does not need softmax since it preserves ordering. CrossEntropyLoss commonly accepts raw class logits, and BCEWithLogitsLoss accepts raw binary logits, using stable fused computation; check target shape and loss contract. Applying a probability transform twice changes gradients.
+
+Use raw scores for ranking, calibrated scores for cost-sensitive decisions, and stable losses for training.
+
+## Applied example verification
+
+- Binary probability .8 has odds 4 and logit ln4≈1.386; a logit 2 maps sigmoid≈.881. In categorical models, adding a common constant to all scores preserves softmax, and argmax needs no normalization. A 50k-token output head produces 50k scores per position; top-k=2 on logits (2,1,-3) retains first two and normalizes (.731,.269). Changes to temperature and masks affect candidate probability but not evidence; use calibrated task-specific scores for decisions.

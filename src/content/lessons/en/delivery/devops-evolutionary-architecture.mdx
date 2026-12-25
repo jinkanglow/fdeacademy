@@ -1,0 +1,54 @@
+---
+title: "Evolutionary architecture for independent releases"
+description: "Design coupling, boundaries and compatibility to reduce coordination cost and blast radius."
+section: delivery
+order: 40
+difficulty: intermediate
+estimatedMinutes: 18
+related: [architecture-styles, domain-driven-design, devops-low-risk-release-patterns]
+status: reviewed
+---
+
+## Architecture determines feasible batch size
+
+Deployability depends on whether a change can be validated and exposed independently. Tight temporal coupling requires simultaneous coordination; data coupling creates shared schema and consistency constraints; operational coupling creates shared failure and capacity. A modular monolith can support independent development with one deployment. Microservices can enable independent release and scaling, but add network latency, distributed state, observability and ownership costs.
+
+Define boundaries around coherent business capability, explicit contracts and ownership. Preserve compatibility through versioned interfaces and additive changes. Prefer local transactions for related invariants; when crossing services, design idempotency, retries, durable state and compensating actions where appropriate. A network timeout can leave an unknown outcome, so check operation status before repeating side effects.
+
+## Incremental modernization
+
+A legacy customer workflow cannot be replaced at once. Use a facade or routing layer to direct one bounded capability to a new implementation, compare outputs with approved fixtures and monitor differences. Migrate ownership/data carefully, then retire legacy surface only after consumers move. The strangler approach reduces all-at-once exposure, although dual operation and consistency can increase complexity.
+
+## Worked boundary decision
+
+One AI application has three modules: ingestion (batch updates), query (online latency) and administrative review. Query latency and ingestion scaling differ, but both share a policy metadata contract. Preserve a modular deployable service initially, separate ingestion worker when its independent scaling and failure isolation are evidenced, and expose a stable asynchronous interface. Do not split a single transaction across new services merely to increase service count.
+
+Use contract tests, dependency map and release simulation. Determine whether one module can change without simultaneously deploying consumers. Measure coordination time, incident blast radius, latency, operational cost and reversibility.
+
+## Judgment checkpoint
+
+When proposing microservices, identify the actual constraint that independent release removes. If approval queues or a shared database remain the bottleneck, new network services may add complexity without improving flow. Architecture should make desired delivery behavior possible and safe.
+
+## Case analysis and visual interpretation
+
+- **Chapter 13 · 01** — Architecture archetype comparison concerns coordination, latency, deployment and scale; no universal optimal granularity. Model modular monolith vs separated services with actual dependency contract, state coupling, resource and communication costs. Google Cloud Datastore figure illustrates service composition; test whether components genuinely can change independently.
+
+- **Chapter 13 · 02** — Amazon evolutionary architecture and Blackboard strangler cases illustrate migration through boundaries. Record existing coupling and commit/integration patterns; route one supported function through compatible abstraction, test old/new behavior and retire legacy path after adoption. Repository/commit trends are proxies for development friction, not direct quality or business measures.
+
+- **Figure 13.1** — Layered datastore architecture requires explicit contracts and dependency guarantees at each layer; independence and availability depend on those contracts.
+
+- **Table 13.1** — Evaluate architectural alternatives on latency, resource cost, testability, coupling, deployment and operational capacity. Reassess at observed scale rather than treating a category as categorically better.
+
+- **Figure 13.2** — Plot codebase size and commit throughput together; a slowdown can indicate coupling but also workload, staffing or measurement changes.
+
+- **Figure 13.3** — Compare modernization-period trends with control context and integration success. More commits or lines alone do not establish value.
+
+## Distinct case transfer decisions
+
+- Amazon: independently scalable services are worthwhile when a shared application prevents isolated evolution. Choose bounded capability interface and data ownership; measure cross-service calls, latency, changes requiring coordinated deploy and operating overhead. Service orientation is an economic decision, not an automatic upgrade.
+
+- Blackboard: long integration feedback makes developers hesitant to change a growing system. Introduce a compatible extension boundary, move a small behavior, test both legacy and new paths, observe feedback duration and customer upgrade compatibility. Commit trends support investigation but are insufficient alone.
+
+## Source
+
+Gene Kim, Jez Humble, Patrick Debois, John Willis, and Nicole Forsgren, *The DevOps Handbook*, 2nd ed., IT Revolution Press, 2021, Chapter 13.

@@ -1,0 +1,32 @@
+---
+title: "How does ChatGPT work in Simple Terms?"
+description: "A chat application assembles role-tagged messages, model settings and optional tools or saved state before inference."
+section: ai-roadmap
+order: 203
+difficulty: intermediate
+estimatedMinutes: 12
+related: [model-engineering, model-selection-and-inference, roadmap-large-language-model-llm, roadmap-autoregressive-models]
+status: reviewed
+---
+
+## Underlying mechanism
+
+A chat application assembles role-tagged messages, model settings and optional tools or saved state before inference. The model produces tokens, while the application may store conversation history, retrieve facts and perform tool calls.
+
+## Customer decision and evidence
+
+Do not infer product memory from a single answer. Test new sessions, disabled memory, long conversations and deletion. For enterprise use, define retention and scope outside the model and validate the deployed product interface.
+
+## Decision checkpoint
+
+Operational distinction — A conversation replay against a different model/version can produce different answers even if history is identical. Persist authoritative decisions in the application rather than relying on chat transcript alone.
+
+## Common questions and worked examples
+
+GPT expands to Generative Pre-trained Transformer, a family naming convention rather than a complete product architecture. The application may browse when a browsing capability is available and selected; ordinary model generation does not imply a web request. Even repeated prompts can differ through stochastic sampling, changing system/context inputs, model updates or runtime nondeterminism.
+
+Memory features typically store or retrieve context outside immutable model parameters rather than individually retrain a model on each fact. Product behavior depends on settings and version. To debug changed answers, hold prompt, model ID, tools, memory and sampling constant where possible, compare traces, and verify whether a retrieved source was actually supplied before treating an answer as live research.
+
+## Applied example verification
+
+- Trace a chat request through message serialization, tokenization, contextual inference, sampling, stop handling and detokenization. A base completion model may extend a list of questions; instruction post-training encourages an answer. Compare repeated requests at fixed settings with an authoritative record and reject unsupported company details. Distributional likelihood measures linguistic fit, not factual verification.

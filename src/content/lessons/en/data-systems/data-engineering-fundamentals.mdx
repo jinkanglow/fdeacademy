@@ -1,84 +1,421 @@
 ---
 title: Data Engineering Fundamentals
-description: Core data engineering concepts for FDEs — pipelines, quality management, and the trade-offs between batch and real-time processing.
+description: Design data systems from source behavior through storage, ingestion, transformation, serving, reliability, governance, and operational ownership.
 section: data-systems
 order: 1
 difficulty: intermediate
-estimatedMinutes: 14
-related: [system-integration-patterns, platform-tooling]
+estimatedMinutes: 22
+related: [data-quality-management, system-integration-patterns, event-driven-architecture, observability-monitoring]
 status: reviewed
 ---
 
-Data engineering is the foundation of enterprise solutions. Almost every FDE engagement involves connecting to existing data sources, transforming data for new uses, and ensuring the data is reliable enough to support decisions. You do not need to be a data engineer, but you need to speak the language and understand the trade-offs.
+Design data engineering backward from the decision or action it serves. At every stage from source generation to serving, preserve identity, timing, meaning and access. Make recovery possible within retention constraints so that failures do not become permanent discrepancies.
 
-## Data pipeline architecture
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="de-pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="de-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="de-liquid" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a9eff" stop-opacity="0.4"/><stop offset="100%" stop-color="#2a5e9e" stop-opacity="0.2"/></linearGradient>
+    <filter id="de-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
 
-A data pipeline moves data from where it is to where it needs to be, transforming it along the way. The fundamental patterns are:
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="10" rx="310" ry="28" fill="#080c12" opacity="0.4"/>
+    <path d="M-290,0 L0,-72 L290,0 L0,72 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-290,0 L-290,10 L0,82 L0,72 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M290,0 L290,10 L0,82 L0,72 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <circle cx="-250" cy="-8" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="250" cy="-8" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+  </g>
 
-### ETL (Extract, Transform, Load)
+  {/* RAW INPUT HOPPER — left side, source data intake */}
+  <g transform="translate(100,250)">
+    {/* Hopper body (truncated pyramid) */}
+    <path d="M-30,-60 L0,-75 L30,-60 L20,0 L0,10 L-20,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M30,-60 L20,0 L40,10 L50,-50 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,-60 L0,-75 L30,-60" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Raw material (orange chunks) */}
+    <rect x="-10" y="-65" width="6" height="4" rx="1" fill="#ff6b4a" opacity="0.7" transform="rotate(-10,-7,-63)"/>
+    <rect x="2" y="-68" width="5" height="4" rx="1" fill="#ff6b4a" opacity="0.6" transform="rotate(5,4,-66)"/>
+    <rect x="-5" y="-58" width="7" height="4" rx="1" fill="#ff6b4a" opacity="0.8"/>
+    {/* Outlet pipe */}
+    <rect x="-5" y="5" width="10" height="20" rx="2" fill="url(#de-pipe)" stroke="#1e2430" stroke-width="0.5"/>
+    <ellipse cx="0" cy="5" rx="7" ry="3.5" fill="#354050" stroke="#1e2430" stroke-width="0.3"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">SOURCE</text>
+  </g>
 
-Data is extracted from source systems, transformed into the target format, and loaded into the destination. ETL is the traditional pattern and works well when:
+  {/* FILTER VESSEL 1 — cylindrical with mesh screen */}
+  <g transform="translate(230,230)">
+    {/* Cylinder body */}
+    <rect x="-18" y="-50" width="36" height="70" rx="4" fill="url(#de-pipe)" stroke="#1e2430" stroke-width="0.5"/>
+    <ellipse cx="0" cy="-50" rx="18" ry="8" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
+    <ellipse cx="0" cy="20" rx="18" ry="8" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Mesh screen lines */}
+    <line x1="-14" y1="-30" x2="14" y2="-30" stroke="#4a5a6e" stroke-width="0.3" stroke-dasharray="2,2"/>
+    <line x1="-14" y1="-20" x2="14" y2="-20" stroke="#4a5a6e" stroke-width="0.3" stroke-dasharray="2,2"/>
+    <line x1="-14" y1="-10" x2="14" y2="-10" stroke="#4a5a6e" stroke-width="0.3" stroke-dasharray="2,2"/>
+    {/* Flanges */}
+    <ellipse cx="0" cy="-50" rx="20" ry="4" fill="url(#de-brass)" stroke="#806020" stroke-width="0.4"/>
+    <ellipse cx="0" cy="20" rx="20" ry="4" fill="url(#de-brass)" stroke="#806020" stroke-width="0.4"/>
+    {/* Flange bolts */}
+    <circle cx="-16" cy="-50" r="1.5" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="16" cy="-50" r="1.5" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    {/* Pressure gauge */}
+    <circle cx="22" cy="-20" r="6" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+    <line x1="22" y1="-20" x2="25" y2="-24" stroke="#4aff8b" stroke-width="0.6"/>
+    <circle cx="22" cy="-20" r="1" fill="#4aff8b"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">FILTER</text>
+  </g>
 
-- Transformations are complex and require significant compute
-- Data quality checks must happen before data enters the target system
-- The target system has strict schema requirements
+  {/* CONNECTING PIPES with flow */}
+  <g>
+    {/* Hopper to Filter */}
+    <path d="M120,275 L210,245" fill="none" stroke="url(#de-pipe)" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="120" cy="275" rx="5" ry="2.5" fill="url(#de-brass)" stroke="#806020" stroke-width="0.3"/>
+    {/* Filter to Transformer */}
+    <path d="M250,240 L330,230" fill="none" stroke="url(#de-pipe)" stroke-width="6" stroke-linecap="round"/>
+    {/* Transformer to Column */}
+    <path d="M410,220 L470,200" fill="none" stroke="url(#de-pipe)" stroke-width="6" stroke-linecap="round"/>
+    {/* Column to Tank */}
+    <path d="M530,195 L590,210" fill="none" stroke="url(#de-pipe)" stroke-width="6" stroke-linecap="round"/>
+    {/* Flow arrows (glowing) */}
+    <g filter="url(#de-glow)">
+      <polygon points="165,258 172,254 168,262" fill="#4a9eff" opacity="0.6"/>
+      <polygon points="290,234 297,230 293,238" fill="#4a9eff" opacity="0.6"/>
+      <polygon points="445,208 452,204 448,212" fill="#4aff8b" opacity="0.6"/>
+      <polygon points="560,202 567,206 558,208" fill="#4aff8b" opacity="0.6"/>
+    </g>
+  </g>
 
-### ELT (Extract, Load, Transform)
+  {/* HEAT EXCHANGER / TRANSFORMER — center */}
+  <g transform="translate(370,210)">
+    {/* Shell body */}
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,40 L0,55 L0,15 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M30,0 L30,40 L0,55 L0,15 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Internal coil (visible through top) */}
+    <path d="M-15,2 C-10,-5 10,-5 15,2 C10,8 -10,8 -15,2" fill="none" stroke="#c8a84a" stroke-width="1" opacity="0.5"/>
+    <path d="M-12,6 C-7,-1 7,-1 12,6 C7,12 -7,12 -12,6" fill="none" stroke="#c8a84a" stroke-width="1" opacity="0.4"/>
+    {/* Control valve on top */}
+    <rect x="-4" y="-25" width="8" height="12" rx="1" fill="url(#de-brass)" stroke="#806020" stroke-width="0.4"/>
+    <ellipse cx="0" cy="-25" rx="6" ry="3" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    {/* Handwheel */}
+    <ellipse cx="0" cy="-30" rx="8" ry="3" fill="none" stroke="#a08030" stroke-width="1.5"/>
+    <line x1="0" y1="-33" x2="0" y2="-27" stroke="#a08030" stroke-width="1"/>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">TRANSFORM</text>
+  </g>
 
-Data is extracted and loaded into the destination in raw form, then transformed in place. ELT is increasingly common because:
+  {/* DISTILLATION COLUMN — tall vessel */}
+  <g transform="translate(500,160)">
+    <rect x="-15" y="-80" width="30" height="100" rx="4" fill="url(#de-pipe)" stroke="#1e2430" stroke-width="0.5"/>
+    <ellipse cx="0" cy="-80" rx="15" ry="6" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
+    <ellipse cx="0" cy="20" rx="15" ry="6" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Tray levels */}
+    <line x1="-12" y1="-60" x2="12" y2="-60" stroke="#4a5a6e" stroke-width="0.5"/>
+    <line x1="-12" y1="-40" x2="12" y2="-40" stroke="#4a5a6e" stroke-width="0.5"/>
+    <line x1="-12" y1="-20" x2="12" y2="-20" stroke="#4a5a6e" stroke-width="0.5"/>
+    <line x1="-12" y1="0" x2="12" y2="0" stroke="#4a5a6e" stroke-width="0.5"/>
+    {/* Level indicators */}
+    <rect x="-12" y="-38" width="24" height="16" rx="1" fill="url(#de-liquid)" stroke="none"/>
+    <rect x="-12" y="-18" width="24" height="16" rx="1" fill="url(#de-liquid)" stroke="none"/>
+    {/* Top vent */}
+    <rect x="-3" y="-90" width="6" height="12" rx="1" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.3"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">ENRICH</text>
+  </g>
 
-- Cloud data warehouses make storage cheap and compute scalable
-- Transformations can be rerun as business logic changes
-- Raw data is preserved for future, unanticipated uses
+  {/* CLEAN PRODUCT TANK — right side */}
+  <g transform="translate(620,230)">
+    <path d="M-28,0 L0,-14 L28,0 L0,14 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-28,0 L-28,35 L0,49 L0,14 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M28,0 L28,35 L0,49 L0,14 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-28,0 L0,-14 L28,0 L0,14 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Clean product indicator (blue glow) */}
+    <path d="M-18,4 L0,-6 L18,4 L0,14 Z" fill="#4a9eff" opacity="0.15"/>
+    {/* Level sight glass */}
+    <rect x="22" y="5" width="4" height="25" rx="1" fill="#0d1117" stroke="#4a5a6e" stroke-width="0.3"/>
+    <rect x="22.5" y="12" width="3" height="15" rx="0.5" fill="#4a9eff" opacity="0.3"/>
+    {/* Outlet valve */}
+    <rect x="-4" y="45" width="8" height="8" rx="1" fill="url(#de-brass)" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="8" fill="#4aff8b">SERVING</text>
+  </g>
 
-### Streaming
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 4</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">INDUSTRIAL REFINERY</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Raw data enters hopper → filtered → transformed → enriched → clean product tank</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">5 stages · valves control flow · gauges monitor pressure</text>
+</svg>
+<figcaption>Data engineering as an industrial refinery: raw data enters the source hopper, passes through filter vessels (validation), heat exchangers (transformation), distillation columns (enrichment), and arrives in clean product tanks (serving). Valves control flow rate, gauges monitor pressure at each stage.</figcaption>
+</figure>
 
-Data flows continuously from source to destination with minimal latency. Streaming is appropriate when:
+## The lifecycle is a reasoning model
 
-- Decisions must be made within seconds of data arriving
-- The data source produces events continuously (sensors, transactions, user actions)
-- Downstream systems need real-time updates
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="wtp-water" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2a5a8a"/><stop offset="100%" stop-color="#1a3a5a"/></linearGradient>
+    <linearGradient id="wtp-tank" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="wtp-clean" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4aff8b" stop-opacity="0.3"/><stop offset="100%" stop-color="#2a8a4a" stop-opacity="0.1"/></linearGradient>
+  </defs>
+  {/* GROUND */}
+  <g transform="translate(360,410)">
+    <path d="M-320,0 L0,-60 L320,0 L0,60 Z" fill="#1a2018" stroke="#0a1008" stroke-width="0.5"/>
+  </g>
+  {/* INTAKE PIPES (Sources) */}
+  <g transform="translate(60,280)">
+    <rect x="-8" y="-60" width="16" height="80" rx="3" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <ellipse cx="0" cy="-60" rx="8" ry="4" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <path d="M0,-56 L0,-20" stroke="#2a5a8a" stroke-width="4" opacity="0.5"/>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">SOURCES</text>
+  </g>
+  {/* Pipe from intake to settling */}
+  <line x1="68" y1="260" x2="140" y2="260" stroke="#3d4a5c" stroke-width="6"/>
+  <line x1="68" y1="260" x2="140" y2="260" stroke="#2a5a8a" stroke-width="3" opacity="0.4"/>
+  {/* SETTLING TANK (Ingestion) */}
+  <g transform="translate(190,240)">
+    <path d="M-40,-20 L0,-40 L40,-20 L0,0 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-40,-20 L-40,30 L0,50 L0,0 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M40,-20 L40,30 L0,50 L0,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-35,-5 L0,-20 L35,-5 L0,10 Z" fill="url(#wtp-water)" opacity="0.6"/>
+    <text x="0" y="65" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">INGEST</text>
+  </g>
+  {/* Pipe to filter */}
+  <line x1="230" y1="250" x2="290" y2="240" stroke="#3d4a5c" stroke-width="6"/>
+  <line x1="230" y1="250" x2="290" y2="240" stroke="#2a5a8a" stroke-width="3" opacity="0.4"/>
+  {/* FILTER BEDS (Transform) */}
+  <g transform="translate(340,220)">
+    <path d="M-45,-15 L0,-35 L45,-15 L0,5 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-45,-15 L-45,25 L0,45 L0,5 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M45,-15 L45,25 L0,45 L0,5 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Filter layers */}
+    <line x1="-35" y1="-2" x2="35" y2="-2" stroke="#5a6b80" stroke-width="0.5" opacity="0.5"/>
+    <line x1="-35" y1="6" x2="35" y2="6" stroke="#5a6b80" stroke-width="0.5" opacity="0.4"/>
+    <line x1="-35" y1="14" x2="35" y2="14" stroke="#5a6b80" stroke-width="0.5" opacity="0.3"/>
+    <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffe87a">TRANSFORM</text>
+  </g>
+  {/* Pipe to reservoir */}
+  <line x1="385" y1="235" x2="440" y2="245" stroke="#3d4a5c" stroke-width="6"/>
+  <line x1="385" y1="235" x2="440" y2="245" stroke="#4aff8b" stroke-width="3" opacity="0.3"/>
+  {/* RESERVOIR (Storage/Serving) */}
+  <g transform="translate(500,230)">
+    <path d="M-55,-20 L0,-45 L55,-20 L0,5 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-55,-20 L-55,35 L0,60 L0,5 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M55,-20 L55,35 L0,60 L0,5 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-48,-5 L0,-25 L48,-5 L0,15 Z" fill="url(#wtp-clean)" opacity="0.8"/>
+    <text x="0" y="75" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">SERVE</text>
+  </g>
+  {/* Distribution pipes out */}
+  <line x1="555" y1="250" x2="620" y2="260" stroke="#3d4a5c" stroke-width="6"/>
+  <line x1="555" y1="250" x2="620" y2="260" stroke="#4aff8b" stroke-width="3" opacity="0.3"/>
+  <g transform="translate(650,260)">
+    <rect x="-10" y="-15" width="20" height="40" rx="3" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">USERS</text>
+  </g>
+  {/* QUALITY LAB (Governance) */}
+  <g transform="translate(340,340)">
+    <path d="M-30,-12 L0,-24 L30,-12 L0,0 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-30,-12 L-30,12 L0,24 L0,0 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M30,-12 L30,12 L0,24 L0,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Flask icon */}
+    <path d="M-4,-18 L-4,-8 L-10,-2 L10,-2 L4,-8 L4,-18 Z" fill="#2a3040" stroke="#4a9eff" stroke-width="0.5"/>
+    <text x="0" y="38" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a">GOVERN</text>
+  </g>
+  {/* Dashed lines from lab to stages */}
+  <line x1="320" y1="330" x2="200" y2="280" stroke="#c8a84a" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.4"/>
+  <line x1="340" y1="320" x2="340" y2="260" stroke="#c8a84a" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.4"/>
+  <line x1="360" y1="330" x2="490" y2="280" stroke="#c8a84a" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.4"/>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">DATA TREATMENT PLANT</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Raw data flows from sources through ingestion, transformation, and serving — governance oversees every stage</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">source → ingest → transform → serve</text>
+</svg>
+<figcaption>The data lifecycle as a water treatment plant: raw data flows from intake pipes (sources) through settling tanks (ingestion), filter beds (transformation), and reservoirs (serving). A quality lab (governance) monitors every stage.</figcaption>
+</figure>
 
-## Batch vs. real-time trade-offs
+Think in five connected stages: **generation**, **storage**, **ingestion**, **transformation**, and **serving**. Storage appears throughout: source databases, landing zones, intermediate tables, caches, and serving stores all retain data for different reasons. Stages can repeat or overlap. A pipeline is a managed path through this lifecycle, including its contracts and recovery behavior, rather than merely a scheduled script.
 
-| Dimension | Batch | Real-time |
-|-----------|-------|-----------|
-| Latency | Minutes to hours | Seconds to milliseconds |
-| Complexity | Lower — simpler error handling, easier replay | Higher — must handle ordering, deduplication, backpressure |
-| Cost | Lower — scheduled compute, no always-on infrastructure | Higher — persistent compute, message brokers, monitoring |
-| Correctness | Easier — full dataset available for validation | Harder — partial data, eventual consistency |
+```text
+Business activity
+  → source records/events
+  → capture and durable landing
+  → validated, modeled data
+  → serving interface
+  → decision or application action
+        ↑             quality, security, metadata, observability, orchestration
+        └──────────── feedback, correction, and replay ──────────────────────┘
+```
 
-Most enterprise solutions use a combination. Batch processing handles historical analysis and reporting; real-time processing handles alerts, dashboards, and time-sensitive decisions.
+For each transition ask: what is the source of truth, what can be lost or delayed, what transformation changes meaning, who may access the result, and how can a consumer tell whether it is safe to use? These questions expose dependencies that a box-and-arrow diagram alone hides.
 
-## Data quality management
+## Start with the consumer and the source
 
-Bad data produces wrong decisions. Data quality has six dimensions:
+Write down the consuming decision, its required fields, acceptable staleness, and the consequence of a wrong or missing value. “Fresh” is not an absolute property: a daily finance reconciliation may be correct, while a fraud intervention may be useless at that cadence. Define a service expectation such as “95% of eligible transactions are available to the review queue within five minutes,” and state its measurement window and exclusions.
 
-- **Completeness** — Are all expected records present? Are required fields populated?
-- **Accuracy** — Does the data reflect reality? Are values within expected ranges?
-- **Consistency** — Do related records agree? Does the same entity have the same attributes across systems?
-- **Timeliness** — Is the data current enough for the decision it supports?
-- **Uniqueness** — Are there duplicate records? Can entities be reliably identified?
-- **Validity** — Does the data conform to defined formats, types, and business rules?
+Then inspect how the source actually behaves. Establish whether it offers a transactional database, API, file export, event stream, or change-data-capture (CDC) feed; its owner and access process; volume and peak rate; update/delete semantics; stable identifiers; timestamps and time zones; retention; schema-change practice; and rate or query limits. A source’s schema is an interface contract even when nobody calls it an API. Reading an operational database for analytics can compete with customer-facing workloads, so agree on a safe extraction path and load limit.
 
-Build data quality checks into pipelines, not as afterthoughts. Measure data quality metrics and make them visible. Poor data quality is the most common reason enterprise solutions fail to deliver value.
+Clarify the meaning of “current state.” A periodic snapshot says what the source reported at a point in time; it may not explain intermediate changes. A change log can preserve inserts, updates, and deletes, but only if offsets, transaction ordering, tombstones, and retention are understood. CDC is a capture mechanism, not automatic business history: it may omit application meaning and cannot recover changes older than its retained log without another source.
 
-## Data modeling for FDE contexts
+## Choose storage and ingestion for the access pattern
 
-FDE data modeling differs from traditional data modeling in two ways:
+Storage choices follow workload, not fashion. Row-oriented relational stores support selective reads and transactional updates. Columnar analytical formats and warehouses can scan selected columns efficiently across many records. Object storage is durable and flexible for files and large raw datasets, but it does not by itself provide the query, transaction, or governance behavior of a database. A lakehouse combines data-lake storage with table and transaction capabilities, but guarantees depend on its actual format and engine.
 
-1. **You inherit schemas.** You rarely design from scratch — you work with existing databases, APIs, and file formats. Your job is to understand the existing models well enough to integrate with them.
+Keep an immutable or recoverable landing copy when policy, cost, and data sensitivity permit. Record source, extraction time, batch or offset, schema version, and transformation version. Raw retention helps replay and diagnosis; it also increases privacy, security, and storage obligations. “Keep everything forever” is not a neutral default.
 
-2. **You optimize for the question.** The data model should make it easy to answer the questions the solution needs to answer. This may mean denormalizing for query performance, creating materialized views, or building specialized indexes.
+Common ingestion options have different failure surfaces:
 
-## Key technologies
+| Method | Useful when | Questions and costs |
+|---|---|---|
+| Full snapshot | Dataset is small or a simple authoritative refresh is acceptable | Can the source tolerate repeated scans? How are deletes and partial extracts detected? |
+| Incremental query by watermark | Rows have a reliable change timestamp and bounded lateness | Can timestamps tie or move backward? How are updates, deletes, and late commits recovered? |
+| CDC | Low-latency change capture and ordered change records are needed | What are log retention, ordering scope, schema evolution, tombstone, and rebootstrap guarantees? |
+| File or object delivery | Partners export files or large batches | How are completeness, checksums, duplicate files, late arrivals, and atomic publication handled? |
+| Event subscription | Consumers need low-latency notifications | What are delivery guarantees, ordering key, replay window, poison-event path, and consumer lag limits? |
 
-FDEs should be conversant with:
+A watermark is a progress marker, not proof that all earlier data has arrived. Use an overlap window or explicit reconciliation when late updates are possible, and deduplicate using a stable business key plus source version or event identity. Never infer deletion from absence in an incremental feed unless the source contract explicitly says so.
 
-- **Relational databases** (PostgreSQL, SQL Server) for structured data and transactional workloads
-- **Data warehouses** (Snowflake, BigQuery, Redshift) for analytical workloads
-- **Message brokers** (Kafka, Pub/Sub) for event streaming
-- **Object storage** (S3, GCS, Azure Blob) for unstructured data and data lakes
-- **Orchestration tools** (Airflow, Dagster, Prefect) for pipeline management
+## Batch, stream, ETL, and ELT describe different choices
 
-You do not need to master all of these, but you need to know when each is appropriate and how they connect.
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="bs1-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+  </defs>
+  {/* GROUND */}
+  <g transform="translate(360,420)">
+    <path d="M-320,0 L0,-50 L320,0 L0,50 Z" fill="#1a1a1a" stroke="#0a0a0a" stroke-width="0.5"/>
+  </g>
+  {/* === LEFT SIDE: BATCH (Freight rail yard) === */}
+  {/* Rail tracks */}
+  <line x1="40" y1="340" x2="300" y2="340" stroke="#5a6b80" stroke-width="2"/>
+  <line x1="40" y1="346" x2="300" y2="346" stroke="#5a6b80" stroke-width="2"/>
+  {/* Ties */}
+  {[60,90,120,150,180,210,240,270].map((x, i) => (
+    <rect key={`tie${i}`} x={x} y="338" width="4" height="10" fill="#4a3828" stroke="#2a1a0a" stroke-width="0.3"/>
+  ))}
+  {/* Train car body */}
+  <g transform="translate(170,290)">
+    <path d="M-60,-20 L0,-40 L60,-20 L0,0 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-60,-20 L-60,25 L0,45 L0,0 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M60,-20 L60,25 L0,45 L0,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Crates stacked in car */}
+    <path d="M-40,-15 L0,-28 L40,-15 L0,-2 Z" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <path d="M-30,-22 L0,-32 L30,-22 L0,-12 Z" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    <path d="M-20,-28 L0,-35 L20,-28 L0,-21 Z" fill="#806020" stroke="#604010" stroke-width="0.3"/>
+    {/* Wheels */}
+    <circle cx="-40" cy="40" r="6" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <circle cx="40" cy="40" r="6" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+  </g>
+  <text x="170" y="380" text-anchor="middle" font-family="monospace" font-size="9" fill="#4a9eff" font-weight="bold">BATCH</text>
+  <text x="170" y="395" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">load · wait · ship</text>
+  {/* DIVIDER */}
+  <line x1="360" y1="200" x2="360" y2="420" stroke="#2a3040" stroke-width="1" stroke-dasharray="6,4" opacity="0.5"/>
+  <text x="360" y="195" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">vs</text>
+  {/* === RIGHT SIDE: STREAM (Conveyor belt) === */}
+  {/* Belt frame */}
+  <rect x="420" y="310" width="250" height="12" rx="4" fill="url(#bs1-belt)" stroke="#2a3040" stroke-width="0.5"/>
+  {/* Belt rollers */}
+  <circle cx="430" cy="316" r="8" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+  <circle cx="660" cy="316" r="8" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+  {/* Belt surface */}
+  <line x1="435" y1="308" x2="655" y2="308" stroke="#5a6b80" stroke-width="1"/>
+  {/* Individual items on belt */}
+  <rect x="460" y="296" width="12" height="12" rx="1" fill="#4aff8b" opacity="0.7" stroke="#2a6a4a" stroke-width="0.3"/>
+  <rect x="500" y="296" width="12" height="12" rx="1" fill="#4aff8b" opacity="0.6" stroke="#2a6a4a" stroke-width="0.3"/>
+  <rect x="540" y="296" width="12" height="12" rx="1" fill="#4aff8b" opacity="0.7" stroke="#2a6a4a" stroke-width="0.3"/>
+  <rect x="580" y="296" width="12" height="12" rx="1" fill="#4aff8b" opacity="0.5" stroke="#2a6a4a" stroke-width="0.3"/>
+  <rect x="620" y="296" width="12" height="12" rx="1" fill="#4aff8b" opacity="0.7" stroke="#2a6a4a" stroke-width="0.3"/>
+  {/* Motion arrows */}
+  <path d="M470,290 L480,286" stroke="#4aff8b" stroke-width="0.8" opacity="0.5"/>
+  <path d="M510,290 L520,286" stroke="#4aff8b" stroke-width="0.8" opacity="0.5"/>
+  <text x="545" y="380" text-anchor="middle" font-family="monospace" font-size="9" fill="#4aff8b" font-weight="bold">STREAM</text>
+  <text x="545" y="395" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">continuous · item-by-item</text>
+  {/* WAREHOUSE (shared destination) */}
+  <g transform="translate(360,250)">
+    <path d="M-35,-15 L0,-30 L35,-15 L0,0 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-35,-15 L-35,10 L0,25 L0,0 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M35,-15 L35,10 L0,25 L0,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <text x="0" y="-8" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">WAREHOUSE</text>
+  </g>
+  {/* Arrows to warehouse */}
+  <path d="M200,280 Q280,260 345,250" fill="none" stroke="#4a9eff" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <path d="M530,290 Q440,265 375,255" fill="none" stroke="#4aff8b" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">FREIGHT YARD vs CONVEYOR BELT</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Two ingestion models — both deliver to the same warehouse</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">batch interval · stream continuous</text>
+</svg>
+<figcaption>Batch versus streaming: a freight train car (batch) loads crates in bulk and ships on a schedule, while a conveyor belt (stream) moves individual items continuously. Both feed the same destination warehouse.</figcaption>
+</figure>
+
+Batch versus streaming is a latency and operating-model choice. Batch groups work over a bounded interval and is often easier to reason about, rerun, and operate. Streaming processes records continuously and can reduce delay, but introduces state, event-time windows, late data, backpressure, rebalances, and long-lived failure recovery. “Real time” should be replaced with a measured end-to-end freshness target.
+
+ETL describes transforming before loading into the destination; ELT describes loading before transforming in the destination. Neither is inherently more modern or correct. ETL can enforce minimization or required shaping before data reaches a constrained target. ELT can preserve source detail and use scalable destination compute, provided access controls and raw-data retention are safe. A hybrid is common: land minimally processed data, validate and classify it, then create purpose-specific models.
+
+Use one pipeline when a clear freshness objective, shared ownership, and operational model justify it. Avoid creating both batch and streaming implementations of the same business logic without a concrete latency need: duplicated semantics drift. If both are required, define which output is authoritative, how the two reconcile, and what happens when one path falls behind.
+
+## Transformations preserve or deliberately change meaning
+
+Separate parsing and normalization from business interpretation. Parsing converts bytes and types; normalization standardizes representations; business transformation defines concepts such as “active customer” or “fulfilled order.” Keep source identifiers and lineage so a derived row can be explained. Treat time zone, currency, units, null meaning, corrections, and slowly changing attributes as explicit decisions.
+
+Model the output around its consumer. An operational application may need a current-state record with predictable lookup latency; an analyst may need facts, dimensions, history, and reproducible definitions; a model may need point-in-time features that avoid leaking future information. Reuse shared definitions where semantics truly match, but do not force distinct domains into a single universal schema.
+
+Schema evolution needs a compatibility policy. Adding an optional field can be compatible for some consumers; changing a field’s meaning, type, key, or deletion behavior often is not. Version contracts or provide a migration window, identify downstream owners, and test old and new producer/consumer combinations. A schema registry can validate structure; it cannot decide whether a renamed “status” still means the same business thing.
+
+Serving also determines query cost. Inspect the query plan for full scans, join amplification and shuffled bytes. Partition by a commonly filtered field when partition pruning reduces work, cluster or index according to observed access, and avoid very small partitions that increase metadata overhead. Row serialization suits record-oriented writes; columnar serialization and compression reduce scan I/O when queries select few columns. Compression can move cost from network or storage to CPU, so measure the full path.
+
+For operational activation, reverse ETL sends derived attributes or decisions back to a system of record. Enforce destination authority, consent, idempotency and version checks on every write. Publishing an analytical result and applying a business action are different failure boundaries. Define who owns reconciliation when the recipient rejects or changes the record.
+
+## Reliability is a set of explicit guarantees
+
+At-least-once delivery can repeat records; at-most-once can lose them; exactly-once claims are usually scoped to a particular system boundary and transaction model. End-to-end business effects still need careful design. Make transformations idempotent where possible: rerunning a batch or replaying an event should converge to the intended state rather than duplicate a payment, notification, or row.
+
+Use stable event IDs, deterministic keys, transactional writes or merge semantics, and checkpoints appropriate to the engine. Separate transient failures (retry with bounded exponential backoff and jitter) from permanent failures (quarantine with reason and owner). Unbounded retries can amplify an outage. A dead-letter queue is not resolution: it needs alerting, inspection, replay criteria, and a retention policy.
+
+Design for backfills before the first incident. Specify the replay range, source availability, target overwrite/merge behavior, downstream impact, and whether historical logic versions are retained. Reprocessing with new business logic may legitimately change results; record that version and communicate the change. Reconcile counts, totals, key coverage, and sampled records between source and output. A green job status only proves the process exited successfully, not that the data is complete or useful.
+
+## Quality, observability, security, and governance cross every stage
+
+Quality is fitness for a particular use. Define checks for completeness, validity, uniqueness, consistency, accuracy where an independent reference exists, and timeliness. Set thresholds and actions with the consumer: block, quarantine, warn, or allow with a visible limitation. A test that says “no nulls” is harmful if null is a valid unknown state. See [Data Quality Management](/en/learn/data-systems/data-quality-management) for control design.
+
+Observe both pipeline operation and delivered data. Track freshness and lag, volume, schema changes, failures, retry and quarantine counts, cost, and consumer-level outcomes. Attach run IDs, source offsets, model versions, and lineage to logs or traces without exposing sensitive payloads. Alerts should name an owner and a first diagnostic action. This complements service-level observability; it does not replace it.
+
+Apply least privilege across source credentials, landing zones, transformations, and serving interfaces. Classify sensitive fields, minimize collection, encrypt transfers and storage, separate duties where needed, and audit access. Define retention and deletion propagation across replicas, derived tables, caches, and backups according to applicable policy. Governance is executable metadata and ownership - definitions, lineage, access, quality expectations, and lifecycle decisions - not a document written after the platform is built.
+
+Orchestration coordinates dependencies, schedules, retries, and state; it does not make a pipeline correct. Make dependencies explicit, avoid hidden ordering assumptions, and keep computation restartable. Manage infrastructure and pipeline configuration through reviewable changes where feasible. Plan for service quotas, network paths, cross-region transfer, egress, compute scaling, and the cost of idle streaming infrastructure. Track cost per useful output or consumer where possible, rather than celebrating low unit cost while freshness or correctness fails.
+
+## Recover current-state data and historical changes
+
+A current-state serving table must converge to the latest authoritative source version even when records arrive late or repeat. A historical transition table preserves business events under its own retention policy. Determine whether the source's transaction log captures the meaning and sequence required by the consumer before promising either view.
+
+Use a bounded CDC subscription or supported replica to protect production workloads. Land each change with source key, transaction version, capture time and schema version. Upsert current state only when the version is newer, apply deletion tombstones, and retain the approved transition history where the source contract supports it. Publish freshness alongside the serving view.
+
+Measure source-to-serving lag, missing keys, duplicate event IDs, deletion propagation and reconciled counts. A retention gap requires a fresh snapshot and a reconciliation plan before completeness can be restored. Quarantine incompatible changes and expose the last valid result as stale until the owner repairs the contract.
+
+## A practical design review
+
+Before implementation, answer these questions:
+
+1. What decision or action consumes this data, and what freshness and correctness does it require?
+2. Who owns the source, its access path, schema, limits, retention, updates, and deletes?
+3. What is the smallest safe capture method, and can it be replayed or reconciled?
+4. Which transformations encode business meaning, and who approves those definitions?
+5. What happens on duplicates, late data, partial runs, incompatible changes, and source outages?
+6. How are sensitive data, lineage, retention, deletion, and access handled end to end?
+7. Who owns alerts, cost, backfills, and communication to downstream consumers?
+
+If these answers are unknown, that uncertainty is an engineering dependency to resolve - not a detail to hide behind a technology choice. The least complex pipeline that meets an evidenced consumer need is usually the best starting point; complexity should be added when an observed constraint requires it.
+
+## Key takeaways
+
+- Design backward from the consumer’s decision, then validate source behavior and constraints.
+- Treat the data lifecycle as connected stages with storage, governance, quality, and operations crossing all of them.
+- Choose batch/stream and ETL/ELT from measured needs and failure costs, not slogans.
+- Define schema, identity, time, update, and deletion semantics before transformation.
+- Expect duplicates, late arrivals, retries, and replay; make business effects idempotent and reconciliation explicit.
+- A successful run is not proof of correct, fresh, authorized, or useful data.
+- Production ownership includes access, lineage, retention, cost, incident response, and consumer communication.

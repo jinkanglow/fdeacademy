@@ -1,0 +1,47 @@
+---
+title: "DTMF 按键输入与隐私"
+description: "DTMF 用两个音调或支持的信令电话事件传输表示按键字符。"
+section: ai-roadmap
+order: 1339
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-sip-and-rtp, roadmap-answering-machine-detection]
+status: reviewed
+---
+
+## 底层机制
+
+DTMF 用两个音调或支持的信令电话事件传输表示按键字符。语音系统可独立于 ASR 收集数字。顺序、时长、终止符及超时影响解析状态。
+
+## 客户场景中的判断与验证
+
+不可靠口语编号提供按键。按预期格式终止符累积，再校验及必要确认。敏感支付身份数字不得暴露到无访问限制日志；测试重复漏事件。
+
+## 工程判断检查点
+
+解析测试：输入重复 RTP 电话事件、漏数字及提前终止符。按协议语义去重、限制最大长度，追踪隐藏敏感值。
+
+## 常见问题与进阶实例
+
+DTMF 双频网格；历史16键有 A/B/C/D，普通12。长按为一持续音事件有时长，重复 RTP 事件包按语义去重非多位。人语可仿带内音 talk-off；语音压缩可扰，协商带外 RTP 电话事件更可靠。
+
+数字5同时间戳时长增长重复包计一次。测长按重复漏终止，安全采集不留敏感未脱敏音日志。
+
+### 可复现实验与校验
+
+按时间戳及数字简化事件去重，生产还验序号时长会话。
+
+```python
+events = [(100,"5",80),(100,"5",160),(101,"7",80)]
+seen, digits = set(), []
+for start,digit,duration in events:
+    key = (start,digit)
+    if key not in seen:
+        digits.append(digit)
+        seen.add(key)
+assert "".join(digits) == "57"
+```
+
+## 实例推演与验证
+
+- DTMF键5合770及1336Hz。可用时优先协商带外电话事件；带内Goertzel验行列能量时长防抖。允许数字带终止键超时收集；敏感值直授权处理器免模型日志暴露。测重复事件及外呼按键。

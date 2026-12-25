@@ -1,0 +1,37 @@
+---
+title: "智能体工作流与确定性流程"
+description: "工作流是明确操作序列或图；智能体工作流把模型决策放入不确定转换点。"
+section: ai-roadmap
+order: 606
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-ai-agent-vs-agentic-ai, roadmap-how-does-function-calling-work-in-llms]
+status: reviewed
+---
+
+## 底层机制
+
+工作流是明确操作序列或图；智能体工作流把模型决策放入不确定转换点。已知步骤可确定性执行，节省成本且易审计。动态转换必须有界。
+
+## 客户场景中的判断与验证
+
+发票处理解析、校验金额、应用政策、转异常。歧义描述用模型，算术与授权用代码。按故障处理、延迟及维护比较固定和动态路径。
+
+## 工程判断检查点
+
+转换测试：每分支定义前提、允许工具、下一状态及终止失败。模拟缺证据和审批超时，转换不能仅依生成置信。
+
+## 常见问题与进阶实例
+
+工具由运行时执行，即使模型选调用。工作流和智能体可联合，规则用确定控制，歧义用模型选择。步限防重复循环。
+
+编排工作者可固定扇出或动态委派，依选取合并政策，控制决定非数量。两个独立报告扇出只读、合并验证证据、写前审批。显式条件转换失败态有界重试；为协调付费前比直接流程。
+
+
+## 实例推演与验证
+
+- 文档处理建依赖图：抽事实、并行核验、条件例外路径、批准终稿。固定流程使转移可审计；自适应诊断分支可用限界代理。注入核验失败超时，要求幂等转移和保据归并。
+
+## 参考资料
+
+- [Anthropic – Building effective agents](https://www.anthropic.com/research/building-effective-agents)

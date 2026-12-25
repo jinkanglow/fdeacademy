@@ -1,0 +1,34 @@
+---
+title: "How does a voice agent know a phone number or email is not finished yet?"
+description: "Structured utterances have expected completion patterns such as number length, spelled sequences, email syntax or address fields."
+section: ai-roadmap
+order: 1311
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-long-pauses-in-voice-agents, roadmap-what-is-barge-in-in-a-voice-ai-agent]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Structured utterances have expected completion patterns such as number length, spelled sequences, email syntax or address fields. Use provisional transcript and field validation to defer commitment while preserving flexible speech.
+
+## Customer decision and evidence
+
+If a 10-digit account ID currently has six digits, avoid invoking lookup before completion/confirmation. Ask for missing digits after bounded waiting rather than guessing. Test corrections, country-specific lengths and optional fields.
+
+## Decision checkpoint
+
+Field fixture — Test short, overlong, corrected and international-format numbers. Enforce field-specific completeness independently of silence and ask for missing parts without discarding valid already-confirmed content.
+
+## Common questions and worked examples
+
+Context-aware endpoint uses task schema and interim ASR revisions to decide whether likely complete. Partial transcripts are provisional and can change prior words; tone/prosody may signal continuation but cannot prove number length. Incomplete phone number gets bounded wait then targeted request for remaining or clarification, not infinite silence.
+
+Barge-in lets caller correct a misread confirmation. Example expected local format 8 digits, interim 6 then revised 5; do not normalize as final or call external lookup. After final 8, validate locale, confirm if consequential, store canonical version.
+
+Test international variable lengths and interrupted corrections.
+
+## Applied example verification
+
+- Collect phone digits and spoken email as partial structured state. Normalize words to digits only in appropriate locale, validate length/pattern or permitted country format after turn; preserve revisions. A valid-looking prefix can remain incomplete, so use completeness plus explicit user confirmation before sensitive actions.

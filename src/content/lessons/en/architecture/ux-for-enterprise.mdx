@@ -1,73 +1,248 @@
 ---
-title: User Experience in Enterprise Solutions
-description: Why UX matters for enterprise adoption and how FDEs design interfaces that fit real workflows, not consumer expectations.
+title: Human-Centered Product and Service Design
+description: Move from user and business evidence to experience models, interaction frameworks, detailed design, evaluation, and implementation support.
 section: architecture
 order: 5
-difficulty: intermediate
-estimatedMinutes: 10
-related: [solution-design, change-management]
+difficulty: advanced
+estimatedMinutes: 30
+related: [discovery-process, stakeholder-mapping, requirements-to-solution, solution-design, ai-application-design, change-management, enterprise-security]
 status: reviewed
 ---
 
-Enterprise software has a reputation for poor user experience. This reputation is often deserved — but the solution is not to copy consumer design patterns. Enterprise users have different needs, different contexts, and different definitions of "good." An FDE who understands these differences builds solutions that people actually use.
+Human-centered design is a decision process for shaping products and services around the goals, abilities, constraints, and environments of the people who use and operate them. It does not mean accepting every stated preference or asking users to choose a solution. People are authoritative about their experience and workarounds; designers and delivery teams must combine that evidence with business intent, technical feasibility, safety, policy, and lifecycle cost.
 
-## Enterprise users are not consumers
+Design quality is therefore not visual polish alone. A solution must help the right people complete meaningful goals, make important system state understandable, recover from likely failures, and remain feasible to build and operate. A successful design can still be wrong if it optimizes one user's task while moving work or risk to another team, customer, or later stage.
 
-Consumer applications optimize for first impressions and minimal learning curves. Enterprise applications serve people who use them eight hours a day, often under time pressure, with complex data and high-stakes decisions. What works for a shopping app fails in an operations center.
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  {/* CONTROL PANEL HOUSING */}
+  <g transform="translate(360,280)">
+    {/* Panel body — tilted face */}
+    <path d="M-220,40 L-220,-120 L0,-180 L220,-120 L220,40 L0,100 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.8"/>
+    {/* Top bevel */}
+    <path d="M-220,-120 L-200,-135 L0,-190 L200,-135 L220,-120 L0,-180 Z" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Bottom bevel */}
+    <path d="M-220,40 L-220,50 L0,110 L220,50 L220,40 L0,100 Z" fill="#1e2430" stroke="#1a1e28" stroke-width="0.5"/>
+    {/* Panel face — slightly inset */}
+    <path d="M-200,30 L-200,-110 L0,-165 L200,-110 L200,30 L0,85 Z" fill="#1e2430" stroke="#2a3040" stroke-width="0.4"/>
 
-Enterprise users typically value:
+    {/* CENTRAL DISPLAY SCREEN */}
+    <path d="M-80,-20 L0,-45 L80,-20 L0,5 Z" fill="#0a1520" stroke="#2a4a7a" stroke-width="0.6"/>
+    {/* Screen content — waveform */}
+    <path d="M-60,-18 L-40,-25 L-20,-15 L0,-28 L20,-20 L40,-30 L60,-22" fill="none" stroke="#4a9eff" stroke-width="0.8" opacity="0.8"/>
+    {/* Screen content — status bar */}
+    <line x1="-60" y1="-10" x2="-20" y2="-20" stroke="#4aff8b" stroke-width="2" opacity="0.4"/>
+    <text x="0" y="-5" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff" opacity="0.6">SYSTEM STATUS: NOMINAL</text>
 
-- **Information density** over visual simplicity — a trader needs forty data points visible simultaneously, not a clean card layout with one metric each
-- **Keyboard efficiency** over discoverability — power users resent reaching for the mouse
-- **Predictability** over novelty — changing the interface disrupts muscle memory built over months
-- **Configurability** over opinionated defaults — different roles need different views of the same data
+    {/* TOP ROW — Large dial gauges */}
+    {/* Gauge 1 — Availability */}
+    <g transform="translate(-140,-90)">
+      <circle cx="0" cy="0" r="22" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.6"/>
+      <circle cx="0" cy="0" r="18" fill="#0a0e14"/>
+      <line x1="0" y1="0" x2="10" y2="-14" stroke="#4aff8b" stroke-width="0.8"/>
+      <circle cx="0" cy="0" r="2" fill="#4aff8b"/>
+      {/* Tick marks */}
+      <line x1="0" y1="-16" x2="0" y2="-14" stroke="#3d4a5c" stroke-width="0.3"/>
+      <line x1="14" y1="-8" x2="12" y2="-7" stroke="#3d4a5c" stroke-width="0.3"/>
+      <line x1="14" y1="8" x2="12" y2="7" stroke="#3d4a5c" stroke-width="0.3"/>
+      <line x1="-14" y1="-8" x2="-12" y2="-7" stroke="#3d4a5c" stroke-width="0.3"/>
+      <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a5a6e">AVAIL</text>
+    </g>
+    {/* Gauge 2 — Latency */}
+    <g transform="translate(-70,-115)">
+      <circle cx="0" cy="0" r="22" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.6"/>
+      <circle cx="0" cy="0" r="18" fill="#0a0e14"/>
+      <line x1="0" y1="0" x2="12" y2="-10" stroke="#c8a84a" stroke-width="0.8"/>
+      <circle cx="0" cy="0" r="2" fill="#c8a84a"/>
+      <line x1="0" y1="-16" x2="0" y2="-14" stroke="#3d4a5c" stroke-width="0.3"/>
+      <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a5a6e">LATENCY</text>
+    </g>
+    {/* Gauge 3 — Throughput */}
+    <g transform="translate(70,-115)">
+      <circle cx="0" cy="0" r="22" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.6"/>
+      <circle cx="0" cy="0" r="18" fill="#0a0e14"/>
+      <line x1="0" y1="0" x2="8" y2="-15" stroke="#4a9eff" stroke-width="0.8"/>
+      <circle cx="0" cy="0" r="2" fill="#4a9eff"/>
+      <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a5a6e">THROUGHPUT</text>
+    </g>
+    {/* Gauge 4 — Errors */}
+    <g transform="translate(140,-90)">
+      <circle cx="0" cy="0" r="22" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.6"/>
+      <circle cx="0" cy="0" r="18" fill="#0a0e14"/>
+      <line x1="0" y1="0" x2="-5" y2="-15" stroke="#ff6b4a" stroke-width="0.8"/>
+      <circle cx="0" cy="0" r="2" fill="#ff6b4a"/>
+      <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a5a6e">ERRORS</text>
+    </g>
 
-## Workflow-first design
+    {/* BOTTOM ROW — Toggle switches and indicator lights */}
+    {/* Switch row */}
+    <g transform="translate(-120,40)">
+      {/* Switch 1 — ON */}
+      <rect x="-6" y="-8" width="12" height="16" rx="2" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.4"/>
+      <rect x="-3" y="-6" width="6" height="6" rx="1" fill="#4aff8b"/>
+      <text x="0" y="16" text-anchor="middle" font-family="monospace" font-size="4" fill="#3d4a5c">CACHE</text>
+    </g>
+    <g transform="translate(-80,50)">
+      <rect x="-6" y="-8" width="12" height="16" rx="2" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.4"/>
+      <rect x="-3" y="-6" width="6" height="6" rx="1" fill="#4aff8b"/>
+      <text x="0" y="16" text-anchor="middle" font-family="monospace" font-size="4" fill="#3d4a5c">QUEUE</text>
+    </g>
+    <g transform="translate(-40,58)">
+      <rect x="-6" y="-8" width="12" height="16" rx="2" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.4"/>
+      <rect x="-3" y="2" width="6" height="6" rx="1" fill="#ff6b4a"/>
+      <text x="0" y="16" text-anchor="middle" font-family="monospace" font-size="4" fill="#3d4a5c">RETRY</text>
+    </g>
 
-The most common UX mistake in enterprise software is designing screens instead of workflows. A screen-first approach produces beautiful individual pages that force users to navigate back and forth to complete a single task.
+    {/* Indicator lights */}
+    <g transform="translate(80,50)">
+      <circle cx="0" cy="0" r="5" fill="#4aff8b" opacity="0.7"/>
+      <circle cx="0" cy="0" r="3" fill="#4aff8b"/>
+      <text x="0" y="12" text-anchor="middle" font-family="monospace" font-size="4" fill="#3d4a5c">HEALTH</text>
+    </g>
+    <g transform="translate(120,40)">
+      <circle cx="0" cy="0" r="5" fill="#c8a84a" opacity="0.5"/>
+      <circle cx="0" cy="0" r="3" fill="#c8a84a"/>
+      <text x="0" y="12" text-anchor="middle" font-family="monospace" font-size="4" fill="#3d4a5c">DEPLOY</text>
+    </g>
+    <g transform="translate(160,30)">
+      <circle cx="0" cy="0" r="5" fill="#ff6b4a" opacity="0.3"/>
+      <circle cx="0" cy="0" r="3" fill="#ff6b4a" opacity="0.5"/>
+      <text x="0" y="12" text-anchor="middle" font-family="monospace" font-size="4" fill="#3d4a5c">ALERT</text>
+    </g>
 
-Workflow-first design starts by mapping the sequence of decisions and actions a user performs. For each workflow, ask: what information does the user need at each step? What action do they take? What happens next? Then design the interface to support that flow with minimal navigation.
+    {/* Panel mounting screws */}
+    <circle cx="-200" cy="-110" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="200" cy="-110" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="-200" cy="30" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="200" cy="30" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+  </g>
 
-This often means putting more on a single screen than a consumer designer would consider acceptable. The measure is not aesthetic minimalism — it is whether the user can complete their task without leaving the page.
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">ENTERPRISE CONTROL PANEL</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Dials show quality attributes · switches control features · lights signal state</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">4 gauges · 3 switches · 3 indicators · screen</text>
+</svg>
+<figcaption>Human-centered enterprise design as a control panel: large gauges show the quality attributes operators care about (availability, latency, throughput, errors). The central display renders system status. Toggle switches control features (cache, queue, retry). Indicator lights signal health, deployment, and alerts. Good panel design means the right information is visible at the right time for the person who needs it.</figcaption>
+</figure>
 
-## Information density and clarity
+## Frame the product, service, and decision
 
-High density does not mean clutter. The difference is structure:
+Before research, define what is being designed and what decision the work must inform:
 
-- **Visual hierarchy** directs attention — size, weight, color, and position signal what matters most
-- **Consistent alignment** reduces cognitive load — grids and columns let the eye scan predictably
-- **Progressive disclosure** manages complexity — show summary by default, detail on demand
-- **Meaningful whitespace** groups related information — space between groups, not between every element
+- Which product, service, or part of an end-to-end service is in scope? Include human work, software, physical touchpoints, policies, and support where they shape the experience.
+- Who uses it, who buys or funds it, who operates it, and who bears the consequences? These groups may have conflicting goals.
+- What outcome needs to improve, for whom, and under which constraints? Separate the outcome from an assumed feature.
+- What is known, uncertain, or contested? Identify the assumptions whose failure would change the design.
+- What evidence and decision gate are needed next: discovery, concept selection, interaction validation, implementation readiness, or launch evaluation?
 
-A well-designed dense interface feels calm despite showing a lot of data. A poorly designed sparse interface feels confusing despite showing little.
+Set research depth and project sequence according to uncertainty, consequence, reversibility, and access to participants. A short project can use a bounded research slice and explicit provisional assumptions; it should not relabel guesses as validated findings. See [Discovery](/en/learn/workflow/discovery-process) for problem framing and evidence collection, and [Requirements to Solution](/en/learn/workflow/requirements-to-solution) for scope, acceptance, and prioritization.
 
-## Designing for training and onboarding
+## Assemble the right collaboration
 
-Enterprise software must be learnable, but "intuitive" is not the right goal. Complex domains require complex tools. The question is whether a new user can become productive within a reasonable training period.
+Design is cross-functional work. Users and customers contribute lived experience; research and design clarify needs and test alternatives; product/business owners set outcomes and trade-offs; engineering and operations expose feasibility, architecture, and service constraints; legal, security, accessibility, and domain experts identify obligations and failure consequences.
 
-Design decisions that support learnability:
+Bring collaborators in when their knowledge can still change a decision. Do not treat a design review as a substitute for participant research or make one role responsible for all evidence. When the ideal team is unavailable, state which expertise is missing, what risk that creates, and which decisions must remain provisional. Assign decision rights so consultation does not become an endless consensus loop.
 
-- Consistent patterns across the application — once a user learns how filtering works in one view, it works the same everywhere
-- Contextual help that explains domain concepts, not just UI elements
-- Sensible defaults that work for common cases while allowing expert customization
-- Error messages that explain what went wrong and suggest what to do, not just "invalid input"
+## Plan research around consequential uncertainty
 
-## Dashboard and reporting patterns
+Research is useful when it can change what the team builds, how it works, or for whom. Start with decisions and uncertainties, then choose methods:
 
-Dashboards are the most requested and most frequently misused pattern in enterprise software. A dashboard that shows everything is a dashboard that shows nothing.
+| Question | Useful evidence or method | Main limitation |
+|---|---|---|
+| What are people trying to accomplish and why? | Recent-event interviews, contextual observation, artifact walkthroughs | Retrospective accounts omit tacit steps and may rationalize behavior |
+| How does work vary across roles, cases, and exceptions? | Observe representative tasks; compare successful, delayed, and failed cases | A small convenience sample may miss uncommon but high-consequence work |
+| What happens across an end-to-end service? | Journey/service walkthroughs, handoff mapping, support and operational records | A journey map is a model, not proof that all users follow one path |
+| Can people understand or complete a proposed interaction? | Task-based prototype evaluation with representative participants | A prototype does not prove backend correctness, authorization, performance, or adoption |
+| How common is a pattern or problem? | Existing usage/support data, appropriately sampled survey, telemetry | Counts depend on definitions, coverage, and who is missing from the data |
 
-Effective enterprise dashboards follow a principle: **answer one question well.** An operations dashboard answers "is anything broken right now?" A management dashboard answers "are we on track this quarter?" Combining both into one screen serves neither audience.
+Recruit for meaningful variation in role, experience, environment, accessibility needs, and case type—not merely for ease of scheduling. In business environments, distinguish buyer, approver, administrator, frontline user, and affected person. Secure consent and handle sensitive information according to the actual context. If direct access is impossible, triangulate with work artifacts, support records, domain experts, and observation of adjacent work; label the inferential gap.
 
-For reporting, let users define and save their own views rather than building dozens of pre-built reports. The reports you anticipate will never match the questions users actually ask.
+Ask about concrete recent behavior and decisions. “Tell me about the last time this case was delayed” is generally more informative than “Would you use an AI dashboard?” Avoid leading participants toward a solution. Record what was observed, what was interpreted, and what remains uncertain as separate things.
 
-## Accessibility in enterprise
+## Synthesize evidence into models, not stereotypes
 
-Enterprise accessibility is a legal requirement in many jurisdictions, but more importantly, it is a practical one. Enterprise users include people with visual impairments, motor limitations, and cognitive differences. They also include people working on low-bandwidth connections, old hardware, or non-standard screen configurations.
+Move from individual observations to patterns through a traceable chain:
 
-Minimum standards: semantic HTML, keyboard navigation for all actions, sufficient color contrast, screen reader compatibility for critical workflows. These are not add-ons — they are easier to build in from the start than to retrofit.
+1. Capture tasks, goals, decisions, context, workarounds, breakdowns, and quotes or artifacts with source and date.
+2. Compare cases and roles; identify recurring behaviors and meaningful differences rather than averaging them away.
+3. Form hypotheses about goals, mental models, domain concepts, constraints, and causes. Look for disconfirming cases.
+4. Represent the findings with the lightest useful models: a workflow, service journey, domain model, role model, or behavioral archetype.
+5. Link each design-relevant claim to evidence, confidence, and the consequence if it is wrong.
 
-## The FDE's role in UX
+Personas are evidence-based behavioral models used to keep distinct goals and behavior patterns visible during design. They are not fictional biographies, demographic stereotypes, job titles, or proof that every individual in a role behaves alike. Use a persona only when it helps the team make a different design decision; keep it provisional when evidence is thin; revise or retire it when the product or user population changes.
 
-FDEs are not UI designers, but they are often the closest observer of how users actually work. This makes them uniquely positioned to identify UX problems that a designer working from requirements documents would miss. When you see a user copy data from one screen to paste it into another, or keep a spreadsheet open alongside the application, you are seeing a UX failure that no wireframe review would catch.
+Scenarios connect a persona or role to a goal, context, trigger, sequence, decision, and outcome. Include normal work, exceptions, interruption, recovery, and handoff where those matter. A scenario is a design hypothesis, not a complete specification. It exposes the work the product must support before screens are drawn.
 
-Document these observations. They are some of the highest-value inputs to solution design.
+## Derive requirements and experience qualities
+
+Generate requirements from several sources without confusing them:
+
+- user goals and observed tasks;
+- business outcomes and operating constraints;
+- safety, privacy, security, accessibility, and regulatory obligations;
+- technical and data contracts;
+- service operations, support, and recovery needs.
+
+State requirements as testable outcomes or constraints, not a prematurely chosen widget. For example, “an authorized reviewer can distinguish a current source record from a stale recommendation before approving” is more decision-useful than “add a freshness badge.” Translate experience qualities such as speed, confidence, learnability, and transparency into observable conditions and measures. A quality can conflict with another: more visible detail may improve auditability while increasing scan effort. Make the trade-off and affected population explicit.
+
+Prioritize by user/business consequence, evidence confidence, risk, dependency, and reversibility. Separate must-satisfy constraints from preferences. Define what evidence would show that a requirement is met, who accepts it, and what happens when it is not. This keeps the design connected to [solution design](/en/learn/architecture/solution-design) and implementation criteria without turning every discovery note into a requirement.
+
+## Define the experience framework before polishing screens
+
+An interaction framework describes the product's major objects and concepts, navigation, functional areas, and behavior across important states. Start with the domain and user goals, not a copied menu structure. Decide:
+
+- which objects people recognize and act on, and how they relate;
+- which tasks belong together and which permissions or responsibilities separate them;
+- how users find work, understand current state, choose an action, and see its result;
+- how the system behaves during empty, loading, partial-data, invalid, denied, offline, conflict, and recoverable-failure states;
+- which platform or form factor constraints materially change the interaction.
+
+Sketch multiple alternatives before committing. Use scenarios to walk through each alternative, including handoffs and error recovery. Keep form and behavior coupled: a layout changes the apparent priority and relationship of actions, while behavior determines what the interface must communicate. A framework is successful when it supports coherent work across cases, not when every screen fits a predetermined template.
+
+## Use principles and patterns with context
+
+Design principles state qualities that should guide decisions; patterns describe recurring responses. Neither replaces context or evaluation. “Show system status” is a principle; a progress, queue, or status-history pattern may implement it differently depending on duration, uncertainty, and user action.
+
+Apply patterns only after identifying the user goal, task frequency, consequence of error, domain vocabulary, accessibility needs, and platform constraints. A common pattern can reduce learning cost, but copying it can encode the wrong mental model or obscure a critical decision. Record exceptions where a standard interaction conflicts with a real task, and preserve consistency where users reasonably expect it.
+
+## Design information and interaction for real work
+
+Enterprise users may need high information density, keyboard efficiency, stable conventions, and configurable views. These are hypotheses to validate for particular roles and tasks, not universal enterprise-user traits. Density is useful when grouping, labels, units, alignment, and priority make information scannable. It becomes clutter when users cannot distinguish signal, state, or action.
+
+Use progressive disclosure when secondary detail is genuinely secondary. Do not hide information that a user needs to assess risk or make an accountable decision. Make data provenance, freshness, uncertainty, and missingness visible when they affect action. For dashboards, define a decision contract: question, decision owner, population and denominator, threshold, time window, refresh, source, and next action. A dashboard without these can appear authoritative while being unusable for decisions.
+
+Support the complete workflow: entry, orientation, task action, confirmation, feedback, exception handling, and recovery. Reduce unnecessary navigation, but do not optimize only for the happy path. Prevent errors where possible; when errors occur, preserve user work, explain the cause in domain terms, offer a safe next step, and avoid implying success before the system confirms it.
+
+Accessibility is part of the interaction model. Cover semantic structure, keyboard operation, focus order, contrast, zoom/reflow, assistive technology, captions or alternatives, and cognitive load. Test with relevant assistive technologies and users when the consequence justifies it. Legal obligations vary by jurisdiction and product context; a checklist alone does not establish compliance.
+
+## Create a coherent design language
+
+A design language uses shared visual and interaction principles, components, and patterns to make product behavior recognizable and maintainable. Define tokens and components around meaning and state—such as warning, disabled, selected, or destructive—not color alone. Specify when a component is appropriate and when it is not, including accessibility behavior and content rules.
+
+Consistency reduces relearning only when the underlying meanings are consistent. Do not standardize away meaningful domain differences. A design system is an evolving product capability with owners, contribution rules, versioning, migration, and evidence of use; it is not merely a component library. Communicate the rationale and examples so teams can make sound exceptions.
+
+## Evaluate at the right fidelity and stage
+
+Evaluation should answer a decision question. Use low-cost sketches to compare concepts, interactive prototypes to test flows and comprehension, and integrated systems to test data, permissions, performance, reliability, and operational behavior. Choose fidelity to match the uncertainty: high polish can bias feedback toward appearance when the question is whether the concept solves the right problem.
+
+For task-based evaluation, define representative participants, realistic scenarios, observable success criteria, assistance rules, and a way to capture errors, hesitation, recovery, and confidence. Distinguish severity from frequency and preference. A participant saying “I like it” is not evidence they can complete a critical task. Include unsuccessful cases and accessible paths. Report sample and limitations; small qualitative studies reveal mechanisms, not population prevalence.
+
+Track outcome measures alongside usability signals: task completion, time where meaningful, correction/rework, abandonment, support demand, error impact, adoption by eligible users, and operational load. Define denominators and data coverage. Telemetry can show where behavior changes, but it rarely explains why without contextual inquiry. Use before/after comparisons carefully because training, policy, workload, and participant composition can also change.
+
+## Communicate, implement, and learn
+
+Present the design as a reasoned story: user and business context, evidence, key models, options considered, chosen interaction, unresolved questions, risks, and what decision is requested. Tailor detail to the audience while keeping the evidence trail available. A persuasive presentation should not erase uncertainty or make a prototype look production-ready.
+
+Specifications should explain behavior and rationale, not only screen appearance. Include states, content, validation, permissions, keyboard and assistive behavior, data dependencies, failure handling, and acceptance evidence. Keep specs close to implementation, resolve ambiguities with engineering and operations, and validate the built product against the intended task. Support implementation and launch with design QA, instrumentation, training/support readiness, and a plan to respond to evidence after release.
+
+Design capability is organizational. Give teams access to users, time to evaluate, clear decision rights, shared vocabulary, and mechanisms to reuse learning. A design process cannot compensate for incentives that reward shipping a feature regardless of harm, or for a service owner unable to change the policies and handoffs that shape experience.
+
+## Core judgments
+
+- User-centered does not mean user-voted. Combine observed needs with business purpose, constraints, rights, safety, and operational reality.
+- Research reduces consequential uncertainty; it does not eliminate uncertainty or justify claims beyond its sample and method.
+- Personas, scenarios, journey maps, and prototypes are models for reasoning. Their value is the decisions they improve, not their visual completeness.
+- The most visible interface may not be the main source of friction. Policies, queues, data quality, authority, handoffs, and recovery often determine the experience.
+- A usable local screen can still worsen the end-to-end service by shifting work, delay, or risk to another actor. Evaluate the whole journey and the people who bear its cost.
+- Design is not finished at handoff. Implementation behavior, support, and production evidence can invalidate assumptions and should feed the next design decision.

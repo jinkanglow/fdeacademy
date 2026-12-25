@@ -1,0 +1,28 @@
+---
+title: "数据管线SLO、正确性与可恢复处理"
+description: "建模批流正确、时效、覆盖及延迟重复输入下恢复。"
+section: delivery
+order: 60
+difficulty: advanced
+estimatedMinutes: 18
+related: [data-engineering-fundamentals, data-quality-management, sre-slo-engineering]
+status: reviewed
+---
+
+## 输出比任务状态重要
+
+绿任务可产不全旧数。时效从源事件或预期可用到可用输出，覆盖为已处理合格/预期，正确为验证行为。含水位源延模式验血缘对账。批用截止预期分区，流用事件时迟到背压。查源平台保证具体语义。
+
+## 推演
+
+每日预期06:00前收到10万条唯一记录。截止时已处理98000条唯一记录，拒绝1000条重复投递，仍有2000条预期记录未处理。处理覆盖率为98%，重复投递属于额外流量，不计入唯一记录分母。对未处理的ID进行对账。若97500条输出通过正确性检查，已验证正确覆盖率为97.5%。时效另测事件至输出的年龄。
+
+重试重放避重复效果。持久检查点稳定事件ID幂等写或支持事务，分恰一次处理声明与真实业务副作用。模式演进需兼容版本转换。畸输入隔离责任原因限保留，不静默丢。
+
+## 恢复判断
+
+下游DB限流积压，背压监队年龄容量减非必需恢复吞吐。入1000/s恢复处理1200/s，积36000恒率约180秒排。重放后验输出告下游时效。队空不能代完整对账。
+
+## 参考书籍
+
+Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne (eds.), *The Site Reliability Workbook*, O’Reilly Media, 2018, Chapter 13.

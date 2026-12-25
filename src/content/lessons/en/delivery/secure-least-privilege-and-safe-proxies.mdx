@@ -1,0 +1,134 @@
+---
+title: "Least privilege, zero trust and safe operational proxies"
+description: "Constrain operational capabilities with explicit authentication, authorization, narrow interfaces and emergency access."
+section: delivery
+order: 65
+difficulty: advanced
+estimatedMinutes: 18
+related: [enterprise-security, devops-pipeline-governance-and-compliance, secure-reliable-design-and-threat-models]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="kc-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#080c12" opacity="0.4"/>
+    <path d="M-280,0 L0,-60 L280,0 L0,60 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,68 L0,60 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,68 L0,60 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
+  {/* KEY CABINET (main structure, center) */}
+  <g transform="translate(320,180)">
+    {/* Cabinet body */}
+    <path d="M-100,-120 L0,-160 L100,-120 L100,100 L0,140 L-100,100 Z" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
+    <path d="M0,-160 L100,-120 L100,100 L0,140 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Door (open, on left face) */}
+    <path d="M-100,-120 L-100,100 L0,140 L0,-80 Z" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
+    {/* Door hinges */}
+    <circle cx="-98" cy="-90" r="2" fill="#a08030"/>
+    <circle cx="-98" cy="0" r="2" fill="#a08030"/>
+    <circle cx="-98" cy="70" r="2" fill="#a08030"/>
+    {/* KEY HOOKS (inside the cabinet) */}
+    {/* Row 1: Admin keys */}
+    <g transform="translate(-10,-100)">
+      <text x="0" y="-5" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff4444">ADMIN</text>
+      <line x1="-30" y1="5" x2="-30" y2="12" stroke="#c8a84a" stroke-width="0.8"/>
+      <circle cx="-30" cy="14" r="3" fill="#c8a84a" opacity="0.5"/>
+      <line x1="-10" y1="5" x2="-10" y2="12" stroke="#c8a84a" stroke-width="0.8"/>
+      {/* Empty hook (key is out) */}
+      <line x1="10" y1="5" x2="10" y2="12" stroke="#3d4a5c" stroke-width="0.8"/>
+      <circle cx="10" cy="14" r="3" fill="none" stroke="#3d4a5c" stroke-width="0.3" stroke-dasharray="1,1"/>
+      <line x1="30" y1="5" x2="30" y2="12" stroke="#c8a84a" stroke-width="0.8"/>
+      <circle cx="30" cy="14" r="3" fill="#c8a84a" opacity="0.5"/>
+    </g>
+    {/* Row 2: Service keys */}
+    <g transform="translate(-10,-55)">
+      <text x="0" y="-5" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">SERVICE</text>
+      <line x1="-30" y1="5" x2="-30" y2="12" stroke="#c8a84a" stroke-width="0.8"/>
+      <circle cx="-30" cy="14" r="3" fill="#c8a84a" opacity="0.5"/>
+      <line x1="-10" y1="5" x2="-10" y2="12" stroke="#c8a84a" stroke-width="0.8"/>
+      <circle cx="-10" cy="14" r="3" fill="#c8a84a" opacity="0.5"/>
+      <line x1="10" y1="5" x2="10" y2="12" stroke="#c8a84a" stroke-width="0.8"/>
+      <circle cx="10" cy="14" r="3" fill="#c8a84a" opacity="0.5"/>
+      <line x1="30" y1="5" x2="30" y2="12" stroke="#c8a84a" stroke-width="0.8"/>
+      <circle cx="30" cy="14" r="3" fill="#c8a84a" opacity="0.5"/>
+    </g>
+    {/* Row 3: Read-only keys */}
+    <g transform="translate(-10,-10)">
+      <text x="0" y="-5" text-anchor="middle" font-family="monospace" font-size="5" fill="#4aff8b">READ-ONLY</text>
+      <line x1="-30" y1="5" x2="-30" y2="12" stroke="#c8a84a" stroke-width="0.8"/>
+      <circle cx="-30" cy="14" r="3" fill="#c8a84a" opacity="0.5"/>
+      <line x1="-10" y1="5" x2="-10" y2="12" stroke="#c8a84a" stroke-width="0.8"/>
+      <circle cx="-10" cy="14" r="3" fill="#c8a84a" opacity="0.5"/>
+      <line x1="10" y1="5" x2="10" y2="12" stroke="#c8a84a" stroke-width="0.8"/>
+      <circle cx="10" cy="14" r="3" fill="#c8a84a" opacity="0.5"/>
+      <line x1="30" y1="5" x2="30" y2="12" stroke="#c8a84a" stroke-width="0.8"/>
+      <circle cx="30" cy="14" r="3" fill="#c8a84a" opacity="0.5"/>
+    </g>
+    {/* MASTER KEY (locked separately, top) */}
+    <g transform="translate(60,-130)">
+      <rect x="-15" y="-10" width="30" height="20" rx="2" fill="#3a2020" stroke="#ff4444" stroke-width="0.5"/>
+      <circle cx="0" cy="0" r="4" fill="#1e2430" stroke="#ff4444" stroke-width="0.4"/>
+      <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="4" fill="#ff4444">MASTER</text>
+    </g>
+  </g>
+  {/* KEY-OUT LOG BOOK (bottom left) */}
+  <g transform="translate(140,340)">
+    <rect x="-45" y="-8" width="90" height="50" rx="2" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
+    <rect x="-40" y="-3" width="80" height="4" rx="1" fill="#2a3040"/>
+    <rect x="-40" y="5" width="60" height="3" rx="1" fill="#2a3040"/>
+    <rect x="-40" y="12" width="70" height="3" rx="1" fill="#2a3040"/>
+    <rect x="-40" y="19" width="55" height="3" rx="1" fill="#2a3040"/>
+    <rect x="-40" y="26" width="65" height="3" rx="1" fill="#2a3040"/>
+    {/* Pen */}
+    <line x1="35" y1="5" x2="50" y2="-10" stroke="#c8a84a" stroke-width="1.5"/>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">AUDIT LOG</text>
+  </g>
+  {/* ACCESS CARD READER (right side) */}
+  <g transform="translate(560,250)">
+    <rect x="-20" y="-35" width="40" height="60" rx="3" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
+    {/* Card slot */}
+    <rect x="-14" y="-20" width="28" height="3" rx="1" fill="#0d1117" stroke="#2a3040" stroke-width="0.3"/>
+    {/* LED indicator */}
+    <circle cx="0" cy="-8" r="4" fill="#4aff8b" opacity="0.7"/>
+    {/* Keypad dots */}
+    <circle cx="-6" cy="4" r="2" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+    <circle cx="6" cy="4" r="2" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+    <circle cx="-6" cy="14" r="2" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+    <circle cx="6" cy="14" r="2" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+    {/* Mount */}
+    <rect x="-2" y="25" width="4" height="40" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="78" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">ACCESS CONTROL</text>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">KEY CABINET</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Keys organized by privilege level · master key locked separately · all access logged</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">3 tiers · 1 master · audit log · card reader</text>
+</svg>
+<figcaption>Least privilege as a key cabinet: keys are organized by privilege tier (admin in red, service in blue, read-only in green). The master key is locked separately with extra protection. An audit log records every key checkout, and the access card reader authenticates before any key is released.</figcaption>
+</figure>
+
+## Privilege is a relationship between subject, action and resource
+
+Authentication identifies the subject; authorization permits a specific action on resource in context. Least privilege limits access to what is needed, for as long as needed. Zero trust avoids inferring authority from internal network location alone; evaluate identity, device/service context and policy for each relevant operation. Zero-touch operational patterns automate approved tasks so humans need fewer direct production privileges.
+
+A safe proxy exposes restricted operations instead of broad shell/database access. The proxy validates identity, request schema, target, policy, rate and audit; it executes with narrowly scoped service credentials. A proxy is a sensitive enforcement point and must be protected against bypass, confused-deputy problems and malicious inputs. Prefer small functional APIs with explicit semantics and safe outcomes.
+
+## Worked configuration distribution
+
+Operators need to update one service's configuration. Broad SSH access offers arbitrary commands and filesystem reach. A constrained service endpoint accepts a versioned signed configuration for authorized target, validates schema/range, applies idempotently and records actor, revision and result. A sidecar may isolate privilege but introduces communication and lifecycle concerns; in-process handling may simplify operation but shares compromise domain. Compare interface scope, failure modes and support burden.
+
+Temporary elevation uses approved purpose, target, duration, scoped role and audit. Breakglass access handles cases where normal authorization path unavailable: predesign emergency identity, dual control where appropriate, limited privileges, expiry and alerts independent of impacted system. Rehearse without exposing production secrets. Emergency action must be accountable and reconciled afterward.
+
+## Decision tests
+
+Test positive authorized operations and negative cases: another tenant, expired credential, wrong target, invalid fields, changed approval and policy outage. Test resources and credentials used by tests themselves. Diagnose denied access through safe reason codes and protected logs without leaking sensitive authorization details. Central policy frameworks can improve consistency but require versioning, testability and availability. Avoid uncontrolled fallbacks that grant more privilege on error.
+
+## Source
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapters 3 and 5.

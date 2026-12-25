@@ -1,0 +1,32 @@
+---
+title: "How does function calling work in a voice AI agent?"
+description: "A voice model translates recognized speech into proposed function arguments; the application validates and executes."
+section: ai-roadmap
+order: 1327
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-voice-agent-system-prompt, roadmap-structured-inputs-in-voice-agents]
+status: reviewed
+---
+
+## Underlying mechanism
+
+A voice model translates recognized speech into proposed function arguments; the application validates and executes. Partial transcripts and corrections can change intent while a tool is in progress. Keep read-only prefetch separate from committed writes.
+
+## Customer decision and evidence
+
+A caller requests Thursday booking then corrects Friday. Validate final date, timezone and identity and obtain required confirmation before write. Store transaction ID, handle timeout by querying status and narrate only verified outcomes.
+
+## Decision checkpoint
+
+Race test — Change transcript after proposal, interrupt confirmation, then simulate tool timeout after commit. Assert exact confirmed fields govern execution and only one downstream effect occurs.
+
+## Common questions and worked examples
+
+Function/tool calling are often synonymous. Model proposes arguments, application validates and executes; returns observation to model for grounded reply, often two inference steps (choose tool, then answer) though some applications use deterministic response. Raw call payload generally not spoken, only user-friendly verified progress/result.
+
+Example availability query after date normalized and identity authorized: model proposes read tool, backend returns slots, assistant speaks only available verified options. For booking, separate read from confirmed write; test invalid date, transcript revision, timeout after commit and end-of-call. Use action ID and stable state so narration cannot substitute for result.
+
+## Applied example verification
+
+- Convert spoken booking request to date/time using caller timezone and explicit reference date; validate guests and available slots. Separate read availability from booking write, confirm final parameters, use idempotency and verify provider reply. If caller changes time during lookup, invalidate old result by turn revision; summarize only relevant details orally.

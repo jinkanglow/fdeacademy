@@ -1,0 +1,37 @@
+---
+title: "What are Agent Skills?"
+description: "An agent skill can package task instructions, references and optional executable resources so the host loads relevant procedures."
+section: ai-roadmap
+order: 620
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-mcp-vs-cli, roadmap-mcp-vs-agent-skills]
+status: reviewed
+---
+
+## Underlying mechanism
+
+An agent skill can package task instructions, references and optional executable resources so the host loads relevant procedures. It reduces repeated instruction design but does not grant authority. Versions and trust of bundled code matter.
+
+## Customer decision and evidence
+
+A deployment skill may describe tests and rollout steps. Treat command execution as separately authorized; validate skill relevance and version. Measure successful repeatable delivery and avoid installing untrusted scripts blindly.
+
+## Decision checkpoint
+
+Skill evaluation — Give the same bounded task with and without the skill; compare validated outcomes, tool calls, time and unrequested changes. Review bundled scripts and references before executing them.
+
+## Common questions and worked examples
+
+Agent Skills was introduced by Anthropic as a portable skill format; ecosystem and loading behavior vary by host. A skill usually has metadata/description and instructions, optional references/scripts. Skills may not trigger if metadata poorly matches task or host doesn't support loading; inspect routing and version.
+
+Progressive discovery can keep full instructions out of initial context, but loaded content still consumes tokens and several skills can conflict. Treat internet skill bundles as untrusted code and instructions. Example report skill describes approved sources and template; verify relevant load, test with/without, review optional scripts, enforce source access and execution approval separately.
+
+
+## Applied example verification
+
+- Write a skill for release triage containing repository-specific commands, acceptance criteria and escalation rules. Use a new synthetic issue to check whether an agent locates the right workflow and follows it; revise missing assumptions. Version reviewable instructions with the project.
+
+## References
+
+- [Anthropic – Agent Skills governance](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation)

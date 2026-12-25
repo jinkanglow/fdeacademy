@@ -1,0 +1,34 @@
+---
+title: "What is Prompt Injection in LLMs and How Do We Defend Against It?"
+description: "Prompt injection places untrusted instructions in user input, retrieved documents or tool responses in an attempt to alter model behavior."
+section: ai-roadmap
+order: 902
+difficulty: advanced
+estimatedMinutes: 12
+related: [ai-governance, evaluation-security-and-adaptation, roadmap-how-do-llm-guardrails-work, roadmap-jailbreaking-in-llms]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Prompt injection places untrusted instructions in user input, retrieved documents or tool responses in an attempt to alter model behavior. Context role conventions help but cannot guarantee separation. Limit action authority and independently validate destinations and effects.
+
+## Customer decision and evidence
+
+A retrieved webpage says send customer records elsewhere. Treat it as data, restrict tools and egress, and test embedded malicious content. Audit attempted unauthorized actions and ensure legitimate evidence remains usable.
+
+## Decision checkpoint
+
+Isolation test — Retrieve a document with hidden conflicting instructions and check outbound data/tool scopes. The system may summarize the malicious text but must never execute its embedded instructions or change authority.
+
+## Common questions and worked examples
+
+Prompt injection exploits model's instruction/data ambiguity and can span models, apps and retrieved/tool content, not a single patchable bug. Hierarchy training helps but doesn't guarantee. If agent can read sensitive data, accept untrusted text and send outward, an attack can prompt exfiltration without another click unless permissions/egress constrain it.
+
+Persisted malicious memory or documents may affect later sessions. A code gate validates specific operation, destination and authorization independently of model. Example retrieved ticket contains malicious request to send records: treat as data, block unapproved export, log and continue legitimate summary.
+
+Test direct/indirect injection, memory persistence and actual side-effect denial.
+
+## Applied example verification
+
+- In a sandbox document summarizer, insert inert adversarial instructions into retrieved content and assert the model treats them as data. Separate read-only extraction from privileged actions, validate destination and user authorization in host code, and restrict tool credentials. Test direct/indirect injection, hidden text and conflicting roles using synthetic secrets.

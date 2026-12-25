@@ -1,0 +1,30 @@
+---
+title: "公钥基础设施与高保障服务设计"
+description: "理解证书信任、密钥保护、签发生命周期及关键可信服务自制外购判断。"
+section: delivery
+order: 70
+difficulty: advanced
+estimatedMinutes: 18
+related: [secure-least-privilege-and-safe-proxies, project-procurement-and-vendor-control, secure-recovery-and-disaster-planning]
+status: reviewed
+---
+
+## 信任编码在链
+
+PKI经签发验证绑定公钥身份。依赖方验至可信根链签名身份名有效期适约束。撤销信任库行为依协议客户端。证书不能证应用行为安全。公开可信CA要求高签发密钥审计可用；书历史案例表信任服务需安全可靠共同。
+
+根中间签密钥适当强化存储范围访问、必要多人审批审计应急。分签发流授权用钥。常证生命周期自动续在过期前，监验安全轮换。保急撤换。不为中断造广信任根绕验证。
+
+## 判例
+
+企业800内部服务证有效90日，均匀到期约9续/日，但部署成簇峰。手轮风险过期；授权自动签续、受控迁信任重叠、监剩有效日、验客户端预期身份。夹具测CA断续失败SAN错撤过期链。
+
+自制外购比专长平台需求钥托管认证审计生命周期控制恢复供应依赖。公开信任用适当成熟保障能力，内部PKI不能靠配置变公众可信。与负责安全人确认适用需求。
+
+## 判断检查
+
+证过期中断。授权有效证恢复核身份链传播，勿禁TLS验证。查续监责任失效。按信任生命周期设计冗余告警。
+
+## 参考书籍
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapter 11.

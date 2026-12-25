@@ -1,0 +1,32 @@
+---
+title: "How does a voice AI agent answer a phone call?"
+description: "An inbound call reaches a telephony provider or SIP gateway, which establishes a media session connected to the voice runtime."
+section: ai-roadmap
+order: 1337
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-language-switching-in-voice-agents, roadmap-sip-and-rtp]
+status: reviewed
+---
+
+## Underlying mechanism
+
+An inbound call reaches a telephony provider or SIP gateway, which establishes a media session connected to the voice runtime. Caller ID, session identity, media negotiation and routing all have separate semantics. Phone number alone is not proof of identity.
+
+## Customer decision and evidence
+
+Test incoming number mapping, codec, two-way audio, disconnect and handoff. Authenticate sensitive account operations independently and correlate call ID with agent trace. Measure concurrent sessions including ringing and transfers.
+
+## Decision checkpoint
+
+Media test — Log session creation, media attach, first packet, two-way audio and disconnect. Confirm call registration is separate from account authentication; track abandoned calls before runtime starts.
+
+## Common questions and worked examples
+
+Telephony provider connects phone signaling/media to application through SIP trunk, programmable gateway or supported interfaces; webhooks common for routing but not universal. Audio chunk duration depends codec/packetization, often 20ms in telephone RTP. 8 kHz mono PCM16 20ms=160 samples=320 bytes; G.711 payload 160 bytes plus headers. Resampling to 16kHz helps match ASR input but cannot restore lost high-frequency telephone information.
+
+Example inbound dial→provider route→session/media→decode/resample→ASR; verify negotiated codecs, two-way packets and disconnect. Call association is not user authentication.
+
+## Applied example verification
+
+- Trace inbound telephony webhook, authenticated session, bidirectional audio stream, codec conversion and tool pipeline. At 20 ms frames a two-second utterance yields about 100 frames; sequence/timestamp detect gaps. Convert outgoing TTS to negotiated format and clear playback on barge-in; test duplicate webhook and hangup cleanup.

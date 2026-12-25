@@ -1,0 +1,58 @@
+---
+title: "Agile measurement and forecasting"
+description: "Use flow metrics, empirical forecasts and customer outcomes to guide delivery decisions."
+section: delivery
+order: 13
+difficulty: intermediate
+estimatedMinutes: 16
+related: [agile-flow-and-kanban, value-quantification, feedback-systems]
+status: reviewed
+---
+
+## Measure the decision, not only activity
+
+A useful measurement connects an observation to an action. A dashboard must distinguish demand, flow, quality and business value. Throughput measures completed items per interval; cycle-time distribution describes the observed duration of comparable work; WIP and age reveal unfinished work. Burndown can reveal remaining estimated work during a timebox, while burnup distinguishes delivered progress from changing scope. A cumulative flow view exposes accumulation across states.
+
+| Metric | Decision supported | Misuse |
+|---|---|---|
+| Throughput and cycle time | Capacity and forecast | Comparing teams with different item sizes |
+| WIP and age | Which work to finish or unblock | Hiding blocked work outside the board |
+| Defect escape and recovery | Quality investment | Treating fewer reported defects as proof of quality |
+| Outcome/adoption | Continue, modify or stop investment | Counting activity as business benefit |
+| Review feedback | Which assumption to test next | Accepting satisfaction as sole evidence |
+
+## Probabilistic forecast
+
+If recent weekly throughput is 4, 5, 6, 3, 5, 7, 4, 6, a simple mean is 5 items/week. Twenty comparable items therefore imply four weeks at the mean, before changes or dependencies. A forecast needs a distribution rather than a single promise. Resample historical weekly counts repeatedly, accumulate until twenty items complete and calculate the median and 85th percentile finish week. This assumes representative history and no major regime change.
+
+```python
+from random import Random
+from statistics import median
+
+rng = Random(42)
+history = [4, 5, 6, 3, 5, 7, 4, 6]
+finish_weeks = []
+for _ in range(10000):
+    completed = weeks = 0
+    while completed < 20:
+        completed += rng.choice(history)
+        weeks += 1
+    finish_weeks.append(weeks)
+finish_weeks.sort()
+print(median(finish_weeks), finish_weeks[8499])
+assert min(finish_weeks) >= 3
+```
+
+This is an illustrative empirical forecast, not a guaranteed delivery date. Changes in scope, availability and dependencies require separate scenarios. The model does not infer actual item-size differences or correlation between weeks. Use a confidence target appropriate to the commitment and update on new evidence.
+
+## Causal outcome measurement
+
+For an FDE triage service, baseline median handling time may be 12 minutes. After deployment it is 8 minutes among adopters, but case mix and volume changed. Measure comparable cohorts or matched cases, track error and rework, and attribute savings carefully. A lower duration with increased downstream correction may be a false gain.
+
+## Judgment checkpoint
+
+If a sponsor wants a velocity commitment, translate it into forecast ranges, assumptions and demonstrable milestones. If scope expands, show backlog growth and effect on forecast rather than treating the team as underperforming. Protect metrics from incentive distortion.
+
+## Source
+
+Project Management Institute and Agile Alliance, *Agile Practice Guide* (2017), Sections 5.4–5.4.1.

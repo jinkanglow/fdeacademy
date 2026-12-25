@@ -1,0 +1,32 @@
+---
+title: "What are AI SubAgents? Why We Need Them and How They Work"
+description: "A subagent handles a bounded task with a distinct context and possibly restricted tools, returning an artifact or result."
+section: ai-roadmap
+order: 624
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-multi-agent-systems, roadmap-how-ai-agents-communicate]
+status: reviewed
+---
+
+## Underlying mechanism
+
+A subagent handles a bounded task with a distinct context and possibly restricted tools, returning an artifact or result. The parent owns overall coordination, merging and verification. Delegation can reduce context interference but lose constraints.
+
+## Customer decision and evidence
+
+Delegate independent evidence review with question, scope, deadlines and expected output. Require citations and provenance, reconcile conflicting results. Do not delegate unbounded authority or assume a subagent's completion message proves success.
+
+## Decision checkpoint
+
+Delegation result — Require explicit scope, sources, artifacts and acceptance checks for each work package. Parent verifies coverage and reconciles duplicates; parallelism should reduce critical-path time rather than total accuracy.
+
+## Common questions and worked examples
+
+Subagents are scoped delegated workers and can form part of multi-agent system, but not every task needs delegation. Context isolation/sharing and nested delegation depend on runtime; usually explicit inputs/outputs rather than assuming access to entire parent history. Nested subagents add hierarchy and budget complexity; bound depth.
+
+Example main agent assigns independent schema and API review with exact scope and artifacts, receives findings and validates against repository. Keep global ownership with parent and restrict worker tools. Compare critical-path time and merge errors, not count worker responses as completed work.
+
+## Applied example verification
+
+- Delegate independent research subtasks with scoped goal, permitted tools, deadline and structured evidence output. Parent retains overall constraints, reconciles disagreement and verifies references. Test subagent timeout, duplicate work, context isolation and unauthorized writes; reuse only where contracts match.

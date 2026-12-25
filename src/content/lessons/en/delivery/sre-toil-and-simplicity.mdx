@@ -1,0 +1,30 @@
+---
+title: "Toil elimination and simplicity engineering"
+description: "Measure repetitive operational work and remove complexity through risk-aware automation and service design."
+section: delivery
+order: 55
+difficulty: advanced
+estimatedMinutes: 18
+related: [devops-organizational-learning-and-debt, devops-organization-and-operating-model, agile-flow-and-kanban]
+status: reviewed
+---
+
+## Toil scales with service growth
+
+Toil is operational work that is manual, repetitive, automatable, tactical, produces little enduring improvement and tends to scale with service demand. Necessary human judgment and novel incident investigation are not automatically toil. Track work category, frequency, effort, interruptions and downstream impact. Repeated release shepherding, access tickets, manual migrations and opaque troubleshooting are candidates.
+
+Suppose an on-call engineer spends 20 hours/week on 80 routine requests. A self-service workflow can remove 75% with validated policy and audit, saving about 15 hours/week before upkeep. With 90 hours implementation and 2 hours/week ongoing maintenance, net saving 13 hours/week, simple payback about 6.9 weeks. Include build risk, failure amplification and ownership. Automating a mistaken action can scale harm.
+
+## Automation design
+
+Start from a human-backed interface: standardize input, validation, authorization, outcome and errors while humans execute rare exceptions. Automate stable paths, expose safe self-service, reject work outside contract or route appropriately. Use idempotency, concurrency limits, dry runs, bounded retries, audit and kill switch. Test partial failure and unknown outcomes. Measure actual deflection and user success. Keep engineering capacity for improvements.
+
+Simplicity reduces cognitive and operational burden. Distinguish essential domain complexity from accidental complexity introduced by dependencies, configuration variants or inconsistent tools. Standardize common paths, remove unused features, define narrow interfaces and simplify defaults. A smaller system may be safer to diagnose, but deleting a required safety control is not simplification.
+
+## Judgment checkpoint
+
+A team wants to automate every alert. Identify which responses are deterministic and reversible, which require diagnosis/authority and which alerts are noise. Automate verified bounded actions first, retain explicit escalation and evaluate recurrence, false actions and freed capacity.
+
+## Source
+
+Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne (eds.), *The Site Reliability Workbook*, O’Reilly Media, 2018, Chapters 6–7.

@@ -1,0 +1,49 @@
+---
+title: "What is One-hot Encoding in Machine Learning?"
+description: "One-hot maps K mutually exclusive categories to K indicator dimensions."
+section: ai-roadmap
+order: 104
+difficulty: beginner
+estimatedMinutes: 12
+related: [ml-decision-foundations, training-and-context-mechanics, roadmap-feature-engineering, roadmap-train-validation-test-split]
+status: reviewed
+---
+
+## Underlying mechanism
+
+One-hot maps K mutually exclusive categories to K indicator dimensions. Integer IDs implicitly introduce magnitude for linear and distance-based methods. Unknown and missing categories need explicit handling; high cardinality may justify sparse features or learned embeddings.
+
+## Customer decision and evidence
+
+For category A/B/C, B is (0,1,0). For a new category D, an all-zero encoding can collide with a dropped reference category. Fix a vocabulary and unknown policy at training, then test unseen category behavior at serving.
+
+## Decision checkpoint
+
+Trade-off — Drop a reference dimension only for models/regularization where appropriate; tree-based and sparse models can handle full indicators. For high-cardinality IDs evaluate target leakage when using target encoding.
+
+## Common questions and worked examples
+
+Ordinal encoding is justified by known order, but numerical spacing may still impose an unjustified linear effect. For nominal values, use a fitted sparse encoder; pandas get_dummies across independently encoded partitions can yield mismatched columns, while a fitted scikit-learn OneHotEncoder can define unknown handling. A token lookup in an embedding matrix is equivalent to multiplying the corresponding unit vector by that matrix, avoiding construction of a vocabulary-sized dense vector.
+
+If a catalog has 50,000 IDs, sparse one-hot storage avoids dense allocation, but rare categories remain underrepresented; compare grouping, hashing or embedding on held-out IDs. Never fit encoding on test data merely to include its vocabulary.
+
+### Reproducible calculation and test
+
+Fit a vocabulary on training data; an unseen category retains the same vector width and gets an explicit unknown indicator.
+
+```python
+vocab = {"red": 0, "blue": 1, "unknown": 2}
+def encode(color):
+    index = vocab.get(color, vocab["unknown"])
+    return [int(i == index) for i in range(len(vocab))]
+assert encode("blue") == [0, 1, 0]
+assert encode("green") == [0, 0, 1]
+```
+
+## Applied example verification
+
+- Encoding contract: fit a vocabulary of nominal equipment colors once and emit one indicator per value. An unseen value maps to explicit unknown or approved fallback; independently fitting encoders at serving can silently reorder columns. Ordinal small/medium/large has order, but equal spacing is still an assumption. Keep the vocabulary/version and test new categories and sparse memory.
+
+- Classification target: a three-class detector predicts probabilities (.6,.3,.1) and the second class is true, represented by index 1 or one-hot (0,1,0). Cross-entropy is -ln(.3) ≈1.204; passing integer IDs as regression targets would impose distance between unrelated classes. Many categorical losses accept class indices directly, so one-hot targets need not be materialized.
+
+- Token lookup: a 50,000-token vocabulary and embedding width 768 would make a dense one-hot float32 input occupy 200 KB per token, while lookup addresses one row using an integer. The learned matrix still stores 38.4 million scalars. Its coordinates are task-dependent; meaningful proximity requires validation rather than dimensionality alone.

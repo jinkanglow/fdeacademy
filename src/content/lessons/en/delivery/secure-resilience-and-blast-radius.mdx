@@ -1,0 +1,30 @@
+---
+title: "Defense in depth, failure domains and controlled degradation"
+description: "Design independent containment boundaries and verify resilience against correlated and adversarial failures."
+section: delivery
+order: 67
+difficulty: advanced
+estimatedMinutes: 18
+related: [sre-load-control-and-overload-recovery, sre-nalsd-and-capacity-design, secure-least-privilege-and-safe-proxies]
+status: reviewed
+---
+
+## Redundancy is only useful across meaningful failure domains
+
+Resilience preserves essential service and security properties under faults or attacks. Defense in depth combines controls with distinct failure modes, so a single compromise is insufficient to reach asset. Segment by tenant, service, region, identity and administrative authority according to threat and dependency model. Shared control plane, keys, DNS or identity can create correlated failures. Redundant replicas sharing same compromised credential do not provide security independence.
+
+Define blast radius as impact across users, data, functions, regions and time. Limit with quotas, isolation, separate credentials, staged release and constrained recovery. Controlled degradation preserves critical behavior while disabling optional work. Security-sensitive actions may need to stop if authorization or integrity evidence is missing; public safe functions may continue.
+
+## Worked scenario
+
+A global configuration deploy affects all regions simultaneously. Even three healthy regional replicas can fail together. Introduce regional/cell stages, versioned config, independent validation and automated stop conditions. A first cell serves 2% traffic; error rises from 0.1% to 5%. Stop propagation, restore known-good revision and verify affected tenant outcome. Shared backend state may still expose wider impact, so inspect cross-cell dependencies and data mutations.
+
+For a key compromise, independent scoped keys and short credential lifetimes constrain impact. Revocation may disable legitimate consumers; design rotation paths, dual trust periods only when appropriate, and recovery from known-good authority.
+
+## Continuous validation
+
+Test dependency outage, credential revocation, partial rollout, network partition, overloaded fallback and recovery. Use representative isolated experiments with bounds. Record assumptions and unresolved shared dependencies. Assess both integrity/confidentiality and service availability; a fallback that leaks data is not a valid recovery.
+
+## Source
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapter 8.

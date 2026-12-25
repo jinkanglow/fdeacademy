@@ -1,0 +1,32 @@
+---
+title: "QLoRA 冻结量化与训练内存"
+description: "QLoRA 冻结量化基础权重，反向通过它们将梯度传至更高精度 LoRA 适配器。"
+section: ai-roadmap
+order: 1105
+difficulty: advanced
+estimatedMinutes: 12
+related: [evaluation-security-and-adaptation, model-runtime-and-adaptation, roadmap-lora-low-rank-adaptation-of-llms, roadmap-how-does-prefix-tuning-work]
+status: reviewed
+---
+
+## 底层机制
+
+QLoRA 冻结量化基础权重，反向通过它们将梯度传至更高精度 LoRA 适配器。量化方案、反量化、优化器状态及激活影响显存。训练与最终推理内存不同。
+
+## 客户场景中的判断与验证
+
+租单 GPU 前按实际序列估算基础、适配器、梯度、优化器及激活内存。实测一批并和高精基线比损失质量，保留精确基模及适配产物。
+
+## 工程判断检查点
+
+内存测试：目标序列长度反向传播时测实际分配和保留显存；梯度累积无法缩小单个超大样本。最终适配器按部署精度配置测试。
+
+## 常见问题与进阶实例
+
+QLoRA 可近高精适配质量但依量化数据型号。7B 理想4位基模3.5 GB未计元数据激活梯度优化器，部分消费 GPU 在限长批下可行非都。反量化内存算力权衡可慢或使高精不可行变可行。
+
+一般保存适配配置精确基模引用，支持时另合并导出。PEFT Transformers bitsandbytes 等依版本。目标批反向实测，独立结果和部署产物验证再承诺单 GPU。
+
+## 实例推演与验证
+
+- 冻结基础以支持4位表示，按需反量化计算，高精度训低秩适配。NF4码点反映近正态权重分布。4096方阵秩16适配131072训练值。报告优化器激活适配基础内存，与非量化LoRA比准确稳定。

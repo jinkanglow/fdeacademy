@@ -6,10 +6,150 @@ order: 3
 difficulty: intermediate
 estimatedMinutes: 14
 related: [data-engineering-fundamentals, system-integration-patterns, observability-monitoring]
-status: reviewed
+status: demonstration
 ---
 
-Platform tooling is what enables an FDE to move fast without breaking things. The right tooling setup means you can prototype in hours, deploy with confidence, and diagnose problems before customers report them.
+Platform tooling earns its cost by shortening the path from a verified change to a recoverable release. Assess how identity, data lineage, versioning, tests and deployment boundaries work together before putting customer workloads on a platform.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="pt-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a4030"/><stop offset="50%" stop-color="#4a3020"/><stop offset="100%" stop-color="#3a2418"/></linearGradient>
+    <linearGradient id="pt-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+  </defs>
+
+  {/* WORKBENCH TOP */}
+  <g transform="translate(360,310)">
+    <path d="M-280,0 L0,-70 L280,0 L0,70 Z" fill="#5a4030" stroke="#3a2418" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,12 L0,82 L0,70 Z" fill="#4a3020" stroke="#3a2418" stroke-width="0.5"/>
+    <path d="M280,0 L280,12 L0,82 L0,70 Z" fill="#3a2418" stroke="#3a2418" stroke-width="0.5"/>
+    {/* Bench edge groove */}
+    <path d="M-240,0 L0,-60 L240,0" fill="none" stroke="#3a2418" stroke-width="0.5"/>
+    {/* Vise on left edge */}
+    <g transform="translate(-200,-10)">
+      <rect x="-15" y="-20" width="12" height="25" rx="1" fill="url(#pt-steel)" stroke="#1e2430" stroke-width="0.5"/>
+      <rect x="3" y="-20" width="12" height="25" rx="1" fill="url(#pt-steel)" stroke="#1e2430" stroke-width="0.5"/>
+      <rect x="-18" y="-22" width="36" height="5" rx="1" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+      {/* Screw handle */}
+      <line x1="-20" y1="-8" x2="-28" y2="-8" stroke="#5a6b80" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="-28" cy="-8" r="3" fill="#4a5a6e"/>
+      <text x="0" y="15" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a5a6e">VISE</text>
+    </g>
+    {/* Bench legs */}
+    <line x1="-220" y1="12" x2="-220" y2="80" stroke="#4a3020" stroke-width="4"/>
+    <line x1="220" y1="12" x2="220" y2="80" stroke="#3a2418" stroke-width="4"/>
+    <line x1="-100" y1="55" x2="-100" y2="100" stroke="#4a3020" stroke-width="4"/>
+    <line x1="100" y1="55" x2="100" y2="100" stroke="#3a2418" stroke-width="4"/>
+  </g>
+
+  {/* PEGBOARD — above bench */}
+  <g transform="translate(360,120)">
+    <rect x="-240" y="-80" width="480" height="160" rx="4" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Pegboard holes pattern */}
+    <g fill="#1e2430" opacity="0.4">
+      <circle cx="-210" cy="-60" r="2"/><circle cx="-180" cy="-60" r="2"/><circle cx="-150" cy="-60" r="2"/>
+      <circle cx="-120" cy="-60" r="2"/><circle cx="-90" cy="-60" r="2"/><circle cx="-60" cy="-60" r="2"/>
+      <circle cx="-30" cy="-60" r="2"/><circle cx="0" cy="-60" r="2"/><circle cx="30" cy="-60" r="2"/>
+      <circle cx="60" cy="-60" r="2"/><circle cx="90" cy="-60" r="2"/><circle cx="120" cy="-60" r="2"/>
+      <circle cx="150" cy="-60" r="2"/><circle cx="180" cy="-60" r="2"/><circle cx="210" cy="-60" r="2"/>
+      <circle cx="-210" cy="-30" r="2"/><circle cx="-180" cy="-30" r="2"/><circle cx="-150" cy="-30" r="2"/>
+      <circle cx="-120" cy="-30" r="2"/><circle cx="-90" cy="-30" r="2"/><circle cx="-60" cy="-30" r="2"/>
+      <circle cx="-30" cy="-30" r="2"/><circle cx="0" cy="-30" r="2"/><circle cx="30" cy="-30" r="2"/>
+      <circle cx="60" cy="-30" r="2"/><circle cx="90" cy="-30" r="2"/><circle cx="120" cy="-30" r="2"/>
+      <circle cx="150" cy="-30" r="2"/><circle cx="180" cy="-30" r="2"/><circle cx="210" cy="-30" r="2"/>
+    </g>
+
+    {/* TOOLS hanging on hooks */}
+    {/* Wrench (CI/CD) */}
+    <g transform="translate(-190,-20)">
+      <rect x="-3" y="-35" width="6" height="40" rx="1" fill="url(#pt-steel)" stroke="#1e2430" stroke-width="0.4"/>
+      <path d="M-8,-35 C-8,-45 8,-45 8,-35" fill="url(#pt-steel)" stroke="#1e2430" stroke-width="0.4"/>
+      <rect x="-6" y="2" width="12" height="8" rx="2" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.3"/>
+      <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">CI/CD</text>
+    </g>
+
+    {/* Screwdriver (Git) */}
+    <g transform="translate(-130,-20)">
+      <rect x="-2" y="-30" width="4" height="35" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+      <rect x="-4" y="3" width="8" height="18" rx="1" fill="url(#pt-steel)" stroke="#1e2430" stroke-width="0.3"/>
+      <line x1="0" y1="5" x2="0" y2="20" stroke="#4a5a6e" stroke-width="0.5"/>
+      <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">GIT</text>
+    </g>
+
+    {/* Gauge (Monitoring) */}
+    <g transform="translate(-60,-10)">
+      <circle cx="0" cy="0" r="18" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.6"/>
+      <circle cx="0" cy="0" r="14" fill="#0d1117"/>
+      <line x1="0" y1="0" x2="8" y2="-8" stroke="#4aff8b" stroke-width="0.8"/>
+      <circle cx="0" cy="0" r="1.5" fill="#4aff8b"/>
+      <g stroke="#4a5a6e" stroke-width="0.3">
+        <line x1="0" y1="-12" x2="0" y2="-10"/><line x1="12" y1="0" x2="10" y2="0"/>
+        <line x1="0" y1="12" x2="0" y2="10"/><line x1="-12" y1="0" x2="-10" y2="0"/>
+      </g>
+      <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">MONITOR</text>
+    </g>
+
+    {/* Caliper (Testing) */}
+    <g transform="translate(30,-15)">
+      <rect x="-25" y="-2" width="50" height="4" rx="1" fill="url(#pt-steel)" stroke="#1e2430" stroke-width="0.3"/>
+      <rect x="-25" y="-15" width="4" height="17" rx="1" fill="#5a6b80" stroke="#1e2430" stroke-width="0.3"/>
+      <rect x="5" y="-15" width="4" height="17" rx="1" fill="#5a6b80" stroke="#1e2430" stroke-width="0.3"/>
+      <text x="0" y="15" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">TEST</text>
+    </g>
+
+    {/* Level (Linting) */}
+    <g transform="translate(110,-15)">
+      <rect x="-30" y="-4" width="60" height="8" rx="2" fill="url(#pt-steel)" stroke="#1e2430" stroke-width="0.4"/>
+      <rect x="-8" y="-2" width="16" height="4" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+      <circle cx="0" cy="0" r="2" fill="#4aff8b" opacity="0.7"/>
+      <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">LINT</text>
+    </g>
+
+    {/* Hammer (Build) */}
+    <g transform="translate(190,-20)">
+      <rect x="-2" y="-25" width="4" height="35" rx="1" fill="#5a4030" stroke="#3a2418" stroke-width="0.3"/>
+      <rect x="-10" y="-30" width="20" height="8" rx="2" fill="url(#pt-steel)" stroke="#1e2430" stroke-width="0.4"/>
+      <text x="0" y="25" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">BUILD</text>
+    </g>
+
+    {/* Section labels */}
+    <text x="-160" y="65" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a5a6e">SOURCE CONTROL</text>
+    <text x="0" y="65" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a5a6e">QUALITY</text>
+    <text x="160" y="65" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a5a6e">DELIVERY</text>
+  </g>
+
+  {/* DRAWERS under bench */}
+  <g transform="translate(360,370)">
+    {/* Left drawer */}
+    <path d="M-100,0 L-50,-12 L0,0 L-50,12 Z" fill="#4a3020" stroke="#3a2418" stroke-width="0.4"/>
+    <path d="M-100,0 L-100,18 L-50,30 L-50,12 Z" fill="#3a2418" stroke="#3a2418" stroke-width="0.4"/>
+    <ellipse cx="-50" cy="6" rx="6" ry="2.5" fill="#c8a84a" stroke="#806020" stroke-width="0.2"/>
+    <text x="-50" y="-4" text-anchor="middle" font-family="monospace" font-size="5" fill="#a08030">CONFIG</text>
+    {/* Right drawer */}
+    <path d="M20,0 L70,-12 L120,0 L70,12 Z" fill="#4a3020" stroke="#3a2418" stroke-width="0.4"/>
+    <path d="M120,0 L120,18 L70,30 L70,12 Z" fill="#3a2418" stroke="#3a2418" stroke-width="0.4"/>
+    <ellipse cx="70" cy="6" rx="6" ry="2.5" fill="#c8a84a" stroke="#806020" stroke-width="0.2"/>
+    <text x="70" y="-4" text-anchor="middle" font-family="monospace" font-size="5" fill="#a08030">SECRETS</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 13</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">CRAFTSMAN'S WORKBENCH</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Tools on pegboard: CI/CD wrench · Git screwdriver · Monitor gauge · Test caliper · Build hammer</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">6 tools · vise · config drawer · secrets drawer</text>
+</svg>
+<figcaption>Platform tooling as a craftsman's workbench: tools hang organized on a pegboard — CI/CD wrench, Git screwdriver, monitoring gauge, test calipers, linter level, and build hammer. A vise holds work steady. Drawers below store configuration and secrets. Each tool serves a specific stage of the delivery pipeline.</figcaption>
+</figure>
+
+## DevOps delivery and reliability
+
+- [Reproducible environments and deployment pipeline foundations](/en/learn/delivery/devops-reproducible-environments)
+- [Automated testing and continuous integration](/en/learn/delivery/devops-automated-testing-and-ci)
+- [Low-risk deployment and release patterns](/en/learn/delivery/devops-low-risk-release-patterns)
+- [Evolutionary architecture for independent releases](/en/learn/delivery/devops-evolutionary-architecture)
+- [Production telemetry and actionable observability](/en/learn/delivery/devops-telemetry-and-observability)
+- [Telemetry analysis, SLOs and reliability decisions](/en/learn/delivery/devops-telemetry-analysis-and-reliability)
+- [Operational readiness and shared on-call ownership](/en/learn/delivery/devops-operational-readiness-and-oncall)
 
 ## Development environment
 
@@ -17,7 +157,7 @@ A reproducible development environment eliminates "works on my machine" problems
 
 - **Containerization** (Docker) packages your application with its dependencies, ensuring consistent behavior across development, testing, and production.
 - **Infrastructure-as-code** (Terraform, Pulumi) defines infrastructure declaratively, making environments reproducible and version-controlled.
-- **Environment parity** — Keep development, staging, and production as similar as possible. Differences between environments are where deployment bugs hide.
+- **Environment parity**. Keep development, staging, and production as similar as possible. Differences between environments are where deployment bugs hide.
 
 For FDE work, the development environment must also be easy to set up. You may need to onboard new team members quickly or work from customer sites with restricted network access.
 
@@ -27,7 +167,7 @@ Continuous integration and continuous deployment automate the path from code cha
 
 **Continuous integration** runs tests and checks automatically when code is committed. This catches integration issues early, before they reach review or deployment.
 
-**Continuous deployment** automates the release process. Once code passes CI, it is deployed automatically — or staged for one-click deployment. This reduces the risk and effort of each release, enabling more frequent, smaller deployments.
+**Continuous deployment** automates the release process. Once code passes CI, it is deployed automatically, or staged for one-click deployment. This reduces the risk and effort of each release, enabling more frequent, smaller deployments.
 
 Key practices:
 
@@ -40,11 +180,11 @@ Key practices:
 
 Observability is the ability to understand what your system is doing by examining its outputs:
 
-**Metrics** — Numerical measurements over time (request latency, error rate, CPU usage). Set alerts on metrics that indicate user-facing problems.
+**Metrics**. Numerical measurements over time (request latency, error rate, CPU usage). Set alerts on metrics that indicate user-facing problems.
 
-**Logs** — Structured event records. Use structured logging (JSON) with consistent fields so logs are searchable and parseable.
+**Logs**. Structured event records. Use structured logging (JSON) with consistent fields so logs are searchable and parseable.
 
-**Traces** — End-to-end request paths through distributed systems. Essential for diagnosing latency issues and understanding system behavior.
+**Traces**. End-to-end request paths through distributed systems. Essential for diagnosing latency issues and understanding system behavior.
 
 For FDE work, observability is particularly important because you are often deploying into environments you do not fully control. Good observability lets you diagnose issues quickly and demonstrate system health to stakeholders.
 
@@ -52,9 +192,9 @@ For FDE work, observability is particularly important because you are often depl
 
 FDEs often need to deploy solutions faster than traditional enterprise timelines allow:
 
-- **Prototype on managed services** — Use cloud-managed databases, queues, and compute to avoid infrastructure setup time.
-- **Start with a monolith** — A single deployable unit is faster to build, deploy, and debug than a distributed system. Split into services only when you have a clear reason.
-- **Automate from day one** — Manual deployment steps accumulate risk and slow down iteration. Automate deployment even for prototypes.
+- **Prototype on managed services**. Use cloud-managed databases, queues, and compute to avoid infrastructure setup time.
+- **Start with a monolith**. A single deployable unit is faster to build, deploy, and debug than a distributed system. Split into services only when you have a clear reason.
+- **Automate from day one**. Manual deployment steps accumulate risk and slow down iteration. Automate deployment even for prototypes.
 
 ## Enterprise platform categories
 
@@ -62,13 +202,49 @@ Beyond development infrastructure, FDEs encounter platform categories that shape
 
 **Workflow engines** (Temporal, Camunda, Step Functions) orchestrate multi-step business processes. Use them when a process has human approvals, retries, timeouts, or long-running operations that outlive a single request.
 
-**Low-code and integration platforms** (Power Platform, Retool, Appian) let domain experts build simple applications or dashboards without writing code. FDEs should know when these platforms are sufficient — and when their limitations will force a rewrite later.
+**Low-code and integration platforms** (Power Platform, Retool, Appian) let domain experts build simple applications or dashboards without writing code. FDEs should know when these platforms are sufficient, and when their limitations will force a rewrite later.
 
-**Data catalogs** (DataHub, Amundsen, Collibra) help organizations discover and understand their data assets. When working with a customer's data landscape, check whether a catalog exists before manually mapping datasets.
+**Data catalogs** (DataHub, Amundsen, Collibra) help organizations discover and understand their data assets. When working with a customer's data systems, check whether a catalog exists before manually mapping datasets.
 
 **Identity and access management** (Okta, Azure AD, Auth0) controls who can access what. Enterprise solutions almost always need to integrate with the customer's identity provider. Treat IAM as a first-class design concern, not an afterthought.
 
 **Secret management** (Vault, AWS Secrets Manager) stores credentials and API keys securely. Never embed secrets in code, configuration files, or container images.
+
+## Trace four enterprise integration boundaries
+
+Before connecting an AI workflow to an enterprise system, map four boundaries. A successful API call alone does not show that the data, identity, policy, and evidence model is safe to operate.
+
+| Boundary | Questions to answer before rollout |
+|---|---|
+| Data | Which system is authoritative? What freshness and lineage are required? Which fields may enter the model, where may they be processed, and how are corrections or deletion propagated? |
+| Identity | Which human, service, or agent principal initiates each read and write? How is access scoped, reviewed, and revoked when a user or deployment changes? |
+| Governance | Which model, prompt, tools, policies, and evaluation version are approved? Who can change each one, and what evidence is required for promotion? |
+| Audit | Can an operator connect a user request to data reads, tool calls, approvals, and resulting side effects? Who can inspect the record, and what retention rule applies? |
+
+Prefer the customer's systems of record and identity provider where practical. If a temporary access exception is needed, make it time-bounded and least-privileged, name its owner, document its purpose and revert path, and set a date to either formalize it through the standard process or remove it. Do not use a pilot to create an unowned permanent path around enterprise controls.
+
+## Platform mastery means tracing a vertical slice
+
+Learn a customer's platform by following one operational case from source data to user action. Record which resource owns each transformation, how lineage and permissions travel, which application consumes the result, and who can release a change. This reveals the platform's actual system boundary; a feature checklist does not.
+
+For a Foundry deployment, the useful mental model is **integrated data and pipelines → Ontology semantics → operational application and actions → monitored workflow**. The Ontology maps source data to business objects, links, properties, and actions. Workshop can use those primitives to build an interactive workflow rather than only a read-only dashboard. An FDE should validate the object meanings and action effects with domain owners, then test whether the user's access to objects and actions matches the intended policy. The Ontology is not simply a renamed database schema: it is a business-facing interface whose semantics and permissions affect downstream applications.
+
+Use a branch to test coordinated changes to pipelines, Ontology resources, and supported applications without writing the experiment directly into the live main branch. A proposal then runs checks and follows the configured approval policy before merge. Branch support differs by resource and application, so inspect the supported integration and merge behavior rather than assuming every resource is isolated or deploys together.
+
+For an AIP Logic workflow, trace typed inputs, blocks/tools, outputs, and any proposed Ontology edits. Test the function with representative and adversarial cases, inspect its run logs, and separate “generated a proposed edit” from “an authorized action applied an edit.” Execution scope, the function owner's permissions, enabled features, and deployment controls affect what can run. Keep a human approval step when an action is consequential or policy requires it; do not assume a model response itself enforces authorization.
+
+
+Permission checks need to distinguish ontology resources from data instances. Permissions on object, link, and action types govern the schema resources; access to object and link instances depends on data access and configured object/property policies. An action can also require permissions on its action type and the ontology types it edits. Test the actual read and write paths using representative allowed and denied identities rather than inferring runtime security from a visible Workshop button. A hidden button is a usability control, not sufficient authorization by itself. See [Object permissioning](https://www.palantir.com/docs/foundry/object-permissioning/overview) and [Action permission checks](https://www.palantir.com/docs/foundry/object-edits/permission-checks).
+
+For AIP Logic, record the execution mode. User-scoped execution uses the invoking user's permissions; project-scoped execution uses the function project's permissions and changes who can see execution logs. Read-time controls filter data supplied to the model, but they do not automatically protect generated output or edits composed downstream; apply appropriate markings/classification and separately test write authorization. Review log contents and retention because prompts and outputs may contain sensitive information. See [AIP Logic execution modes](https://www.palantir.com/docs/foundry/logic/execution-mode-settings), [AIP Logic security overview](https://www.palantir.com/docs/foundry/logic/overview), and [AIP observability](https://www.palantir.com/docs/foundry/aip-observability/overview).These platform concepts change over time and can be configured differently in each customer environment. Verify current product behavior and the customer's enabled capabilities before writing implementation instructions. See the [Ontology overview](https://www.palantir.com/docs/foundry/ontologies), [Workshop application overview](https://www.palantir.com/docs/foundry/app-building/overview/), [Global Branching overview](https://www.palantir.com/docs/foundry/global-branching/overview), and [AIP Logic overview](https://www.palantir.com/docs/foundry/logic/overview).
+
+## Build a Workshop workflow around governed objects and actions
+
+Start with the business object and action the user needs, not with a dashboard layout. Confirm that the Ontology properties and links expose the right source data and that an action has explicit preconditions, effects, and an accountable owner. In Workshop, model the user's path through states: what evidence is visible, what can be edited, when approval is required, and how an exception is returned for correction.
+
+If AIP Logic supplies a model-generated proposal, keep its inputs and outputs typed and validate the proposal before it reaches an action. A human approval or policy check must sit before consequential writes. Test the same workflow with roles that should be allowed and denied. Verify resource support and approval behavior in the customer's Foundry environment before relying on branching or deployment semantics.
+
+**Build sequence:** source and lineage → Ontology meaning → Workshop states and views → validated action → authorization and audit test → user walkthrough. This sequence exposes a common hidden failure: the screen can look correct while the action runs under the wrong identity or changes a record without a recoverable audit trail.
 
 ## Build vs. buy decisions
 

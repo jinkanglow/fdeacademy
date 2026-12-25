@@ -1,0 +1,54 @@
+---
+title: "Conway’s law, team design and operational ownership"
+description: "Align architecture and organizational decision boundaries to enable independent safe delivery."
+section: delivery
+order: 36
+difficulty: intermediate
+estimatedMinutes: 18
+related: [team-topologies, agile-team-design, architecture-pattern-selection]
+status: reviewed
+---
+
+## Communication structures shape systems
+
+Conway's law connects organizational communication patterns and designed systems. If every change crosses database, API, UI and operations teams with separate queues, the system may mirror those boundaries and require synchronized releases. A service-oriented team owns a customer outcome and enough capabilities to modify, test and run it. This does not imply every team must create its own infrastructure or that every system should be decomposed into microservices.
+
+Functional teams optimize specialist utilization and standardization; product/market-oriented teams optimize end-to-end outcomes and responsiveness. Matrix organizations combine both, but unclear priorities produce contention. Shared platform services can reduce cognitive load and repeated provisioning if treated as a product with clear interfaces, support and adoption evidence.
+
+## Integrate operations daily
+
+Use a suitable combination of embedded operations engineers, liaison arrangements, self-service shared platforms, joint planning, shared boards and incident reviews. The service team should understand production failure modes, operational load and ownership. An operations specialist helps design safe defaults, capacity, monitoring and recoverability before release. Security and quality are shared responsibilities with independent assurance where required.
+
+## Applied design
+
+A customer AI service has ingestion, retrieval, inference and UI changes. Today each change requires four teams and one manual production operator. Define an end-to-end owning team for the customer workflow, supported by platform-provided identity, environments and telemetry. Keep model access and data policy as explicit interfaces. If retrieval can evolve independently only after a contract is stabilized, implement compatible schema and contract tests first. Use a small modular deployable unit when independent scaling/release benefits do not justify distributed complexity.
+
+Fund persistent service stewardship where feasible rather than disbanding all engineering capacity after project acceptance. Specify SLOs, roadmap, support and escalation capabilities alongside feature investment. Generalizing specialists and pairing reduce single-person dependency while preserving specialist review.
+
+## Decision exercise
+
+Draw the dependency graph of one release. Mark every handoff that requires another team's synchronous decision. Choose one of boundary redesign, self-service capability or explicit service agreement. Compare time to decision, integrated release frequency, defects and operational burden before and after. A new team label is insufficient evidence of improved autonomy.
+
+## Case analysis and visual interpretation
+
+- **Chapter 7 · 01** — Etsy's organization/architecture case and the functional/market diagram show different optimization goals. Map one customer change across specialist queues; if a service team can own a stable interface, embed required skills and retain shared platform expertise. Evaluate local cost versus end-to-end cycle/reliability. Conway's law describes a relationship, not a requirement to make every system microservices.
+
+- **Chapter 7 · 02** — Use a skills matrix indicating deep expertise, adjacent capability and backup coverage; the I/T/E archetypes emphasize specialization, breadth and execution/learning. Pair on bottleneck tasks while preserving professional review; small teams with persistent product funding need real ownership and capacity. Measure handoff latency and independently completed tasks.
+
+- **Chapter 7 · 03** — Target's API enablement case shows legacy data access as a delivery constraint. Provide versioned inventory/price interfaces with defined ownership, freshness, authorization and contract fixtures; consumer teams avoid repeating legacy adapters. Verify reduced integration lead time, consistency and support burden. Sales growth has multiple causes; do not attribute all changes to the API.
+
+- **Figure 7.1** — Compare centralized specialist queues with product ownership and platform services. Include both duplicated effort and coordination costs.
+
+- **Table 7.1** — Compare specialist depth, cross-domain breadth, exploration and execution; use a skills coverage matrix and test backup capability rather than hiring toward a letter-shaped ideal.
+
+- **Chapter 8 · 01** — Big Fish Games used operations expertise near service teams. Compare embedded specialist, liaison and productized shared service according to demand and expertise scarcity. A self-service environment with standard observability reduces routine tickets; specialist remains available for significant risk. Measure response time, operational errors and team ability to operate.
+
+- **Chapter 8 · 02** — Include operational incidents, maintenance and constraints in planning and shared board. Daily review identifies blockers; retrospective examines systemic issues and commits one verified improvement. A shared board without decision authority only makes queues visible. Reserve incident capacity and avoid hiding support work.
+
+- **Chapter 8 · 03** — Nationwide's cross-functional collaboration case illustrates resolving handoffs by assembling people around a shared problem. Pilot one urgent customer journey with business, engineering, ops and security present; compare waiting and exception resolution while preserving agreed controls. A temporary swarm should become durable collaboration only if outcomes justify it.
+
+- **Figure 8.1** — Long-lived multi-skilled teams align to recurring outcomes; evaluate ownership and dependencies before restructuring around customer journeys.
+
+## Source
+
+Gene Kim, Jez Humble, Patrick Debois, John Willis, and Nicole Forsgren, *The DevOps Handbook*, 2nd ed., IT Revolution Press, 2021, Chapters 7–8.

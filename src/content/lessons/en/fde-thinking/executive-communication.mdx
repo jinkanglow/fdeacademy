@@ -1,6 +1,6 @@
 ---
 title: Executive Communication
-description: How FDEs communicate with executives — translating technical work into business outcomes, managing expectations, and building trust.
+description: How FDEs communicate with executives, translating technical work into business outcomes, managing expectations, and building trust.
 section: fde-thinking
 order: 1
 difficulty: intermediate
@@ -9,17 +9,93 @@ related: [team-collaboration, knowledge-management, technical-storytelling]
 status: reviewed
 ---
 
-An FDE operates at the boundary between technical implementation and business leadership. The ability to communicate effectively with executives — translating technical complexity into business-relevant language — is what distinguishes an FDE from a software engineer who happens to be on-site.
+An executive update should identify the decision that leadership can make and its consequences for cost, timing or risk. Put the ask beside the evidence and the decision deadline so that unresolved work has an accountable owner.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="ec-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <radialGradient id="ec-lamp"><stop offset="0%" stop-color="#ffa040" stop-opacity="0.8"/><stop offset="40%" stop-color="#ff6b4a" stop-opacity="0.3"/><stop offset="100%" stop-color="#ff6b4a" stop-opacity="0"/></radialGradient>
+  </defs>
+  {/* BASE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="180" ry="25" fill="#080c12" opacity="0.4"/>
+    <path d="M-120,0 L0,-40 L120,0 L0,40 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-120,0 L-120,8 L0,48 L0,40 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M120,0 L120,8 L0,48 L0,40 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
+  {/* LIGHTHOUSE TOWER */}
+  <g transform="translate(360,220)">
+    {/* Tower body — tapered */}
+    <path d="M-30,160 L-22,-40 L22,-40 L30,160 Z" fill="url(#ec-stone)" stroke="#1e2430" stroke-width="0.8"/>
+    {/* Red stripe bands */}
+    <rect x="-28" y="40" width="56" height="20" rx="1" fill="#8a2020" stroke="#5a1010" stroke-width="0.3" opacity="0.6"/>
+    <rect x="-26" y="100" width="52" height="20" rx="1" fill="#8a2020" stroke="#5a1010" stroke-width="0.3" opacity="0.6"/>
+    {/* Windows */}
+    <rect x="-4" y="60" width="8" height="12" rx="1" fill="#1a2030" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-4" y="10" width="8" height="12" rx="1" fill="#1a2030" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Gallery (balcony around lamp) */}
+    <path d="M-40,-45 L0,-60 L40,-45 L0,-30 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-38" y="-52" width="2" height="8" fill="#5a6b80" stroke="#2a3040" stroke-width="0.2"/>
+    <rect x="-28" y="-56" width="2" height="8" fill="#5a6b80" stroke="#2a3040" stroke-width="0.2"/>
+    <rect x="-18" y="-58" width="2" height="8" fill="#5a6b80" stroke="#2a3040" stroke-width="0.2"/>
+    <rect x="-8" y="-60" width="2" height="8" fill="#5a6b80" stroke="#2a3040" stroke-width="0.2"/>
+    <rect x="2" y="-60" width="2" height="8" fill="#5a6b80" stroke="#2a3040" stroke-width="0.2"/>
+    <rect x="12" y="-58" width="2" height="8" fill="#5a6b80" stroke="#2a3040" stroke-width="0.2"/>
+    <rect x="22" y="-56" width="2" height="8" fill="#5a6b80" stroke="#2a3040" stroke-width="0.2"/>
+    <rect x="32" y="-52" width="2" height="8" fill="#5a6b80" stroke="#2a3040" stroke-width="0.2"/>
+    {/* Lamp room — glass enclosure */}
+    <rect x="-18" y="-85" width="36" height="40" rx="3" fill="#1a2030" stroke="#4a9eff" stroke-width="0.4" opacity="0.5"/>
+    {/* The LAMP (lit accent) */}
+    <circle cx="0" cy="-65" r="12" fill="url(#ec-lamp)"/>
+    <circle cx="0" cy="-65" r="6" fill="#ffa040" opacity="0.9"/>
+    <circle cx="0" cy="-65" r="3" fill="#ffe0a0"/>
+    {/* Light beams radiating out */}
+    <line x1="18" y1="-65" x2="180" y2="-80" stroke="#ffa040" stroke-width="0.8" opacity="0.2"/>
+    <line x1="18" y1="-60" x2="180" y2="-50" stroke="#ffa040" stroke-width="0.6" opacity="0.15"/>
+    <line x1="18" y1="-70" x2="180" y2="-110" stroke="#ffa040" stroke-width="0.6" opacity="0.15"/>
+    <line x1="-18" y1="-65" x2="-180" y2="-80" stroke="#ffa040" stroke-width="0.8" opacity="0.2"/>
+    <line x1="-18" y1="-60" x2="-180" y2="-50" stroke="#ffa040" stroke-width="0.6" opacity="0.15"/>
+    {/* Dome cap */}
+    <path d="M-16,-85 C-16,-100 16,-100 16,-85" fill="#5a6b80" stroke="#2a3040" stroke-width="0.5"/>
+    <circle cx="0" cy="-100" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+  </g>
+  {/* SEMAPHORE FLAGS — on the gallery */}
+  <g transform="translate(420,170)">
+    <line x1="0" y1="0" x2="30" y2="-20" stroke="#5a6b80" stroke-width="1.5"/>
+    <path d="M20,-15 L30,-20 L28,-10" fill="#ff4444" stroke="#cc2222" stroke-width="0.3"/>
+  </g>
+  <g transform="translate(300,170)">
+    <line x1="0" y1="0" x2="-25" y2="-25" stroke="#5a6b80" stroke-width="1.5"/>
+    <path d="M-18,-20 L-25,-25 L-23,-15" fill="#c8a84a" stroke="#a08030" stroke-width="0.3"/>
+  </g>
+  {/* SIGNAL RANGES — concentric arcs showing reach */}
+  <g transform="translate(360,155)" opacity="0.3">
+    <path d="M-120,0 A120,60 0 0,1 120,0" fill="none" stroke="#ffa040" stroke-width="0.5" stroke-dasharray="3,3"/>
+    <path d="M-200,10 A200,80 0 0,1 200,10" fill="none" stroke="#ffa040" stroke-width="0.4" stroke-dasharray="3,4"/>
+    <path d="M-280,20 A280,100 0 0,1 280,20" fill="none" stroke="#ffa040" stroke-width="0.3" stroke-dasharray="3,5"/>
+    <text x="140" y="8" font-family="monospace" font-size="5" fill="#ffa040">near</text>
+    <text x="210" y="18" font-family="monospace" font-size="5" fill="#ffa040">mid</text>
+    <text x="290" y="28" font-family="monospace" font-size="5" fill="#ffa040">far</text>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 10</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THE SIGNAL TOWER</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">The lamp reaches far audiences, semaphore flags signal nearby — adapt the medium to the range</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ffa040">3 ranges · light + flags · clear signal</text>
+</svg>
+<figcaption>Executive communication as a signal tower: the central lamp broadcasts to distant audiences (board, executives), semaphore flags signal nearby stakeholders with specific messages, and concentric range arcs show how the message format adapts to audience distance. Clarity at every range.</figcaption>
+</figure>
 
 ## The executive communication challenge
 
 Executives operate in a different information space. They care about:
 
-- **Outcomes** — What business result will this produce?
-- **Timeline** — When will we see results?
-- **Risk** — What could go wrong and what is the contingency?
-- **Cost** — What resources are required?
-- **Decisions** — What do I need to decide, and what information do I need to decide it?
+- **Outcomes**. What business result will this produce?
+- **Timeline**. When will we see results?
+- **Risk**. What could go wrong and what is the contingency?
+- **Cost**. What resources are required?
+- **Decisions**. What do I need to decide, and what information do I need to decide it?
 
 They do not care about implementation details unless those details affect one of the above.
 
@@ -35,13 +111,17 @@ They do not care about implementation details unless those details affect one of
 
 ## Communication formats
 
-**Status updates** — One page, structured: accomplishments, next steps, risks and needs. Use a consistent format so executives can scan quickly.
+**Status updates**. One page, structured: accomplishments, next steps, risks and needs. Use a consistent format so executives can scan quickly.
 
-**Decision requests** — State the decision needed, provide 2-3 options with trade-offs, give a recommendation, and explain why. Make it easy to say yes.
+**Decision requests**. State the decision needed, provide 2-3 options with trade-offs, give a recommendation, and explain why. Make it easy to say yes.
 
-**Demos** — Show working software solving a real problem with real data. Keep it under 15 minutes. Focus on the user experience and business outcome, not the technology.
+**Demos**. Show working software solving a real problem with real data. Keep it under 15 minutes. Focus on the user experience and business outcome, not the technology.
 
-**Escalations** — Be specific: what is the problem, what is the impact, what have you tried, what do you need. Never escalate without a proposed solution.
+**Escalations**. Be specific: what is the problem, what is the impact, what have you tried, what do you need. Never escalate without a proposed solution.
+
+## Cross-cultural communication as verification
+
+Do not infer agreement, authority, or understanding from communication style alone. Ask how the group prefers to make decisions, who can approve a change, and whether concerns are easier to raise in a meeting or in writing. After a consequential discussion, send a neutral recap of the decision, open questions, owner, and date; invite corrections. Treat silence as missing evidence, not assent. Avoid assigning a preference to someone based on nationality or ethnicity; verify with the people involved.
 
 ## Building trust
 

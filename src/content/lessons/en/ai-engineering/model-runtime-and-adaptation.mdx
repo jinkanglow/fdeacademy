@@ -1,0 +1,42 @@
+---
+title: Model Runtime, Adaptation and Operational Trade-offs
+description: Calculate memory and deployment constraints and diagnose model adaptation decisions.
+section: ai-engineering
+order: 18
+difficulty: advanced
+estimatedMinutes: 25
+related: [model-selection-and-inference, model-deployment, evaluation-security-and-adaptation]
+status: reviewed
+---
+
+## Serving runtime and accelerator constraints
+
+GPU kernels perform tiled matrix computations using parallel threads and memory hierarchy. Kernel fusion can reduce data movement and launch overhead. Training and prefill often perform large matrix multiplies; token-by-token decode for small batches can be memory-bandwidth limited. The hardware's advertised peak arithmetic rate alone does not predict inference throughput. Measure workload shapes and supported precision.
+
+TPUs, NPUs and specialized language-model accelerators differ in execution architecture, compiler stack, memory and operators. NPU is a broad term for neural processing accelerators; LPU is used for particular vendor-specific architectures. Evaluate supported models, compiler constraints, concurrency, power and end-to-end cost. Avoid deriving speed from product labels.
+
+Ollama provides a local model execution interface and model management, while a runtime such as llama.cpp handles compatible inference workloads. TensorRT-LLM provides an optimized NVIDIA-focused inference stack. vLLM and other engines offer different scheduling, caching and kernel support. Check exact architecture, quantization and hardware compatibility before choosing. A portable model artifact does not guarantee that every runtime supports all operators or context features.
+
+## Memory and disaggregation
+
+With a 70B model in BF16, weights alone occupy approximately 140 GB decimal. Two 80 GB accelerators have 160 GB nominal capacity before system reservations; only approximately 20 GB remains for cache, activations and workspace. Tensor parallelism can distribute weights but adds collective communication. For a 32-layer example with 8 KV heads, head dimension 128, 2-byte cache, one 8k-token sequence consumes about 1 GiB; do not reuse these dimensions for an unrelated model without checking configuration.
+
+Prefill-decode disaggregation assigns prompt processing and sequential generation to different worker pools. KV state must be transferred or shared with the decode worker. If cache transfer is 1 GiB and effective link throughput is 10 GiB/s, the transfer alone is approximately 100 ms before scheduling and protocol overhead. Disaggregation helps when reduced contention and improved utilization exceed this overhead. Test short and long prompts, arrival bursts, worker loss and cache transfer failure.
+
+For on-device deployment, the constraint may be RAM, battery, thermal throttling or startup time. Cloud deployment provides elastic compute and model updates but brings network dependence and data transfer boundaries. Hybrid execution can route eligible cases locally and use remote models when permitted. Benchmark offline behavior and model update reliability. Choose based on the customer's actual constraints.
+
+## Adaptation and data
+
+QLoRA freezes a quantized base, commonly with 4-bit weight representation, while training low-rank adapters at a higher computation precision. Quantization metadata, optimizer state, gradients, activations and temporary dequantization still consume memory. Prefix tuning learns continuous conditioning representations rather than full weight updates; it can alter effective sequence processing and is runtime-dependent. Compare adapter methods on deployment compatibility, training resources and quality.
+
+Synthetic training data can target rare scenarios by varying entities, outcomes and input structure. Keep independently authored evaluation cases to avoid measuring teacher mimicry. Track generation provenance, deduplicate near matches and review labels. Poisoned samples or documents can insert triggers, skew labels or embed malicious instructions. Restrict source authority, inspect anomalies, version datasets and retain rollback artifacts. Watermarks can aid provenance under a specific generation/detection scheme, with false positive and false negative rates; paraphrase and edits can reduce signal. Do not rely on a watermark as authorization.
+
+MLOps manages data, models and release lifecycle. LLMOps adds prompt/context versions, tool policies, retrieval indexes, traces and evaluation of open-ended outcomes. Treat all of these as versioned dependencies. Data drift is a changed input distribution; concept drift is changed conditional outcome behavior. Test with delayed outcome labels and distinguish real change from a measurement pipeline modification.
+
+## Customer sizing decision
+
+Build a spreadsheet with weight memory, KV memory, runtime overhead, peak concurrency, model load time, provisioned capacity, requests per second and finished-task cost. Reject any candidate that cannot meet the minimum quality or security conditions. Compare viable options at p95 and realistic load. Define a shadow test, fallback and rollback before rollout. The goal is verified goodput under the customer's constraints.
+
+## References
+
+- [NVIDIA Technical Blog – Inference optimization](https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/)

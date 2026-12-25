@@ -1,0 +1,44 @@
+---
+title: "What are Epoch, Batch, Batch Size, and Iteration in Machine Learning?"
+description: "A batch contributes gradients; an epoch covers the dataset once; an optimizer step may aggregate several batches."
+section: ai-roadmap
+order: 107
+difficulty: beginner
+estimatedMinutes: 12
+related: [ml-decision-foundations, training-and-context-mechanics, roadmap-bias-variance-tradeoff, roadmap-confusion-matrix]
+status: reviewed
+---
+
+## Underlying mechanism
+
+A batch contributes gradients; an epoch covers the dataset once; an optimizer step may aggregate several batches. In distributed training global batch size includes devices and accumulation. Sample exposure, not epoch count alone, determines training budget.
+
+## Customer decision and evidence
+
+With 1000 examples and batch 64 there are 16 batches if the tail is kept. Accumulation of four gives four updates per epoch. Compare validation loss by processed examples when changing the batch size; adjust learning rate empirically.
+
+## Decision checkpoint
+
+Capacity check — Estimate peak activation memory from microbatch and sequence length. Gradient accumulation changes global batch and steps but does not reduce memory from a single oversized example. Profile before scaling workers.
+
+## Common questions and worked examples
+
+For N=1025 and B=128, keeping the last partial batch produces ceil(N/B)=9 forward/backward iterations, while drop_last gives 8 and excludes an example that epoch. Gradient accumulation of three microbatches gives three optimizer updates when all partial batches are flushed; distributed sampler padding may duplicate records. Shuffling mixes batches for exchangeable data but should remain constrained for sequential or grouped examples.
+
+Larger batches often reduce gradient noise and can support higher learning rates, yet scaling rules are empirical. Pretraining may sample large corpora with repeated subsets, so a single global epoch can be ill-defined. Log examples and tokens processed, optimizer steps, effective batch size and validation behavior instead of comparing epoch count alone.
+
+### Reproducible calculation and test
+
+Count microbatches and optimizer steps independently, retaining the partial final batch.
+
+```python
+from math import ceil
+samples, microbatch, accumulation = 1025, 128, 3
+batches = ceil(samples / microbatch)
+updates = ceil(batches / accumulation)
+assert (batches, updates) == (9, 3)
+```
+
+## Applied example verification
+
+- Instrument one training update as forward → loss → backward → optimizer step. For 1,050 examples at batch 100, eleven microbatches include a tail of 50, ten if dropped. With accumulation of two and final flush, six optimizer steps, not eleven. Log sample exposure and effective batch; compare learning curves per processed examples, including distributed padding.

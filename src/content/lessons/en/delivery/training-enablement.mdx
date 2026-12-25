@@ -9,7 +9,101 @@ related: [change-management, continuous-optimization]
 status: reviewed
 ---
 
-The most technically elegant solution fails if the people who need to use it cannot. Training and enablement are not afterthoughts bolted onto the end of delivery — they are design constraints that shape what you build and how you build it.
+Training succeeds when users can complete real work and recover from common errors without the FDE present. Use role-specific tasks and operating evidence to identify where the product or training still requires intervention.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="te-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a4a38"/><stop offset="100%" stop-color="#3a2a1a"/></linearGradient>
+    <linearGradient id="te-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+  </defs>
+  {/* BASE */}
+  <g transform="translate(360,400)">
+    <ellipse cx="0" cy="10" rx="280" ry="30" fill="#080c12" opacity="0.4"/>
+    <path d="M-260,0 L0,-65 L260,0 L0,65 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-260,0 L-260,10 L0,75 L0,65 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M260,0 L260,10 L0,75 L0,65 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
+  {/* PRINTING PRESS — main frame */}
+  <g transform="translate(300,230)">
+    {/* Left upright */}
+    <rect x="-80" y="-120" width="14" height="220" rx="2" fill="url(#te-iron)" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Right upright */}
+    <rect x="66" y="-120" width="14" height="220" rx="2" fill="url(#te-iron)" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Top crossbar */}
+    <rect x="-80" y="-120" width="160" height="14" rx="2" fill="#6a7d94" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Platen (press plate) */}
+    <rect x="-60" y="-40" width="120" height="10" rx="1" fill="#5a6b80" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Type bed */}
+    <rect x="-60" y="-20" width="120" height="12" rx="1" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Type blocks (tiny rectangles of text) */}
+    <rect x="-50" y="-18" width="4" height="8" rx="0.5" fill="#4a9eff" opacity="0.6"/>
+    <rect x="-42" y="-18" width="6" height="8" rx="0.5" fill="#4a9eff" opacity="0.5"/>
+    <rect x="-32" y="-18" width="3" height="8" rx="0.5" fill="#4a9eff" opacity="0.6"/>
+    <rect x="-26" y="-18" width="8" height="8" rx="0.5" fill="#4a9eff" opacity="0.5"/>
+    <rect x="-14" y="-18" width="5" height="8" rx="0.5" fill="#4a9eff" opacity="0.6"/>
+    <rect x="-5" y="-18" width="7" height="8" rx="0.5" fill="#4a9eff" opacity="0.5"/>
+    <rect x="6" y="-18" width="4" height="8" rx="0.5" fill="#4a9eff" opacity="0.6"/>
+    <rect x="14" y="-18" width="9" height="8" rx="0.5" fill="#4a9eff" opacity="0.5"/>
+    <rect x="27" y="-18" width="5" height="8" rx="0.5" fill="#4a9eff" opacity="0.6"/>
+    <rect x="36" y="-18" width="6" height="8" rx="0.5" fill="#4a9eff" opacity="0.5"/>
+    {/* Press screw */}
+    <rect x="-5" y="-120" width="10" height="80" rx="2" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    {/* Handle bar */}
+    <rect x="-40" y="-125" width="80" height="8" rx="4" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+    <circle cx="-40" cy="-121" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="40" cy="-121" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    {/* Paper feed — blank sheet entering */}
+    <path d="M-60,10 L60,10 L60,60 L-60,60 Z" fill="#e8dcc8" stroke="#b0a888" stroke-width="0.3" opacity="0.7"/>
+    {/* Printed output — sheet coming out with text */}
+    <path d="M-60,70 L60,70 L60,100 L-60,100 Z" fill="#e8dcc8" stroke="#b0a888" stroke-width="0.3" opacity="0.8"/>
+    <line x1="-45" y1="78" x2="45" y2="78" stroke="#2a3040" stroke-width="0.5" opacity="0.4"/>
+    <line x1="-45" y1="84" x2="30" y2="84" stroke="#2a3040" stroke-width="0.5" opacity="0.3"/>
+    <line x1="-45" y1="90" x2="40" y2="90" stroke="#2a3040" stroke-width="0.5" opacity="0.3"/>
+  </g>
+  {/* INK ROLLER — cylindrical, to the side */}
+  <g transform="translate(480,260)">
+    <ellipse cx="0" cy="-20" rx="15" ry="8" fill="#1a1a2e" stroke="#2a3040" stroke-width="0.4"/>
+    <rect x="-15" y="-20" width="30" height="40" rx="2" fill="#1a1a2e" stroke="#2a3040" stroke-width="0.4"/>
+    <ellipse cx="0" cy="20" rx="15" ry="8" fill="#2a2a40" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Handle */}
+    <rect x="-3" y="-35" width="6" height="15" rx="2" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="38" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">INK</text>
+  </g>
+  {/* TYPE CASE — compartmented tray */}
+  <g transform="translate(530,320)">
+    <path d="M-40,0 L0,-20 L40,0 L0,20 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
+    <path d="M-40,0 L-40,8 L0,28 L0,20 Z" fill="#2a1a0a" stroke="#1a0a00" stroke-width="0.4"/>
+    <path d="M40,0 L40,8 L0,28 L0,20 Z" fill="#1a0a00" stroke="#1a0a00" stroke-width="0.4"/>
+    {/* Compartment dividers */}
+    <line x1="-20" y1="-10" x2="20" y2="10" stroke="#4a3a2a" stroke-width="0.3"/>
+    <line x1="0" y1="-20" x2="0" y2="20" stroke="#4a3a2a" stroke-width="0.3"/>
+    <line x1="20" y1="-10" x2="-20" y2="10" stroke="#4a3a2a" stroke-width="0.3"/>
+    <text x="0" y="36" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a4a38">TYPE CASE</text>
+  </g>
+  {/* DRYING RACK — printed pages hanging */}
+  <g transform="translate(150,200)">
+    {/* Rack frame */}
+    <rect x="-5" y="-80" width="10" height="130" rx="1" fill="#5a6b80" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Horizontal bars */}
+    <line x1="-30" y1="-60" x2="30" y2="-60" stroke="#5a6b80" stroke-width="1.5"/>
+    <line x1="-30" y1="-30" x2="30" y2="-30" stroke="#5a6b80" stroke-width="1.5"/>
+    <line x1="-30" y1="0" x2="30" y2="0" stroke="#5a6b80" stroke-width="1.5"/>
+    {/* Hanging pages */}
+    <path d="M-20,-60 L-20,-40 Q-18,-38 -16,-40 L-16,-60" fill="#e8dcc8" stroke="#b0a888" stroke-width="0.3" opacity="0.7"/>
+    <path d="M0,-60 L0,-42 Q2,-40 4,-42 L4,-60" fill="#e8dcc8" stroke="#b0a888" stroke-width="0.3" opacity="0.6"/>
+    <path d="M-15,-30 L-15,-12 Q-13,-10 -11,-12 L-11,-30" fill="#e8dcc8" stroke="#b0a888" stroke-width="0.3" opacity="0.7"/>
+    <path d="M10,-30 L10,-14 Q12,-12 14,-14 L14,-30" fill="#e8dcc8" stroke="#b0a888" stroke-width="0.3" opacity="0.6"/>
+    <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">DRYING</text>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 7</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THE KNOWLEDGE PRESS</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Type is composed → inked → pressed → pages dry on the rack → knowledge distributed</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">compose · press · distribute · enable</text>
+</svg>
+<figcaption>Training as a printing press workshop: knowledge is composed from individual type blocks, inked, and pressed onto pages. Printed materials hang on the drying rack before distribution. The type case holds reusable patterns; each print run adapts to the audience.</figcaption>
+</figure>
 
 ## Why enablement fails
 
@@ -23,7 +117,7 @@ Before designing training, understand who needs to learn what:
 
 **Power users** will operate the system daily. They need deep competence in core workflows, troubleshooting common issues, and understanding edge cases. Training for power users is hands-on, scenario-based, and iterative.
 
-**Occasional users** interact with the system periodically — perhaps running a monthly report or approving a workflow. They need clear, task-specific guidance they can follow without memorizing the system. Quick-reference cards and in-app guidance work better than training sessions for this group.
+**Occasional users** interact with the system periodically, perhaps running a monthly report or approving a workflow. They need clear, task-specific guidance they can follow without memorizing the system. Quick-reference cards and in-app guidance work better than training sessions for this group.
 
 **Administrators** manage configuration, user access, and system health. They need technical training on system architecture, common failure modes, and escalation procedures. Admin training often requires a different format than end-user training.
 
@@ -33,7 +127,7 @@ Before designing training, understand who needs to learn what:
 
 **Hands-on practice beats passive instruction.** Adults learn by doing. Structure training around realistic scenarios drawn from actual work, not synthetic exercises. If the system processes purchase orders, train with real (or realistic anonymized) purchase order data.
 
-**Graduated complexity** starts with the core workflow and adds complexity progressively. The first session covers the happy path — the most common task from start to finish. Subsequent sessions introduce exceptions, edge cases, and advanced features. Users build confidence on the basics before encountering complexity.
+**Graduated complexity** starts with the core workflow and adds complexity progressively. The first session covers the happy path, the most common task from start to finish. Subsequent sessions introduce exceptions, edge cases, and advanced features. Users build confidence on the basics before encountering complexity.
 
 **Spaced repetition** is more effective than intensive one-time sessions. Three one-hour sessions over two weeks produce better retention than a single three-hour workshop. Build practice exercises that users complete between sessions.
 
@@ -43,24 +137,24 @@ Before designing training, understand who needs to learn what:
 
 Training without measurement is guesswork. Track:
 
-- **Completion rates** — Did people attend? Low attendance signals scheduling, relevance, or management support problems.
-- **Competency assessments** — Can users complete core tasks independently after training? Practical assessments beat written tests.
-- **Support ticket volume** — Do trained users generate fewer support requests? A spike in tickets after go-live indicates training gaps.
-- **Task completion time** — Are users getting faster with the system over time? Plateaus may indicate a need for advanced training.
-- **User satisfaction** — Do users feel confident with the system? Low confidence predicts workarounds and shadow processes.
+- **Completion rates**. Did people attend? Low attendance signals scheduling, relevance, or management support problems.
+- **Competency assessments**. Can users complete core tasks independently after training? Practical assessments beat written tests.
+- **Support ticket volume**. Do trained users generate fewer support requests? A spike in tickets after go-live indicates training gaps.
+- **Task completion time**. Are users getting faster with the system over time? Plateaus may indicate a need for advanced training.
+- **User satisfaction**. Do users feel confident with the system? Low confidence predicts workarounds and shadow processes.
 
 ## Gradual rollout
 
 Rolling out to the entire organization at once maximizes risk. A phased approach lets you iterate on training based on early feedback:
 
-1. **Pilot group** — Train a small team, observe their usage, identify confusion points, and revise training materials.
-2. **Expanded rollout** — Train the next wave using improved materials. Pilot users can serve as peer mentors.
-3. **Full deployment** — Train remaining users with proven materials and an internal support network already in place.
+1. **Pilot group**. Train a small team, observe their usage, identify confusion points, and revise training materials.
+2. **Expanded rollout**. Train the next wave using improved materials. Pilot users can serve as peer mentors.
+3. **Full deployment**. Train remaining users with proven materials and an internal support network already in place.
 
 Each phase generates feedback that improves the next. The pilot group's struggles become the FAQ for the expanded rollout.
 
 ## Documentation that works
 
-The best documentation is embedded in the workflow — tooltips, in-app help, and contextual guidance that appears when and where users need it. External documentation serves as reference, not primary instruction.
+The best documentation is embedded in the workflow, tooltips, in-app help, and contextual guidance that appears when and where users need it. External documentation serves as reference, not primary instruction.
 
-Write documentation for the task, not the tool. "How to submit a purchase order for approval" is more useful than "Purchase Order module reference." Include the why alongside the how — users who understand the purpose make better decisions when they encounter situations the documentation does not cover.
+Write documentation for the task, not the tool. "How to submit a purchase order for approval" is more useful than "Purchase Order module reference." Include the why alongside the how, users who understand the purpose make better decisions when they encounter situations the documentation does not cover.

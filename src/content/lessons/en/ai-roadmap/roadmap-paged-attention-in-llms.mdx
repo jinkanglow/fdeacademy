@@ -1,0 +1,46 @@
+---
+title: "What is Paged Attention in LLMs and How Does It Work?"
+description: "PagedAttention organizes KV cache in fixed-size blocks and maps logical token positions to physical blocks."
+section: ai-roadmap
+order: 1006
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-kv-cache-in-llms, roadmap-continuous-batching-in-llms]
+status: reviewed
+---
+
+## Underlying mechanism
+
+PagedAttention organizes KV cache in fixed-size blocks and maps logical token positions to physical blocks. It reduces waste from allocating maximum contiguous sequences and permits flexible sharing where safe. Last-block slack and bookkeeping remain.
+
+## Customer decision and evidence
+
+For block size 16 and a 17-token sequence, two blocks reserve 32 slots; 15 unused. Compare against reservation of maximum context, memory high-water mark and goodput. Page size, prefix reuse and allocator behavior depend on runtime.
+
+## Decision checkpoint
+
+Stress test — Alternate very short and near-limit sequences, measure block utilization and eviction. Ensure cancelled requests release blocks and prefix sharing does not expose another tenant's state.
+
+## Common questions and worked examples
+
+Paging changes physical allocation/fragmentation, not theoretical bytes per KV token. Dynamic output length unknown, contiguous maximum reservation wastes unused capacity and reallocation costly; block allocation grows as needed. Last block slack, metadata and shared prefix copy-on-write still consume memory.
+
+PagedAttention is an algorithm/approach associated with vLLM, not the engine itself. Continuous batching schedules concurrent sequences while paging manages their caches. Example block size 16, requests of 15/17/32 tokens allocate 16+32+32=80 slots for 64 used, 16 slack.
+
+Compare static max reservation, block size and churn under mixed workloads; cancel requests and verify blocks reclaimed.
+
+### Reproducible calculation and test
+
+A fixed-block layout reduces maximum reservations but leaves final-block slack.
+
+```python
+from math import ceil
+lengths, block = [15,17,32], 16
+allocated = sum(ceil(n/block)*block for n in lengths)
+used = sum(lengths)
+assert (allocated,used,allocated-used) == (80,64,16)
+```
+
+## Applied example verification
+
+- For block size 16 and sequences of 17,33,48 tokens, allocate 2+3+3=8 blocks or 128 slots for 98 tokens, waste 30. Fixed maximum 64 each reserves 192. Logical block tables allow noncontiguous physical allocation; shared prefixes need matching identity and reference counting with copy-on-write. Test eviction and cancellation.

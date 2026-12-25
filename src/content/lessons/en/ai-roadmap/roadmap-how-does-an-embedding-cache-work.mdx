@@ -1,0 +1,32 @@
+---
+title: "How does an Embedding Cache work?"
+description: "An embedding cache stores outputs for exact normalized inputs and model/preprocessing versions."
+section: ai-roadmap
+order: 520
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-do-image-embeddings-work, roadmap-how-does-semantic-caching-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+An embedding cache stores outputs for exact normalized inputs and model/preprocessing versions. It saves repeated encoding without changing retrieval semantics if the cache key is correct. Eviction, storage and isolation affect reliability.
+
+## Customer decision and evidence
+
+For 1000 requests with 40% exact repeats, encoding calls can fall near 600 excluding misses and warm-up. Include model, input type, language preprocessing and tenant scope where needed. Invalidate on model migration.
+
+## Decision checkpoint
+
+Invalidation test — Change encoder version and preprocessing independently. Old cached vector must not be used under the new key. Compare cached vs uncached retrieval and check tenant scoping and cache stampede handling.
+
+## Common questions and worked examples
+
+An exact embedding cache returns the same encoder output for identical normalized input and configuration; quality should match uncached path barring implementation/numerical differences. Semantic cache instead reuses answers for similar queries. Similar-but-different text shouldn't hit an exact cache unless explicit normalization maps it identically.
+
+Upgrade requires model/version namespace invalidation or re-embedding; old vectors cannot be reused across arbitrary spaces. Example exact normalized query repeats 400 times in 1000 requests, savings are roughly 400 encoder calls excluding warm-up and evictions; include datastore cost. Test same text/different prefix, preprocessing and encoder version, and ensure cache misses/collisions and tenant scopes are safe.
+
+## Applied example verification
+
+- For 10000 unchanged chunks and 100 changed chunks, content-keyed ingestion computes only 100 fresh embeddings if settings match. Key includes exact normalized content, model revision, pooling/instruction and tenant scope where needed. Version changes require recomputation; LRU/TTL bound resources. Test concurrent misses, stale vectors and deletion propagation.

@@ -1,0 +1,45 @@
+---
+title: "How does Constrained Decoding work?"
+description: "Constrained decoding restricts allowed next tokens based on a grammar or schema state."
+section: ai-roadmap
+order: 608
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-how-does-function-calling-work-in-llms, roadmap-ai-agent-loop]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Constrained decoding restricts allowed next tokens based on a grammar or schema state. It can guarantee surface structure if the runtime supports required constraints. Business rules, provenance and identity remain external.
+
+## Customer decision and evidence
+
+A valid JSON date may be February 30 or outside service hours. Validate semantic date, authorization and downstream constraints after decoding. Compare failure rates and latency with unconstrained generation plus retry.
+
+## Decision checkpoint
+
+Schema coverage — Confirm runtime supports required constraints such as enums, nested fields and list lengths. Verify allowed outputs are semantically validated, and errors or premature termination are not mistaken for valid JSON.
+
+## Common questions and worked examples
+
+Grammar-based decoding masks tokens inconsistent with current parse state, leaving legal candidates for normal scoring; no retraining needed. It guarantees supported structural constraints, not factual or business correctness. Additional grammar parsing may cost compute, while reduced retries can save end-to-end time.
+
+Hosted APIs may support JSON schema or constrained tools depending on model/version, with partial keyword support. Example enum approved/declined and amount number: grammar ensures enum/number shape, while policy checks eligibility, numeric range and identity. Test malformed schema, unsupported grammar and truncation; verify successful parse plus business validators.
+
+### Reproducible calculation and test
+
+Separate structural validity from a deliberately failing semantic rule.
+
+```python
+import json
+proposal = json.loads('{"amount": 500, "account": "A"}')
+assert isinstance(proposal["amount"], int)
+def permitted(proposal, allowed_account, limit):
+    return proposal["account"] == allowed_account and 0 < proposal["amount"] <= limit
+assert not permitted(proposal, "A", 100)
+```
+
+## Applied example verification
+
+- If label tokens A,B and invalid C have probabilities 0.3,0.2,0.5, mask C and renormalize to 0.6,0.4. A grammar defines allowed next byte/token transitions, including tokens spanning punctuation and text. Test nested JSON, escaped strings, required fields and premature EOS; semantic validity and authorization require external checks.

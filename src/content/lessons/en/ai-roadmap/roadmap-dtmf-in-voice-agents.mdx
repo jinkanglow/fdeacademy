@@ -1,0 +1,47 @@
+---
+title: "How does DTMF keypad input work in a voice agent?"
+description: "DTMF represents keypad symbols through pairs of tones or supported signaling/telephone-event transport."
+section: ai-roadmap
+order: 1339
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-sip-and-rtp, roadmap-answering-machine-detection]
+status: reviewed
+---
+
+## Underlying mechanism
+
+DTMF represents keypad symbols through pairs of tones or supported signaling/telephone-event transport. Voice systems can collect digits independently of ASR. Digit order, duration, terminator and timeout affect parser state.
+
+## Customer decision and evidence
+
+Offer keypad for unreliable spoken identifiers. Accumulate digits until expected format/terminator, validate and confirm where required. Do not expose sensitive payment or identity digits in unrestricted logs; test duplicate and missing events.
+
+## Decision checkpoint
+
+Parser test — Feed repeated RTP telephone events, missing digits and early terminators. Deduplicate events by protocol semantics, enforce max input length and hide sensitive values from traces.
+
+## Common questions and worked examples
+
+DTMF uses paired frequency grid; extended A/B/C/D keys historically present on 16-key signaling systems, ordinary phone keypads 12. Long hold represents one sustained tone/event with duration, repeated RTP event packets should deduplicate according to event semantics rather than multiple digits. Speech can mimic in-band tones (talk-off); compressed voice codecs may distort tones, out-of-band RTP telephone events can improve reliability when negotiated.
+
+Example repeated event packets for digit 5 with same timestamp/duration growth should count once. Test long hold, duplicates, missing and termination, secure collection with no sensitive unredacted audio/logs.
+
+### Reproducible calculation and test
+
+Simplified event deduplication keyed by timestamp and digit; production RTP handling also validates sequence, duration and session.
+
+```python
+events = [(100,"5",80),(100,"5",160),(101,"7",80)]
+seen, digits = set(), []
+for start,digit,duration in events:
+    key = (start,digit)
+    if key not in seen:
+        digits.append(digit)
+        seen.add(key)
+assert "".join(digits) == "57"
+```
+
+## Applied example verification
+
+- DTMF key 5 combines 770 and 1336 Hz. Prefer negotiated out-of-band telephone events when available; in-band Goertzel detector verifies row/column energy, duration and debounce. Collect allowed digits with terminator and timeouts; sensitive values go directly to authorized handler with no model/log exposure. Test duplicate events and outbound keypad interaction.

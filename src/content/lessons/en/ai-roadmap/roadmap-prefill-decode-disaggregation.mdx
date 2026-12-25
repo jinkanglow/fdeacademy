@@ -1,0 +1,43 @@
+---
+title: "What is Prefill-Decode Disaggregation in LLM Inference?"
+description: "Disaggregation separates prefill and decode worker pools to reduce contention and scale them independently."
+section: ai-roadmap
+order: 1009
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-speculative-decoding, roadmap-how-does-model-quantization-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Disaggregation separates prefill and decode worker pools to reduce contention and scale them independently. KV state must move or be accessible across workers, creating network, routing and failure complexity.
+
+## Customer decision and evidence
+
+Transferring 1 GiB cache over 10 GiB/s effective link takes roughly 100 ms excluding overhead. Compare isolated p95 gains against transfer delay and worker utilization. Test lost transfer, overload and fallback to co-located serving.
+
+## Decision checkpoint
+
+Failure simulation — Kill prefill worker after successful input processing, interrupt KV transfer and saturate decode pool. Define retry/recompute strategy and ensure original request identity and output stream consistency.
+
+## Common questions and worked examples
+
+More GPUs can boost capacity but colocated scheduling may still interfere; chunked prefill interleaves prompt work and is a lower-complexity alternative. Disaggregation transfers/shares large KV blocks, requiring sufficient bandwidth and latency. Worker pools may use different accelerator types or configurations if model/cache representation and transport compatible; operational complexity grows.
+
+Decode crash mid-stream may require reconstructing KV from prompt plus emitted prefix, rerouting or fail/retry with stable request ID. Example 2 GiB KV at 20 GiB/s takes .1s ideal, excluding overhead. Compare pooled vs chunked vs separated under same load, trace cache transfer and verify stream/recovery without duplicate tool effects.
+
+### Reproducible calculation and test
+
+Measure ideal KV transfer duration separately from scheduling and protocol overhead.
+
+```python
+cache_gib, bandwidth_gib_s = 2, 20
+ideal_ms = 1000 * cache_gib/bandwidth_gib_s
+assert ideal_ms == 100
+# Actual measurements include routing, queueing and serialization.
+```
+
+## Applied example verification
+
+- Separate prefill and decode workers when long prompts disrupt interactive decoding. For 4000 tokens at 128 KiB KV/token, transfer about 500 MiB; 10 GiB/s effective link takes at least ~49 ms plus overhead. Benchmark co-located versus disaggregated TTFT/TPOT, cache transfer, queue and resource imbalance; test transfer failure.

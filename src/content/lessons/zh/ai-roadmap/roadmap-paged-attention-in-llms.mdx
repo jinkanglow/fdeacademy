@@ -1,0 +1,46 @@
+---
+title: "分页注意力与碎片控制"
+description: "分页注意力以固定块组织 KV 缓存，将逻辑词元位置映射到物理块，减少最大连续序列预分配浪费，并支持安全共享。"
+section: ai-roadmap
+order: 1006
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-kv-cache-in-llms, roadmap-continuous-batching-in-llms]
+status: reviewed
+---
+
+## 底层机制
+
+分页注意力以固定块组织 KV 缓存，将逻辑词元位置映射到物理块，减少最大连续序列预分配浪费，并支持安全共享。末块余量及元数据仍存在。
+
+## 客户场景中的判断与验证
+
+块大小 16、17 词元序列需两个块 32 槽，空 15。与最大上下文预留对照内存高水位及有效吞吐。页大小、前缀复用与分配器依运行时。
+
+## 工程判断检查点
+
+压力测试：交替超短及近上限序列，测块利用与淘汰。取消请求应释放块，前缀共享不能暴露其他租户状态。
+
+## 常见问题与进阶实例
+
+分页改变物理分配碎片非每 KV 词元理论字节。输出长未知，连续最大预留浪费重分配贵；块按需增长。末块余量元数据共享前缀写时复制仍耗。
+
+PagedAttention 是与 vLLM 相关算法非引擎本身。连续批调度，分页管缓存。块16、请求15/17/32，分16+32+32=80槽，用64余16。
+
+比静态上限块尺寸混负载更替，取消验证释放。
+
+### 可复现实验与校验
+
+固定块减最大预留仍有尾块余量。
+
+```python
+from math import ceil
+lengths, block = [15,17,32], 16
+allocated = sum(ceil(n/block)*block for n in lengths)
+used = sum(lengths)
+assert (allocated,used,allocated-used) == (80,64,16)
+```
+
+## 实例推演与验证
+
+- 块16、序列17、33、48分2+3+3=8块128槽用98浪费30；固定最大64每条预留192。逻辑块表允许物理不连续，前缀共享需身份匹配及引用计数写时复制。测驱逐取消。

@@ -1,0 +1,46 @@
+---
+title: "What is LoRA (Low-Rank Adaptation) and How Does It Fine-Tune LLMs?"
+description: "LoRA freezes a base weight W and learns a low-rank update B×A, typically scaled by a rank-dependent factor."
+section: ai-roadmap
+order: 1104
+difficulty: advanced
+estimatedMinutes: 12
+related: [evaluation-security-and-adaptation, model-runtime-and-adaptation, roadmap-instruction-tuning, roadmap-quantized-low-rank-adaptation-qlora]
+status: reviewed
+---
+
+## Underlying mechanism
+
+LoRA freezes a base weight W and learns a low-rank update B×A, typically scaled by a rank-dependent factor. For W of size m×n and rank r, update parameters are r(m+n) rather than mn. Rank and target layers affect capacity.
+
+## Customer decision and evidence
+
+For a 4096×4096 matrix and r=8, adapters use 65,536 parameters versus 16,777,216 full weights. This saves trainable state but not base weights or activations. Evaluate adapter rank, target modules, base compatibility and prior tasks.
+
+## Decision checkpoint
+
+Trade-off sweep — Compare low and higher ranks with same examples and base model. Measure quality gains, adapter storage, inference compatibility and general benchmark retention; select smallest effective configuration.
+
+## Common questions and worked examples
+
+LoRA adds low-rank update to frozen W, often ΔW=(α/r)BA. One factor may start random and B zero so initial update is zero while gradients can flow; exact implementation varies. Rank selection empirical.
+
+At inference merging adapter into compatible base can remove extra matrix ops; dynamic multiple adapters may add overhead and isolation requirements. One base can serve many adapters if runtime supports, route version and tenant. QLoRA uses frozen quantized base during training.
+
+Toy W 100×100,r=4 gives 800 trainable vs 10,000, excluding other modules. Compare rank and target layers, base/adapter compatibility and quality; consider merged quantization effect.
+
+### Reproducible calculation and test
+
+Compare trainable scalar counts for one rectangular matrix; optimizer and activations not included.
+
+```python
+m, n, rank = 4096, 4096, 8
+full = m * n
+adapter = rank * (m + n)
+assert adapter == 65536
+assert full / adapter == 256
+```
+
+## Applied example verification
+
+- For W 2048×4096 and rank 8, low-rank factors use 8×(2048+4096)=49152 trainable values versus 8388608 full weights, about 0.586%. Freeze base, tune factors and scaling, test rank and target modules against full baseline; activation memory remains.

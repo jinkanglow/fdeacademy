@@ -1,0 +1,32 @@
+---
+title: "What is Agentic RAG? How It Works and When to Use It"
+description: "Agentic RAG lets an orchestration loop decide whether to retrieve again, reformulate, select a source or stop."
+section: ai-roadmap
+order: 523
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-rag-vs-cag, roadmap-graphrag]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Agentic RAG lets an orchestration loop decide whether to retrieve again, reformulate, select a source or stop. It can handle multi-hop ambiguity but introduces repeated calls, scope expansion and termination risks.
+
+## Customer decision and evidence
+
+For a question requiring contract plus amendment, retrieve contract then amendment using verified identifiers. Stop when essential evidence is present or budget expires. Compare against fixed retrieval and test loop count, unauthorized access and supported answers.
+
+## Decision checkpoint
+
+Loop limit — Specify required evidence and maximum search actions, and log each rewritten query with source scope. Test no-evidence, conflicting-evidence and repeated-search cases. Stop with explicit uncertainty if criteria unmet.
+
+## Common questions and worked examples
+
+Fixed RAG is often cheaper and easier to audit for simple questions; adaptive retrieval helps multi-hop or uncertain information need but may loop. Model selects proposed search actions; runtime executes authorized tools and checks stopping. Retrieval may be skipped only if task requires no external facts or valid evidence already present.
+
+Self-RAG-style methods include retrieval decisions and self-reflection, while Corrective RAG uses retrieval quality signals to repair or supplement evidence; named approaches differ in implementations. For contract query requiring two amendments, inspect sources after first search, retrieve missing amendment by verified ID, stop on complete evidence or step budget. Test repeated no-result and conflicting sources; require abstention if unresolved.
+
+## Applied example verification
+
+- For an incident diagnosis spanning runbook, current status and prior events, let a controller select authorized retrieval sources, evaluate evidence coverage, reformulate and stop under a hard budget. Record each source and timestamp, distinguish conflicting evidence and fallback to an explicit unresolved result. Compare with fixed one-pass RAG on accuracy, calls, latency and loop failures.

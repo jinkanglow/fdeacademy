@@ -1,85 +1,298 @@
 ---
-title: The Six Knowledge Domains
-description: A detailed map of the six FDE knowledge domains, their L2 topics, and how they connect to form a complete capability model.
+title: FDE Knowledge Domains
+description: How I organize FDE capability into six domains, nineteen topics, and a connected curriculum.
 section: introduction
 order: 2
 difficulty: beginner
-estimatedMinutes: 10
+estimatedMinutes: 12
 related: [what-is-fde, learning-paths]
-status: reviewed
+status: demonstration
 ---
 
-The FDE knowledge system is organized into six first-level domains (一级领域), nineteen second-level topics (二级主题), and seventy-five third-level knowledge points (三级知识点). This structure is not arbitrary — it reflects the actual competencies required to operate effectively as a forward deployed engineer in enterprise environments.
+I organize FDE capability into six domains and nineteen topics. Customer workflow decisions determine data and engineering requirements, architecture determines which changes remain affordable, and delivery and communication determine whether that capacity enters daily work.
 
-## Domain 1: Business Insight (业务洞察力)
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="kd-panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a3040"/><stop offset="100%" stop-color="#1a2030"/></linearGradient>
+    <linearGradient id="kd-bezel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4a5a6e"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <radialGradient id="kd-gauge-bg"><stop offset="0%" stop-color="#1a2030"/><stop offset="100%" stop-color="#0d1117"/></radialGradient>
+  </defs>
+  {/* INSTRUMENT PANEL BASE — angled cockpit panel */}
+  <g transform="translate(360,250)">
+    {/* Panel face (isometric trapezoid) */}
+    <path d="M-300,-120 L-260,-180 L260,-180 L300,-120 L300,100 L-300,100 Z" fill="url(#kd-panel)" stroke="#1e2430" stroke-width="1"/>
+    {/* Panel bevel top */}
+    <path d="M-300,-120 L-260,-180 L260,-180 L300,-120 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Panel bevel bottom */}
+    <path d="M-300,100 L-300,108 L300,108 L300,100 Z" fill="#1a2030" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Mounting screws */}
+    <circle cx="-280" cy="-110" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="280" cy="-110" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="-280" cy="90" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="280" cy="90" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+  </g>
+  {/* GAUGE 1: AI ENGINEERING — large center gauge */}
+  <g transform="translate(360,180)">
+    <circle cx="0" cy="0" r="52" fill="url(#kd-bezel)" stroke="#1e2430" stroke-width="1"/>
+    <circle cx="0" cy="0" r="46" fill="url(#kd-gauge-bg)" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Tick marks */}
+    <line x1="0" y1="-42" x2="0" y2="-36" stroke="#5a6b80" stroke-width="0.8"/>
+    <line x1="30" y1="-30" x2="26" y2="-26" stroke="#5a6b80" stroke-width="0.5"/>
+    <line x1="42" y1="0" x2="36" y2="0" stroke="#5a6b80" stroke-width="0.8"/>
+    <line x1="30" y1="30" x2="26" y2="26" stroke="#5a6b80" stroke-width="0.5"/>
+    <line x1="0" y1="42" x2="0" y2="36" stroke="#5a6b80" stroke-width="0.8"/>
+    <line x1="-30" y1="30" x2="-26" y2="26" stroke="#5a6b80" stroke-width="0.5"/>
+    <line x1="-42" y1="0" x2="-36" y2="0" stroke="#5a6b80" stroke-width="0.8"/>
+    <line x1="-30" y1="-30" x2="-26" y2="-26" stroke="#5a6b80" stroke-width="0.5"/>
+    {/* Needle */}
+    <line x1="0" y1="5" x2="-20" y2="-30" stroke="#4a9eff" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#4a9eff"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">AI</text>
+  </g>
+  {/* GAUGE 2: ARCHITECTURE — top-left */}
+  <g transform="translate(180,170)">
+    <circle cx="0" cy="0" r="38" fill="url(#kd-bezel)" stroke="#1e2430" stroke-width="1"/>
+    <circle cx="0" cy="0" r="33" fill="url(#kd-gauge-bg)" stroke="#2a3040" stroke-width="0.5"/>
+    <line x1="0" y1="-30" x2="0" y2="-25" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="30" y1="0" x2="25" y2="0" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="0" y1="30" x2="0" y2="25" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="-30" y1="0" x2="-25" y2="0" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="0" y1="4" x2="15" y2="-18" stroke="#4aff8b" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2.5" fill="#4aff8b"/>
+    <text x="0" y="17" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">ARCH</text>
+  </g>
+  {/* GAUGE 3: DATA — top-right */}
+  <g transform="translate(540,170)">
+    <circle cx="0" cy="0" r="38" fill="url(#kd-bezel)" stroke="#1e2430" stroke-width="1"/>
+    <circle cx="0" cy="0" r="33" fill="url(#kd-gauge-bg)" stroke="#2a3040" stroke-width="0.5"/>
+    <line x1="0" y1="-30" x2="0" y2="-25" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="30" y1="0" x2="25" y2="0" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="0" y1="30" x2="0" y2="25" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="-30" y1="0" x2="-25" y2="0" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="0" y1="4" x2="-10" y2="-22" stroke="#ff6b4a" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2.5" fill="#ff6b4a"/>
+    <text x="0" y="17" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b4a">DATA</text>
+  </g>
+  {/* GAUGE 4: DELIVERY — bottom-left */}
+  <g transform="translate(210,290)">
+    <circle cx="0" cy="0" r="35" fill="url(#kd-bezel)" stroke="#1e2430" stroke-width="1"/>
+    <circle cx="0" cy="0" r="30" fill="url(#kd-gauge-bg)" stroke="#2a3040" stroke-width="0.5"/>
+    <line x1="0" y1="-27" x2="0" y2="-22" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="27" y1="0" x2="22" y2="0" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="-27" y1="0" x2="-22" y2="0" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="0" y1="4" x2="12" y2="-16" stroke="#c8a84a" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2.5" fill="#c8a84a"/>
+    <text x="0" y="15" text-anchor="middle" font-family="monospace" font-size="6" fill="#c8a84a">DELIVERY</text>
+  </g>
+  {/* GAUGE 5: BUSINESS — bottom-right */}
+  <g transform="translate(510,290)">
+    <circle cx="0" cy="0" r="35" fill="url(#kd-bezel)" stroke="#1e2430" stroke-width="1"/>
+    <circle cx="0" cy="0" r="30" fill="url(#kd-gauge-bg)" stroke="#2a3040" stroke-width="0.5"/>
+    <line x1="0" y1="-27" x2="0" y2="-22" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="27" y1="0" x2="22" y2="0" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="-27" y1="0" x2="-22" y2="0" stroke="#5a6b80" stroke-width="0.6"/>
+    <line x1="0" y1="4" x2="-14" y2="-14" stroke="#b080e0" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2.5" fill="#b080e0"/>
+    <text x="0" y="15" text-anchor="middle" font-family="monospace" font-size="6" fill="#b080e0">BUSINESS</text>
+  </g>
+  {/* MASTER CAUTION — center bottom, between lower gauges */}
+  <g transform="translate(360,310)">
+    <rect x="-28" y="-10" width="56" height="20" rx="3" fill="#3a2020" stroke="#5a2020" stroke-width="0.5"/>
+    <rect x="-24" y="-7" width="48" height="14" rx="2" fill="#ff6b4a" opacity="0.15"/>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b4a" font-weight="bold">MASTER CAUTION</text>
+  </g>
+  {/* COMMS GAUGE — small, bottom center */}
+  <g transform="translate(360,360)">
+    <circle cx="0" cy="0" r="22" fill="url(#kd-bezel)" stroke="#1e2430" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="18" fill="url(#kd-gauge-bg)" stroke="#2a3040" stroke-width="0.4"/>
+    <line x1="0" y1="3" x2="8" y2="-10" stroke="#e8ecf0" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2" fill="#e8ecf0"/>
+    <text x="0" y="10" text-anchor="middle" font-family="monospace" font-size="5" fill="#e8ecf0">COMMS</text>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">FDE INSTRUMENT PANEL</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Six gauges track capability across domains — each needle reads the engagement's demand</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">6 domains · 19 topics · 1 cockpit</text>
+</svg>
+<figcaption>FDE knowledge domains as a cockpit instrument panel: six gauge clusters — AI, Architecture, Data, Delivery, Business, and Communications — each with its own needle reading the engagement's demand. The master caution light warns when any domain falls behind.</figcaption>
+</figure>
 
-Business insight is the ability to understand a customer's world deeply enough to identify where technology can create value. It includes four L2 topics:
+## The six domains and nineteen topics
 
-**Requirements Discovery (需求发现)** covers techniques for uncovering real problems behind stated requests. Key knowledge points include stakeholder interview methods, pain point analysis, requirements prioritization frameworks, and the distinction between stated needs and latent needs.
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="hex-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a8a9a"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="hex-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a2a3a" stop-opacity="0.8"/><stop offset="100%" stop-color="#0d1117" stop-opacity="0.9"/></linearGradient>
+  </defs>
+  {/* INSTRUMENT PANEL BASE */}
+  <g transform="translate(360,260)">
+    <ellipse cx="0" cy="140" rx="280" ry="30" fill="#080c12" opacity="0.4"/>
+    <path d="M-260,120 L0,50 L260,120 L260,140 L0,210 L-260,140 Z" fill="#2a2a2a" stroke="#1a1a1a" stroke-width="0.5"/>
+    <path d="M-260,120 L0,50 L260,120 L0,190 Z" fill="#3a3a3a" stroke="#2a2a2a" stroke-width="0.5"/>
+  </g>
+  {/* SIX GAUGES in hex pattern */}
+  {/* Gauge 1: BUSINESS — top-left */}
+  <g transform="translate(220,140)">
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    {[-120,-80,-40,0,40,80,120].map((a, i) => (
+      <line key={`t1${i}`} x1={Math.sin(a*Math.PI/180)*36} y1={-Math.cos(a*Math.PI/180)*36} x2={Math.sin(a*Math.PI/180)*40} y2={-Math.cos(a*Math.PI/180)*40} stroke="#5a6b80" stroke-width="0.8"/>
+    ))}
+    <line x1="0" y1="4" x2={Math.sin(-40*Math.PI/180)*30} y2={-Math.cos(-40*Math.PI/180)*30} stroke="#ff6b6b" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b6b">BUSINESS</text>
+  </g>
+  {/* Gauge 2: ARCHITECTURE — top-right */}
+  <g transform="translate(500,140)">
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    {[-120,-80,-40,0,40,80,120].map((a, i) => (
+      <line key={`t2${i}`} x1={Math.sin(a*Math.PI/180)*36} y1={-Math.cos(a*Math.PI/180)*36} x2={Math.sin(a*Math.PI/180)*40} y2={-Math.cos(a*Math.PI/180)*40} stroke="#5a6b80" stroke-width="0.8"/>
+    ))}
+    <line x1="0" y1="4" x2={Math.sin(20*Math.PI/180)*30} y2={-Math.cos(20*Math.PI/180)*30} stroke="#4a9eff" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">ARCHITECTURE</text>
+  </g>
+  {/* Gauge 3: DATA — middle-left */}
+  <g transform="translate(140,270)">
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    {[-120,-80,-40,0,40,80,120].map((a, i) => (
+      <line key={`t3${i}`} x1={Math.sin(a*Math.PI/180)*36} y1={-Math.cos(a*Math.PI/180)*36} x2={Math.sin(a*Math.PI/180)*40} y2={-Math.cos(a*Math.PI/180)*40} stroke="#5a6b80" stroke-width="0.8"/>
+    ))}
+    <line x1="0" y1="4" x2={Math.sin(60*Math.PI/180)*30} y2={-Math.cos(60*Math.PI/180)*30} stroke="#4aff8b" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">DATA</text>
+  </g>
+  {/* Gauge 4: AI — middle-center */}
+  <g transform="translate(360,270)">
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    {[-120,-80,-40,0,40,80,120].map((a, i) => (
+      <line key={`t4${i}`} x1={Math.sin(a*Math.PI/180)*36} y1={-Math.cos(a*Math.PI/180)*36} x2={Math.sin(a*Math.PI/180)*40} y2={-Math.cos(a*Math.PI/180)*40} stroke="#5a6b80" stroke-width="0.8"/>
+    ))}
+    <line x1="0" y1="4" x2={Math.sin(-60*Math.PI/180)*30} y2={-Math.cos(-60*Math.PI/180)*30} stroke="#ffe87a" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#ffe87a">AI</text>
+  </g>
+  {/* Gauge 5: DELIVERY — middle-right */}
+  <g transform="translate(580,270)">
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    {[-120,-80,-40,0,40,80,120].map((a, i) => (
+      <line key={`t5${i}`} x1={Math.sin(a*Math.PI/180)*36} y1={-Math.cos(a*Math.PI/180)*36} x2={Math.sin(a*Math.PI/180)*40} y2={-Math.cos(a*Math.PI/180)*40} stroke="#5a6b80" stroke-width="0.8"/>
+    ))}
+    <line x1="0" y1="4" x2={Math.sin(80*Math.PI/180)*30} y2={-Math.cos(80*Math.PI/180)*30} stroke="#c8a84a" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#c8a84a">DELIVERY</text>
+  </g>
+  {/* Gauge 6: COMMS — bottom-center */}
+  <g transform="translate(360,400)">
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    {[-120,-80,-40,0,40,80,120].map((a, i) => (
+      <line key={`t6${i}`} x1={Math.sin(a*Math.PI/180)*36} y1={-Math.cos(a*Math.PI/180)*36} x2={Math.sin(a*Math.PI/180)*40} y2={-Math.cos(a*Math.PI/180)*40} stroke="#5a6b80" stroke-width="0.8"/>
+    ))}
+    <line x1="0" y1="4" x2={Math.sin(0)*30} y2={-Math.cos(0)*30} stroke="#c0a0ff" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#c0a0ff">COMMS</text>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">DOMAIN INSTRUMENT CLUSTER</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Each gauge reads the engagement's demand — needles shift with every project</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">6 domains · 19 topics · 1 instrument panel</text>
+</svg>
+<figcaption>The six FDE knowledge domains as an instrument cluster: each gauge reads the engagement's demand on that capability. Needle positions vary with each project — no two engagements read the same.</figcaption>
+</figure>
 
-**Industry Cognition (行业认知)** addresses the domain knowledge FDEs need to work effectively in specific verticals. This includes industry value chain analysis, regulatory and compliance awareness, competitive landscape understanding, and industry-specific data patterns.
+| Domain | Topics in my framework | Lessons I use to develop the capability |
+|---|---|---|
+| **Business Insight** | Industry knowledge; requirements analysis and problem definition; value identification and quantification | [Industry analysis](/en/learn/business/industry-analysis), [industry data patterns](/en/learn/business/industry-data-patterns), [discovery](/en/learn/workflow/discovery-process), [requirements](/en/learn/workflow/requirements-to-solution), [process modeling](/en/learn/business/business-process-modeling), [value quantification](/en/learn/business/value-quantification) |
+| **Technical Engineering** | Data engineering; platform mastery; full-stack rapid prototyping | [Data engineering](/en/learn/data-systems/data-engineering-fundamentals), [data quality](/en/learn/data-systems/data-quality-management), [integration](/en/learn/data-systems/system-integration-patterns), [platform tooling](/en/learn/data-systems/platform-tooling), [rapid prototyping track](/en/tracks/software-deployment) |
+| **Solution Architecture** | Architecture thinking; presales and solution narrative; PoC-to-scale planning | [Solution design](/en/learn/architecture/solution-design), [architecture evaluation](/en/learn/architecture/architecture-evaluation), [technical storytelling](/en/learn/fde-thinking/technical-storytelling), [scope and delivery tracks](/en/tracks/enterprise-delivery) |
+| **AI Augmentation** | AI toolchain use; prompt engineering; AI-accelerated delivery | [Model engineering](/en/learn/ai-engineering/model-engineering), [human-AI workflows](/en/learn/ai-engineering/human-ai-workflows), [AI engineering track](/en/tracks/ai-engineering) |
+| **Delivery and Change** | Agile delivery management; user adoption and change; frontline problem solving | [Project delivery](/en/learn/delivery/project-delivery), [change management](/en/learn/delivery/change-management), [feedback systems](/en/learn/delivery/feedback-systems), [production observability](/en/learn/data-systems/observability-monitoring) |
+| **Communication and Leadership** | Cross-level communication; writing and documentation; presentation and briefing; on-site decisions and adaptability | [Executive communication](/en/learn/fde-thinking/executive-communication), [written communication](/en/learn/fde-thinking/written-communication), [storytelling](/en/learn/fde-thinking/technical-storytelling), [conflict resolution](/en/learn/fde-thinking/conflict-resolution) |
 
-**Business Modeling (业务建模)** focuses on translating business operations into formal models. Knowledge points cover business process mapping, entity-relationship modeling for business domains, workflow automation identification, and business rule formalization.
+I treat these domains as connected capabilities rather than a checklist. For example, a prototype is only useful when its data is trustworthy, its actions respect the customer's permissions, and the people who own the workflow can operate it. Platform-specific explanations are linked to current official documentation; actual behavior still depends on the customer's configuration and authorization model.
 
-**Value Quantification (价值量化)** is about measuring and communicating the impact of technical solutions. This includes ROI calculation frameworks, KPI definition and measurement, business case construction, and value realization tracking.
+## How to use the map
 
-## Domain 2: Technical Engineering (技术工程力)
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="cmp-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="cmp-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8e0d0"/><stop offset="100%" stop-color="#c0b8a0"/></linearGradient>
+  </defs>
+  {/* MAP TABLE */}
+  <g transform="translate(360,380)">
+    <ellipse cx="0" cy="12" rx="280" ry="30" fill="#080c12" opacity="0.4"/>
+    <path d="M-260,0 L0,-65 L260,0 L0,65 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
+    <path d="M-260,0 L-260,10 L0,75 L0,65 Z" fill="#2a1a0a" stroke="#1a0a00" stroke-width="0.5"/>
+    <path d="M260,0 L260,10 L0,75 L0,65 Z" fill="#1a0a00" stroke="#1a0a00" stroke-width="0.5"/>
+  </g>
+  {/* TOPOGRAPHIC MAP on table */}
+  <g transform="translate(360,330)">
+    <path d="M-180,-10 L0,-55 L180,-10 L0,35 Z" fill="#e8e0d0" stroke="#c0b8a0" stroke-width="0.5"/>
+    {/* Contour lines */}
+    <ellipse cx="-40" cy="-5" rx="60" ry="20" fill="none" stroke="#8a9070" stroke-width="0.5" opacity="0.6"/>
+    <ellipse cx="-40" cy="-5" rx="45" ry="15" fill="none" stroke="#8a9070" stroke-width="0.5" opacity="0.5"/>
+    <ellipse cx="-40" cy="-5" rx="30" ry="10" fill="none" stroke="#8a9070" stroke-width="0.5" opacity="0.4"/>
+    <ellipse cx="60" cy="5" rx="50" ry="16" fill="none" stroke="#8a9070" stroke-width="0.5" opacity="0.5"/>
+    <ellipse cx="60" cy="5" rx="35" ry="11" fill="none" stroke="#8a9070" stroke-width="0.5" opacity="0.4"/>
+    {/* Trail markers */}
+    <circle cx="-80" cy="10" r="3" fill="#4a9eff" opacity="0.7"/>
+    <circle cx="-10" cy="-15" r="3" fill="#4aff8b" opacity="0.7"/>
+    <circle cx="80" cy="-5" r="3" fill="#ffe87a" opacity="0.7"/>
+    <circle cx="40" cy="15" r="3" fill="#c8a84a" opacity="0.7"/>
+    {/* Trail paths */}
+    <path d="M-80,10 Q-45,-5 -10,-15" fill="none" stroke="#4a9eff" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+    <path d="M-10,-15 Q35,-10 80,-5" fill="none" stroke="#4aff8b" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+    <path d="M80,-5 Q60,8 40,15" fill="none" stroke="#ffe87a" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+  </g>
+  {/* COMPASS */}
+  <g transform="translate(360,200)">
+    {/* Compass body */}
+    <circle cx="0" cy="0" r="80" fill="#2a3040" stroke="url(#cmp-brass)" stroke-width="3"/>
+    <circle cx="0" cy="0" r="74" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.5"/>
+    {/* Cardinal ticks */}
+    {[0,90,180,270].map((a, i) => (
+      <line key={`cd${i}`} x1={Math.sin(a*Math.PI/180)*60} y1={-Math.cos(a*Math.PI/180)*60} x2={Math.sin(a*Math.PI/180)*70} y2={-Math.cos(a*Math.PI/180)*70} stroke="#c8a84a" stroke-width="2"/>
+    ))}
+    {/* Minor ticks */}
+    {[45,135,225,315].map((a, i) => (
+      <line key={`mn${i}`} x1={Math.sin(a*Math.PI/180)*62} y1={-Math.cos(a*Math.PI/180)*62} x2={Math.sin(a*Math.PI/180)*70} y2={-Math.cos(a*Math.PI/180)*70} stroke="#5a6b80" stroke-width="1"/>
+    ))}
+    {/* Direction labels */}
+    <text x="0" y="-48" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a9eff" font-weight="bold">FOUNDATIONS</text>
+    <text x="52" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">DATA</text>
+    <text x="0" y="56" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffe87a">DELIVERY</text>
+    <text x="-52" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#c0a0ff">AI</text>
+    {/* Needle */}
+    <path d="M0,-42 L4,10 L0,6 L-4,10 Z" fill="#d04040" stroke="#901818" stroke-width="0.3"/>
+    <path d="M0,42 L4,-10 L0,-6 L-4,-10 Z" fill="#e8e0d0" stroke="#c0b8a0" stroke-width="0.3" opacity="0.5"/>
+    <circle cx="0" cy="0" r="6" fill="url(#cmp-brass)" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="3" fill="#c8a84a"/>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">CURRICULUM COMPASS</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Orient by your goal — the compass shows four learning directions on the curriculum map</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">foundations · data · ai · delivery</text>
+</svg>
+<figcaption>A brass compass on a topographic curriculum map: the compass rose points toward four learning directions — Foundations (north), Data (east), Delivery (south), and AI (west). Trail markers on the contour map show waypoints across different learning paths.</figcaption>
+</figure>
 
-Technical engineering covers the systems and infrastructure skills FDEs need to build and integrate solutions:
+I recommend beginning with [What Is an FDE?](/en/learn/introduction/what-is-fde) for role boundaries, then choosing a route in [Learning Paths](/en/learn/introduction/learning-paths). Use this map to find the lessons that support each capability. I sometimes spread one topic across several lessons because the underlying work crosses business, data, and delivery boundaries.
 
-**Data Engineering (数据工程)** — Data pipeline design, ETL/ELT patterns, data quality management, and real-time vs. batch processing trade-offs.
-
-**System Integration (系统集成)** — API design and consumption, middleware patterns, legacy system integration strategies, and event-driven architecture.
-
-**Platform Tooling (平台工具)** — Development environment setup, CI/CD pipelines, monitoring and observability, and infrastructure-as-code for rapid deployment.
-
-## Domain 3: Solution Architecture (解决方案力)
-
-Solution architecture bridges business requirements and technical implementation:
-
-**Solution Design (方案设计)** — End-to-end solution blueprinting, component architecture, data flow design, and user experience considerations.
-
-**Technology Selection (技术选型)** — Framework and tool evaluation, build-vs-buy analysis, technology risk assessment, and scalability planning.
-
-**Architecture Evaluation (架构评估)** — Architecture review processes, non-functional requirements validation, security architecture assessment, and technical debt evaluation.
-
-## Domain 4: AI Augmentation (AI增强力)
-
-AI augmentation addresses the growing role of artificial intelligence in enterprise solutions:
-
-**AI Application Design (AI应用设计)** — Identifying AI-suitable problems, designing human-AI workflows, defining success metrics for AI features, and managing user expectations.
-
-**Model Engineering (模型工程)** — Model selection and evaluation, prompt engineering, fine-tuning strategies, and model deployment patterns.
-
-**AI Governance (AI治理)** — Responsible AI frameworks, bias detection and mitigation, model monitoring and drift detection, and regulatory compliance for AI systems.
-
-## Domain 5: Delivery & Change Management (交付与变革力)
-
-Delivery and change management ensure that technical solutions create lasting organizational value:
-
-**Project Delivery (项目交付)** — Agile delivery in enterprise contexts, milestone planning and tracking, risk management, and quality assurance processes.
-
-**Change Management (变革管理)** — Organizational readiness assessment, stakeholder alignment strategies, training and enablement programs, and resistance management.
-
-**Continuous Optimization (持续优化)** — Post-deployment monitoring, iterative improvement cycles, feedback collection systems, and value realization measurement.
-
-## Domain 6: Communication & Leadership (沟通与领导力)
-
-Communication and leadership are the connective tissue that makes all other domains effective:
-
-**Stakeholder Communication (干系人沟通)** — Executive communication, technical-to-business translation, presentation and storytelling, and written communication for different audiences.
-
-**Team Collaboration (团队协作)** — Cross-functional team facilitation, remote collaboration practices, conflict resolution, and knowledge sharing.
-
-**Knowledge Management (知识管理)** — Documentation practices, lessons learned capture, institutional knowledge transfer, and community of practice development.
-
-## How the domains connect
-
-These six domains do not operate in isolation. The knowledge system defines 238 relationships between knowledge points, creating a web of interconnected capabilities. For example:
-
-- Business modeling (Domain 1) informs solution design (Domain 3)
-- Data engineering (Domain 2) enables AI application design (Domain 4)
-- Change management (Domain 5) depends on stakeholder communication (Domain 6)
-- Architecture evaluation (Domain 3) feeds back into value quantification (Domain 1)
-
-Understanding these connections is what separates an FDE who can execute tasks from one who can design and deliver complete solutions.
+I also use relationships such as dependency, constraint, composition, extension, evolution, analogy, and contrast when I reason about the curriculum. These relationships help explain why an idea belongs before or alongside another one. The website links lessons where that connection helps learning; those links are navigation aids, not a claim that every relationship is represented in a formal knowledge graph.

@@ -1,0 +1,45 @@
+---
+title: "语音智能体质量评估体系"
+description: "语音评估覆盖识别、轮次时机、可听质量、语义回答、行动完成及安全。"
+section: ai-roadmap
+order: 1343
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-call-transfer-with-context, roadmap-simulated-caller-testing]
+status: reviewed
+---
+
+## 底层机制
+
+语音评估覆盖识别、轮次时机、可听质量、语义回答、行动完成及安全。仅转录漏延迟、截断与韵律。用代表性真实或模拟音频。
+
+## 客户场景中的判断与验证
+
+预约测日期身份精确、已确认下游记录、首有效音频、打断恢复和安全拒绝。按口音噪声语言对照现流程。关键安全门槛独立于均值。
+
+## 工程判断检查点
+
+发布规则：结合客观数据夹具、人工听感及自动计时。关键结果表现要求可信下界，越权行动独立设失败门槛。
+
+## 常见问题与进阶实例
+
+WER=(替换+删除+插入)/参考词数，门槛依语言噪声任务关键字段成本。低 WER 仍金额错。P95 显尾且报完整分布组。
+
+裁判助语义不替代听评音频时间权威态。直接语音同端音任务安全评，内部转录不同。100词99对却日期错即关键失败。
+
+测金字段下游ID误截打断延迟人工盲评分，客户基线定阈值。
+
+### 可复现实验与校验
+
+已知计数算词错误率，独立检关键业务字段。
+
+```python
+substitutions, deletions, insertions, reference_words = 1, 0, 0, 100
+wer = (substitutions + deletions + insertions) / reference_words
+assert wer == .01
+assert "Tuesday" != "Thursday"  # a critical date still failed
+```
+
+## 实例推演与验证
+
+- 声明规则规范转写，WER=(替换+删除+插入)/参考词数及关键字段精确匹配。模拟和抽样实呼配后端真值。评任务成功工具合法播放中断人工自然度及p95首音。跟踪转接原因配对比版本。

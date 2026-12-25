@@ -1,0 +1,32 @@
+---
+title: "Prompt Engineering vs Context Engineering: What is the Difference?"
+description: "Prompt design shapes instructions and examples; context engineering supplies the actual information and state necessary to follow them."
+section: ai-roadmap
+order: 409
+difficulty: intermediate
+estimatedMinutes: 12
+related: [training-and-context-mechanics, agent-execution-and-harness, roadmap-context-engineering, roadmap-how-does-context-compaction-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Prompt design shapes instructions and examples; context engineering supplies the actual information and state necessary to follow them. The two overlap at serialization but fix different failure mechanisms. Evaluate changes independently.
+
+## Customer decision and evidence
+
+If instructions say cite current returns policy but only obsolete evidence is retrieved, rewriting instructions cannot reliably fix it. If current evidence exists but format fails, adjust output contract or decoding. Trace the input before selecting intervention.
+
+## Decision checkpoint
+
+Counterfactual — Hold context constant and vary prompt; then hold prompt constant and substitute correct evidence. Compare task outcomes to identify which intervention changes the observed failure.
+
+## Common questions and worked examples
+
+Context supply does not eliminate prompt design: the model still needs task and output interpretation. Conversation memory is host-managed and prior requests persist only if included/retrieved. Extra information may displace decisive evidence or introduce conflicts, raising cost.
+
+RAG is one technique of context engineering that selects external passages; tools, session state, instructions and compaction are additional components. Diagnose with paired ablation: hold instructions fixed and supply verified evidence, then keep evidence fixed and revise instructions, then test both. Record source versions/token budget and distinguish missing evidence from instruction-following failure; enforce authorization in retrieval/execution regardless of prompt.
+
+## Applied example verification
+
+- For a support case, retrieve policy and order facts, select authorized tools, summarize old exchanges with citations, persist verified state and isolate unrelated subtasks. Missing order status cannot be repaired by wording alone. Ablate selection, compression, persistence and isolation individually; test stale memory, omitted exceptions and cross-tenant leakage.

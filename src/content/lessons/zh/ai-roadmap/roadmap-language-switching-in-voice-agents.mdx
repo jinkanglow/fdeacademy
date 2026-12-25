@@ -1,0 +1,37 @@
+---
+title: "通话语言切换与一致状态"
+description: "语言检测可用声学转录及用户偏好。"
+section: ai-roadmap
+order: 1336
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-accents-and-noise-in-voice-agents, roadmap-phone-calls-in-voice-agents]
+status: reviewed
+---
+
+## 底层机制
+
+语言检测可用声学转录及用户偏好。切换识别、模型指令、语音合成可能需支持配置或会话重配置。转换中保留规范确认字段。
+
+## 客户场景中的判断与验证
+
+客户从英语切中文报地址，证据足够再切路由，歧义值确认，避免因外来词反复切换。测混合语通话、P95 和实体保留。
+
+## 工程判断检查点
+
+切换门槛：需稳定证据或明确偏好，避免振荡；测混语及外来词。保留精确数字与标识，确保语言回退可用。
+
+## 常见问题与进阶实例
+
+Whisper 等多语ASR 可按支持设置检语言，短话证据不足，“okay”跨语。提示语言助识别但不应长期违清用户偏好。印地语乌尔都等近语共享声学词汇，文字体系异可复杂。
+
+保结构态时切换不需重报已确认事实，仅澄清歧义选兼容TTS。英语转完整印地语句，等稳定信号或问偏好，改识别响应合成携数字。测混语外来词未知回退不重复采。
+
+
+## 实例推演与验证
+
+- 按轮跟踪语言后验，优先用户明确选择，自动切换用置信及多轮迟滞。避免姓名混语触发不支持地区变化。测混句短确认明确切换；验ASR/TTS支持测误切及成功。
+
+## 参考资料
+
+- [OpenAI – Introducing Whisper](https://openai.com/index/whisper/)

@@ -1,0 +1,46 @@
+---
+title: "嵌入模型的训练与迁移"
+description: "嵌入编码器把输入映射到固定维向量，常用正负样本对比或排序目标训练。"
+section: ai-roadmap
+order: 502
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-retrieval-augmented-generation-rag, roadmap-how-does-a-vector-database-work]
+status: reviewed
+---
+
+## 底层机制
+
+嵌入编码器把输入映射到固定维向量，常用正负样本对比或排序目标训练。池化、长度、领域及归一化影响匹配。某用途的相似性不必然迁移。
+
+## 客户场景中的判断与验证
+
+使用客户查询、相关段落及困难负例。跨模型比较 Recall@k 和延迟，版本化查询及文档编码器。迁移时重建向量并对照新旧检索再切换。
+
+## 工程判断检查点
+
+负样本：加入新旧版本、同词不同政策及语义相似未授权文档。评估精确相关及过滤召回，而非仅通用嵌入基准。
+
+## 常见问题与进阶实例
+
+固定维模型通常池化短句和长段到同维，受分词输入限制；长文本可丢细节或截断。坐标无通用语义，不同模型空间通常不可比。否定精确稀有 ID 需困难负例。
+
+离线按文档前缀配置编码，查询时匹配兼容模型、按规范归一及度量比较。用金证据测长短块、错误日期否定及同标题，查迁移实际维数；同维不代表兼容。
+
+### 可复现实验与校验
+
+嵌入空间维度固定，编码器版本不符即拒即使同维。
+
+```python
+index_metadata = {"encoder": "encoder-v2", "dimensions": 3}
+query = {"encoder": "encoder-v1", "vector": [1.,2.,3.]}
+def compatible(index, query):
+    return index["encoder"] == query["encoder"] and index["dimensions"] == len(query["vector"])
+assert not compatible(index_metadata,query)
+```
+
+## 实例推演与验证
+
+- 384维float32向量原始1536字节，与输入长度无关但受截断限制。按模型规定查询文档格式分词、上下文化、池化。测关键句在尾部的长文并记录截断。
+
+- 用正问答对及词相似意图不同困难负例训练或评估。归一化余弦等于点积；对随机与领域负例比较召回和排名指标。重复文档不跨划分。

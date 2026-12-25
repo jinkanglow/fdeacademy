@@ -1,0 +1,185 @@
+---
+title: Enterprise Architecture Pattern Governance
+description: Turn recurring enterprise problems into governed, reusable patterns and use them to guide viewpoints, roadmaps, and change decisions.
+section: architecture
+order: 10
+difficulty: advanced
+estimatedMinutes: 24
+related: [architecture-pattern-selection, architecture-evaluation, solution-design, technical-debt, enterprise-messaging-patterns, decision-intelligence-and-regtech]
+status: reviewed
+---
+
+An enterprise architecture pattern (EAP) is a reusable explanation of a recurring enterprise problem, the forces that shape it, a candidate solution, and the consequences that follow. It is not a standard, product blueprint, or mandate to make every system look alike. Its purpose is to help different stakeholders recognize a problem, reason about cross-layer impact, and reuse proven decisions where context actually matches.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  {/* PLANNING TABLE */}
+  <g transform="translate(340,350)">
+    <path d="M-260,0 L0,-65 L260,0 L0,65 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.6"/>
+    <path d="M-260,0 L-260,10 L0,75 L0,65 Z" fill="#1e2430" stroke="#1a1e28" stroke-width="0.5"/>
+    <path d="M260,0 L260,10 L0,75 L0,65 Z" fill="#1a1e28" stroke="#1a1e28" stroke-width="0.5"/>
+    <line x1="-220" y1="6" x2="-215" y2="65" stroke="#2a3040" stroke-width="4"/>
+    <line x1="220" y1="6" x2="215" y2="65" stroke="#2a3040" stroke-width="4"/>
+  </g>
+
+  {/* CITY SCALE MODEL on table */}
+  {/* Zone 1 — Commercial (blue) */}
+  <g transform="translate(220,275)">
+    <path d="M-40,8 L0,-12 L40,8 L0,28 Z" fill="#1a2a40" stroke="#2a4a7a" stroke-width="0.5"/>
+    {/* Buildings */}
+    <path d="M-15,0 L-15,-35 L0,-42 L0,-7 Z" fill="#2a4a7a" stroke="#1e3060" stroke-width="0.4"/>
+    <path d="M15,0 L15,-35 L0,-42 L0,-7 Z" fill="#1e3060" stroke="#1e3060" stroke-width="0.4"/>
+    <path d="M-15,-35 L0,-42 L15,-35 L0,-28 Z" fill="#3a6a9a" stroke="#1e3060" stroke-width="0.4"/>
+    <path d="M10,5 L10,-20 L20,-25 L20,0 Z" fill="#2a4a7a" stroke="#1e3060" stroke-width="0.3"/>
+    <path d="M20,0 L20,-20 L25,-23 L25,-3 Z" fill="#1e3060" stroke="#1e3060" stroke-width="0.3"/>
+    <text x="0" y="36" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">COMMERCIAL</text>
+  </g>
+
+  {/* Zone 2 — Residential (green) */}
+  <g transform="translate(400,255)">
+    <path d="M-35,6 L0,-12 L35,6 L0,24 Z" fill="#1a2a1e" stroke="#2a5a3a" stroke-width="0.5"/>
+    {/* Houses */}
+    <path d="M-10,0 L-10,-15 L0,-20 L0,-5 Z" fill="#2a5a3a" stroke="#1e3020" stroke-width="0.3"/>
+    <path d="M10,0 L10,-15 L0,-20 L0,-5 Z" fill="#1e3020" stroke="#1e3020" stroke-width="0.3"/>
+    <path d="M-10,-15 L0,-22 L10,-15 L0,-8 Z" fill="#3a7a4a" stroke="#1e3020" stroke-width="0.3"/>
+    <path d="M12,4 L12,-8 L18,-11 L18,1 Z" fill="#2a5a3a" stroke="#1e3020" stroke-width="0.3"/>
+    <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">RESIDENTIAL</text>
+  </g>
+
+  {/* Zone 3 — Industrial (orange) */}
+  <g transform="translate(530,290)">
+    <path d="M-35,6 L0,-12 L35,6 L0,24 Z" fill="#2a1e1a" stroke="#5a3a2a" stroke-width="0.5"/>
+    {/* Factory */}
+    <path d="M-15,0 L-15,-20 L0,-27 L0,-7 Z" fill="#5a3a2a" stroke="#3a2a1e" stroke-width="0.3"/>
+    <path d="M15,0 L15,-20 L0,-27 L0,-7 Z" fill="#3a2a1e" stroke="#3a2a1e" stroke-width="0.3"/>
+    <path d="M-15,-20 L0,-27 L15,-20 L0,-13 Z" fill="#6a4a3a" stroke="#3a2a1e" stroke-width="0.3"/>
+    {/* Smokestack */}
+    <rect x="5" y="-38" width="4" height="15" fill="#4a3a2a" stroke="#3a2a1e" stroke-width="0.3"/>
+    <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b4a">INDUSTRIAL</text>
+  </g>
+
+  {/* Infrastructure overlays — roads connecting zones */}
+  <line x1="255" y1="280" x2="365" y2="260" stroke="#4a5a6e" stroke-width="2" stroke-linecap="round"/>
+  <line x1="435" y1="265" x2="495" y2="285" stroke="#4a5a6e" stroke-width="2" stroke-linecap="round"/>
+  <line x1="300" y1="300" x2="490" y2="310" stroke="#4a5a6e" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  {/* ZONING FLAGS */}
+  <g transform="translate(185,250)">
+    <line x1="0" y1="0" x2="0" y2="-20" stroke="#4a5a6e" stroke-width="0.8"/>
+    <path d="M0,-20 L10,-17 L0,-14" fill="#4a9eff" stroke="none"/>
+  </g>
+  <g transform="translate(375,230)">
+    <line x1="0" y1="0" x2="0" y2="-20" stroke="#4a5a6e" stroke-width="0.8"/>
+    <path d="M0,-20 L10,-17 L0,-14" fill="#4aff8b" stroke="none"/>
+  </g>
+  <g transform="translate(510,268)">
+    <line x1="0" y1="0" x2="0" y2="-20" stroke="#4a5a6e" stroke-width="0.8"/>
+    <path d="M0,-20 L10,-17 L0,-14" fill="#ff6b4a" stroke="none"/>
+  </g>
+
+  {/* APPROVAL STAMP STATION — beside table */}
+  <g transform="translate(620,310)">
+    {/* Stamp base */}
+    <path d="M-18,5 L0,-4 L18,5 L0,14 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Stamp handle */}
+    <rect x="-6" y="-30" width="12" height="25" rx="2" fill="#5a4a35" stroke="#3a2a1e" stroke-width="0.4"/>
+    {/* Rubber bottom */}
+    <rect x="-10" y="-8" width="20" height="6" rx="1" fill="#ff6b4a" stroke="#c04020" stroke-width="0.3" opacity="0.7"/>
+    {/* Ink pad */}
+    <path d="M-20,20 L0,10 L20,20 L0,30 Z" fill="#1a1a30" stroke="#2a2a40" stroke-width="0.4"/>
+    <path d="M-16,20 L0,12 L16,20 L0,28 Z" fill="#2a1a40" stroke="none"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b4a">APPROVED</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">CITY PLANNING MODEL</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Zoning enforces separation · roads define integration · flags mark governance</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">3 zones · infrastructure overlay · approval stamp</text>
+</svg>
+<figcaption>Enterprise architecture governance as a city planning model: zones (commercial, residential, industrial) enforce separation of concerns. Roads between zones define integration contracts. Zoning flags mark governance policies. The approval stamp station ensures changes pass review before modifying the city plan.</figcaption>
+</figure>
+
+## Define the pattern before reusing it
+
+Write a pattern with enough structure to test whether it applies:
+
+1. **Name and intent:** what recurring outcome or problem does it address?
+2. **Context:** which organization, process, data, scale, threat, and lifecycle conditions are assumed?
+3. **Problem and forces:** what goals, constraints, conflicts, and failure pressures must be balanced?
+4. **Candidate solution:** which business responsibilities, data, applications, interfaces, and technology are involved?
+5. **Resulting context:** what becomes easier, what new dependencies and risks appear, and what is deliberately left unresolved?
+6. **Evidence and ownership:** which implementations support the pattern, who maintains it, when was it reviewed, and what would invalidate it?
+
+The forces matter more than the label. “Centralize identity” may address inconsistent account lifecycle and audit, but it also creates availability, privacy, recovery, and federation constraints. The pattern is useful only if it makes these trade-offs visible.
+
+## Match the problem, not the pattern name
+
+Before applying a catalogue entry, compare its assumptions with the real environment:
+
+| Fit check | Questions |
+|---|---|
+| Problem recurrence | Is this the same underlying problem, or only a similar diagram? |
+| Business driver | Which measurable outcome or risk does the pattern improve? |
+| Context | Do users, process, data authority, scale, threat, and regulatory scope match? |
+| Forces | Are the constraints and trade-offs similar enough for the same solution to work? |
+| Dependencies | Does it rely on other patterns, platforms, teams, or capabilities that are available? |
+| Cost and capacity | Can the organization fund, operate, secure, and evolve the solution? |
+| Counter-evidence | What observation would show that this pattern is a poor fit? |
+
+Do not infer fit from a successful example alone. A reference case proves that a solution worked under that case's conditions; it does not establish that your context shares those conditions. If a critical assumption differs, adapt the pattern and record the variation, or select another approach.
+
+## Use views to serve stakeholder concerns
+
+No single diagram can answer every architecture question. Build a small set of connected views from stakeholder concerns:
+
+- **Holistic view:** show business capabilities/processes and the data, applications, and technology they depend on. Use it to expose cross-layer impact and major ownership boundaries.
+- **Business view:** show actors, responsibilities, process steps, decision points, and outcomes. Use it to verify that the design supports the real work and its exceptions.
+- **Data and application view:** show authoritative data, application responsibilities, interfaces, and key flows. Use it to test ownership, duplication, semantic contracts, and change coupling.
+- **Technology view:** show runtime, deployment, network, identity, resilience, and operational boundaries at the level needed for the decision.
+
+Choose viewpoint detail by concern. Executives may need business outcome, cost, risk, and transition choices; delivery teams need contracts, dependencies, migration, and failure behavior; auditors need control ownership and evidence. Keep definitions aligned across views. A diagram is a projection with omissions, so state what it does not claim to show.
+
+## Compose patterns without building a pattern maze
+
+An enterprise solution often combines business, support, and infrastructure patterns. A business interaction may rely on shared financial or information services, identity and access, monitoring, and communication channels. Pattern relationships help reveal those dependencies, but every additional pattern increases interfaces, ownership, and review work.
+
+Set a recursion boundary: follow a dependency only when it changes the decision, exposes a critical risk, or creates a real prerequisite. Check for contradictions between patterns—for example, a centralized access design and a need for disconnected operation, or shared information and strict purpose limitation. Resolve the conflict at the requirement and ownership level; do not paste two reference diagrams together and call the result an architecture.
+
+Prefer the minimum viable pattern composition that meets the drivers. Explicitly name shared capabilities, local responsibilities, integration contracts, and exception paths. A catalogue's connectivity count or reuse score is a navigation aid, not a value measure.
+
+## Move from current state to a governed target
+
+Patterns support an architecture roadmap when they connect a desired outcome to a feasible sequence of changes. For each candidate, record:
+
+- current systems and capabilities affected, their owners, and known constraints;
+- target behavior and the measurable gap it closes;
+- prerequisites, data migration, interface changes, and organizational work;
+- transitional states where old and new systems coexist;
+- risk controls, rollback or recovery, and evidence needed at each gate;
+- cost, capacity, dependencies, and the point at which the pattern should be reconsidered.
+
+Do not treat the target architecture as a single end-state diagram. Large enterprise changes often require intermediate states, coexistence, and explicit retirement. A pattern that improves the destination can still be a bad next step if prerequisites, funding, or operational ownership are missing.
+
+Use architecture governance to make decisions and exceptions visible, not to force ceremonial approval. Define which decisions are local, which affect shared interfaces or controls, who can accept residual risk, and what evidence is required. Record a justified deviation and its expiry/review condition; untracked exceptions become accidental architecture. Review the catalogue as products, threats, regulation, teams, and observed failures change.
+
+## Keep patterns distinct from other architecture artifacts
+
+| Artifact | Primary purpose | What it does not establish |
+|---|---|---|
+| Pattern | Reusable response to a recurring problem and forces | That this instance fits or is approved |
+| Standard or guardrail | Required constraint within a defined scope and authority | That the selected design meets the user outcome |
+| Reference architecture | Coherent example or starting architecture for a class of systems | That its components and deployment match a new context |
+| Architecture decision record | Captures a specific decision, alternatives, evidence, and consequences | A reusable rule for every future system |
+| As-is/target model | Describes a selected current or desired state | The migration sequence or unresolved risk unless shown |
+
+Use patterns to inform options, standards to constrain choices, reference architectures to accelerate a fit-tested design, decision records to preserve instance reasoning, and roadmaps to sequence change. Keep links between them so a future reviewer can trace why a project adopted or departed from a pattern.
+
+## Core judgments
+
+- Reuse reduces repeated reasoning only when the pattern preserves context, forces, consequences, and ownership. Copying a solution without its assumptions copies risk.
+- Enterprise scope is about cross-boundary decisions and dependencies, not necessarily one centrally owned mega-diagram or one technology stack.
+- Views are built for concerns and omit information by design. Keep their terms consistent and do not mistake a view for the whole system.
+- Pattern composition can expose prerequisites but can also create dependency sprawl. Follow only dependencies that change the decision or risk.
+- Governance should clarify decision rights, evidence, and exceptions. If exceptions are invisible, policy compliance cannot be assessed.
+- A desired architecture is not a migration plan. Sequence transitional states, owners, funding, and retirement explicitly.

@@ -1,0 +1,32 @@
+---
+title: "集成、编排与观测工具链"
+description: "LangChain 面向模型工具集成，LangGraph 面向有状态编排，LangSmith 面向追踪评估。"
+section: ai-roadmap
+order: 706
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-execution-and-harness, fde-case-exercise, roadmap-how-does-langgraph-work, roadmap-how-does-claude-code-work]
+status: reviewed
+---
+
+## 底层机制
+
+LangChain 面向模型工具集成，LangGraph 面向有状态编排，LangSmith 面向追踪评估。能力可组合或用等价服务替代。当前 API 与托管隐私政策需按版本核实。
+
+## 客户场景中的判断与验证
+
+简单检索服务可用直接 SDK 加既有遥测。有持久分支需求时评估图编排与追踪。比较总维护、状态恢复及数据暴露。
+
+## 工程判断检查点
+
+架构评审：将必需能力映射至最简组件，再核实特定版本接口及部署政策。追踪 SaaS 对客户载荷可能需要独立数据处理批准。
+
+## 常见问题与进阶实例
+
+图编排不取代模型集成，可共存替代。LangSmith 追踪评估可经兼容 SDK 集成其他栈；部署许可开源组件依版需查文档。框架可自动埋点，但权威结果需显式配置业务跨度。
+
+只读问答模型 SDK 加追踪可足够，审批持久再加图。核追踪敏感范围相关抽样，比依赖托管成本，不将客户数据发未经批准端点。
+
+## 实例推演与验证
+
+- 支持原型区分模型工具组合、状态机执行与追踪评估职责。同夹具比较直接实现及框架版，查每运行证据、路由审批结果。控制追踪脱敏保留；追踪解释执行，留出测试测质量。

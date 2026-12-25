@@ -1,0 +1,48 @@
+---
+title: "KV 缓存公式与复用"
+description: "自回归注意力复用既往键值投影，而非重复计算。"
+section: ai-roadmap
+order: 1005
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-gpu-memory-for-70b-model, roadmap-paged-attention-in-llms]
+status: reviewed
+---
+
+## 底层机制
+
+自回归注意力复用既往键值投影，而非重复计算。常规布局字节≈2 × 层数 × KV 头 × 头维 × 词元 × 序列 × 元素字节。具体模型表征可能不同。
+
+## 客户场景中的判断与验证
+
+32 层、8 KV 头、128 维、BF16 每词元序列约 128 KiB，8192 词元约 1 GiB。联合追踪上下文并发，缓存归属及前缀资格影响租户隔离。
+
+## 工程判断检查点
+
+权衡：分组查询注意力相对查询头减少 KV 头，可能降低缓存存储。使用实际架构与缓存精度；改变表征可能影响质量及支持。
+
+## 常见问题与进阶实例
+
+新词元仍计算投影、对缓存键值注意、前馈 logits，避免重算旧 KV。跨请求复用需运行时支持、精确合格共享前缀及安全范围，非任意相似。上下文限、滑窗淘汰压缩重开限制增长，权威状态另存。
+
+KV 用内存换计算，长并发可瓶颈。128 KiB/词元序列，4k→8k 常规缓存.5→1 GiB。比实际布局精度、前缀命中淘汰及质量，特别截断后。
+
+### 可复现实验与校验
+
+按架构负载计算缓存非总参数。
+
+```python
+layers, kv_heads, head_dim, bytes_per = 32, 8, 128, 2
+per_token = 2 * layers * kv_heads * head_dim * bytes_per
+assert per_token == 128 * 1024
+assert per_token * 8192 == 1024**3
+```
+
+
+## 实例推演与验证
+
+- 每层缓存历史投影键值，当前查询仍注意这些位置。32层8KV头128维FP16，每词元131072字节，4096词元512MiB。容差内对照缓存与无缓存logits并隔离请求状态。
+
+## 参考资料
+
+- [NVIDIA Technical Blog – Inference optimization](https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/)

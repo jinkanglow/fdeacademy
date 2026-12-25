@@ -1,0 +1,48 @@
+---
+title: "How does the Bias-Variance Tradeoff work?"
+description: "Under squared loss the expected prediction error can be decomposed into squared bias, variance and irreducible noise under standard assumptions."
+section: ai-roadmap
+order: 106
+difficulty: beginner
+estimatedMinutes: 12
+related: [ml-decision-foundations, training-and-context-mechanics, roadmap-train-validation-test-split, roadmap-epoch-batch-and-iteration]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Under squared loss the expected prediction error can be decomposed into squared bias, variance and irreducible noise under standard assumptions. More flexible models can reduce approximation bias while increasing sensitivity to sampled data.
+
+## Customer decision and evidence
+
+If training and validation errors are high, investigate missing features and underfitting. Low training error and unstable validation across splits indicate variance or leakage. Compare learning curves before changing architecture.
+
+## Decision checkpoint
+
+Diagnostic — Increase sample size while holding architecture fixed. If the validation gap shrinks, more representative data may help; if both curves converge at unacceptable error, inspect features, objective or capacity.
+
+## Common questions and worked examples
+
+For noisy quadratic data, a linear fit misses curvature regardless of sample count, while a very high degree polynomial can follow noise and extrapolate wildly. Fit several degrees at multiple training sizes; plot training and validation curves with uncertainty. High bias and variance can coexist, especially with poor representation and unstable estimation.
+
+More data can improve estimation but may not remove approximation bias; less regularization or useful features can help. Training longer fixes optimization failure only if loss has not converged. Zero training error is a warning, not conclusive proof of bad generalization; modern overparameterized models sometimes generalize.
+
+Irreducible noise is defined relative to available predictors; acquiring a missing predictor can lower the effective noise floor.
+
+### Reproducible calculation and test
+
+The sample mean estimates a constant predictor. More training examples reduce estimator variance, but cannot express a curved relationship.
+
+```python
+from statistics import mean
+xs = [-2, -1, 0, 1, 2]
+ys = [x*x for x in xs]
+constant = mean(ys)
+mse = mean((y-constant)**2 for y in ys)
+assert mse > 0
+assert mean((y-x*x)**2 for x,y in zip(xs,ys)) == 0
+```
+
+## Applied example verification
+
+- Compare a straight-line, quadratic and highly flexible predictor on the same noisy sample at several dataset sizes. Straight line misses curvature; a high-degree model may fit noise and extrapolate unstably. Large train/validation gap suggests estimation or leakage issues; high errors in both may indicate capacity, missing predictors or optimization. Adjust regularization/feature set on validation and recheck across seeds rather than assume more complexity helps.

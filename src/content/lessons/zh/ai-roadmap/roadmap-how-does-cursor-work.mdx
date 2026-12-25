@@ -1,0 +1,37 @@
+---
+title: "AI 编辑器的代码上下文与变更验证"
+description: "AI 编辑器结合模型推理、代码上下文、补全、检索及智能体编辑。"
+section: ai-roadmap
+order: 708
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-execution-and-harness, fde-case-exercise, roadmap-how-does-claude-code-work]
+status: reviewed
+---
+
+## 底层机制
+
+AI 编辑器结合模型推理、代码上下文、补全、检索及智能体编辑。索引时效、选定文件和用户组织设置决定可用上下文。建议只是候选改动。
+
+## 客户场景中的判断与验证
+
+要求有界修复，在实际分支检查导入、调用者行为和测试。以运行证据验证建议并拒绝无关编辑。连接客户仓库前核实配置相关代码隐私。
+
+## 工程判断检查点
+
+流程检查：接受重构前对比选定文件上下文与仓库引用。切换分支后检查索引更新，实际构建测试，不能依赖编辑器建议。
+
+## 常见问题与进阶实例
+
+Cursor 为基于 VS Code 派生代码的 AI 编辑器，产品依版本套餐。模型可远程经选择厂商或支持本地路径，勿假定全本地。上下文可选文件搜索索引片段及会话，不一定整库，但实流设置必核。
+
+Chat/Agent 工具编辑依当前 UI，权限配控自主。客户仓库查隐私配置批准提供者、范围、差异测试；切分支及索引更新后测。
+
+
+## 实例推演与验证
+
+- 受控仓库比行内补全、聊天解释与多文件代理修改。预算内检索符号定义引用及语义候选，查索引过时忽略文件。定向补丁、跑测试审差异冲突。测正确编辑延迟及意外修改。
+
+## 参考资料
+
+- [Cursor engineering blog – Codebase indexing](https://cursor.com/blog/secure-codebase-indexing)

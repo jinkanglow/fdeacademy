@@ -1,0 +1,32 @@
+---
+title: "GPU 并行矩阵计算与内存"
+description: "GPU 执行众多线程并利用分块矩阵乘等数据并行操作。"
+section: ai-roadmap
+order: 1204
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-deployment, model-selection-and-inference, roadmap-llm-deployment-in-production, roadmap-how-do-cuda-kernels-work]
+status: reviewed
+---
+
+## 底层机制
+
+GPU 执行众多线程并利用分块矩阵乘等数据并行操作。计算吞吐、带宽、内存层级及核利用率决定延迟。高峰 FLOPS 下解码仍可能受带宽限制。
+
+## 客户场景中的判断与验证
+
+估计权重读流量，测小批解码带宽，再与算术主导长预填充比较。按支持精度、容量、有效吞吐和成本选加速器，不能只看宣传 FLOPS。
+
+## 工程判断检查点
+
+Roofline 直觉：比较算术强度（每传输字节运算数）与硬件算力带宽。低强度解码可能从内存与批处理获益高于更高标称算力。
+
+## 常见问题与进阶实例
+
+CPU 可训练，大并行稠密负载常慢。FP16 BF16 减存储加速支持操作，低精数值问题，混精及损失缩放（特别 FP16）按设置帮助。框架优化核无需常写 CUDA。
+
+超卡可分片卸载量化或训练梯度检查点，通信计算取舍。推理通常无梯度优化器但 KV 并发可大。CPU/GPU 同负载预热同步时间内存质量容差，分训练服务算术强度。
+
+## 实例推演与验证
+
+- 2×3矩阵乘3×4得2×4共24乘累加。GPU核并行分块，算术强度决定计算或带宽主导。比CPU/GPU含传输预热同步；训练另存梯度激活优化器状态。测峰VRAM。

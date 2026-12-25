@@ -1,0 +1,37 @@
+---
+title: "What is an Agentic Workflow? AI Agent vs Workflow Explained"
+description: "A workflow is an explicit sequence or graph of operations; agentic workflow embeds model decisions at uncertain transition points."
+section: ai-roadmap
+order: 606
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-ai-agent-vs-agentic-ai, roadmap-how-does-function-calling-work-in-llms]
+status: reviewed
+---
+
+## Underlying mechanism
+
+A workflow is an explicit sequence or graph of operations; agentic workflow embeds model decisions at uncertain transition points. Known steps can be deterministic, saving cost and improving auditability. Dynamic transitions must be bounded.
+
+## Customer decision and evidence
+
+Invoice processing can parse, validate totals, apply policy and route exceptions. Use a model for ambiguous descriptions but code for arithmetic and authorization. Compare fixed and dynamic paths by failure handling, latency and maintenance.
+
+## Decision checkpoint
+
+Transition test — For every branch define precondition, allowed tool, next state and terminal failure. Simulate missing evidence and approval timeout; no transition should rely solely on generated confidence.
+
+## Common questions and worked examples
+
+Execution of tools belongs to runtime, even if model selects calls. Workflows and agents can be combined: deterministic control for rules and model choices for ambiguity. Step limits prevent repetitive cycles.
+
+Orchestrator-workers may be fixed fan-out or dynamic delegation depending on selection and merge policy; label reflects control, not number of agents. For two independent reports, fan-out read-only retrieval, join validated evidence, then check approvals before write. Explicitly model conditional transitions, failure states and bounded retries; compare direct workflow before paying coordination cost.
+
+
+## Applied example verification
+
+- Represent document processing as a dependency graph: extract facts, parallel checks, conditional exception route, approved final output. A fixed workflow makes each transition inspectable; adaptive diagnostic branches may use a bounded agent. Inject failed checks and timeouts; require idempotent transitions and evidence-preserving joins.
+
+## References
+
+- [Anthropic – Building effective agents](https://www.anthropic.com/research/building-effective-agents)

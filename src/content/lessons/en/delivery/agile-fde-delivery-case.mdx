@@ -1,0 +1,53 @@
+---
+title: "FDE delivery simulation: evidence-driven agile judgment"
+description: "Apply lifecycle selection, flow, engineering assurance and change management to a single enterprise implementation."
+section: delivery
+order: 17
+difficulty: intermediate
+estimatedMinutes: 16
+related: [agile-uncertainty-and-lifecycle, agile-measurement, agile-contracts-and-governance]
+status: reviewed
+---
+
+## Scenario and constraints
+
+An enterprise service desk handles 2,000 tickets per week with median active handling time of 12 minutes. It requests AI-assisted triage and policy lookup within eight weeks. Two systems expose inconsistent category IDs; one security review window is fixed at week six. A sponsor can allocate one subject expert for four hours weekly. Incorrect routing can delay urgent tickets. The delivery goal is to reduce active handling time while preserving quality and escalation reliability. The sponsor owns outcome priorities, users validate workflow fit, engineering owns implementation, and security/operations own release readiness.
+
+## Choose the delivery model
+
+Separate exploratory model/data work, incremental capability and predictable approval. Week one tests representative ticket samples, calculates a baseline, checks access and constructs exception fixtures. Week two integrates one supported category into an end-to-end sandbox slice. Weeks three through five expand independently usable categories and validate human fallback. Week six assesses assurance evidence already assembled. Weeks seven and eight stage rollout, verify outcomes and hand off operations, conditional on gate evidence.
+
+Use a charter and suitable-capacity team. The critical constraints are SME access, category mapping and release authorization. A risk register must identify trigger, owner, response and evidence. Ordering two weeks of UI polish ahead of category validation would increase the risk of sunk rework.
+
+## Flow and evidence
+
+| Work item | Completion evidence | Decision |
+|---|---|---|
+| Establish baseline | Stratified cases with adjudicated labels and handling-time boundaries | Select pilot category |
+| Resolve identity mapping | Versioned mapping, legacy and unknown-ID fixtures | Accept or restrict integration |
+| Build thin slice | Running workflow, authorized data, source-backed answer and fallback | Demonstrate to users |
+| Validate high-risk cases | Test urgent cases and false routing; user review | Expand or constrain scope |
+| Release readiness | Audit, rollback, owner, monitoring and support | Authorize staged rollout |
+| Adoption | Paired observed tasks, error and rework data | Expand, adjust or stop |
+
+Suppose the board shows seven implementation items and five awaiting validation; validation completes three per week, implementation completes six. The validation queue will grow by approximately three per week if those rates persist. Limit WIP, redirect engineering effort to testing and adjudication, agree an expert review slot, then compare throughput and quality. Avoid measuring success by started items.
+
+## Quantify business value carefully
+
+Assume the pilot covers 400 tickets weekly and 60% actually use the tool. If matched tasks save four active minutes each, gross saving is 400 × 0.6 × 4 = 960 minutes, or 16 hours weekly. If manual corrections and extra review require six hours, tentative net saving is ten hours/week. This is time capacity, not automatically cash saving. Check whether capacity is redeployed, service levels improve or costs really change. Record quality, adoption, mix and external effects.
+
+## Respond to changing evidence
+
+At week three, model accuracy is acceptable for common cases but urgent-case recall is below the predetermined acceptance threshold. Restrict automated routing of urgent cases, preserve human escalation, investigate label quality, improve the fallback and rerun representative evaluation. Do not use overall accuracy to average away this safety constraint. At week five, the customer asks for a new channel. Estimate impact on the release gate and propose deferral, substitution or a separately authorized increment with evidence.
+
+## Retrospective, procurement and transfer
+
+At each review, ask what changed in the evidence, which assumption remains risky, what decision is needed and whether the next increment still has value. At retrospective, choose a specific improvement such as mapping clarification before implementation, assign ownership and check the next cycle. Contract acceptance around usable increments and explicit dependencies. Transfer repository access, runbooks, evaluation data, prompt/model versions, monitoring alerts and escalation responsibility to the customer owner.
+
+## Exercise and scoring
+
+Write a one-page decision memo with lifecycle rationale, a thin slice, prioritized backlog, WIP policy, measurement plan, acceptance gate and rollout/rollback criteria. Score each dimension from zero (missing), one (described) to two (evidence and decision owner specified). A high score needs a credible response to failed urgent-case evaluation. A polished schedule alone earns no evidence credit.
+
+## Source
+
+Project Management Institute and Agile Alliance, *Agile Practice Guide* (2017), Chapters 1–7, Annexes A1–A3 and Appendices X2–X3; original applied simulation.

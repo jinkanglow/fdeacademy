@@ -1,0 +1,32 @@
+---
+title: "电话接入与媒体网关"
+description: "入呼到电话供应商或 SIP 网关，再建立连接语音运行时的媒体会话。"
+section: ai-roadmap
+order: 1337
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-language-switching-in-voice-agents, roadmap-sip-and-rtp]
+status: reviewed
+---
+
+## 底层机制
+
+入呼到电话供应商或 SIP 网关，再建立连接语音运行时的媒体会话。来电显示、会话身份、媒体协商和路由语义不同。电话号码不能单独证明身份。
+
+## 客户场景中的判断与验证
+
+测试号码映射、编解码、双向音频、断开及转接。敏感账户操作另做认证，用通话 ID 关联追踪。测包含振铃转接的并发会话。
+
+## 工程判断检查点
+
+媒体测试：记录会话建立、媒体附接、首包、双向音频和断开。通话登记与账户认证分离；追踪运行时启动前放弃。
+
+## 常见问题与进阶实例
+
+电话厂商经 SIP trunk 可编程网关接口连信令媒体应用；webhook 常路由非必需。音块依编解码分包，电话 RTP 常20ms。8kHz 单PCM16 20ms=160样本320字节，G.711负载160字节加头。
+
+重采16kHz 匹配 ASR 无法恢复失高频。入拨→提供商路由→会话媒体→解码重采→ASR，核协商音频双向包断开。呼叫关联不等身份认证。
+
+## 实例推演与验证
+
+- 追踪来电webhook认证会话双向音频流编码转换工具管线。20ms帧2秒话约100帧，序号时间戳检缺口。出TTS转协商格式插话清播放；测重复webhook挂断清理。

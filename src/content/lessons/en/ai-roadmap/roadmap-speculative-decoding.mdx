@@ -1,0 +1,32 @@
+---
+title: "What is Speculative Decoding and How Does It Make LLMs Faster?"
+description: "Speculative decoding uses a draft mechanism to propose several tokens and target model to verify in parallel."
+section: ai-roadmap
+order: 1008
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-continuous-batching-in-llms, roadmap-prefill-decode-disaggregation]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Speculative decoding uses a draft mechanism to propose several tokens and target model to verify in parallel. Exact variants correct the sampling distribution according to acceptance/rejection rules. Gains depend on draft cost, acceptance and target workload.
+
+## Customer decision and evidence
+
+If draft is cheap and many proposed tokens accepted, fewer target forward passes may be needed. Low acceptance wastes work. Benchmark accepted tokens per verification, quality/distribution equivalence for the algorithm and actual p95.
+
+## Decision checkpoint
+
+Ablation — Compare no draft and several draft lengths/configurations. Inspect target acceptance per request class and total GPU usage; verify sampling equivalence only for the algorithm that guarantees it.
+
+## Common questions and worked examples
+
+Draft proposals are verified by target; exact algorithms use rejection sampling corrections preserving distribution, while approximate variants may alter quality. Low acceptance or costly draft can slow generation. Compatible tokenizer/token mapping is required by many classic variants, some methods support different tokenization alignment; inspect implementation.
+
+Separate draft not mandatory: auxiliary prediction heads, self-speculation or n-gram draft may propose. Example draft suggests four tokens, target accepts first two and rejects third, then emits corrected token; later proposals discarded. Measure accepted tokens per target forward, draft overhead, output distribution/quality and end-to-end latency by task.
+
+## Applied example verification
+
+- Draft four tokens and target verifies them in parallel. With stochastic exact algorithm, accept sampled token with min(1,p_target/p_draft); on rejection sample normalized positive residual. If draft probability 0.6 and target 0.3, acceptance 0.5. Compare accepted tokens per round, draft+verification time and distribution agreement; poor acceptance can erase gains.

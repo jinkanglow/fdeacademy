@@ -1,0 +1,174 @@
+---
+title: Real-Time Voice Agent Systems
+description: Design streaming voice interfaces, interruption handling and measurable task completion.
+section: ai-engineering
+order: 11
+difficulty: advanced
+estimatedMinutes: 30
+related: [agent-execution-and-harness, model-deployment, human-ai-workflows]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="va-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <filter id="va-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* SWITCHBOARD CABINET */}
+  <g transform="translate(360,250)">
+    {/* Cabinet body left */}
+    <path d="M-200,-130 L0,-200 L0,80 L-200,10 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Cabinet body right */}
+    <path d="M200,-130 L0,-200 L0,80 L200,10 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Cabinet top */}
+    <path d="M-200,-130 L0,-200 L200,-130 L0,-60 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+
+    {/* PLUG BOARD — grid of sockets */}
+    <g transform="translate(-80,-60)">
+      {/* Socket rows */}
+      <g opacity="0.7">
+        {/* Row 1 */}
+        <circle cx="0" cy="0" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="20" cy="0" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="40" cy="0" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="60" cy="0" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="80" cy="0" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="100" cy="0" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="120" cy="0" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="140" cy="0" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        {/* Row 2 */}
+        <circle cx="0" cy="20" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="20" cy="20" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="40" cy="20" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="60" cy="20" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="80" cy="20" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="100" cy="20" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="120" cy="20" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="140" cy="20" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        {/* Row 3 */}
+        <circle cx="0" cy="40" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="20" cy="40" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="40" cy="40" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="60" cy="40" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="80" cy="40" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="100" cy="40" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="120" cy="40" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+        <circle cx="140" cy="40" r="4" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+      </g>
+      {/* Plugged cables (active connections) */}
+      <circle cx="20" cy="0" r="3" fill="#4aff8b" opacity="0.6"/>
+      <circle cx="80" cy="20" r="3" fill="#4a9eff" opacity="0.6"/>
+      <circle cx="40" cy="40" r="3" fill="#ff6b4a" opacity="0.6"/>
+      {/* Cable cords hanging */}
+      <path d="M20,4 C20,30 80,15 80,24" fill="none" stroke="#4aff8b" stroke-width="1.5" opacity="0.5"/>
+      <path d="M80,24 C80,50 40,35 40,44" fill="none" stroke="#4a9eff" stroke-width="1.5" opacity="0.5"/>
+    </g>
+
+    {/* SIGNAL LAMPS — above plug board */}
+    <g transform="translate(-60,-100)">
+      <circle cx="0" cy="0" r="5" fill="#4aff8b" opacity="0.6" filter="url(#va-glow)"/>
+      <circle cx="20" cy="0" r="5" fill="#4a9eff" opacity="0.4"/>
+      <circle cx="40" cy="0" r="5" fill="#ff6b4a" opacity="0.3"/>
+      <circle cx="60" cy="0" r="5" fill="#4aff8b" opacity="0.6" filter="url(#va-glow)"/>
+      <circle cx="80" cy="0" r="5" fill="#ffa040" opacity="0.4"/>
+      <circle cx="100" cy="0" r="5" fill="#4a9eff" opacity="0.3"/>
+      <text x="50" y="-12" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">LINE STATUS</text>
+    </g>
+  </g>
+
+  {/* OSCILLOSCOPE (voice waveform) — right side */}
+  <g transform="translate(600,180)">
+    <rect x="-45" y="-40" width="90" height="80" rx="4" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-38" y="-33" width="76" height="55" rx="2" fill="#0d1117" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Waveform */}
+    <polyline points="-32,-5 -24,-15 -16,5 -8,-20 0,10 8,-10 16,15 24,-5 32,-15" fill="none" stroke="#4aff8b" stroke-width="1.2" opacity="0.8"/>
+    {/* Grid lines */}
+    <line x1="-35" y1="0" x2="35" y2="0" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="0" y1="-30" x2="0" y2="20" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Knobs */}
+    <circle cx="-25" cy="30" r="4" fill="#354050" stroke="#4a5a6e" stroke-width="0.3"/>
+    <circle cx="0" cy="30" r="4" fill="#354050" stroke="#4a5a6e" stroke-width="0.3"/>
+    <circle cx="25" cy="30" r="4" fill="#354050" stroke="#4a5a6e" stroke-width="0.3"/>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">WAVEFORM</text>
+  </g>
+
+  {/* OPERATOR HEADSET — top left */}
+  <g transform="translate(120,170)">
+    {/* Headband */}
+    <path d="M-20,0 Q0,-25 20,0" fill="none" stroke="#5a6b80" stroke-width="3" stroke-linecap="round"/>
+    {/* Left ear cup */}
+    <circle cx="-22" cy="5" r="10" fill="#354050" stroke="#2a3040" stroke-width="0.5"/>
+    <circle cx="-22" cy="5" r="6" fill="#2a3040"/>
+    {/* Right ear cup */}
+    <circle cx="22" cy="5" r="10" fill="#354050" stroke="#2a3040" stroke-width="0.5"/>
+    <circle cx="22" cy="5" r="6" fill="#2a3040"/>
+    {/* Microphone arm */}
+    <path d="M-22,15 Q-10,35 0,30" fill="none" stroke="#5a6b80" stroke-width="1.5"/>
+    <circle cx="0" cy="30" r="4" fill="#354050" stroke="#4a5a6e" stroke-width="0.4"/>
+    <text x="0" y="45" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">ASR + TTS</text>
+  </g>
+
+  {/* SPEAKING TUBES — connecting operator to board */}
+  <g opacity="0.4">
+    <path d="M140,195 C180,220 200,230 260,220" fill="none" stroke="url(#va-brass)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">TELEPHONE EXCHANGE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Headset (ASR/TTS) → Plug board (routing) → Signal lamps (status) → Scope (waveform)</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">stream · detect · route · speak</text>
+</svg>
+<figcaption>A voice agent system as a telephone exchange: the operator headset captures and produces audio (ASR/TTS), the plug board routes calls between channels, signal lamps track line status (active, waiting, error), and the oscilloscope displays the live voice waveform for monitoring turn-taking and latency.</figcaption>
+</figure>
+
+## Start from the conversation deadline
+
+A cascaded system streams audio into automatic speech recognition (ASR), sends partial or final text to a language model, and converts generated text to audio with text-to-speech (TTS). A speech-to-speech system models audio interactions more directly. Cascades expose transcripts for inspection, replacement and deterministic validation. Direct audio models may preserve prosody better, depending on the model. Benchmark accents, background noise, language switches and domain vocabulary using actual calls.
+
+Full duplex supports simultaneous input and output. Half duplex alternates turns. Voice activity detection estimates speech presence, while endpointing estimates completion of a turn. Silence alone confuses a thinking pause with completion. Detect unfinished structured values such as a phone number, and confirm consequential fields before invoking tools.
+
+## Streaming and transport
+
+WebRTC offers real-time media transport with congestion control and jitter handling. WebSocket provides ordered reliable messages over TCP, where retransmission can hold later messages behind a missing one. Telephony gateways may use SIP signaling and RTP media, with DTMF for keypad input. Measure packet loss, jitter, codec quality, reconnect behavior and the buffering imposed by each gateway.
+
+A latency budget might allocate 250 ms endpointing, 150 ms ASR finalization, 300 ms first model output, 150 ms TTS first audio and 100 ms transport/playout. Sequential total is 950 ms. Overlap can reduce the critical path. Measure from actual end of user speech to first audible response, alongside turn completion, p95 and interruption recovery. Filler speech can acknowledge progress while a tool runs but should never imply a confirmed action.
+
+## Interruption is a distributed state problem
+
+When a user interrupts, cancel generation and TTS, clear queued audio and track what was actually played. Reconcile conversation state with the heard prefix. Speech already emitted cannot be retracted. Distinguish backchannels, coughs and genuine interruptions using audio and conversational context; false positives require resumption without repeating completed words unnecessarily. Speculative generation from partial transcripts should be discarded on revision. Keep external writes behind final confirmation.
+
+| Scenario | Required behavior | Test |
+|---|---|---|
+| User corrects booking date | Replace tentative fields | No action uses the old date |
+| Tool times out | Reconcile outcome | No duplicate appointment |
+| Caller requests human | Transfer with summary and context | Recipient receives verified state |
+| Packet loss or silence | Recover or offer alternate channel | No silent successful completion |
+| Outbound call hits voicemail | Apply approved call policy | No unintended disclosure |
+
+Use pronunciation dictionaries and ASR vocabulary boosting where supported. Evaluate correction of names and numbers separately from overall word error rate. Track consent and retention requirements through the customer's applicable policies.
+
+## Prove value with a controlled pilot
+
+Begin with a read-only status inquiry and handoff, then add confirmed scheduling. Simulate noisy callers, interruptions, ambiguous identifiers, slow tools and disconnections. Actual task completion requires downstream records, not just a transcript saying the appointment is booked.
+
+For 100 simultaneous calls averaging 6 minutes, capacity depends on active media sessions, ASR/TTS concurrency, model tokens, tools and transfer capacity. Cost per resolved call includes telephony, audio/model usage, retries, failed transfers and human review. Compare with the current support baseline by resolution, escalation correctness, repeat contact and experience. Release expansion depends on those outcomes and the agreed latency envelope.
+
+## Design real-time turn decisions and safe outcomes
+
+Cascaded ASR → LLM → TTS separates recognition, reasoning and speech; direct speech-to-speech architectures can model audio representations and overlapping dialogue, with different observability and cost. VAD estimates speech-active frames, endpointing estimates completion, and turn policy chooses when to speak. A fixed 300 ms silence threshold may truncate a slowly dictated identifier. Use field completeness, conversational context, adaptive silence and acoustic evidence, with minimum/maximum wait. Backchannels such as brief agreement or a cough should not automatically cancel a response; a genuine correction must be able to stop it promptly. Distinguish predicted end of turn from actual media playback and record the prefix heard by the caller. A canceled turn must reject any late audio chunks, while independently reconciling already submitted tool actions.
+
+For 20 ms 8 kHz mono PCM16, each frame contains 160 samples and 320 bytes before transport headers. Resampling to the recognizer's input format does not restore missing telephone-bandwidth information. WebRTC provides real-time media mechanisms, while ordered reliable WebSocket/TCP can delay later audio after packet loss. Instrument actual audible delay: endpoint/ASR completes .30s after speech, model first useful phrase .65s, first synthesized sample .80s, first audible sample .95s. Total first-audio latency is .95s; don't sum stage timestamps or individual percentiles. Stream chunks on meaningful boundaries and prevent incomplete values from being spoken as confirmed. Slow tools need truthful progress and a deadline rather than repeated filler.
+
+## Evaluate voice and guard the effect boundary
+
+Build an audio test cohort spanning noise, different speaking rates/languages, interruptions, incomplete fields, exact amounts/dates, and slow or failed tools. Word error rate counts substitutions, deletions and insertions divided by reference words; a low rate can hide wrong appointment dates. Measure first useful audio, cutoff rate, false interruption, field exactness, confirmed downstream state and human handoff acceptance. A simulator can generate repeatable scenarios but may behave unrealistically; verify the gold task state and use permitted human samples for experience and audio. Do not equate containment or short calls with resolution.
+
+The model proposes a tool call, the backend checks identity, authorization, confirmation and policy before commit. Use independently verified authentication, not the sound of a caller's voice alone. Reject invalid or stale field versions, handle timeout by reconciling the authoritative outcome, and avoid narrating success until verified. For sensitive spoken/DTMF data, minimize logs and use the approved secure collection pathway. Streaming content moderation alone cannot protect a transactional effect. At steady arrival 100 new calls per minute and mean connected duration 3 minutes, expect about 300 active calls before ringing/transfer overhead. Evaluate quota in each ASR, model, TTS and telephony component, and cost per verified resolution including failures, transfers, idle capacity and review.
+
+## References
+
+- [AWS Machine Learning Blog – Comparing real-time speech architectures](https://aws.amazon.com/blogs/machine-learning/building-real-time-voice-assistants-with-amazon-nova-sonic-compared-to-cascading-architectures/)
+- [AWS Machine Learning Blog – Real-time voice streaming with WebRTC](https://aws.amazon.com/blogs/machine-learning/build-real-time-voice-streaming-applications-with-amazon-nova-sonic-and-webrtc/)

@@ -1,0 +1,32 @@
+---
+title: "What is barge-in in a voice AI agent?"
+description: "Barge-in allows user speech to interrupt active agent output."
+section: ai-roadmap
+order: 1312
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-unfinished-input-in-voice-agents, roadmap-interruption-vs-background-noise]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Barge-in allows user speech to interrupt active agent output. Detection must distinguish echo/noise and decide whether to pause or cancel. Cancellation spans generation, synthesis, transport queues and client playback.
+
+## Customer decision and evidence
+
+User says 'stop, wrong date' while agent speaks. Cancel old turn, flush queued audio, preserve heard prefix, invalidate tentative date and reprocess correction. External committed actions need separate reconciliation.
+
+## Decision checkpoint
+
+Cancellation invariant — Once a turn is cancelled, no late generated audio with that ID may play. Record last heard audio boundary and verify committed external actions are reconciled rather than canceled implicitly.
+
+## Common questions and worked examples
+
+Simple half-duplex or buffered pipeline may not listen during playback, so barge-in needs input capture plus cancellation. False barge-in from cough/echo/backchannel may pause output unnecessarily; classify agreement with context. Stop or clear audible playback first to meet user responsiveness, cancel upstream generation/synthesis to reduce waste; ordering depends transport and coordination.
+
+OpenAI Realtime client event conversation.item.truncate supports aligning an assistant audio message to heard duration, with transcript/context behavior defined by API version. Example stop at 1.2s of a 3s reply, preserve heard portion, cancel old output and process new turn. Verify no stale audio or repeated transaction effects.
+
+## Applied example verification
+
+- During outbound playback, run echo cancellation using playback reference, detect sustained user speech and distinguish brief acknowledgments. On confirmed barge-in cancel old generation, clear downstream queues and retain only actually played assistant content. Test interruptions within numbers, old chunks arriving late and echo-only input; measure detection-to-silence.

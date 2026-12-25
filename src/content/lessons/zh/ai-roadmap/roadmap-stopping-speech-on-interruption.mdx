@@ -1,0 +1,48 @@
+---
+title: "打断取消与迟到音频"
+description: "停止模型生成请求不会自动停止已排队或缓冲的合成音频。"
+section: ai-roadmap
+order: 1315
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-backchannels-in-voice-agents, roadmap-truncating-context-on-interruption]
+status: reviewed
+---
+
+## 底层机制
+
+停止模型生成请求不会自动停止已排队或缓冲的合成音频。取消须传播到 TTS、传输及播放，迟到回调绑定已取消轮次 ID。
+
+## 客户场景中的判断与验证
+
+测检测打断至最后可听采样时间。清播放缓冲并拒绝旧轮次块，测试取消竞争和断线。音频停止不能导致工具提交重放。
+
+## 工程判断检查点
+
+端到端测试：分别在 LLM 流、TTS 中、客户端已缓冲时注入取消。测各可听停止延迟，清空队列并断言旧块不播。
+
+## 常见问题与进阶实例
+
+电话网关可清排音；Twilio 双向 Media Streams 用 clear/mark 有文档语义，核流版本。淡出可减急切爆音但增小延迟勿阻快停。播放确认 mark/采样计数比服务发送更可靠估已听。
+
+早取消可按计费减后续计算输出，已生成发送仍可能收费。抖动缓冲吸收差异增播放延迟。20ms缓冲帧，mark 后取消测末可听，拒旧轮迟到块并核事务。
+
+重要传输细节：Twilio 可为被清空队列的音频返回 mark。记录 mark 是清空前播放确认还是清空导致；clear 后 mark 不证明已播放。
+
+### 可复现实验与校验
+
+取消独立上游生成，拒绝旧轮迟到音块。
+
+```python
+active_turn = 7
+cancelled = {7}
+active_turn = 8
+def may_play(chunk_turn):
+    return chunk_turn == active_turn and chunk_turn not in cancelled
+assert not may_play(7)
+assert may_play(8)
+```
+
+## 实例推演与验证
+
+- 使用单调响应ID。中断原子失效旧ID、取消模型TTS、清服务及支持客户端缓冲、丢迟到旧块。设备不可清队列已有200ms仍残音。记播放确认停止延迟旧块事件。

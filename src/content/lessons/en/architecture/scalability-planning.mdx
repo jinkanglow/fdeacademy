@@ -1,6 +1,6 @@
 ---
 title: Scalability and Performance Architecture
-description: How to plan for scale in enterprise systems — horizontal vs vertical scaling, caching, database strategies, and when scale actually matters.
+description: How to plan for scale in enterprise systems, horizontal vs vertical scaling, caching, database strategies, and when scale actually matters.
 section: architecture
 order: 6
 difficulty: advanced
@@ -9,7 +9,132 @@ related: [technology-selection, architecture-evaluation]
 status: reviewed
 ---
 
-Scalability is the ability of a system to handle increased load without proportional degradation in performance. It is one of the most discussed and most over-engineered aspects of enterprise software. An FDE needs to understand scaling patterns well enough to design systems that meet real requirements — and to push back when premature optimization threatens delivery timelines.
+Capacity planning begins with the workload and the resource that limits throughput. Measure saturation, queue growth and tail latency together. Scaling a component that has spare capacity only moves cost into the system.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="sc-block" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="sc-crane" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+
+  {/* FOUNDATION PLATE */}
+  <g transform="translate(300,400)">
+    <path d="M-220,0 L0,-55 L220,0 L0,55 Z" fill="#252830" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-220,0 L-220,10 L0,65 L0,55 Z" fill="#1e2228" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M220,0 L220,10 L0,65 L0,55 Z" fill="#181c22" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Corner bolts */}
+    <circle cx="-180" cy="-5" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="180" cy="-5" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="0" cy="-45" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="0" cy="45" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+  </g>
+
+  {/* EXISTING BLOCK STRUCTURE — 3x2 grid of modular blocks */}
+  {/* Row 1 (bottom) */}
+  <g transform="translate(200,350)">
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#5a6b80" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Stud bumps on top */}
+    <circle cx="-8" cy="-30" r="4" fill="#6a7d94" stroke="#4a5a6e" stroke-width="0.3"/>
+    <circle cx="8" cy="-30" r="4" fill="#6a7d94" stroke="#4a5a6e" stroke-width="0.3"/>
+  </g>
+  <g transform="translate(260,320)">
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#5a6b80" stroke="#1e2430" stroke-width="0.5"/>
+    <circle cx="-8" cy="-30" r="4" fill="#6a7d94" stroke="#4a5a6e" stroke-width="0.3"/>
+    <circle cx="8" cy="-30" r="4" fill="#6a7d94" stroke="#4a5a6e" stroke-width="0.3"/>
+  </g>
+  <g transform="translate(320,350)">
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#5a6b80" stroke="#1e2430" stroke-width="0.5"/>
+    <circle cx="-8" cy="-30" r="4" fill="#6a7d94" stroke="#4a5a6e" stroke-width="0.3"/>
+    <circle cx="8" cy="-30" r="4" fill="#6a7d94" stroke="#4a5a6e" stroke-width="0.3"/>
+  </g>
+
+  {/* Row 2 (top blocks) */}
+  <g transform="translate(230,290)">
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#4a7a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#3a6a4c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#2a5a3c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#5a9a7e" stroke="#1e2430" stroke-width="0.5"/>
+    <circle cx="-8" cy="-30" r="4" fill="#6aba98" stroke="#4a8a6e" stroke-width="0.3"/>
+    <circle cx="8" cy="-30" r="4" fill="#6aba98" stroke="#4a8a6e" stroke-width="0.3"/>
+  </g>
+  <g transform="translate(290,260)">
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#4a7a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#3a6a4c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#2a5a3c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#5a9a7e" stroke="#1e2430" stroke-width="0.5"/>
+    <circle cx="-8" cy="-30" r="4" fill="#6aba98" stroke="#4a8a6e" stroke-width="0.3"/>
+    <circle cx="8" cy="-30" r="4" fill="#6aba98" stroke="#4a8a6e" stroke-width="0.3"/>
+  </g>
+
+  {/* CRANE — lifting a new block into place */}
+  <g transform="translate(480,160)">
+    {/* Vertical mast */}
+    <rect x="-5" y="-30" width="10" height="250" fill="url(#sc-crane)" stroke="#806020" stroke-width="0.5"/>
+    {/* Cross lattice on mast */}
+    <line x1="-5" y1="0" x2="5" y2="20" stroke="#806020" stroke-width="0.4"/>
+    <line x1="5" y1="0" x2="-5" y2="20" stroke="#806020" stroke-width="0.4"/>
+    <line x1="-5" y1="40" x2="5" y2="60" stroke="#806020" stroke-width="0.4"/>
+    <line x1="5" y1="40" x2="-5" y2="60" stroke="#806020" stroke-width="0.4"/>
+    <line x1="-5" y1="80" x2="5" y2="100" stroke="#806020" stroke-width="0.4"/>
+    <line x1="5" y1="80" x2="-5" y2="100" stroke="#806020" stroke-width="0.4"/>
+    {/* Jib arm */}
+    <rect x="-180" y="-35" width="200" height="6" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    {/* Counter-jib */}
+    <rect x="20" y="-35" width="60" height="6" rx="1" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+    {/* Counterweight */}
+    <rect x="55" y="-50" width="20" height="15" rx="1" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Cable from jib to block */}
+    <line x1="-120" y1="-29" x2="-120" y2="30" stroke="#8a9ab0" stroke-width="0.8" stroke-dasharray="3,2"/>
+    {/* Hook */}
+    <circle cx="-120" cy="30" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <path d="M-124,30 Q-128,40 -120,42 Q-112,40 -116,30" fill="none" stroke="#c8a84a" stroke-width="1"/>
+  </g>
+
+  {/* NEW BLOCK being lifted (lit accent — the part to watch) */}
+  <g transform="translate(360,195)">
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#e8ecf0" stroke="#c0c8d0" stroke-width="0.6"/>
+    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#d0d8e0" stroke="#c0c8d0" stroke-width="0.6"/>
+    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#b8c0d0" stroke="#c0c8d0" stroke-width="0.6"/>
+    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#e8ecf0" stroke="#c0c8d0" stroke-width="0.6"/>
+    <circle cx="-8" cy="-30" r="4" fill="#f0f4f8" stroke="#c0c8d0" stroke-width="0.3"/>
+    <circle cx="8" cy="-30" r="4" fill="#f0f4f8" stroke="#c0c8d0" stroke-width="0.3"/>
+    <text x="0" y="-20" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a5a6e">NEW</text>
+  </g>
+
+  {/* LOAD METERS on columns */}
+  <g transform="translate(165,330)">
+    <circle cx="0" cy="0" r="8" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="6" fill="#0d1117"/>
+    <line x1="0" y1="0" x2="3" y2="-4" stroke="#4aff8b" stroke-width="0.6"/>
+    <circle cx="0" cy="0" r="1" fill="#4aff8b"/>
+    <text x="0" y="14" text-anchor="middle" font-family="monospace" font-size="5" fill="#3d4a5c">42%</text>
+  </g>
+  <g transform="translate(385,330)">
+    <circle cx="0" cy="0" r="8" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="6" fill="#0d1117"/>
+    <line x1="0" y1="0" x2="4" y2="-2" stroke="#c8a84a" stroke-width="0.6"/>
+    <circle cx="0" cy="0" r="1" fill="#c8a84a"/>
+    <text x="0" y="14" text-anchor="middle" font-family="monospace" font-size="5" fill="#3d4a5c">71%</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">MODULAR BUILDING BLOCKS</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Scale by adding blocks where load meters show saturation</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">6 blocks · crane · load gauges</text>
+</svg>
+<figcaption>Scalability as modular building blocks: a crane lifts a new block (lit white — the new capacity) into a structure of interlocking modules. Load gauges on each column show saturation — you scale where the gauge reads high, not everywhere. The foundation expands outward to support growth.</figcaption>
+</figure>
 
 ## When scale matters
 
@@ -26,7 +151,7 @@ Scale does not matter when the system serves a fixed team of fifty analysts, pro
 
 ## Vertical vs horizontal scaling
 
-**Vertical scaling** means adding resources to a single machine — more CPU, memory, faster disks. It is simpler: no distributed coordination, no data partitioning, no network overhead between nodes. For many enterprise workloads, a large server is the right answer.
+**Vertical scaling** means adding resources to a single machine, more CPU, memory, faster disks. It is simpler: no distributed coordination, no data partitioning, no network overhead between nodes. For many enterprise workloads, a large server is the right answer.
 
 **Horizontal scaling** means adding more machines. It handles growth beyond what a single machine can provide, but introduces complexity: load balancing, data consistency across nodes, network partitions, and deployment coordination.
 
@@ -40,7 +165,7 @@ Caching reduces load by serving frequently accessed data from fast storage inste
 
 **CDN caching** serves static assets and sometimes API responses from edge servers close to users. Effective for globally distributed users but requires careful cache-control headers.
 
-**Database query caching** lets the database engine reuse query plans and result sets. Useful but opaque — monitor hit rates to verify it helps.
+**Database query caching** lets the database engine reuse query plans and result sets. Useful but opaque, monitor hit rates to verify it helps.
 
 The hardest caching problem is invalidation. Stale data causes subtle bugs that are difficult to reproduce and diagnose. When in doubt, cache less aggressively and add caching only where measured performance requires it.
 
@@ -48,11 +173,11 @@ The hardest caching problem is invalidation. Stale data causes subtle bugs that 
 
 Databases are usually the first bottleneck in a growing system:
 
-**Read replicas** distribute read queries across multiple copies of the database. Writes go to the primary; reads go to replicas. This works well when reads far outnumber writes, which is common in reporting and analytics workloads. The trade-off is replication lag — replicas may be seconds behind the primary.
+**Read replicas** distribute read queries across multiple copies of the database. Writes go to the primary; reads go to replicas. This works well when reads far outnumber writes, which is common in reporting and analytics workloads. The trade-off is replication lag, replicas may be seconds behind the primary.
 
-**Partitioning (sharding)** splits data across multiple databases by a partition key — customer ID, geographic region, date range. Each shard handles a subset of the data. Sharding provides near-linear write scaling but makes cross-shard queries expensive or impossible. Choose the partition key carefully: changing it later requires migrating all data.
+**Partitioning (sharding)** splits data across multiple databases by a partition key, customer ID, geographic region, date range. Each shard handles a subset of the data. Sharding provides near-linear write scaling but makes cross-shard queries expensive or impossible. Choose the partition key carefully: changing it later requires migrating all data.
 
-**Connection pooling** (PgBouncer, ProxySQL) reduces the overhead of establishing database connections. This is often the first optimization to try — it is simple, low-risk, and surprisingly effective.
+**Connection pooling** (PgBouncer, ProxySQL) reduces the overhead of establishing database connections. This is often the first optimization to try, it is simple, low-risk, and surprisingly effective.
 
 ## Asynchronous processing
 
@@ -60,7 +185,7 @@ Not every operation needs an immediate response. Moving work to background queue
 
 Common candidates: report generation, email sending, data import/export, ML inference on large batches. The pattern is: accept the request, return an acknowledgment, process in the background, notify when complete.
 
-Design async systems with idempotency — if a message is processed twice, the result should be the same. Message delivery guarantees vary by broker, and "at least once" delivery means duplicates will happen.
+Design async systems with idempotency, if a message is processed twice, the result should be the same. Message delivery guarantees vary by broker, and "at least once" delivery means duplicates will happen.
 
 ## Capacity planning
 
@@ -72,10 +197,14 @@ Capacity planning translates business projections into infrastructure requiremen
 4. Project when current capacity will be exhausted
 5. Plan upgrades with lead time for procurement, testing, and deployment
 
-For cloud deployments, auto-scaling handles some of this automatically. But auto-scaling is not free — understand the cost implications of scaling policies before enabling them.
+For cloud deployments, auto-scaling handles some of this automatically. But auto-scaling is not free, understand the cost implications of scaling policies before enabling them.
+
+## A scale path with decision triggers
+
+A scale path is a sequence of evidence-triggered changes, not a speculative target architecture. Record the current workload shape and service objective, then define thresholds for response time, queue age, throughput, storage growth, or recovery objective that would justify the next investment. For each stage, name the bottleneck hypothesis, the measurement that can confirm it, the simplest mitigation, the operational cost, and the rollback or migration path. Recheck the plan when workload mix, tenancy, geography, or availability needs change. Keep domain contracts stable where useful, but do not extract services or shard data before measurements show the current boundary is failing. A roadmap without trigger conditions tends to turn guesses into permanent complexity.
 
 ## Performance budgets
 
 A performance budget sets concrete limits: page load under 2 seconds, API response under 200ms at p95, batch job completes within the nightly window. Budgets make performance a design constraint rather than an afterthought.
 
-Measure against budgets in CI/CD — a deployment that breaks the performance budget should be investigated before it reaches production, just like a failing test.
+Measure against budgets in CI/CD, a deployment that breaks the performance budget should be investigated before it reaches production, just like a failing test.

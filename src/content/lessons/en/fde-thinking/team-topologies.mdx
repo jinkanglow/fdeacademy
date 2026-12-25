@@ -1,0 +1,176 @@
+---
+title: Team Topologies and Fast Flow
+description: Design team boundaries and interaction modes around value flow, cognitive load, and system ownership.
+section: fde-thinking
+order: 9
+difficulty: advanced
+estimatedMinutes: 22
+related: [team-collaboration, knowledge-transfer, architecture-styles, platform-tooling, change-management]
+status: reviewed
+---
+
+Team design is part of system design. The way teams communicate and divide responsibility tends to shape the software boundaries they can safely change. A useful topology reduces the time from a validated need to a safe outcome, including the work to operate and improve that outcome. It does not optimize headcount utilization or minimize every conversation in isolation.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="tt-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+  </defs>
+  {/* FLOOR / RAIL GRID */}
+  <g transform="translate(360,380)">
+    <path d="M-300,0 L0,-75 L300,0 L0,75 Z" fill="#1a2030" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Rail tracks */}
+    <line x1="-250" y1="0" x2="250" y2="0" stroke="#3d4a5c" stroke-width="1.5" stroke-dasharray="8,4"/>
+    <line x1="-200" y1="-25" x2="200" y2="-25" stroke="#3d4a5c" stroke-width="1.5" stroke-dasharray="8,4"/>
+    <line x1="-150" y1="25" x2="150" y2="25" stroke="#3d4a5c" stroke-width="1.5" stroke-dasharray="8,4"/>
+    {/* Cross rails */}
+    <line x1="-100" y1="-50" x2="-100" y2="50" stroke="#3d4a5c" stroke-width="1" stroke-dasharray="6,4"/>
+    <line x1="100" y1="-50" x2="100" y2="50" stroke="#3d4a5c" stroke-width="1" stroke-dasharray="6,4"/>
+  </g>
+  {/* STATION 1: STREAM-ALIGNED — welding station (left) */}
+  <g transform="translate(160,260)">
+    <path d="M-50,0 L0,-25 L50,0 L0,25 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-50,0 L-50,40 L0,65 L0,25 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M50,0 L50,40 L0,65 L0,25 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Equipment on station */}
+    <rect x="-20" y="-50" width="12" height="50" rx="2" fill="url(#tt-steel)" stroke="#1e2430" stroke-width="0.4"/>
+    <rect x="8" y="-35" width="10" height="35" rx="2" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Welding arc (lit accent) */}
+    <circle cx="-14" cy="-52" r="4" fill="#4a9eff" opacity="0.6"/>
+    {/* Wheels on rails */}
+    <circle cx="-40" cy="40" r="5" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="40" cy="40" r="5" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <text x="0" y="78" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff" font-weight="bold">STREAM</text>
+    <text x="0" y="88" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">aligned</text>
+  </g>
+  {/* STATION 2: PLATFORM — assembly bench (center) */}
+  <g transform="translate(360,230)">
+    <path d="M-55,0 L0,-28 L55,0 L0,28 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-55,0 L-55,45 L0,73 L0,28 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M55,0 L55,45 L0,73 L0,28 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Platform tools */}
+    <rect x="-30" y="-55" width="60" height="8" rx="1" fill="#5a6b80" stroke="#2a3040" stroke-width="0.4"/>
+    <rect x="-25" y="-45" width="50" height="6" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Self-service API ports */}
+    <rect x="-40" y="-20" width="8" height="8" rx="1" fill="#4aff8b" opacity="0.4" stroke="#2ab060" stroke-width="0.3"/>
+    <rect x="-28" y="-20" width="8" height="8" rx="1" fill="#4aff8b" opacity="0.4" stroke="#2ab060" stroke-width="0.3"/>
+    <rect x="-16" y="-20" width="8" height="8" rx="1" fill="#4aff8b" opacity="0.4" stroke="#2ab060" stroke-width="0.3"/>
+    <circle cx="-36" cy="45" r="5" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="36" cy="45" r="5" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <text x="0" y="86" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b" font-weight="bold">PLATFORM</text>
+    <text x="0" y="96" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">self-service</text>
+  </g>
+  {/* STATION 3: ENABLING — testing bench (right) */}
+  <g transform="translate(560,260)">
+    <path d="M-50,0 L0,-25 L50,0 L0,25 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-50,0 L-50,40 L0,65 L0,25 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M50,0 L50,40 L0,65 L0,25 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Test instruments */}
+    <circle cx="-10" cy="-30" r="12" fill="#1a2030" stroke="#354050" stroke-width="0.5"/>
+    <line x1="-10" y1="-30" x2="-5" y2="-38" stroke="#c8a84a" stroke-width="0.8"/>
+    <circle cx="-10" cy="-30" r="2" fill="#c8a84a"/>
+    <rect x="10" y="-40" width="15" height="30" rx="2" fill="#2a3040" stroke="#1e2430" stroke-width="0.3"/>
+    <circle cx="-40" cy="40" r="5" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="40" cy="40" r="5" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <text x="0" y="78" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a" font-weight="bold">ENABLING</text>
+    <text x="0" y="88" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">time-boxed</text>
+  </g>
+  {/* MATERIAL FLOW PATHS between stations */}
+  <g opacity="0.5">
+    {/* Stream → Platform (collaboration) */}
+    <path d="M210,260 C260,240 310,240 325,245" fill="none" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="265" y="235" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">X-as-a-Service</text>
+    {/* Enabling → Stream (facilitating) */}
+    <path d="M510,260 C460,220 300,230 210,250" fill="none" stroke="#c8a84a" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="380" y="210" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">facilitating</text>
+    {/* Platform → both (collaboration) */}
+    <path d="M395,245 C440,240 480,250 510,255" fill="none" stroke="#4aff8b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 12</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">MODULAR WORKSHOP</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Stations roll on rails — teams reconfigure as value streams change</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">3 team types · rail-mounted · fast flow</text>
+</svg>
+<figcaption>Team topologies as a modular workshop: each station (stream-aligned, platform, enabling) sits on rails and can be reconfigured as work changes. Material flows between stations follow defined interaction modes — X-as-a-Service, facilitating, collaborating. The rail grid makes reconfiguration cheap.</figcaption>
+</figure>
+
+## Start with flow and cognitive load
+
+Map a real value stream from a user or business trigger to an observable outcome. Include queues, approvals, handoffs, rework, and operational feedback. Measure elapsed time, blocked time, batch size, failure demand, and the number of teams needed for a representative change. A fast local coding step can coexist with a slow end-to-end system.
+
+Teams have finite cognitive capacity. A team asked to understand product rules, several infrastructure platforms, security policy, data pipelines, and 24/7 operations may be accountable for outcomes it cannot keep in working memory. Cognitive load is a design constraint, not a judgment about team ability. Reduce it by narrowing the responsibility, improving a self-service platform, or giving time-bounded specialist help. Do not create more teams automatically: every boundary adds communication and coordination cost.
+
+Use the cognitive-load terms carefully:
+
+- **Intrinsic load** comes from the task or problem space itself. Domain complexity cannot be removed by renaming a team; focus responsibility, build expertise, and avoid making one team own multiple unrelated complicated domains.
+- **Extraneous load** comes from the environment and avoidable friction, such as difficult deployment steps, fragmented tools, and repeated handoffs. Automate or provide these capabilities as a well-supported service where the economics justify it.
+- **Germane load** is the attention used to understand the domain and make the consequential decisions that create value. Protect time and working capacity for this reasoning.
+
+There is no reliable single metric for team cognitive load. Lines of code, module count, or ticket count do not measure domain complexity. Use a non-judgmental team conversation about whether members can respond effectively and promptly, then examine the number and relative complexity of the domains they own, context switching, incidents, and dependencies. The aim is to reduce avoidable load while retaining enough domain understanding to make good decisions. A platform may remove repeated environmental work; it cannot remove the need for product and domain judgment.
+
+## Choose a team topology by responsibility
+
+| Topology | Primary responsibility | Strong fit when | Warning signal / cost to watch |
+|---|---|---|---|
+| **Stream-aligned team** | Own a continuous flow of value for a product, service, user journey, or business capability, including build and run feedback | Work can be prioritized around a coherent outcome and the team can own the relevant software and operational loop | A “stream” is just a project phase, team depends on many approval queues, or its scope spans too many unrelated domains |
+| **Platform team** | Provide an internal product that makes common capabilities easier to consume through supported, preferably self-service interfaces | Multiple stream teams repeat the same infrastructure or operational work and a shared capability can remove toil | Users must file tickets for ordinary tasks, the team measures platform components rather than consumer outcomes, or platform changes break consumers without notice |
+| **Enabling team** | Help another team acquire a capability or improve a practice, then reduce the dependency | A skill or method is temporarily missing and coaching can build durable local capability | It becomes a permanent approval group or implements everything itself, so the receiving team never gains capability |
+| **Complicated-subsystem team** | Own a subsystem requiring specialized knowledge that would overload stream teams | A genuinely difficult subsystem needs focused expertise and can expose a clear contract | The specialist boundary is based on familiar technology labels, expertise is scarce with no succession path, or routine changes require constant coordination |
+
+Do not infer topology from job titles or reporting lines. Identify the service and decision each team owns: what can it change, deploy, support, and decide without external permission? Team boundary, domain boundary, and deployment boundary should inform one another but need not be identical. A bounded context does not automatically imply a team or service; a platform can serve several contexts while preserving clear ownership.
+
+## Use interaction modes deliberately
+
+| Mode | Purpose | Useful when | Exit or health test |
+|---|---|---|---|
+| **Collaboration** | Jointly explore a new or uncertain boundary and learn together | Interfaces, domain ownership, or feasibility are not yet understood | Time-box it; name what knowledge or contract should become stable and who owns the next decision |
+| **X-as-a-Service** | One team consumes a capability through a documented, supported interface | The provider can offer a usable service with low coordination and predictable support | Consumers can complete common work without waiting for provider-specific meetings or tickets |
+| **Facilitating** | One team helps another learn and adopt a capability | The recipient can own the work after targeted coaching or pairing | Success is recipient independence and demonstrated practice, not facilitator activity volume |
+
+Modes can change over time. Collaboration is often valuable during discovery but expensive as the permanent operating mode. A platform should aim for X-as-a-Service for routine consumption while offering facilitating support when a consumer is learning. If one FDE, architect, or platform engineer must repeatedly translate, approve, or perform work for many teams, treat that queue as evidence about the interface, capability, or boundary—not as a heroic staffing plan.
+
+## Derive boundaries from change and ownership
+
+For a candidate boundary, ask:
+
+1. Is there a coherent user or business outcome with a stable stream of work?
+2. Which data, policies, code, deployment, and on-call decisions must change together?
+3. What expertise and operational load does the team need to hold to own that outcome safely?
+4. Which dependencies are stable enough to consume as a service, and which still require joint learning?
+5. Would a platform or specialist subsystem reduce repeated cognitive load enough to justify its interface and queue costs?
+6. Can the team make routine changes, observe consequences, and recover without permission from a chain of other teams?
+
+Prefer boundaries that group things changing for related reasons and make the owning team able to act. Avoid both extremes: a horizontal component team may optimize a technical layer while every feature crosses its queue; a broad “end-to-end” team may inherit unrelated products and technologies until its cognitive load becomes unmanageable.
+
+## Sense and evolve the topology
+
+Team topology is a hypothesis to revisit as products, architecture, skills, and constraints change. Useful signals include:
+
+- Lead time dominated by waiting for a specialist team, approval, or another release.
+- Frequent cross-team changes to one feature or production incident.
+- Teams carrying excessive services, platforms, or on-call responsibilities to understand them.
+- A platform with low adoption, high support tickets, or consumer workarounds.
+- An enabling team repeatedly solving the same problem for the same recipient.
+- A complicated subsystem whose expertise is a bottleneck or whose interface is unclear.
+
+Segment evidence by work type, team, and value stream. A delay may come from compliance evidence, scarce domain authority, a brittle system contract, or risk controls—not simply the org chart. Change one boundary or interaction expectation at a time where possible, state the predicted effect, and review both flow and reliability. Faster delivery that increases incidents, hidden work, or customer harm is not improved flow.
+
+Conway's Law is a useful warning that communication paths influence system structure, not a command to copy every desired software boundary into a separate team. A team split is costly and hard to reverse: it changes trust, ownership, knowledge flow, and operational responsibility. First test whether a clearer API, decision right, self-service capability, or temporary collaboration can solve the constraint. Split or combine teams when evidence shows a durable boundary and named owners can carry the resulting work.
+
+## Worked decision: repeated data access requests
+
+Four product teams each wait several days for the data team to create routine development environments and grant standard dataset access. The data team also owns an unusual real-time privacy-preserving matching subsystem that requires specialist expertise.
+
+Do not split the data team simply because its queue is long. Classify the work. If routine environment and access requests follow repeatable policy, build a platform capability with approved self-service paths, audit evidence, and clear support boundaries. Use an enabling interaction to teach product teams how to use it safely, then measure whether requests and waiting time decline without increasing access exceptions. Keep the specialist subsystem ownership explicit, with documented contracts and a succession plan. Preserve collaboration for genuinely novel privacy or data-model decisions, and time-box it until the contract or decision is understood.
+
+The judgment is to remove repeatable waiting from the stream while keeping scarce expertise available for work that truly needs it. A self-service portal without a supported product, safe policy, or consumer feedback only moves the queue into a worse interface.
+
+## Key takeaways
+
+- Optimize end-to-end value flow, not utilization or local speed alone.
+- Cognitive load and operational responsibility are architectural constraints on team boundaries.
+- Use four topologies to name responsibility, not to label reporting lines.
+- Treat collaboration, X-as-a-Service, and facilitating as purposeful interaction modes that can evolve.
+- Repeated queues and handoffs are evidence to diagnose; they do not automatically prove a team-splitting problem.
+- Measure flow and reliability together, and test boundary changes against predicted effects.

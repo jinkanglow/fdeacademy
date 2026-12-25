@@ -1,0 +1,30 @@
+---
+title: "Canarying releases and statistical decision gates"
+description: "Design representative canaries, select comparative signals, and control exposure using explicit stop criteria."
+section: delivery
+order: 62
+difficulty: advanced
+estimatedMinutes: 18
+related: [devops-low-risk-release-patterns, sre-slo-engineering, devops-hypothesis-driven-experimentation]
+status: reviewed
+---
+
+## Canary evaluation is risk containment
+
+A canary runs a candidate version for limited traffic while a baseline version provides comparison. Decide deployment unit, traffic assignment, duration, sample needs and comparison metrics. Control for region, instance type, request mix, cache warmth and dependency state. A canary sharing a dependency may interfere with the control; interpret data accordingly.
+
+Good signals include user-facing error/latency/correctness, resource saturation, safety, dependency errors and business outcomes. A candidate may have lower apparent error because it rejects more requests before measurement; define eligibility consistently. Use absolute guardrails for critical risks and comparative analysis for subtle regressions.
+
+## Worked decision
+
+A baseline 10,000 comparable requests has 50 errors (0.5%); canary 1,000 has 15 (1.5%). The observed difference is 1 percentage point. If predefined max candidate error is 1% after adequate samples, pause expansion. For low volume, extend observation or use representative replay/synthetic probes; rare failures require separate test scenarios. Do not assume a short zero-error canary proves reliability.
+
+A canary exposing 5% traffic reduces potential immediate impact relative to full release, but shared schema migration, global configuration or external writes may affect all traffic. Bound blast radius in architecture. Use automated decision policy that can pause, revert or route to human review; verify recovery and data compatibility.
+
+## Judgment checkpoint
+
+When rollout is delayed by a noisy metric, inspect representativeness and underlying capability. Balance false stop against escaped regression. Use repeated evidence across stages and define who can override with rationale. Remove experimental flags and clean temporary resources after decision.
+
+## Source
+
+Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne (eds.), *The Site Reliability Workbook*, O’Reilly Media, 2018, Chapter 16.

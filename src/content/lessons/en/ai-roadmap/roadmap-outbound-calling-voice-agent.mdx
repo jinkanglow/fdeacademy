@@ -1,0 +1,32 @@
+---
+title: "How does an outbound calling voice agent work?"
+description: "Outbound systems select authorized contacts, schedule attempts, initiate calls, detect connection type and record outcomes."
+section: ai-roadmap
+order: 1341
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-answering-machine-detection, roadmap-call-transfer-with-context]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Outbound systems select authorized contacts, schedule attempts, initiate calls, detect connection type and record outcomes. Retry limits, calling policy, opt-outs and human takeover must be enforced in workflow state. Campaign throughput differs from connected call concurrency.
+
+## Customer decision and evidence
+
+For appointment reminders, only call eligible opted-in contacts under customer-approved rules. Track attempts, answered, declined, voicemail, confirmed and failed outcomes. Prevent duplicate retries and respect updated contact preferences.
+
+## Decision checkpoint
+
+Campaign control — Persist attempt identity, next eligible time and opt-out state; recheck before dialing. Rate-limit campaigns over active sessions and suppress duplicate/revoked contacts after scheduler restart.
+
+## Common questions and worked examples
+
+Disclosure of AI identity, consent, calling hours and opt-out requirements depend on jurisdiction and customer policy; verify applicable requirements and explicit authorization before campaigns. Concurrency limited by carrier trunks, runtime sessions, ASR/TTS/model quotas and staffing, not fixed call count. Voicemail drop is controlled prerecorded/synthesized message after detected machine greeting, only approved content and policy.
+
+Human transfer possible if authorized and queue available. Scheduler must persist attempts, contact permissions and definitive outcomes; recheck opt-out immediately before dialing. Test duplicate campaign job, revoked consent, voicemail ambiguity and failed transfer under load.
+
+## Applied example verification
+
+- Use campaign state with eligible consented contact, local permitted calling window, retry cap and suppression list. Track dial attempt through ringing, busy/no answer, human/machine detection, verified identity and outcome. A successful connection is distinct from completed reminder/reschedule; verify tool write and persist idempotent callback state. Test opt-out and voicemail privacy.

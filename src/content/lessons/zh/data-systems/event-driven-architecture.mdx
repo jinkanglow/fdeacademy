@@ -1,78 +1,198 @@
 ---
 title: 事件驱动架构
-description: 围绕事件设计系统——何时使用事件驱动模式以及它如何改变系统集成方式。
+description: 围绕事件设计系统，判断何时使用事件驱动模式，以及它们如何改变集成方式。
 section: data-systems
 order: 4
 difficulty: intermediate
-estimatedMinutes: 12
-related: [system-integration-patterns, data-engineering-fundamentals]
+estimatedMinutes: 16
+related: [system-integration-patterns, data-engineering-fundamentals, enterprise-messaging-patterns]
 status: reviewed
 ---
 
-事件驱动架构（Event-Driven Architecture，简称 EDA）围绕事件的产生、检测和响应来组织系统。事件是对已发生之事的记录：一个订单被下达、一个传感器读数超过阈值、一个用户完成了注册。EDA 是企业集成的核心模式，因为它将生产者与消费者解耦——产生事件的系统不需要知道谁会对其做出反应。
+事件驱动架构（EDA）把生产者的状态变化与下游处理分开。独立部署带来异步故障：消费者必须使用明确的身份、顺序和恢复契约，处理延迟、重复和乱序事件。
 
 ## 事件、命令和查询
 
-这三种消息类型各有不同用途：
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="pt1-tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3d4a5c" stop-opacity="0.5"/><stop offset="100%" stop-color="#1e2430" stop-opacity="0.3"/></linearGradient>
+    <linearGradient id="pt1-box" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <filter id="pt1-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g transform="translate(360,400)">
+    <ellipse cx="0" cy="10" rx="300" ry="35" fill="#080c12" opacity="0.4"/>
+    <path d="M-280,0 L0,-70 L280,0 L0,70 Z" fill="#2a2a2a" stroke="#1a1a1a" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,78 L0,70 Z" fill="#1e1e1e" stroke="#1a1a1a" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,78 L0,70 Z" fill="#181818" stroke="#1a1a1a" stroke-width="0.5"/>
+  </g>
+  <g transform="translate(120,310)">
+    <path d="M-40,-10 L0,-30 L40,-10 L0,10 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-40,-10 L-40,20 L0,40 L0,10 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M40,-10 L40,20 L0,40 L0,10 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <circle cx="0" cy="-5" r="8" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.5"/>
+    <text x="0" y="55" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">发送方</text>
+  </g>
+  <g transform="translate(360,250)">
+    <path d="M-50,-25 L0,-50 L50,-25 L0,0 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-50,-25 L-50,25 L0,50 L0,0 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M50,-25 L50,25 L0,50 L0,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-50,-25 L0,-50 L50,-25 L0,0 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.5"/>
+    <circle cx="-20" cy="-20" r="5" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.4"/>
+    <circle cx="20" cy="-20" r="5" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.4"/>
+    <circle cx="0" cy="-10" r="5" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.4"/>
+    <text x="0" y="65" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">路由器</text>
+  </g>
+  <path d="M155,290 Q250,260 340,240" fill="none" stroke="#3d4a5c" stroke-width="10" opacity="0.3" stroke-linecap="round"/>
+  <path d="M155,290 Q250,260 340,240" fill="none" stroke="#2a3040" stroke-width="6" opacity="0.4" stroke-linecap="round"/>
+  <ellipse cx="230" cy="268" rx="12" ry="6" fill="#4a9eff" opacity="0.8" filter="url(#pt1-glow)"/>
+  <text x="230" y="258" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">事件</text>
+  <g transform="translate(540,200)">
+    <path d="M-35,-8 L0,-24 L35,-8 L0,8 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-35,-8 L-35,18 L0,34 L0,8 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M35,-8 L35,18 L0,34 L0,8 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <circle cx="0" cy="-3" r="7" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.5"/>
+    <text x="0" y="48" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">订阅者 A</text>
+  </g>
+  <path d="M390,235 Q460,215 520,200" fill="none" stroke="#3d4a5c" stroke-width="10" opacity="0.3" stroke-linecap="round"/>
+  <path d="M390,235 Q460,215 520,200" fill="none" stroke="#2a3040" stroke-width="6" opacity="0.4" stroke-linecap="round"/>
+  <ellipse cx="460" cy="218" rx="12" ry="6" fill="#ffe87a" opacity="0.8" filter="url(#pt1-glow)"/>
+  <text x="460" y="208" text-anchor="middle" font-family="monospace" font-size="6" fill="#ffe87a">命令</text>
+  <g transform="translate(580,340)">
+    <path d="M-35,-8 L0,-24 L35,-8 L0,8 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-35,-8 L-35,18 L0,34 L0,8 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M35,-8 L35,18 L0,34 L0,8 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <circle cx="0" cy="-3" r="7" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.5"/>
+    <text x="0" y="48" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">订阅者 B</text>
+  </g>
+  <path d="M380,265 Q480,300 560,330" fill="none" stroke="#3d4a5c" stroke-width="10" opacity="0.3" stroke-linecap="round"/>
+  <path d="M380,265 Q480,300 560,330" fill="none" stroke="#2a3040" stroke-width="6" opacity="0.4" stroke-linecap="round"/>
+  <ellipse cx="480" cy="300" rx="12" ry="6" fill="#4aff8b" opacity="0.8" filter="url(#pt1-glow)"/>
+  <text x="480" y="290" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">查询</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">气动传送管</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">三类消息如胶囊在路由枢纽间穿梭</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">事件 · 命令 · 查询</text>
+</svg>
+<figcaption>事件、命令和查询如气动传送管系统：不同颜色的胶囊——蓝色事件、琥珀色命令、绿色查询——通过透明管道从发送站经由中央路由枢纽到达订阅站。</figcaption>
+</figure>
 
-- **事件（Event）** — 关于已发生之事的事实。不可变，过去时态。"PaymentReceived"、"InventoryUpdated"。生产者不决定接下来会发生什么。
-- **命令（Command）** — 请求某事发生。祈使语气。"ProcessPayment"、"ReserveInventory"。发送方期望执行特定动作。
-- **查询（Query）** — 请求信息且无副作用。"GetOrderStatus"、"ListActiveUsers"。
+这三类消息用途不同：
 
-混淆这些类型会导致设计问题。如果将"ShipOrder"建模为事件，消费者无法判断它是请求还是通知。保持区分的清晰性。
+- **事件（Event）**：对已发生之事的陈述，通常使用过去时命名，例如 `PaymentReceived`。把已发布事件视为不可变的历史记录；更正或冲销应表示为新事件。生产者报告事实，但不替所有订阅者决定下一步行动。
+- **命令（Command）**：要求某件事发生的请求，使用祈使语气，例如 `ProcessPayment`、`ReserveInventory`。发送方请求执行一项特定操作。
+- **查询（Query）**：请求信息且不应产生业务副作用，例如 `GetOrderStatus`、`ListActiveUsers`。
+
+混淆消息类型会造成设计问题。如果把 `ShipOrder` 建模为事件，消费者就无法判断它是请求还是通知。应明确保留这个区别。
 
 ## 核心模式
 
 ### 发布-订阅
 
-生产者将事件发布到主题或通道。任意数量的消费者独立订阅。添加新消费者不需要修改生产者。这是大多数事件驱动系统的基础。
+生产者把事件发布到主题或通道，多个消费者可以独立订阅。新增消费者不必修改生产者。但这并不自动实现解耦：共享模式、语义、权限和运行契约仍会形成耦合。
 
 ### 事件溯源
 
-不仅存储当前状态，而是存储产生该状态的事件序列。当前状态通过重放事件推导得出。这提供了完整的审计跟踪，支持时态查询（"3月15日的账户余额是多少？"），并且因为可以精确重放发生的事情而简化了调试。
+不只存储当前状态，也存储可用于重建状态的领域事件。在事件捕获、保留、隐私和外部副作用都设计妥当时，这有助于时间查询与审计需求。但它不会自动构成完整审计记录：未记录的决策、外部副作用、更正或缺失事件仍然不存在；重放也不得重复现实世界的副作用。
 
-事件溯源增加了复杂性：事件模式必须版本化，重放性能需要管理，团队必须处理模式随时间的演进。当审计需求或时态查询是真实需求时使用它，而不是作为默认选择。
+事件溯源会增加复杂性：事件模式必须有版本管理，重放性能需要控制，团队还要处理模式长期演进。只有在审计或时间查询确实有价值时才采用，不能把它当默认选择。
 
 ### CQRS（命令查询职责分离）
 
-将写模型（改变状态的命令）与读模型（返回数据的查询）分离。写模型针对一致性和业务规则执行进行优化。读模型针对查询性能优化，可以反规范化。
+把写模型（改变状态的命令）与读模型（返回数据的查询）分开。写模型负责一致性和业务规则；读模型可以针对查询性能进行反规范化。CQRS 常与事件溯源配合，但也可以独立使用。它增加模型、同步和运维复杂度，只有读写负载或模型确有不同需求时才值得采用。
 
-CQRS 与事件溯源天然配合：命令产生事件，事件更新读模型。但 CQRS 也可以不搭配事件溯源使用——任何维护独立读写存储的系统都在使用这种模式。
+## 消息中间件与交付契约
 
-## 消息中间件
+事件驱动系统需要消息传输基础设施，但选型应由交付契约决定：
 
-事件驱动系统需要可靠传输事件的基础设施：
+- **Kafka 等分布式日志**：当保留分区流、重放和高吞吐扇出符合负载时有用。顺序有作用范围（通常为分区）；需要明确设计保留、压缩、消费者进度与运维。
+- **托管队列与主题**：可以减少 broker 运维并集成云供应商，同时具有供应商特定的顺序、保留、重投与吞吐契约。
+- **RabbitMQ 等路由型 broker**：当灵活路由、工作队列和 broker 管理的投递符合负载时有用；仍需测试拓扑、持久化、集群和吞吐量。
 
-- **Apache Kafka** — 分布式日志，在分区内保证顺序。高吞吐量、持久化存储、可重放。是高容量企业事件流的默认选择。
-- **Google Cloud Pub/Sub、AWS SNS/SQS、Azure Service Bus** — 托管消息服务。运维负担更低，云原生集成，顺序保证各异。
-- **RabbitMQ** — 传统消息代理，路由灵活。适合任务队列和 RPC 模式。不太适合高容量事件流。
+这些是类别，不是排名。应依据消息大小和速率、扇出、顺序范围、保留与重放、重投、事务、延迟、故障恢复、安全、可迁移性及团队运维能力，对照当前产品契约进行比较。不要根据泛化的“默认选择”主张决定 broker。
 
-根据吞吐量需求、顺序要求、运维能力以及客户是否已经在运行其中某个来做选择。
+## 一致性、重投和副作用
 
-## 最终一致性
+在事件驱动系统中，不同系统可能在不同时间更新。付款收到后，订单状态、库存和财务账簿可能暂时不一致。只有在传播最终成功且冲突更新有明确解决规则时，这才属于一种最终一致性。不能假设时间本身就能保证收敛。
 
-在事件驱动系统中，系统的不同部分在不同时间更新。收到付款后，订单状态、库存和财务账本各自在处理事件时更新。在短暂的时间内，它们可能不一致。
+设计时需要：
 
-这就是最终一致性：在没有新事件的情况下，经过足够时间，系统所有部分会收敛到一致状态。设计时应：
+- 让副作用具备幂等性或去重机制，避免重投造成非预期的重复业务效果；
+- 使用关联 ID 跨服务追踪相关消息；
+- 让界面诚实说明处理状态，例如“付款已收到，订单正在更新”；
+- 定义可测量的新鲜度目标、超时行为、对账方式，以及面向用户的待处理或失败状态。
 
-- 使操作幂等，这样重复的事件投递不会造成问题
-- 使用关联 ID 跨服务追踪相关事件
-- 构建诚实传达处理状态的 UI（"付款已收到，订单正在更新"）
-- 定义一致性必须在多快时间内达成的 SLA
+多数 broker 在结果不确定时可能重投：消费者可能已提交数据库副作用，却在确认消息前失败。“恰好一次”传输的表述不会自动让数据库更新加外部付款、邮件或 API 调用达到端到端恰好一次。在合适情况下使用 inbox/去重键与事务 outbox，并对不明确的外部结果进行对账。
 
 ## Saga 模式
 
-当一个业务流程跨越多个服务时，saga 协调各个步骤。每个服务执行本地事务并发布事件。如果某个步骤失败，补偿操作撤销之前的步骤。
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="sg1-track" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a3828"/><stop offset="100%" stop-color="#2a1a0a"/></linearGradient>
+  </defs>
+  <g transform="translate(360,350)">
+    <path d="M-300,0 L0,-60 L300,0 L0,60 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
+    <path d="M-300,0 L-300,8 L0,68 L0,60 Z" fill="#2a1a0a" stroke="#1a0a00" stroke-width="0.5"/>
+    <path d="M300,0 L300,8 L0,68 L0,60 Z" fill="#1a0a00" stroke="#1a0a00" stroke-width="0.5"/>
+  </g>
+  <line x1="60" y1="310" x2="660" y2="310" stroke="#5a6b80" stroke-width="0.5" stroke-dasharray="6,4" opacity="0.4"/>
+  <line x1="60" y1="340" x2="660" y2="340" stroke="#5a6b80" stroke-width="0.5" stroke-dasharray="6,4" opacity="0.4"/>
+  <line x1="60" y1="370" x2="660" y2="370" stroke="#5a6b80" stroke-width="0.5" stroke-dasharray="6,4" opacity="0.4"/>
+  <line x1="60" y1="400" x2="660" y2="400" stroke="#5a6b80" stroke-width="0.5" stroke-dasharray="6,4" opacity="0.4"/>
+  <rect x="195" y="295" width="50" height="120" rx="3" fill="#ffe87a" opacity="0.05" stroke="#ffe87a" stroke-width="0.5" stroke-dasharray="4,3"/>
+  <rect x="345" y="295" width="50" height="120" rx="3" fill="#ffe87a" opacity="0.05" stroke="#ffe87a" stroke-width="0.5" stroke-dasharray="4,3"/>
+  <rect x="495" y="295" width="50" height="120" rx="3" fill="#ffe87a" opacity="0.05" stroke="#ffe87a" stroke-width="0.5" stroke-dasharray="4,3"/>
+  <g transform="translate(150,320)">
+    <circle cx="0" cy="-12" r="6" fill="#4a9eff" opacity="0.8"/>
+    <rect x="-4" y="-6" width="8" height="14" rx="2" fill="#3a6a9e" stroke="#2a4a6e" stroke-width="0.3"/>
+    <line x1="4" y1="-2" x2="16" y2="-6" stroke="#c8a84a" stroke-width="2" stroke-linecap="round"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">订单</text>
+  </g>
+  <rect x="208" y="310" width="18" height="4" rx="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+  <g transform="translate(260,350)">
+    <circle cx="0" cy="-12" r="6" fill="#4aff8b" opacity="0.8"/>
+    <rect x="-4" y="-6" width="8" height="14" rx="2" fill="#2a6a4a" stroke="#1a4a3a" stroke-width="0.3"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">支付</text>
+  </g>
+  <rect x="358" y="342" width="18" height="4" rx="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+  <g transform="translate(420,380)">
+    <circle cx="0" cy="-12" r="6" fill="#ffe87a" opacity="0.8"/>
+    <rect x="-4" y="-6" width="8" height="14" rx="2" fill="#6a5a2a" stroke="#4a3a1a" stroke-width="0.3"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#ffe87a">库存</text>
+  </g>
+  <rect x="510" y="385" width="18" height="4" rx="2" fill="#ff4a4a" stroke="#a02020" stroke-width="0.3" transform="rotate(25,519,387)"/>
+  <text x="535" y="395" font-family="monospace" font-size="6" fill="#ff4a4a">失败</text>
+  <g transform="translate(580,380)">
+    <circle cx="0" cy="-12" r="6" fill="#ff6b6b" opacity="0.7"/>
+    <rect x="-4" y="-6" width="8" height="14" rx="2" fill="#6a2a2a" stroke="#4a1a1a" stroke-width="0.3"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b6b">补偿</text>
+  </g>
+  <path d="M570,375 L530,375" fill="none" stroke="#ff6b6b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="530,375 536,372 536,378" fill="#ff6b6b"/>
+  <path d="M170,318 L200,318" fill="none" stroke="#4a9eff" stroke-width="1" opacity="0.6"/>
+  <polygon points="200,318 196,315 196,321" fill="#4a9eff" opacity="0.6"/>
+  <path d="M280,348 L350,348" fill="none" stroke="#4aff8b" stroke-width="1" opacity="0.6"/>
+  <polygon points="350,348 346,345 346,351" fill="#4aff8b" opacity="0.6"/>
+  <path d="M440,378 L500,378" fill="none" stroke="#ffe87a" stroke-width="1" opacity="0.6"/>
+  <polygon points="500,378 496,375 496,381" fill="#ffe87a" opacity="0.6"/>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">SAGA 接力赛</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">每个服务传递接力棒——掉棒触发补偿跑者回退</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff6b6b">正向提交 · 反向补偿</text>
+</svg>
+<figcaption>Saga 模式如接力赛：每个服务（跑者）在交接区将接力棒传给下一位。当接力棒掉落（某步失败），补偿跑者反向奔跑撤销已完成的步骤。</figcaption>
+</figure>
 
-例如：预订旅行需要预定机票、酒店和租车。如果租车预订失败，saga 发布补偿事件取消机票和酒店预订。这替代了分布式事务——分布式事务在分布式系统中既脆弱又缓慢。
+Saga 协调多个服务中分别提交的事务。下游步骤失败时，流程调用已完成步骤的补偿性业务操作。补偿可能失败、产生费用或需要审批，因此要保存每个步骤的提交状态与关联 ID。编排器重试时，应从持久化进度恢复，避免重复已完成的副作用。
+
+当流程容许中间状态，并且每个相关动作都有明确补偿或人工处理路径时，可以使用 Saga。如果所有不变量必须在单一数据库事务中原子成立，本地事务更简单。超时导致结果不明时，应先核实实际状态，再决定补偿或重试。补偿是新的业务动作，不是数据库回滚。
 
 ## 何时不使用 EDA
 
-事件驱动架构并不总是正确选择：
+- **简单 CRUD 应用**：同步请求-响应更简单且足够时，无需引入异步基础设施。
+- **必须立即成立的跨系统不变量**：仅靠异步传播无法原子地观察或修改多个边界中的状态。应把不变量留在一个事务所有者内，或有意采用协调机制并承担其可用性与故障成本。
+- **运维能力不足**：若团队无法运行 broker、监控积压、管理模式、处理死信和对账，不要只因架构流行就采用异步化。
+- **缺少可跟踪性**：若无法跨异步边界记录关联、来源和处理进度，故障恢复与客户解释会很困难。
 
-- **简单 CRUD 应用** — 同步的请求-响应更简单且足够
-- **强一致性要求** — 当所有数据在读取时必须一致，最终一致性增加了复杂性却没有收益
-- **小型团队** — 消息中间件、死信队列和事件模式管理的运维开销可能让小团队不堪重负
-- **调试困难** — 在异步事件链中追踪请求比跟踪同步调用栈更困难
-
-从满足需求的最简架构开始。在解耦、审计或独立扩展能提供具体价值的地方引入事件。
+从满足需求的最简单架构开始。仅在解耦、独立扩展、异步任务接纳或受治理的重放能带来明确价值时引入消息。

@@ -1,0 +1,34 @@
+---
+title: "What are Stop Tokens in LLMs?"
+description: "A model can emit a learned end token; the application can also stop on matching strings, token limits or deadlines."
+section: ai-roadmap
+order: 217
+difficulty: intermediate
+estimatedMinutes: 12
+related: [model-engineering, model-selection-and-inference, roadmap-how-do-top-k-and-top-p-sampling-work, roadmap-logprobs-in-llms]
+status: reviewed
+---
+
+## Underlying mechanism
+
+A model can emit a learned end token; the application can also stop on matching strings, token limits or deadlines. These termination causes have different semantics. Stream buffers may contain partial matches or incomplete UTF-8 data.
+
+## Customer decision and evidence
+
+When a JSON response hits the length limit, do not treat a parse failure as valid abstention. Record stop reason, validate complete schema and retry or escalate within budget. Test end markers inside user-provided content.
+
+## Decision checkpoint
+
+Recovery contract — Distinguish model end-of-sequence, stop string match, token-limit truncation, client cancellation and deadline. Only complete, schema-validated output can enter downstream execution.
+
+## Common questions and worked examples
+
+EOS is one possible model-defined stop token; other end-of-turn special IDs, stop strings and length limits may terminate generation. Interfaces often remove stop markers from displayed output, but behavior varies by tokenizer/API. A poorly formatted chat template or missing end-of-turn stop may cause model to continue by fabricating next user turns.
+
+Some models have multiple terminal IDs. A length finish reason signals truncation, not success. Test stop sequence split across streaming chunks, stop-like text within valid content and Unicode.
+
+For JSON or tools, require complete parse and final finish status; distinguish cancellation and timeouts from intentional EOS and stop on bounded retry.
+
+## Applied example verification
+
+- Use the tokenizer and model chat template to identify actual end-of-turn IDs. A text stop sequence may span several IDs or streamed chunks. Test split delimiters, max-token exhaustion and valid delimiters inside user data. Distinguish finish reasons in telemetry and validate structured output before acting.

@@ -1,0 +1,30 @@
+---
+title: "安全部署与产物信任链"
+description: "保护部署免源码受损、产物替换及未授权生产变更。"
+section: delivery
+order: 72
+difficulty: advanced
+estimatedMinutes: 18
+related: [devops-continuous-security-and-supply-chain, devops-pipeline-governance-and-compliance, secure-code-and-testing-strategies]
+status: reviewed
+---
+
+## 部署是特权状态转移
+
+可信路径源、审、构执行器、取依赖、产物库、签证明、提升、生产身份运行。威胁开发凭证受损恶依赖构输入产物替换政策改未授权覆盖。定义何身份可何转移何证据允许。
+
+控制隔离环境由锁审输入构。输摘要绑出处，保护适身份签证明。提升及可行运行验摘要出处政策。签仅证对应身份签数据；批准构完整行为需独立证据。生产写限部署机制监漂移范围紧路。
+
+## 信任链推演
+
+修订R需审人批准；构B锁依赖可信流产摘要D；验证绑D；授权部署控提升D到单元、验运行摘要及遥测。库标签改另摘要仍选D；管线定义改独立审政策验。单贡献凭证失不应绕必审伪构身份直部署。
+
+阶段环境分凭证保护证明钥少长期秘密抗篡轨。缺证阻，部分部署调和，按数据态还已验旧产或向前修。AI绑权重提示评估集索引版本。
+
+## 判断检查
+
+关键修就绪常构系统断。用预设计授权紧序已验好工具记证调和。勿因紧急用无验本地产物。事故前测紧恢复。
+
+## 参考书籍
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapter 14.

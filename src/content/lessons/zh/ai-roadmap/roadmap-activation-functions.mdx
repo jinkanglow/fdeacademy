@@ -1,0 +1,32 @@
+---
+title: "激活函数与梯度流"
+description: "非线性激活避免多层仿射折叠为单层。"
+section: ai-roadmap
+order: 111
+difficulty: beginner
+estimatedMinutes: 12
+related: [ml-decision-foundations, training-and-context-mechanics, roadmap-neural-network, roadmap-softmax-function]
+status: reviewed
+---
+
+## 底层机制
+
+非线性激活避免多层仿射折叠为单层。Sigmoid 与 tanh 在大幅度时饱和；ReLU 分段线性，负区域可能长期不激活。Softmax 对互斥类别向量归一化。
+
+## 客户场景中的判断与验证
+
+按标签语义选择输出激活，多标签用独立 sigmoid，互斥用 softmax。隐藏激活依赖架构与优化。通过梯度和代表性表现验证更换价值，避免盲目调整。
+
+## 工程判断检查点
+
+失败特征：大量 ReLU 单元在所有验证输入均为零且梯度消失时，检查初始化与学习率，再以相同训练预算比较替代激活。
+
+## 常见问题与进阶实例
+
+无非线性的仿射组合即使有偏置也折叠成一层，例如 2(3x+1)+4=6x+6。Sigmoid 导数 s(1-s)≤.25，重复乘积可导致梯度消失；ReLU 正区导数 1 有助传播，却不保证任意权重下梯度稳定。Leaky ReLU 保留负区小斜率；GELU 与 SwiGLU 等门控变体常用于 Transformer 前馈。
+
+输出激活依目标域：无界回归用恒等，天然非负可用正变换，二元概率 sigmoid，类别概率 softmax。大量神经元不活跃时先比较梯度统计及独立损失再更换。
+
+## 实例推演与验证
+
+- x(2,3)w(.5,.25)b=-.25，预激1.5；ReLU保1.5，sigmoid约.818，改表征梯度。十 sigmoid 局部最大.25乘约9.54e-7未含权矩阵，解释消失风险；ReLU负路径可死、Leaky保斜，纯仿射折叠。输出(2,1,0)互斥softmax、二元sigmoid；非自动校准。查激活梯度直方及独立结果。

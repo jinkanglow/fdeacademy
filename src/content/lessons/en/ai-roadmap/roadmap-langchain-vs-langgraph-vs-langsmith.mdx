@@ -1,0 +1,32 @@
+---
+title: "LangChain vs LangGraph vs LangSmith: What is the Difference?"
+description: "LangChain addresses model/tool integration, LangGraph stateful orchestration and LangSmith tracing/evaluation workflows."
+section: ai-roadmap
+order: 706
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-execution-and-harness, fde-case-exercise, roadmap-how-does-langgraph-work, roadmap-how-does-claude-code-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+LangChain addresses model/tool integration, LangGraph stateful orchestration and LangSmith tracing/evaluation workflows. These capabilities can be combined or replaced with equivalent services. Current APIs and hosting/privacy policies require version-specific verification.
+
+## Customer decision and evidence
+
+For a simple retrieval service, direct model SDK plus existing telemetry may meet requirements. If durable branching is central, evaluate graph orchestration and trace support. Compare total maintenance, state recovery and data exposure.
+
+## Decision checkpoint
+
+Architecture review — Map required capabilities to simplest components, then verify version-specific interfaces and deployment policies. A tracing SaaS may need separate data-processing approval for customer payloads.
+
+## Common questions and worked examples
+
+Graph orchestration does not replace model integration: both can coexist or use alternatives. LangSmith tracing/evaluation can instrument other stacks using compatible SDK/integration; deployment and licensing/open-source status of components vary and require current docs. Some frameworks offer automatic instrumentation, but explicit configuration and custom business spans are needed to capture authoritative outcomes.
+
+Example model SDK plus tracing can suffice for read-only QA; for approval and durable workflow add graph if needed. Verify sensitive trace data scope, correlation and sampling. Compare dependency/hosting costs and avoid sending customer data to unapproved telemetry endpoints.
+
+## Applied example verification
+
+- Separate model/tool composition, state-machine execution and tracing/evaluation responsibilities in a support prototype. Compare direct implementation and framework versions with same fixtures; inspect each run's evidence, route, approval and final outcome. Control trace redaction and retention; a trace explains execution while held-out tests measure quality.

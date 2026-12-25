@@ -1,0 +1,34 @@
+---
+title: "How does Function Calling work in LLMs?"
+description: "Function calling conditions generation on tool schemas so the model can propose a function and structured arguments."
+section: ai-roadmap
+order: 607
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-agentic-workflow, roadmap-constrained-decoding]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Function calling conditions generation on tool schemas so the model can propose a function and structured arguments. The host parses, validates and executes permitted functions, returning observations. Syntactic correctness cannot establish semantic authorization.
+
+## Customer decision and evidence
+
+A refund tool receives amount=500 even though policy limit is 100. Reject in execution code and record reason. Use stable action identifiers for retries and verify downstream status; a model's tool call is a proposal.
+
+## Decision checkpoint
+
+Contract test — Submit valid schema with invalid amount, invalid identity and stale version. All must fail at execution boundary. Include duplicate action ID and timeout-after-commit to verify reconciliation.
+
+## Common questions and worked examples
+
+Function/tool calling are often synonymous for structured model-proposed invocations, whereas MCP standardizes host-to-server capability discovery and invocation. Having tools available does not guarantee model chooses one; settings may require or permit calls, depending on interface. Safety requires runtime validation even when model tricked.
+
+Example get_weather receives city and possibly units/time; validate location ambiguity and authorization, execute external service, return sourced observation; model should not claim real weather if tool fails. Test invalid enum, injection in results and network timeout. Distinguish proposed arguments, tool execution response and final answer in traces.
+
+## Applied example verification
+
+- Define a read-only stock lookup tool with required product ID and warehouse, reject unknown fields and invalid values. Model emits a structured call; host validates schema and authorization, executes real API, associates result with call ID, then passes result to model. Test malformed arguments, unknown tools, stale stock and missing permissions before displaying answer.
+
+- Independent inventory checks for three warehouses can run concurrently; reserve stock only after selecting a confirmed warehouse. Typed output schema validates final response separately from call arguments. Simulate partial parallel failure and ensure write operations wait for dependencies and are idempotent.

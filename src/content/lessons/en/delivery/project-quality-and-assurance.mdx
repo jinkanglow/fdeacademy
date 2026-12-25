@@ -1,0 +1,34 @@
+---
+title: "Quality planning, assurance and control"
+description: "Translate quality requirements into preventive design, process assurance and independently verifiable acceptance."
+section: delivery
+order: 26
+difficulty: intermediate
+estimatedMinutes: 18
+related: [agile-engineering-quality, enterprise-security, project-scope-and-requirements]
+status: reviewed
+---
+
+## Quality as a system
+
+Quality is the degree to which characteristics satisfy requirements. Grade concerns different categories or feature levels; a low-feature solution can meet its promised quality. Prevention designs defects out; appraisal checks outcomes; internal failures are detected before release and external failures occur after delivery. Cost of quality includes conformance and nonconformance costs. More testing is valuable when it detects consequential defects efficiently, but quality also depends on correct requirements and design.
+
+The three sixth-edition processes are plan quality management (standards, thresholds, method and ownership), manage quality (improve processes and assure practices support objectives), and control quality (inspect/test results, identify defects and verify corrections). Validated deliverables then undergo formal scope acceptance by authorized stakeholders.
+
+## Data and measurement
+
+A Pareto chart orders defect categories by frequency or impact; root-cause diagrams organize hypotheses; check sheets gather consistent observations; control charts distinguish expected process variability from unusual shifts under appropriate assumptions. Specification limits define acceptability, while control limits describe observed process behavior. A stable process may still be unacceptable. Use representative data, consistent measurement and appropriate chart assumptions.
+
+For a model evaluation dataset, 96 of 100 ordinary cases pass but 6 of 10 urgent cases pass. Aggregate 102/110 = 92.7% hides a serious subgroup weakness. If urgent recall threshold is 95%, constrain that route, inspect labels/confusion, implement fallback and rerun independent evaluation. The exact threshold must reflect business risk and agreed policy. Small samples produce uncertain estimates; report sample counts and uncertainty rather than claiming precise population performance.
+
+## Quality economics worked example
+
+A regression suite costs 12 engineer-hours to create and 0.5 hours per release to maintain. Ten releases total 17 hours. If evidence suggests the suite avoids two defects per release, each averaging two engineering-hours of internal correction, gross avoided work is 40 hours, leaving 23 hours estimated net engineering savings before external impact. Treat these as hypotheses until observed. For severe safety or privacy defects, direct financial savings are insufficient as a sole criterion.
+
+## Judgment checkpoint
+
+For AI deployment define evaluation coverage, data/version lineage, human review, access controls, latency/cost and operational recovery. Test actual integrated workflow and rare failures. When acceptance fails, report failure category and decide whether to fix, restrict, obtain an authorized change or defer release. Do not weaken thresholds just to meet a date.
+
+## Source
+
+Project Management Institute, *A Guide to the Project Management Body of Knowledge (PMBOK® Guide)*, 6th ed., 2017, Chapter 8.

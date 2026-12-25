@@ -1,0 +1,32 @@
+---
+title: "How does vLLM work?"
+description: "vLLM is an inference engine supporting model-specific optimized attention, KV allocation and scheduling capabilities."
+section: ai-roadmap
+order: 1014
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-how-does-ollama-work, roadmap-how-does-sglang-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+vLLM is an inference engine supporting model-specific optimized attention, KV allocation and scheduling capabilities. Paged cache and continuous batching target variable concurrent workloads. Actual capabilities depend on engine and hardware version.
+
+## Customer decision and evidence
+
+Benchmark chosen model at realistic request mix and context lengths using p95 TTFT, throughput and memory. Tune scheduler and limits, test overload/restarts. Compare with alternate engine rather than assuming published benchmark transfer.
+
+## Decision checkpoint
+
+Capacity gate — Run sustained load and burst tests with exact engine configuration. Capture queue, cache usage, request completion and OOM/restarts; compare tuning based on SLO-conforming goodput.
+
+## Common questions and worked examples
+
+Inference engine generally aims to preserve model outputs, but kernel/precision/sampling settings can change numerics/quality; compare exact deployment. Decode may bottleneck memory bandwidth and KV, not arithmetic alone. Some vLLM endpoints offer OpenAI-compatible interfaces, still test schema, streaming, tools and feature gaps per version; alternative engines also exist.
+
+Agent systems may have many repeated prefixes and concurrent calls benefiting scheduling/cache, but unpredictable long tasks and retries need admission. Benchmark steady and burst workloads with chosen model/generation settings, quality gates and tenant isolation. Measure p95 and goodput over actual task rather than tokens/sec alone.
+
+## Applied example verification
+
+- Serve mixed prompt/output sizes and track paged KV blocks, scheduling and prefix cache hits. Compare fixed maximum reservation with block allocation, measure admitted concurrency, throughput and p95. Shared blocks need consistent model/token/config identity and isolation; test cancellation and memory pressure.

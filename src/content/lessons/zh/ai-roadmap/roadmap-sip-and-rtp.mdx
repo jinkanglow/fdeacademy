@@ -1,0 +1,44 @@
+---
+title: "SIP 信令与 RTP 媒体协议"
+description: "SIP 管理会话建立、修改及结束；SDP 常描述媒体参数，RTP 用序号时间戳携带实时媒体。"
+section: ai-roadmap
+order: 1338
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-phone-calls-in-voice-agents, roadmap-dtmf-in-voice-agents]
+status: reviewed
+---
+
+## 底层机制
+
+SIP 管理会话建立、修改及结束；SDP 常描述媒体参数，RTP 用序号时间戳携带实时媒体。信令成功不能保证音频可达。
+
+## 客户场景中的判断与验证
+
+通话接通却单向声音，先查 SIP 响应、SDP 地址编解码，再查 RTP 包流、NAT 防火墙及抖动。分层诊断，核实客户所需加密及网关设置。
+
+## 工程判断检查点
+
+诊断：信令 200 OK 却无入站 RTP 表示媒体路径或协商问题，而非模型质量。检查 SDP 地址编解码、包计数、网关 NAT 及批准安全设置。
+
+## 常见问题与进阶实例
+
+RTP 常 UDP 低延迟容丢迟媒体，配置也可其他传输。包频依分包，20ms每包约50包秒每向，编解码时长不同。序号时间支持丢抖，晚包隐蔽丢弃而非必重传。
+
+SIP trunk 连接电话与 IP 信令媒体。8转16kHz增样本非原带宽。信令200 OK无RTP，查SDP地址端口编解码、防火墙NAT计数；先查包序缺抖再归ASR，核加密。
+
+### 可复现实验与校验
+
+计算未压缩一帧负载及包频，不含包头。
+
+```python
+rate, frame_seconds, bytes_per_sample = 8000, .02, 2
+samples = int(rate * frame_seconds)
+assert samples == 160
+assert samples * bytes_per_sample == 320
+assert int(1/frame_seconds) == 50
+```
+
+## 实例推演与验证
+
+- 追SIP INVITE/SDP协商、临时响应、最终响应ACK、RTP媒体、BYE响应。PCMU 8kHz 20ms包时间戳增160样本负载160字节。序号缺口示丢包，用抖动缓冲同意录音及支持安全转接。测协商错配RTP丢失远端挂断单向音。

@@ -1,0 +1,32 @@
+---
+title: "How does a Vision-Language Model (VLM) work?"
+description: "A VLM typically encodes images into feature vectors and maps or attends to them within a language model."
+section: ai-roadmap
+order: 308
+difficulty: intermediate
+estimatedMinutes: 12
+related: [model-selection-and-inference, model-runtime-and-adaptation, roadmap-contrastive-language-image-pretraining-clip, roadmap-llm-routing]
+status: reviewed
+---
+
+## Underlying mechanism
+
+A VLM typically encodes images into feature vectors and maps or attends to them within a language model. Resolution, tiling, compression and positional alignment influence which visual details remain. Generation can invent details absent from the image.
+
+## Customer decision and evidence
+
+Compare full-page and cropped inputs on small print, chart values and table rows. Cropping may improve detail but lose global context. Keep coordinates and source reference, and verify high-impact numerical fields with specialized extraction.
+
+## Decision checkpoint
+
+Field gate — Test image resolution, page rotation, cropping and OCR alternatives on exact critical fields. If quality changes materially with image preprocessing, pin it and include in release manifest.
+
+## Common questions and worked examples
+
+A vision encoder converts pixels/patches into features that the language model receives through projection or cross-attention; language module usually does not consume raw pixels directly. Image processing creates visual tokens and additional compute; billing depends on model, resolution and provider. Small text in a huge image may vanish when resized or compressed.
+
+Training can freeze, adapt or jointly update vision and language components depending on architecture. Test full image, crop and OCR for a table with small cell values; cropping improves detail but loses relationships, so retain coordinates and page context. Evaluate exact extraction and cite source regions; verify actual image token/billing rules on target interface.
+
+## Applied example verification
+
+- An RGB image is a pixel tensor; 224x224 input with 16x16 nonoverlapping patches gives 196 patch tokens before special tokens. A learned projector maps vision features to language-compatible representations; paired training and visual instruction learning establish alignment. Test object absence, exact counts and positional relationships with counterfactual images; ground results in regions when available.

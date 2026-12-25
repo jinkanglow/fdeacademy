@@ -1,0 +1,32 @@
+---
+title: "How does a voice agent confirm and correct misheard information?"
+description: "ASR confidence is model-specific and may be miscalibrated."
+section: ai-roadmap
+order: 1329
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-structured-inputs-in-voice-agents, roadmap-conversation-state-in-voice-agents]
+status: reviewed
+---
+
+## Underlying mechanism
+
+ASR confidence is model-specific and may be miscalibrated. Explicit confirmation repeats consequential fields and asks yes/no; implicit confirmation repeats context while continuing. Choose by consequence, uncertainty and conversation burden.
+
+## Customer decision and evidence
+
+For a refund amount, read back value and recipient and require affirmative response. If corrected, invalidate prior confirmation and recompute proposed effect. Track field error and unnecessary confirmations; offer spelling or keypad input.
+
+## Decision checkpoint
+
+Policy — Explicit confirmation for irreversible or high-impact fields; implicit for low-risk context only where approved. Evaluate false accepts, false rejects and number of turns; choose thresholds by consequence.
+
+## Common questions and worked examples
+
+LLM receives imperfect transcript and may not know acoustic ambiguity; confidence scores can be miscalibrated. N-best ASR results provide alternate hypotheses, useful with domain constraints but not unquestionable truth. If repeated failure, offer spelling, DTMF, text or human pathway.
+
+Confirm multiple low-risk related details together if readable; high-impact exact fields may need individually clear consent to avoid ambiguity. Example ASR hears 'fifteen' vs 'fifty', ask targeted clarification and read canonical amount back; do not infer from customer history. Test confidence thresholds and explicit corrections before any write; measure false accept and review/turn burden.
+
+## Applied example verification
+
+- Use ASR alternatives and field validation to identify ambiguous digit positions; ask caller to correct only uncertain suffix while retaining verified prefix. Calibrate confidence on labeled audio and choose confirmation policy by action risk. For final booking read back date, time and party size together; any correction invalidates prior approval. Measure correction success and extra turns.

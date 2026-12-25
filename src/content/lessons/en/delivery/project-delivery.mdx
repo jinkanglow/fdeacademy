@@ -1,24 +1,92 @@
 ---
 title: Project Delivery
-description: Agile delivery in enterprise contexts — milestone planning, risk management, and quality assurance for FDE engagements.
+description: Agile delivery in enterprise contexts, milestone planning, risk management, and quality assurance for FDE engagements.
 section: delivery
 order: 1
 difficulty: intermediate
 estimatedMinutes: 12
-related: [change-management, continuous-optimization, risk-management]
-status: reviewed
+related: [change-management, continuous-optimization, risk-management, agile-uncertainty-and-lifecycle, agile-fde-delivery-case]
+status: demonstration
 ---
 
-Delivery is where technical work becomes business value. An FDE's reputation — and the engagement's success — depends on consistently delivering working software that solves real problems on a timeline stakeholders can rely on.
+Each delivery stage must retire a concrete source of uncertainty. Discovery establishes priority and ownership, validation tests a representative slice, and release requires operating evidence that the customer can take responsibility for the result.
+
+## Reliability and security engineering learning path
+
+- [SRE service-level engineering and error-budget policy](/en/learn/delivery/sre-slo-engineering)
+- [Multiwindow error-budget burn-rate alerting](/en/learn/delivery/sre-multiwindow-burn-alerting)
+- [Monitoring design and trustworthy operational signals](/en/learn/delivery/sre-monitoring-and-observation-design)
+- [Toil elimination and simplicity engineering](/en/learn/delivery/sre-toil-and-simplicity)
+- [On-call health and incident command](/en/learn/delivery/sre-oncall-incident-command)
+- [Postmortem quality and systemic incident analysis](/en/learn/delivery/sre-postmortem-analysis)
+- [Capacity, load shedding and overload recovery](/en/learn/delivery/sre-load-control-and-overload-recovery)
+- [Non-abstract large system design and capacity reasoning](/en/learn/delivery/sre-nalsd-and-capacity-design)
+- [Data pipeline SLOs, correctness and recoverable processing](/en/learn/delivery/sre-data-pipeline-reliability)
+- [Configuration engineering and safe rollout](/en/learn/delivery/sre-configuration-engineering)
+- [Canarying releases and statistical decision gates](/en/learn/delivery/sre-canary-analysis)
+- [SRE engagement, team lifecycle and customer partnership](/en/learn/delivery/sre-engagement-and-organizational-adoption)
+- [Security and reliability design judgment](/en/learn/delivery/secure-reliable-design-and-threat-models)
+- [Least privilege, zero trust and safe operational proxies](/en/learn/delivery/secure-least-privilege-and-safe-proxies)
+- [Understandable architecture and security change readiness](/en/learn/delivery/secure-understandable-evolvable-systems)
+- [Defense in depth, failure domains and controlled degradation](/en/learn/delivery/secure-resilience-and-blast-radius)
+- [Secure recovery, disaster planning and emergency readiness](/en/learn/delivery/secure-recovery-and-disaster-planning)
+- [Denial-of-service resistance and abuse-aware capacity](/en/learn/delivery/secure-dos-and-abuse-resistance)
+- [PKI and high-assurance service design](/en/learn/delivery/secure-pki-and-high-assurance-service-design)
+- [Secure-by-default code and adversarial testing](/en/learn/delivery/secure-code-and-testing-strategies)
+- [Secure deployment and artifact trust chains](/en/learn/delivery/secure-deployment-and-artifact-trust)
+- [Secure debugging, forensics and auditability](/en/learn/delivery/secure-investigation-and-auditability)
+- [Security crisis command and trusted recovery](/en/learn/delivery/secure-crisis-response-and-recovery)
+- [Security and reliability organization, roles and culture](/en/learn/delivery/secure-organization-and-culture)
+- [FDE capstone: secure and reliable AI service](/en/learn/delivery/secure-reliable-fde-capstone)
+
+## DevOps engineering learning path
+
+- [DevOps foundations: flow, feedback and learning](/en/learn/delivery/devops-three-ways-and-flow)
+- [Value stream mapping and DevOps transformation](/en/learn/delivery/devops-value-stream-transformation)
+- [Conway’s law, team design and operational ownership](/en/learn/delivery/devops-organization-and-operating-model)
+- [Reproducible environments and deployment pipeline foundations](/en/learn/delivery/devops-reproducible-environments)
+- [Automated testing and continuous integration](/en/learn/delivery/devops-automated-testing-and-ci)
+- [Low-risk deployment and release patterns](/en/learn/delivery/devops-low-risk-release-patterns)
+- [Evolutionary architecture for independent releases](/en/learn/delivery/devops-evolutionary-architecture)
+- [Production telemetry and actionable observability](/en/learn/delivery/devops-telemetry-and-observability)
+- [Telemetry analysis, SLOs and reliability decisions](/en/learn/delivery/devops-telemetry-analysis-and-reliability)
+- [Operational readiness and shared on-call ownership](/en/learn/delivery/devops-operational-readiness-and-oncall)
+- [Hypothesis-driven development and controlled experimentation](/en/learn/delivery/devops-hypothesis-driven-experimentation)
+- [Peer review and risk-based change control](/en/learn/delivery/devops-peer-review-and-change-control)
+- [Incident learning, just culture and resilience experiments](/en/learn/delivery/devops-incident-learning-and-resilience)
+- [Organizational learning, reusable platforms and technical debt](/en/learn/delivery/devops-organizational-learning-and-debt)
+- [Continuous security and software supply chain integrity](/en/learn/delivery/devops-continuous-security-and-supply-chain)
+- [Deployment pipeline governance and continuous assurance](/en/learn/delivery/devops-pipeline-governance-and-compliance)
+- [FDE DevOps capstone: from change to reliable outcome](/en/learn/delivery/devops-fde-delivery-simulation)
+
+- [DevOps constraints, safety patterns and operating trade-offs](/en/learn/delivery/devops-constraints-and-operational-patterns)
+
+## Project management learning path
+
+- [Project integration, governance and benefit ownership](/en/learn/delivery/project-integration-and-governance)
+- [Scope, requirements and acceptance control](/en/learn/delivery/project-scope-and-requirements)
+- [Schedule, critical path and dependency reasoning](/en/learn/delivery/project-schedule-and-critical-path)
+- [Cost, budgeting and earned value](/en/learn/delivery/project-cost-and-earned-value)
+- [Quality planning, assurance and control](/en/learn/delivery/project-quality-and-assurance)
+- [Resource management, capacity and team development](/en/learn/delivery/project-resources-and-capacity)
+- [Project communications and decision information](/en/learn/delivery/project-communications-and-information)
+- [Project risk analysis, response and monitoring](/en/learn/delivery/project-risk-and-uncertainty)
+- [Procurement and vendor delivery control](/en/learn/delivery/project-procurement-and-vendor-control)
+- [Stakeholder engagement and influence](/en/learn/delivery/project-stakeholder-engagement)
+- [Enterprise FDE capstone: integrated project and change judgment](/en/learn/delivery/project-change-integrated-case)
+
+## Agile delivery learning sequence
+
+Use [life cycle selection](/en/learn/delivery/agile-uncertainty-and-lifecycle) to choose the delivery model, then study [team design](/en/learn/delivery/agile-team-design), [flow and Kanban](/en/learn/delivery/agile-flow-and-kanban), [delivery practices](/en/learn/delivery/agile-delivery-practices), [engineering quality](/en/learn/delivery/agile-engineering-quality), [measurement](/en/learn/delivery/agile-measurement), [organizational readiness](/en/learn/delivery/agile-organizational-change), [contracts](/en/learn/delivery/agile-contracts-and-governance) and [scaling](/en/learn/delivery/agile-scaling-and-frameworks). Apply the decisions together in the [FDE delivery simulation](/en/learn/delivery/agile-fde-delivery-case).
 
 ## Agile delivery in enterprise
 
 FDE work is inherently agile: you work iteratively, adapt to new information, and deliver incrementally. But enterprise contexts add constraints that pure agile does not address:
 
-- **Governance requirements** — Change advisory boards, security reviews, compliance checkpoints
-- **Stakeholder expectations** — Executives expect milestone commitments, not sprint velocity charts
-- **Integration dependencies** — Your timeline depends on other teams' systems and schedules
-- **Change windows** — Production deployments may be restricted to specific times
+- **Governance requirements**. Change advisory boards, security reviews, compliance checkpoints
+- **Stakeholder expectations**. Executives expect milestone commitments, not sprint velocity charts
+- **Integration dependencies**. Your timeline depends on other teams' systems and schedules
+- **Change windows**. Production deployments may be restricted to specific times
 
 Adapt agile practices to these constraints rather than fighting them. Plan in milestones that map to business outcomes, not just technical deliverables.
 
@@ -26,30 +94,52 @@ Adapt agile practices to these constraints rather than fighting them. Plan in mi
 
 Effective milestones are:
 
-- **Outcome-based** — "Users can process claims 50% faster" rather than "claim processing module complete"
-- **Demonstrable** — Each milestone produces something stakeholders can see and evaluate
-- **Incremental** — Each milestone builds on the previous one, creating cumulative value
-- **Time-bounded** — With realistic timelines that account for dependencies and risks
+- **Outcome-based**, "Users can process claims 50% faster" rather than "claim processing module complete"
+- **Demonstrable**. Each milestone produces something stakeholders can see and evaluate
+- **Incremental**. Each milestone builds on the previous one, creating cumulative value
+- **Time-bounded**. With realistic timelines that account for dependencies and risks
 
 A good milestone plan for an FDE engagement:
 
-1. **Discovery complete** — Problem understood, success criteria agreed, solution approach validated
-2. **Prototype validated** — Core functionality demonstrated with real data, stakeholder feedback incorporated
-3. **MVP deployed** — Minimum viable solution in production, used by initial user group
-4. **Full rollout** — Solution deployed to all users, operational procedures established
-5. **Value demonstrated** — Success criteria measured and reported to stakeholders
+1. **Discovery complete**. Problem understood, success criteria agreed, solution approach validated
+2. **Prototype validated**. Core functionality demonstrated with real data, stakeholder feedback incorporated
+3. **MVP deployed**. Minimum viable solution in production, used by initial user group
+4. **Full rollout**. Solution deployed to all users, operational procedures established
+5. **Value demonstrated**. Success criteria measured and reported to stakeholders
+
+## Use phase gates to manage uncertainty
+
+Organize an engagement into scope, validate, and deliver phases. The phases are decision points, not fixed-duration ceremonies. Move forward when the evidence needed for the next investment is available; otherwise narrow the work, resolve a dependency, or stop.
+
+| Phase | Main question | Exit evidence |
+|---|---|---|
+| Scope | Is this the right problem, and can the customer support a test? | Named user and sponsor, observed workflow, bounded use case, baseline, access path, risks, and agreed evaluation criteria |
+| Validate | Does a narrow solution meet the quality and operating constraints? | Representative cases pass the agreed evaluation, failure and fallback paths are exercised, users confirm fit, and integration/security owners accept the deployment plan |
+| Deliver | Can the customer run and improve it safely? | Staged release, monitoring and rollback, operating owner, training and support path, outcome review, and handoff/product-learning record |
+
+Treat a demo as evidence about a slice, not as an automatic phase transition. A validation gate should test real workflow cases and constraints, not only happy-path presentation data. In delivery, keep two outcomes visible: the customer needs a supported solution and ownership transfer; the product team may learn a reusable pattern. Reuse requires review and must not carry customer data or policy-specific behavior into a shared product by default.
+
+## Contract the evidence and ownership
+
+A fixed-fee milestone assigns delivery risk to the implementation team; time-based work makes scope uncertainty visible but leaves the buyer carrying more cost risk. Outcome-linked payment requires a baseline, attribution method and controllable metric, because customer adoption and external changes can affect outcomes independently of software quality. Agree on dependencies, acceptance conditions, approval dates and change terms before the team commits resources.
+
+A buyer must reserve internal capacity for access, subject-matter review, security and operations. Assign ownership of custom integration code, configuration, evaluation data, maintenance and exit artifacts in the delivery agreement. Treat product changes and customer-specific additions as separate decisions so each has an accountable owner and an upgrade path.
+
+## Coordinate parallel delivery streams
+
+Parallel work speeds delivery only when interfaces and integration timing are explicit. Split streams around stable boundaries such as data access, service contract, user workflow, and operations. Give every stream one accountable owner, a named dependency, an agreed contract, and an integration checkpoint before the final deadline. Track the critical path separately from local task completion. Integrate a thin end-to-end slice early; otherwise individually finished streams can still disagree on identifiers, schemas, permissions, or error behavior. If a dependency slips, decide whether to stub behind the contract, resequence work, reduce scope, or escalate. A stub proves coordination and shape, not the real dependency.
 
 ## Risk management
 
 Identify risks early and manage them actively:
 
-**Technical risks** — Integration failures, performance issues, data quality problems. Mitigate through early prototyping and testing with real data.
+**Technical risks**. Integration failures, performance issues, data quality problems. Mitigate through early prototyping and testing with real data.
 
-**Organizational risks** — Stakeholder changes, priority shifts, budget cuts. Mitigate through broad stakeholder engagement and regular value communication.
+**Organizational risks**. Stakeholder changes, priority shifts, budget cuts. Mitigate through broad stakeholder engagement and regular value communication.
 
-**Adoption risks** — Users resist the new solution, training is insufficient, change is too abrupt. Mitigate through early user involvement and gradual rollout.
+**Adoption risks**. Users resist the new solution, training is insufficient, change is too abrupt. Mitigate through early user involvement and gradual rollout.
 
-**Dependency risks** — External teams, vendor deliverables, infrastructure provisioning. Mitigate through early identification and parallel work paths.
+**Dependency risks**. External teams, vendor deliverables, infrastructure provisioning. Mitigate through early identification and parallel work paths.
 
 Maintain a risk register. Review it weekly. Escalate risks that you cannot mitigate alone.
 
@@ -57,9 +147,9 @@ Maintain a risk register. Review it weekly. Escalate risks that you cannot mitig
 
 Quality in FDE work has two dimensions:
 
-**Technical quality** — Code that is tested, secure, maintainable, and performant. Use automated testing, code review, and security scanning.
+**Technical quality**. Code that is tested, secure, maintainable, and performant. Use automated testing, code review, and security scanning.
 
-**Solution quality** — Software that actually solves the customer's problem. Validate through user testing, stakeholder review, and measurement against success criteria.
+**Solution quality**. Software that actually solves the customer's problem. Validate through user testing, stakeholder review, and measurement against success criteria.
 
 Both dimensions must be maintained throughout delivery. Cutting technical quality for speed creates problems that slow you down later. Ignoring solution quality means delivering software nobody uses.
 
@@ -67,7 +157,7 @@ Both dimensions must be maintained throughout delivery. Cutting technical qualit
 
 Keep stakeholders informed without overwhelming them:
 
-- **Weekly status updates** for sponsors and management — what was accomplished, what is next, what needs attention
-- **Demo sessions** at each milestone — show working software, collect feedback
-- **Risk escalations** when you need help — be specific about what you need and by when
-- **Retrospectives** at phase boundaries — what worked, what did not, what to change
+- **Weekly status updates** for sponsors and management, what was accomplished, what is next, what needs attention
+- **Demo sessions** at each milestone, show working software, collect feedback
+- **Risk escalations** when you need help, be specific about what you need and by when
+- **Retrospectives** at phase boundaries, what worked, what did not, what to change

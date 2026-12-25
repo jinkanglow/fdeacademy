@@ -1,0 +1,32 @@
+---
+title: "Why does the time-to-first-audio matter more than total response time?"
+description: "Time to first audio measures perceived response onset, while total duration includes generation and playback of the rest."
+section: ai-roadmap
+order: 1320
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-voice-to-voice-latency, roadmap-sentence-chunking-for-tts]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Time to first audio measures perceived response onset, while total duration includes generation and playback of the rest. Quick acknowledgements may improve perceived latency without providing the answer. Both quality and useful content timing matter.
+
+## Customer decision and evidence
+
+A long tool call starts with 'let me check' after 300 ms but factual answer after 4 s. Track first audible, first useful and confirmed completion separately; compare abandonment and repeat questions before optimization.
+
+## Decision checkpoint
+
+Customer value — Track first helpful content and complete task time along with first audio. A system responding immediately with filler but taking longer to resolve is not necessarily a latency improvement.
+
+## Common questions and worked examples
+
+TTFA convention must specify start: often speech end to first audible sound (voice-to-voice), or text request to first generated audio for TTS component. Long answer may increase onset if synthesis waits for full response; streaming can decouple, not guarantee. Real-time factor often generation duration/audio duration, below 1 faster than real-time (check metric convention).
+
+Filler acknowledges work but doesn't shorten underlying lookup. Put verified main answer first when appropriate, not premature unverified claims. Compare agent A first sound .3s but result 4s vs B first useful .9s and completes 1.8s; assess resolution, not filler-only speed.
+
+## Applied example verification
+
+- Compare first audible audio at 400 ms versus 900 ms with identical four-second speech duration. Measure first substantive audio separately from acknowledgement, and end-to-end task completion including tool outcome. Audio generation start and user playback start differ; instrument both to diagnose transport buffering.

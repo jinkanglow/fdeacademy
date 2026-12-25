@@ -1,0 +1,32 @@
+---
+title: "OCR 与文档布局保真"
+description: "OCR 检测文字区域、识别字符并可能重建阅读顺序与布局。"
+section: ai-roadmap
+order: 513
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-does-a-reranker-work, roadmap-chunking-strategies-for-rag]
+status: reviewed
+---
+
+## 底层机制
+
+OCR 检测文字区域、识别字符并可能重建阅读顺序与布局。现代管道使用视觉模型和序列识别，置信度和几何位置是重要产物。字符准确率可能掩盖关键字段错。
+
+## 客户场景中的判断与验证
+
+发票字符准确率 99%，小数点误识却改变支付金额。评估字段精确匹配、表格关联、置信度及页坐标。低置信值转人工并保留图像审计。
+
+## 工程判断检查点
+
+审计测试：选低分辨率、旋转、手写及多表格文件。对照源图边框及行合计校验提取；高价值不确定字段须复核。
+
+## 常见问题与进阶实例
+
+传统深 OCR 常 CNN 图特征、RNN 序列上下文；现代可 Transformer 等非必须两者。CTC 无字符对齐标注时将变长帧输出对目标串，折叠重复及 blank；重复字母可用 blank 区分。框定位文字区域，表格顺序与识别同重要。
+
+先预训练 OCR，领域基准证明再微调。仪表“008.1”旋转噪声下比较精确值前零；留框、置信及核单位。分检测识别及字段组装故障。
+
+## 实例推演与验证
+
+- 扫描发票经文本区域检测、裁切校正、识别及布局组装。CTC合并重复符号及空白，重复字母对齐需空白分隔。100字符参考2替换1删除，CER3%。测旋转模糊表格文字系统和数字字段精确匹配，低置信字段送审。

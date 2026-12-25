@@ -1,0 +1,37 @@
+---
+title: "智能体的核心组成与行动闭环"
+description: "智能体结合模型、任务指令、状态、工具和控制循环。"
+section: ai-roadmap
+order: 601
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-agentic-ai-vs-generative-ai]
+status: reviewed
+---
+
+## 底层机制
+
+智能体结合模型、任务指令、状态、工具和控制循环。模型提出行动，运行时验证授权、执行并观察结果。系统负责终止条件。
+
+## 客户场景中的判断与验证
+
+账户客服只读查询可能解决问题；写入需单独授权和核对。开放自主前测试目标完成、非法行动、重复副作用及有界终止。
+
+## 工程判断检查点
+
+验收：下游权威系统确认预期状态、无越权副作用且循环预算内终止才成功。最终成功文字不足。
+
+## 常见问题与进阶实例
+
+聊天应用有工具迭代运行时可具智能体行为，不需聊天 UI，普通生成可不用工具。工具描述传意图参数语义限制，运行时结构授权错误契约落实行为。可混合固定流程与自适应搜索等模式。
+
+研究例：规划问题、提议受限搜索、收结果、查缺证据、带引回答。参数无效返回结构错误、有界纠正或人工澄清，不执行任意字符串。测证据完整及行动终止，非仅结尾文字好。
+
+
+## 实例推演与验证
+
+- 设备采购明确目标预算及硬规格，代理选择搜索、观察报价、比较合格项并验证日期。工具错触发限次重试或替代查找。记录状态转移、工具结果、完成谓词；订单需授权。
+
+## 参考资料
+
+- [Anthropic – Building effective agents](https://www.anthropic.com/research/building-effective-agents)

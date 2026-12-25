@@ -1,0 +1,34 @@
+---
+title: "How Does AI Agent Memory Work? The Memory Stack Explained"
+description: "Agent memory includes transient working context, episodic events, reusable facts and durable procedural/state records."
+section: ai-roadmap
+order: 614
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-human-in-the-loop-agents, roadmap-how-does-chatgpt-remember-you]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Agent memory includes transient working context, episodic events, reusable facts and durable procedural/state records. Write, retrieve, update and delete policies determine what is remembered and by whom. Summaries sacrifice detail.
+
+## Customer decision and evidence
+
+Store account ID, confirmation and transaction result as structured state with provenance. Retrieve old conversational preferences only if authorized and relevant. Test contradictions, deletion propagation and context compaction recovery.
+
+## Decision checkpoint
+
+Retention test — Delete or correct a stored user fact, compact history, then retrieve in a new session. Confirm old facts do not reappear from caches or summaries and access remains scoped.
+
+## Common questions and worked examples
+
+LLM weights are not normally updated by agent memory; host includes retrieved state. Short-term context contains recent task events, long-term storage persists across sessions under policy. RAG can retrieve document knowledge or memory, but memory additionally has write/update/forget/ownership semantics.
+
+Store selective verified facts/preferences rather than all messages; retention and privacy matter. Synchronous memory writes add latency and asynchronous writes can lag or race. Example user changes shipping address: version approved field, revoke old value from retrieval/cache, confirm scope.
+
+Test contradictions, deletion, concurrent changes, compaction and fresh session; measure usefulness and false/stale memory retrieval.
+
+## Applied example verification
+
+- Attach tenant and subject identity, consent, retention and provenance to remembered facts. Simulate two users with contradictory preferences, deletion and stale correction. Retrieval must enforce scope before context inclusion; measure wrong-user disclosure and stale-memory rate.

@@ -1,0 +1,48 @@
+---
+title: "How does a confusion matrix work?"
+description: "A binary confusion matrix separates true positives, false positives, true negatives and false negatives."
+section: ai-roadmap
+order: 108
+difficulty: beginner
+estimatedMinutes: 12
+related: [ml-decision-foundations, training-and-context-mechanics, roadmap-epoch-batch-and-iteration, roadmap-precision-vs-recall]
+status: reviewed
+---
+
+## Underlying mechanism
+
+A binary confusion matrix separates true positives, false positives, true negatives and false negatives. Always specify row and column convention and actual positive prevalence. Multiclass matrices expose systematic class confusion.
+
+## Customer decision and evidence
+
+If TP=15, FP=35, FN=5 and TN=945, accuracy is 96%, while precision is 30% and recall 75%. A 98% always-negative baseline misses all positives. Attach cost and review capacity to each cell before deployment.
+
+## Decision checkpoint
+
+Decision calculation — If a false negative costs 500 and a false positive costs 20, the error cost is 5×500+35×20=3200. If investigation costs apply to every flagged case, include true positives too; define costs with the business owner.
+
+## Common questions and worked examples
+
+Type I and II correspond to rejecting a true null and failing to reject a false null; in a binary detector where positive means rejecting null, they map to false positive and false negative. scikit-learn uses actual labels as rows and predictions as columns, with explicit labels preferred to avoid ordering surprises. For 100 emails, suppose 20 spam, TP=18, FN=2, FP=8, TN=72. Precision=18/26=.692, recall=.9, F1=2TP/(2TP+FP+FN)=36/46=.783, specificity=.9.
+
+Diagonal dominance can hide minority failures; use row-normalized and per-class rates, macro/micro aggregation and costs. F1 penalizes imbalance via harmonic mean but omits true negatives and business consequences.
+
+### Reproducible calculation and test
+
+Calculate metrics from explicitly labeled cells; cost requires separate business assumptions.
+
+```python
+tp, fp, fn, tn = 18, 8, 2, 72
+precision = tp / (tp + fp)
+recall = tp / (tp + fn)
+f1 = 2 * tp / (2 * tp + fp + fn)
+cost = 500 * fn + 20 * fp
+assert round(f1, 3) == 0.783
+assert cost == 1160
+```
+
+## Applied example verification
+
+- For a low-prevalence detector, a 99%-accurate always-negative rule can miss every actual positive. Construct labeled cells before threshold selection. For 100 samples with 20 positives, a detector with TP=18,FN=2,FP=8,TN=72 yields precision .692, recall .9; downstream review handles 26 flags. In consequential screening, compare false-negative harm with false-positive investigation and validation needs, not universal recall target.
+
+- For three classes, rows actual and columns predicted, take rows (8,1,1),(2,7,1),(0,2,8). Class two has recall 7/10=.7 and precision 7/(1+7+2)=.7. Overall accuracy is 23/30≈.767. Calculate every class and inspect the confusion pairs; macro averages weight classes equally, micro aggregates counts.

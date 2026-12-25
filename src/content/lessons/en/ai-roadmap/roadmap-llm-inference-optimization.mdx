@@ -1,0 +1,37 @@
+---
+title: "LLM Inference Optimization"
+description: "Inference optimization changes prefill, decode, memory use or scheduling."
+section: ai-roadmap
+order: 1001
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-prefill-vs-decode-llm-inference-optimization]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Inference optimization changes prefill, decode, memory use or scheduling. Techniques include KV reuse, attention kernels, batching, quantization and speculative decoding. Each moves a resource bottleneck rather than universally improving all metrics.
+
+## Customer decision and evidence
+
+Measure request queue, TTFT, per-token latency, total duration, active sequences and goodput under real distributions. If p95 dominated by queue, more decoding speed alone may not help; tune admission and batching before switching models.
+
+## Decision checkpoint
+
+Optimization matrix — Sweep prompt length, output length and concurrency at fixed quality gates. Identify p95 bottleneck per class and test single-change ablations; report goodput, not peak theoretical throughput.
+
+## Common questions and worked examples
+
+Exact speculative decoding variants preserve target sampling distribution by verification/rejection; approximate methods need quality evaluation. Drafting may use separate smaller model, self-speculation, auxiliary heads or structure depending on implementation. Prefill computes input representations/KV for all prompt positions; decode sequentially produces output and uses prior KV.
+
+Paged allocation, continuous batching, KV reuse/compression and quantization can raise concurrent capacity, but scheduler/quality/trade-offs differ. Compare baseline and each optimization at same model, request lengths and concurrency; include TTFT, inter-token delay, final quality, memory and SLA goodput. If decode is bandwidth-bound, more compute alone may not improve; profile before optimizing.
+
+
+## Applied example verification
+
+- Benchmark prefill-heavy and decode-heavy workloads separately. Compare prefix reuse, speculative decoding and phase disaggregation under matched model and accuracy settings. Report TTFT, TPOT, throughput, GPU cost and acceptance rate; optimization gains depend on prompt length, concurrency and hardware.
+
+## References
+
+- [NVIDIA Technical Blog – Inference optimization](https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/)

@@ -1,0 +1,42 @@
+---
+title: "Multiwindow error-budget burn-rate alerting"
+description: "Design actionable SLO alerts for rapid and slow budget exhaustion, low traffic and noisy telemetry."
+section: delivery
+order: 53
+difficulty: advanced
+estimatedMinutes: 18
+related: [sre-slo-engineering, devops-telemetry-analysis-and-reliability, devops-telemetry-and-observability]
+status: reviewed
+---
+
+## Derive the alert threshold
+
+Let objective S, allowed error fraction e=1−S, observation window w, overall budget window T and observed error ratio r. Burn rate b=r/e. Under approximately uniform traffic, fraction of entire budget consumed in w is b×w/T. For a 30-day (720-hour) window and target 99.9%, 14.4× burn means 1.44% errors and consumes 2% of budget in one hour. A 6× burn consumes 5% in six hours. Actual varying traffic requires event-count based budget calculation rather than time approximation.
+
+Alert on significant budget consumption rather than every single error. A narrow window detects severe failure rapidly but flaps; a long window smooths noise but can keep paging after recovery. Multiwindow policies combine short and long conditions for the same burn threshold, with several severity levels. An example page condition is 1-hour AND 5-minute burn at least 14.4×, OR 6-hour AND 30-minute burn at least 6×. Tune to service traffic and response needs. Slow burns can create tickets instead of pages.
+
+## Executable arithmetic
+
+```python
+target = 0.999
+allowed = 1 - target
+hours = 30 * 24
+for burn, hours_observed in [(14.4, 1), (6, 6), (1, 72)]:
+    print(round(burn * allowed * 100, 3),
+          round(burn * hours_observed / hours * 100, 2))
+assert abs(14.4 / hours - 0.02) < 1e-9
+```
+
+The columns give error percentage and approximate budget percentage. Implement ratio using sums of bad and eligible events over each window, never the unweighted mean of per-instance ratios. Handle absent denominators, counter resets and monitoring failure explicitly.
+
+## Low traffic and extreme targets
+
+With ten events, one failure is 10%, which appears to burn 100× a 99.9% budget. It may still represent important harm, but the estimate is sparse. Combine appropriately homogeneous services, use safe synthetic probes, increase sample window, or agree a different objective justified by user needs. Explicitly distinguish no traffic from missing telemetry. Extreme reliability targets may make a single severe event decisive, so use hard incident signals where appropriate.
+
+## Judgment checkpoint
+
+Test alert rules against historical incidents and simulated counter sequences including recovery, missing data, partial outage and low volume. Record detection time, precision, reset time and operator action. Page only when timely human intervention is required; tickets and dashboards serve slower investigation.
+
+## Source
+
+Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne (eds.), *The Site Reliability Workbook*, O’Reilly Media, 2018, Chapter 5.

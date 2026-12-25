@@ -1,0 +1,177 @@
+---
+title: Agent Execution and Engineering Harnesses
+description: Design bounded agent loops, tools, state, and verification around real customer actions.
+section: ai-engineering
+order: 9
+difficulty: advanced
+estimatedMinutes: 30
+related: [human-ai-workflows, ai-governance, ai-application-design]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="ae-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <filter id="ae-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* AUTOMATON BASE */}
+  <g transform="translate(360,390)">
+    <path d="M-120,0 L0,-35 L120,0 L0,35 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-120,0 L-120,12 L0,47 L0,35 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M120,0 L120,12 L0,47 L0,35 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Corner screws */}
+    <circle cx="-100" cy="-5" r="2" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="100" cy="-5" r="2" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Label plate */}
+    <rect x="-40" y="5" width="80" height="12" rx="2" fill="#c8a84a" opacity="0.3" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="14" text-anchor="middle" font-family="monospace" font-size="6" fill="#a08030">AGENT HARNESS</text>
+  </g>
+
+  {/* AUTOMATON BODY — torso with visible gears */}
+  <g transform="translate(360,250)">
+    {/* Chest plate (brass) */}
+    <path d="M-50,-40 L0,-60 L50,-40 L50,40 L0,60 L-50,40 Z" fill="url(#ae-brass)" stroke="#806020" stroke-width="0.5"/>
+    <path d="M50,-40 L50,40 L0,60 L0,-60 Z" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+    {/* Glass viewport into chest */}
+    <ellipse cx="0" cy="0" rx="30" ry="28" fill="#0d1117" stroke="#806020" stroke-width="0.5" opacity="0.8"/>
+
+    {/* INTERNAL GEARS — observe/think/act cycle */}
+    {/* Observe gear (top) */}
+    <g transform="translate(0,-12)">
+      <circle cx="0" cy="0" r="10" fill="none" stroke="#4a9eff" stroke-width="1" opacity="0.7"/>
+      <circle cx="0" cy="0" r="3" fill="#4a9eff" opacity="0.4"/>
+      {/* Teeth */}
+      <rect x="-1.5" y="-12" width="3" height="4" fill="#4a9eff" opacity="0.5"/>
+      <rect x="-12" y="-1.5" width="4" height="3" fill="#4a9eff" opacity="0.5"/>
+      <rect x="8" y="-1.5" width="4" height="3" fill="#4a9eff" opacity="0.5"/>
+      <text x="0" y="2" text-anchor="middle" font-family="monospace" font-size="4" fill="#4a9eff">OBS</text>
+    </g>
+    {/* Think gear (bottom-left) */}
+    <g transform="translate(-14,12)">
+      <circle cx="0" cy="0" r="9" fill="none" stroke="#ffa040" stroke-width="1" opacity="0.7"/>
+      <circle cx="0" cy="0" r="3" fill="#ffa040" opacity="0.4"/>
+      <rect x="-1.5" y="7" width="3" height="4" fill="#ffa040" opacity="0.5"/>
+      <rect x="-11" y="-1.5" width="4" height="3" fill="#ffa040" opacity="0.5"/>
+      <text x="0" y="2" text-anchor="middle" font-family="monospace" font-size="4" fill="#ffa040">THK</text>
+    </g>
+    {/* Act gear (bottom-right) */}
+    <g transform="translate(14,12)">
+      <circle cx="0" cy="0" r="9" fill="none" stroke="#4aff8b" stroke-width="1" opacity="0.7"/>
+      <circle cx="0" cy="0" r="3" fill="#4aff8b" opacity="0.4"/>
+      <rect x="-1.5" y="7" width="3" height="4" fill="#4aff8b" opacity="0.5"/>
+      <rect x="7" y="-1.5" width="4" height="3" fill="#4aff8b" opacity="0.5"/>
+      <text x="0" y="2" text-anchor="middle" font-family="monospace" font-size="4" fill="#4aff8b">ACT</text>
+    </g>
+
+    {/* Spring mechanism (visible through viewport) */}
+    <path d="M20,-20 Q22,-16 18,-12 Q14,-8 18,-4 Q22,0 18,4" fill="none" stroke="#c8a84a" stroke-width="0.8" opacity="0.5"/>
+  </g>
+
+  {/* HEAD — with sensor lens eyes */}
+  <g transform="translate(360,165)">
+    {/* Head dome */}
+    <ellipse cx="0" cy="0" rx="30" ry="25" fill="#c8a84a" stroke="#a08030" stroke-width="0.5"/>
+    {/* Face plate */}
+    <ellipse cx="0" cy="5" rx="22" ry="18" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+    {/* Left eye (sensor lens) */}
+    <circle cx="-10" cy="0" r="6" fill="#0d1117" stroke="#4a9eff" stroke-width="0.5"/>
+    <circle cx="-10" cy="0" r="3" fill="#4a9eff" opacity="0.4" filter="url(#ae-glow)"/>
+    {/* Right eye (sensor lens) */}
+    <circle cx="10" cy="0" r="6" fill="#0d1117" stroke="#4a9eff" stroke-width="0.5"/>
+    <circle cx="10" cy="0" r="3" fill="#4a9eff" opacity="0.4" filter="url(#ae-glow)"/>
+    {/* Antenna */}
+    <line x1="0" y1="-25" x2="0" y2="-40" stroke="#a08030" stroke-width="1.5"/>
+    <circle cx="0" cy="-42" r="3" fill="#4aff8b" opacity="0.6" filter="url(#ae-glow)"/>
+  </g>
+
+  {/* LEFT ARM — holding a tool (wrench) */}
+  <g transform="translate(290,260)">
+    {/* Upper arm */}
+    <rect x="-5" y="-10" width="10" height="50" rx="4" fill="#c8a84a" stroke="#a08030" stroke-width="0.4"/>
+    {/* Elbow joint */}
+    <circle cx="0" cy="40" r="6" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+    {/* Forearm */}
+    <rect x="-4" y="40" width="8" height="40" rx="3" fill="#a08030" stroke="#806020" stroke-width="0.4" transform="rotate(-30,0,40)"/>
+    {/* Tool (wrench) */}
+    <g transform="translate(-22,72)">
+      <rect x="-2" y="-12" width="4" height="20" rx="1" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.3"/>
+      <path d="M-6,-12 L6,-12 L4,-16 L-4,-16 Z" fill="#6a7d94" stroke="#5a6b80" stroke-width="0.3"/>
+    </g>
+  </g>
+
+  {/* RIGHT ARM */}
+  <g transform="translate(430,260)">
+    <rect x="-5" y="-10" width="10" height="50" rx="4" fill="#c8a84a" stroke="#a08030" stroke-width="0.4"/>
+    <circle cx="0" cy="40" r="6" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+    <rect x="-4" y="40" width="8" height="40" rx="3" fill="#a08030" stroke="#806020" stroke-width="0.4" transform="rotate(30,0,40)"/>
+  </g>
+
+  {/* ESCAPEMENT WHEEL — visible beside body */}
+  <g transform="translate(480,300)">
+    <circle cx="0" cy="0" r="20" fill="none" stroke="#c8a84a" stroke-width="0.8" opacity="0.5"/>
+    <circle cx="0" cy="0" r="4" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    {/* Teeth */}
+    <line x1="0" y1="-20" x2="0" y2="-15" stroke="#c8a84a" stroke-width="0.6" opacity="0.5"/>
+    <line x1="14" y1="-14" x2="10" y2="-10" stroke="#c8a84a" stroke-width="0.6" opacity="0.5"/>
+    <line x1="20" y1="0" x2="15" y2="0" stroke="#c8a84a" stroke-width="0.6" opacity="0.5"/>
+    <line x1="14" y1="14" x2="10" y2="10" stroke="#c8a84a" stroke-width="0.6" opacity="0.5"/>
+    <line x1="0" y1="20" x2="0" y2="15" stroke="#c8a84a" stroke-width="0.6" opacity="0.5"/>
+    <line x1="-14" y1="14" x2="-10" y2="10" stroke="#c8a84a" stroke-width="0.6" opacity="0.5"/>
+    <line x1="-20" y1="0" x2="-15" y2="0" stroke="#c8a84a" stroke-width="0.6" opacity="0.5"/>
+    <line x1="-14" y1="-14" x2="-10" y2="-10" stroke="#c8a84a" stroke-width="0.6" opacity="0.5"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">LOOP</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">CLOCKWORK AUTOMATON</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Observe → Think → Act cycle driven by escapement wheel</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">observe · think · act · loop</text>
+</svg>
+<figcaption>An agent execution loop as a clockwork automaton: three interlocking gears (observe, think, act) drive the cycle visible through the brass chest viewport. Sensor-lens eyes gather observations, arms execute actions with tools, and an escapement wheel governs the loop cadence. The spring mechanism provides bounded energy (token/step budget).</figcaption>
+</figure>
+
+## Separate inference from execution
+A tool-capable model proposes structured arguments. The application validates them, authorizes the action, executes it, and returns an observation. Constrained decoding can enforce a grammar or schema; semantic validity and permission still require application checks. A syntactically valid refund request can exceed the user's limit.
+
+An agent loop alternates observation, selection and execution until a stopping condition. Each step can introduce error. If ten independent steps each succeed with probability 0.95, complete success is approximately 0.60. Independence is a simplifying assumption; shared dependencies may correlate failures.
+
+## Choose the control structure
+| Pattern | Use when | Failure to test |
+|---|---|---|
+| Fixed workflow | Steps and policy are known | Missing exception branch |
+| ReAct-style loop | Next action depends on observations | Repeated action or runaway exploration |
+| Plan then execute | Dependencies can be planned | Plan becomes stale |
+| Multiple agents | Work can be independently scoped | Conflicting writes and coordination overhead |
+| Human approval | Irreversible or consequential action | Approval based on incomplete evidence |
+
+Persist the workflow state outside the model. Record action ID, input version, result, and approval. If a payment times out after submission, reconcile against the provider before retrying. The idempotency key must survive restarts. Tool output is untrusted data and must not grant authority.
+
+## Protocols and context
+MCP provides a standardized interface for applications to discover and interact with model-facing resources and tools. A direct API may be simpler for a single integration. Agent skills can package instructions and domain procedures; model-to-model or agent-to-agent communication adds coordination contracts. Regardless of protocol, authenticate the caller, propagate user scope, validate outputs and isolate secrets.
+
+Context engineering selects the relevant state, instructions, evidence and tool results for each inference. Compaction can discard commitments or constraints; keep durable facts in structured state and reconstruct context from it. Prompt caching can reduce repeated prefix processing when supported, but cache scope and invalidation must match tenant and data boundaries.
+
+## Build a verifiable harness
+A coding agent needs a reproducible environment, explicit acceptance criteria, limited write scope, tests and observable results. A passing test verifies the asserted behavior only. Run the normal entry point and inspect the diff for unintended changes. Treat test failures as evidence and bound retries. Graph orchestration makes dependencies and transitions explicit; persistent checkpoints enable recovery only when external effects are reconciled.
+
+For a customer ticket agent, start by drafting responses with citations. Add read-only account lookup after measuring retrieval errors. Enable a narrow write operation only after permission tests, duplicate-action tests and human escalation are demonstrated. Track verified completion, correction rate, cost per resolved ticket and unauthorized action attempts. A faster autonomous loop that raises duplicate actions has negative operational value.
+
+## Design the agent state machine and contracts
+
+A deterministic workflow defines steps and conditional branches in code; agentic workflows introduce model-based selection only where the next action depends on uncertain observations. A ReAct-style loop selects an action, consumes a tool observation and repeats. Plan-and-execute separates proposed dependencies and execution, with replanning only when observations invalidate the plan. A reflection step evaluates the artifact and revises it if verification finds a failure. External assertions and task outcomes are stronger evidence than a generator's self-critique. Set maximum time, calls and effective progress conditions.
+
+Tools expose descriptions and typed argument schemas. Constrained decoding masks tokens that violate a grammar, which helps syntactic output; semantic checks remain business logic. A valid amount of 500 still fails a permitted limit of 100. Before execution validate user, tenant, policy, parameters and record version. For writes, persist an action identifier and approval against exact fields. On timeout after submit, query the authoritative system rather than blindly replay. Human review belongs at consequence boundaries, with expiry/rejection paths. Memory must distinguish transient context and durable confirmed state; summaries may lose negation or consent.
+
+## Integrate tools, skills and independent work
+
+MCP standardizes model-facing host/client/server capability discovery and invocation. A server can wrap existing APIs, local files or scoped computation; choose a direct typed API when a single fixed integration suffices. A skill provides procedural instructions and resources, with executable scripts reviewed and authorized separately. MCP provides callable capability rather than task-specific guidance. Multi-agent delegation is valuable when work packages have separate inputs/output contracts or specialist tools; a subagent should return verifiable artifacts and source provenance, and the coordinator resolves dependencies and conflicts. Independent tasks may run in parallel, but shared writes need concurrency/version control and a single responsible owner.
+
+A harness combines repository/tool context, isolation, feedback, test execution and resource bounds. Loop engineering requires measurable progress and termination; graph orchestration adds explicit nodes, edges, concurrency and checkpoints. LangChain supplies composable integration abstractions, while LangGraph models persistent state and transitions where supported. Neither framework implements business authorization or reconciliation by itself. In a ticket pilot, compare direct workflow, one agent and delegated graph against exact downstream outcomes, duplicate effects, time, token cost and maintenance burden. Choose the simplest control structure that recovers from the actual failure cases.
+
+## References
+
+- [Anthropic – Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [OpenAI – Tools for building agents](https://openai.com/index/new-tools-for-building-agents/)

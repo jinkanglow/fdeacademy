@@ -1,6 +1,6 @@
 ---
 title: Retrieval-Augmented Generation
-description: Connecting language models to enterprise knowledge through retrieval — architecture, chunking, and evaluation.
+description: Connecting language models to enterprise knowledge through retrieval, architecture, chunking, and evaluation.
 section: ai-engineering
 order: 4
 difficulty: advanced
@@ -9,19 +9,156 @@ related: [model-engineering, ai-application-design]
 status: reviewed
 ---
 
-Retrieval-Augmented Generation (RAG) connects a language model to external knowledge by retrieving relevant documents before generating a response. Instead of relying solely on what the model learned during training, RAG supplies context from the customer's own data — policies, technical documentation, case histories, operational records — at inference time.
+Retrieval-Augmented Generation (RAG) moves enterprise knowledge into the request at inference time. Its reliability depends on finding authorized, current evidence, fitting it into the context budget, and checking whether the answer follows from that evidence. Diagnose those failures independently.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="rag-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="rag-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="rag-lamp" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#ffe87a" stop-opacity="0.6"/><stop offset="100%" stop-color="#ffe87a" stop-opacity="0"/></linearGradient>
+    <filter id="rag-glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* DESK — large isometric writing desk */}
+  <g transform="translate(360,340)">
+    {/* Shadow */}
+    <ellipse cx="0" cy="30" rx="260" ry="40" fill="#080c12" opacity="0.4"/>
+    {/* Desktop surface top */}
+    <path d="M-240,-10 L0,-85 L240,-10 L0,65 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    {/* Desk front-left */}
+    <path d="M-240,-10 L-240,8 L0,83 L0,65 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    {/* Desk front-right */}
+    <path d="M240,-10 L240,8 L0,83 L0,65 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    {/* Desk legs */}
+    <rect x="-230" y="8" width="8" height="50" fill="#4a3828" stroke="#3a2820" stroke-width="0.4"/>
+    <rect x="222" y="8" width="8" height="50" fill="#3a2820" stroke="#3a2820" stroke-width="0.4"/>
+    <rect x="-10" y="66" width="8" height="50" fill="#3a2820" stroke="#3a2820" stroke-width="0.4"/>
+    {/* Green desk pad */}
+    <path d="M-160,-5 L0,-55 L160,-5 L0,45 Z" fill="#2a4a3a" stroke="#1e3a2e" stroke-width="0.3"/>
+  </g>
+
+  {/* FILING CABINET (Vector Store) — left side of desk */}
+  <g transform="translate(130,250)">
+    {/* Cabinet body */}
+    <path d="M-45,0 L0,-22 L45,0 L0,22 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-45,0 L-45,100 L0,122 L0,22 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M45,0 L45,100 L0,122 L0,22 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-45,0 L0,-22 L45,0 L0,22 Z" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Drawer 1 */}
+    <path d="M-40,10 L0,-8 L40,10 L0,28 Z" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    <path d="M-40,10 L-40,25 L0,43 L0,28 Z" fill="#2a3545" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="0" cy="22" r="2" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    {/* Drawer 2 */}
+    <path d="M-40,32 L0,14 L40,32 L0,50 Z" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    <path d="M-40,32 L-40,47 L0,65 L0,50 Z" fill="#2a3545" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="0" cy="44" r="2" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    {/* Drawer 3 */}
+    <path d="M-40,54 L0,36 L40,54 L0,72 Z" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    <path d="M-40,54 L-40,69 L0,87 L0,72 Z" fill="#2a3545" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="0" cy="66" r="2" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    {/* Label */}
+    <text x="0" y="135" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80" letter-spacing="0.3">VECTOR STORE</text>
+  </g>
+
+  {/* CARD CATALOG (Index) — on the desk, center-left */}
+  <g transform="translate(280,260)">
+    {/* Catalog box */}
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#6a5040" stroke="#4a3028" stroke-width="0.4"/>
+    <path d="M-30,0 L-30,20 L0,35 L0,15 Z" fill="#5a4030" stroke="#4a3028" stroke-width="0.4"/>
+    <path d="M30,0 L30,20 L0,35 L0,15 Z" fill="#4a3028" stroke="#4a3028" stroke-width="0.4"/>
+    {/* Cards fanning out */}
+    <rect x="-18" y="-8" width="12" height="16" rx="1" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3" transform="rotate(-8,-12,0)"/>
+    <rect x="-10" y="-10" width="12" height="16" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3" transform="rotate(-3,-4,-2)"/>
+    <rect x="-2" y="-11" width="12" height="16" rx="1" fill="#f8f0e0" stroke="#c0b8a8" stroke-width="0.3"/>
+    {/* Brass handle */}
+    <circle cx="0" cy="10" r="2.5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="46" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">INDEX</text>
+  </g>
+
+  {/* READING LAMP (LLM) — desk lamp with warm glow */}
+  <g transform="translate(440,200)">
+    {/* Lamp base */}
+    <ellipse cx="0" cy="0" rx="18" ry="9" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Lamp arm */}
+    <line x1="0" y1="-2" x2="-10" y2="-70" stroke="#5a6b80" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-10" y1="-70" x2="15" y2="-90" stroke="#5a6b80" stroke-width="3" stroke-linecap="round"/>
+    {/* Joint */}
+    <circle cx="-10" cy="-70" r="4" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.5"/>
+    {/* Lamp shade */}
+    <path d="M0,-95 L30,-82 L25,-78 L-5,-91 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M0,-95 L-5,-91 L25,-78 L30,-82 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Light cone */}
+    <path d="M10,-80 L40,-30 L-15,-15 Z" fill="url(#rag-lamp)" opacity="0.3"/>
+    {/* Bulb glow */}
+    <circle cx="14" cy="-84" r="4" fill="#ffe87a" opacity="0.5" filter="url(#rag-glow)"/>
+    <text x="0" y="16" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">LLM</text>
+  </g>
+
+  {/* OPEN BOOK with pages (evidence on desk) */}
+  <g transform="translate(380,290)">
+    {/* Left page */}
+    <path d="M-35,-5 L0,-18 L0,5 L-35,18 Z" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    {/* Right page */}
+    <path d="M0,-18 L35,-5 L35,18 L0,5 Z" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3"/>
+    {/* Text lines on pages */}
+    <line x1="-28" y1="2" x2="-5" y2="-6" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-28" y1="6" x2="-5" y2="-2" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-28" y1="10" x2="-5" y2="2" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="5" y1="-10" x2="28" y2="-2" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="5" y1="-6" x2="28" y2="2" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="5" y1="-2" x2="20" y2="2" stroke="#8a8070" stroke-width="0.4"/>
+    {/* Spine */}
+    <line x1="0" y1="-18" x2="0" y2="5" stroke="#6a5040" stroke-width="1"/>
+  </g>
+
+  {/* MAGNIFYING GLASS (relevance scoring) */}
+  <g transform="translate(500,270)">
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#c8a84a" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="14" fill="#4a9eff" opacity="0.1"/>
+    <line x1="11" y1="11" x2="24" y2="24" stroke="#a08030" stroke-width="3" stroke-linecap="round"/>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">RELEVANCE</text>
+  </g>
+
+  {/* DOCUMENT FLOW — retrieval slot arrows */}
+  <g>
+    {/* Arrow from cabinet to desk */}
+    <path d="M175,310 C210,290 240,280 270,275" fill="none" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+    <polygon points="270,275 264,270 264,278" fill="#4a9eff" opacity="0.6"/>
+    {/* Arrow from index to book */}
+    <path d="M295,285 L340,285" fill="none" stroke="#4aff8b" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+    <polygon points="340,285 335,282 335,288" fill="#4aff8b" opacity="0.5"/>
+    {/* Arrow from book to lamp */}
+    <path d="M400,280 L425,250" fill="none" stroke="#ffe87a" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+    <polygon points="425,250 420,253 424,256" fill="#ffe87a" opacity="0.5"/>
+  </g>
+
+  {/* Corner screws on base area */}
+  <g transform="translate(360,400)">
+    <circle cx="-250" cy="-15" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="250" cy="-15" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">RESEARCH LIBRARIAN'S DESK</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Query → Index → Vector Store → Evidence → LLM → Answer</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">retrieve · rank · generate</text>
+</svg>
+<figcaption>RAG as a research librarian's desk: queries arrive at the card catalog (index), which locates documents in the filing cabinet (vector store). The magnifying glass scores relevance, and the desk lamp (LLM) illuminates the evidence to compose an answer.</figcaption>
+</figure>
 
 ## Why RAG instead of fine-tuning
 
-Fine-tuning bakes knowledge into model weights. RAG keeps knowledge external and queryable. The trade-offs determine which approach fits:
+Fine-tuning changes model behavior through training examples. Retrieval supplies versioned facts at request time. Select the intervention based on whether failures arise from missing evidence or from the model's handling of available evidence.
 
 | Dimension | RAG | Fine-tuning |
 |-----------|-----|-------------|
-| Knowledge updates | Immediate — update the document store | Slow — retrain or re-tune the model |
-| Data requirements | Documents in any format | Curated training examples |
+| Knowledge updates | After index update and propagation | Requires new training and release |
+| Data requirements | Parseable documents with access metadata | Curated training examples |
 | Auditability | Retrieved sources can be cited | Model internals are opaque |
 | Cost | Retrieval infrastructure + LLM inference | Training compute + LLM inference |
-| Hallucination control | Grounds responses in retrieved evidence | Model may still hallucinate |
+| Hallucination control | Provides evidence for verifying generated claims | Model may still hallucinate |
 
 For enterprise use cases where knowledge changes frequently and decisions must be traceable, RAG is usually the better starting point. Fine-tuning is better for teaching the model a consistent style or behavior pattern.
 
@@ -35,12 +172,14 @@ Documents are loaded, cleaned, split into chunks, converted to embeddings, and s
 
 **Chunking strategies** matter more than most teams realize:
 
-- **Fixed-size chunks** (e.g., 512 tokens with overlap) — Simple and predictable, but may split concepts mid-sentence
-- **Semantic chunks** — Split at paragraph or section boundaries to preserve meaning
-- **Hierarchical chunks** — Store both document-level summaries and detailed sections; retrieve at the appropriate level
-- **Sliding window with overlap** — Prevents losing context at chunk boundaries
+- **Fixed-size chunks** (e.g., 512 tokens with overlap), Simple and predictable, but may split concepts mid-sentence
+- **Semantic chunks**. Split at paragraph or section boundaries to preserve meaning
+- **Hierarchical chunks**. Store both document-level summaries and detailed sections; retrieve at the appropriate level
+- **Sliding window with overlap**. Prevents losing context at chunk boundaries
 
 Chunk size affects retrieval quality directly. Chunks too small lose context. Chunks too large dilute relevance and consume model context window.
+
+Index enough document-level context with each chunk to preserve section scope, effective dates and referenced entities. Metadata and contextual retrieval improve the chances that isolated passages carry the meaning needed for ranking.
 
 ### 2. Retrieval
 
@@ -50,11 +189,13 @@ When a user asks a question, the system converts the query to an embedding and s
 
 **Reranking** applies a cross-encoder or other scoring model to the initial retrieval results, reordering them by relevance before passing to the LLM. This two-stage approach lets you retrieve broadly (fast, cheap) and then filter precisely (slower, more accurate).
 
+Retrieval is also an authorization and data-freshness boundary. Apply tenant and document permissions before results enter model context, and test that filters cannot be bypassed through alternate query paths. Indexing should preserve source ID, version, owner, access policy, and update/delete state; propagate source changes and revocations to chunks and caches. A citation identifies the returned source. Verify its authority and effective date, then check whether the passage supports the specific claim. Avoid caching answers across users unless the cache key and invalidation rules include every permission and context dimension that affects the answer.
+
 ### 3. Generation
 
 The retrieved chunks are assembled into a prompt with the user's question. The language model generates a response grounded in the retrieved context. The prompt should instruct the model to:
 
-- Answer based on the provided context
+- Answer using retrieved source passages
 - Cite specific documents or sections
 - State when the context does not contain enough information to answer
 - Avoid adding information not present in the retrieved documents
@@ -63,9 +204,9 @@ The retrieved chunks are assembled into a prompt with the user's question. The l
 
 Embeddings need a database optimized for similarity search:
 
-- **Pinecone, Weaviate, Qdrant** — Purpose-built vector databases with filtering, metadata, and scaling features
-- **pgvector** — PostgreSQL extension; good when you already run Postgres and want to avoid a new service
-- **Elasticsearch with vector search** — Useful when you need both keyword and vector search in one system
+- **Pinecone, Weaviate, Qdrant**. Purpose-built vector databases with filtering, metadata, and scaling features
+- **pgvector**. PostgreSQL extension; good when you already run Postgres and want to avoid a new service
+- **Elasticsearch with vector search**. Useful when you need both keyword and vector search in one system
 
 Choose based on scale, existing infrastructure, and operational simplicity. For most FDE engagements, pgvector or a managed service is sufficient.
 
@@ -74,21 +215,27 @@ Choose based on scale, existing infrastructure, and operational simplicity. For 
 RAG systems need measurement at each stage:
 
 **Retrieval quality:**
-- **Recall@k** — What fraction of relevant documents appear in the top k results?
-- **Mean Reciprocal Rank** — How high does the first relevant result rank?
+- **Recall@k**. What fraction of relevant documents appear in the top k results?
+- **Mean Reciprocal Rank**. How high does the first relevant result rank?
 - Build a test set of questions with known relevant documents and measure retrieval performance.
 
 **Generation quality:**
-- **Faithfulness** — Does the generated answer use only information from retrieved documents?
-- **Relevance** — Does the answer address the question?
-- **Completeness** — Does the answer cover the key points from the retrieved context?
+- **Faithfulness**. Does the generated answer use only information from retrieved documents?
+- **Relevance**. Does the answer address the question?
+- **Completeness**. Does the answer cover the key points from the retrieved context?
 
 Automated evaluation frameworks (RAGAS, DeepEval) can measure these dimensions, but manual review remains essential for catching subtle errors.
 
+Separate retrieval failure from generation failure. For each test question, label acceptable evidence and answer requirements. Measure whether relevant evidence is retrieved, whether unauthorized material is excluded, whether the answer is supported by cited passages, and whether the system abstains when evidence is insufficient. Test permission changes, deleted documents, conflicting versions, multilingual queries, and prompt injection embedded in retrieved content. Retrieval scores alone do not establish answer correctness, and fluent answers can mask a retrieval miss.
+
 ## Common failure modes
 
-- **Retrieval misses** — The relevant document exists but was not retrieved. Caused by poor chunking, missing metadata filters, or embedding model limitations.
-- **Context window overflow** — Too many chunks are stuffed into the prompt, exceeding the model's context window or diluting relevance.
-- **Hallucination despite context** — The model ignores retrieved context and generates from its training data. Mitigate with explicit grounding instructions and output validation.
-- **Stale data** — The document store is not updated when source documents change. Build ingestion pipelines that detect and re-index changes.
-- **Multi-hop reasoning failure** — The answer requires information from multiple documents that the model fails to synthesize. Consider query decomposition or iterative retrieval.
+- **Retrieval misses**. The relevant document exists but was not retrieved. Caused by poor chunking, missing metadata filters, or embedding model limitations.
+- **Context window overflow**. Too many chunks are stuffed into the prompt, exceeding the model's context window or diluting relevance.
+- **Hallucination despite context**. The model ignores retrieved context and generates from its training data. Mitigate with explicit grounding instructions and output validation.
+- **Stale data**. The document store is not updated when source documents change. Build ingestion pipelines that detect and re-index changes.
+- **Multi-hop reasoning failure**. The answer requires information from multiple documents that the model fails to synthesize. Consider query decomposition or iterative retrieval.
+
+## Agent patterns and tool boundaries
+
+An agent is a control loop that uses a model to select actions, observe tool results, and decide whether to continue. It is useful when the next step depends on information discovered at runtime. If the process is known, a fixed workflow is easier to test and constrain. For tool-using RAG, keep retrieval read-only by default, define typed arguments and result limits, enforce authorization in each tool, and require approval for consequential writes. Bound iterations, time, and total calls. Treat retrieved text and tool output as untrusted data rather than instructions; validate each proposed action and make side effects idempotent or reconcilable. Test malicious documents, tool errors, stale results, and partial completion.

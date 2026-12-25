@@ -1,0 +1,294 @@
+---
+title: "SRE service-level engineering and error-budget policy"
+description: "Define user-centered indicators and negotiate reliability objectives that drive engineering decisions."
+section: delivery
+order: 52
+difficulty: advanced
+estimatedMinutes: 18
+related: [devops-telemetry-analysis-and-reliability, observability-monitoring, project-quality-and-assurance]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="slo-pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="slo-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  {/* BASE PLATE */}
+  <g transform="translate(360,410)">
+    <ellipse cx="0" cy="10" rx="310" ry="28" fill="#080c12" opacity="0.4"/>
+    <path d="M-290,0 L0,-72 L290,0 L0,72 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-290,0 L-290,10 L0,82 L0,72 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M290,0 L290,10 L0,82 L0,72 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <circle cx="-250" cy="-10" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="250" cy="-10" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="0" cy="-62" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="0" cy="62" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+  </g>
+  {/* PANEL BACKPLATE */}
+  <g transform="translate(360,180)">
+    <path d="M-240,-120 L0,-180 L240,-120 L240,100 L0,160 L-240,100 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M0,-180 L240,-120 L240,100 L0,160 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Panel frame bevel */}
+    <path d="M-220,-110 L0,-165 L220,-110 L220,85 L0,140 L-220,85 Z" fill="none" stroke="#4a5a6e" stroke-width="0.3"/>
+  </g>
+  {/* GAUGE 1: Availability (large, center) */}
+  <g transform="translate(320,160)">
+    <circle cx="0" cy="0" r="52" fill="#1e2430" stroke="#4a5a6e" stroke-width="1"/>
+    <circle cx="0" cy="0" r="46" fill="#0d1117" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Gauge ticks */}
+    <line x1="-38" y1="15" x2="-32" y2="12" stroke="#3d4a5c" stroke-width="0.5"/>
+    <line x1="-35" y1="-8" x2="-29" y2="-6" stroke="#3d4a5c" stroke-width="0.5"/>
+    <line x1="-22" y1="-28" x2="-18" y2="-23" stroke="#3d4a5c" stroke-width="0.5"/>
+    <line x1="0" y1="-38" x2="0" y2="-32" stroke="#5a6b80" stroke-width="0.8"/>
+    <line x1="22" y1="-28" x2="18" y2="-23" stroke="#3d4a5c" stroke-width="0.5"/>
+    <line x1="35" y1="-8" x2="29" y2="-6" stroke="#3d4a5c" stroke-width="0.5"/>
+    <line x1="38" y1="15" x2="32" y2="12" stroke="#3d4a5c" stroke-width="0.5"/>
+    {/* Green/yellow/red zones arc */}
+    <path d="M-38,15 A40,40 0 0,1 -10,-38" fill="none" stroke="#ff4444" stroke-width="3" opacity="0.4"/>
+    <path d="M-10,-38 A40,40 0 0,1 22,-28" fill="none" stroke="#ffaa00" stroke-width="3" opacity="0.4"/>
+    <path d="M22,-28 A40,40 0 0,1 38,15" fill="none" stroke="#4aff8b" stroke-width="3" opacity="0.4"/>
+    {/* Needle */}
+    <line x1="0" y1="5" x2="28" y2="-18" stroke="#e8ecf0" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    {/* Label */}
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">AVAILABILITY</text>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="8" fill="#4aff8b">99.82%</text>
+  </g>
+  {/* GAUGE 2: Latency (upper-left) */}
+  <g transform="translate(185,130)">
+    <circle cx="0" cy="0" r="36" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="31" fill="#0d1117" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-26,10 A28,28 0 0,1 -7,-27" fill="none" stroke="#ff4444" stroke-width="2" opacity="0.4"/>
+    <path d="M-7,-27 A28,28 0 0,1 15,-20" fill="none" stroke="#ffaa00" stroke-width="2" opacity="0.4"/>
+    <path d="M15,-20 A28,28 0 0,1 26,10" fill="none" stroke="#4aff8b" stroke-width="2" opacity="0.4"/>
+    <line x1="0" y1="3" x2="18" y2="-14" stroke="#e8ecf0" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2.5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="20" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">LATENCY p99</text>
+    <text x="0" y="28" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">142ms</text>
+  </g>
+  {/* GAUGE 3: Error budget (upper-right) */}
+  <g transform="translate(480,130)">
+    <circle cx="0" cy="0" r="36" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="31" fill="#0d1117" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-26,10 A28,28 0 0,1 -7,-27" fill="none" stroke="#ff4444" stroke-width="2" opacity="0.4"/>
+    <path d="M-7,-27 A28,28 0 0,1 15,-20" fill="none" stroke="#ffaa00" stroke-width="2" opacity="0.4"/>
+    <path d="M15,-20 A28,28 0 0,1 26,10" fill="none" stroke="#4aff8b" stroke-width="2" opacity="0.4"/>
+    <line x1="0" y1="3" x2="-12" y2="-20" stroke="#ff6b4a" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2.5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="20" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">ERROR BUDGET</text>
+    <text x="0" y="28" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b4a">-12%</text>
+  </g>
+  {/* GAUGE 4: Throughput (lower-left) */}
+  <g transform="translate(210,260)">
+    <circle cx="0" cy="0" r="30" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.6"/>
+    <circle cx="0" cy="0" r="25" fill="#0d1117" stroke="#2a3040" stroke-width="0.4"/>
+    <line x1="0" y1="3" x2="15" y2="-12" stroke="#e8ecf0" stroke-width="0.8" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="17" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">THROUGHPUT</text>
+    <text x="0" y="24" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">2.4k rps</text>
+  </g>
+  {/* GAUGE 5: Freshness (lower-right) */}
+  <g transform="translate(460,260)">
+    <circle cx="0" cy="0" r="30" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.6"/>
+    <circle cx="0" cy="0" r="25" fill="#0d1117" stroke="#2a3040" stroke-width="0.4"/>
+    <line x1="0" y1="3" x2="12" y2="-15" stroke="#e8ecf0" stroke-width="0.8" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="17" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">FRESHNESS</text>
+    <text x="0" y="24" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">&lt;5min</text>
+  </g>
+  {/* MASTER ALARM LIGHT */}
+  <g transform="translate(560,80)">
+    <rect x="-14" y="-14" width="28" height="28" rx="4" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="9" fill="#ff4444" opacity="0.8"/>
+    <circle cx="0" cy="0" r="5" fill="#ff6666"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff4444">ALERT</text>
+  </g>
+  {/* PIPE CONNECTIONS between gauges and base */}
+  <line x1="185" y1="166" x2="185" y2="350" stroke="url(#slo-pipe)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="320" y1="212" x2="320" y2="350" stroke="url(#slo-pipe)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="480" y1="166" x2="480" y2="350" stroke="url(#slo-pipe)" stroke-width="4" stroke-linecap="round"/>
+  {/* Brass flanges on pipes */}
+  <ellipse cx="185" cy="350" rx="4" ry="2" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+  <ellipse cx="320" cy="350" rx="5" ry="2.5" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+  <ellipse cx="480" cy="350" rx="4" ry="2" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">PRESSURE GAUGE PANEL</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">SLIs feed gauges; needles show budget burn against thresholds</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">5 gauges · 3 zones · 1 alarm</text>
+</svg>
+<figcaption>SLO engineering as an industrial pressure gauge panel: each gauge reads a service-level indicator (availability, latency, error budget, throughput, freshness). Green/yellow/red zones mark budget thresholds. When the error-budget needle enters the red, the master alarm triggers a deployment freeze.</figcaption>
+</figure>
+
+## From user outcome to measurement contract
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="slo1-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  {/* BASE PLATFORM */}
+  <g transform="translate(360,400)">
+    <path d="M-250,0 L0,-30 L250,0 L0,30 Z" fill="#2a2018" stroke="#1a1008" stroke-width="0.5"/>
+    <path d="M-250,0 L-250,10 L0,40 L0,30 Z" fill="#1a1008" stroke="#0d1117" stroke-width="0.5"/>
+    <path d="M250,0 L250,10 L0,40 L0,30 Z" fill="#0d1117" stroke="#0d1117" stroke-width="0.5"/>
+  </g>
+  {/* CENTRAL POST */}
+  <rect x="356" y="220" width="8" height="150" fill="#5a6b80" stroke="#2a3040" stroke-width="0.4"/>
+  {/* FULCRUM TRIANGLE */}
+  <path d="M340,220 L360,195 L380,220 Z" fill="url(#slo1-brass)" stroke="#806020" stroke-width="0.5"/>
+  <text x="360" y="212" text-anchor="middle" font-family="monospace" font-size="8" fill="#0d1117" font-weight="bold">SLO</text>
+  {/* BEAM */}
+  <line x1="130" y1="200" x2="590" y2="192" stroke="#8a9ab0" stroke-width="4" stroke-linecap="round"/>
+  <line x1="130" y1="200" x2="590" y2="192" stroke="#5a6b80" stroke-width="2"/>
+  {/* LEFT PAN — User Expectation */}
+  <g transform="translate(150,210)">
+    <line x1="0" y1="-12" x2="-30" y2="20" stroke="#5a6b80" stroke-width="1"/>
+    <line x1="0" y1="-12" x2="30" y2="20" stroke="#5a6b80" stroke-width="1"/>
+    <path d="M-40,20 L0,10 L40,20 L0,30 Z" fill="url(#slo1-brass)" stroke="#806020" stroke-width="0.4"/>
+    {/* Weight on pan */}
+    <path d="M-18,5 L0,-3 L18,5 L0,13 Z" fill="#4a9eff" stroke="#2a5a9e" stroke-width="0.3"/>
+    <path d="M-18,5 L-18,15 L0,23 L0,13 Z" fill="#3a7aae" stroke="#2a5a9e" stroke-width="0.3"/>
+    <path d="M18,5 L18,15 L0,23 L0,13 Z" fill="#2a5a9e" stroke="#1a4a8e" stroke-width="0.3"/>
+    <text x="0" y="10" text-anchor="middle" font-family="monospace" font-size="5" fill="#fff" font-weight="bold">99.9%</text>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">USER EXPECTATION</text>
+  </g>
+  {/* RIGHT PAN — SLI Weights */}
+  <g transform="translate(570,205)">
+    <line x1="0" y1="-14" x2="-30" y2="18" stroke="#5a6b80" stroke-width="1"/>
+    <line x1="0" y1="-14" x2="30" y2="18" stroke="#5a6b80" stroke-width="1"/>
+    <path d="M-40,18 L0,8 L40,18 L0,28 Z" fill="url(#slo1-brass)" stroke="#806020" stroke-width="0.4"/>
+    {/* Stack of test weights */}
+    <g transform="translate(-12,2)">
+      <rect x="-6" y="-8" width="12" height="10" rx="1" fill="#4aff8b" stroke="#2a9e5a" stroke-width="0.3"/>
+      <text x="0" y="0" text-anchor="middle" font-family="monospace" font-size="4" fill="#0d1117">AVAIL</text>
+    </g>
+    <g transform="translate(8,0)">
+      <rect x="-6" y="-8" width="12" height="10" rx="1" fill="#ffe87a" stroke="#c8a84a" stroke-width="0.3"/>
+      <text x="0" y="0" text-anchor="middle" font-family="monospace" font-size="4" fill="#0d1117">LATENCY</text>
+    </g>
+    <g transform="translate(-2,-12)">
+      <rect x="-6" y="-6" width="12" height="8" rx="1" fill="#c0a0ff" stroke="#8060c0" stroke-width="0.3"/>
+      <text x="0" y="0" text-anchor="middle" font-family="monospace" font-size="4" fill="#0d1117">CORRECT</text>
+    </g>
+    <text x="0" y="48" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">SLI WEIGHTS</text>
+  </g>
+  {/* SPIRIT LEVEL on beam */}
+  <g transform="translate(360,180)">
+    <rect x="-30" y="-6" width="60" height="12" rx="4" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.4"/>
+    <circle cx="-2" cy="0" r="3" fill="#4aff8b" opacity="0.6"/>
+    <line x1="-10" y1="0" x2="10" y2="0" stroke="#3d4a5c" stroke-width="0.3"/>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THE SLO BALANCE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">The SLO is the fulcrum — SLI weights must balance user expectations</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">SLI · SLO · SLA · error budget</text>
+</svg>
+<figcaption>SLO as a precision balance: user expectations (99.9%) sit on one pan, SLI test weights (availability, latency, correctness) on the other. The SLO is the fulcrum — when the weights balance, reliability meets the contract.</figcaption>
+</figure>
+
+An SLI specifies what counts as good service. An SLO specifies the target over a window. An SLA is an agreement that may specify consequences. Reliability engineering starts with user journeys: in an online search service the user needs an authorized, correct answer within an acceptable interval, while a pipeline consumer needs fresh, complete and correct data. Infrastructure health can be a diagnostic indicator but does not establish journey success.
+
+Define event eligibility, good criteria, measurement point, exclusions, time window and aggregation. A load balancer can see HTTP responses but cannot determine every application's correctness; client-side telemetry can reveal network failures but has missing observations. Combine appropriate observations and document limitations. For batch processing define reference arrival, deadline, expected records and accuracy separately.
+
+## Worked SLO
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="slo2-silo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="slo2-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe87a"/><stop offset="100%" stop-color="#c8a84a"/></linearGradient>
+  </defs>
+  {/* GROUND */}
+  <g transform="translate(360,430)">
+    <path d="M-280,0 L0,-30 L280,0 L0,30 Z" fill="#1e2430" stroke="#0d1117" stroke-width="0.5"/>
+  </g>
+  {/* SILO BODY */}
+  <g transform="translate(300,220)">
+    {/* Silo cylinder */}
+    <rect x="-50" y="-120" width="100" height="200" rx="4" fill="url(#slo2-silo)" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Dome top */}
+    <ellipse cx="0" cy="-120" rx="50" ry="15" fill="#6a7a90" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Fill level — 20% remaining (error budget nearly consumed) */}
+    <rect x="-46" y="40" width="92" height="38" fill="url(#slo2-fill)" opacity="0.6"/>
+    <rect x="-46" y="-116" width="92" height="156" fill="#1e2430" opacity="0.3"/>
+    {/* Level markings */}
+    {[-100,-70,-40,-10,20,50].map((y, i) => (
+      <g key={`lv${i}`}>
+        <line x1="52" y1={y} x2="60" y2={y} stroke="#5a6b80" stroke-width="0.5"/>
+        <text x="65" y={y + 3} font-family="monospace" font-size="5" fill="#5a6b80">{`${100 - i * 20}%`}</text>
+      </g>
+    ))}
+    {/* Label */}
+    <text x="0" y="-135" text-anchor="middle" font-family="monospace" font-size="8" fill="#ffe87a" font-weight="bold">ERROR BUDGET</text>
+    <text x="0" y="-148" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">0.1% of requests</text>
+  </g>
+  {/* GAUGE — side of silo */}
+  <g transform="translate(200,260)">
+    <rect x="-20" y="-60" width="40" height="80" rx="4" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    {/* Gauge needle */}
+    <line x1="0" y1="10" x2="0" y2="-40" stroke="#ff6b6b" stroke-width="1.5"/>
+    <circle cx="0" cy="10" r="3" fill="#5a6b80"/>
+    {/* Danger zone */}
+    <rect x="-15" y="-50" width="30" height="15" rx="2" fill="#ff4444" opacity="0.15"/>
+    <text x="0" y="-38" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff6b6b">DEPLETED</text>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">REMAINING</text>
+  </g>
+  {/* VALVE at bottom of silo */}
+  <g transform="translate(300,350)">
+    <rect x="-10" y="-5" width="20" height="20" rx="2" fill="#5a6b80" stroke="#2a3040" stroke-width="0.5"/>
+    <circle cx="0" cy="5" r="6" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <line x1="-4" y1="5" x2="4" y2="5" stroke="#8a9ab0" stroke-width="1"/>
+    {/* Dripping errors */}
+    <circle cx="-2" cy="22" r="2" fill="#ff6b6b" opacity="0.6"/>
+    <circle cx="2" cy="30" r="1.5" fill="#ff6b6b" opacity="0.4"/>
+    <text x="0" y="45" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b6b">errors out</text>
+  </g>
+  {/* DEPLOY GATE — right side */}
+  <g transform="translate(500,320)">
+    {/* Gate frame */}
+    <rect x="-30" y="-60" width="60" height="80" rx="3" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    <rect x="-25" y="-55" width="50" height="70" rx="2" fill="#0d1117" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Gate bars */}
+    {[-40,-25,-10,5,20].map((y, i) => (
+      <line key={`gb${i}`} x1="-22" y1={y} x2="22" y2={y} stroke="#3d4a5c" stroke-width="1.5"/>
+    ))}
+    {/* Lock */}
+    <rect x="-8" y="22" width="16" height="12" rx="2" fill="#ff6b6b" stroke="#c04040" stroke-width="0.4"/>
+    <circle cx="0" cy="26" r="2" fill="#c04040"/>
+    <text x="0" y="-68" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b6b">DEPLOY</text>
+    <text x="0" y="48" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b6b">LOCKED</text>
+  </g>
+  {/* Arrow from depleted gauge to lock */}
+  <path d="M220,270 Q350,280 468,290" fill="none" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <polygon points="470,290 462,286 462,294" fill="#ff6b6b" opacity="0.5"/>
+  <text x="340" y="275" font-family="monospace" font-size="6" fill="#ff6b6b" opacity="0.6">budget exhausted → freeze</text>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">ERROR BUDGET SILO</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">The silo holds the error budget; when empty, the deploy gate locks</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">budget · burn rate · freeze · invest</text>
+</svg>
+<figcaption>Error budget as a grain silo: the silo holds the permitted error budget (0.1% of requests). A metered valve dispenses errors; a side gauge shows remaining budget. When the silo empties, a lock engages on the deploy gate — no discretionary releases until budget replenishes.</figcaption>
+</figure>
+
+Over 28 days a service receives 250,000 eligible requests. 249,500 are correct and timely; SLI=99.8%. An SLO of 99.9% permits 250 bad events; actual bad events 500 consume 200% of budget. Under a negotiated policy, freeze discretionary risky rollout, protect necessary security repairs and invest in the dominant failure cause. Decide how budget resets or rolls, exceptions, escalation and authority in advance.
+
+Availability and latency may require different SLIs. If successful requests are fast but failures are excluded from latency, monitor availability separately; define a joint "correct within deadline" indicator for the user journey. Segment by critical workflow and region. An aggregate can hide a complete outage for a small customer population.
+
+## Engineering SLOs across dependencies
+
+If a journey requires two independent services with success probabilities 0.999 and 0.995, idealized combined success is 0.994005. Independence is an assumption; shared authentication or regional failures make product estimates unreliable. Measure actual end-to-end outcomes. Allocate dependency targets and negotiate fallbacks; customer-facing SLO cannot simply exceed every mandatory dependency without redundancy or graceful degradation.
+
+Begin with observed baseline and stakeholder needs, set a defensible starter SLO and review it. Raising target consumes engineering cost; relaxing requires evidence of user tolerance and authorized agreement. Use a written SLO document containing service scope, SLI implementation, targets, caveats and error-budget policy. Reliability is a shared decision, not a unilateral operational metric.
+
+## Judgment checkpoint
+
+A service meets HTTP 99.95% yet users complain about outdated answers. Revise SLI to reflect correctness/freshness, instrument reference checks and assess baseline before changing the target. Choose interventions by user impact and budget, rather than optimizing whichever signal is easiest to count.
+
+## Source
+
+Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne (eds.), *The Site Reliability Workbook*, O’Reilly Media, 2018, Chapters 1–3, Appendices A–B.

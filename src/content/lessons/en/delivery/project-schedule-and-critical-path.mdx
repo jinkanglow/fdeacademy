@@ -1,0 +1,113 @@
+---
+title: "Schedule, critical path and dependency reasoning"
+description: "Build a dependency-based forecast, identify critical work and test schedule recovery options."
+section: delivery
+order: 24
+difficulty: intermediate
+estimatedMinutes: 18
+related: [agile-measurement, project-scope-and-requirements, project-delivery]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="lm-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a4a30"/><stop offset="50%" stop-color="#4a3a24"/><stop offset="100%" stop-color="#3a2a18"/></linearGradient>
+  </defs>
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#080c12" opacity="0.4"/>
+    <path d="M-280,0 L0,-60 L280,0 L0,60 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,68 L0,60 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,68 L0,60 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
+  {/* LOOM FRAME (wooden) */}
+  <g transform="translate(360,220)">
+    {/* Left upright */}
+    <rect x="-260" y="-150" width="16" height="280" rx="2" fill="url(#lm-wood)" stroke="#3a2a18" stroke-width="0.5"/>
+    {/* Right upright */}
+    <rect x="244" y="-150" width="16" height="280" rx="2" fill="url(#lm-wood)" stroke="#3a2a18" stroke-width="0.5"/>
+    {/* Top beam */}
+    <rect x="-260" y="-160" width="520" height="14" rx="2" fill="#5a4a30" stroke="#3a2a18" stroke-width="0.5"/>
+    {/* Bottom beam (cloth beam) */}
+    <rect x="-260" y="118" width="520" height="14" rx="2" fill="#4a3a24" stroke="#3a2a18" stroke-width="0.5"/>
+    {/* WARP THREADS (vertical, representing tasks) */}
+    {/* Thread A: Critical path (bright) */}
+    <line x1="-180" y1="-145" x2="-180" y2="115" stroke="#ff6b4a" stroke-width="1.5" opacity="0.8"/>
+    {/* Thread B: Critical path */}
+    <line x1="-120" y1="-145" x2="-120" y2="115" stroke="#ff6b4a" stroke-width="1.5" opacity="0.8"/>
+    {/* Thread C: Non-critical (dim) */}
+    <line x1="-60" y1="-145" x2="-60" y2="115" stroke="#4a9eff" stroke-width="1" opacity="0.4"/>
+    {/* Thread D: Critical path */}
+    <line x1="0" y1="-145" x2="0" y2="115" stroke="#ff6b4a" stroke-width="1.5" opacity="0.8"/>
+    {/* Thread E: Non-critical */}
+    <line x1="60" y1="-145" x2="60" y2="115" stroke="#4a9eff" stroke-width="1" opacity="0.4"/>
+    {/* Thread F: Critical path */}
+    <line x1="120" y1="-145" x2="120" y2="115" stroke="#ff6b4a" stroke-width="1.5" opacity="0.8"/>
+    {/* Thread G: Non-critical */}
+    <line x1="180" y1="-145" x2="180" y2="115" stroke="#4a9eff" stroke-width="1" opacity="0.4"/>
+    {/* WEFT (horizontal cross-threads = dependencies) */}
+    <line x1="-200" y1="-100" x2="200" y2="-100" stroke="#c8a84a" stroke-width="0.6" opacity="0.4"/>
+    <line x1="-200" y1="-40" x2="200" y2="-40" stroke="#c8a84a" stroke-width="0.6" opacity="0.4"/>
+    <line x1="-200" y1="20" x2="200" y2="20" stroke="#c8a84a" stroke-width="0.6" opacity="0.4"/>
+    <line x1="-200" y1="80" x2="200" y2="80" stroke="#c8a84a" stroke-width="0.6" opacity="0.4"/>
+    {/* SHUTTLE (on the critical path, moving across) */}
+    <rect x="-30" y="-45" width="60" height="10" rx="3" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <polygon points="-30,-40 -38,-40 -30,-35" fill="#a08030"/>
+    <polygon points="30,-40 38,-40 30,-35" fill="#a08030"/>
+    {/* Thread labels (top) */}
+    <text x="-180" y="-155" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff6b4a">A:3d</text>
+    <text x="-120" y="-155" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff6b4a">B:5d</text>
+    <text x="-60" y="-155" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">C:2d</text>
+    <text x="0" y="-155" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff6b4a">D:4d</text>
+    <text x="60" y="-155" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">E:1d</text>
+    <text x="120" y="-155" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff6b4a">F:2d</text>
+    <text x="180" y="-155" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">G:3d</text>
+    {/* FINISHED FABRIC (below cloth beam) */}
+    <rect x="-200" y="134" width="400" height="30" rx="2" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="154" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">DELIVERED SCHEDULE</text>
+  </g>
+  {/* CRITICAL PATH highlight label */}
+  <text x="360" y="440" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b4a">Critical path: A → B → D → F = 14 days</text>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">GANTT CHART LOOM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Warp threads are tasks · weft is dependencies · shuttle follows critical path</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">7 tasks · 4 deps · critical path in orange</text>
+</svg>
+<figcaption>Project scheduling as a weaving loom: each vertical warp thread represents a task (duration labeled at top). The horizontal weft threads are dependencies binding tasks together. The brass shuttle moves along the critical path (orange threads). The finished fabric below the cloth beam is the delivered schedule.</figcaption>
+</figure>
+
+## Schedule is a model of dependencies
+
+The sixth-edition processes are planning schedule management, defining activities, sequencing activities, estimating durations, developing schedule and controlling schedule. Start from deliverables and decompose into feasible activities. Identify finish-to-start, start-to-start, finish-to-finish and start-to-finish relationships where applicable, along with external, discretionary and mandatory constraints. A lag adds wait; a lead permits overlap subject to feasible handoff. Duration is elapsed working time; effort is person-time. Adding people cannot always shorten duration.
+
+## Critical path worked example
+
+A data integration A takes 3 days. B (mapping) takes 5 after A; C (access review) takes 2 after A. D (integration test) takes 4 after both B and C. E (deployment readiness) takes 2 after D.
+
+| Activity | Duration | Predecessor | Earliest start | Earliest finish | Total float |
+|---|---:|---|---:|---:|---:|
+| A | 3 | — | 0 | 3 | 0 |
+| B | 5 | A | 3 | 8 | 0 |
+| C | 2 | A | 3 | 5 | 3 |
+| D | 4 | B, C | 8 | 12 | 0 |
+| E | 2 | D | 12 | 14 | 0 |
+
+The forward pass sets earliest start to maximum predecessor finish. Backward pass sets latest finish to minimum successor latest start, with project finish fixed at day 14. Float is latest minus earliest start. A–B–D–E is critical; C may slip three days before affecting finish under these assumptions.
+
+Resource calendars and shared specialists can change the feasible schedule. Level constrained resources and recompute. A critical path can change as work progresses, so update actuals and remaining duration.
+
+## Uncertainty and recovery
+
+Three-point estimates expose optimistic (O), most likely (M), pessimistic (P) assumptions. For 3, 5 and 13 days, a triangular mean is 7 days; a PERT-style weighted estimate is (3 + 4×5 + 13)/6 = 6 days. Neither establishes a reliable delivery probability without distribution assumptions and dependency correlation. Use historical data and scenario simulation for commitments.
+
+Crashing adds resources/cost to shorten feasible critical activities; fast-tracking overlaps work originally sequential, increasing rework exposure. If B can fall from 5 to 4 days with an extra expert day, project finish becomes day 13 only if C remains shorter. Accelerating C alone yields no current finish improvement. Reducing scope or moving release date are also decisions.
+
+## Judgment checkpoint
+
+A customer requests two weeks earlier delivery. Recompute critical path and resource constraints, offer validated thin scope, targeted acceleration or date revision. Document what becomes uncertain as a result and preserve assurance requirements.
+
+## Source
+
+Project Management Institute, *A Guide to the Project Management Body of Knowledge (PMBOK® Guide)*, 6th ed., 2017, Chapter 6.

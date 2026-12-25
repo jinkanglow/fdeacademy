@@ -1,0 +1,37 @@
+---
+title: "How do WebRTC and WebSocket differ for voice AI agents?"
+description: "WebRTC includes real-time media transport mechanisms such as congestion control, jitter buffering and codec negotiation."
+section: ai-roadmap
+order: 1304
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-half-duplex-vs-full-duplex-voice-agents, roadmap-what-is-turn-taking-in-a-voice-ai-agent]
+status: reviewed
+---
+
+## Underlying mechanism
+
+WebRTC includes real-time media transport mechanisms such as congestion control, jitter buffering and codec negotiation. WebSocket sends ordered reliable messages over TCP; retransmission can delay later audio. Both have deployment-dependent latency and topology.
+
+## Customer decision and evidence
+
+Simulate packet loss and jitter for browser or telephony gateway. Measure audible delay and dropouts, not server send time alone. Choose transport based on network conditions, client support, reconnect and media processing needs.
+
+## Decision checkpoint
+
+Network benchmark — Apply reproducible jitter/loss and bandwidth profiles, compare time-to-first-audio and gaps. Check signaling/network reconnection and verify active conversation/transaction state survives.
+
+## Common questions and worked examples
+
+Head-of-line blocking occurs when reliable ordered TCP must recover missing data before later bytes deliver. WebRTC uses signaling to exchange offers/answers/ICE candidates through an application-defined mechanism; it doesn't prescribe one signaling transport. WebSocket can carry signaling/control while WebRTC carries media; media may traverse TURN or other transports, not always direct UDP.
+
+Echo cancellation removes speaker leakage from microphone, essential for bidirectional conversation. At 20ms frames, lost data may be concealed/dropped by real-time media path rather than delay every later frame. Test NAT/relay, loss/jitter, device echo and reconnect; measure actual playback, not network protocol labels.
+
+
+## Applied example verification
+
+- At 20 ms packetization, 50 audio frames/sec; one lost frame is 20 ms before concealment. WebSocket over TCP ordered reliability can block later frames after loss; WebRTC media commonly uses RTP with jitter buffer and loss concealment, with relay options. Emulate loss, jitter and RTT; compare mouth-to-ear delay, audio gaps, bandwidth and transport setup.
+
+## References
+
+- [AWS Machine Learning Blog – Voice agent deployment and transport](https://aws.amazon.com/blogs/machine-learning/deploy-voice-agents-with-pipecat-and-amazon-bedrock-agentcore-runtime-part-1/)

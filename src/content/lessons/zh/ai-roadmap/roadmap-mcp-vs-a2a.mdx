@@ -1,0 +1,37 @@
+---
+title: "工具接口与智能体委派的协议判断"
+description: "MCP 支持资源与工具交互，A2A 聚焦智能体间任务协调。"
+section: ai-roadmap
+order: 627
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-agent-to-agent-protocol-a2a, roadmap-ai-orchestration]
+status: reviewed
+---
+
+## 底层机制
+
+MCP 支持资源与工具交互，A2A 聚焦智能体间任务协调。系统可同时使用。依据交互粒度、授权及生命周期决定，而非协议热度。
+
+## 客户场景中的判断与验证
+
+远程智能体异步处理供应商研究并用 MCP 搜索工具。父方经 A2A 获取状态和产物，工具仍受委派用户范围约束。测试身份传播、取消和结果校验。
+
+## 工程判断检查点
+
+选型门槛：所有工作均是立即类型函数结果时工具 API 通常足够。独立部署智能体负责异步目标完成时评估任务级协议及恢复。
+
+## 常见问题与进阶实例
+
+MCP 起 Anthropic，A2A 起 Google 项目，均演进。MCP 标准资源工具发现调用，A2A 任务级协作。远程代理不必露内部工具，只声明能力；长任务可经支持异步返回状态。
+
+A2A 绑定可有不同传输消息含 JSON 接口，查当前规范。采购研究委托带范围期限远程方，其经 MCP 查允许记录返核产物。身份取消重试副作用授权两层对齐。
+
+
+## 实例推演与验证
+
+- 比较工具接口即时查报价与委派远端代理多步采购任务。后者有任务生命周期、产物及可能澄清。两者追踪认证期限取消，按真实服务契约选择，避免扩大凭证。
+
+## 参考资料
+
+- [Google Developers Blog – Agent2Agent protocol](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)

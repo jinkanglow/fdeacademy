@@ -1,77 +1,209 @@
 ---
-title: Technical Debt Evaluation and Management
-description: Understanding types of technical debt, measuring its cost, and how FDEs handle inherited debt in client environments.
+title: "Technical Debt: Diagnosis, Economics, and Management"
+description: "Diagnose technical debt across code, architecture, production, and delivery; estimate its context-dependent cost; and choose whether to repay, contain, or accept it."
 section: architecture
 order: 7
-difficulty: intermediate
-estimatedMinutes: 10
-related: [architecture-evaluation, continuous-optimization]
+difficulty: advanced
+estimatedMinutes: 25
+related: [architecture-evaluation, enterprise-architecture-pattern-governance, continuous-optimization, value-quantification, risk-management]
 status: reviewed
 ---
 
-Technical debt is the accumulated cost of past shortcuts, deferred maintenance, and design decisions that made sense at the time but now slow down development or increase risk. Every codebase has it. The question is not whether debt exists but whether you understand its cost and manage it deliberately.
+Technical debt is a property of an artifact or decision whose consequences make future change, operation, or evolution more costly or risky in a particular context. It is not a synonym for old code, low code quality, or a design someone dislikes. A shortcut can be deliberate and rational; a clean implementation can become costly when the product, workload, threat, or organization changes.
 
-## The debt quadrant
+The useful question is not “How much debt does this system have?” in the abstract. Ask: **which artifact creates which consequence, for whom, under what expected changes, and compared with what alternative?** Debt becomes decision-relevant when its recurring cost, risk exposure, or blocked option is material relative to the cost and risk of changing it.
 
-Martin Fowler's technical debt quadrant classifies debt along two axes: deliberate vs inadvertent, and prudent vs reckless.
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="td-crack" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5a3030"/><stop offset="100%" stop-color="#3a1818"/></linearGradient>
+  </defs>
 
-**Deliberate and prudent:** "We know this is not the ideal design, but shipping now and refactoring next quarter is the right trade-off." This is strategic debt — taken on consciously with a plan to repay.
+  {/* GROUND */}
+  <g transform="translate(360,420)">
+    <path d="M-280,0 L0,-50 L280,0 L0,50 Z" fill="#1a1e28" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
 
-**Deliberate and reckless:** "We don't have time for good design." This creates compounding problems because no one tracks what was skipped or plans to fix it.
+  {/* BUILDING — main structure with visible damage */}
+  <g transform="translate(300,300)">
+    {/* Foundation — cracking */}
+    <path d="M-80,20 L0,-20 L80,20 L0,60 Z" fill="#354050" stroke="#1e2430" stroke-width="0.6"/>
+    <path d="M-80,20 L-80,30 L0,70 L0,60 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M80,20 L80,30 L0,70 L0,60 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Crack lines on foundation */}
+    <path d="M-40,30 L-35,25 L-28,32 L-20,22" fill="none" stroke="#5a3030" stroke-width="0.8"/>
+    <path d="M20,40 L25,35 L30,42 L38,34" fill="none" stroke="#5a3030" stroke-width="0.8"/>
 
-**Inadvertent and prudent:** "Now that we understand the domain better, we realize the original design should have been different." This is unavoidable — you cannot design perfectly when you do not yet understand the problem.
+    {/* Left wall */}
+    <path d="M-80,20 L-80,-120 L0,-160 L0,-20 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Right wall */}
+    <path d="M80,20 L80,-120 L0,-160 L0,-20 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Roof */}
+    <path d="M-80,-120 L0,-160 L80,-120 L0,-80 Z" fill="#5a6b80" stroke="#1e2430" stroke-width="0.5"/>
 
-**Inadvertent and reckless:** "What's a design pattern?" This results from lack of skill or experience and is the hardest to address because the team may not recognize the debt.
+    {/* Wall cracks — left face */}
+    <path d="M-60,-40 L-55,-50 L-48,-42 L-42,-55 L-35,-48" fill="none" stroke="#5a3030" stroke-width="1"/>
+    <path d="M-70,-80 L-65,-90 L-58,-85" fill="none" stroke="#5a3030" stroke-width="0.8"/>
 
-## Measuring technical debt
+    {/* PATCH PLATES — bolted over cracks */}
+    <g transform="translate(-52,-46)">
+      <rect x="-10" y="-8" width="20" height="16" rx="1" fill="#4a5a6e" stroke="#5a6b80" stroke-width="0.5" transform="skewY(27)"/>
+      <circle cx="-7" cy="-5" r="1.2" fill="#8a9ab0" stroke="#5a6b80" stroke-width="0.3"/>
+      <circle cx="7" cy="-5" r="1.2" fill="#8a9ab0" stroke="#5a6b80" stroke-width="0.3"/>
+      <circle cx="-7" cy="5" r="1.2" fill="#8a9ab0" stroke="#5a6b80" stroke-width="0.3"/>
+      <circle cx="7" cy="5" r="1.2" fill="#8a9ab0" stroke="#5a6b80" stroke-width="0.3"/>
+    </g>
 
-Debt is real when it imposes measurable cost:
+    {/* Windows */}
+    <rect x="-55" y="-110" width="16" height="14" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.3" transform="skewY(27)"/>
+    <rect x="-30" y="-110" width="16" height="14" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.3" transform="skewY(27)"/>
+    <rect x="-55" y="-88" width="16" height="14" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.3" transform="skewY(27)"/>
 
-- **Velocity impact** — features that should take days take weeks because the code is difficult to change safely
-- **Bug rate** — areas of the codebase that produce disproportionate defects
-- **Onboarding time** — new team members take months to become productive because the code is poorly organized or undocumented
-- **Deployment risk** — releases require extensive manual testing because automated tests are inadequate or absent
-- **Operational overhead** — manual processes that should be automated, monitoring gaps that cause incidents
+    {/* WARNING SIGNS */}
+    <g transform="translate(-85,-50)">
+      <path d="M0,-8 L7,4 L-7,4 Z" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+      <text x="0" y="2" text-anchor="middle" font-family="monospace" font-size="6" fill="#0d1117" font-weight="bold">!</text>
+    </g>
+  </g>
 
-Quantify these where possible. "The authentication module has high technical debt" is a complaint. "Every change to authentication requires three days of manual regression testing because there are no automated tests" is a business case for investment.
+  {/* SCAFFOLDING — temporary support structure */}
+  <g transform="translate(300,300)">
+    {/* Vertical poles */}
+    <line x1="85" y1="20" x2="85" y2="-130" stroke="#c8a84a" stroke-width="2"/>
+    <line x1="115" y1="30" x2="115" y2="-120" stroke="#c8a84a" stroke-width="2"/>
+    <line x1="100" y1="25" x2="100" y2="-125" stroke="#a08030" stroke-width="1.5"/>
+    {/* Horizontal braces */}
+    <line x1="83" y1="-20" x2="117" y2="-10" stroke="#a08030" stroke-width="1.5"/>
+    <line x1="83" y1="-60" x2="117" y2="-50" stroke="#a08030" stroke-width="1.5"/>
+    <line x1="83" y1="-100" x2="117" y2="-90" stroke="#a08030" stroke-width="1.5"/>
+    {/* Cross braces */}
+    <line x1="85" y1="-20" x2="115" y2="-50" stroke="#806020" stroke-width="0.8"/>
+    <line x1="115" y1="-10" x2="85" y2="-60" stroke="#806020" stroke-width="0.8"/>
+    <line x1="85" y1="-60" x2="115" y2="-90" stroke="#806020" stroke-width="0.8"/>
+    <line x1="115" y1="-50" x2="85" y2="-100" stroke="#806020" stroke-width="0.8"/>
+    {/* Plank platforms */}
+    <rect x="82" y="-22" width="36" height="3" fill="#5a4a35" stroke="#3a2a1e" stroke-width="0.3"/>
+    <rect x="82" y="-62" width="36" height="3" fill="#5a4a35" stroke="#3a2a1e" stroke-width="0.3"/>
+    <rect x="82" y="-102" width="36" height="3" fill="#5a4a35" stroke="#3a2a1e" stroke-width="0.3"/>
+  </g>
 
-## When to pay it down
+  {/* STRUCTURAL ASSESSMENT GAUGE — large gauge to the right */}
+  <g transform="translate(560,250)">
+    {/* Gauge housing */}
+    <circle cx="0" cy="0" r="40" fill="#1e2430" stroke="#4a5a6e" stroke-width="1"/>
+    <circle cx="0" cy="0" r="34" fill="#0d1117"/>
+    {/* Zone arc — green/yellow/red */}
+    <path d="M-28,-18 A34,34 0 0,1 0,-34" fill="none" stroke="#4aff8b" stroke-width="4" opacity="0.4"/>
+    <path d="M0,-34 A34,34 0 0,1 28,-18" fill="none" stroke="#c8a84a" stroke-width="4" opacity="0.4"/>
+    <path d="M28,-18 A34,34 0 0,1 34,0" fill="none" stroke="#ff6b4a" stroke-width="4" opacity="0.4"/>
+    {/* Labels */}
+    <text x="-20" y="-22" font-family="monospace" font-size="5" fill="#4aff8b">LOW</text>
+    <text x="5" y="-28" font-family="monospace" font-size="5" fill="#c8a84a">MED</text>
+    <text x="24" y="-14" font-family="monospace" font-size="5" fill="#ff6b4a">HIGH</text>
+    {/* Needle — pointing to high */}
+    <line x1="0" y1="0" x2="24" y2="-16" stroke="#ff6b4a" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="4" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="2" fill="#ff6b4a"/>
+    {/* Mounting screws */}
+    <circle cx="-30" cy="30" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="30" cy="30" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">DEBT GAUGE</text>
+  </g>
 
-Not all debt needs immediate repayment. Debt in stable, rarely-changed code costs little. Debt in actively-developed, business-critical code costs a lot and compounds.
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">BUILDING UNDER REPAIR</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Cracks in the foundation · patch plates over symptoms · scaffolding as temporary support</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff6b4a">debt gauge reading: HIGH</text>
+</svg>
+<figcaption>Technical debt as a building under repair: foundation cracks represent structural issues, bolt-on patch plates cover symptoms without fixing root causes, scaffolding provides temporary support. The debt gauge reads the cumulative impact — green (manageable), yellow (attention needed), red (blocking). Warning signs mark areas where change is risky.</figcaption>
+</figure>
 
-Pay down debt when:
+## Separate the item, cause, consequence, and context
 
-- You are about to build a significant feature in the affected area
-- The debt is causing production incidents
-- The debt measurably slows delivery of business-critical work
-- A team member is already working in the area and can address it incrementally
+Describe a candidate debt item as a causal chain:
 
-Do not pay down debt when:
+> Because **[artifact or decision]** has **[condition]**, when **[trigger or change]** occurs, **[people/system]** experience **[observable consequence]**, affecting **[business or operational outcome]**. Evidence: **[measure or incident]**. The effect depends on **[context and assumptions]**.
 
-- The code works, is stable, and nobody needs to change it
-- The system is being replaced within a known timeframe
-- The payoff is aesthetic rather than functional
+Keep four things distinct:
 
-## FDEs and inherited debt
+1. **Artifact or decision:** code, architecture, build pipeline, test strategy, infrastructure, documentation, or an operating practice.
+2. **Cause:** schedule pressure, missing knowledge, changed requirements, incentives, ownership gaps, supplier constraints, or process failures. A cause is a hypothesis to investigate, not a blame label.
+3. **Consequence:** rework, slower change, escaped defects, recovery effort, exposure, or lost options. A visible symptom does not by itself identify the root cause.
+4. **Context:** product lifetime, change frequency, criticality, deployment model, regulation, team capability, and planned replacement. The same artifact can be cheap in one context and costly in another.
 
-FDEs routinely enter client environments with significant technical debt. This creates a specific challenge: you did not create the debt, you may not fully understand its history, and you need to deliver value despite it.
+Distinguish **potential debt** from **realized debt**. A known compromise has potential cost; recurring friction, incidents, or constraints show realized consequences. A debt register should not turn every imperfection into an urgent obligation.
 
-Practical approaches:
+## Look beyond source code
 
-**Map before you judge.** Understand why the debt exists. A terrible-looking workaround may be there because a critical vendor API has an undocumented limitation. Removing it without understanding the context can cause production failures.
+Inspect the landscape where change actually gets stuck:
 
-**Work with the debt, not against it.** If the client's data pipeline uses a brittle ETL process, your solution should integrate with that process rather than requiring a pipeline rewrite as a prerequisite. Solve the problem they hired you for first.
+| Area | Evidence to seek | Possible consequence |
+|---|---|---|
+| Source code and tests | Change hotspots, coupling, unclear invariants, missing regression coverage, repeated fixes | Longer changes, regressions, knowledge concentrated in a few people |
+| Architecture and data | Cross-boundary dependencies, duplicated authority, brittle contracts, expensive coordination | Change propagation, integration failures, constrained product evolution |
+| Build and integration | Unreproducible builds, long feedback loops, manual release steps, environment drift | Delayed feedback, release errors, low deployment frequency |
+| Production and infrastructure | Unsupported dependencies, missing recovery paths, weak observability, manual operations | Incidents, slow restoration, security or availability exposure |
+| Organization and process | Unclear ownership, incompatible incentives, overloaded specialists, unavailable decision makers | Queues, workarounds, repeated re-discovery, abandoned remediation |
 
-**Document what you find.** When you discover debt that affects reliability or security, document it clearly and communicate it to the client. This is not criticism — it is a service. Many clients know their systems have problems but have never had someone explain the specific risks and remediation options.
+Tools and quality metrics can identify candidates, not establish business cost by themselves. High complexity, duplication, or test gaps matter when they connect to a relevant change, failure mode, or operating burden. Conversely, architectural or production debt may not appear in a static code scan.
 
-**Make small improvements alongside delivery.** When you touch a module to add a feature, leave it slightly better than you found it — add a test, clarify a confusing name, extract a duplicated function. This pays down debt incrementally without requiring a dedicated refactoring effort.
+## Estimate principal, recurring interest, and uncertainty
 
-## Communicating debt to stakeholders
+The financial metaphor is useful but incomplete. **Principal** is the one-time remediation effort and transition cost. **Interest** is the recurring cost imposed while the item remains: extra engineering time, expected incident loss, delay, manual controls, or reduced capacity. There may also be option cost when a future change becomes infeasible or much harder. These quantities are often uncertain and should be shown as ranges with assumptions.
 
-Technical debt is invisible to non-technical stakeholders until it causes visible problems. Translate debt into business terms:
+Build estimates from observations:
 
-- "This will delay the next feature by approximately two weeks" is clearer than "the codebase needs refactoring"
-- "There is a 30% chance of an outage if we don't address this in the next quarter" gets attention
-- "We can deliver this feature in one week if we address the testing gap first, or in four weeks working around it" presents the trade-off honestly
+- How often does the affected workflow or component change or fail?
+- What extra work or delay is attributable to this item, and how was it measured?
+- Which teams, customers, or controls bear the effect? Is cost transferred rather than removed?
+- What is the probability and impact of a failure over the decision horizon? Separate exposure from observed incidents.
+- What does remediation cost, including migration, validation, downtime, dual running, retraining, and new operational responsibility?
+- What could change the estimate: product retirement, growth, regulation, supplier support, or architecture direction?
 
-Frame debt reduction as investment, not cost. "Spending two sprints on this now saves four sprints on every future feature in this area" is a compelling ROI calculation.
+For a recurring cost estimate, use an explicit model such as `frequency × incremental effort per occurrence × loaded cost per unit`, then document which terms are observed and which are assumptions. Do not count the same impact as both delivery delay and lost capacity unless both are independently realized. Do not present a speculative probability as a measured fact.
+
+Compare options over a stated horizon: repay now, reduce exposure without full repayment, defer with a trigger, replace the affected capability, or accept the cost. Include a counterfactual and sensitivity analysis. If the decision changes under a small plausible estimate shift, gather more evidence or stage the investment. An exact ROI is not credible when the inputs are not.
+
+## Choose a treatment, not an automatic rewrite
+
+| Treatment | Appropriate when | Conditions to make explicit |
+|---|---|---|
+| Repay or replace | Recurring cost or risk is material and the benefit plausibly exceeds transition cost | Bounded scope, migration and rollback plan, success measure, owner, funding |
+| Contain or service | The exposure matters but full remediation is too expensive or risky now | Guardrails, tests, monitoring, manual controls, expiry or review trigger |
+| Defer | Near-term interest is low or a known product decision may eliminate the need | Reassessment date/event and evidence that would change priority |
+| Accept | The bounded lifetime and operating context make remediation uneconomic | Named risk owner, residual exposure, customer/regulatory obligations, exit plan |
+| Retire | The capability is no longer needed and removal is safer than continued support | Dependency check, data retention/disposition, user transition, verified shutdown |
+
+Prioritize by expected consequence and urgency, not by item count or aesthetic severity. Consider recurrence, impact, change likelihood, affected scope, reversibility, remediation confidence, and opportunity cost. A stable subsystem scheduled for retirement may be rational to leave alone. A modest workaround in a critical, frequently changed path may deserve early attention.
+
+Debt items interact. Several individually modest constraints can share a root cause or combine into a major bottleneck. Group related items when a common intervention can remove multiple consequences, but avoid inflating value by summing overlapping estimates. Rank the portfolio against feature, reliability, security, compliance, and replacement work because all compete for finite capacity.
+
+## Diagnose causes and prevent unintentional debt
+
+Look for causes at multiple levels: business strategy and incentives; changing product or technical context; development and release process; and people, skills, team boundaries, or decision latency. “Developers took shortcuts” is rarely a complete causal explanation. Repeated debt may be an organizational response to an impossible commitment, a missing platform capability, or an ownership gap.
+
+Prevention means improving feedback and decision conditions, not promising debt-free software. Use observable acceptance criteria, architecture and data ownership, reproducible builds, proportionate automated tests, production feedback, documentation for critical assumptions, and explicit review of intentional compromises. Choose controls according to failure cost and change rate; more process or testing is not automatically better.
+
+## A practical FDE decision record
+
+When inheriting a client system, first preserve service and understand why a workaround exists. Record:
+
+- affected capability and artifact, owner, users, and dependencies;
+- observed symptom, evidence source, timeframe, and confidence;
+- causal hypothesis and alternative explanations;
+- business/operational impact and who bears it;
+- options, including safe containment and no change;
+- effort and risk ranges, assumptions, horizon, and transition costs;
+- decision authority, residual risk owner, next action, and reassessment trigger.
+
+Translate technical findings into choices: “This release currently requires about two engineer-days of manual regression per change; automating the highest-risk paths is estimated at four to seven days and should be tested on the next three releases.” This is more useful than calling the area “high debt.” Do not promise that remediation will save a fixed number of future sprints unless the frequency and savings have evidence.
+
+## Core judgments
+
+- Debt is contextual friction with consequences. A code smell or old component is a lead for investigation, not a business case.
+- The metaphor of principal and interest helps expose trade-offs, but software debt is not a fixed loan: use, context, and future change alter the cost.
+- A design can be deliberately suboptimal and still be the best current choice. Make the compromise visible, bounded, and reviewable.
+- Repairing an artifact without addressing its cause can recreate the same debt. Sustainable repayment may require changes to incentives, ownership, skills, or delivery flow.
+- “Repay all debt” is not a sound objective. Manage the portfolio so that the system can meet its outcomes at an acceptable cost and risk across its remaining life.
+- Every remediation has transition risk. Incremental change, containment, replacement, or retirement may be safer than a broad rewrite.

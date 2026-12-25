@@ -1,0 +1,34 @@
+---
+title: "What is the Lost in the Middle Problem in LLMs and How to Fix It?"
+description: "Empirical long-context tasks often exhibit position sensitivity, with evidence in middle positions used less reliably."
+section: ai-roadmap
+order: 221
+difficulty: intermediate
+estimatedMinutes: 12
+related: [model-engineering, model-selection-and-inference, roadmap-context-window, roadmap-why-do-llms-hallucinate-the-token-level-explanation]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Empirical long-context tasks often exhibit position sensitivity, with evidence in middle positions used less reliably. Behavior depends on model and task; it is not a universal fixed curve. Reducing distractors and selecting evidence can help.
+
+## Customer decision and evidence
+
+Construct the same question with its answer passage at beginning, middle and end among distractors. Compare accuracy and citations; use retrieval, reranking or decomposition if positional gaps violate requirements. More context can worsen effective evidence use.
+
+## Decision checkpoint
+
+Decision gate — If position permutation causes unacceptable variance, reduce context dependence by retrieving smaller evidence sets or decomposing questions. Re-evaluate on distractors and conflicting dates after any reordering strategy.
+
+## Common questions and worked examples
+
+Cutoff means evidence is absent from the input; lost-in-the-middle means evidence survived but usability varies by position and distraction. Larger windows increase capacity, not necessarily robust utilization. Question placement at end or beginning/end may help empirically; test rather than assume universal ordering.
+
+Chat rule violations later can arise from truncation, conflicting inputs, position sensitivity or model behavior. The issue also affects code review, document synthesis and long histories, not only RAG. Construct 50 questions with equal-size distractors and rotate gold passages among start/middle/end while checking exact input.
+
+If middle-position accuracy below threshold, reduce distractors, re-rank or decompose; repeat on conflicting versions.
+
+## Applied example verification
+
+- Insert unique synthetic access codes at 0,25,50,75,100 percent depths across matched long contexts; randomize distractors and compare exact accuracy. Attention normalization alone does not explain positional risk. Compare retrieval-only, reordered context and per-document map/reduce with cost and omitted-evidence rate; synthesis must preserve contradictory evidence.

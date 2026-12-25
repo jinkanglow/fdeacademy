@@ -1,0 +1,32 @@
+---
+title: "How do half-duplex and full-duplex voice agents differ?"
+description: "Half-duplex alternates listening and speaking, reducing overlapping audio complexity."
+section: ai-roadmap
+order: 1303
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-cascaded-vs-speech-to-speech, roadmap-webrtc-vs-websocket-for-voice-ai]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Half-duplex alternates listening and speaking, reducing overlapping audio complexity. Full-duplex captures input while output plays, requiring echo cancellation and interruption handling. Conversational latency and control differ.
+
+## Customer decision and evidence
+
+Test user correction during agent speech. Half-duplex may miss correction until next turn; full-duplex may falsely interrupt on echo. Compare successful correction, false barge-ins and hardware/client capability before choosing.
+
+## Decision checkpoint
+
+Interface test — Play agent audio while caller speaks and inspect echo cancellation, capture fidelity and cancellation. Full duplex should reduce correction latency without spurious interruptions; compare actual client devices.
+
+## Common questions and worked examples
+
+Full duplex permits simultaneous bidirectional media, while barge-in is a policy/interaction behavior that cancels agent output when user intervenes; support can vary even in full duplex. Backchannels acknowledge while the other speaker continues. Moshi is a research full-duplex speech-text model from Kyutai using parallel audio streams; production speech systems may use different architectures.
+
+Deciding silence requires turn detection, overlap/echo control and conversational policy or learned timing. Example half-duplex listen→end→speak misses overlapping correction; full duplex receives audio while speaking and may classify correction vs agreement. Test real device echo, actual stop latency and false interruptions.
+
+## Applied example verification
+
+- Replay a booking request with mid-number pause and user correction while playback is active. Half-duplex controller alternates capture/response states; full-duplex transport supports concurrent capture and playback, but interruption policy remains explicit. Compare missed speech, false turns, acoustic echo cancellation and stop latency.

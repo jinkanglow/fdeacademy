@@ -1,0 +1,37 @@
+---
+title: "Cascaded vs Speech-to-Speech: How to choose the right voice agent architecture?"
+description: "Cascaded systems use ASR, text reasoning and TTS; direct speech-to-speech models operate on audio representations, potentially preserving prosody and reducing boundaries."
+section: ai-roadmap
+order: 1302
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-design-a-real-time-voice-ai-agent, roadmap-half-duplex-vs-full-duplex-voice-agents]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Cascaded systems use ASR, text reasoning and TTS; direct speech-to-speech models operate on audio representations, potentially preserving prosody and reducing boundaries. Observability, controllability and model support differ.
+
+## Customer decision and evidence
+
+Compare the same noisy multilingual calls, exact field capture, interruption and latency. Cascade transcripts can aid audit and deterministic validation; direct audio may improve naturalness. For consequential actions require typed confirmation regardless of architecture.
+
+## Decision checkpoint
+
+Decision gate — Use identical calls under both architectures. Compare task exactness and safety, audio latency, auditability and total cost. Require deterministic confirmation if any audio-only system lacks reliable intermediate text.
+
+## Common questions and worked examples
+
+ASR transcript may discard tone, pauses and emotion; pipeline can preserve acoustic metadata separately. Streaming partial recognition, LLM output and TTS overlaps compute but requires stable interim/revision rules. Speech-to-speech models often use learned audio representations or codec tokens decoded into waveform; implementations differ.
+
+Cost depends on audio/text billing, latency, call duration and model quality, not universally higher. Migration possible with stable media, tool, state and evaluation contracts. Test caller saying same words with contrasting prosody, exact numbers and interruptions across both designs; retain reliable authorization and downstream verification independent of modality.
+
+
+## Applied example verification
+
+- Compare ASR→text model→TTS against native audio-conditioned generation on identical calls. A serial 250 ms ASR finalization, 350 ms model first token and 150 ms TTS startup totals 750 ms before other transport/playback delays; streaming overlap can reduce critical path. Assess prosody, transcript fidelity, tool controllability and auditability separately.
+
+## References
+
+- [AWS Machine Learning Blog – Real-time voice architecture](https://aws.amazon.com/blogs/machine-learning/building-real-time-voice-assistants-with-amazon-nova-sonic-compared-to-cascading-architectures/)

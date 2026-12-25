@@ -1,0 +1,42 @@
+---
+title: Voice Telephony, Structured Actions and Operations
+description: Connect telephony signaling, tool actions, evaluation and unit economics.
+section: ai-engineering
+order: 20
+difficulty: advanced
+estimatedMinutes: 25
+related: [voice-turn-taking-and-streaming, voice-agent-systems, fde-case-exercise]
+status: reviewed
+---
+
+## Telephony and call boundaries
+
+SIP establishes, modifies and terminates sessions through signaling; media commonly flows via RTP. SIP call setup and RTP audio are different pathways, so a connected call can have one-way or missing audio. Diagnose signaling response, negotiated codec, network path and packet sequence separately. DTMF digits may be sent through RTP telephone events or other supported mechanisms. Preserve complete digit sequences, timeout and terminator semantics. Do not place secret digits in unrestricted transcripts.
+
+Inbound call routing starts with an assigned number and gateway; outbound calling starts with an authorized campaign or business trigger, destination and scheduling rules. Track call attempt, ringing, connected, failed, voicemail and completed states. Answering-machine detection is probabilistic and can mistake human greetings for recordings. Decide on approved behavior for each detection outcome. Call ending is a workflow transition: confirm the task or handoff outcome, stop media, persist the call record and close resources. External actions need reconciliation even if the call disconnects.
+
+A cold transfer connects the caller directly to a recipient; an attended transfer can brief the human before connection. Pass concise verified context, pending issues and prior actions through an authorized channel. Never treat transfer initiation as completed handoff. Verify the human or queue accepted the call. If the transfer fails, offer an approved recovery path.
+
+## Spoken interfaces and authoritative actions
+
+A voice prompt should favor short spoken sentences, one question at a time, pronounceable output and explicit confirmation of high-impact fields. Avoid reading raw markup or long policy excerpts. Convert dates to a timezone-aware canonical representation, preserve original spoken phrase, normalize amounts and validate ranges. For names, addresses and email, use spelling or keypad alternatives when needed. Do not silently correct a misunderstood account number from model inference.
+
+Model function calls propose typed fields. Persist tentative values and their confirmation status. If the caller changes "Tuesday" to "Thursday", invalidate the prior confirmation and any stale proposed operation. Before booking, verify date, time zone, service, identity and available slot. Use an idempotency key tied to the intended action and query the downstream result after uncertain execution. For long calls, keep confirmed facts and commitments separately from summary text. Handoff between domain agents must transfer authoritative state, pending tool calls and permission scope.
+
+Pronunciation dictionaries guide synthesis of product names; ASR phrase or keyword boosting may increase domain term recognition but can increase false matches. Test homophones and overlapping product names. Language switching requires detecting the current spoken language, choosing an appropriate ASR/TTS configuration where supported and preserving confirmed fields. Do not infer nationality from accent. Measure word error rate by slice and business-field exact match. Background noise can require repetition or alternate input channels.
+
+## Evaluation and debugging
+
+For a simulated caller, define a goal, initial information, permissible corrections, expected downstream effects and stopping condition. Repeat stochastic scenarios. Add recorded or consented human samples according to applicable customer policies. Judge conversation naturalness separately from exact business outcomes. Agent and simulated caller may collude through unrealistic behavior, so use deterministic validations for amounts, slots, identities and side effects.
+
+Trace call ID, turn ID, audio timing, transcript revision, model version, tool request ID, authorization decision and downstream outcome. When debugging, align the audio timeline with traces and inspect whether the first error came from media transport, ASR, endpointing, reasoning, policy, tool execution or synthesis. Restrict recordings and redact sensitive fields. Monitor resolution, false success, transfer correctness, containment, repeat contact, P95 first audio, abandon rate and cost per outcome.
+
+## Capacity and cost
+
+With 100 new calls/minute and mean connected duration 3 minutes, Little's law suggests 300 concurrent connected calls under steady-state conditions. Ringing and transfers can add sessions, peak traffic is not steady state, and ASR/TTS quotas may have independent concurrency limits. Measure media bandwidth, model capacity, tool rate limits, jitter buffers and human queue capacity. Overload control should preserve admitted conversations and give explicit fallback to new callers.
+
+Assume 0.02 dollars/minute telephony, 0.01 ASR, 0.04 TTS and 0.03 model infrastructure equivalent. A four-minute call costs 0.40 dollars in those components. At 70% verified resolution, naive direct cost per resolution is 0.40/0.7 ≈ 0.57 dollars, before transfers, retries, fixed capacity, recording and human work. Include unsuccessful calls in the denominator calculation. Compare to the human baseline by total cost and confirmed outcome, not merely call containment.
+
+## References
+
+- [AWS Machine Learning Blog – Voice agent deployment and transport](https://aws.amazon.com/blogs/machine-learning/deploy-voice-agents-with-pipecat-and-amazon-bedrock-agentcore-runtime-part-1/)

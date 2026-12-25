@@ -1,0 +1,45 @@
+---
+title: "贪心解码与束搜索"
+description: "贪心逐步选最高概率词元；束搜索保留多个按累计分数排序的前缀，常加入长度调整。"
+section: ai-roadmap
+order: 214
+difficulty: intermediate
+estimatedMinutes: 12
+related: [model-engineering, model-selection-and-inference, roadmap-evolution-of-llm-architecture, roadmap-how-does-temperature-control-llm-output]
+status: reviewed
+---
+
+## 底层机制
+
+贪心逐步选最高概率词元；束搜索保留多个按累计分数排序的前缀，常加入长度调整。局部最优不保证序列最优，束宽增加计算。
+
+## 客户场景中的判断与验证
+
+首词元 A 概率 .6、后续 .4，联合 .24；B 为 .4、后续 .9，联合 .36。贪心丢失 B。比较任务成功、重复及延迟；束搜索不保证事实。
+
+## 工程判断检查点
+
+发布检查：确定性提取在相同结构及证据下比较受约束贪心与束搜索。束搜索可能改善序列目标却降低业务准确，比较完整输出验证与成本。
+
+## 常见问题与进阶实例
+
+当打分并列及终止相同时，束宽一通常等价贪心，但长度惩罚或实现可有差异。宽束保留累计高分前缀，也可能剪掉后来变最优的路径；全局最大似然仍可能普通化。固定分数、并列及运行时算法确定性成立，系统变化则不保证。
+
+前缀 A=.65、B=.35，后续 A→p=.25、B→q=.8，束宽二比较 .1625 与 .28 保留 B。创作常采样增多样，结构预测可用约束解码。Hugging Face 式生成应查版本 num_beams 和 do_sample，改默认前测 EOS 长度及结构。
+
+### 可复现实验与校验
+
+局部概率更高可导致完整序列似然更低。
+
+```python
+prefixes = {"A": .65, "B": .35}
+continuation = {"A": .25, "B": .8}
+greedy = max(prefixes, key=prefixes.get)
+best = max(prefixes, key=lambda x: prefixes[x] * continuation[x])
+assert greedy == "A"
+assert best == "B"
+```
+
+## 实例推演与验证
+
+- 首分支概率0.6与0.4，最佳续接0.3与0.9，序列分0.18和0.36。贪心错失高分序列，宽2束可保留。累加自然对数概率并定义长度归一化和终止。留出样本比较束宽、质量延迟内存。

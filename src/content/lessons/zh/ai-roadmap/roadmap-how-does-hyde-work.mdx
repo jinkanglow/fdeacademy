@@ -1,0 +1,32 @@
+---
+title: "HyDE 假设文档检索"
+description: "HyDE 生成假设答案或文档并嵌入以检索实际文档，缩小问句与文档语言差异，但虚构细节可能偏置搜索。"
+section: ai-roadmap
+order: 516
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-does-contextual-retrieval-work, roadmap-how-do-query-rewriting-and-multi-query-retrieval-work]
+status: reviewed
+---
+
+## 底层机制
+
+HyDE 生成假设答案或文档并嵌入以检索实际文档，缩小问句与文档语言差异，但虚构细节可能偏置搜索。假设文本仅为搜索辅助。
+
+## 客户场景中的判断与验证
+
+对不完整及错误前提问题比较原查询与 HyDE。按真实意图重排、落实过滤，不把假设文本当证据。追踪额外延迟及候选遗漏。
+
+## 工程判断检查点
+
+证伪：采用错误前提及稀有标识问题。如果假设文档引入虚假名称日期并压制真实证据，回退直接或约束查询，记录生成开销。
+
+## 常见问题与进阶实例
+
+HyDE 生成假设文档仅检索，通常用户收到真实来源证据回答非合成假答。虚构细节会偏邻居，用原查询和约束并行再重排。一般无需额外微调但依模型质量。
+
+短模糊问题意图可推时有益，真实歧义要澄清而非虚构。例“延迟交付费”假文假设未指国家；按已核辖区过滤或询问，再比直搜 HyDE。测错误前提及精确 ID、额外成本与召回；假文非权威。
+
+## 实例推演与验证
+
+- 针对不清楚问题生成假设故障段，嵌入作近邻召回，回答仅用真实检索证据。同索引标注相关段比较原查询与HyDE。测虚构术语将结果拉向错误产品，可在有益时合并原查询。

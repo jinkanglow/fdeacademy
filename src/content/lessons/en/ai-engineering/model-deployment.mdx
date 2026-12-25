@@ -1,6 +1,6 @@
 ---
 title: Model Deployment and Serving
-description: Patterns for deploying ML models to production — batch vs real-time inference, serving infrastructure, and cost management.
+description: Patterns for deploying ML models to production, batch vs real-time inference, serving infrastructure, and cost management.
 section: ai-engineering
 order: 6
 difficulty: advanced
@@ -9,40 +9,225 @@ related: [model-engineering, rag-architecture]
 status: reviewed
 ---
 
-A model that runs in a notebook is not a product. Deploying models to production requires decisions about serving infrastructure, latency requirements, cost trade-offs, and release strategies. These decisions shape how the model delivers value — and how much it costs to operate.
+Serving a model means committing to a latency, capacity and cost envelope under actual demand. Separate prompt processing from token generation when measuring bottlenecks, and size the release against peak concurrency, queue limits and recovery behavior.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="md-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="md-rocket" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8ecf0"/><stop offset="60%" stop-color="#b0bcc8"/><stop offset="100%" stop-color="#8a9ab0"/></linearGradient>
+    <linearGradient id="md-flame" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#ff6b4a"/><stop offset="50%" stop-color="#ffa040"/><stop offset="100%" stop-color="#ffe87a" stop-opacity="0"/></linearGradient>
+    <filter id="md-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* LAUNCH PAD BASE */}
+  <g transform="translate(300,400)">
+    <ellipse cx="0" cy="10" rx="200" ry="35" fill="#080c12" opacity="0.5"/>
+    <path d="M-180,0 L0,-55 L180,0 L0,55 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-180,0 L-180,10 L0,65 L0,55 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M180,0 L180,10 L0,65 L0,55 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Pad markings */}
+    <path d="M-120,0 L0,-37 L120,0 L0,37 Z" fill="none" stroke="#4a5a6e" stroke-width="0.5" stroke-dasharray="6,4"/>
+    {/* Corner bolts */}
+    <circle cx="-150" cy="-5" r="2.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="150" cy="-5" r="2.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="0" cy="-45" r="2.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="0" cy="45" r="2.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+  </g>
+
+  {/* SERVICE TOWER — right side */}
+  <g transform="translate(430,160)">
+    {/* Tower frame */}
+    <rect x="0" y="-120" width="14" height="280" fill="url(#md-metal)" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="20" y="-120" width="14" height="280" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Cross braces */}
+    <line x1="2" y1="-80" x2="32" y2="-60" stroke="#4a5a6e" stroke-width="1"/>
+    <line x1="2" y1="-40" x2="32" y2="-20" stroke="#4a5a6e" stroke-width="1"/>
+    <line x1="2" y1="0" x2="32" y2="20" stroke="#4a5a6e" stroke-width="1"/>
+    <line x1="2" y1="40" x2="32" y2="60" stroke="#4a5a6e" stroke-width="1"/>
+    <line x1="2" y1="80" x2="32" y2="100" stroke="#4a5a6e" stroke-width="1"/>
+    {/* Platform levels */}
+    <rect x="-25" y="-80" width="70" height="4" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-25" y="-20" width="70" height="4" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-25" y="40" width="70" height="4" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Umbilical arm swinging away */}
+    <line x1="-25" y1="-18" x2="-60" y2="-10" stroke="#c8a84a" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="-25" cy="-18" r="3" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+    {/* Fuel line */}
+    <path d="M-60,-10 C-70,0 -65,20 -55,30" fill="none" stroke="#ff6b4a" stroke-width="2" stroke-dasharray="3,2" opacity="0.6"/>
+  </g>
+
+  {/* ROCKET — center */}
+  <g transform="translate(300,180)">
+    {/* Rocket body */}
+    <rect x="-18" y="-150" width="36" height="200" rx="4" fill="url(#md-rocket)" stroke="#8a9ab0" stroke-width="0.5"/>
+    {/* Nose cone */}
+    <path d="M-18,-150 L0,-200 L18,-150 Z" fill="#e8ecf0" stroke="#b0bcc8" stroke-width="0.5"/>
+    {/* Payload window */}
+    <circle cx="0" cy="-120" r="8" fill="#0d1117" stroke="#8a9ab0" stroke-width="0.5"/>
+    <circle cx="0" cy="-120" r="5" fill="#4a9eff" opacity="0.3"/>
+    {/* Body stripes */}
+    <rect x="-18" y="-80" width="36" height="4" fill="#2a3040" opacity="0.3"/>
+    <rect x="-18" y="-40" width="36" height="4" fill="#2a3040" opacity="0.3"/>
+    {/* Label on body */}
+    <text x="0" y="-55" text-anchor="middle" font-family="monospace" font-size="7" fill="#3d4a5c" letter-spacing="1">MODEL</text>
+    <text x="0" y="-45" text-anchor="middle" font-family="monospace" font-size="5" fill="#3d4a5c">v2.1</text>
+    {/* Engine nozzle */}
+    <path d="M-14,50 L-22,80 L22,80 L14,50 Z" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.5"/>
+    <ellipse cx="0" cy="80" rx="22" ry="6" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Fins */}
+    <path d="M-18,20 L-40,70 L-18,55 Z" fill="#8a9ab0" stroke="#6a7d94" stroke-width="0.4"/>
+    <path d="M18,20 L40,70 L18,55 Z" fill="#6a7d94" stroke="#5a6b80" stroke-width="0.4"/>
+    {/* Exhaust flame */}
+    <path d="M-15,82 L0,140 L15,82 Z" fill="url(#md-flame)" opacity="0.5" filter="url(#md-glow)"/>
+  </g>
+
+  {/* SIGNAL LIGHTS — left of pad */}
+  <g transform="translate(140,280)">
+    {/* Signal post */}
+    <rect x="-4" y="-80" width="8" height="100" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Green light (canary OK) */}
+    <circle cx="0" cy="-70" r="8" fill="#1a2a1e" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="-70" r="5" fill="#4aff8b" opacity="0.8" filter="url(#md-glow)"/>
+    {/* Yellow light */}
+    <circle cx="0" cy="-50" r="8" fill="#2a2a1a" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="-50" r="5" fill="#ffa040" opacity="0.4"/>
+    {/* Red light (rollback) */}
+    <circle cx="0" cy="-30" r="8" fill="#2a1a1a" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="-30" r="5" fill="#ff6b4a" opacity="0.3"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">CANARY</text>
+  </g>
+
+  {/* COUNTDOWN DISPLAY */}
+  <g transform="translate(540,320)">
+    <rect x="-40" y="-15" width="80" height="30" rx="3" fill="#0d1117" stroke="#2a3040" stroke-width="0.5"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="14" fill="#4aff8b" filter="url(#md-glow)">T-00:30</text>
+    <text x="0" y="28" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">DEPLOY COUNTDOWN</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">LAUNCH GANTRY</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Service tower retracts · Signal lights gate release · Countdown to production</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">canary · blue-green · rolling</text>
+</svg>
+<figcaption>Model deployment as a rocket launch: the service tower provides umbilical connections during preparation, signal lights gate the release (green for canary success, red for rollback), and the countdown display tracks time to production. The rocket carries the versioned model payload.</figcaption>
+</figure>
 
 ## Batch vs real-time inference
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="mdp1-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7a90"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="mdp1-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#3a2820"/></linearGradient>
+    <linearGradient id="mdp1-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0e8d8"/><stop offset="100%" stop-color="#d8d0c0"/></linearGradient>
+  </defs>
+  {/* WORKBENCH */}
+  <g transform="translate(360,410)">
+    <ellipse cx="0" cy="12" rx="300" ry="32" fill="#080c12" opacity="0.4"/>
+    <path d="M-280,0 L0,-70 L280,0 L0,70 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,12 L0,82 L0,70 Z" fill="#2a1a0a"/>
+    <path d="M280,0 L280,12 L0,82 L0,70 Z" fill="#1a0a00"/>
+  </g>
+  {/* LEFT: PRINTING PRESS (Batch) */}
+  <g transform="translate(180,240)">
+    {/* Press frame */}
+    <path d="M-70,-30 L0,-65 L70,-30 L0,5 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-70,-30 L-70,60 L0,95 L0,5 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M70,-30 L70,60 L0,95 L0,5 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Rollers */}
+    <ellipse cx="-20" cy="-15" rx="30" ry="8" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.4"/>
+    <ellipse cx="-20" cy="5" rx="30" ry="8" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.4"/>
+    {/* Paper stack output */}
+    {[0,3,6,9,12].map((y, i) => (
+      <rect key={`p${i}`} x="-25" y={40 - y} width="50" height="2.5" rx="0.5" fill="#f0e8d8" opacity={0.9 - i * 0.1} stroke="#c0b8a8" stroke-width="0.2"/>
+    ))}
+    {/* Crank wheel */}
+    <circle cx="55" cy="-10" r="12" fill="none" stroke="#6a7a90" stroke-width="2"/>
+    <circle cx="55" cy="-10" r="3" fill="#5a6b80"/>
+    <line x1="55" y1="-10" x2="55" y2="-22" stroke="#6a7a90" stroke-width="1.5"/>
+    <text x="0" y="115" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a9eff">BATCH</text>
+    <text x="0" y="126" text-anchor="middle" font-family="monospace" font-size="6" fill="#3d4a5c">process all at once</text>
+  </g>
+  {/* RIGHT: TELEGRAPH (Real-time) */}
+  <g transform="translate(540,240)">
+    {/* Base plate */}
+    <path d="M-50,-5 L0,-30 L50,-5 L0,20 Z" fill="url(#mdp1-wood)" stroke="#3a2820" stroke-width="0.4"/>
+    <path d="M-50,-5 L-50,5 L0,30 L0,20 Z" fill="#3a2820"/>
+    <path d="M50,-5 L50,5 L0,30 L0,20 Z" fill="#2a1810"/>
+    {/* Upright */}
+    <rect x="-3" y="-70" width="6" height="65" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.4"/>
+    {/* Arm / key lever */}
+    <line x1="-30" y1="-15" x2="30" y2="-15" stroke="#c8a84a" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="-30" cy="-15" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    {/* Coil solenoid */}
+    <rect x="-8" y="-55" width="16" height="20" rx="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <line x1="-6" y1="-50" x2="6" y2="-50" stroke="#6a7a90" stroke-width="0.5"/>
+    <line x1="-6" y1="-45" x2="6" y2="-45" stroke="#6a7a90" stroke-width="0.5"/>
+    <line x1="-6" y1="-40" x2="6" y2="-40" stroke="#6a7a90" stroke-width="0.5"/>
+    {/* Wire out */}
+    <path d="M8,-45 Q40,-50 50,-70" fill="none" stroke="#ffe87a" stroke-width="1" stroke-dasharray="3,2"/>
+    {/* Tape strip */}
+    <rect x="-35" y="0" width="70" height="3" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.2"/>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="8" fill="#4aff8b">REAL-TIME</text>
+    <text x="0" y="61" text-anchor="middle" font-family="monospace" font-size="6" fill="#3d4a5c">one at a time</text>
+  </g>
+  {/* CENTER: SORTING CABINET (output store) */}
+  <g transform="translate(360,330)">
+    <path d="M-35,-20 L0,-38 L35,-20 L0,-2 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <path d="M-35,-20 L-35,20 L0,38 L0,-2 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <path d="M35,-20 L35,20 L0,38 L0,-2 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Slots */}
+    {[-12,-2,8].map((y, i) => (
+      <path key={`s${i}`} d={`M-28,${y} L0,${y - 12} L28,${y} L0,${y + 12} Z`} fill="#1e2430" stroke="#2a3040" stroke-width="0.3"/>
+    ))}
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">SERVING LAYER</text>
+  </g>
+  {/* Flow arrows */}
+  <path d="M240,320 Q300,340 330,335" fill="none" stroke="#4a9eff" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="330,335 324,330 325,338" fill="#4a9eff" opacity="0.6"/>
+  <path d="M490,320 Q430,340 395,335" fill="none" stroke="#4aff8b" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="395,335 401,330 400,338" fill="#4aff8b" opacity="0.6"/>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THE PRINT SHOP</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Two inference modes, one serving layer — choose by latency and freshness needs</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">batch · real-time · async</text>
+</svg>
+<figcaption>Batch vs real-time inference as a print shop: the printing press (left) processes an entire stack at once, while the telegraph (right) handles one message at a time. Both feed into the same sorting cabinet (serving layer) where results are stored for consumers.</figcaption>
+</figure>
+
 The first decision is whether predictions are computed ahead of time or on demand.
 
-**Batch inference** processes a dataset on a schedule — nightly, hourly, or triggered by data arrival. Results are stored and served from a database or cache. Batch is appropriate when predictions do not need to reflect the latest data, when the input set is known in advance, and when latency is not critical.
+**Batch inference** processes a dataset on a schedule, nightly, hourly, or triggered by data arrival. Results are stored and served from a database or cache. Batch is appropriate when predictions do not need to reflect the latest data, when the input set is known in advance, and when latency is not critical.
 
 Examples: daily fraud risk scores for all accounts, weekly product recommendations, nightly report generation.
 
 Advantages: simpler infrastructure, easier to debug (you can inspect the full batch), cost-efficient for large volumes, no cold-start latency.
 
-**Real-time inference** computes predictions when a request arrives. The model must respond within a latency budget, typically 50–500 milliseconds for user-facing applications.
+**Online inference** computes predictions in response to a request. Its latency budget depends on the user workflow; interactive generation and a synchronous transaction decision have very different requirements. Do not treat a generic millisecond range as a universal target.
 
-Examples: chatbot responses, real-time fraud detection on transaction submission, dynamic pricing.
+Examples: chatbot responses, fraud checks during transaction submission, dynamic pricing.
 
 Advantages: predictions reflect the latest data, supports interactive use cases, can personalize based on session context.
 
-The trade-off is infrastructure complexity. Real-time serving requires always-on model instances, load balancing, health checks, and latency monitoring. Batch requires only compute capacity during processing windows.
+The trade-off is infrastructure complexity. Online serving requires capacity planning, load balancing, health checks, overload behavior, and latency monitoring. Batch requires compute capacity during processing windows and a way to expose result age. A third option is asynchronous request/response: return a job ID and notify or let the client poll when work completes. It fits long-running generation when the user need not block, but requires durable job state, expiry, cancellation, and duplicate-request behavior.
 
 ## Serving infrastructure
 
 **Model serving frameworks** provide HTTP or gRPC endpoints for inference:
 
-- **TensorFlow Serving** — mature, optimized for TensorFlow models, supports model versioning and A/B testing natively
-- **TorchServe** — PyTorch's serving solution, flexible handler system, good for custom pre/post-processing
-- **vLLM** — optimized for large language model inference, implements PagedAttention for efficient GPU memory usage, high throughput for LLM serving
-- **Triton Inference Server** — NVIDIA's multi-framework server, supports TensorFlow, PyTorch, ONNX, and custom backends on GPU
+- **TensorFlow Serving**. Mature, optimized for TensorFlow models, supports model versioning and A/B testing natively
+- **TorchServe**. PyTorch's serving solution, flexible handler system, good for custom pre/post-processing
+- **vLLM**. Optimized for large language model inference, implements PagedAttention for efficient GPU memory usage, high throughput for LLM serving
+- **Triton Inference Server**. NVIDIA's multi-framework server, supports TensorFlow, PyTorch, ONNX, and custom backends on GPU
 
-For simpler deployments, wrapping a model in a FastAPI or Flask application behind a reverse proxy works adequately. The dedicated frameworks add value at scale — model versioning, batching requests for GPU efficiency, health monitoring, and graceful model updates.
+For simpler deployments, wrapping a model in a FastAPI or Flask application behind a reverse proxy works adequately. The dedicated frameworks add value at scale, model versioning, batching requests for GPU efficiency, health monitoring, and graceful model updates.
 
 ## Containerization
 
-Containers (Docker) provide reproducible deployment environments. Package the model, its dependencies, and the serving code into a container image. This eliminates "works on my machine" problems and simplifies deployment across environments.
+Package the serving code, runtime dependencies and model artifact in a reproducible container image. Test it on the target accelerator and operating environment.
 
 A well-structured model container includes:
 
@@ -56,7 +241,81 @@ Container orchestration (Kubernetes) manages scaling, restarts, and resource all
 
 ## Release strategies for models
 
-Deploying a new model version carries risk — the new model may perform worse on real data than on test data. Strategies to manage this:
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="mdp2-rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7a90"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="mdp2-gravel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a2a2a"/><stop offset="100%" stop-color="#1a1a1a"/></linearGradient>
+  </defs>
+  {/* GRAVEL BED */}
+  <g transform="translate(360,350)">
+    <path d="M-320,0 L0,-80 L320,0 L0,80 Z" fill="#1a1a1a" stroke="#0d1117" stroke-width="0.5"/>
+  </g>
+  {/* MAIN LINE — single track entering from left */}
+  <line x1="30" y1="300" x2="250" y2="260" stroke="#6a7a90" stroke-width="3"/>
+  <line x1="30" y1="306" x2="250" y2="266" stroke="#5a6b80" stroke-width="3"/>
+  {/* Sleepers on main */}
+  {[60,100,140,180,220].map((x, i) => (
+    <line key={`m${i}`} x1={x} y1={298 - (x - 30) * 0.182} x2={x + 4} y2={304 - (x - 30) * 0.182 + 6} stroke="#3a2820" stroke-width="2" stroke-linecap="round"/>
+  ))}
+  {/* SWITCH POINT */}
+  <circle cx="260" cy="258" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+  {/* SIDING 1: CANARY — top branch */}
+  <line x1="260" y1="256" x2="500" y2="190" stroke="#4aff8b" stroke-width="2.5"/>
+  <line x1="260" y1="262" x2="500" y2="196" stroke="#3a9a5b" stroke-width="2.5"/>
+  {[300,350,400,450].map((x, i) => (
+    <line key={`c${i}`} x1={x} y1={256 - (x - 260) * 0.275} x2={x + 3} y2={262 - (x - 260) * 0.275 + 5} stroke="#3a2820" stroke-width="1.5"/>
+  ))}
+  <circle cx="510" cy="190" r="8" fill="#4aff8b" opacity="0.3"/>
+  <circle cx="510" cy="190" r="4" fill="#4aff8b" opacity="0.7"/>
+  <text x="530" y="186" font-family="monospace" font-size="8" fill="#4aff8b">CANARY</text>
+  <text x="530" y="198" font-family="monospace" font-size="6" fill="#3d4a5c">1-5% traffic</text>
+  {/* SIDING 2: BLUE-GREEN — middle branch */}
+  <line x1="260" y1="258" x2="520" y2="258" stroke="#4a9eff" stroke-width="2.5"/>
+  <line x1="260" y1="264" x2="520" y2="264" stroke="#2a5e9e" stroke-width="2.5"/>
+  {[300,350,400,450].map((x, i) => (
+    <line key={`b${i}`} x1={x} y1="256" x2={x + 3} y2="267" stroke="#3a2820" stroke-width="1.5"/>
+  ))}
+  <circle cx="530" cy="258" r="8" fill="#4a9eff" opacity="0.3"/>
+  <circle cx="530" cy="258" r="4" fill="#4a9eff" opacity="0.7"/>
+  <text x="550" y="254" font-family="monospace" font-size="8" fill="#4a9eff">BLUE-GREEN</text>
+  <text x="550" y="266" font-family="monospace" font-size="6" fill="#3d4a5c">full switch</text>
+  {/* SIDING 3: SHADOW — bottom branch */}
+  <line x1="260" y1="260" x2="490" y2="330" stroke="#8a6aaa" stroke-width="2.5"/>
+  <line x1="260" y1="266" x2="490" y2="336" stroke="#6a4a8a" stroke-width="2.5"/>
+  {[300,350,400,450].map((x, i) => (
+    <line key={`s${i}`} x1={x} y1={260 + (x - 260) * 0.304} x2={x + 3} y2={266 + (x - 260) * 0.304 + 5} stroke="#3a2820" stroke-width="1.5"/>
+  ))}
+  <circle cx="500" cy="330" r="8" fill="#8a6aaa" opacity="0.3"/>
+  <circle cx="500" cy="330" r="4" fill="#8a6aaa" opacity="0.7"/>
+  <text x="520" y="326" font-family="monospace" font-size="8" fill="#8a6aaa">SHADOW</text>
+  <text x="520" y="338" font-family="monospace" font-size="6" fill="#3d4a5c">observe only</text>
+  {/* SWITCH LEVER */}
+  <g transform="translate(220,310)">
+    <rect x="-3" y="-30" width="6" height="30" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.4"/>
+    <circle cx="0" cy="-33" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <rect x="-8" y="0" width="16" height="6" rx="1" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#c8a84a">SWITCH</text>
+  </g>
+  {/* TRAIN on main line */}
+  <g transform="translate(120,290)">
+    <path d="M-15,-8 L0,-14 L15,-8 L0,-2 Z" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.4"/>
+    <path d="M-15,-8 L-15,0 L0,6 L0,-2 Z" fill="#3d4a5c"/>
+    <path d="M15,-8 L15,0 L0,6 L0,-2 Z" fill="#2a3040"/>
+    <rect x="-10" y="-20" width="8" height="12" rx="1" fill="#4a5a6e"/>
+    <circle cx="-8" cy="2" r="2.5" fill="#2a3040" stroke="#1e2430" stroke-width="0.3"/>
+    <circle cx="6" cy="2" r="2.5" fill="#2a3040" stroke="#1e2430" stroke-width="0.3"/>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">RAILWAY SWITCH YARD</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">One main line, three sidings — the switch controls where traffic goes</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">canary · blue-green · shadow</text>
+</svg>
+<figcaption>Model release strategies as a railway switch yard: traffic arrives on a single main line, and a switch lever diverts it to one of three sidings — canary (small percentage), blue-green (full switch), or shadow (observe-only). Signal lights show which siding is active.</figcaption>
+</figure>
+
+Deploying a new model version carries risk, the new model may perform worse on real data than on test data. Strategies to manage this:
 
 **Shadow deployment** runs the new model alongside the current one. Both receive the same requests, but only the current model's predictions are served. Compare outputs to validate the new model before switching traffic.
 
@@ -64,7 +323,7 @@ Deploying a new model version carries risk — the new model may perform worse o
 
 **A/B testing** splits traffic between model versions with different user groups. This measures the new model's impact on business metrics, not just prediction accuracy. Use when you need to validate that a better model actually improves outcomes.
 
-**Blue-green deployment** maintains two complete environments. Switch traffic from the current (blue) to the new (green) all at once. Keep blue running for fast rollback. Simpler than canary but higher risk — problems affect all users simultaneously.
+**Blue-green deployment** maintains two complete environments. Switch traffic from the current (blue) to the new (green) all at once. Keep blue running for fast rollback. Simpler than canary but higher risk, problems affect all users simultaneously.
 
 ## Latency vs throughput trade-offs
 
@@ -75,16 +334,22 @@ Optimization for latency and throughput often conflicts:
 - **Model distillation** trains a smaller model to mimic a larger one, trading some accuracy for significant speed gains
 - **Caching predictions** for repeated inputs eliminates inference entirely for cache hits
 
-Profile your workload to find the right balance. An internal analytics tool can tolerate 2-second responses. A customer-facing chatbot cannot.
+Profile the actual workload against the response deadline agreed for the task. A request that completes after the deadline consumes compute without delivering usable service.
+
+For LLM serving, distinguish time to first token from time to finish, and measure both queueing and model execution. Prefill processes the input context and is sensitive to prompt length; decode generates tokens sequentially and is sensitive to output length and memory bandwidth. KV cache stores attention keys/values so prior tokens need not be recomputed, but grows with context, active sequences, layers, and model dimensions. Under memory pressure, concurrency can fall or requests can be rejected even when compute appears available. Continuous batching can improve accelerator utilization but may change tail latency; admission control and bounded queues prevent overload from becoming unbounded latency. Measure p50/p95/p99, queue depth, tokens per second, and completed-task cost under realistic context and concurrency distributions.
+
+Optimization changes trade-offs. Quantization lowers weight memory and can improve throughput, but quality and hardware-kernel support must be checked. Distillation trains a smaller model to approximate a larger model and needs task-specific evaluation. Speculative decoding can reduce generation latency when draft tokens are often accepted, with benefit depending on model and workload. Prefix caching reuses computation only for identical eligible prefixes; it does not make different contexts equivalent. Every optimization needs quality, isolation, and load tests on the target serving stack.
+
+Measure goodput as completed requests meeting the service deadline and quality threshold. Higher token throughput can coexist with lower goodput when batching increases queue delay. Size capacity against goodput under peak demand.
 
 ## Cost management
 
 Model serving can be expensive, especially for GPU-intensive workloads:
 
-- **Right-size instances** — do not run a GPU instance for a model that runs adequately on CPU
-- **Auto-scaling** — scale down during low-traffic periods, scale up during peaks
-- **Spot/preemptible instances** — for batch inference, use cheaper interruptible instances with retry logic
-- **Model optimization** — quantized and distilled models use fewer resources per request
-- **Request batching** — grouping multiple requests into a single forward pass amortizes fixed costs
+- **Right-size instances**. Do not run a GPU instance for a model that runs adequately on CPU
+- **Auto-scaling**. Scale down during low-traffic periods, scale up during peaks
+- **Spot/preemptible instances**. For batch inference, use cheaper interruptible instances with retry logic
+- **Model optimization**. Quantized and distilled models use fewer resources per request
+- **Request batching**. Grouping multiple requests into a single forward pass amortizes fixed costs
 
-Monitor cost per prediction as a key metric. As usage grows, cost optimization becomes as important as model accuracy.
+Cost should be measured per successfully completed task, not only per request: include failed calls, retries, retrieval/reranking, reserved idle capacity, storage, egress, and human handling. For hosted models, compare input/output token charges and provider limits; for self-hosting, include accelerator utilization, memory headroom, redundancy, and operations. Autoscaling must account for model load time and warm capacity, while scale-to-zero can create cold-start delay. Define a quality or latency floor below which cost reduction is not acceptable. A router, cache, or smaller model only saves money if the added component does not increase retries, review, or failure costs.

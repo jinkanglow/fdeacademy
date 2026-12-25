@@ -1,0 +1,46 @@
+---
+title: "LoRA 低秩更新的参数预算"
+description: "LoRA 冻结基础权重 W，学习低秩更新 B×A，常按秩相关因子缩放。"
+section: ai-roadmap
+order: 1104
+difficulty: advanced
+estimatedMinutes: 12
+related: [evaluation-security-and-adaptation, model-runtime-and-adaptation, roadmap-instruction-tuning, roadmap-quantized-low-rank-adaptation-qlora]
+status: reviewed
+---
+
+## 底层机制
+
+LoRA 冻结基础权重 W，学习低秩更新 B×A，常按秩相关因子缩放。m×n 矩阵秩 r 的更新参数为 r(m+n) 而非 mn。秩及目标层影响容量。
+
+## 客户场景中的判断与验证
+
+4096×4096、r=8 时适配参数 65536，全权重 16777216。节省可训练状态，并不消除基础权重或激活。评估秩、目标模块、基模兼容及旧任务。
+
+## 工程判断检查点
+
+权衡扫描：相同示例基模比较低秩与较高秩.测质量、适配器存储、推理兼容及通用能力保留，选最小有效配置。
+
+## 常见问题与进阶实例
+
+LoRA 冻结 W 加低秩更新常 ΔW=(α/r)BA。一因子随机 B 零令初更新零且梯度可流，依实现。秩实测。
+
+推理合并兼容基模可去额外乘，动态多适配或增开销隔离。同基模可多适配若支持，路由版本租户。QLoRA 训练冻结量化基模。
+
+100×100,r=4 为800可训比1万，不含其他。比秩目标层、基适配兼容质量，考虑合并量化影响。
+
+### 可复现实验与校验
+
+比较一矩阵可训练标量数，不含优化器激活。
+
+```python
+m, n, rank = 4096, 4096, 8
+full = m * n
+adapter = rank * (m + n)
+assert adapter == 65536
+assert full / adapter == 256
+```
+
+## 实例推演与验证
+
+- W2048×4096秩8低秩因子49152可训练值，相对全8388608约0.586%。冻结基础调因子尺度，对全基线测秩目标模块；激活内存仍在。

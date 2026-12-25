@@ -1,0 +1,34 @@
+---
+title: "RAG vs Fine-Tuning: What is the Difference?"
+description: "Retrieval supplies current evidence at inference time, whereas fine-tuning changes learned behavior."
+section: ai-roadmap
+order: 1102
+difficulty: advanced
+estimatedMinutes: 12
+related: [evaluation-security-and-adaptation, model-runtime-and-adaptation, roadmap-how-does-fine-tuning-work, roadmap-instruction-tuning]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Retrieval supplies current evidence at inference time, whereas fine-tuning changes learned behavior. Some systems need both. Diagnose whether failure is missing knowledge, stale source, format, capability or workflow rather than choosing a method by trend.
+
+## Customer decision and evidence
+
+A regulation changes weekly: versioned retrieval and citations support freshness. A model repeatedly misformats known facts: adapt behavior or constrain decoding. Evaluate same held-out questions, cost and source traceability.
+
+## Decision checkpoint
+
+Counterfactual — Provide verified current facts directly to the base model. If outcome succeeds prioritize evidence supply; if consistent behavior still fails, evaluate constraints or adaptation. Test updates and citation reliability.
+
+## Common questions and worked examples
+
+Fine-tuning doesn't guarantee no hallucinations. RAG costs data pipeline/index, retrieval and context tokens; tuning has data curation/training and deployment costs, so compare whole lifecycle. Document changes usually require index/update and cache invalidation without weight training.
+
+Fine-tuning needs representative instruction/behavior examples; RAG needs clean authorized source passages, not necessarily example labels but evaluation does. Clear prompts are good baseline, but if evidence missing retrieval may be immediate. Example weekly fees need versioned source; stable output style may benefit tuning.
+
+Use oracle evidence replay, compare prompted constrained and tuned candidate; choose measured failure mechanism and total cost.
+
+## Applied example verification
+
+- Evaluate policy questions with changing facts and stable response-format requirements. RAG retrieves versioned clauses; fine-tuning learns response habits and domain behavior. Test retrieval-only, tuned-only and combined on unseen policy updates, grounding and format accuracy; maintain evidence and model version independently.

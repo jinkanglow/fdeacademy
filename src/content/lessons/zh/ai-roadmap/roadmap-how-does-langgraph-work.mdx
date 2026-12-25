@@ -1,0 +1,32 @@
+---
+title: "LangGraph 的状态与检查点"
+description: "LangGraph 提供有状态图工作流抽象，包括节点、边及依配置而定的持久化能力。"
+section: ai-roadmap
+order: 705
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-execution-and-harness, fde-case-exercise, roadmap-how-does-langchain-work, roadmap-langchain-vs-langgraph-vs-langsmith]
+status: reviewed
+---
+
+## 底层机制
+
+LangGraph 提供有状态图工作流抽象，包括节点、边及依配置而定的持久化能力。状态合并与检查点语义决定并发及恢复。恢复检查点不会自动撤销外部影响。
+
+## 客户场景中的判断与验证
+
+工具提交支付后检查点写入失败，重启可能重放调用。使用稳定操作 ID 并查询权威事务状态。测试跨检查点恢复及并发分支合并。
+
+## 工程判断检查点
+
+检查点门槛：模拟副作用与持久检查点之间崩溃。图恢复须先核对权威状态再重放节点。测试并行分支冲突的合并行为。
+
+## 常见问题与进阶实例
+
+LangChain 组合调用集成，LangGraph 状态图编排，可联合。简单单调用问答不需图。节点通常变换显式共享状态，运行时按边调度而非随意相互调，预算终止内可环。
+
+持久检查点依配置支持中断恢复，外影响需幂等核对。图分类→检索→草拟→审批→执行，拒转终态修订；模拟执行后检查点前崩，仅一写。查实际版本合并中断语义。
+
+## 实例推演与验证
+
+- 建工单图含类型状态、分类、授权查询、草稿、审批终点。条件边处理不确定标签错误。按线程ID持久化，从检查点验证审批恢复，测并行归并及重复恢复；限改写循环。

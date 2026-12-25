@@ -1,0 +1,56 @@
+---
+title: "Agile delivery practices and Scrum"
+description: "Translate product intent into bounded iterations, usable increments and evidence-driven reviews."
+section: delivery
+order: 11
+difficulty: intermediate
+estimatedMinutes: 16
+related: [project-delivery, agile-flow-and-kanban, agile-engineering-quality]
+status: reviewed
+---
+
+## Charter and product backlog
+
+A charter provides a shared outcome, bounded authority, funding, success criteria, decision owner and working agreements. The backlog is an ordered and evolving representation of work. It includes user outcomes, experiments, defects, debt and enabling dependencies. A user story is a conversation starter with an acceptance test; a story format is optional.
+
+For a support assistant, the goal is reducing duplicate triage effort with acceptable routing accuracy. An item might deliver verified classification for three common categories. Acceptance includes labeled cases, ambiguity fallback and operational instrumentation. Split by usable workflow slice rather than frontend/backend layers. Prioritize expected value, risk retired, delay cost and dependencies; avoid precision theater in estimates.
+
+## A feedback cadence
+
+Scrum organizes a small cross-functional team around product accountability, a timeboxed sprint, planning, daily inspection, review and retrospective. Product backlog expresses product direction; sprint backlog expresses the team's selected work and plan; increment is usable work meeting the Definition of Done. The review is a collaborative adaptation of product direction. The retrospective improves the way the team works.
+
+Planning establishes a coherent sprint goal within capacity. Daily coordination focuses on progress toward that goal and obstacles. Refinement improves understanding and splits future work as needed. During a review show working capability, inspect outcome and revise the backlog. An unfinished item returns for reordering and does not count as a completed increment.
+
+## Forecasting and scope boundaries
+
+If the team completed 5, 7, 6 and 8 comparable items in recent iterations, 6–7 is a reasonable starting capacity hypothesis, with uncertainty. Account for holidays, new dependencies and changed item size. Story points represent team-relative estimation; comparison across teams is misleading. An estimate does not override an unresolved acceptance criterion.
+
+A sprint goal can stay stable while task details change as the team learns. A release may include multiple increments or happen during an iteration when operational constraints permit. Definition of Done covers shared quality thresholds; individual acceptance criteria cover specific expected behavior.
+
+## Worked scenario
+
+A two-week iteration aims to enable agents to find the current refund policy. Implement ingestion of one approved document set, retrieval with source IDs, UI and representative evaluation. At review the customer identifies a jurisdiction exception. Record the gap, restrict the unsupported route and prioritize the exception. At retrospective, identify why a geography constraint was missed and add a discovery prompt and fixture. Review the effect in the following iteration.
+
+## Judgment checkpoint
+
+If daily meetings become individual status reporting, there may be little coordination benefit. Try a shared work-item view focused on blocked work and goal risk. Preserve team inspection and track whether blockers are resolved sooner.
+
+## Diagnose delivery symptoms
+
+| Observed symptom | Investigate and intervene | Evidence of improvement |
+|---|---|---|
+| Team cannot explain its goal or boundary | Revisit charter, business outcome, authority and working agreements | Team and sponsor agree on a testable milestone |
+| Requirements or usability remain unclear | Observe users, map workflow, use executable examples and prototype risky interactions | Acceptance disputes and usability failures decline |
+| Estimates miss repeatedly | Split oversized items, run bounded discovery spikes, inspect dependency waits | Forecast error declines on comparable items |
+| Work starts without a clear plan | Make flow and ownership visible, refine near-term items together | Less blocked and abandoned work |
+| Completed work fails acceptance | Improve tests, shared completion conditions and integration checks | Lower escaped defects and repeat review |
+| Complexity and rework grow | Limit parallel starts, simplify design and refactor behind behavioral checks | Shorter change cycle and fewer regressions |
+| Retrospectives produce no change | Select one achievable improvement with owner and review date | Action completes and target metric improves |
+| Priority changes cause rush/wait cycles | Protect limited capacity, order by value and delay risk, escalate trade-offs | Lower item age and fewer expedites |
+| Functional teams finish separately | Integrate a cross-functional thin slice and expose interface dependencies | More usable increments and fewer integration surprises |
+
+A useful optional ordering heuristic is delay cost divided by estimated duration. If A loses 120 value units per week of delay and needs four weeks, its ratio is 30; B loses 80 and needs one week, ratio 80. Under the simplified assumptions, B first reduces total delay cost. Hard dependencies, safety and nonlinear costs can override the ratio. Use consistently defined units and document assumptions.
+
+## Source
+
+Project Management Institute and Agile Alliance, *Agile Practice Guide* (2017), Sections 5.1–5.3 and Annex A3.2.

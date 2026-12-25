@@ -1,0 +1,149 @@
+---
+title: "Capacity, load shedding and overload recovery"
+description: "Model queues and demand, protect critical work, and recover without cascading retries."
+section: delivery
+order: 58
+difficulty: advanced
+estimatedMinutes: 18
+related: [scalability-planning, systems-performance-engineering, sre-slo-engineering]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="cb-pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+  </defs>
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#080c12" opacity="0.4"/>
+    <path d="M-280,0 L0,-60 L280,0 L0,60 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,68 L0,60 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,68 L0,60 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
+  {/* PANEL HOUSING */}
+  <g transform="translate(360,210)">
+    <path d="M-220,-140 L0,-200 L220,-140 L220,120 L0,180 L-220,120 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M0,-200 L220,-140 L220,120 L0,180 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
+  {/* BREAKER 1: Critical (green, ON) */}
+  <g transform="translate(180,150)">
+    <rect x="-18" y="-40" width="36" height="70" rx="3" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
+    {/* Toggle switch (up = ON) */}
+    <rect x="-6" y="-30" width="12" height="24" rx="2" fill="#1e2430" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-5" y="-30" width="10" height="10" rx="2" fill="#4aff8b" opacity="0.9"/>
+    {/* ON label */}
+    <text x="0" y="-33" text-anchor="middle" font-family="monospace" font-size="4" fill="#4aff8b">ON</text>
+    {/* Load meter below toggle */}
+    <rect x="-10" y="0" width="20" height="12" rx="1" fill="#0d1117" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="9" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">42%</text>
+    {/* Label */}
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">CRITICAL</text>
+    {/* Wire terminals */}
+    <circle cx="-8" cy="-40" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="8" cy="-40" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+  </g>
+  {/* BREAKER 2: Standard (green, ON) */}
+  <g transform="translate(280,140)">
+    <rect x="-18" y="-40" width="36" height="70" rx="3" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
+    <rect x="-6" y="-30" width="12" height="24" rx="2" fill="#1e2430" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-5" y="-30" width="10" height="10" rx="2" fill="#4aff8b" opacity="0.8"/>
+    <text x="0" y="-33" text-anchor="middle" font-family="monospace" font-size="4" fill="#4aff8b">ON</text>
+    <rect x="-10" y="0" width="20" height="12" rx="1" fill="#0d1117" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="9" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">68%</text>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">STANDARD</text>
+    <circle cx="-8" cy="-40" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="8" cy="-40" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+  </g>
+  {/* BREAKER 3: Batch (yellow, warning) */}
+  <g transform="translate(380,130)">
+    <rect x="-18" y="-40" width="36" height="70" rx="3" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
+    <rect x="-6" y="-30" width="12" height="24" rx="2" fill="#1e2430" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-5" y="-30" width="10" height="10" rx="2" fill="#ffaa00" opacity="0.8"/>
+    <text x="0" y="-33" text-anchor="middle" font-family="monospace" font-size="4" fill="#ffaa00">ON</text>
+    <rect x="-10" y="0" width="20" height="12" rx="1" fill="#0d1117" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="9" text-anchor="middle" font-family="monospace" font-size="6" fill="#ffaa00">87%</text>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">BATCH</text>
+    <circle cx="-8" cy="-40" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="8" cy="-40" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+  </g>
+  {/* BREAKER 4: Background (red, TRIPPED) */}
+  <g transform="translate(480,140)">
+    <rect x="-18" y="-40" width="36" height="70" rx="3" fill="#3a2020" stroke="#5a2020" stroke-width="0.5"/>
+    <rect x="-6" y="-30" width="12" height="24" rx="2" fill="#1e2430" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Toggle DOWN = TRIPPED */}
+    <rect x="-5" y="-16" width="10" height="10" rx="2" fill="#ff4444" opacity="0.9"/>
+    <text x="0" y="-9" text-anchor="middle" font-family="monospace" font-size="4" fill="#ff4444">OFF</text>
+    <rect x="-10" y="0" width="20" height="12" rx="1" fill="#0d1117" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="9" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff4444">SHED</text>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff4444">BACKGND</text>
+    <circle cx="-8" cy="-40" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="8" cy="-40" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+  </g>
+  {/* MAIN DISCONNECT SWITCH (right) */}
+  <g transform="translate(580,160)">
+    <rect x="-22" y="-50" width="44" height="80" rx="4" fill="#2a3040" stroke="#ff4444" stroke-width="1" opacity="0.8"/>
+    <rect x="-14" y="-38" width="28" height="30" rx="3" fill="#1e2430" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Big toggle */}
+    <rect x="-10" y="-35" width="20" height="12" rx="3" fill="#ff4444" opacity="0.5"/>
+    <text x="0" y="-27" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff4444">MAIN</text>
+    <text x="0" y="10" text-anchor="middle" font-family="monospace" font-size="4" fill="#5a6b80">DISCONNECT</text>
+    {/* Caution stripes */}
+    <line x1="-20" y1="20" x2="20" y2="20" stroke="#ffaa00" stroke-width="2" stroke-dasharray="4,4"/>
+  </g>
+  {/* OVERLOAD ALARM (top) */}
+  <g transform="translate(360,55)">
+    <rect x="-40" y="-18" width="80" height="36" rx="4" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="-18" cy="0" r="8" fill="#ff4444" opacity="0.3"/>
+    <circle cx="0" cy="0" r="8" fill="#ffaa00" opacity="0.6"/>
+    <circle cx="18" cy="0" r="8" fill="#4aff8b" opacity="0.8"/>
+    <text x="0" y="28" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">OVERLOAD STATUS</text>
+  </g>
+  {/* FUSE HOLDERS (between breakers, bottom row) */}
+  <g transform="translate(230,250)">
+    <rect x="-8" y="-10" width="16" height="20" rx="2" fill="#354050" stroke="#4a5a6e" stroke-width="0.3"/>
+    <rect x="-4" y="-8" width="8" height="16" rx="4" fill="#c8a84a" opacity="0.6"/>
+  </g>
+  <g transform="translate(330,245)">
+    <rect x="-8" y="-10" width="16" height="20" rx="2" fill="#354050" stroke="#4a5a6e" stroke-width="0.3"/>
+    <rect x="-4" y="-8" width="8" height="16" rx="4" fill="#c8a84a" opacity="0.6"/>
+  </g>
+  <g transform="translate(430,250)">
+    <rect x="-8" y="-10" width="16" height="20" rx="2" fill="#354050" stroke="#4a5a6e" stroke-width="0.3"/>
+    <rect x="-4" y="-8" width="8" height="16" rx="4" fill="#ff4444" opacity="0.5"/>
+  </g>
+  {/* BUS BARS (horizontal wiring) */}
+  <line x1="130" y1="100" x2="610" y2="100" stroke="#c8a84a" stroke-width="1.5" opacity="0.3"/>
+  <line x1="130" y1="280" x2="610" y2="280" stroke="#c8a84a" stroke-width="1.5" opacity="0.3"/>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">CIRCUIT BREAKER PANEL</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Priority-based load shedding: critical stays on, background sheds first</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">4 breakers · 3 fuses · 1 main disconnect</text>
+</svg>
+<figcaption>Capacity management as a circuit breaker panel: each breaker protects a traffic class (critical, standard, batch, background). Load meters show utilization. When the background breaker trips (overload), it sheds non-essential work to preserve capacity for critical traffic. The main disconnect is the last resort.</figcaption>
+</figure>
+
+## Overload is a feedback problem
+
+As demand approaches service capacity, waiting grows and timeout probability rises. Clients retry, adding demand to the struggling server. Long queues waste work after caller deadlines. Protect service through admission control, bounded queues, deadline propagation, concurrency limits, priority-based load shedding and graceful degradation. A rejected request can preserve capacity for critical work.
+
+A load balancer distributes traffic but cannot create capacity. Use representative load tests with request cost, dependencies, cache state and failure conditions. Average CPU may hide saturated thread pools, memory, connection limits or hot partitions. Define a measured capacity envelope and reserve headroom.
+
+## Worked retry amplification
+
+Base arrival 800 requests/s and capacity 1000/s. If 25% time out and each retries once, total offered load approaches 1000/s if retries reach the same service. Another retry layer can exceed capacity. With limit of two total attempts, deadline propagation, jittered backoff and retry budget, reduce amplification. Retries must be safe for the operation; use idempotency for side effects, check unknown outcome and avoid retrying explicit overload signals immediately.
+
+For a steady service with 300 requests/s and mean time in system 0.2 seconds, Little's law implies about 60 concurrent requests. At 2 seconds latency, concurrency is about 600 if throughput remains stable. This can exhaust memory and pooled resources. Set admission limits from tested capacity rather than allowing unlimited queue growth.
+
+## Recovery
+
+When overload occurs, reduce incoming work or expensive optional work first, stop retry storms, isolate affected partitions, restore healthy capacity and gradually reopen traffic. Autoscaling may lag or amplify downstream demand; verify bottleneck is scalable. Use hysteresis to avoid oscillation. If cache is cold after restart, warm or ramp traffic to avoid re-overload.
+
+## Judgment checkpoint
+
+A model gateway is saturated by long prompts. Offer bounded context, queue deadline, smaller approved model for eligible tasks, priority for critical workflows and explicit overload response. Compare successful task throughput, latency distribution, quality and cost; do not optimize raw request count while harming important users.
+
+## Source
+
+Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne (eds.), *The Site Reliability Workbook*, O’Reilly Media, 2018, Chapters 11 and 17.

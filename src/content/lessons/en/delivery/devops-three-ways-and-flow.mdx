@@ -1,0 +1,705 @@
+---
+title: "DevOps foundations: flow, feedback and learning"
+description: "Understand the three mutually reinforcing mechanisms and diagnose delivery performance from end to end."
+section: delivery
+order: 34
+difficulty: intermediate
+estimatedMinutes: 18
+related: [agile-flow-and-kanban, continuous-optimization, project-delivery]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="tw-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2a3040"/><stop offset="50%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="tw-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="310" ry="25" fill="#080c12" opacity="0.4"/>
+    <path d="M-290,0 L0,-60 L290,0 L0,60 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-290,0 L-290,8 L0,68 L0,60 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M290,0 L290,8 L0,68 L0,60 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <circle cx="-250" cy="-8" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="250" cy="-8" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+  </g>
+  {/* CONVEYOR 1: FLOW (top, left-to-right) */}
+  <g transform="translate(100,120)">
+    {/* Frame rails */}
+    <rect x="0" y="0" width="520" height="8" rx="2" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="0" y="40" width="520" height="8" rx="2" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Belt surface */}
+    <rect x="10" y="10" width="500" height="28" rx="1" fill="url(#tw-belt)" stroke="#1e2430" stroke-width="0.3"/>
+    {/* Belt segments */}
+    <line x1="60" y1="10" x2="60" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <line x1="120" y1="10" x2="120" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <line x1="180" y1="10" x2="180" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <line x1="240" y1="10" x2="240" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <line x1="300" y1="10" x2="300" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <line x1="360" y1="10" x2="360" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <line x1="420" y1="10" x2="420" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Rollers */}
+    <ellipse cx="10" cy="24" rx="6" ry="14" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    <ellipse cx="510" cy="24" rx="6" ry="14" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Items on belt (moving right) */}
+    <rect x="80" y="2" width="20" height="10" rx="2" fill="#4a9eff" opacity="0.8"/>
+    <rect x="200" y="2" width="20" height="10" rx="2" fill="#4a9eff" opacity="0.6"/>
+    <rect x="340" y="2" width="20" height="10" rx="2" fill="#4a9eff" opacity="0.9"/>
+    <rect x="460" y="2" width="20" height="10" rx="2" fill="#4aff8b" opacity="0.8"/>
+    {/* Arrow */}
+    <polygon points="530,24 540,18 540,30" fill="#4a9eff" opacity="0.6"/>
+    {/* Label */}
+    <text x="-10" y="28" text-anchor="end" font-family="monospace" font-size="9" fill="#4a9eff" font-weight="bold">1st WAY</text>
+    <text x="260" y="62" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">FLOW → small verified changes toward users</text>
+  </g>
+  {/* CONVEYOR 2: FEEDBACK (middle, right-to-left) */}
+  <g transform="translate(100,220)">
+    <rect x="0" y="0" width="520" height="8" rx="2" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="0" y="40" width="520" height="8" rx="2" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="10" y="10" width="500" height="28" rx="1" fill="url(#tw-belt)" stroke="#1e2430" stroke-width="0.3"/>
+    <line x1="60" y1="10" x2="60" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <line x1="120" y1="10" x2="120" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <line x1="180" y1="10" x2="180" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <line x1="240" y1="10" x2="240" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <line x1="300" y1="10" x2="300" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <line x1="360" y1="10" x2="360" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <line x1="420" y1="10" x2="420" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <ellipse cx="10" cy="24" rx="6" ry="14" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    <ellipse cx="510" cy="24" rx="6" ry="14" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Items on belt (moving LEFT — feedback) */}
+    <rect x="420" y="2" width="18" height="10" rx="2" fill="#ff6b4a" opacity="0.7"/>
+    <rect x="280" y="2" width="18" height="10" rx="2" fill="#ff6b4a" opacity="0.6"/>
+    <rect x="140" y="2" width="18" height="10" rx="2" fill="#ffaa00" opacity="0.7"/>
+    {/* Arrow pointing left */}
+    <polygon points="-10,24 0,18 0,30" fill="#ff6b4a" opacity="0.6"/>
+    <text x="-10" y="28" text-anchor="end" font-family="monospace" font-size="9" fill="#ff6b4a" font-weight="bold">2nd WAY</text>
+    <text x="260" y="62" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">FEEDBACK ← evidence about failures and outcomes</text>
+  </g>
+  {/* CONVEYOR 3: LEARNING (bottom, loop) */}
+  <g transform="translate(100,320)">
+    <rect x="0" y="0" width="520" height="8" rx="2" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="0" y="40" width="520" height="8" rx="2" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="10" y="10" width="500" height="28" rx="1" fill="url(#tw-belt)" stroke="#1e2430" stroke-width="0.3"/>
+    <line x1="60" y1="10" x2="60" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <line x1="180" y1="10" x2="180" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <line x1="300" y1="10" x2="300" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <line x1="420" y1="10" x2="420" y2="38" stroke="#1e2430" stroke-width="0.5"/>
+    <ellipse cx="10" cy="24" rx="6" ry="14" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    <ellipse cx="510" cy="24" rx="6" ry="14" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Items (learning cycles) */}
+    <rect x="100" y="2" width="18" height="10" rx="2" fill="#c8a84a" opacity="0.7"/>
+    <rect x="300" y="2" width="18" height="10" rx="2" fill="#c8a84a" opacity="0.8"/>
+    {/* Loop arrow at the right end */}
+    <path d="M530,24 C545,10 545,38 530,24" fill="none" stroke="#c8a84a" stroke-width="1.5"/>
+    <path d="M530,10 C560,-5 560,53 530,38" fill="none" stroke="#c8a84a" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="-10" y="28" text-anchor="end" font-family="monospace" font-size="9" fill="#c8a84a" font-weight="bold">3rd WAY</text>
+    <text x="260" y="62" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">LEARNING ↻ turn evidence into system improvements</text>
+  </g>
+  {/* Vertical connectors between belts */}
+  <line x1="600" y1="148" x2="600" y2="220" stroke="#4a5a6e" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="120" y1="248" x2="120" y2="320" stroke="#4a5a6e" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="600" y1="248" x2="600" y2="320" stroke="#4a5a6e" stroke-width="1" stroke-dasharray="4,3"/>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THREE CONVEYOR BELT SYSTEM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Three mutually reinforcing mechanisms of DevOps</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">flow · feedback · learning</text>
+</svg>
+<figcaption>The Three Ways of DevOps as a triple conveyor system: the top belt moves changes toward users (flow), the middle belt carries evidence back (feedback), and the bottom belt loops improvements through the system (learning). Each belt's output feeds the next.</figcaption>
+</figure>
+
+## DevOps is a production system for change
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="d3w-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a8a9a"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="d3w-rope" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  {/* CEILING BEAM */}
+  <path d="M60,60 L360,30 L660,60 L660,75 L360,45 L60,75 Z" fill="#2a2018" stroke="#1a1008" stroke-width="0.5"/>
+  {/* PULLEY 1 — FLOW */}
+  <g transform="translate(200,95)">
+    <rect x="-4" y="-35" width="8" height="30" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="0" cy="0" r="22" fill="url(#d3w-iron)" stroke="#2a3040" stroke-width="1"/>
+    <circle cx="0" cy="0" r="14" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="4" fill="#5a6b80"/>
+    <text x="0" y="38" text-anchor="middle" font-family="monospace" font-size="9" fill="#4a9eff" font-weight="bold">FLOW</text>
+  </g>
+  {/* PULLEY 2 — FEEDBACK */}
+  <g transform="translate(360,80)">
+    <rect x="-4" y="-35" width="8" height="30" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="0" cy="0" r="22" fill="url(#d3w-iron)" stroke="#2a3040" stroke-width="1"/>
+    <circle cx="0" cy="0" r="14" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="4" fill="#5a6b80"/>
+    <text x="0" y="38" text-anchor="middle" font-family="monospace" font-size="9" fill="#4aff8b" font-weight="bold">FEEDBACK</text>
+  </g>
+  {/* PULLEY 3 — LEARNING */}
+  <g transform="translate(520,95)">
+    <rect x="-4" y="-35" width="8" height="30" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="0" cy="0" r="22" fill="url(#d3w-iron)" stroke="#2a3040" stroke-width="1"/>
+    <circle cx="0" cy="0" r="14" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="4" fill="#5a6b80"/>
+    <text x="0" y="38" text-anchor="middle" font-family="monospace" font-size="9" fill="#ffe87a" font-weight="bold">LEARNING</text>
+  </g>
+  {/* ROPE threading through pulleys */}
+  <path d="M120,400 L200,117 Q200,73 222,95 L338,80 Q360,58 382,80 L498,95 Q520,73 542,95 L620,250" fill="none" stroke="#c8a84a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120,400 L200,117" fill="none" stroke="#a08030" stroke-width="2" stroke-dasharray="6,4" opacity="0.4"/>
+  {/* CRATE — CHANGE */}
+  <g transform="translate(120,400)">
+    <path d="M-35,-15 L0,-30 L35,-15 L0,0 Z" fill="#6a5040" stroke="#4a3028" stroke-width="0.5"/>
+    <path d="M-35,-15 L-35,20 L0,35 L0,0 Z" fill="#5a4030" stroke="#4a3028" stroke-width="0.5"/>
+    <path d="M35,-15 L35,20 L0,35 L0,0 Z" fill="#4a3028" stroke="#3a2018" stroke-width="0.5"/>
+    <line x1="-17" y1="-7" x2="-17" y2="28" stroke="#3a2018" stroke-width="0.4"/>
+    <line x1="17" y1="-7" x2="17" y2="28" stroke="#3a2018" stroke-width="0.4"/>
+    <text x="0" y="12" text-anchor="middle" font-family="monospace" font-size="8" fill="#ffe87a" font-weight="bold">CHANGE</text>
+  </g>
+  {/* DOCK — bottom platform */}
+  <g transform="translate(360,440)">
+    <path d="M-300,0 L0,-30 L300,0 L0,30 Z" fill="#1e2430" stroke="#0d1117" stroke-width="0.5"/>
+    <path d="M-300,0 L-300,8 L0,38 L0,30 Z" fill="#161c26" stroke="#0d1117" stroke-width="0.5"/>
+    <path d="M300,0 L300,8 L0,38 L0,30 Z" fill="#0d1117" stroke="#0d1117" stroke-width="0.5"/>
+  </g>
+  {/* Arrow showing lift direction */}
+  <g transform="translate(85,340)">
+    <line x1="0" y1="0" x2="0" y2="-60" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+    <polygon points="0,-65 -5,-55 5,-55" fill="#4a9eff" opacity="0.6"/>
+    <text x="12" y="-30" font-family="monospace" font-size="7" fill="#4a9eff" opacity="0.7">LIFT</text>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THE THREE WAYS — BLOCK AND TACKLE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Three pulleys multiply force — each way reinforces the others</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">flow · feedback · learning</text>
+</svg>
+<figcaption>The Three Ways as a block-and-tackle: three pulleys — Flow, Feedback, and Learning — work together to lift the crate of Change. Each pulley multiplies force; removing one makes the load impossible to move alone.</figcaption>
+</figure>
+
+A customer-facing service converts a request into verified, running capability through discovery, design, implementation, validation, release and operation. Technology work is often invisible: requests wait in queues, work moves across teams and defects return upstream. Local utilization can rise while customer lead time worsens. The unit of analysis is the entire value stream, including operating outcomes.
+
+The Three Ways are mutually reinforcing. Flow moves small, verified changes toward users. Feedback brings evidence about failures and outcomes back to the people who can act. Continual learning turns that evidence into improvements in the system of work. Flow without feedback can accelerate failures; feedback without authority produces alarms with no response; learning without reserved capacity remains aspirational.
+
+## Quantify waiting and rework
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="d3f-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="d3f-bin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a3030"/><stop offset="100%" stop-color="#3a1818"/></linearGradient>
+  </defs>
+  {/* FACTORY FLOOR */}
+  <g transform="translate(360,420)">
+    <path d="M-320,0 L0,-40 L320,0 L0,40 Z" fill="#1e2430" stroke="#0d1117" stroke-width="0.5"/>
+    <path d="M-320,0 L-320,10 L0,50 L0,40 Z" fill="#161c26" stroke="#0d1117" stroke-width="0.5"/>
+  </g>
+  {/* MAIN CONVEYOR BELT */}
+  <g transform="translate(360,310)">
+    {/* Belt surface */}
+    <path d="M-300,0 L-280,-15 L280,-15 L300,0 L280,15 L-280,15 Z" fill="url(#d3f-belt)" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Rollers */}
+    {[-260,-200,-140,-80,-20,40,100,160,220].map((x, i) => (
+      <ellipse key={`rl${i}`} cx={x} cy="0" rx="4" ry="12" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    ))}
+    {/* Belt direction arrow */}
+    <line x1="-240" y1="0" x2="240" y2="0" stroke="#4a9eff" stroke-width="1" stroke-dasharray="6,4" opacity="0.4"/>
+    <polygon points="245,0 235,-4 235,4" fill="#4a9eff" opacity="0.5"/>
+  </g>
+  {/* PARTS ON BELT — before bottleneck */}
+  {[-220,-180,-140].map((x, i) => (
+    <g key={`p${i}`} transform={`translate(${360 + x},290)`}>
+      <path d="M-8,-6 L0,-10 L8,-6 L0,-2 Z" fill="#4a9eff" stroke="#2a5a9e" stroke-width="0.3"/>
+      <path d="M-8,-6 L-8,0 L0,4 L0,-2 Z" fill="#3a6a9e" stroke="#2a5a9e" stroke-width="0.3"/>
+      <path d="M8,-6 L8,0 L0,4 L0,-2 Z" fill="#2a5a9e" stroke="#1a4a7e" stroke-width="0.3"/>
+    </g>
+  ))}
+  {/* BOTTLENECK STATION — narrow passage */}
+  <g transform="translate(360,270)">
+    {/* Station walls */}
+    <path d="M-20,-50 L-10,-55 L-10,10 L-20,15 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M20,-50 L10,-55 L10,10 L20,15 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Narrow gap */}
+    <rect x="-6" y="-20" width="12" height="40" fill="#1e2430" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Warning light */}
+    <circle cx="0" cy="-60" r="5" fill="#ff4444" opacity="0.7"/>
+    <circle cx="0" cy="-60" r="8" fill="#ff4444" opacity="0.15"/>
+    <text x="0" y="-72" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b6b">BOTTLENECK</text>
+  </g>
+  {/* PILE-UP — parts stacking before bottleneck */}
+  {[-100,-85,-70,-60,-90,-75].map((x, i) => (
+    <g key={`q${i}`} transform={`translate(${360 + x},${285 - (i > 2 ? 15 : 0)})`}>
+      <path d="M-6,-5 L0,-8 L6,-5 L0,-2 Z" fill="#ffe87a" stroke="#c8a84a" stroke-width="0.3"/>
+      <path d="M-6,-5 L-6,0 L0,3 L0,-2 Z" fill="#c8a84a" stroke="#a08030" stroke-width="0.3"/>
+      <path d="M6,-5 L6,0 L0,3 L0,-2 Z" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    </g>
+  ))}
+  <text x="260" y="260" font-family="monospace" font-size="7" fill="#ffe87a" opacity="0.7">WAITING</text>
+  {/* REWORK BIN — below belt, right side */}
+  <g transform="translate(480,370)">
+    <path d="M-30,-10 L0,-22 L30,-10 L0,2 Z" fill="url(#d3f-bin)" stroke="#2a1010" stroke-width="0.5"/>
+    <path d="M-30,-10 L-30,15 L0,27 L0,2 Z" fill="#4a2020" stroke="#2a1010" stroke-width="0.5"/>
+    <path d="M30,-10 L30,15 L0,27 L0,2 Z" fill="#3a1818" stroke="#2a1010" stroke-width="0.5"/>
+    {/* Fallen parts in bin */}
+    <circle cx="-8" cy="-4" r="3" fill="#ff6b6b" opacity="0.5"/>
+    <circle cx="6" cy="-2" r="3" fill="#ff6b6b" opacity="0.4"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b6b">REWORK</text>
+  </g>
+  {/* RETURN BELT — dashed line from rework back */}
+  <path d="M480,380 Q480,410 400,410 Q200,410 160,370 Q140,340 140,310" fill="none" stroke="#ff6b6b" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.5"/>
+  <polygon points="140,305 136,315 144,315" fill="#ff6b6b" opacity="0.5"/>
+  <text x="300" y="405" font-family="monospace" font-size="6" fill="#ff6b6b" opacity="0.6">RETURN TO UPSTREAM</text>
+  {/* COMPLETED PARTS — after bottleneck */}
+  {[80,120].map((x, i) => (
+    <g key={`c${i}`} transform={`translate(${360 + x},295)`}>
+      <path d="M-8,-6 L0,-10 L8,-6 L0,-2 Z" fill="#4aff8b" stroke="#2a9e5a" stroke-width="0.3"/>
+      <path d="M-8,-6 L-8,0 L0,4 L0,-2 Z" fill="#3a8a4a" stroke="#2a7a3a" stroke-width="0.3"/>
+      <path d="M8,-6 L8,0 L0,4 L0,-2 Z" fill="#2a7a3a" stroke="#1a6a2a" stroke-width="0.3"/>
+    </g>
+  ))}
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">ASSEMBLY LINE — WAITING AND REWORK</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Parts pile up at the bottleneck; defects return upstream on the rework belt</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">queue time · %C/A · flow efficiency</text>
+</svg>
+<figcaption>A factory assembly line with a bottleneck: parts (blue) flow along the conveyor but pile up (amber) at the narrow station. Defective parts fall into a rework bin (red) and return upstream via a feedback belt, reducing flow efficiency.</figcaption>
+</figure>
+
+A change spends 2 hours implementing, 1 hour in automated validation and 1 hour deploying, but waits 16 hours for review and 28 hours for a shared environment. Lead time is 48 hours; processing time is 4 hours, giving 8.3% flow efficiency under these measurement boundaries. Halving implementation saves one hour; reducing the environment queue by 20 hours has much higher leverage.
+
+Percentage complete and accurate (%C/A) measures how often a downstream work center can accept incoming work without correcting it. If three successive stages have conditional first-pass acceptance rates 90%, 80% and 95%, the simple product is 68.4% first-pass completion across the path. Track defect reasons and actual repeat work instead of using an aggregate score to blame individuals.
+
+## Judgment
+
+Make invisible planned and unplanned work visible, limit WIP, reduce batch sizes, minimize avoidable handoffs and identify the current constraint. Protect enough capacity to respond to unexpected work. Small changes reduce the number of hypotheses to investigate after a failure and shorten recovery if they are independently deployable. If architecture requires coordinated releases, fix the dependency rather than forcing arbitrary smaller commits to claim a process improvement.
+
+A service team should monitor change lead time, deployment frequency, change failures and restoration/recovery evidence along with customer outcomes. Define measurement boundaries and report distributions; deployment counts alone can be gamed. A low-risk frequent release is valuable only when the service delivers the intended business outcome.
+
+## Exercise
+
+A pipeline takes twenty minutes, but changes wait seven days for approval and test data. Map the work and choose the first intervention. Specify a measurable hypothesis, guardrail and review date. Compare end-to-end lead time, failure rate and actual delivered value after the intervention.
+
+## Case analysis and visual interpretation
+
+- **Chapter 1 · 01** — Measure one change from commit-ready to production and one customer request from demand to outcome. A deployment waits 42 hours and executes 18 minutes; automating execution to 9 minutes saves only 9 minutes. Map waiting separately from touch time, examine resource queues and acceptance criteria, then target the dominant delay. The three lead-time figures are conceptual contrasts, not universal benchmarks.
+
+- **Chapter 1 · 02** — At three handoffs with conditional first-pass acceptance .95,.90,.80, end-to-end first-pass rate is .684. Count rejected work and correction effort using stable boundaries. Improve upstream quality rather than hiding returns or maximizing local throughput.
+
+- **Chapter 1 · 03** — Treat flow, feedback and learning as coupled loops: a small release supplies immediate telemetry, a failure triggers containment and follow-up, a verified fix becomes a reusable check. Measure change lead time, failure severity, time to recovery and learning adoption together; a high release count without feedback can amplify harm.
+
+- **Chapter 1 · 04** — American Airlines' multi-year transformation illustrates discovering the scope of change through experience. For a travel-service platform, start with one workflow, establish a hypothesis and measure lead time and user success; revise operating model when dependencies span departments. Avoid interpreting a transformation chronology as a mandatory sequence or claiming its results transfer automatically.
+
+- **Figure 1.1** — Compute elapsed time from ticket creation to completion; subtract active touch time to isolate waiting. Check whether queue time moves across stages.
+
+- **Figure 1.2** — Draw every human handoff, approval and rework loop in a familiar deployment. Measure their real dwell times before redesigning tools.
+
+- **Figure 1.3** — A 10-minute test, 10-minute exploration and 5-minute deployment sum to 25 minutes only if serial and no queue exists. Preserve explicit approval boundaries.
+
+- **Figure 1.4** — Draw left-to-right delivery, right-to-left feedback and local iterative learning; specify concrete signals and action owners for each arrow.
+
+- **Figure 1.5** — Separate transformation inputs, delivery outputs and business outcomes. Better speed metrics justify further investigation, not automatic revenue attribution.
+
+- **Chapter 2 · 01** — Use a visible board that includes validation, waiting and unplanned work. If arrival is eight per week and completion six, queue grows two per week. Limit WIP and add explicit blocked status; help finish rather than start more. Check queue age and incoming demand rather than interpreting full lanes as productivity.
+
+- **Chapter 2 · 02** — Model three sequential stages processing four items at one minute each. Batch-of-four first completion at minute 9, all at 12; single-piece flow first completion at 3, last at 6 assuming independent workers and no transfer overhead. Handoffs still impose coordination and defects; measure actual constraints and first usable output.
+
+- **Chapter 2 · 03** — Find current constraint from queue age, saturation, blocked work and throughput. Exploit capacity, subordinate upstream arrivals, elevate only after diagnosis, repeat when bottleneck moves. Remove waiting, rework, excess features, context switching and inefficient motion while preserving necessary safeguards.
+
+- **Chapter 2 · 04** — Healthcare flow illustrates that local optimization can harm patient throughput. In a service desk, maximizing intake can overload scarce adjudication capacity; coordinate admission/triage with downstream capacity, preserve urgent-case precedence and measure total waiting and outcome. Human safety and prioritization cannot be flattened into a throughput target.
+
+- **Figure 2.1** — Use a board with explicit ready, doing, done and delivery boundaries; blocked items remain visible and expedite WIP needs a limit.
+
+- **Figure 2.2** — For four-stage work, complete first item before processing entire batch when dependencies allow; compare first-item and total completion under stated worker assumptions.
+
+## Paragraph-level engineering judgments
+
+
+### Chapter 1
+
+**Section 1**
+
+- 01. Derive delivery practices from operational mechanisms, selecting by the actual constraint and evidence rather than adopting a branded process.
+
+- 02. Manufacturing and high-reliability lessons transfer only when the analogous queue, failure and human decision structures exist in software.
+
+**Section 2**
+
+- 01. Use a value-stream boundary that includes customer demand and verified fulfillment; local team boundaries obscure cross-team waits.
+
+- 02. Map both work artifacts and decision information, since missing approvals or requirements can starve an otherwise capable production stage.
+
+- 03. Reduce batch size, unfinished inventory and passed-on defects; evaluate stable end-to-end completion and quality, not utilization of every station.
+
+**Section 3**
+
+- 01. Treat the software request as a hypothesis that must survive actual use; distinguish implementation completion from validated customer effect.
+
+- 02. Set a precise commitment boundary when work enters the accepted backlog, keeping uncommitted demand separately visible to avoid misleading flow measurements.
+
+- 03. Link requirements to change revision and integration tests; verify combined behavior with other changes rather than passing isolated developer checks.
+
+- 04. Production is where operational and adoption evidence emerges; require safe release, security and compliance acceptance alongside functional quality.
+
+**Section 4**
+
+- 01. Measure change lead time from recorded revision to verified running version; capture deployment timestamp, status and artifact identity, separate feature exposure if delayed.
+
+- 02. Exploratory design has irreducible variability; standardize repeatable validation and deployment while preserving learning capacity for uncertain requirements.
+
+- 03. Integrate testing and operational feedback throughout implementation, using small compatible slices; parallel work lacking stable interfaces creates rework.
+
+**Section 5**
+
+- 01. Record active effort and end-to-end elapsed time separately with consistent business boundaries; effort can exceed elapsed time when people work concurrently.
+
+- 02. Queue duration is the interval work is eligible but unprocessed; define treatment of blocked, paused and off-hours cases before comparing trajectories.
+
+- 04. If elapsed 20 hours and active work 2, flow efficiency is 10%; improving an 18-hour wait may matter more than optimizing a two-hour task.
+
+**Section 6**
+
+- 01. Long release times may arise from coupled architecture, scarce environments and repeated approvals; measure queue origin and integration dependency rather than blaming coding speed.
+
+- 03. Late merging increases conflicting assumptions and diagnostic search space; test representative small integrated changes and track escaped defects and time to repair.
+
+**Section 7**
+
+- 01. Give teams rapid reliable evidence and clear deployment authority; independently deployable changes still need required organizational controls.
+
+- 02. Integrate small coherent revisions and combine automated checks with exploratory validation; use telemetry to detect errors tests did not cover.
+
+- 03. Modular boundaries enable smaller failure domains only when dependencies and data contracts permit independent rollout; test that property explicitly.
+
+- 04. A minutes-scale lead time is conditional on architecture, test and approvals; derive a feasible target from observed stages instead of importing a universal benchmark.
+
+**Section 8**
+
+- 01. First-pass acceptance measures downstream readiness, not defect count alone; record stage and reason for each return.
+
+- 02. Ask downstream owner whether a work item needed correction or clarification, then standardize high-frequency missing information and retest.
+
+- 03. The metric taxonomy is a measurement vocabulary; assign each metric a decision and owner before adding it to a dashboard.
+
+- 04. Lines of code and deploy count can change without user benefit; pair activity measures with adoption, quality and actual outcomes.
+
+- 05. Use flow metrics consistently at product boundary to reveal demand, completion and delay; compare like work types and horizons.
+
+- 06. Count completed comparable work per period as throughput; a larger count from splitting tickets alone does not prove greater capacity.
+
+- 07. Compute active duration divided by elapsed duration using consistent elapsed-time units; overlapping labor effort requires a separate measure.
+
+- 08. Flow time is elapsed time for an individual flow item from the defined entry to completion, not the item itself; record percentiles by work type.
+
+- 09. Measure active plus waiting items within the chosen WIP boundary; rising load without throughput growth predicts longer elapsed times under stable conditions.
+
+- 10. Track mix of features, defects, risk and debt; allocate capacity according to observed outcomes and exposure rather than optimizing feature count.
+
+**Section 9**
+
+- 01. Treat the three principles as an explanatory framework; assess practices against actual flow, feedback and learning outcomes.
+
+- 03. Improve forward flow through visible work, small batches and source quality; check system-wide throughput and customer outcomes.
+
+- 04. Faster safe completion enables more experiments per horizon; confirm quality and successful outcomes, since speed alone can amplify failure.
+
+- 05. Select CI, on-demand environments or WIP limits based on the measured bottleneck and preserve assurance gates.
+
+- 06. Make operational signals actionable at the source of the defect; distinguish detection, mitigation and durable prevention.
+
+- 07. A cross-functional swarm should have clear issue owner, timebox and verified countermeasure; repeated swarming without fixing cause consumes capacity.
+
+- 08. Run disciplined experiments with explicit hypothesis, risk bound and stop conditions; trust enables candid reporting, not uncontrolled experimentation.
+
+- 09. Transfer a local improvement as tested reusable capability with owner and applicability conditions; measure whether another team benefits.
+
+- 10. Evaluate research on combined capabilities using study design, sample and measure definitions; avoid treating a section heading as quantitative evidence.
+
+- 11. Historical empirical associations support hypotheses about practice bundles; validate mechanisms and transfer to the actual service context.
+
+- 12. Combination of automated delivery, feedback and culture can support performance, but observational surveys cannot isolate every causal effect; test changes locally.
+
+- 13. Measure employee toil and burnout-related operational load alongside business and delivery outcomes; historic group differences do not predict guaranteed local benefit.
+
+**Section 10**
+
+- 01. Start transformation by defining the problem and expected outcome in the organization’s language rather than assuming a shared DevOps definition.
+
+- 02. Baseline maturity and constraints honestly before copying practices from advanced teams; identify incremental capability investment.
+
+- 03. Compare organizations by relevant legacy constraints and demand rather than industry labels; external successes are hypotheses for bounded local trials.
+
+- 04. Treat the sequence of initial actions as a portfolio of experiments; assign each a clear problem, owner and expected evidence.
+
+- 05. A concrete goal specifies target metric, baseline, timeframe and guardrail; example reduce verified release wait without higher critical defects.
+
+- 06. Standardize tool contracts only where they reduce setup or coordination friction; preserve migration compatibility and validate adoption.
+
+- 07. External coaches should transfer skills through real work and internal ownership; measure independent capability after coaching ends.
+
+- 08. Automate a stable, repeatable path after testing inputs, authorization and errors; measure net time saved, maintenance and risk.
+
+- 09. Immersive training should use representative tasks and coach feedback; verify independent execution rather than attendance.
+
+- 10. Define faster value as shorter time to verified customer outcome, with service-quality constraints and actual adoption.
+
+- 11. Leadership testimony identifies a hypothesis or perceived constraint; seek operational data before quantifying impact.
+
+- 12. If sponsors expect technology to be slow, map request-to-delivery stages and quantify actual queue/dependency delay; prioritize dominant constraint.
+
+- 13. Design an aligned metric portfolio with explicit denominators, source, cadence and abuse-resistant interpretation.
+
+- 14. Deployment frequency counts successful production deployments per time interval, using consistent service unit and definition.
+
+- 15. Deployment cycle time requires explicit start/end markers; compare distribution and remove queue before optimizing execution.
+
+- 16. Change failure rate is qualifying failed changes divided by eligible deployed changes; define remediation criterion and exposure window.
+
+- 17. Development cycle time should distinguish committed work, coding, review and integration wait; use consistent boundary and comparable items.
+
+- 18. Incident count depends on severity thresholds and reporting culture; segment by impact and exposure rather than rewarding underreporting.
+
+- 19. Define recovery duration from declared user impact/detection to verified restoration; report distribution and distinguish mitigation from root repair.
+
+- 20. Use value-stream workshops to create shared evidence and identify a pilot; validate subsequent improvement rather than relying on participant enthusiasm.
+
+- 21. Funding processes can become the next bottleneck after engineering improvements; include finance decisions in the value stream.
+
+- 22. Measure financial approval wait, effort and rework by request risk; compare with actual resulting investment protection.
+
+- 23. Process narratives should be converted into observable decision steps and capacity constraints before redesign.
+
+- 24. Clarify which financial decisions need independent authorization and which fit already authorized budgets; verify actual authority.
+
+- 25. Adding approved work without capacity or stopping other work increases WIP; show trade-offs and current commitment to decision owner.
+
+- 26. Risk-tiered authorization should require evidence proportional to financial exposure and reversibility, within agreed policy.
+
+- 27. A strategic priority still needs budget and ownership; reduce redundant steps through explicit preauthorization instead of silently bypassing safeguards.
+
+- 28. Work performed before authorization creates accountability and spend risk; make decision latency visible and define bounded discovery authorization.
+
+- 29. Map actual lifecycle cost to products, including shared resource allocation and run cost; document assumptions and avoid double counting.
+
+- 30. Cost transparency can support trust and prioritization only when allocation is credible and matched to outcome measures.
+
+- 31. Pilot product-level capped funding with OKRs, delegated decisions and periodic evidence review; assess budget adherence and outcome before scaling.
+
+- 33. Scale funding model after validating pilot conditions in other products; retain distinct constraints for high-risk work and common services.
+
+- 34. As pilot gains appear, establish a scorecard connecting mechanisms to actual outcomes and identify unresolved trade-offs.
+
+- 35. Inputs are investments, outputs are operational performance, outcomes are business effects; define causal assumptions linking them.
+
+- 36. Measure financial value, operating quality, recommendation/experience and cost with explicit definitions; inspect trade-offs and attribution.
+
+- 37. Training participation and maturity ratings are intermediate evidence; inspect real behavior and business results before declaring success.
+
+- 38. Product taxonomy should clarify durable customer outcome, ownership, boundaries and cost; pilot and revise when interfaces or responsibilities clash.
+
+- 39. Combine mapping, observable outcomes and immersive practice as a testable intervention bundle; measure each link and relevant alternative explanation.
+
+**Section 11**
+
+- 01. A value-stream baseline plus flow, feedback and learning mechanisms supplies the framework for more specific delivery choices.
+
+- 02. Translate principles into technical controls and experiments incrementally, checking their influence on the real bottleneck.
+
+### Chapter 2
+
+**Section 1**
+
+- 01. Define success at customer outcome boundary; balance quality and reliability against local completion metrics.
+
+- 02. Reduce waiting and downstream rework with small batches; test actual improvement in verified throughput and customer lead time.
+
+- 03. Translate manufacturing principles into software experiments with separate deployment and failure measurements.
+
+**Section 2**
+
+- 01. Track digital work states and queue age, since unfinished digital artifacts do not occupy visible physical inventory.
+
+- 02. Record reassignment count and reason; frequent bounces indicate missing context or unclear ownership, even without transport cost.
+
+- 03. Use state transitions with explicit entry and finish criteria; represent waiting and blocked conditions to make pull meaningful.
+
+- 04. Measure timestamps at agreed boundaries and examine handoff waits; a board is useful only when maintained with actual transitions.
+
+- 05. Define completion as verified customer-ready service when measuring end-to-end delivery; retain intermediate engineering done separately.
+
+- 07. Shared visible queues permit prioritization and focus; check whether priority policy protects critical work and avoids starvation.
+
+**Section 3**
+
+- 01. Schedule work against demand, material/dependency readiness and feasible capacity; fixed schedules need updates when assumptions change.
+
+- 02. Consolidate incoming requests into an explicit intake path, including incidents and executive requests; distinguish emergency priority.
+
+- 03. Interruptions create lost setup and partially completed work; capture discarded effort rather than treating visible idle time as only cost.
+
+- 04. Measure context switching in knowledge work using interrupted tasks and time to resume; protect focus and legitimate urgent response.
+
+- 05. Controlled multitasking research motivates local measurement; do not infer a universal productivity penalty across all tasks.
+
+- 06. Set WIP limits at constrained stages based on observed capacity and variability; inspect blocked work instead of blindly increasing cap.
+
+- 07. With test limit three, fourth item waits or an existing item returns visibly to queue; prohibit hidden active work and audit exception.
+
+- 08. WIP is a leading signal for delay under stable flow, but varies with throughput and item size; examine queue age and distribution.
+
+- 09. When capacity is blocked, support the dependency or renegotiate priority instead of starting new work; measure actual completion.
+
+**Section 4**
+
+- 01. Large batches can amortize setup cost; reduce changeover cost first and find size balancing setup, waiting and risk.
+
+- 02. A batch defect may force multiple units to be reworked; measure batch-level failure and inventory risk.
+
+- 03. Single-piece flow is a useful lower bound when items are independently processable; consider indivisibility and switching overhead.
+
+- 04. Use controlled mailing-style simulation to isolate batch-size effect, documenting workers and task assumptions.
+
+- 05. Define a complete item as passing all required steps; a folded-only item is inventory, not delivered output.
+
+- 06. Stage-wise batching postpones final output until all preceding batch operations finish; compute first completion separately from makespan.
+
+- 07. Finishing one item end-to-end exposes errors before starting others; compare total work under fixed single-worker assumptions.
+
+- 08. For six items, four sequential 8-second steps, first full-batch completion is 3×6×8+8=152 seconds; single-item first completion 32 seconds.
+
+- 10. If validation begins after processing the whole batch, first defect can invalidate already processed items; quantify rework exposure and earlier check options.
+
+- 11. Single-item flow reduces first-delivery delay and defect propagation in this simulation; evaluate overhead and parallelism before extrapolation.
+
+- 12. Annual software batch accumulates changing dependencies and unverified assumptions; compare incremental compatible release options.
+
+- 13. Large changes create more candidate causes during incidents; verify small-batch reduction in diagnosis/recovery without ignoring migration dependencies.
+
+- 14. External examples explain a principle; check the applicable work unit and constraints before adopting their conclusions.
+
+- 15. Separate commit batch, integration batch, deploy batch and user exposure; a small commit may still depend on a large synchronized release.
+
+- 16. Continuous deployment approaches single-change flow with automated and authorized safeguards; incompatible or high-risk changes may require different gates.
+
+**Section 5**
+
+- 01. Inventory manual operations and team dependencies between revision and production; rank by waiting, error and safety impact.
+
+- 02. Each handoff requires translation and priority decisions; specify minimal machine-readable contracts and communication channel.
+
+- 03. A shared specialist queue creates capacity contention; agree service-level commitments or safe self-service to reduce escalation.
+
+- 04. Attach purpose, target service, authorization and recurrence to access request; prevent context loss across ownership boundaries.
+
+- 05. Automate stable operations and organize service teams with platform support; test actual reduced queue and preserved security.
+
+**Section 6**
+
+- 01. Identify limiting throughput stage using queue and saturation; multiple interacting constraints may exist, so verify with observed flow.
+
+- 02. Adding downstream capacity while upstream limits arrival yields little completion improvement; inspect starvation and bottleneck.
+
+- 03. Identify constraint from measured maximum sustainable throughput, backlog age and dependency evidence.
+
+- 04. Use bottleneck capacity effectively by removing preventable interruptions/rework and prioritizing valuable items.
+
+- 05. Align upstream admission and downstream work to constraint throughput; prevent overproduction and starvation.
+
+- 06. Increase bottleneck capacity when lower-cost changes insufficient, comparing benefit, recurring costs and risk.
+
+- 07. After an intervention remeasure constraints; retire old policies if evidence shows they now limit flow.
+
+- 08. Typical transformation sequence is a hypothesis, not mandatory roadmap; map each service independently.
+
+- 09. If environment wait dominates, build approved on-demand provisioning with quotas, parity and reproducibility; measure time to usable environment.
+
+- 10. Automate deployment stages with idempotency, checks, identity and recovery; count manual steps before/after and failure outcomes.
+
+- 11. Automate deterministic regression and fixture setup, parallelize independent checks, validate suite capacity and unique coverage.
+
+- 12. Where coordination dominates, test a modular boundary with compatible interfaces and release independence rather than simply splitting services.
+
+- 13. When downstream constraints removed, product discovery or development may dominate; ensure engineering speed supports verified user value.
+
+- 14. Measure rate of validated hypotheses and qualified outcomes, not code volume; preserve evidence of failed experiments.
+
+- 15. Use local value-stream data and trial interventions to test typical constraint hypotheses.
+
+**Section 7**
+
+- 01. Translate manufacturing waste categories to software queues, rework and excess complexity; distinguish necessary assurance from avoidable work.
+
+- 02. Focus on reducing burdens and improving conditions, with employee perspective and outcome evidence; do not label people as waste.
+
+- 03. A bypassable activity should be experimentally removed only if its protective and informational functions remain satisfied.
+
+- 04. Partially completed features decay as interfaces and needs change; limit WIP and track item age/rework after pauses.
+
+- 05. Evaluate documentation or approval by downstream decision it supports; replace obsolete artifacts with traceable useful evidence.
+
+- 06. Extra features increase test, maintenance and cognitive load; require a user hypothesis and retirement plan.
+
+- 07. Reduce task switching with clear priority, dedicated capacity and bounded urgent exceptions; observe recovery time.
+
+- 08. Waiting may signal dependency capacity or authorization delays; classify by reason, owner and service impact.
+
+- 09. Reduce movement of information through shared stable interfaces and decision records; test remote collaboration rather than requiring colocation universally.
+
+- 10. Defects include missing or ambiguous input; detect at source with examples and contracts, track rework delay and effects.
+
+- 11. Expand waste taxonomy for software operations, then assign concrete measurement and intervention to each detected burden.
+
+- 12. Standardize recurring manual work before automating, preserve human judgment for exceptions and test failure paths.
+
+- 13. Recurring heroic recovery at night signals systemic fragility; track page load, root conditions and preventive investment.
+
+- 14. Make hidden toil visible and prioritize experiments with actual flow, reliability and well-being improvements.
+
+**Section 8**
+
+- 01. Cross-domain constraint concepts transfer when system demand, capacity and outcomes can be measured; healthcare needs domain-specific clinical safeguards.
+
+- 02. Emergency boarding points to a downstream bed constraint; map occupancy and transition delays rather than blaming intake alone.
+
+- 03. Diversion time is a service-access harm indicator; quantify severity and eligible demand alongside waiting.
+
+- 04. Staff churn and temporary staffing can reinforce quality and capacity problems; track workload, competence and retention as system effects.
+
+- 05. A cross-unit improvement body needs executive backing and empowered front-line participants to resolve shared constraints.
+
+- 06. Historic before/after outcomes suggest an improvement under higher demand, but check concurrent changes and definitions before causal attribution.
+
+- 07. Reduced operational burden may improve retention and capability, reinforcing capacity; validate with staffing and quality data.
+
+- 08. Participant testimony provides qualitative impact evidence; triangulate with patient/service and workforce metrics.
+
+- 09. Constraint-management learning should change resource and sequencing decisions; observe the actual bottleneck after intervention.
+
+- 10. Leadership priority is credible when it changes decisions, resource allocation and escalation, not only verbal support.
+
+- 11. New improvement work without removing existing load creates another competing priority; reserve realistic capacity explicitly.
+
+- 12. Leaders should stop or defer lower-value work and protect improvement capacity; observe actual focus time.
+
+- 13. A transfer creates load downstream; align incentives and shared throughput so local metrics do not obstruct system outcomes.
+
+- 14. When an option is rejected, request reason and alternative experiment; legitimate hard safety constraints still apply.
+
+- 15. Local rewards can penalize a department for helping total flow; evaluate system outcome and distribution of burden.
+
+- 16. Align metrics and incentives with shared outcomes, while maintaining department-level safety and quality boundaries.
+
+- 17. Distinguish designed policy constraints from physical or legal limits; identify authorized authority to revise policies.
+
+- 18. Test reversible organizational process changes while respecting domain invariants; established habit alone is weak evidence of necessity.
+
+- 19. Use cross-domain case as mechanism evidence, then apply local diagnosis with context-specific objectives and safeguards.
+
+**Section 9**
+
+- 01. Combine WIP limits, source quality, batch reduction and constraint analysis into a coherent flow experiment.
+
+- 02. Choose technical flow practices then feedback signals to verify impact; every intervention needs review and potential adjustment.
+
+## Source
+
+Gene Kim, Jez Humble, Patrick Debois, John Willis, and Nicole Forsgren, *The DevOps Handbook*, 2nd ed., IT Revolution Press, 2021, Chapters 1–4; Appendix 1.

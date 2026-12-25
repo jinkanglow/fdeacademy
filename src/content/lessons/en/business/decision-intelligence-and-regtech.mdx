@@ -1,0 +1,221 @@
+---
+title: Decision Intelligence and RegTech Engineering
+description: Model governed business decisions as inspectable logic, then connect regulatory obligations to data, controls, evidence, and accountable review.
+section: business
+order: 9
+difficulty: advanced
+estimatedMinutes: 24
+related: [business-rule-formalization, regulatory-compliance, bpm-lifecycle-and-intelligence]
+status: reviewed
+---
+
+Regulated products often fail at the seam between policy, operational decisions, software behavior, and evidence. A policy may be correct while the facts are stale; a decision table may be complete while the actor lacks authority; an audit log may be immutable while recording the wrong event. The engineering task is to make each seam explicit and testable.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="di-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="di-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a1a2e"/><stop offset="100%" stop-color="#0d1520"/></linearGradient>
+  </defs>
+
+  {/* CONSOLE DESK */}
+  <g transform="translate(360,360)">
+    <path d="M-300,-20 L0,-80 L300,-20 L0,40 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-300,-20 L-300,-10 L0,50 L0,40 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M300,-20 L300,-10 L0,50 L0,40 Z" fill="#1e2430" stroke="#0d1117" stroke-width="0.5"/>
+  </g>
+
+  {/* MAIN SCREEN (center) */}
+  <g transform="translate(340,160)">
+    <rect x="-70" y="-80" width="140" height="110" rx="3" fill="#1e2430" stroke="#3d4a5c" stroke-width="1"/>
+    <rect x="-62" y="-72" width="124" height="90" rx="1" fill="url(#di-screen)"/>
+    {/* Decision tree on screen */}
+    <circle cx="0" cy="-55" r="4" fill="#4a9eff" opacity="0.6"/>
+    <line x1="0" y1="-51" x2="-25" y2="-35" stroke="#4a9eff" stroke-width="0.5" opacity="0.4"/>
+    <line x1="0" y1="-51" x2="25" y2="-35" stroke="#4a9eff" stroke-width="0.5" opacity="0.4"/>
+    <circle cx="-25" cy="-33" r="3" fill="#4aff8b" opacity="0.5"/>
+    <circle cx="25" cy="-33" r="3" fill="#ff6b4a" opacity="0.5"/>
+    <line x1="-25" y1="-30" x2="-40" y2="-15" stroke="#4aff8b" stroke-width="0.4" opacity="0.3"/>
+    <line x1="-25" y1="-30" x2="-10" y2="-15" stroke="#4aff8b" stroke-width="0.4" opacity="0.3"/>
+    <line x1="25" y1="-30" x2="10" y2="-15" stroke="#ff6b4a" stroke-width="0.4" opacity="0.3"/>
+    <line x1="25" y1="-30" x2="40" y2="-15" stroke="#ff6b4a" stroke-width="0.4" opacity="0.3"/>
+    <circle cx="-40" cy="-13" r="2.5" fill="#4aff8b" opacity="0.4"/>
+    <circle cx="-10" cy="-13" r="2.5" fill="#c8a84a" opacity="0.4"/>
+    <circle cx="10" cy="-13" r="2.5" fill="#ff6b4a" opacity="0.4"/>
+    <circle cx="40" cy="-13" r="2.5" fill="#ff6b4a" opacity="0.4"/>
+    {/* Status bar */}
+    <rect x="-62" y="10" width="124" height="8" fill="#0a1420"/>
+    <text x="-56" y="16" font-family="monospace" font-size="5" fill="#4aff8b">POLICY v3.2 ACTIVE</text>
+    {/* Monitor stand */}
+    <rect x="-10" y="30" width="20" height="20" fill="url(#di-metal)" stroke="#1e2430" stroke-width="0.4"/>
+    <ellipse cx="0" cy="52" rx="30" ry="6" fill="#354050" stroke="#2a3040" stroke-width="0.4"/>
+  </g>
+
+  {/* SIGNAL ROUTING PANEL (left side) */}
+  <g transform="translate(130,200)">
+    <rect x="-50" y="-60" width="100" height="100" rx="2" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    {/* Input terminals (left column) */}
+    <circle cx="-35" cy="-40" r="4" fill="#2a3040" stroke="#4a9eff" stroke-width="0.5"/>
+    <circle cx="-35" cy="-20" r="4" fill="#2a3040" stroke="#4a9eff" stroke-width="0.5"/>
+    <circle cx="-35" cy="0" r="4" fill="#2a3040" stroke="#4a9eff" stroke-width="0.5"/>
+    <circle cx="-35" cy="20" r="4" fill="#2a3040" stroke="#4a9eff" stroke-width="0.5"/>
+    {/* Output terminals (right column) */}
+    <circle cx="35" cy="-30" r="4" fill="#2a3040" stroke="#4aff8b" stroke-width="0.5"/>
+    <circle cx="35" cy="-5" r="4" fill="#2a3040" stroke="#c8a84a" stroke-width="0.5"/>
+    <circle cx="35" cy="20" r="4" fill="#2a3040" stroke="#ff6b4a" stroke-width="0.5"/>
+    {/* Patch cables */}
+    <path d="M-31,-40 C0,-38 10,-32 31,-30" fill="none" stroke="#4a9eff" stroke-width="1.5" opacity="0.6"/>
+    <path d="M-31,-20 C0,-15 15,-8 31,-5" fill="none" stroke="#c8a84a" stroke-width="1.5" opacity="0.6"/>
+    <path d="M-31,0 C0,5 10,15 31,20" fill="none" stroke="#ff6b4a" stroke-width="1.5" opacity="0.6"/>
+    {/* Labels */}
+    <text x="-35" y="-48" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a5a6e">FACTS</text>
+    <text x="35" y="-38" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a5a6e">OUT</text>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">ROUTING</text>
+  </g>
+
+  {/* OVERRIDE SWITCHES (right side) */}
+  <g transform="translate(580,200)">
+    <rect x="-40" y="-50" width="80" height="80" rx="2" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    {/* Toggle switches */}
+    <g transform="translate(-20,-30)">
+      <rect x="-6" y="-4" width="12" height="18" rx="1" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+      <rect x="-4" y="-4" width="8" height="8" rx="1" fill="#4aff8b" opacity="0.7"/>
+      <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="4" fill="#4a5a6e">AUTO</text>
+    </g>
+    <g transform="translate(20,-30)">
+      <rect x="-6" y="-4" width="12" height="18" rx="1" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+      <rect x="-4" y="6" width="8" height="8" rx="1" fill="#ff6b4a" opacity="0.5"/>
+      <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="4" fill="#4a5a6e">MANUAL</text>
+    </g>
+    {/* Emergency override (big red button) */}
+    <circle cx="0" cy="10" r="12" fill="#3a2020" stroke="#ff6b4a" stroke-width="1"/>
+    <circle cx="0" cy="10" r="8" fill="#ff6b4a" opacity="0.4"/>
+    <text x="0" y="13" text-anchor="middle" font-family="monospace" font-size="5" fill="#e8ecf0">STOP</text>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">OVERRIDE</text>
+  </g>
+
+  {/* AUDIT PRINTER (bottom right) */}
+  <g transform="translate(580,340)">
+    <rect x="-28" y="-20" width="56" height="30" rx="2" fill="#354050" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Paper feed */}
+    <rect x="-20" y="-28" width="40" height="10" rx="1" fill="#e8ecf0" opacity="0.15"/>
+    <line x1="-14" y1="-24" x2="14" y2="-24" stroke="#4a5a6e" stroke-width="0.3"/>
+    <line x1="-14" y1="-21" x2="10" y2="-21" stroke="#4a5a6e" stroke-width="0.3"/>
+    {/* Status LED */}
+    <circle cx="20" cy="-10" r="2" fill="#4aff8b" opacity="0.7"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">AUDIT LOG</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 8</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">DECISION ENGINE ROOM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Facts route through the panel → decision tree on screen → override switches → audit printer</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">routing panel · decision tree · overrides · audit log</text>
+</svg>
+<figcaption>Decision intelligence as an engine room control center: input facts patch through a signal routing panel to a central screen displaying the decision tree. Override switches allow manual intervention. Every decision is recorded by the audit printer — the immutable evidence trail.</figcaption>
+</figure>
+
+## Start from a consequential decision
+
+Model a decision as a conclusion reached from facts under an applicable policy. First name the decision, its subject, the actor or service that may make it, and the point in the process where it is needed. Then identify the input facts, their source and freshness, the policy version and effective period, the possible outcomes, and the party accountable for exceptions.
+
+Keep four artifacts conceptually separate:
+
+| Artifact | Question it answers | Typical change owner |
+|---|---|---|
+| Policy or rule | What conclusion is permitted for these facts now? | Policy owner with authorized governance |
+| Workflow | Who or what acts next, and how are waiting, escalation, and recovery handled? | Process owner |
+| Domain model | What do the business objects and states mean? | Domain owner and engineering |
+| Evidence record | What was known, which logic ran, who or what acted, and what resulted? | Control and data owners |
+
+These artifacts must agree at runtime, but merging them into one diagram or service obscures ownership. A workflow routes work; a decision evaluates facts; an authorization control determines whether an actor may perform an action. A favorable decision is not itself permission to execute a side effect.
+
+## Make decision logic inspectable
+
+For a bounded decision, a decision table can show input conditions and outcomes compactly. Define each condition precisely, including units, time basis, unknown or stale values, and the source that makes a fact authoritative. Mark whether each row is applicable, whether rules can overlap, and what happens when no row matches. Give precedence or explicit conflict handling where multiple rules can apply.
+
+| Exposure | Renewal | Verified payment history | Candidate outcome |
+|---|---|---|---|
+| At or below approved threshold | Any | Any | Standard review path |
+| Above threshold | Yes | Meets current approved definition | Route for authorized regional review |
+| Above threshold | No, unknown, or stale | Any | Route to the higher authorized approver |
+
+This is only an illustrative structure. A real organization must define threshold boundaries, evidence freshness, policy authority, and whether a route permits a decision or merely requests review. Avoid embedding changing policy in class inheritance or an undocumented sequence of `if` statements. Preserve a human-readable rule catalog with stable identifiers, owner, source, effective dates, version, tests, and consuming systems.
+
+The Decision Model tradition emphasizes structural simplicity, declarative logic, and integrity. Use those as review questions rather than a claim that one notation fits every problem:
+
+- **Structural simplicity:** Can reviewers trace each conclusion to a small, understandable set of facts and rules? Remove accidental coupling and duplicated policy.
+- **Declarative logic:** Can the rule say what conclusion follows without hiding it inside process order or a particular technology? Keep orchestration separate from decision evaluation.
+- **Integrity:** Are required inputs, relationships, outcomes, and exceptions explicit? Define completeness for the closed decision boundary; do not assume missing data means false.
+
+When a decision grows into temporal state, cross-record optimization, probabilistic inference, or complex human deliberation, a table may stop being the right model. Record that boundary and use a suitable state model, optimization method, statistical model, or human review with an explicit contract back to the workflow.
+
+## Turn obligations into control paths
+
+Regulatory text does not map directly to a database field or a software feature. Translate each obligation through an accountable interpretation into:
+
+1. **Scope:** applicable entity, product, jurisdiction, customer class, activity, and time period.
+2. **Operational meaning:** the event that triggers the obligation, the required decision or action, and the permitted exception.
+3. **Control design:** preventive, detective, or corrective measure; control owner; system boundary; failure behavior; and escalation route.
+4. **Evidence:** source facts, policy version, decision result, actor, timestamp, override, control outcome, and retention basis.
+5. **Assurance:** tests, reconciliations, sampling, monitoring, independent review, and a process for correcting control failures.
+
+Keep legal interpretation, policy ownership, control operation, and technical implementation distinguishable. Engineers can expose assumptions and implementation consequences; they should not silently decide unsettled legal meaning. Applicability depends on jurisdiction, entity, activity, regulator, and effective date, and requires qualified review.
+
+An obligation-to-control record might include:
+
+| Field | Example question |
+|---|---|
+| Obligation reference | Which approved source and version supports this requirement? |
+| Trigger and population | Which transaction or customer is in scope, and when? |
+| Required action | Block, calculate, screen, disclose, retain, report, or escalate? |
+| Decision inputs | Which facts are authoritative, fresh, and sufficiently complete? |
+| Control and owner | What prevents or detects failure, and who responds? |
+| Evidence and exception | What proves execution; how are overrides and failures reviewed? |
+| Change path | How is an amendment assessed, tested, approved, deployed, and retired? |
+
+Machine-readable rules can reduce translation delay and make change impact easier to trace, but machine readability does not settle ambiguity or grant legal authority. Establish provenance from obligation to interpretation, rule, implementation, evidence, and accountable approver. When the text is ambiguous or conflicts with another obligation, route the interpretation for resolution rather than encoding a guess as fact.
+
+## Design collaborative compliance without shared-blame gaps
+
+Compliance work crosses business units, vendors, industry utilities, and regulators. Sharing identity verification or screening signals can reduce repeated work, but a shared result is only as useful as its provenance, permitted purpose, freshness, quality, and correction route. Data sharing does not automatically transfer the legal responsibility for a decision.
+
+For identity and customer due diligence, separate the claims being established: identity evidence, beneficial ownership, risk classification, screening result, and ongoing monitoring are different facts with different sources and update conditions. Model confidence or a third-party match as evidence for review, not as an unexplained final truth. Provide correction, appeal, escalation, and fallback paths when identity data is incomplete or conflicting.
+
+For each collaboration boundary, document:
+
+- the original data owner and the party responsible for a downstream decision;
+- purpose, lawful basis or approved authority, allowed fields, audience, and retention;
+- schema and identity mapping, provenance, timestamps, quality, and revocation or correction signals;
+- availability and error contracts, replay behavior, duplicate handling, and manual fallback;
+- who can inspect, challenge, and correct a result, and how the correction propagates.
+
+“Collaborative compliance” without named decision rights can diffuse accountability. A system should make the responsible entity and decision owner visible even when facts or infrastructure are shared.
+
+## Evaluate RegTech and AI by failure containment
+
+RegTech spans data ingestion and reporting, identity, financial-crime controls, monitoring, regulatory change management, audit evidence, and supervisory technology. Blockchain, AI, streaming, and automated controls are implementation options, not control objectives. Begin with the failure mode and the evidence the organization needs; choose technology only if it improves accuracy, timeliness, traceability, resilience, or operating cost under the relevant constraints.
+
+For an AI-assisted screening or case-prioritization system, separately measure missed cases, false positives, review burden, time to resolution, subgroup effects where lawful and appropriate, explanation quality, override patterns, and downstream harm. A model score is not a legal conclusion. Set thresholds with accountable owners, route uncertain or consequential cases to qualified review, record model and policy versions, and monitor data and population change. Test the end-to-end control, including the human queue and escalation capacity; a high-performing model cannot compensate for an unstaffed review process.
+
+For distributed ledgers, ask whether multiple parties need a shared history without one trusted operator, whether governance and correction can be handled, and whether privacy, throughput, finality, and legal recognition fit the use case. Immutability can preserve a bad or excessive record. Often a conventional signed event log with controlled access and reconciliation is simpler. For real-time reporting, verify event definitions, latency, completeness, correction and restatement behavior, and regulator-approved interfaces; streaming a defective interpretation faster increases harm faster.
+
+Use a lifecycle that supports controlled change:
+
+`obligation → approved interpretation → decision/control design → implementation → test and approval → monitored operation → change assessment → retirement`
+
+At every step retain links to owners, artifacts, versions, and evidence. Separate a regulatory amendment from a vendor feature request and from an internal control improvement. These can share an implementation, but they have different authorities and acceptance criteria.
+
+## Use judgment before automating
+
+Automation is justified when the decision is sufficiently well-defined, the required facts can be obtained with known quality, the rule is authorized and testable, and errors can be detected and contained. Keep human judgment where the evidence is incomplete, the rule is disputed, the case is exceptional, or the consequence requires accountable discretion. This is not an argument for a human click on every transaction: poorly designed manual review can be slower, less consistent, and just as opaque. Choose the smallest control that meets the risk and explain its residual risk.
+
+Before launch, challenge the design with cases involving threshold boundaries, stale or missing facts, conflicting sources, policy expiry, duplicate events, concurrent updates, unavailable dependencies, unauthorized actors, overrides, appeals, and a regulation change during an in-flight case. Confirm not only that code returns the expected answer, but that the organization can explain why it acted, correct mistakes, and prove who approved the governing interpretation.
+
+## Core judgments
+
+- Rules explain conclusions from facts; workflows coordinate work; domain models preserve meaning; authorization controls action. Connect them without confusing their responsibilities.
+- Complete-looking logic is not necessarily valid policy. Authority, scope, time, evidence quality, and exception handling determine whether it may be used.
+- Traceability must run both ways: from obligation to control and from production outcome back to source facts, rule version, owner, and evidence.
+- Real-time, shared, immutable, or AI-generated data can amplify both useful signals and upstream errors. Speed and scale require stronger provenance and recovery paths.
+- Compliance automation shifts human judgment into definitions, mappings, thresholds, ownership, and exceptions. Make those choices visible, reviewable, and change-controlled.

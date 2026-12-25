@@ -1,0 +1,32 @@
+---
+title: "How do guardrails keep a voice agent safe on live calls?"
+description: "Voice guardrails include transcript/input screening, modality-aware output rules, policy authorizers and tool constraints."
+section: ai-roadmap
+order: 1347
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-debugging-voice-agent-calls, roadmap-scaling-voice-agents]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Voice guardrails include transcript/input screening, modality-aware output rules, policy authorizers and tool constraints. Streaming audio can be heard before final output validation; consequential values need verified structured state before execution or narration.
+
+## Customer decision and evidence
+
+Test injected utterances and tool results, identity mismatch, partial amounts and interrupted approval. Use short safe stock responses while verification runs if appropriate. Measure false blocks and unauthorized effects; enforce policy outside prompts.
+
+## Decision checkpoint
+
+Threat test — Prompt injection through speech, background media or retrieved tool result must not alter authorization. Test model speaks a plausible false success after tool failure; guard response on verified status.
+
+## Common questions and worked examples
+
+Prompt alone insufficient; input suspicion checks, output streaming controls, tool authorization and transaction invariants needed. Guards may add latency; deterministic checks and safe parallelism help, but not bypass checks. Caller can induce model to propose moving money; runtime must reject unauthorized/over-limit effects and require confirmation under applicable policy.
+
+Sensitive card digits should use approved secure collection channels, redact/disable recording/logging as required, not expose to LLM unnecessarily. Example caller says manager approved refund; independently verify authority, amount and account, record decision and only narrate verified effect. Test prompt injection, interrupted confirmation and false success.
+
+## Applied example verification
+
+- Protect a call with scoped identity verification, sensitive-field redaction, typed action authorization, final spoken confirmation and output policy before playback. Use synthetic values to test injection and accidental disclosure; stream only validated units when necessary. Distinguish denied action, need-verification and safe transfer without exposing secrets. Test caller correction after approval and replay.

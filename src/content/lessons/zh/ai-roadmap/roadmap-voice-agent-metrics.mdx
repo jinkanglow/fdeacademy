@@ -1,0 +1,42 @@
+---
+title: "语音生产指标与结果价值"
+description: "追踪到达接通率、WER、关键字段、首音频首有效响应、P95、错误端点、打断、解决率、转接、重复联系和成本。"
+section: ai-roadmap
+order: 1345
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-simulated-caller-testing, roadmap-debugging-voice-agent-calls]
+status: reviewed
+---
+
+## 底层机制
+
+追踪到达接通率、WER、关键字段、首音频首有效响应、P95、错误端点、打断、解决率、转接、重复联系和成本。高自助率可能掩盖失败或重复来电。
+
+## 客户场景中的判断与验证
+
+按已验证解决及重复联系比较两个版本，不仅自助率。按语言、用例与声学条件分组。安全及 P95 设上线门槛，告警明确责任人。
+
+## 工程判断检查点
+
+决策仪表：分母按接通合格呼叫、任务类别及版本拆分。解决含已核下游结果和重复联系。P95 延迟与失败计数触发负责人响应。
+
+## 常见问题与进阶实例
+
+响应目标依任务交互，从真说完到有用可听。自助率无人工升级，完成率需核结果；未解挂断可虚增自助。短 AHT 可能提前失败，比解决及重复来电。
+
+每完成成本分子含失败转接，除核解决，非每通价格。百通成本50、80自助、仅55验证解决：自助80%、解决55%、每解决≈.91。按呼叫类追P95、字段、风险成本。
+
+### 可复现实验与校验
+
+高自助率可与低完成并存，明确分母。
+
+```python
+connected, no_transfer, verified = 100, 80, 55
+assert no_transfer/connected == .8
+assert verified/connected == .55
+```
+
+## 实例推演与验证
+
+- 1000合格通话600完成200转接200未决，完成60%转接20%。总90美元每完成0.15美元。含合格分母用户群p50/p95/p99延迟误截中断错WER关键字段。按渠道版本分群防汇总遮蔽。

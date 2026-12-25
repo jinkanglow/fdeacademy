@@ -1,0 +1,217 @@
+---
+title: "Operating Systems: Virtualization, Concurrency, and Persistence"
+description: Explain how operating systems multiplex CPU and memory, coordinate concurrent work, and make storage and distributed file access behave under failure.
+section: data-systems
+order: 11
+difficulty: advanced
+estimatedMinutes: 30
+related: [data-engineering-fundamentals, data-intensive-systems, event-driven-architecture, observability-monitoring, enterprise-security, architecture-pattern-selection]
+status: reviewed
+---
+
+An operating system (OS) is a resource manager and an abstraction layer. It lets programs act as if they have a processor, memory, files, and devices of their own, while the machine actually shares finite resources among competing work. The abstraction is useful because it hides routine hardware detail; it is dangerous when a design assumes the hidden costs, timing, or failure behavior do not matter.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="os-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="os-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a4a2a"/><stop offset="100%" stop-color="#1a3a1a"/></linearGradient>
+  </defs>
+
+  {/* CONTROL ROOM BACK WALL */}
+  <g transform="translate(360,120)">
+    <path d="M-300,0 L0,-60 L300,0 L300,200 L0,260 L-300,200 Z" fill="#1e2430" stroke="#2a3040" stroke-width="0.5"/>
+  </g>
+
+  {/* SCHEDULER BOARD — large grid on wall */}
+  <g transform="translate(200,120)">
+    <rect x="-80" y="-50" width="160" height="100" rx="3" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.8"/>
+    <text x="0" y="-38" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">PROCESS SCHEDULER</text>
+    {/* Time slots (columns) */}
+    <g stroke="#2a3040" stroke-width="0.3">
+      <line x1="-60" y1="-30" x2="-60" y2="45"/><line x1="-30" y1="-30" x2="-30" y2="45"/>
+      <line x1="0" y1="-30" x2="0" y2="45"/><line x1="30" y1="-30" x2="30" y2="45"/>
+      <line x1="60" y1="-30" x2="60" y2="45"/>
+    </g>
+    {/* Process rows */}
+    <g stroke="#2a3040" stroke-width="0.3">
+      <line x1="-75" y1="-15" x2="75" y2="-15"/>
+      <line x1="-75" y1="0" x2="75" y2="0"/>
+      <line x1="-75" y1="15" x2="75" y2="15"/>
+      <line x1="-75" y1="30" x2="75" y2="30"/>
+    </g>
+    {/* Process labels */}
+    <text x="-72" y="-20" font-family="monospace" font-size="5" fill="#4a9eff">P1</text>
+    <text x="-72" y="-5" font-family="monospace" font-size="5" fill="#4aff8b">P2</text>
+    <text x="-72" y="10" font-family="monospace" font-size="5" fill="#ff6b4a">P3</text>
+    <text x="-72" y="25" font-family="monospace" font-size="5" fill="#c8a84a">P4</text>
+    {/* Scheduled blocks (Gantt-chart style) */}
+    <rect x="-58" y="-28" width="25" height="10" rx="1" fill="#4a9eff" opacity="0.6"/>
+    <rect x="2" y="-28" width="30" height="10" rx="1" fill="#4a9eff" opacity="0.4"/>
+    <rect x="-28" y="-13" width="20" height="10" rx="1" fill="#4aff8b" opacity="0.6"/>
+    <rect x="32" y="-13" width="25" height="10" rx="1" fill="#4aff8b" opacity="0.4"/>
+    <rect x="-58" y="2" width="15" height="10" rx="1" fill="#ff6b4a" opacity="0.6"/>
+    <rect x="-10" y="2" width="35" height="10" rx="1" fill="#ff6b4a" opacity="0.4"/>
+    <rect x="-28" y="17" width="50" height="10" rx="1" fill="#c8a84a" opacity="0.5"/>
+    {/* Running indicator */}
+    <rect x="-58" y="-28" width="4" height="10" rx="1" fill="#4a9eff" opacity="0.9"/>
+    {/* Time header */}
+    <text x="-45" y="-32" font-family="monospace" font-size="4" fill="#4a5a6e">t0</text>
+    <text x="-15" y="-32" font-family="monospace" font-size="4" fill="#4a5a6e">t1</text>
+    <text x="15" y="-32" font-family="monospace" font-size="4" fill="#4a5a6e">t2</text>
+    <text x="45" y="-32" font-family="monospace" font-size="4" fill="#4a5a6e">t3</text>
+  </g>
+
+  {/* MEMORY GRID BOARD — right wall */}
+  <g transform="translate(530,130)">
+    <rect x="-55" y="-45" width="110" height="90" rx="3" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.8"/>
+    <text x="0" y="-33" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">MEMORY MAP</text>
+    {/* Memory blocks grid */}
+    <g>
+      {/* Row 1: kernel space */}
+      <rect x="-45" y="-25" width="90" height="12" rx="1" fill="#3a2020" opacity="0.5" stroke="#5a2020" stroke-width="0.3"/>
+      <text x="0" y="-17" text-anchor="middle" font-family="monospace" font-size="5" fill="#8a4040">KERNEL</text>
+      {/* Row 2-5: user space blocks */}
+      <rect x="-45" y="-10" width="22" height="12" rx="1" fill="#4a9eff" opacity="0.3" stroke="#4a9eff" stroke-width="0.3"/>
+      <rect x="-20" y="-10" width="22" height="12" rx="1" fill="#4aff8b" opacity="0.3" stroke="#4aff8b" stroke-width="0.3"/>
+      <rect x="5" y="-10" width="22" height="12" rx="1" fill="#ff6b4a" opacity="0.3" stroke="#ff6b4a" stroke-width="0.3"/>
+      <rect x="30" y="-10" width="15" height="12" rx="1" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+      <rect x="-45" y="5" width="30" height="12" rx="1" fill="#c8a84a" opacity="0.3" stroke="#c8a84a" stroke-width="0.3"/>
+      <rect x="-12" y="5" width="18" height="12" rx="1" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+      <rect x="9" y="5" width="36" height="12" rx="1" fill="#4a9eff" opacity="0.2" stroke="#4a9eff" stroke-width="0.3"/>
+      <rect x="-45" y="20" width="45" height="12" rx="1" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+      <rect x="3" y="20" width="42" height="12" rx="1" fill="#4aff8b" opacity="0.2" stroke="#4aff8b" stroke-width="0.3"/>
+    </g>
+    <text x="35" y="0" font-family="monospace" font-size="4" fill="#3d4a5c">free</text>
+    <text x="-3" y="15" font-family="monospace" font-size="4" fill="#3d4a5c">free</text>
+  </g>
+
+  {/* DISPATCHER WINDOW — the syscall interface */}
+  <g transform="translate(360,310)">
+    {/* Window frame */}
+    <path d="M-50,-20 L0,-35 L50,-20 L50,20 L0,35 L-50,20 Z" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.8"/>
+    {/* Glass */}
+    <path d="M-40,-15 L0,-28 L40,-15 L40,15 L0,28 L-40,15 Z" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    {/* Window ledge */}
+    <path d="M-45,20 L0,35 L45,20 L45,25 L0,40 L-45,25 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Slot */}
+    <rect x="-15" y="20" width="30" height="4" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    <text x="0" y="-5" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">SYSCALL</text>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">DISPATCHER</text>
+  </g>
+
+  {/* WORKER THREADS queueing at window */}
+  <g>
+    {/* Worker 1 (at window) */}
+    <circle cx="310" cy="345" r="8" fill="#4a9eff" opacity="0.6" stroke="#4a9eff" stroke-width="0.5"/>
+    <text x="310" y="348" text-anchor="middle" font-family="monospace" font-size="5" fill="#e8ecf0">T1</text>
+    {/* Worker 2 */}
+    <circle cx="285" cy="365" r="8" fill="#4aff8b" opacity="0.5" stroke="#4aff8b" stroke-width="0.5"/>
+    <text x="285" y="368" text-anchor="middle" font-family="monospace" font-size="5" fill="#e8ecf0">T2</text>
+    {/* Worker 3 */}
+    <circle cx="260" cy="385" r="8" fill="#ff6b4a" opacity="0.4" stroke="#ff6b4a" stroke-width="0.5"/>
+    <text x="260" y="388" text-anchor="middle" font-family="monospace" font-size="5" fill="#e8ecf0">T3</text>
+    {/* Queue line */}
+    <path d="M270,380 L280,370 L295,358 L305,350" fill="none" stroke="#3d4a5c" stroke-width="0.5" stroke-dasharray="3,3"/>
+  </g>
+
+  {/* FILE CABINET — persistent storage */}
+  <g transform="translate(560,330)">
+    <path d="M-25,-30 L0,-40 L25,-30 L25,20 L0,30 L-25,20 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M25,-30 L25,20 L0,30 L0,-40 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-25,-30 L0,-40 L25,-30 L0,-20 Z" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Drawer */}
+    <rect x="-18" y="-20" width="20" height="10" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="-8" cy="-15" r="1.5" fill="#c8a84a"/>
+    <rect x="-18" y="-5" width="20" height="10" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="-8" cy="0" r="1.5" fill="#c8a84a"/>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">FS</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 12</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">FACTORY CONTROL ROOM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Scheduler board assigns CPU time · memory map allocates space · dispatcher routes syscalls</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">4 processes · memory grid · thread queue · file cabinet</text>
+</svg>
+<figcaption>Operating systems as a factory control room: the scheduler board on the wall assigns CPU time slices to processes (Gantt chart). The memory map shows allocated and free blocks. Worker threads queue at the dispatcher window to make system calls. A file cabinet provides persistent storage.</figcaption>
+</figure>
+
+The core reasoning pattern is: **what abstraction is promised, what mechanism implements it, what policy chooses among users, and what happens when the mechanism is slow or fails?** An API call is not the physical operation itself. `read()` may be satisfied from cache or wait on storage; creating a process does not reserve a dedicated CPU; a successful write may still be buffered rather than durable. Correct system design depends on distinguishing those layers.
+
+## Three connected responsibilities
+
+OSTEP organizes operating systems around three ideas:
+
+| Responsibility | Abstraction | Mechanisms and policies | Main judgment |
+|---|---|---|---|
+| Virtualization | Each process appears to have a CPU and private address space | Context switches, scheduling, address translation, page tables, TLBs, paging and replacement | How should finite compute and memory be allocated while preserving isolation and acceptable latency? |
+| Concurrency | Multiple activities make progress during overlapping time | Threads, atomic operations, locks, condition variables, semaphores, event loops | Which state is shared, what must be atomic, and what progress/fairness guarantees are needed? |
+| Persistence | Files and directories retain named data beyond a process's memory lifetime | Device drivers, caches, allocation, metadata, journaling, checksums, replication and recovery | What does success mean across a crash, device fault, or network partition? |
+
+These are connected. Scheduling can interrupt a thread while it holds shared state; memory pressure can turn a fast access into storage I/O; file-system buffering can improve throughput while widening the loss window after power failure. A diagnosis that treats CPU, memory, concurrency, and storage as independent can miss the actual causal chain.
+
+## CPU virtualization: processes and scheduling
+
+A **process** is the OS's execution and protection abstraction: it has state such as registers, an address space, open resources, and a lifecycle. The OS switches execution among runnable processes. A context switch saves enough machine state to stop one execution and resume another; this enables sharing but has overhead and changes timing.
+
+Scheduling is a policy under competing goals. Throughput and average turnaround can conflict with interactive response, fairness, priority, and tail latency. Shortest-job policies need knowledge of future job length; round-robin improves responsiveness by time slicing but spends time switching; feedback queues infer behavior from past CPU use and require tuning. No scheduler is universally best because workloads and service objectives differ.
+
+When diagnosing a slow service, distinguish CPU saturation from blocking, throttling, queueing, lock contention, and excessive context switching. More worker processes can increase concurrency but also raise memory use, scheduling overhead, downstream pressure, and queue depth. Size pools from measured service time, utilization, latency objectives, and downstream capacity—not from CPU count alone.
+
+## Memory virtualization: address spaces, translation, and pressure
+
+Each process uses **virtual addresses**. Hardware and OS-managed page tables translate them to physical memory, while protection bits constrain access. The Translation Lookaside Buffer (TLB) caches translations; a TLB miss adds translation work, and page-table size and access patterns matter. Virtual memory provides isolation and flexible placement; it does not create free physical capacity.
+
+When a referenced page is absent, a page fault may require the OS to load it from storage. Replacement policy determines which resident page to evict when memory is full. Locality helps caching because recently or nearby used data is more likely to be needed again, but working sets that exceed available memory can cause **thrashing**: the system spends substantial time moving pages instead of doing useful work. A process may have a large virtual address space without all of it being resident in RAM.
+
+For application behavior, track resident memory, allocation rate, page faults, working-set growth, swap activity, container or cgroup limits, and latency together. A memory leak is one possible cause; a large legitimate working set, cache growth, fragmentation, or concurrent peak may look similar. Raising a memory limit can defer a symptom while increasing host pressure or cost. Reproduce with the actual workload and identify which process, allocation, or page-access pattern drives pressure.
+
+## Concurrency: shared state, atomicity, and progress
+
+Concurrency means operations overlap; parallelism means they execute at the same instant on multiple processing units. Even on one CPU, a scheduler may interleave threads at points that expose races. A **race condition** occurs when correctness depends on an uncontrolled ordering. A **data race** is unsynchronized conflicting access to the same memory location under the language/runtime model; it is one class of race, not the whole category.
+
+If two workers both read a counter, add one, and write it back, the compound operation can lose an update. A lock protects a critical section by making the state transition mutually exclusive. Condition variables coordinate waiting for a predicate to become true; the predicate must be checked in a loop while holding the associated lock because wakeups do not guarantee the condition remains true. Semaphores can represent permits or ordering, but using them as informal locks can obscure ownership and invariants.
+
+Synchronization has costs: contention, blocking, convoying, priority inversion, deadlock, and reduced parallelism. Deadlock requires a cycle of waiting conditions such as mutual exclusion, hold-and-wait, no forced preemption, and circular wait. Prevent or mitigate it with consistent lock ordering, narrower critical sections, timeouts where semantically safe, cancellation/recovery, or a design that avoids shared mutable state. A timeout alone does not repair partially applied work.
+
+Event-loop and asynchronous designs can reduce thread-per-wait overhead and make I/O concurrency efficient. They do not remove concurrency: callbacks can observe interleaved state, tasks can be cancelled, and a blocking call can stall the loop. The design trades some locking for explicit state-machine and lifecycle complexity. Choose based on blocking behavior, workload, runtime, and observability—not on a claim that one model is inherently safer.
+
+## Persistence: files, devices, and crash behavior
+
+The file-system interface presents named files and directories, but underneath are data blocks, metadata, allocation structures, caches, and device commands. An inode-like structure can describe file metadata and block locations; a directory maps names to file identities. These abstractions separate a pathname from physical placement, but they do not guarantee that every operation is atomic or immediately durable.
+
+Storage devices have distinct latency and failure modes. A request can pass through application buffers, OS page cache, file-system code, a device driver, controller caches, and media. `write()` may report that data was copied into a buffer; a durability boundary may require `fsync()`/`fdatasync()` and correct ordering, with caveats depending on filesystem, device, and platform. Renaming a file may be atomic in a specific filesystem namespace, but durable replacement can also require syncing the file and containing directory. Confirm the actual contract rather than assuming one API call means “survives power loss.”
+
+File systems use techniques such as journaling/write-ahead logging or copy-on-write to preserve metadata consistency across crashes. Journaling does not automatically make application-level multi-file updates transactional, nor does it guarantee the newest user data is durable unless the required writes and ordering are committed. Recovery consistency, application consistency, and durability are separate properties.
+
+RAID can improve availability or throughput for specified disk-failure models, but it is not a backup: it may reproduce deletion, corruption, ransomware, or operator error. Checksums detect some corruption; they do not by themselves repair it. Replication can improve availability while propagating bad writes. Define fault model, detection, repair source, recovery point, recovery time, and restoration tests. A backup that has never been restored is an unverified assumption.
+
+## Distributed file systems and networked storage
+
+Once file operations cross a network, the client must handle delay, retry, server failure, stale caches, and ambiguous outcomes. If a request times out, the operation may have failed, succeeded with a lost response, or still be running. Retrying a non-idempotent operation can duplicate effects. Idempotency, request identity, version checks, leases, or explicit reconciliation can make some retries safe, but each has scope and failure assumptions.
+
+NFS and AFS illustrate different choices around statelessness, client caching, callback/validation behavior, recovery, and performance. Treat them as historical design studies, not current prescriptions. Cache consistency is a contract: when can one client observe another client's write, what invalidates a cached copy, and what happens during disconnection? “Shared filesystem” does not necessarily imply instantaneous global visibility or transactional semantics.
+
+Cloud block volumes, object storage, container overlays, and managed network filesystems expose different APIs and guarantees. Do not infer local-disk semantics from a familiar filename API. Check the provider's current durability, consistency, caching, flush, atomicity, throughput, and failure guarantees and test the exact client/runtime path. Distributed systems implications are further developed in [Data-Intensive Systems](/en/learn/data-systems/data-intensive-systems) and [Event-Driven Architecture](/en/learn/data-systems/event-driven-architecture).
+
+## A diagnostic sequence for FDE work
+
+1. **State the symptom precisely:** latency distribution, throughput, error class, memory growth, lost/duplicated data, or recovery behavior; include timeframe and workload.
+2. **Locate the resource boundary:** process, thread, address space, queue, filesystem, device, container limit, or remote service.
+3. **Trace the path:** application call → runtime/library → kernel abstraction → driver/device or network → completion/acknowledgement. Mark buffering, scheduling, cache, and retry points.
+4. **Form competing hypotheses:** CPU-bound, blocked I/O, memory pressure, lock contention, queue saturation, storage flush, cache inconsistency, or a downstream bottleneck.
+5. **Collect discriminating evidence:** per-process CPU and resident memory, run queue, page faults, I/O latency/queue depth, lock/wait profiles, syscall traces, filesystem/device metrics, and application-level outcomes.
+6. **Test a bounded change:** isolate one mechanism, preserve a rollback path, compare under representative load, and verify correctness and recovery—not just average speed.
+7. **Record the contract:** capacity and latency limits, isolation assumptions, durability boundary, retry/idempotency behavior, failure handling, owner, and signals that should trigger review.
+
+Avoid changing scheduler, pool size, cache, or storage settings from a single utilization snapshot. Correlate symptoms across layers and examine tail behavior. A faster benchmark that drops writes or weakens isolation is not an improvement unless the changed contract is acceptable and explicit.
+
+## Core judgments
+
+- An abstraction hides mechanism, not cost. Identify where scheduling, translation, caching, buffering, and retries enter the path.
+- Virtual address space is not resident memory; process count is not CPU capacity; concurrency is not automatically throughput.
+- Synchronization protects invariants but can also serialize work or deadlock it. State the invariant and progress requirement before choosing a primitive.
+- A write acknowledgement, filesystem consistency, application transaction, replication, and backup are different promises. Name the exact failure the design must survive.
+- Performance policies are workload-sensitive. Measure service time, queueing, contention, memory pressure, I/O behavior, and tail latency under representative load.
+- Historical mechanisms explain why modern systems behave as they do, but cloud, container, filesystem, and device guarantees are implementation-specific and must be verified against current documentation.

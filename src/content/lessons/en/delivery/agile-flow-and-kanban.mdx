@@ -1,0 +1,36 @@
+---
+title: "Lean flow and Kanban"
+description: "Manage work in progress, queues, bottlenecks and delivery predictability using flow evidence."
+section: delivery
+order: 10
+difficulty: intermediate
+estimatedMinutes: 16
+related: [agile-team-design, agile-delivery-practices, agile-measurement]
+status: reviewed
+---
+
+## The physics of work
+
+A work item spends time being processed and waiting. Starting more work can increase waiting even when everyone is busy. Lean concerns itself with customer value, unnecessary work, delays, defects and learning. Kanban makes the service workflow visible, limits work in progress (WIP), establishes explicit flow policies and improves through feedback. A board alone does not constrain arrival or expose the cause of blocked work.
+
+Define the boundary: requested, ready, in progress, validation, delivered. Specify entry/exit criteria and what counts as blocked. Set a WIP limit at bottleneck stages and replenish when capacity becomes available. When a limit is reached, help finish or unblock current work instead of creating invisible side queues.
+
+## Little's law and variability
+
+For a stable system observed over a representative period, average WIP = average throughput × average cycle time, using consistent boundaries and units. If six items finish per week and mean WIP is 12, mean cycle time is about two weeks. If WIP rises to 18 while throughput remains six, mean cycle time rises to three weeks under comparable steady-state conditions. This relationship describes averages; individual items need not take two weeks.
+
+Lead time includes waiting from request; cycle time typically measures from work start to completion. Define your precise boundaries consistently. Track throughput, work-item age and cycle-time percentiles. A cumulative flow diagram with widening validation band suggests accumulating work; inspect causes before reallocating people.
+
+## A worked engineering intervention
+
+An integration team accepts ten requests per week but validates six. Its validation queue grows by roughly four per week. Adding developers to implementation increases upstream output but cannot resolve the validator's capacity constraint. The team limits implementation WIP, pairs QA and engineering on fixtures, automates repetitive checks and establishes a dedicated review window. Over the next three weeks compare arrivals, completions, age and defect escape rate.
+
+Class of service can accommodate urgent production defects, but define a strict expedite policy and its cost to ordinary work. If everything is urgent, forecasts become meaningless.
+
+## Judgment checkpoint
+
+When choosing fixed iterations versus flow-based delivery, consider whether work arrives continuously and varies in urgency, whether users benefit from a shared review cadence and whether the team can produce increments within that cadence. A team may use a planning/review cadence alongside WIP limits; the practices must preserve coherent accountabilities and flow policies.
+
+## Source
+
+Project Management Institute and Agile Alliance, *Agile Practice Guide* (2017), Sections 2.3, 3.2, 5.4 and Annex A3.4.

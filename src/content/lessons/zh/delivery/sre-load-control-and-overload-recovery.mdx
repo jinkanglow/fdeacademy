@@ -1,0 +1,34 @@
+---
+title: "容量、减载与过载恢复"
+description: "建模队列与需求、保护关键工作，避免级联重试并恢复。"
+section: delivery
+order: 58
+difficulty: advanced
+estimatedMinutes: 18
+related: [scalability-planning, systems-performance-engineering, sre-slo-engineering]
+status: reviewed
+---
+
+## 过载是反馈问题
+
+需求近容量，等待增长超时升。重试加困境需求，长队使截止后工作浪费。准入、限队、传截止、并发限、按优先减载及优雅退化保护服务。拒部分可保关键。
+
+均衡分流不能造容量。代表压测含请求成本依赖缓存故障。均CPU遮线程池内存连接热点饱和。定义实测容量包络留余。
+
+## 重试放大推演
+
+基流800请求/秒容量1000。25%超每次重试一遍，同服务总负载近1000。另一重层可超。限总2尝试传截止抖动退避重试预算降放大。重试语义安全；副作用幂等、查未知结果、勿立刻重显过载。
+
+稳态300请求/秒均系统时间0.2秒Little约60并发。延2秒吞吐稳定则600，可耗内存池。按已测容量设准入别无界队。
+
+## 恢复
+
+过载先减入或贵可选工作停重试风暴隔受影响分区恢复健康容量渐开。自动扩可迟或放大下游，验瓶颈可扩。迟滞防震荡。重启冷缓存先热或渐流防再过载。
+
+## 判断检查
+
+模型网关长提示饱和。限上下文队截、合格任务小批准模型、关键优先明确过载应答。比成功任务吞吐延迟质量成本；原始请求数不可伤重要用户。
+
+## 参考书籍
+
+Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne (eds.), *The Site Reliability Workbook*, O’Reilly Media, 2018, Chapters 11 and 17.

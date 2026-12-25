@@ -1,0 +1,32 @@
+---
+title: "What is turn-taking in a voice AI agent?"
+description: "Turn-taking decides when each participant should speak, listen or interrupt."
+section: ai-roadmap
+order: 1305
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-webrtc-vs-websocket-for-voice-ai, roadmap-endpointing-in-voice-agents]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Turn-taking decides when each participant should speak, listen or interrupt. It combines speech activity, endpoint estimates, conversational state and application policy. Semantic completion and acoustic silence are distinct signals.
+
+## Customer decision and evidence
+
+Customer says 'I need to change...' then pauses. Speaking immediately may disrupt intent; waiting indefinitely harms experience. Test completed questions, thought pauses, overlapping speech and backchannels, balancing premature starts and delay.
+
+## Decision checkpoint
+
+Decision metric — Measure premature response rate and excess silence separately, with downstream correction time. Optimize for complete turns and user resolution rather than lowest silence threshold.
+
+## Common questions and worked examples
+
+Endpointing estimates utterance completion; VAD speech activity alone is insufficient. Silence timeout depends on speaker, task and noise; human turn gaps often short but vary widely, do not impose universal milliseconds. Echo removal prevents agent speech being interpreted as caller input.
+
+An interruption should pause/cancel generated/synthesized/queued audio and align heard context; transactional effects remain separate. Walkthrough: caller selects booking, pauses mid-date, resumes, agent waits until complete, then user corrects during response; new turn invalidates draft/confirmation. Measure false endpoints, missed correction, stopped audio and confirmed business state.
+
+## Applied example verification
+
+- At 20 ms frames a 600 ms silence threshold needs 30 silent frames. Combine VAD, text completeness and prosody with separate end-of-turn and interruption decisions. Replay completed requests, mid-thought pauses, acknowledgments and corrections; tune on false cutoffs, missed interruptions and response delay across speaker groups.

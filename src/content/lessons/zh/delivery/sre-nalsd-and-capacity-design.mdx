@@ -1,0 +1,28 @@
+---
+title: "非抽象大型系统设计与容量推理"
+description: "将架构转化为显式需求、存储、带宽、冗余与故障假设。"
+section: delivery
+order: 59
+difficulty: advanced
+estimatedMinutes: 18
+related: [scalability-planning, data-intensive-systems, sre-load-control-and-overload-recovery]
+status: reviewed
+---
+
+## NALSD由抽象至数量
+
+从功能SLO需求起，画简设计量资源。按需单进程逐分区副本区域故障域。容量算暴露假设瓶颈。数量级探索与采购尺寸区分，真实基准余量定生产。
+
+## 服务尺寸推演
+
+文档API峰2000请求/秒，均请求10KiB响应40KiB。入约19.5MiB/s出78.1另协议。单实例所需p95下250请求/秒，8实例无余量；目标利用70%，ceil(2000/(250×0.7))=12。需三均区失一区仍70%服务，剩区需12，简模型配18每区6。
+
+1000万记录均2KiB原约19.1GiB，3副本57.2GiB另索引元数据压缩备份。测读写偏缓存命中复制带宽重建时间。可用依共模故障仲裁，非副本数单独。
+
+## 判断检查
+
+完美均衡假设热点键可失。测真实分布故障转移退依赖。说明吞吐尾延资源预算分区一致恢复目标未知。数量推理暴露约束则修架构。
+
+## 参考书籍
+
+Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne (eds.), *The Site Reliability Workbook*, O’Reilly Media, 2018, Chapter 12.

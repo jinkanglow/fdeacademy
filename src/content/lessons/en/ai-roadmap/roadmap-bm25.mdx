@@ -1,0 +1,53 @@
+---
+title: "How does BM25 work?"
+description: "BM25 combines inverse document frequency, saturating term frequency and document length normalization."
+section: ai-roadmap
+order: 509
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-inverted-index, roadmap-sparse-vs-dense-embeddings]
+status: reviewed
+---
+
+## Underlying mechanism
+
+BM25 combines inverse document frequency, saturating term frequency and document length normalization. The parameters k1 and b control saturation and length correction; implementation details vary. It is useful for rare terms and precise lexical matches.
+
+## Customer decision and evidence
+
+For k1=1.2, b=.75 and average-length doc, frequency 3 contributes 1.57 before IDF; frequency 6 contributes 1.83. Repetition gives diminishing returns. Tune on representative queries and retain exact identifier matching.
+
+## Decision checkpoint
+
+Tuning check — Evaluate identifier vs common-language slices; adjust analyzer before k1/b when terms are missing or broken. A ranking hyperparameter cannot recover tokens discarded in ingestion.
+
+## Common questions and worked examples
+
+BM means best matching in the Okapi BM25 ranking family; conventional BM25 is a lexical scoring function requiring term statistics and parameters, not neural training or GPU. It uses inverse document frequency and saturating frequency with document-length adjustment, typically over posting lists rather than scanning every document. One common IDF is ln(1+(N-df+.5)/(df+.5)); for N=1000, df=10 it is about 4.56, for df=500 about .693.
+
+With frequency 2,k1=1.2,b=.75, dl=avgdl, term factor 4.4/3.2=1.375, multiplying IDF. Synonyms need analyzer expansion, query rewriting or semantic retrieval. Tune k1,b on labels, not arbitrary defaults; exact ranking details depend on engine.
+
+### Reproducible calculation and test
+
+Compute IDF and length-normalized TF together across a small collection. Only the scoring function is illustrated; real engines use analyzers and efficient indexes.
+
+```python
+from math import log
+docs = ["valve red valve", "blue valve", "red label", "repair pump"]
+tokens = [d.split() for d in docs]
+avgdl = sum(map(len, tokens)) / len(tokens)
+def score(doc, terms, k1=1.2, b=.75):
+    result = 0
+    for term in terms:
+        df = sum(term in d for d in tokens)
+        idf = log(1 + (len(tokens)-df+.5)/(df+.5))
+        f = doc.count(term)
+        result += idf * f*(k1+1)/(f+k1*(1-b+b*len(doc)/avgdl))
+    return result
+ranking = sorted(range(len(docs)), key=lambda i: -score(tokens[i], ["red","valve"]))
+assert ranking[0] == 0
+```
+
+## Applied example verification
+
+- With N=100 and document frequency 5, smoothed IDF ln(1+(95.5/5.5)) is about 2.91. For k1=1.2,b=0.75 and average-length document, term frequency 1 gets factor 1, frequency 10 gets 1.96: saturation reduces repetition advantage. Compare equal term counts at half and double average length; tune on judged rankings and keep rare identifiers intact.

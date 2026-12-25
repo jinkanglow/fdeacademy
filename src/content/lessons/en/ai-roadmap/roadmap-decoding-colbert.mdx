@@ -1,0 +1,42 @@
+---
+title: "What is ColBERT? Late Interaction Retrieval Explained"
+description: "ColBERT independently encodes query and document tokens and uses late interaction: for each query token, select the maximum similarity across document tokens and sum."
+section: ai-roadmap
+order: 518
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-do-query-rewriting-and-multi-query-retrieval-work, roadmap-how-do-image-embeddings-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+ColBERT independently encodes query and document tokens and uses late interaction: for each query token, select the maximum similarity across document tokens and sum. Token-level representations retain finer matching at extra index cost.
+
+## Customer decision and evidence
+
+For query tokens red and valve, highest similarities .9 and .8 give 1.7. Matches could come from unrelated phrases; validate conjunction and negation. Compare recall and storage against dense bi-encoder plus reranker.
+
+## Decision checkpoint
+
+Index sizing — Count token vectors stored per passage, dimension and precision; estimate footprint versus one-vector-per-passage store. Verify MaxSim improves distinction on exact terms and negation tests before expanding corpus.
+
+## Common questions and worked examples
+
+ColBERT separately encodes document/query tokens, so document token vectors can be precomputed while cross-encoder joint attention depends on both. Late interaction may improve fine matching over single-vector encoders but costs storage/query work, not universal superiority. With suitable indexing/pruning ColBERT can retrieve first-stage or rerank, including RAG; concept extends to other modalities with compatible token/patch representations.
+
+Example query vectors two tokens and document three, cosine score rows [.8,.1,.3], [.2,.6,.4]; MaxSim=.8+.6=1.4. Compare with compressed index and bi-encoder/cross-encoder on exact entities and negation; note separate maxima don't enforce adjacency.
+
+### Reproducible calculation and test
+
+Each query token contributes its maximum similarity, not its average; this score doesn't enforce phrase adjacency.
+
+```python
+similarities = [[.8, .1, .3], [.2, .6, .4]]
+maxsim = sum(max(row) for row in similarities)
+assert abs(maxsim - 1.4) < 1e-9
+```
+
+## Applied example verification
+
+- For two query tokens with best document similarities 0.9 and 0.7, MaxSim sums to 1.6 even with extra irrelevant tokens. An alternative document with maxima 0.8 and 0.4 scores 1.2; two-way softmax positive probability about 0.599, loss 0.513 nats. Test missing exact terms, long passages and multi-vector storage.

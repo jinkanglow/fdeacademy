@@ -1,0 +1,114 @@
+---
+title: "How does a Vector Database work?"
+description: "A vector store maintains embeddings, IDs, metadata and similarity indexes."
+section: ai-roadmap
+order: 503
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-embedding-model, roadmap-vector-database-vs-relational-database]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="vd-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <radialGradient id="vd-query" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4a9eff" stop-opacity="0.3"/><stop offset="100%" stop-color="#4a9eff" stop-opacity="0"/></radialGradient>
+    <filter id="vd-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  {/* TABLE */}
+  <g transform="translate(360,380)">
+    <path d="M-280,0 L0,-70 L280,0 L0,70 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,14 L0,84 L0,70 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M280,0 L280,14 L0,84 L0,70 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-250" y="10" width="8" height="50" rx="1" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <rect x="242" y="10" width="8" height="50" rx="1" fill="#1e2430" stroke="#1e2430" stroke-width="0.4"/>
+    <circle cx="-240" cy="-10" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="240" cy="-10" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+  </g>
+  {/* STAR CHART paper on table */}
+  <g transform="translate(360,340)">
+    <path d="M-200,0 L0,-55 L200,0 L0,55 Z" fill="#1a2235" stroke="#2a3a55" stroke-width="0.5"/>
+    <line x1="-150" y1="12" x2="150" y2="-28" stroke="#1e2a40" stroke-width="0.3"/>
+    <line x1="-150" y1="-12" x2="150" y2="28" stroke="#1e2a40" stroke-width="0.3"/>
+    <line x1="0" y1="-55" x2="0" y2="55" stroke="#1e2a40" stroke-width="0.3"/>
+    <line x1="-200" y1="0" x2="200" y2="0" stroke="#1e2a40" stroke-width="0.3"/>
+    {/* Cluster A stars */}
+    <circle cx="-80" cy="-15" r="3" fill="#4a9eff" opacity="0.8"/><circle cx="-80" cy="-15" r="1" fill="#e8ecf0"/>
+    <circle cx="-65" cy="-22" r="2.5" fill="#4a9eff" opacity="0.7"/>
+    <circle cx="-72" cy="-8" r="2" fill="#4a9eff" opacity="0.6"/>
+    {/* Cluster B stars */}
+    <circle cx="60" cy="20" r="3" fill="#4aff8b" opacity="0.8"/><circle cx="60" cy="20" r="1" fill="#e8ecf0"/>
+    <circle cx="75" cy="15" r="2.5" fill="#4aff8b" opacity="0.7"/>
+    <circle cx="50" cy="28" r="2" fill="#4aff8b" opacity="0.6"/>
+    {/* Cluster C stars */}
+    <circle cx="20" cy="-35" r="2.5" fill="#ff6b4a" opacity="0.7"/>
+    <circle cx="10" cy="-28" r="3" fill="#ff6b4a" opacity="0.8"/><circle cx="10" cy="-28" r="1" fill="#e8ecf0"/>
+    {/* Query with neighbor radius */}
+    <circle cx="-50" cy="5" r="45" fill="url(#vd-query)" stroke="#4a9eff" stroke-width="0.5" stroke-dasharray="3,3"/>
+    <circle cx="-50" cy="5" r="5" fill="#4a9eff" filter="url(#vd-glow)"/>
+    <text x="-50" y="2" text-anchor="middle" font-family="monospace" font-size="6" fill="#0d1117" font-weight="bold">Q</text>
+    <line x1="-50" y1="5" x2="-80" y2="-15" stroke="#4a9eff" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.6"/>
+    <line x1="-50" y1="5" x2="-72" y2="-8" stroke="#4a9eff" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5"/>
+  </g>
+  {/* COMPASS ROSE */}
+  <g transform="translate(500,370)">
+    <circle cx="0" cy="0" r="20" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
+    <line x1="0" y1="-16" x2="0" y2="16" stroke="#3d4a5c" stroke-width="0.4"/>
+    <line x1="-16" y1="0" x2="16" y2="0" stroke="#3d4a5c" stroke-width="0.4"/>
+    <polygon points="0,-14 3,4 -3,4" fill="#ff6b4a" opacity="0.8"/>
+    <polygon points="0,14 3,-4 -3,-4" fill="#3d4a5c"/>
+    <circle cx="0" cy="0" r="2.5" fill="url(#vd-brass)" stroke="#806020" stroke-width="0.3"/>
+  </g>
+  {/* SEXTANT */}
+  <g transform="translate(180,350)">
+    <path d="M-25,10 Q0,-20 25,10" fill="none" stroke="url(#vd-brass)" stroke-width="2.5"/>
+    <line x1="0" y1="-18" x2="0" y2="12" stroke="#c8a84a" stroke-width="1.5"/>
+    <line x1="0" y1="-18" x2="15" y2="8" stroke="#a08030" stroke-width="1"/>
+    <rect x="-3" y="-22" width="6" height="8" rx="1" fill="#6a7d94" stroke="#4a5a6e" stroke-width="0.3"/>
+  </g>
+  {/* RULER */}
+  <g transform="translate(300,395)">
+    <rect x="-60" y="-3" width="120" height="6" rx="1" fill="url(#vd-brass)" stroke="#806020" stroke-width="0.3"/>
+    <line x1="-50" y1="-3" x2="-50" y2="3" stroke="#806020" stroke-width="0.3"/>
+    <line x1="-30" y1="-3" x2="-30" y2="3" stroke="#806020" stroke-width="0.3"/>
+    <line x1="-10" y1="-3" x2="-10" y2="3" stroke="#806020" stroke-width="0.3"/>
+    <line x1="10" y1="-3" x2="10" y2="3" stroke="#806020" stroke-width="0.3"/>
+    <line x1="30" y1="-3" x2="30" y2="3" stroke="#806020" stroke-width="0.3"/>
+    <line x1="50" y1="-3" x2="50" y2="3" stroke="#806020" stroke-width="0.3"/>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">STAR CHART NAVIGATOR</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Vectors plotted as stars · nearest neighbors by proximity search</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">ANN search · cosine distance · k=3</text>
+</svg>
+<figcaption>A vector database as a star chart: each embedding is a star plotted by coordinates. The query point (Q) searches for nearest neighbors within a radius — similar meanings cluster like constellations.</figcaption>
+</figure>
+
+## Underlying mechanism
+
+A vector store maintains embeddings, IDs, metadata and similarity indexes. Index build, updates, filtering and distributed placement influence recall and freshness. It usually complements a system of record.
+
+## Customer decision and evidence
+
+An update changes a document's permissions, but old vectors remain. Test deletion propagation, filtered ANN recall and replication lag. Choose operational guarantees before evaluating database branding; retrieval must never expose revoked content.
+
+## Decision checkpoint
+
+Recovery check — Delete and reinsert documents while replicas restart. Verify index version and source-of-record consistency at query time, especially permission metadata; stale result must fail closed.
+
+## Common questions and worked examples
+
+A relational system with a vector extension such as pgvector can support similarity search; dedicated storage may help at larger workloads but requires operational justification. Pre-filter limits candidates before or during ANN; post-filter can leave too few eligible hits and must never expose unauthorized data. Exact and approximate indexes differ; choose cosine/dot/Euclidean according to training and normalization.
+
+RAG can use lexical, structured or small exact in-memory retrieval without a dedicated vector database. Test 1000 authorized vs 99k unauthorized vectors under highly selective ACL; compare exact filtered ground truth, ANN recall, latency and index freshness. Select a supported filter strategy, not merely larger top-k.
+
+## Applied example verification
+
+- Store a stable document ID, embedding version, raw content pointer and typed tenant/date metadata. Exact SKU lookup uses indexed equality; paraphrases use semantic search. Combine authorization filters with vector search and test version mismatch, duplicate IDs and stale deletion. Relational extensions can implement this contract too.
+
+- For q=(1,0), A=(2,0), B=(1,1), cosine ranks A higher, Euclidean ties both at distance 1 and dot product ranks A higher. On unit vectors squared L2=2-2cosine. Test normalization and ordering semantics; zero vectors require explicit handling.
+
+- Ten million 768-dimensional vectors require 7.68 billion component comparisons per brute-force scan and roughly 30.72 GB raw float32 storage. HNSW navigates a proximity graph; IVF probes selected centroid lists. With 100 balanced IVF lists and 5 probes, roughly 5% candidates scanned. Compare recall@10 against exact ground truth across tenant filter selectivity and p95 at concurrency.
+
+- For 128 dimensions split into eight groups with 256 centroids each, PQ uses eight one-byte codes per vector versus 512 bytes raw. Codebooks and index metadata add overhead. Compare compressed rankings with exact L2, rerank top candidates using originals, and verify IDs and squared-distance conventions in a fixture.

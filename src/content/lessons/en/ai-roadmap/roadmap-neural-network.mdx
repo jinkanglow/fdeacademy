@@ -1,0 +1,139 @@
+---
+title: "What is a Neural Network and How Does It Work?"
+description: "A neuron applies weighted sum plus bias and activation."
+section: ai-roadmap
+order: 110
+difficulty: beginner
+estimatedMinutes: 12
+related: [ml-decision-foundations, training-and-context-mechanics, roadmap-precision-vs-recall, roadmap-activation-functions]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="nn-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <filter id="nn-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  {/* PINBALL CABINET */}
+  <g transform="translate(360,250)">
+    {/* Cabinet sides */}
+    <path d="M-180,-180 L0,-230 L180,-180 L180,130 L0,180 L-180,130 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.8"/>
+    {/* Playfield (tilted glass top) */}
+    <path d="M-170,-170 L0,-218 L170,-170 L170,120 L0,168 L-170,120 Z" fill="#0a1628" stroke="#1e2a40" stroke-width="0.5"/>
+    {/* Glass reflection */}
+    <path d="M-150,-160 L0,-200 L50,-185" fill="none" stroke="#2a3a55" stroke-width="0.3" opacity="0.3"/>
+  </g>
+  {/* INPUT LAYER — flippers at bottom */}
+  <g transform="translate(360,380)">
+    {/* Left flipper */}
+    <rect x="-80" y="-5" width="50" height="10" rx="3" fill="url(#nn-brass)" stroke="#806020" stroke-width="0.5" transform="rotate(20,-55,0)"/>
+    {/* Right flipper */}
+    <rect x="30" y="-5" width="50" height="10" rx="3" fill="url(#nn-brass)" stroke="#806020" stroke-width="0.5" transform="rotate(-20,55,0)"/>
+    {/* Flipper pivots */}
+    <circle cx="-55" cy="0" r="4" fill="#5a6b80" stroke="#2a3040" stroke-width="0.5"/>
+    <circle cx="55" cy="0" r="4" fill="#5a6b80" stroke="#2a3040" stroke-width="0.5"/>
+    <text x="0" y="25" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">INPUT LAYER</text>
+  </g>
+  {/* HIDDEN LAYER 1 — bumpers row */}
+  <g transform="translate(360,300)">
+    <circle cx="-80" cy="0" r="16" fill="#1e2430" stroke="#4a9eff" stroke-width="1"/>
+    <circle cx="-80" cy="0" r="10" fill="#0d1117"/>
+    <circle cx="-80" cy="0" r="4" fill="#4a9eff" opacity="0.6" filter="url(#nn-glow)"/>
+    <circle cx="0" cy="-15" r="16" fill="#1e2430" stroke="#4a9eff" stroke-width="1"/>
+    <circle cx="0" cy="-15" r="10" fill="#0d1117"/>
+    <circle cx="0" cy="-15" r="4" fill="#4a9eff" opacity="0.6" filter="url(#nn-glow)"/>
+    <circle cx="80" cy="0" r="16" fill="#1e2430" stroke="#4a9eff" stroke-width="1"/>
+    <circle cx="80" cy="0" r="10" fill="#0d1117"/>
+    <circle cx="80" cy="0" r="4" fill="#4a9eff" opacity="0.6" filter="url(#nn-glow)"/>
+    <text x="130" y="5" font-family="monospace" font-size="6" fill="#4a9eff">HIDDEN 1</text>
+  </g>
+  {/* HIDDEN LAYER 2 — slingshots */}
+  <g transform="translate(360,220)">
+    <circle cx="-50" cy="0" r="14" fill="#1e2430" stroke="#4aff8b" stroke-width="1"/>
+    <circle cx="-50" cy="0" r="8" fill="#0d1117"/>
+    <circle cx="-50" cy="0" r="3" fill="#4aff8b" opacity="0.6" filter="url(#nn-glow)"/>
+    <circle cx="50" cy="0" r="14" fill="#1e2430" stroke="#4aff8b" stroke-width="1"/>
+    <circle cx="50" cy="0" r="8" fill="#0d1117"/>
+    <circle cx="50" cy="0" r="3" fill="#4aff8b" opacity="0.6" filter="url(#nn-glow)"/>
+    <text x="100" y="5" font-family="monospace" font-size="6" fill="#4aff8b">HIDDEN 2</text>
+  </g>
+  {/* OUTPUT LAYER — scoring targets at top */}
+  <g transform="translate(360,140)">
+    <rect x="-70" y="-12" width="30" height="24" rx="3" fill="#1e2430" stroke="#ff6b4a" stroke-width="1"/>
+    <text x="-55" y="5" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b4a">100</text>
+    <rect x="-15" y="-12" width="30" height="24" rx="3" fill="#1e2430" stroke="#ff6b4a" stroke-width="1"/>
+    <text x="0" y="5" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b4a">500</text>
+    <rect x="40" y="-12" width="30" height="24" rx="3" fill="#1e2430" stroke="#ff6b4a" stroke-width="1"/>
+    <text x="55" y="5" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b4a">1000</text>
+    <text x="105" y="5" font-family="monospace" font-size="6" fill="#ff6b4a">OUTPUT</text>
+  </g>
+  {/* WEIGHTED PATHS — connections between layers */}
+  <g opacity="0.3">
+    {/* Input to hidden 1 */}
+    <line x1="310" y1="370" x2="280" y2="300" stroke="#4a9eff" stroke-width="1.5"/>
+    <line x1="310" y1="370" x2="360" y2="285" stroke="#4a9eff" stroke-width="0.8"/>
+    <line x1="410" y1="370" x2="440" y2="300" stroke="#4a9eff" stroke-width="1.5"/>
+    <line x1="410" y1="370" x2="360" y2="285" stroke="#4a9eff" stroke-width="0.8"/>
+    {/* Hidden 1 to hidden 2 */}
+    <line x1="280" y1="300" x2="310" y2="220" stroke="#4aff8b" stroke-width="1.2"/>
+    <line x1="360" y1="285" x2="310" y2="220" stroke="#4aff8b" stroke-width="0.8"/>
+    <line x1="360" y1="285" x2="410" y2="220" stroke="#4aff8b" stroke-width="1"/>
+    <line x1="440" y1="300" x2="410" y2="220" stroke="#4aff8b" stroke-width="1.2"/>
+    {/* Hidden 2 to output */}
+    <line x1="310" y1="220" x2="305" y2="140" stroke="#ff6b4a" stroke-width="0.8"/>
+    <line x1="310" y1="220" x2="360" y2="140" stroke="#ff6b4a" stroke-width="1.5"/>
+    <line x1="410" y1="220" x2="360" y2="140" stroke="#ff6b4a" stroke-width="1"/>
+    <line x1="410" y1="220" x2="415" y2="140" stroke="#ff6b4a" stroke-width="1.2"/>
+  </g>
+  {/* BALL (signal) */}
+  <circle cx="340" cy="260" r="6" fill="#e8ecf0" stroke="#b8c4d0" stroke-width="0.5" filter="url(#nn-glow)"/>
+  {/* SCORE DISPLAY */}
+  <g transform="translate(360,80)">
+    <rect x="-50" y="-12" width="100" height="24" rx="3" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    <text x="0" y="5" text-anchor="middle" font-family="monospace" font-size="10" fill="#e8ecf0">SCORE: 500</text>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 12</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">PINBALL MACHINE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Signal bounces through weighted bumper layers to scoring targets</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">2 hidden layers · weighted paths · activation bumpers</text>
+</svg>
+<figcaption>A neural network as a pinball machine: the ball (signal) enters through flippers (input layer), bounces off bumpers (hidden-layer neurons) along weighted paths (connection strengths), and hits scoring targets (output layer). Heavier lines mean stronger weights.</figcaption>
+</figure>
+
+## Underlying mechanism
+
+A neuron applies weighted sum plus bias and activation. Composed layers represent nonlinear mappings; backpropagation propagates loss derivatives through the computation graph and the optimizer updates weights.
+
+## Customer decision and evidence
+
+For x=(2,3), w=(0.5,-1), b=1, z=-1 and ReLU produces zero. Negative ReLU receives zero local gradient. Inspect layer activations, gradient norms and baseline accuracy before assuming more layers solve poor quality.
+
+## Decision checkpoint
+
+Sanity check — Train on a tiny clean dataset until near-perfect fit before full training. Failure suggests implementation, labels or optimization errors; success does not prove generalization. Check tensor shapes and loss gradients.
+
+## Common questions and worked examples
+
+A neuron is a numerical operation loosely inspired by biology; deep learning typically stacks many trainable transformations. Parameter count includes learned weights, biases and other trainable arrays, not number of neurons or stored facts. A two-layer example: x=(1,2), hidden preactivation (1, -1), ReLU -&gt; (1,0), output weights (3,4) and bias .5 predict 3.5.
+
+For target 4, squared loss .25 and derivative at output -1; the active hidden path receives gradient -3, the inactive ReLU path zero. Learning rate determines the scale of parameter changes along gradients; too large diverges, too small slows. Modern LLMs are neural networks with attention/MLP/normalization and large learned representations.
+
+Test layer sizes, activation histograms, gradient norms and training vs validation curves before scaling parameter count.
+
+### Reproducible calculation and test
+
+Verify a two-layer forward pass and inactive ReLU path for a simplified network.
+
+```python
+hidden = [max(0, z) for z in [1, -1]]
+prediction = sum(x*w for x,w in zip(hidden,[3,4])) + .5
+assert prediction == 3.5
+d_output = 2*(prediction-4)
+assert d_output*3 == -3
+assert d_output*4*0 == 0
+```
+
+## Applied example verification
+
+- In a two-feature predictor, coefficient magnitude is interpretable only relative to scaling; an hours coefficient and minutes coefficient can represent same effect at different magnitudes. Bias shifts baseline. For prediction 3.5 vs target 5, squared error 2.25 and output derivative -3; gradients multiply downstream weights and activation derivatives. A local downhill step is not proof of global optimum; inspect learning-rate sensitivity and gradients, and verify on independent outcomes.

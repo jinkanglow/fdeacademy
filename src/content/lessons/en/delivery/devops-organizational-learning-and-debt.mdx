@@ -1,0 +1,54 @@
+---
+title: "Organizational learning, reusable platforms and technical debt"
+description: "Convert local discoveries into reusable engineering capabilities and reserve improvement capacity."
+section: delivery
+order: 47
+difficulty: intermediate
+estimatedMinutes: 18
+related: [knowledge-management, technical-debt, devops-incident-learning-and-resilience]
+status: reviewed
+---
+
+## Local learning has limited value until it transfers
+
+A team discovers a safe pattern for a database migration. Sharing a meeting recording is useful but many teams may repeat the mistake if the pattern is hard to find or apply. Convert the learning into a documented decision, reusable library/template, automated test or shared platform service. Store it in a discoverable versioned location with owner, supported contexts, constraints, maintenance and adoption feedback. Chat-based automation can capture operational knowledge, but privileged commands need scoped authorization and audit.
+
+A common platform should reduce cognitive load, make secure defaults easy and preserve service team autonomy. Treat internal developers as users; measure setup time, success rates, support demand and outcome. Shared repositories and communities of practice help collaboration; choose access boundaries that protect proprietary/customer material. A central standard that creates long queues can outweigh its reuse benefits.
+
+## Technical debt and reserved capacity
+
+Debt is a future cost of a present design decision. Track cause, affected work, expected recurring cost, operational exposure and repayment trigger. A recurring manual deploy step costs 15 minutes × 40 releases/month = 10 hours/month. Automation requiring 30 hours pays back in about three months if savings persist, before maintenance and risk. Evaluate quality and toil reduction, not only direct labor.
+
+Reserve improvement capacity in regular planning. Prioritize experiments and debt items by expected effect on constraint, risk and quality. Avoid a fixed percentage that ignores actual service reliability. Learning includes teaching, pairing, internal technical talks, practice outside emergency work and cross-team communities. Give participants time and ability to apply improvements.
+
+## Applied transfer
+
+An FDE creates a robust evaluation harness for one customer. Extract general test structure, synthetic fixtures and policy interfaces after rights/data review. Keep customer-specific rules and records scoped. Another team adopts the harness with its own thresholds and compares setup time, defect detection and maintenance. Incorporate feedback and assign ownership. One successful transfer is evidence of reuse; broad adoption needs context fit.
+
+## Judgment checkpoint
+
+If a debt backlog grows despite improvement days, examine whether debt work addresses the actual constraint and whether new debt is continually created by incentives or deadlines. Establish preventive engineering practices and measurable repayment outcomes.
+
+## Case analysis and visual interpretation
+
+- **Chapter 20 · 01** — Hubot chat automation shows operational knowledge can be encoded in discoverable commands. Use narrow typed actions with identity, policy, audit, idempotency and clear output; incident discussion can link evidence and decisions. Automate safe routine paths, preserve escalation and access scope. Measure reduced repeated work and successful self-service.
+
+- **Chapter 20 · 02** — Make reusable code, tests and operational requirements discoverable with owner, version, support and context. A test can document behavior but not business rationale or every failure mode. Add operational stories for monitoring, recovery, security and capacity to backlog; verify usage in another service and maintenance ownership.
+
+- **Chapter 20 · 03** — Etsy stack standardization and Target crowdsourced governance illustrate balancing local innovation with support cost. Compare new database with existing supported alternative using reliability, data model, recovery, skills and migration. Maintain approved default and explicit experiment/exception path with review. Measure burden and performance rather than enforcing uniformity for its own sake.
+
+- **Chapter 21 · 01** — Target thirty-day Dojo example illustrates focused improvement on real work with coaches and short feedback. Reserve capacity for specific debt and reliability hypothesis, baseline and demo, then review transfer to normal team. Avoid measuring attendance; measure independent capability and lasting removal of toil.
+
+- **Chapter 21 · 02** — Learning-loop figure and internal conferences highlight teaching, retrieval practice and practical application. Pair, demonstrate, document rationale, let another team apply under its conditions and collect feedback. Conference exposure alone does not change work. Track adopted patterns, reductions in repeated failures and maintenance.
+
+- **Figure 21.1** — The learning loop connects alignment, sensing, response, experiment, distillation and sharing. Verify applying the learned pattern changes outcomes.
+
+## Distinct case transfer decisions
+
+- Etsy: one team introducing a new database creates hidden system-wide support obligations. Cost data backup, restore, telemetry, patching, hiring, failover and migration in the comparison. Reject or accept based on total lifecycle burden and demonstrated benefit, and document why supported alternatives are insufficient.
+
+- Target: community-maintained guidance can record recommended, experimental and discouraged technologies with scope, owner and expiration. Make proposals reviewable, include security/operational evidence and verify periodic reassessment. Required controls remain enforced; feedback updates guidance when conditions change.
+
+## Source
+
+Gene Kim, Jez Humble, Patrick Debois, John Willis, and Nicole Forsgren, *The DevOps Handbook*, 2nd ed., IT Revolution Press, 2021, Chapters 20–21.

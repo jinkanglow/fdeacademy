@@ -1,0 +1,45 @@
+---
+title: "What is Byte Pair Encoding (BPE) in LLMs?"
+description: "Byte-pair encoding learns repeated adjacent pair merges from a corpus."
+section: ai-roadmap
+order: 207
+difficulty: intermediate
+estimatedMinutes: 12
+related: [model-engineering, model-selection-and-inference, roadmap-tokenization-in-llms, roadmap-what-are-embeddings]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Byte-pair encoding learns repeated adjacent pair merges from a corpus. The chosen merge order and vocabulary determine segmentation; many variants begin from bytes or character units. Common fragments become single tokens, while rare forms remain several.
+
+## Customer decision and evidence
+
+For a toy corpus repeating ab, the first merge may create ab, then repeated ab pairs can merge further. Changing the vocabulary invalidates token IDs expected by existing weights. Evaluate unusual IDs and mixed-language costs before changing tokenizer.
+
+## Decision checkpoint
+
+Migration test — Compare byte/character round-trip and normalized text under both tokenizers. If weights were trained with old IDs, do not pair them with the new vocabulary without compatible adaptation.
+
+## Common questions and worked examples
+
+Word-level vocabularies struggle with rare words, character-level sequences are long, and BPE merges frequent pieces to balance both. Vocabulary size varies across models and can be tens or hundreds of thousands; larger vocabulary trades embedding/output-head size for fewer tokens. Learned BPE applies merge ranks according to its implementation, not a generic greedy longest-substring rule.
+
+Toy counts: repeated xy and xz; if xy is most common, merge x+y→xy first, then learn later merges from the updated corpus. Byte-level coverage usually avoids unknown words, whereas character vocabularies with incomplete coverage may use unknown/fallback tokens. Validate byte-to-text roundtrip and special-token handling instead of assuming every BPE variant handles arbitrary Unicode identically.
+
+### Reproducible calculation and test
+
+Count adjacent pair frequencies and perform a single merge in an illustrative character corpus; production byte-level tokenizers add additional rules.
+
+```python
+from collections import Counter
+words = [list(w) for w in ["xy", "xy", "xz", "xy"]]
+pairs = Counter(pair for word in words for pair in zip(word, word[1:]))
+assert pairs.most_common(1)[0] == (("x", "y"), 3)
+merged = [["xy"] if w == ["x", "y"] else w for w in words]
+assert merged == [["xy"], ["xy"], ["x", "z"], ["xy"]]
+```
+
+## Applied example verification
+
+- With corpus ab ab ac, pair ab occurs twice versus ac once. Merge ab first; encode abc as ab,c when no further applicable merge exists. Ties need deterministic ordering. Character vocabularies can miss unseen Unicode characters; bytes cover all encoded inputs. Compare vocabulary size against actual token count, multilingual coverage and output matrix size.

@@ -1,0 +1,32 @@
+---
+title: "How does a voice agent handle long pauses when the user is thinking?"
+description: "Long pauses can reflect cognition rather than turn completion."
+section: ai-roadmap
+order: 1310
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-voice-agents-cutting-users-off, roadmap-unfinished-input-in-voice-agents]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Long pauses can reflect cognition rather than turn completion. Acoustic inactivity alone is ambiguous; unfinished syntax, field completeness and speaker patterns can support adaptive waiting. Long silence still needs a user-friendly timeout.
+
+## Customer decision and evidence
+
+For 'the account number is ...' and a two-second pause, wait within a field-specific budget or gently ask whether they need more time. Distinguish user abandonment from thinking and measure repeated prompts and total task time.
+
+## Decision checkpoint
+
+Escalation rule — After bounded silence, offer a brief prompt or alternative input rather than declare intent resolved. Measure user resumes, repeats and disconnects across different pause patterns.
+
+## Common questions and worked examples
+
+Wait time depends on user pace, task and context; VAD only detects activity, not intent completeness. Fillers may indicate thinking, though noise and languages vary. Explicit 'hold on' should set a bounded waiting state, offer resumption/timeout policy rather than proceed.
+
+Card/account numbers are hard because pauses between groups, ambiguous digits and sensitive handling; prefer approved secure entry channel where applicable and avoid unrestricted transcript/logging. Example user says 'one two three...' waits then gives rest, preserve provisional digits but don't commit lookup or payment. Test extended silence, hold/resume, incomplete field and disconnect.
+
+## Applied example verification
+
+- Use a requested field with deliberate two-second thinking pause. Short fixed timer cuts off; longer timer delays completed turns. Condition on expected field completeness, acoustic cues and recent pace, allow explicit wait requests and bounded clarification. Test silence vs disconnection and accessibility needs.

@@ -1,0 +1,30 @@
+---
+title: "Understandable architecture and security change readiness"
+description: "Reduce accidental complexity and create systems that can be patched, migrated and understood under stress."
+section: delivery
+order: 66
+difficulty: advanced
+estimatedMinutes: 18
+related: [sre-toil-and-simplicity, devops-evolutionary-architecture, sre-configuration-engineering]
+status: reviewed
+---
+
+## Understandability is operational capability
+
+A responder must know system boundaries, ownership, dependencies, invariants, data flows and effective configuration. Hidden coupling and custom abstractions make it difficult to identify blast radius or validate recovery. Use consistent naming, small interfaces, explicit state transitions, well-defined errors, readable code, maintained diagrams and runbooks. Documentation must be verified against actual deployment and changes.
+
+Security landscape changes as vulnerabilities, dependency versions, attacker capabilities and requirements evolve. Design for patchability: inventory versions, clear owners, compatible interfaces, deployment automation, staged exposure, reversible changes and replacements. A vulnerable dependency may need immediate mitigation followed by a permanent patch. Distinguish emergency protection from normal evolution and ensure approval paths match urgency.
+
+## Worked migration
+
+A commonly used library has a newly discovered vulnerability. Inventory affected artifacts and reachable code paths across environments. Determine exposure and possibly restrict affected endpoint or access pending patch. Build pinned updated artifact, run targeted vulnerability and regression tests, stage release, monitor and verify version coverage. If an obsolete service cannot upgrade, isolate, apply approved compensating control and set retirement deadline. Track exceptions and residual exposure. Do not infer safety merely from updating package manifests; verify deployed runtime.
+
+Separate cryptographic policy from hardcoded algorithms where feasible. Version protocol/configuration, support safe rotation and compatibility. Avoid allowing unsupported fallback algorithms simply to make migration smooth. Design compatibility windows and retire old behavior after evidence.
+
+## Judgment checkpoint
+
+A new abstraction saves initial coding but hides credentials, retries and errors. Evaluate whether it supports troubleshootability, safe defaults, testing and replacement. If responders cannot reconstruct behavior during an incident, sustained delivery velocity and recovery will suffer.
+
+## Source
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapters 6–7.

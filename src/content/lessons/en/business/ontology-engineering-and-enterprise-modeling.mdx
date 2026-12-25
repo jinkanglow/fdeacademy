@@ -1,0 +1,194 @@
+---
+title: Ontology Engineering and Human-Centric Enterprise Modeling
+description: Choose and validate formal semantic models and organizational transaction models without confusing their claims or responsibilities.
+section: business
+order: 12
+difficulty: advanced
+estimatedMinutes: 34
+related: [business-rule-formalization, business-process-modeling, decision-intelligence-and-regtech, knowledge-graph-engineering, domain-driven-design, bpm-lifecycle-and-intelligence]
+status: reviewed
+---
+
+“Ontology” names more than one modeling tradition. Formal ontology engineering makes explicit what domain terms mean and what follows logically from stated axioms. Enterprise Ontology in the DEMO tradition models the human organization through actor roles, responsibilities, coordination, and production transactions. They can inform one another, but an OWL class hierarchy is not an organization model, and a DEMO transaction model is not a machine-readable domain ontology. Good judgment starts by stating which uncertainty or decision each model must improve.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="ont-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="50%" stop-color="#4a3828"/><stop offset="100%" stop-color="#3a2818"/></linearGradient>
+    <linearGradient id="ont-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="ont-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a9eff" stop-opacity="0.25"/><stop offset="100%" stop-color="#2a5e9e" stop-opacity="0.1"/></linearGradient>
+  </defs>
+
+  {/* CABINET BODY */}
+  <g transform="translate(300,240)">
+    {/* Cabinet back */}
+    <path d="M-120,-160 L40,-200 L40,80 L-120,120 Z" fill="#3a2818" stroke="#2a1808" stroke-width="0.5"/>
+    {/* Cabinet left side */}
+    <path d="M-120,-160 L-120,120 L0,160 L0,-120 Z" fill="url(#ont-wood)" stroke="#2a1808" stroke-width="0.5"/>
+    {/* Cabinet top */}
+    <path d="M-120,-160 L0,-120 L160,-160 L40,-200 Z" fill="#6a5040" stroke="#2a1808" stroke-width="0.5"/>
+    {/* Cabinet front face */}
+    <path d="M0,-120 L160,-160 L160,120 L0,160 Z" fill="#4a3828" stroke="#2a1808" stroke-width="0.5"/>
+
+    {/* DRAWER ROWS (hierarchical: wider top = general, narrower bottom = specific) */}
+    {/* Row 1: Kingdom/Top-level (widest) */}
+    <g transform="translate(80,-130)">
+      <rect x="-65" y="0" width="130" height="28" rx="1" fill="#5a4030" stroke="#3a2818" stroke-width="0.4"/>
+      <rect x="-60" y="3" width="120" height="22" rx="1" fill="#6a5040" stroke="#4a3828" stroke-width="0.3"/>
+      <ellipse cx="0" cy="14" rx="6" ry="3" fill="url(#ont-brass)" stroke="#806020" stroke-width="0.3"/>
+      <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#c8a84a">●</text>
+      <text x="50" y="17" text-anchor="end" font-family="monospace" font-size="6" fill="#806020">THING</text>
+    </g>
+    {/* Row 2: Phylum/Class */}
+    <g transform="translate(80,-96)">
+      <rect x="-65" y="0" width="130" height="26" rx="1" fill="#5a4030" stroke="#3a2818" stroke-width="0.4"/>
+      <rect x="-55" y="3" width="110" height="20" rx="1" fill="#6a5040" stroke="#4a3828" stroke-width="0.3"/>
+      <ellipse cx="0" cy="13" rx="5" ry="2.5" fill="url(#ont-brass)" stroke="#806020" stroke-width="0.3"/>
+      <text x="45" y="16" text-anchor="end" font-family="monospace" font-size="5.5" fill="#806020">ENTITY</text>
+    </g>
+    {/* Row 3: Order */}
+    <g transform="translate(80,-64)">
+      <rect x="-65" y="0" width="130" height="26" rx="1" fill="#5a4030" stroke="#3a2818" stroke-width="0.4"/>
+      <rect x="-50" y="3" width="100" height="20" rx="1" fill="#6a5040" stroke="#4a3828" stroke-width="0.3"/>
+      <ellipse cx="0" cy="13" rx="5" ry="2.5" fill="url(#ont-brass)" stroke="#806020" stroke-width="0.3"/>
+      <text x="40" y="16" text-anchor="end" font-family="monospace" font-size="5.5" fill="#806020">ROLE</text>
+    </g>
+    {/* Row 4: Family */}
+    <g transform="translate(80,-32)">
+      <rect x="-65" y="0" width="130" height="26" rx="1" fill="#5a4030" stroke="#3a2818" stroke-width="0.4"/>
+      <rect x="-45" y="3" width="90" height="20" rx="1" fill="#6a5040" stroke="#4a3828" stroke-width="0.3"/>
+      <ellipse cx="0" cy="13" rx="5" ry="2.5" fill="url(#ont-brass)" stroke="#806020" stroke-width="0.3"/>
+      <text x="35" y="16" text-anchor="end" font-family="monospace" font-size="5.5" fill="#806020">ACTION</text>
+    </g>
+    {/* Row 5: Genus */}
+    <g transform="translate(80,0)">
+      <rect x="-65" y="0" width="130" height="26" rx="1" fill="#5a4030" stroke="#3a2818" stroke-width="0.4"/>
+      <rect x="-40" y="3" width="80" height="20" rx="1" fill="#6a5040" stroke="#4a3828" stroke-width="0.3"/>
+      <ellipse cx="0" cy="13" rx="5" ry="2.5" fill="url(#ont-brass)" stroke="#806020" stroke-width="0.3"/>
+      <text x="30" y="16" text-anchor="end" font-family="monospace" font-size="5.5" fill="#806020">FACT</text>
+    </g>
+    {/* Row 6: Species (most specific) */}
+    <g transform="translate(80,32)">
+      <rect x="-65" y="0" width="130" height="26" rx="1" fill="#5a4030" stroke="#3a2818" stroke-width="0.4"/>
+      <rect x="-35" y="3" width="70" height="20" rx="1" fill="#6a5040" stroke="#4a3828" stroke-width="0.3"/>
+      <ellipse cx="0" cy="13" rx="5" ry="2.5" fill="url(#ont-brass)" stroke="#806020" stroke-width="0.3"/>
+      <text x="25" y="16" text-anchor="end" font-family="monospace" font-size="5.5" fill="#806020">AXIOM</text>
+    </g>
+
+    {/* Cabinet feet */}
+    <rect x="-4" y="156" width="10" height="8" rx="1" fill="#3a2818" stroke="#2a1808" stroke-width="0.3"/>
+    <rect x="146" y="116" width="10" height="8" rx="1" fill="#3a2818" stroke="#2a1808" stroke-width="0.3"/>
+    {/* Crown molding */}
+    <path d="M-124,-164 L4,-124 L164,-164 L44,-204 Z" fill="none" stroke="#6a5040" stroke-width="1"/>
+  </g>
+
+  {/* MAGNIFYING GLASS on table beside cabinet */}
+  <g transform="translate(530,310)">
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#c8a84a" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="20" fill="url(#ont-glass)" stroke="#a08030" stroke-width="0.5"/>
+    <line x1="15" y1="15" x2="38" y2="38" stroke="#a08030" stroke-width="3" stroke-linecap="round"/>
+    {/* Lens reflection */}
+    <path d="M-10,-12 Q-4,-16 4,-10" fill="none" stroke="#4a9eff" stroke-width="0.5" opacity="0.4"/>
+  </g>
+
+  {/* CROSS-REFERENCE INDEX CARDS on table */}
+  <g transform="translate(540,210)">
+    <rect x="0" y="0" width="50" height="35" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.4" transform="rotate(-5)"/>
+    <rect x="3" y="-2" width="50" height="35" rx="1" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4" transform="rotate(2)"/>
+    <rect x="6" y="-4" width="50" height="35" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Card lines */}
+    <line x1="12" y1="6" x2="48" y2="6" stroke="#5a6b80" stroke-width="0.4"/>
+    <line x1="12" y1="11" x2="44" y2="11" stroke="#5a6b80" stroke-width="0.3"/>
+    <line x1="12" y1="16" x2="40" y2="16" stroke="#5a6b80" stroke-width="0.3"/>
+    <line x1="12" y1="21" x2="36" y2="21" stroke="#5a6b80" stroke-width="0.3"/>
+    {/* Tab */}
+    <rect x="30" y="-10" width="16" height="8" rx="1" fill="#4a9eff" opacity="0.5"/>
+    <text x="38" y="-4" text-anchor="middle" font-family="monospace" font-size="5" fill="#e8ecf0">isA</text>
+    <text x="36" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">RELATIONS</text>
+  </g>
+
+  {/* CLASSIFICATION LABEL on the wall */}
+  <g transform="translate(140,100)">
+    <rect x="0" y="0" width="80" height="55" rx="2" fill="#1e2430" stroke="#2a3040" stroke-width="0.5"/>
+    <text x="40" y="15" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">TAXONOMY</text>
+    <line x1="10" y1="20" x2="70" y2="20" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="14" y="30" font-family="monospace" font-size="5.5" fill="#5a6b80">Thing</text>
+    <text x="20" y="37" font-family="monospace" font-size="5" fill="#4a5a6e">└ Entity</text>
+    <text x="26" y="44" font-family="monospace" font-size="5" fill="#4a5a6e">└ Role</text>
+    <text x="32" y="51" font-family="monospace" font-size="5" fill="#4a9eff">└ Axiom</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">TAXONOMY SPECIMEN CABINET</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Drawers narrow from general (Thing) to specific (Axiom) — hierarchy in wood</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">6 levels · cross-reference cards · magnifying glass</text>
+</svg>
+<figcaption>Ontology modeled as a naturalist's specimen cabinet: each drawer holds concepts at one level of abstraction, narrowing from the broadest category (Thing) to the most specific (Axiom). Cross-reference index cards track relationships between drawers. A magnifying glass inspects fine-grained distinctions.</figcaption>
+</figure>
+
+## Name the modeling object before choosing notation
+
+| Model | Primary question | Typical commitment | What it does not establish by itself |
+|---|---|---|---|
+| Formal domain ontology | What do shared concepts and relations mean, and what can be inferred? | Explicit classes, properties, individuals, and logical axioms under a semantics such as OWL | That source facts are true, complete, current, authorized, or compliant |
+| Enterprise ontology / DEMO | Which actor roles bear authority and responsibility, and how do organizational transactions produce results? | An essential account of actors, coordination, production, and transaction structure | A universal empirical law, executable workflow, or deployment topology |
+| Domain model (DDD) | What language and consistency boundary should this software domain own? | Context-specific concepts, invariants, and behaviors | A globally shared meaning that every bounded context must adopt |
+| Process model | What work happens, in what order, under which conditions and exceptions? | Activities, events, decisions, handoffs, and operational paths | The authority to perform an action or the truth of its input data |
+| Rules and validation constraints | Which decisions or data conditions are permitted? | Policy conditions, integrity checks, and exception outcomes | Shared semantics unless terms and evidence are governed elsewhere |
+| Knowledge graph | Which entities and relationships are represented for a workload? | Identified nodes/records and typed relationships, possibly with formal semantics | Ontology engineering merely because the storage is graph-shaped |
+
+These models can refer to the same business event at different levels. Keep their identifiers, ownership, time assumptions, and mapping rules explicit; apparent agreement between labels does not prove agreement of meaning.
+
+## Start with competency questions and consequences
+
+Write representative questions before drawing a class hierarchy. Examples include “Which suppliers are legally controlled by this parent at the order date?”, “Can two systems exchange the meaning of an accredited product category?”, or “Which role is responsible for accepting a completed service?” For each, state the intended user, decision, authoritative evidence, temporal scope, and cost of a wrong answer. A competency question is useful only when its expected answer can be judged.
+
+If the need is cross-system interpretation and entailment, formal ontology may help. If the uncertainty is who commits, performs, and accepts work, inspect organizational transactions and responsibility. If the need is a reliable sequence of tasks and exception routes, model the process. If an application needs local invariants and behavior, use its domain model. More than one may be needed, but each should have a named owner and an explicit mapping.
+
+## Understand what formalization buys—and what it cannot buy
+
+First-order logic separates syntax (the expressions allowed) from semantics (the interpretations that make them true). Description logics provide a tractable family of representations for classes, properties, and individuals; OWL 2 profiles trade expressive features against reasoning cost and supported operations. More expressivity can make useful distinctions representable, but it can also make reasoning more expensive or require a different implementation. Choose the smallest language whose inferences answer the competency questions, then test it with the intended reasoner.
+
+Under OWL’s open-world assumption, a missing assertion does not generally mean that the assertion is false. An ontology can consistently say that every regulated supplier must have a license while a particular supplier has no license recorded: the missing fact is not automatically a violation. Database completeness checks, closed-world validation (for example, SHACL constraints), authorization, and workflow controls are separate mechanisms. Connect them deliberately rather than expecting OWL entailment to enforce an operational rule.
+
+Consistency means the axioms admit an interpretation; it does not mean the axioms accurately describe the business. A reasoner can reliably amplify a mistaken equivalence or an overly broad domain/range axiom. Test unsatisfiable classes and unintended entailments, but also validate definitions with domain owners and evidence. Logical correctness and empirical adequacy are different review gates.
+
+## Build through explicit development choices
+
+Top-down development starts from foundational or upper-level distinctions and specializes them for a domain. It can improve alignment when multiple teams need stable shared categories, but importing a foundational vocabulary does not settle local meaning. Bottom-up development starts from databases, spreadsheets, documents, controlled vocabularies, or observed terms. It reveals actual data and language, but reproducing legacy columns as classes can freeze accidental implementation choices. A hybrid approach is often practical: establish a small conceptual spine, inspect real sources, then reconcile each term and relation with its owner.
+
+For every proposed class, relation, and axiom, record its definition, examples and counterexamples, source, owner, valid time, and intended inference. Check identity conditions and category mistakes; methods such as OntoClean can expose incoherent taxonomies, but no method replaces stakeholder agreement. Reuse is a semantic commitment: inspect definitions, scope, licensing, versioning, and entailments before adopting an external vocabulary. Similar names are not a mapping.
+
+Treat modularity and change as design concerns. Modules should follow coherent ownership and dependency boundaries; cross-module axioms create coupling even when files are separate. Version definitions and mappings, publish deprecation paths, test downstream entailment changes, and preserve provenance. Multilingual labels should be linked to stable concepts, not used as identity. Model uncertainty and time explicitly when a claim is probabilistic, disputed, or valid only during an interval; do not silently turn a time-bound fact into a timeless subclass.
+
+## Treat OBDA as a mapping boundary
+
+Ontology-based data access (OBDA) can expose an ontology-level query view over existing sources through mappings. This may avoid copying all source data and offer a shared vocabulary over heterogeneous schemas. It does not reconcile contradictory authorities, repair source quality, or guarantee acceptable latency. Mapping rules must state how source columns, identifiers, nulls, joins, and temporal fields acquire meaning. Check query translation, source availability, permissions, cardinality assumptions, and freshness. Virtual access is not automatically transactional write-back; writes need explicit authority and consistency design.
+
+## Model organization through commitments, and challenge the abstraction
+
+In the DEMO account presented by Dietz and Mulder, actor roles carry authority and responsibility; coordination acts form conversations; and transactions involve an initiator and executor and aim at a production result. The method separates essential organizational structure from many implementation choices and uses related construction, process, action, and fact views. This can expose responsibility and coordination hidden by an application-centric diagram.
+
+The abstraction is valuable when redesigning work across people and systems, but “essential” is a modeling claim that must be examined against real practice. Interview actors in the roles, inspect accepted and rejected outcomes, exceptions, informal work, and accountability. A clean transaction pattern does not prove that every organization behaves that way. A DEMO model also does not specify every user interface, control, service, or deployment decision. Connect it to BPMN or operational procedures only where execution detail is needed, and show the translation rather than pretending the views are identical.
+
+## Connect the layers with a procurement example
+
+Suppose an organization buys a regulated component. An enterprise model can clarify who requests, commits to, produces, and accepts the procurement result. A process model can specify checks, sequence, waits, escalation, and rework. A domain model can protect the application’s local order and approval invariants. A formal ontology can define supplier, component, certification, and temporal relations across catalogues and external registries. Validation can require fields in a particular submission; policy and access control decide whether a named actor may approve. The graph is a storage/query choice, not a substitute for these meanings.
+
+The dangerous shortcut is to infer authorization from a relationship such as `isApprovedSupplier`, or to treat a missing certification triple as proof of non-compliance. Record source authority and valid time, validate required evidence under a closed-world check, and enforce permission at the action boundary. If a parent-company relation changes, distinguish current ownership from ownership on the purchase date. The model should make uncertainty and exceptions visible to the decision owner.
+
+## Review whether the model earns its maintenance cost
+
+Use a staged review: (1) stakeholders can distinguish every important term with examples and counterexamples; (2) each competency question has a reproducible answer path; (3) reasoners report expected consistency and entailments; (4) validation catches intended record defects; (5) mappings preserve identity, provenance, temporal meaning, and authority; (6) organizational roles and exceptions are recognized by people doing the work; and (7) performance and change costs fit the operational need. Keep these as separate evidence items.
+
+Pause or narrow scope when no decision depends on the extra semantics, source authority is unresolved, identifiers cannot be reconciled, or nobody owns definitions and mappings. A small controlled vocabulary or explicit process/rule model may be safer. Expand only when a demonstrated interoperability or coordination problem justifies the governance burden. The deepest judgment is not how much can be modeled, but which distinctions must remain stable, which can vary by context, and who is accountable when the model changes a decision.
+
+## Key takeaways
+
+- Formal domain ontologies and DEMO enterprise models describe different things; connect them through governed mappings rather than vocabulary alone.
+- Choose notation from decisions and competency questions, then select the least costly expressive power that answers them.
+- Logical consistency is not empirical truth, data completeness, validation, authorization, or workflow conformance.
+- Reuse, modularity, time, uncertainty, identity, and change all carry semantic and organizational commitments.
+- An organizational “essence” is an analytical perspective to test with actors, outcomes, and exceptions, not a universal fact about every enterprise.
+- Model only the distinctions whose decision value exceeds their stewardship, integration, and change cost.

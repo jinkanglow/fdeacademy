@@ -1,0 +1,32 @@
+---
+title: "What are backchannels, and why should \"mm-hmm\" not stop the agent?"
+description: "Backchannels such as brief acknowledgements communicate listening while the speaker continues."
+section: ai-roadmap
+order: 1314
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-interruption-vs-background-noise, roadmap-stopping-speech-on-interruption]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Backchannels such as brief acknowledgements communicate listening while the speaker continues. Treating each speech frame as interruption degrades conversational fluency. Acoustic length alone is insufficient; semantic and turn context matter.
+
+## Customer decision and evidence
+
+Compare 'mm-hmm', 'yes, continue' and 'no, wait'. Measure mistaken interruption and missed correction. Use a short classification window or provider-supported detector, and ensure urgent stop commands can interrupt promptly.
+
+## Decision checkpoint
+
+Naturalness evaluation — Include agreement tokens, laughter and genuine corrections during playback. Track unnecessary stops and missed stop commands separately. Validate resumed speech avoids awkward repeats.
+
+## Common questions and worked examples
+
+The backchannel term is associated with linguistics research by Victor Yngve; it describes listener feedback during another speaker's turn. 'Okay' can acknowledge, accept a proposal, signal completion or interrupt depending on context. Do not automatically insert every 'mm-hmm' as new user turn; preserve meaningful acknowledgements, and require explicit consent for high-impact operations according to policy. Backchannels differ by language/culture and acoustic pattern.
+
+Test agreement, filler, repeated confirmation and actual objection during playback; compare false interruptions and missed stop commands. Acknowledgement as conversational feedback is not necessarily transactional approval.
+
+## Applied example verification
+
+- Create paired examples of short acknowledgment during clause boundary and equally short corrective 'stop'. Duration and timing alone cannot distinguish them; combine transcript, prosody and dialog state. Continue after true backchannel, pause or stop for correction; tune on labeled events and measure missed urgent stops.

@@ -1,0 +1,34 @@
+---
+title: "How does Semantic Search work?"
+description: "Semantic search uses learned representations to match meaning beyond literal terms."
+section: ai-roadmap
+order: 507
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-hierarchical-navigable-small-world-hnsw, roadmap-inverted-index]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Semantic search uses learned representations to match meaning beyond literal terms. Similarity is an approximation of relevance, affected by language, domain and embedding objective. Exact entities, negations and dates may be poorly represented.
+
+## Customer decision and evidence
+
+Compare queries such as 'refund without receipt' and 'refund with receipt'. If both retrieve the same passage, inspect negation and lexical constraints. Use query slices, hard negatives and authoritative metadata to choose hybrid retrieval.
+
+## Decision checkpoint
+
+Customer relevance — Label passage relevance independently from vector similarity, include contradictory pairs. If top hits are near-topic but not valid answers, improve retrieval constraints or reranking rather than raise context length.
+
+## Common questions and worked examples
+
+Semantic retrieval handles paraphrase while lexical handles exact words/identifiers; neither universally wins. Query and document representations may use separate encoders only if jointly trained/compatible in same space; independent arbitrary encoders are unsuitable. Document embeddings generally precomputed and updated as corpus changes, queries encoded online.
+
+Exact vs ANN is index choice. RAG takes selected passages into generator context rather than equating a neighbor with final answer. Example 'change delivery day' should find rescheduling paragraph, but policy exclusion differs by region.
+
+Compare keyword/dense/hybrid on exact identifiers, paraphrases and negation with date/tenant filtering and evidence labels; determine which path adds unique correct evidence.
+
+## Applied example verification
+
+- Evaluate queries such as account recovery paraphrases against labeled help passages, plus exact ticket IDs and negated phrases. Embed query and document with compatible encoders, rank and filter. Compare semantic recall to inverted-index baseline; test hard negatives and score distributions rather than assuming nearest is relevant.

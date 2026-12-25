@@ -1,0 +1,32 @@
+---
+title: "How does a voice agent decide when to end the call?"
+description: "Call end can arise from explicit goodbye, user hangup, inactivity, system deadline or transfer."
+section: ai-roadmap
+order: 1332
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-multi-agent-handoffs-in-voice-ai, roadmap-pronunciation-dictionaries-for-tts]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Call end can arise from explicit goodbye, user hangup, inactivity, system deadline or transfer. Closing media, ending inference, persisting audit state and reconciling external actions are separate operations. Intent recognition alone cannot ensure completion.
+
+## Customer decision and evidence
+
+If caller hangs up during booking submission, record disconnected state and query appointment result; avoid marking resolved without evidence. Release audio/model resources, cancel eligible work and apply approved follow-up rules.
+
+## Decision checkpoint
+
+Cleanup test — Hang up during generation, TTS, tool call and transfer. Confirm session resources close, pending external writes are reconciled and call outcome reflects actual completion, not guessed success.
+
+## Common questions and worked examples
+
+Goodbye may signal end but context matters: user can say 'before I go' and still ask. Model proposes end_call or intent, runtime closes media/resources after required announcement/verification. Terminal action commonly does not trigger another reply because session ends; behavior defined by orchestration.
+
+Silence timeout varies use case and user expectations; allow approved prompt/recovery and max duration. Example caller requests stop mid-generation, close audio and cancel eligible work, reconcile pending booking and store actual outcome. Test explicit goodbye, hangup, inactivity, time limit, transfer and tool uncertainty; avoid marking success merely because media closed.
+
+## Applied example verification
+
+- Model termination states for resolved goodbye, user hangup, silence timeout, transfer and system failure. End-call request requires verified task state and suitable user intent; wait for closing playback acknowledgment unless remote disconnects. Set maximum duration, warn appropriately and log reason. Test late user speech and cleanup of streams/tools.

@@ -1,0 +1,153 @@
+---
+title: Search Index Internals and Evidence Design
+description: Analyze indexing, ranking and structured retrieval through worked examples.
+section: ai-engineering
+order: 16
+difficulty: advanced
+estimatedMinutes: 25
+related: [retrieval-engineering, rag-architecture, model-monitoring]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="si-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <filter id="si-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* NAVIGATION TABLE */}
+  <g transform="translate(360,350)">
+    <path d="M-250,0 L0,-62 L250,0 L0,62 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-250,0 L-250,12 L0,74 L0,62 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M250,0 L250,12 L0,74 L0,62 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    <rect x="-240" y="12" width="8" height="40" fill="#4a3828" stroke="#3a2820" stroke-width="0.3"/>
+    <rect x="232" y="12" width="8" height="40" fill="#3a2820" stroke="#3a2820" stroke-width="0.3"/>
+  </g>
+
+  {/* STAR CHART on wall behind */}
+  <g transform="translate(360,120)">
+    <rect x="-180" y="-80" width="360" height="160" rx="4" fill="#0d1117" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Stars as document vectors */}
+    <circle cx="-120" cy="-40" r="2" fill="#4a9eff" opacity="0.6"/>
+    <circle cx="-80" cy="-55" r="2.5" fill="#4a9eff" opacity="0.7"/>
+    <circle cx="-60" cy="-20" r="2" fill="#4a9eff" opacity="0.5"/>
+    <circle cx="-30" cy="-45" r="3" fill="#4a9eff" opacity="0.8"/>
+    <circle cx="10" cy="-30" r="2" fill="#4a9eff" opacity="0.6"/>
+    <circle cx="50" cy="-50" r="2.5" fill="#4a9eff" opacity="0.7"/>
+    <circle cx="80" cy="-25" r="2" fill="#4a9eff" opacity="0.5"/>
+    <circle cx="120" cy="-40" r="2" fill="#4a9eff" opacity="0.6"/>
+    <circle cx="-100" cy="10" r="2" fill="#4a9eff" opacity="0.5"/>
+    <circle cx="-40" cy="20" r="2.5" fill="#4a9eff" opacity="0.7"/>
+    <circle cx="30" cy="15" r="2" fill="#4a9eff" opacity="0.6"/>
+    <circle cx="90" cy="30" r="2" fill="#4a9eff" opacity="0.5"/>
+    <circle cx="140" cy="10" r="2" fill="#4a9eff" opacity="0.5"/>
+    {/* Query vector — bright star */}
+    <circle cx="-20" cy="-35" r="4" fill="#ffe87a" filter="url(#si-glow)"/>
+    {/* Nearest neighbor connections */}
+    <line x1="-20" y1="-35" x2="-30" y2="-45" stroke="#ffe87a" stroke-width="0.5" opacity="0.4"/>
+    <line x1="-20" y1="-35" x2="10" y2="-30" stroke="#ffe87a" stroke-width="0.5" opacity="0.4"/>
+    <line x1="-20" y1="-35" x2="-60" y2="-20" stroke="#ffe87a" stroke-width="0.5" opacity="0.3"/>
+    {/* Cluster region */}
+    <ellipse cx="-15" cy="-35" rx="50" ry="25" fill="none" stroke="#4aff8b" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.3"/>
+    {/* Labels */}
+    <text x="-160" y="-65" font-family="monospace" font-size="7" fill="#4a5a6e">EMBEDDING SPACE</text>
+    <text x="140" y="65" text-anchor="end" font-family="monospace" font-size="6" fill="#4a5a6e">★ = query  · = document</text>
+  </g>
+
+  {/* COMPASS ROSE on table */}
+  <g transform="translate(260,310)">
+    {/* Compass body */}
+    <circle cx="0" cy="0" r="30" fill="#1e2430" stroke="url(#si-brass)" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="26" fill="#0d1117" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Cardinal directions */}
+    <text x="0" y="-18" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">N</text>
+    <text x="20" y="2" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">E</text>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">S</text>
+    <text x="-20" y="2" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">W</text>
+    {/* Compass needle */}
+    <path d="M0,-20 L3,0 L0,8 L-3,0 Z" fill="#ff6b4a" opacity="0.8"/>
+    <path d="M0,8 L3,0 L0,-20 Z" fill="#e8ecf0" opacity="0.3"/>
+    <circle cx="0" cy="0" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">COSINE SIM</text>
+  </g>
+
+  {/* ASTROLABE — right side of table */}
+  <g transform="translate(490,300)">
+    {/* Outer ring */}
+    <circle cx="0" cy="0" r="35" fill="none" stroke="url(#si-brass)" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="30" fill="#0d1117" stroke="#a08030" stroke-width="0.5"/>
+    {/* Inner rete (star pointer pattern) */}
+    <circle cx="0" cy="0" r="20" fill="none" stroke="#c8a84a" stroke-width="0.5" opacity="0.5"/>
+    <line x1="-20" y1="0" x2="20" y2="0" stroke="#c8a84a" stroke-width="0.4" opacity="0.4"/>
+    <line x1="0" y1="-20" x2="0" y2="20" stroke="#c8a84a" stroke-width="0.4" opacity="0.4"/>
+    {/* Star pointers */}
+    <circle cx="12" cy="-14" r="2" fill="#ffe87a" opacity="0.6"/>
+    <circle cx="-8" cy="10" r="2" fill="#ffe87a" opacity="0.6"/>
+    <circle cx="16" cy="8" r="2" fill="#ffe87a" opacity="0.6"/>
+    {/* Degree markings */}
+    <g opacity="0.3">
+      <line x1="0" y1="-30" x2="0" y2="-35" stroke="#c8a84a" stroke-width="0.4"/>
+      <line x1="30" y1="0" x2="35" y2="0" stroke="#c8a84a" stroke-width="0.4"/>
+      <line x1="0" y1="30" x2="0" y2="35" stroke="#c8a84a" stroke-width="0.4"/>
+      <line x1="-30" y1="0" x2="-35" y2="0" stroke="#c8a84a" stroke-width="0.4"/>
+    </g>
+    {/* Center pin */}
+    <circle cx="0" cy="0" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="48" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">ANN INDEX</text>
+  </g>
+
+  {/* SEXTANT — small, left of compass */}
+  <g transform="translate(150,320)">
+    {/* Arc */}
+    <path d="M-20,10 Q0,-20 20,10" fill="none" stroke="url(#si-brass)" stroke-width="1.5"/>
+    {/* Frame */}
+    <line x1="0" y1="-15" x2="-20" y2="10" stroke="#c8a84a" stroke-width="1"/>
+    <line x1="0" y1="-15" x2="20" y2="10" stroke="#c8a84a" stroke-width="1"/>
+    {/* Index arm */}
+    <line x1="0" y1="-15" x2="8" y2="8" stroke="#e8ecf0" stroke-width="0.8"/>
+    {/* Mirror */}
+    <rect x="-2" y="-18" width="4" height="6" rx="0.5" fill="#8a9ab0" stroke="#6a7d94" stroke-width="0.3"/>
+    {/* Telescope */}
+    <rect x="20" y="-2" width="15" height="3" rx="1" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.3"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">BM25</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">COMPASS ROOM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Star chart (embedding space) · Compass (cosine) · Astrolabe (ANN) · Sextant (BM25)</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">index · embed · search · rank</text>
+</svg>
+<figcaption>Search index internals as a compass room: the star chart maps documents as points in embedding space, with the query as a bright star and nearest neighbors connected by lines. The compass measures cosine similarity, the astrolabe computes approximate nearest neighbor lookups, and the sextant provides BM25 lexical search.</figcaption>
+</figure>
+
+## Inverted indexes and BM25
+
+An inverted index stores term-to-document postings, optionally positions and frequencies. Intersect postings for conjunctive queries and union for alternatives. Position data enables phrase matching. Index segments can be written independently and merged; deletions need propagation and may leave tombstones until compaction. Permission filtering must operate on the effective corpus.
+
+BM25 commonly scores a term with IDF × f(k1+1)/(f+k1(1-b+b×dl/avgdl)). Here f is document term frequency, dl is document length, k1 controls saturation and b controls length normalization. With k1=1.2, b=0.75, f=3 and dl=avgdl, the frequency factor is 6.6/4.2 ≈ 1.57. Doubling frequency gives 13.2/7.2 ≈ 1.83. Repetition has diminishing returns. IDF formula varies between implementations. Use an exact identifier field for product codes and preserve analyzers for multilingual text.
+
+Sparse learned vectors may assign nonzero weights to terms absent from the original text. Dense embeddings use learned coordinates; embedding model version and normalization are part of the index contract. Build an evaluation subset with paraphrases, negations, codes and near-duplicate documents. Compare separate candidates before fusion. For reciprocal rank fusion with constant 60, a result ranked 2 and 8 receives 1/62 + 1/68 ≈ 0.0308. Ranking by combined ranks avoids uncalibrated raw score addition, while tuned score fusion may outperform it on representative data.
+
+## Approximate search and late interaction
+
+HNSW inserts points into layers sampled with decreasing probability. At query time a greedy path descends layers, then a candidate queue explores level zero. Graph degree, construction breadth and query breadth compete for memory/build time/recall. For normalized vectors, measure exact top-k overlap under the same filters to isolate approximation error. Highly selective ACLs can disconnect candidate paths in some implementations; compare prefilter, filtered traversal and exact fallback. The relational source remains authoritative for transactions; a vector index is often a derived access path with its own lag and consistency model.
+
+ColBERT late interaction stores per-token vectors. For each query token, find the largest similarity to any document token, and sum those maxima. This preserves finer evidence than averaging all token representations into one vector, but increases storage and retrieval computation. For query tokens "red" and "valve", maxima 0.9 and 0.8 yield 1.7. Independent matches can appear in unrelated parts of a passage, so validate phrase and negation requirements separately.
+
+## Evidence enrichment and alternative paths
+
+OCR should preserve confidence, page location, reading order and table relationships. For an invoice, compare normalized field values and row associations against a labeled sample. A high character accuracy score can hide incorrect quantities and currencies. Contextual retrieval enriches chunks with document scope before indexing; generated summaries may introduce errors. Keep raw authoritative text and metadata for citation.
+
+Multi-query retrieval generates alternate formulations, merges candidates and reranks against the original question. Test whether rewritten queries preserve scope, dates, entities and negation. Query expansion can increase false positives and token cost. Vectorless approaches use lexically indexed documents, hierarchical navigation or metadata-driven retrieval. They can be easier to audit when identifiers and document structure dominate.
+
+Text-to-SQL adds semantic interpretation before database execution. Maintain a definition of business metrics and joins. A one-to-many line-item join can inflate order counts. Compare COUNT(DISTINCT order_id) with COUNT(*) on a fixture where one order has three items. The correct SQL depends on the metric grain. Validate SQL against allowed operations, bound scans and execution time, enforce row-level access and inspect execution results. Database success is only syntactic and operational success; semantic correctness requires test cases.
+
+For each approach, record evidence recall, source freshness, query latency, infrastructure cost, downstream accuracy and impact of permission revocation. Choose the simplest access path that supports the task contract and predictable recovery.
+
+## References
+
+- [Manning, Raghavan and Schütze, Introduction to Information Retrieval](https://www.cambridge.org/highereducation/books/introduction-to-information-retrieval/669D108D20F556C5C30957D63B5AB65C)
+- [Elastic Engineering – HNSW graph](https://www.elastic.co/search-labs/blog/hnsw-graph)
+- [Elastic Engineering – Hybrid retrieval](https://www.elastic.co/search-labs/blog/improving-information-retrieval-elastic-stack-hybrid)

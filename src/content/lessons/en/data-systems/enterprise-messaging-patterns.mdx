@@ -1,0 +1,216 @@
+---
+title: Enterprise Messaging Patterns and Reliability
+description: Select integration styles and compose message channels, routing, transformation, endpoints, and operational controls around explicit failure contracts.
+section: data-systems
+order: 9
+difficulty: advanced
+estimatedMinutes: 26
+related: [event-driven-architecture, system-integration-patterns, api-design-patterns, data-engineering-fundamentals]
+status: reviewed
+---
+
+Messaging patterns are a vocabulary for recurring integration problems, not a menu to implement wholesale. Each added queue, router, transformer, or broker creates a contract, state, failure mode, and owner. Begin with the business interaction and the consequences of delay, duplication, loss, and disagreement; then choose the smallest set of patterns that makes those consequences manageable.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="em-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="em-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2a3040"/><stop offset="50%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <filter id="em-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* BASE */}
+  <g transform="translate(360,420)">
+    <path d="M-290,0 L0,-72 L290,0 L0,72 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-290,0 L-290,10 L0,82 L0,72 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M290,0 L290,10 L0,82 L0,72 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
+
+  {/* INTAKE HOPPER — message entry point */}
+  <g transform="translate(100,220)">
+    <path d="M-25,-40 L0,-50 L25,-40 L18,0 L0,8 L-18,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M25,-40 L18,0 L35,8 L42,-32 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-25,-40 L0,-50 L25,-40" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Envelopes dropping in */}
+    <rect x="-8" y="-42" width="10" height="7" rx="1" fill="#4a9eff" opacity="0.6" transform="rotate(-8,-3,-38)"/>
+    <rect x="2" y="-46" width="10" height="7" rx="1" fill="#4aff8b" opacity="0.5" transform="rotate(5,7,-42)"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">INTAKE</text>
+  </g>
+
+  {/* CONVEYOR BELT — main routing backbone */}
+  <g>
+    <path d="M140,230 L560,230" fill="none" stroke="#3d4a5c" stroke-width="12" stroke-linecap="round"/>
+    <path d="M140,230 L560,230" fill="none" stroke="url(#em-belt)" stroke-width="10" stroke-linecap="round"/>
+    {/* Belt rollers */}
+    <ellipse cx="155" cy="230" rx="6" ry="8" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
+    <ellipse cx="350" cy="230" rx="6" ry="8" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
+    <ellipse cx="545" cy="230" rx="6" ry="8" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
+    {/* Belt tread marks */}
+    <g stroke="#4a5a6e" stroke-width="0.3" opacity="0.4">
+      <line x1="180" y1="225" x2="180" y2="235"/><line x1="210" y1="225" x2="210" y2="235"/>
+      <line x1="240" y1="225" x2="240" y2="235"/><line x1="270" y1="225" x2="270" y2="235"/>
+      <line x1="300" y1="225" x2="300" y2="235"/><line x1="330" y1="225" x2="330" y2="235"/>
+      <line x1="390" y1="225" x2="390" y2="235"/><line x1="420" y1="225" x2="420" y2="235"/>
+      <line x1="450" y1="225" x2="450" y2="235"/><line x1="480" y1="225" x2="480" y2="235"/>
+      <line x1="510" y1="225" x2="510" y2="235"/>
+    </g>
+    {/* Messages on belt */}
+    <g filter="url(#em-glow)">
+      <rect x="195" y="220" width="14" height="9" rx="2" fill="#4a9eff" opacity="0.8"/>
+      <rect x="260" y="220" width="14" height="9" rx="2" fill="#4aff8b" opacity="0.7"/>
+      <rect x="380" y="220" width="14" height="9" rx="2" fill="#ff6b4a" opacity="0.7"/>
+      <rect x="440" y="220" width="14" height="9" rx="2" fill="#c8a84a" opacity="0.7"/>
+    </g>
+  </g>
+
+  {/* STAMPING STATION — adds routing headers */}
+  <g transform="translate(230,180)">
+    <rect x="-12" y="-40" width="24" height="40" rx="2" fill="url(#em-steel)" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-15" y="-45" width="30" height="8" rx="2" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Stamp head */}
+    <rect x="-8" y="-10" width="16" height="6" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    {/* Piston guide */}
+    <rect x="-3" y="-38" width="6" height="28" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a5a6e">STAMP</text>
+  </g>
+
+  {/* PIGEON-HOLE RACK — sorting destinations */}
+  <g transform="translate(500,130)">
+    {/* Rack frame */}
+    <path d="M-70,-60 L0,-85 L70,-60 L70,40 L0,65 L-70,40 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-70,-60 L0,-85 L70,-60 L0,-35 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Slots row 1 */}
+    <rect x="-55" y="-45" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    <rect x="-28" y="-52" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    <rect x="-1" y="-59" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    {/* Slots row 2 */}
+    <rect x="-55" y="-20" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    <rect x="-28" y="-27" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    <rect x="-1" y="-34" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    {/* Slots row 3 */}
+    <rect x="-55" y="5" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    <rect x="-28" y="-2" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    <rect x="-1" y="-9" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    {/* Messages in slots */}
+    <rect x="-52" y="-40" width="8" height="6" rx="1" fill="#4a9eff" opacity="0.6"/>
+    <rect x="-25" y="-22" width="8" height="6" rx="1" fill="#4aff8b" opacity="0.6"/>
+    <rect x="2" y="-54" width="8" height="6" rx="1" fill="#ff6b4a" opacity="0.6"/>
+    <rect x="-52" y="10" width="8" height="6" rx="1" fill="#c8a84a" opacity="0.6"/>
+    {/* Slot labels */}
+    <text x="-44" y="-48" font-family="monospace" font-size="4" fill="#4a5a6e">PRI</text>
+    <text x="-17" y="-55" font-family="monospace" font-size="4" fill="#4a5a6e">STD</text>
+    <text x="10" y="-62" font-family="monospace" font-size="4" fill="#4a5a6e">BLK</text>
+    <text x="0" y="78" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">ROUTING SLOTS</text>
+  </g>
+
+  {/* PRIORITY CHUTE — express lane */}
+  <g transform="translate(300,310)">
+    <path d="M-60,0 L0,-15 L60,0 L0,15 Z" fill="#1a3020" stroke="#4aff8b" stroke-width="0.5" opacity="0.4"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b" opacity="0.7">PRIORITY LANE</text>
+  </g>
+
+  {/* DEAD LETTER TRAY */}
+  <g transform="translate(580,350)">
+    <path d="M-20,0 L0,-10 L20,0 L0,10 Z" fill="#3a2020" stroke="#5a2020" stroke-width="0.5"/>
+    <path d="M-20,0 L-20,10 L0,20 L0,10 Z" fill="#301818" stroke="#5a2020" stroke-width="0.4"/>
+    <path d="M20,0 L20,10 L0,20 L0,10 Z" fill="#281414" stroke="#5a2020" stroke-width="0.4"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#8a4040">DEAD LETTER</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 8</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">POSTAL SORTING OFFICE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Messages enter hopper → stamped with routing → belt to pigeon-hole slots or dead letter</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">3 priority levels · conveyor routing · dead letter tray</text>
+</svg>
+<figcaption>Enterprise messaging as a postal sorting office: messages enter through an intake hopper, get stamped with routing headers, travel along a conveyor belt, and are sorted into pigeon-hole slots by priority (PRI, STD, BLK). Failed deliveries land in the dead-letter tray. A priority lane provides express routing.</figcaption>
+</figure>
+
+## Choose an integration style from the coupling and timing needs
+
+Four common styles solve different problems:
+
+| Style | Strength | Cost or risk to test |
+|---|---|---|
+| File transfer | Simple batch exchange; easy to inspect and move across organizational boundaries | Latency, schema drift, partial files, duplicate pickup, secure transfer, and reconciliation |
+| Shared database | Direct access to common state and efficient reads in tightly governed environments | Shared schema and availability, hidden write coupling, bypassed application rules, and unclear ownership |
+| Remote procedure invocation | Immediate request/result and straightforward caller control flow | Runtime availability coupling, timeout ambiguity, latency chains, retries, and version compatibility |
+| Messaging | Time decoupling, buffering, fan-out, and independent processing | Eventual visibility, duplicates, ordering scope, queue buildup, schema governance, and harder diagnosis |
+
+“Loose coupling” is not a single property. Identify which dimensions must be independent: location, time, technology, data representation, deployment, ownership, or rate. Messaging can decouple availability timing while increasing semantic and operational coupling. A shared canonical schema may simplify translation but tightly couple release choices.
+
+Keep a synchronous call when the user or transaction needs an immediate answer and the dependency is acceptable. Use a queue or topic when delayed completion, buffering, fan-out, or independent processing is valuable and the business can represent pending, failed, or reconciled states. Keep file exchange when batch timing is acceptable and the boundary benefits from inspectable, portable artifacts. Shared storage requires an explicit owner and contract; it is not automatically an integration shortcut.
+
+## Choose a channel and delivery contract
+
+A **point-to-point queue** gives one logical message to one competing consumer, often for work distribution. A **publish-subscribe topic** makes a publication available to multiple subscriptions. These are different ownership and delivery models: a consumer group may distribute work, whereas independent subscriptions each need their own progress and retention behavior.
+
+Before implementation, define:
+
+- message identity and business idempotency key;
+- producer and consumer ownership, permitted data, and schema compatibility;
+- ordering key and scope, including whether reordering is acceptable;
+- persistence, retention, expiration, replay, and deletion behavior;
+- acknowledgement point, retry policy, backoff, poison-message handling, and dead-letter owner;
+- maximum backlog, age objective, overload response, and recovery capacity;
+- outcome when a timeout occurs after a consumer may have committed its side effect.
+
+“Guaranteed delivery” needs a boundary. A broker can persist and redeliver under stated conditions, but the end-to-end business effect also depends on producer publication, consumer commit, acknowledgement, external dependencies, retention, and operator action. Design for at-least-once delivery unless the complete product and transaction contract demonstrates otherwise; make the consumer effect idempotent or reconcile it.
+
+Use a dead-letter channel for messages that cannot be processed after defined attempts, but treat it as an owned exception queue, not a bin where work disappears. Preserve error class, original identity, relevant payload reference, timestamps, and retry history. Restrict sensitive contents, alert on age and count, define repair/replay authorization, and set a retention limit. Invalid-message handling and dead-lettering have different meanings: malformed input may need correction at the producer; a valid message may fail because a dependency is unavailable.
+
+## Make message meaning explicit
+
+Use a **command** to request a specific action from a responsible receiver; a **document** to transfer a bounded set of facts; and an **event** to report a fact that occurred. A **request-reply** interaction adds a response contract. Include a return address only when the response channel must be selected dynamically; otherwise a stable response topic or endpoint is easier to govern.
+
+Every asynchronous request-reply flow needs a correlation identifier, a timeout, duplicate-response behavior, and a defined late-response path. A correlation ID groups related messages; it is not necessarily a unique business operation ID or an idempotency key. Preserve the distinction. Message expiration is appropriate when a request becomes invalid after a business deadline, but silent expiry can strand work. Notify or reconcile the owner.
+
+Keep messages small enough for the transport and useful to the receiver. If payloads contain large documents or sensitive data, consider a claim-check pattern: put a controlled reference in the message and retrieve the payload through an authenticated, audited store. This introduces retention, access, availability, and consistency dependencies that must be designed explicitly.
+
+## Route and compose work deliberately
+
+Choose routing patterns by the decision the system must make:
+
+- **Content-based router/filter:** inspect permitted message fields to select a destination or drop irrelevant messages. Define rule ownership, unknown values, and audit evidence; do not make routing an invisible policy engine.
+- **Recipient list:** publish to a known set of destinations when one business event has several independent consequences. Define partial success and per-recipient retry.
+- **Splitter and aggregator:** divide a large task into independently processable parts and combine results. Define a completion condition, timeout, duplicate handling, and partial-result policy.
+- **Resequencer:** restore required order when messages can arrive out of order. Bound the wait window and decide what happens when a sequence is missing; strict ordering can reduce throughput and increase head-of-line blocking.
+- **Process manager:** maintain durable state for a long-running workflow, correlate replies, choose the next action, and handle timeout or compensation. Use this when coordination depends on history; a stateless router cannot safely replace it.
+- **Message broker:** centralize routing across many endpoints. It can reduce point-to-point connections but may create a central policy and availability bottleneck. Keep domain decisions out of opaque broker configuration.
+
+Do not add a pattern because it is available. For each one, state the failure it addresses, the state it owns, its recovery procedure, and how operators can see it.
+
+## Transform data without hiding authority
+
+An **envelope wrapper** adapts transport metadata without changing domain meaning. A **content enricher** obtains additional facts; record their source, freshness, and failure policy. A **content filter** removes data; validate that downstream consumers do not rely on removed fields. A **normalizer** maps variants into a shared representation, but normalization can conceal distinctions that matter to policy or audit.
+
+A **canonical data model** can reduce pairwise transformations when many systems exchange the same concepts. It also creates a shared semantic contract and governance dependency. Adopt one only when meanings are genuinely shared, an accountable steward can manage change, and mappings preserve source-specific detail. Do not force two fields with the same name into one concept when their units, authority, or lifecycle differ. For a small number of systems, explicit boundary adapters may be cheaper and clearer.
+
+Version schemas with an explicit compatibility policy. Test old producers with new consumers and new producers with old consumers where rollout overlap is possible. Preserve unknown fields when safe, reject or quarantine values that could change a consequential decision, and never silently coerce ambiguous units or identifiers.
+
+## Design endpoints and application transactions
+
+Endpoints connect messaging infrastructure to applications. A polling consumer controls when it retrieves work and can simplify backpressure. An event-driven consumer reacts promptly but needs bounded concurrency and shutdown behavior. Competing consumers increase parallelism only when ordering and shared-state constraints permit it. A selective consumer chooses messages by criteria, which can create starvation if selection rules are not monitored.
+
+The producer-side dual-write gap is fundamental: an application can commit business state and crash before publishing a message, or publish then fail to commit. A transactional outbox stores the state change and outgoing event in one local transaction; a relay publishes it later. This closes one gap, but the relay can publish duplicates and consumers still need idempotency. It does not make remote side effects part of the producer's database transaction.
+
+An idempotent receiver records a stable operation/message identity with its applied effect or result. Define the deduplication scope and retention so a legitimate later operation is not mistaken for a retry. A transactional client may couple message acknowledgement with local state where the platform supports a real atomic boundary; verify the actual boundary rather than trusting a pattern name.
+
+Use a service activator or gateway as a boundary adapter when it protects application code from transport details. Keep authorization and business invariants in the responsible application/domain boundary; a gateway that merely authenticates transport does not authorize every requested business action.
+
+## Operate, inspect, and recover the message flow
+
+Production messaging needs an operational control plane: queue depth and oldest-message age, publish and consume rates, redelivery and dead-letter rates, processing latency, consumer lag, schema failures, and end-to-end business outcomes. Alert on a threshold tied to recovery time or business deadline, not raw volume alone.
+
+Message history, wire taps, test messages, and message stores can help diagnose or replay flows. They can also duplicate personal or regulated data, expose secrets, extend retention, and trigger side effects when replayed. Define authorization, redaction, encryption, retention, access audit, and replay mode. A replay should distinguish rebuilding a projection from repeating a real-world action.
+
+Test patterns as a composed system: duplicate publication, crash before/after commit or acknowledgement, out-of-order arrivals, expired requests, poison messages, downstream outage, partial aggregation, schema evolution, backlog surge, and replay. Verify both recovery and the business-facing explanation. A green broker health check does not prove that a customer outcome completed.
+
+## Core judgments
+
+- Integration style decides where coupling lives. Messaging trades immediate coupling for durable state, delay, duplicate handling, and operational ownership.
+- Delivery guarantees must name their boundary. “The broker accepted it” is not the same as “the business effect happened once.”
+- Correlation, idempotency, ordering, and identity solve different problems; do not reuse one identifier or assumption for all four.
+- Routing and transformation move decisions and semantic authority into infrastructure. Keep rules visible and source meaning traceable.
+- Canonical models lower some translation costs while raising governance and shared-change costs. Use them only for concepts with a real common meaning.
+- Reliability is a complete path from intent through publication, processing, side effect, acknowledgement, observation, and repair.

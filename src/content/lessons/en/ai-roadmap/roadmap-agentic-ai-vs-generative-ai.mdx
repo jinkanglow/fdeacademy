@@ -1,0 +1,32 @@
+---
+title: "What is Agentic AI? Agentic AI vs Generative AI Explained"
+description: "Generative systems produce outputs from conditioned inputs."
+section: ai-roadmap
+order: 602
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-ai-agent, roadmap-llm-vs-ai-agent]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Generative systems produce outputs from conditioned inputs. Agentic systems can choose and execute steps in response to observations, with external state and side effects. Autonomy is a spectrum of delegated decision rights.
+
+## Customer decision and evidence
+
+Generating a flight itinerary is content generation; booking requires availability, identity, payment consent and confirmation. Compare user time saved with operational and permission risk; start with a draft before transactional action.
+
+## Decision checkpoint
+
+Autonomy gate — List each action with reversibility, consequence and authorized owner. Move from suggestions to autonomous actions only when verified quality and permission tests meet acceptable thresholds.
+
+## Common questions and worked examples
+
+Products like ChatGPT may offer generation and agentic features depending on mode/version; these labels describe behaviors, not exclusive models. LLM proposes tool calls, orchestration executes and observes. Step limits bound runaway loops, cost and repeated actions.
+
+Extra calls often raise compute/latency but automation may reduce total human effort. Flight booking example: draft itinerary is generation; authorized search finds availability, user confirms price/travel details, execution commits only approved selection and reconciles booking. Test changed price, lost response and cancellation scope; use a bounded workflow if steps are stable.
+
+## Applied example verification
+
+- Compare drafting an itinerary with a stateful booking workflow. In the latter the controller calls inventory, validates price and dates, obtains authorization, uses an idempotency key and waits for booking confirmation before storing calendar data. A sold-out response changes the candidate plan; a timeout with ambiguous booking status requires lookup before retry. Measure actual completion and duplicate effects.

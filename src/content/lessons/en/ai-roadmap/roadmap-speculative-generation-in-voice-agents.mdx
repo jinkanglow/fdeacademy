@@ -1,0 +1,32 @@
+---
+title: "How does speculative LLM generation start replying before the user finishes?"
+description: "A voice system may start model generation from stable partial ASR before final endpoint, overlapping compute with user speech."
+section: ai-roadmap
+order: 1323
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-streaming-tts, roadmap-filler-phrases-in-voice-agents]
+status: reviewed
+---
+
+## Underlying mechanism
+
+A voice system may start model generation from stable partial ASR before final endpoint, overlapping compute with user speech. Revised transcripts invalidate speculative work. Keep speculative outputs and effects uncommitted until intent is stable.
+
+## Customer decision and evidence
+
+User says 'book Tuesday' then adds 'actually Thursday'. Discard Tuesday draft and any queued audio/actions, recompute using final confirmed state. Benchmark saved latency against wasted tokens and wrong-response rate.
+
+## Decision checkpoint
+
+Release gate — Measure revision/discard rate, extra token consumption, saved first-audio time and wrong audible response. Never start irreversible writes from speculative input; wait for final intent/confirmation.
+
+## Common questions and worked examples
+
+Preemptive/speculative voice generation starts response computation before final end-of-turn from stable partial transcript; speculative decoding accelerates internal next-token generation by draft verification, distinct. Savings depend overlap and revision rate, no fixed seconds. Starting every interim wastes compute; require stable prefix, debounce or confidence/semantic policy.
+
+Only eligible read-only prefetch/tool proposals safe under approved scope, never irreversible writes before confirmed intent. Example user says 'book Tuesday' then revises Thursday: preemptive draft invalidated, old chunks suppressed and lookup repeated if necessary, final confirmed date only executed. Measure discard rate, saved p95 and false audible response.
+
+## Applied example verification
+
+- Start tentative model generation from stable partial transcript, hold audio and tool side effects until endpoint commits. Key speculative result by transcript revision, context and tool policy. If continuation changes requested quantity, cancel stale generation. Measure hit rate, TTFA, wasted tokens and no premature writes; cap attempts per turn.

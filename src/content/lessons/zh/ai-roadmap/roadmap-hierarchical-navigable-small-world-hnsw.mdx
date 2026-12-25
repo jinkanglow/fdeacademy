@@ -1,0 +1,37 @@
+---
+title: "HNSW 图结构与搜索宽度"
+description: "HNSW 将节点分配多层并连接近邻，先在稀疏上层导航，再探索下层图候选。"
+section: ai-roadmap
+order: 506
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-does-approximate-nearest-neighbor-ann-search-work, roadmap-how-does-semantic-search-work]
+status: reviewed
+---
+
+## 底层机制
+
+HNSW 将节点分配多层并连接近邻，先在稀疏上层导航，再探索下层图候选。连接度与构建宽度影响内存和构建质量，查询宽度影响召回延迟。
+
+## 客户场景中的判断与验证
+
+在真实元数据过滤下扫描 efSearch 并对照精确检索。更密连接改善导航却增加内存。高度选择性权限可能更适合精确或带过滤遍历，取决于实现。
+
+## 工程判断检查点
+
+运营选择：不同图度与构建宽度下对比构建时间、内存与搜索质量。定重建周期前核实实际库的插入删除行为。
+
+## 常见问题与进阶实例
+
+HNSW 为近似图搜索。分层捷径助导航，内存含向量邻链接及元数据。许多实现支持增量插入不用全重建，但删除更新图退化不同。
+
+连接度 M、构建宽度影响质量尺寸；搜索 ef 控制探索候选并须容纳 k。精确前十而低 ef 找七，提高 ef 可增重叠及延迟。客户过滤聚类数据上扫描宽度记录图内存更新吞吐，增量策略前分析实现插删。
+
+
+## 实例推演与验证
+
+- 小二维图先上层稀疏贪心靠近查询，再底层扩候选。比较窄宽搜索漏真近邻ID。M增边及内存，efConstruction影响构建质量，efSearch影响搜索宽度。固定召回目标及p95内存预算扫参数。
+
+## 参考资料
+
+- [Elastic Engineering – HNSW graph](https://www.elastic.co/search-labs/blog/hnsw-graph)

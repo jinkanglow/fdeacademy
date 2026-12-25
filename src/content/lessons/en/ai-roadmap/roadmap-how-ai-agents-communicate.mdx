@@ -1,0 +1,34 @@
+---
+title: "How AI Agents Communicate"
+description: "Agents can communicate through structured messages, artifacts, shared state or service requests."
+section: ai-roadmap
+order: 625
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-ai-subagents, roadmap-agent-to-agent-protocol-a2a]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Agents can communicate through structured messages, artifacts, shared state or service requests. Messages require correlation IDs, version, sender identity and explicit task semantics. Async delivery can be delayed, duplicated or reordered.
+
+## Customer decision and evidence
+
+A receiving agent sees an older account version after a new one. Reject stale writes or reconcile before action. Design idempotency, cancellation and acknowledgement and test message replay; natural-language messages alone do not guarantee coordination.
+
+## Decision checkpoint
+
+Message contract — Include task ID, causation ID, version, deadline, authenticated sender and completion signal. Test duplicate/out-of-order delivery and restart; acknowledgements must not be confused with completed effects.
+
+## Common questions and worked examples
+
+MCP connects models/hosts with tools/resources; A2A focuses on agent coordination. Direct messages, shared state, queues and task protocols can coexist. Fully connected N agents may require up to N(N-1) directed relationships, so coordinator/event routing can reduce complexity but add bottleneck.
+
+Bound message count, deadlines, completion and duplicate suppression. Untrusted or wrong agent messages require provenance and verification, especially effects. Example agent A claims payment succeeded; B confirms transaction ID in authoritative system before status update.
+
+Test out-of-order duplicate messages and dead-letter cases, and do not propagate unsupported facts as truth.
+
+## Applied example verification
+
+- Use direct request/reply for one dependency, coordinator for routing, event broadcast for independent subscribers and shared state for iterative collaboration. Every message carries correlation ID, version and provenance. Simulate duplicate/out-of-order events and conflicting writes; use idempotent consumers and compare-and-swap state updates.

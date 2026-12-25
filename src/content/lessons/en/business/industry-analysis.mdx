@@ -1,15 +1,126 @@
 ---
-title: Industry Analysis for FDEs
-description: How to rapidly develop enough industry knowledge to ask the right questions and design relevant solutions.
+title: Opportunity and Industry Analysis for FDEs
+description: Test market, industry, team, and execution assumptions before treating an opportunity as viable.
 section: business
 order: 1
-difficulty: intermediate
-estimatedMinutes: 12
-related: [value-quantification, business-process-modeling]
+difficulty: advanced
+estimatedMinutes: 24
+related: [value-quantification, business-process-modeling, business-model-fundamentals]
 status: reviewed
 ---
 
-An FDE rarely has deep expertise in the customer's industry before an engagement begins. The skill is not knowing every industry — it is developing sufficient understanding, quickly, to identify where technology creates value and where it does not.
+Learn an industry by tracing how it earns revenue, commits resources, absorbs losses and answers to regulators. Those mechanisms reveal which operational bottlenecks merit engineering effort and who can authorize a change.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="ia-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="ia-lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a9eff" stop-opacity="0.2"/><stop offset="100%" stop-color="#2a5e9e" stop-opacity="0.08"/></linearGradient>
+  </defs>
+
+  {/* OBSERVATORY FLOOR */}
+  <g transform="translate(360,420)">
+    <path d="M-300,0 L0,-75 L300,0 L0,75 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-300,0 L-300,8 L0,83 L0,75 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M300,0 L300,8 L0,83 L0,75 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
+
+  {/* TELESCOPE ON TRIPOD */}
+  <g transform="translate(300,250)">
+    {/* Tripod legs */}
+    <line x1="0" y1="0" x2="-50" y2="120" stroke="#4a5a6e" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="40" y2="115" stroke="#3d4a5c" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="10" y2="130" stroke="#4a5a6e" stroke-width="2.5" stroke-linecap="round"/>
+    {/* Leg tips (rubber feet) */}
+    <circle cx="-50" cy="120" r="3" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <circle cx="40" cy="115" r="3" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <circle cx="10" cy="130" r="3" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Tripod hub */}
+    <circle cx="0" cy="0" r="6" fill="#4a5a6e" stroke="#5a6b80" stroke-width="0.5"/>
+    {/* Telescope tube */}
+    <rect x="-80" y="-18" width="160" height="22" rx="11" fill="#3d4a5c" stroke="#4a5a6e" stroke-width="0.5" transform="rotate(-15)"/>
+    {/* Tube bands */}
+    <ellipse cx="-60" cy="4" rx="12" ry="13" fill="none" stroke="#5a6b80" stroke-width="0.8" transform="rotate(-15)"/>
+    <ellipse cx="60" cy="-20" rx="12" ry="13" fill="none" stroke="#5a6b80" stroke-width="0.8" transform="rotate(-15)"/>
+    {/* Objective lens */}
+    <ellipse cx="77" cy="-24" rx="13" ry="13" fill="url(#ia-lens)" stroke="#4a9eff" stroke-width="0.5" transform="rotate(-15)"/>
+    {/* Eyepiece */}
+    <rect x="-90" y="-6" width="18" height="12" rx="4" fill="url(#ia-brass)" stroke="#806020" stroke-width="0.4" transform="rotate(-15)"/>
+    {/* Focus knob */}
+    <ellipse cx="0" cy="14" rx="8" ry="5" fill="url(#ia-brass)" stroke="#806020" stroke-width="0.4"/>
+    {/* Knurling on knob */}
+    <line x1="-5" y1="13" x2="-5" y2="16" stroke="#806020" stroke-width="0.3"/>
+    <line x1="-2" y1="12" x2="-2" y2="17" stroke="#806020" stroke-width="0.3"/>
+    <line x1="2" y1="12" x2="2" y2="17" stroke="#806020" stroke-width="0.3"/>
+    <line x1="5" y1="13" x2="5" y2="16" stroke="#806020" stroke-width="0.3"/>
+  </g>
+
+  {/* WINDOW FRAME (what the telescope looks through) */}
+  <g transform="translate(560,140)">
+    <rect x="-70" y="-80" width="140" height="160" rx="2" fill="#1e2430" stroke="#3d4a5c" stroke-width="1"/>
+    {/* Window panes */}
+    <line x1="0" y1="-80" x2="0" y2="80" stroke="#3d4a5c" stroke-width="0.5"/>
+    <line x1="-70" y1="0" x2="70" y2="0" stroke="#3d4a5c" stroke-width="0.5"/>
+    {/* Industry landscape through window */}
+    {/* Factory building */}
+    <rect x="-55" y="10" width="30" height="50" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+    <rect x="-50" y="20" width="8" height="8" fill="#4a9eff" opacity="0.2"/>
+    <rect x="-38" y="20" width="8" height="8" fill="#4a9eff" opacity="0.2"/>
+    <rect x="-45" y="-5" width="4" height="20" fill="#3d4a5c"/>
+    {/* Office tower */}
+    <rect x="-10" y="-40" width="20" height="100" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+    <rect x="-6" y="-30" width="5" height="5" fill="#4a9eff" opacity="0.15"/>
+    <rect x="1" y="-30" width="5" height="5" fill="#4a9eff" opacity="0.15"/>
+    <rect x="-6" y="-20" width="5" height="5" fill="#4a9eff" opacity="0.15"/>
+    <rect x="1" y="-20" width="5" height="5" fill="#4a9eff" opacity="0.15"/>
+    {/* Warehouse */}
+    <path d="M25,30 L45,15 L65,30 Z" fill="#3d4a5c" stroke="#4a5a6e" stroke-width="0.3"/>
+    <rect x="28" y="30" width="34" height="30" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+    {/* Horizon line */}
+    <line x1="-65" y1="62" x2="65" y2="62" stroke="#3d4a5c" stroke-width="0.3"/>
+  </g>
+
+  {/* WALL CHARTS */}
+  <g transform="translate(100,120)">
+    <rect x="0" y="0" width="70" height="50" rx="1" fill="#1e2430" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Bar chart */}
+    <rect x="10" y="30" width="8" height="12" fill="#4a9eff" opacity="0.5"/>
+    <rect x="22" y="22" width="8" height="20" fill="#4a9eff" opacity="0.6"/>
+    <rect x="34" y="15" width="8" height="27" fill="#4a9eff" opacity="0.7"/>
+    <rect x="46" y="10" width="8" height="32" fill="#4aff8b" opacity="0.6"/>
+    <line x1="8" y1="43" x2="58" y2="43" stroke="#3d4a5c" stroke-width="0.3"/>
+    <text x="35" y="52" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a5a6e">REVENUE</text>
+  </g>
+
+  {/* FIELD NOTEBOOK on table */}
+  <g transform="translate(150,340)">
+    <rect x="0" y="0" width="40" height="30" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.4" transform="rotate(-8)"/>
+    {/* Pages */}
+    <line x1="8" y1="8" x2="34" y2="6" stroke="#4a5a6e" stroke-width="0.3" transform="rotate(-8)"/>
+    <line x1="8" y1="13" x2="30" y2="11" stroke="#4a5a6e" stroke-width="0.3" transform="rotate(-8)"/>
+    <line x1="8" y1="18" x2="28" y2="16" stroke="#4a5a6e" stroke-width="0.3" transform="rotate(-8)"/>
+    {/* Spine */}
+    <line x1="0" y1="0" x2="0" y2="30" stroke="#4a5a6e" stroke-width="1" transform="rotate(-8)"/>
+    <text x="20" y="42" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">NOTES</text>
+  </g>
+
+  {/* BINOCULARS on shelf */}
+  <g transform="translate(130,210)">
+    <rect x="0" y="0" width="14" height="20" rx="4" fill="#3d4a5c" stroke="#4a5a6e" stroke-width="0.4"/>
+    <rect x="16" y="0" width="14" height="20" rx="4" fill="#3d4a5c" stroke="#4a5a6e" stroke-width="0.4"/>
+    <rect x="10" y="6" width="10" height="8" rx="1" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+    <circle cx="7" cy="2" r="5" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.3"/>
+    <circle cx="23" cy="2" r="5" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.3"/>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 4</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">MARKET OBSERVATORY</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Telescope trained on the industry landscape — charts, binoculars and field notes at hand</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">telescope · revenue chart · field notebook · industry vista</text>
+</svg>
+<figcaption>Industry analysis as an observatory: a brass telescope on a tripod peers through a window at the industry landscape — factories, office towers, warehouses. Wall charts track revenue trends. Binoculars for closer looks and a field notebook for recording patterns complete the analyst's toolkit.</figcaption>
+</figure>
 
 ## The industry cognition framework
 
@@ -26,15 +137,15 @@ Map how value flows through the industry from raw inputs to end customers. Ident
 
 A supply chain company's value chain looks very different from a financial services firm's, but the analytical framework is the same. Focus on the activities most relevant to the customer's stated problems.
 
-### Regulatory landscape
+### Applicable regulation
 
 Every industry operates under regulatory constraints that shape what solutions are viable. Identify:
 
-- **Data regulations** — What data can be collected, stored, and processed? What consent is required? Where must data reside geographically?
-- **Industry-specific regulations** — Financial reporting requirements, healthcare privacy rules, environmental compliance, safety standards.
-- **Emerging regulations** — AI governance rules, sustainability reporting requirements, digital sovereignty laws.
+- **Data regulations**. What data can be collected, stored, and processed? What consent is required? Where must data reside geographically?
+- **Industry-specific regulations**. Financial reporting requirements, healthcare privacy rules, environmental compliance, safety standards.
+- **Emerging regulations**. AI governance rules, sustainability reporting requirements, digital sovereignty laws.
 
-Regulatory constraints are not obstacles to work around — they are requirements to design into the solution from the start.
+Regulatory constraints are not obstacles to work around, they are requirements to design into the solution from the start.
 
 ### Competitive dynamics
 
@@ -62,9 +173,31 @@ Knowing these patterns in advance helps you ask better questions during discover
 
 **Map the ecosystem.** Identify the key vendors, platforms, and standards in the industry. Understanding the technology ecosystem helps you design solutions that integrate with existing infrastructure rather than fighting it.
 
+## Test the opportunity across seven domains
+
+Industry knowledge describes context; opportunity analysis tests whether a specific customer problem and business model can create and capture value. John Mullins's seven-domain frame separates **market**, **industry**, and **team** evidence. This is useful for new ventures and for evaluating a proposed product or expansion. It is not a substitute for an FDE's customer-specific workflow discovery: a viable market does not prove that one customer's process is worth changing.
+
+| Domain | Decision question | Evidence to seek |
+|---|---|---|
+| Target-segment benefits and demand | Does a clearly defined group have a costly unmet need, and is the proposed benefit meaningfully better than its alternatives? | Recent behavior, current workarounds, switching effort, budget authority, paid pilots or other costly commitments. Stated enthusiasm alone is weak evidence. |
+| Market attractiveness | Is the reachable segment large, growing or otherwise valuable enough for the intended outcome? | Bottom-up count of eligible buyers/users, adoption constraints, buying cadence, retention/expansion, and ranges for uncertain assumptions. Separate total market claims from reachable serviceable demand. |
+| Industry attractiveness | Do the structure and economics of the industry leave room for durable value capture? | Buyer/supplier power, substitutes, rivalry, entry barriers, regulation, margins, channel access, and cost to serve. Market growth does not guarantee attractive economics. |
+| Sustainable advantage | Can the venture or product maintain a differentiated position as competitors and customers respond? | Defensible access, learning, switching costs, network effects, proprietary capability/data rights, brand, or cost position. A feature lead or temporary scarcity may not persist. |
+| Mission, aspirations, and risk propensity | Does the opportunity fit the founders'/sponsor's goals, time horizon, and acceptable downside? | Explicit success definition, ownership expectations, resource commitments, risk limits, and willingness to make trade-offs. “Large market” is not a reason to pursue a misfit. |
+| Ability to execute | Can this team deliver, sell, support, and adapt the model with available capabilities? | Relevant experience, missing roles, delivery and operating costs, evidence from prior execution, and a credible plan to close capability gaps. |
+| Connectedness | Can the team reach the customers, partners, suppliers, capital, and channels needed to act? | Specific warm access, partner incentives, channel economics, decision-maker introductions, and dependency concentration. A contact list is not an access strategy. |
+
+Market and industry are different levels of analysis. A market is a group of buyers and the needs/transactions being served; an industry is the structure of suppliers and competitors that shapes economics. A promising customer problem can sit inside an unattractive industry, while a healthy industry can still contain a weak proposition. Team domains ask whether this particular group can and wants to act on the opening. Keep evidence by domain and label each claim as observed, inferred, or assumed.
+
+## Integrate evidence without hiding fatal assumptions
+
+Do not average the seven domains into one score that lets a severe weakness disappear. Record the strongest support, strongest contradiction, confidence, and consequence of being wrong for each domain. Identify “must be true” assumptions and test the cheapest, most decision-relevant ones first. A market can be large yet inaccessible; a real pain can lack an economic buyer; a strong team can still face an unsustainable cost structure.
+
+Use a staged decision: **proceed** when core assumptions have adequate evidence and capabilities/ownership exist; **test** when uncertainty is decision-relevant and a bounded experiment can resolve it; **pivot** when evidence supports the need but contradicts the segment, model, or channel; **stop** when a critical assumption is disproved or the downside exceeds the sponsor's risk limit. Revisit the domains as evidence and market conditions change rather than treating the first road test as a permanent verdict.
+
 ## Applying industry knowledge
 
-Industry knowledge is not a deliverable — it is a lens. Use it to:
+Industry knowledge is not a deliverable, it is a lens. Use it to:
 
 - Ask questions that demonstrate understanding and build trust
 - Identify problems the customer has not articulated because they seem normal for the industry

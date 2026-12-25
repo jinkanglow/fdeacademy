@@ -1,70 +1,260 @@
 ---
 title: Model Engineering
-description: Model selection, prompt engineering, fine-tuning strategies, and deployment patterns for enterprise AI.
+description: Choose and adapt foundation models using task evidence, evaluation, prompting, fine-tuning, and operational constraints.
 section: ai-engineering
 order: 2
 difficulty: advanced
-estimatedMinutes: 14
-related: [ai-application-design, ai-governance]
+estimatedMinutes: 30
+related: [ai-application-design, ai-governance, rag-architecture, model-deployment]
 status: reviewed
 ---
 
-Model engineering is the practice of selecting, configuring, and deploying AI models that reliably serve enterprise use cases. The goal is not to train state-of-the-art models — it is to get the right model working well enough for the business problem, within the customer's operational constraints.
+Model selection is an economic and engineering decision. Measure task failures before choosing prompting, retrieval or fine-tuning, because each intervention fixes a different part of the system. Keep a stable evaluation set to detect regressions when changing the model, data or surrounding application.
 
-## Model selection
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="me-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7d94"/><stop offset="40%" stop-color="#4a5a6e"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="me-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
 
-Choose models based on the task, not on hype:
+  {/* LATHE BED — heavy base */}
+  <g transform="translate(360,340)">
+    <path d="M-280,0 L0,-70 L280,0 L0,70 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,18 L0,88 L0,70 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M280,0 L280,18 L0,88 L0,70 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Feet */}
+    <rect x="-260" y="18" width="20" height="10" rx="2" fill="#2a3040" stroke="#1e2430" stroke-width="0.3"/>
+    <rect x="240" y="18" width="20" height="10" rx="2" fill="#1e2430" stroke="#1e2430" stroke-width="0.3"/>
+    {/* Way rails (guide tracks) */}
+    <line x1="-240" y1="-5" x2="240" y2="-5" stroke="#5a6b80" stroke-width="2"/>
+    <line x1="-240" y1="5" x2="240" y2="5" stroke="#4a5a6e" stroke-width="2"/>
+    {/* Ruler ticks on bed */}
+    <g opacity="0.4">
+      <line x1="-200" y1="-8" x2="-200" y2="-3" stroke="#5a6b80" stroke-width="0.4"/>
+      <line x1="-160" y1="-8" x2="-160" y2="-3" stroke="#5a6b80" stroke-width="0.4"/>
+      <line x1="-120" y1="-8" x2="-120" y2="-3" stroke="#5a6b80" stroke-width="0.4"/>
+      <line x1="-80" y1="-8" x2="-80" y2="-3" stroke="#5a6b80" stroke-width="0.5"/>
+      <line x1="-40" y1="-8" x2="-40" y2="-3" stroke="#5a6b80" stroke-width="0.4"/>
+      <line x1="0" y1="-8" x2="0" y2="-3" stroke="#5a6b80" stroke-width="0.4"/>
+      <line x1="40" y1="-8" x2="40" y2="-3" stroke="#5a6b80" stroke-width="0.4"/>
+      <line x1="80" y1="-8" x2="80" y2="-3" stroke="#5a6b80" stroke-width="0.5"/>
+      <line x1="120" y1="-8" x2="120" y2="-3" stroke="#5a6b80" stroke-width="0.4"/>
+    </g>
+  </g>
 
-**Foundation models (LLMs)** are suitable for text generation, summarization, classification, extraction, and conversational interfaces. Use them when the task involves natural language understanding or generation.
+  {/* HEADSTOCK — left, with chuck */}
+  <g transform="translate(140,250)">
+    {/* Housing */}
+    <path d="M-40,-50 L0,-68 L40,-50 L40,30 L0,48 L-40,30 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M40,-50 L40,30 L0,48 L0,-68 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Chuck face */}
+    <ellipse cx="40" cy="-10" rx="30" ry="35" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.5"/>
+    <ellipse cx="40" cy="-10" rx="22" ry="26" fill="#354050" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Chuck jaws (3) */}
+    <line x1="40" y1="-36" x2="40" y2="-26" stroke="#6a7d94" stroke-width="2"/>
+    <line x1="20" y1="4" x2="28" y2="-2" stroke="#6a7d94" stroke-width="2"/>
+    <line x1="60" y1="4" x2="52" y2="-2" stroke="#6a7d94" stroke-width="2"/>
+    {/* Center dot */}
+    <circle cx="40" cy="-10" r="4" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.4"/>
+    {/* RAW WORKPIECE held in chuck */}
+    <rect x="55" y="-22" width="120" height="24" rx="3" fill="#8a7060" stroke="#6a5040" stroke-width="0.5" opacity="0.8"/>
+    <text x="115" y="-7" text-anchor="middle" font-family="monospace" font-size="6" fill="#c0a888">RAW MODEL</text>
+    <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">HEADSTOCK</text>
+  </g>
 
-**Specialized models** (classification, regression, time-series, computer vision) outperform foundation models on well-defined tasks with structured training data. Use them when you have labeled data and need consistent, measurable performance.
+  {/* TOOL POST / CARRIAGE — center, with cutting tool */}
+  <g transform="translate(360,270)">
+    {/* Carriage block */}
+    <path d="M-25,-20 L0,-32 L25,-20 L25,10 L0,22 L-25,10 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M25,-20 L25,10 L0,22 L0,-32 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Cutting tool */}
+    <rect x="10" y="-45" width="6" height="20" rx="1" fill="#c8a84a" stroke="#a08030" stroke-width="0.3"/>
+    <path d="M10,-45 L16,-45 L16,-50 L10,-48 Z" fill="#e8ecf0" stroke="#b0bcc8" stroke-width="0.3"/>
+    {/* Feed screw handwheel */}
+    <circle cx="-15" cy="20" r="10" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="-15" cy="20" r="3" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.3"/>
+    {/* Spokes */}
+    <line x1="-15" y1="12" x2="-15" y2="28" stroke="#5a6b80" stroke-width="0.5"/>
+    <line x1="-23" y1="20" x2="-7" y2="20" stroke="#5a6b80" stroke-width="0.5"/>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">TOOL POST</text>
+  </g>
 
-**Selection criteria:**
+  {/* DIAL INDICATOR — mounted on tool post */}
+  <g transform="translate(410,220)">
+    <circle cx="0" cy="0" r="18" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="15" fill="#0d1117"/>
+    {/* Scale */}
+    <circle cx="0" cy="0" r="12" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Needle */}
+    <line x1="0" y1="2" x2="5" y2="-10" stroke="#4aff8b" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="2" fill="#4aff8b"/>
+    {/* Mount stem */}
+    <rect x="-2" y="18" width="4" height="15" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.3"/>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">EVAL</text>
+  </g>
 
-- Task fit — Does the model handle the specific task type?
-- Performance — Does it meet accuracy requirements on representative examples?
-- Latency — Is inference fast enough for the user workflow?
-- Cost — What is the per-query cost at expected volume?
-- Data residency — Can the model run where the data is allowed to be?
-- Customizability — Can the model be adapted to domain-specific needs?
+  {/* TAILSTOCK — right */}
+  <g transform="translate(560,280)">
+    <path d="M-30,-30 L0,-42 L30,-30 L30,15 L0,27 L-30,15 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M30,-30 L30,15 L0,27 L0,-42 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Center point */}
+    <line x1="-30" y1="-8" x2="-50" y2="-8" stroke="#5a6b80" stroke-width="2" stroke-linecap="round"/>
+    {/* Locking lever */}
+    <rect x="20" y="-25" width="4" height="18" rx="1" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">TAILSTOCK</text>
+  </g>
 
-## Prompt engineering for enterprise
+  {/* FINISHED PART — shiny, emerging from right */}
+  <g transform="translate(580,170)">
+    <rect x="-15" y="-8" width="60" height="16" rx="8" fill="#6a7d94" stroke="#8a9ab0" stroke-width="0.5"/>
+    <ellipse cx="45" cy="0" rx="8" ry="8" fill="#8a9ab0" stroke="#6a7d94" stroke-width="0.4"/>
+    <text x="20" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">TUNED MODEL</text>
+  </g>
 
-Enterprise prompt engineering differs from casual AI interaction:
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">PRECISION LATHE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Raw model → Chuck → Cutting tool (prompt/fine-tune) → Dial (eval) → Tuned model</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">select · adapt · evaluate · ship</text>
+</svg>
+<figcaption>Model engineering as a precision lathe: the raw model is clamped in the headstock chuck. The cutting tool (prompting, retrieval, or fine-tuning) shapes it on the tool post, guided by feed screws. A dial indicator continuously measures evaluation metrics, and the finished model emerges from the tailstock.</figcaption>
+</figure>
 
-**Structure instructions precisely.** Separate the system prompt (role, constraints, output format) from user content and retrieved context. Use delimiters to prevent injection attacks.
+## Understand what a foundation model can and cannot promise
 
-**Provide domain context.** Enterprise tasks often require domain-specific knowledge. Use retrieval-augmented generation (RAG) to supply relevant documents, definitions, and examples.
+A language model assigns a probability distribution over the next token given prior tokens. Generation repeatedly selects or samples tokens, so an answer can be fluent without being grounded or correct. Pretraining learns broad statistical structure from data; post-training can shape instruction following, preference, or tool use. Neither step guarantees truth, stable behavior, or fit for a particular customer workflow.
 
-**Define output schemas.** When downstream code consumes model outputs, specify exact formats (JSON schemas, XML structures). Validate outputs before use — models do not guarantee structural correctness.
+Tokenization means text is processed as model-specific token IDs, not words. Thus context limits and usage cost are measured in tokens, and multilingual, code, or unusual text may tokenize differently. A context window is a capacity limit, not a guarantee that every included detail will be attended to equally. Model versions, tokenizers, training data, and serving behavior can change; record the exact model and endpoint configuration used for evaluation and release.
 
-**Handle uncertainty explicitly.** Instruct the model to express confidence levels and to decline when information is insufficient. "I don't know" is better than a confident hallucination.
+Foundation models are often strong when tasks need flexible language interpretation, generation, or synthesis. Rules and conventional software are usually better for exact arithmetic, stable deterministic policy, identity checks, and authorization. Specialized classifiers or rankers can be preferable when a narrow output, representative labels, and predictable performance matter more than open-ended language ability. A system can combine these components.
 
-**Version and test prompts.** Treat prompts as code: version-control them, test them against representative inputs, and measure performance metrics.
+Most current language models use transformer blocks. Self-attention computes context-dependent mixtures of representations: each token can use information from other permitted positions, while positional information helps distinguish order. Multiple layers transform these representations; an output head scores possible next tokens. This explains why context, token order, and repeated computation matter, but it does not mean the model stores a symbolic database of facts. A generated continuation is selected from learned patterns conditioned on the prompt and model state.
 
-## Fine-tuning strategies
+Decoding controls how a next token is selected from scores. Greedy selection is deterministic for a fixed model/input path but can be repetitive; sampling introduces variation. Temperature reshapes the distribution, while top-p or top-k restrict candidate tokens. These settings change output behavior, not factual grounding. Set them for the task and evaluate the exact configuration; low temperature does not guarantee truth, and higher randomness is not automatically creativity of useful quality.
 
-Fine-tuning adapts a model to domain-specific behavior:
+## Trace one prediction from text to token
 
-- **When to fine-tune:** When prompt engineering alone does not achieve required quality, when you have hundreds or thousands of labeled examples, and when the task is well-defined and stable.
-- **When not to fine-tune:** When the task changes frequently, when labeled data is scarce, or when RAG with better retrieval would solve the quality problem.
-- **Data requirements:** Quality matters more than quantity. Curate training data carefully — errors in training data become errors in model behavior.
+Understanding the computational path helps localize failures instead of treating the model as a single mysterious box:
 
-## Deployment patterns
+| Stage | What happens | Engineering judgment |
+|---|---|---|
+| Text and boundaries | A tokenizer maps text to token IDs; special tokens mark boundaries, roles, or task structure | Tokenization is model-specific. Inspect token counts and truncation for real languages, code, tables, and identifiers; a dropped suffix may remove the actual question or evidence. |
+| Training examples | A token sequence is divided into context windows and next-token targets | Overlapping windows create many examples but not independent evidence. Split documents or entities before windowing to prevent near-duplicate leakage across train and evaluation. |
+| Representation | Token IDs select learned embedding vectors; positional information lets the network distinguish order | Embeddings are learned coordinates, not dictionary definitions. Similarity is task- and model-dependent; a vector is not an explanation. |
+| Causal attention | Query, key, and value projections let each position combine information from allowed earlier positions; a causal mask blocks future tokens during autoregressive training | The mask prevents target leakage. If training and serving masks or position conventions differ, apparent training quality may not transfer. Attention weights are not a reliable standalone explanation of why an answer is correct. |
+| Transformer blocks | Attention and feed-forward transformations are composed with normalization and residual paths | Depth and width add capacity and compute, not guaranteed useful knowledge. Numerical stability, initialization, and optimization affect whether that capacity can be learned. |
+| Output and loss | The output head produces logits over vocabulary tokens; cross-entropy compares next-token probabilities with the observed target | Low token loss means better prediction of the sampled continuation, not necessarily factuality, instruction compliance, or business utility. |
+| Decode | A selection rule chooses a token and appends it to context, then the process repeats | Errors compound over generated steps. Bound output length and validate the final task result, not just the first token distribution. |
 
-**API-based inference** — Call a hosted model service. Fastest to deploy, simplest to operate, requires data to leave the customer's environment (unless using a private endpoint).
+Byte-pair encoding (BPE) repeatedly merges frequent adjacent token units into a vocabulary. It trades sequence length against vocabulary size and learned segmentation; the resulting pieces are not guaranteed to align with words or meaning. A special token is an ID with a learned or protocol-level role, not merely visible punctuation. Treat tokenization, chat templates, and stop markers as part of the model interface contract.
 
-**Self-hosted inference** — Run the model on customer infrastructure. Required when data cannot leave premises. Higher operational complexity.
+In scaled dot-product attention, projected queries compare with keys (often using a dimension-based scale), and the resulting weights combine values. Multi-head attention learns several projection subspaces in parallel. In a decoder-only GPT, causal masking makes each position predict from its prefix; during training, the input and target are shifted so token *t* is trained to predict token *t+1*. This simple objective is powerful because broad text contains many patterns, but it also explains the limit: the direct target is continuation likelihood, while truth and usefulness are indirect and require data, post-training, tools, and evaluation.
 
-**Edge inference** — Run lightweight models on devices or edge servers. Required for low-latency or offline scenarios. Limited by device capabilities.
+Pretraining adjusts parameters to reduce average loss over training examples. Backpropagation applies the chain rule through the computation graph to estimate how parameter changes affect loss; an optimizer uses gradients to update weights. A training loop therefore depends on more than model code: batches, learning rate, optimizer state, precision, gradient accumulation, clipping, checkpointing, and validation all affect the result. Training loss that falls while validation loss rises is evidence of overfitting or a distribution/split problem. Both losses that stall can indicate optimization, data, capacity, or implementation issues; the curve alone does not identify which one. Gradient clipping can limit extreme updates, and learning-rate schedules can stabilize or improve optimization, but neither repairs incorrect labels or leakage.
 
-**Batch inference** — Process a dataset through the model in bulk. Appropriate for non-real-time use cases like document classification or data enrichment.
+For next-token training, padding and target masks must exclude positions that should not contribute to loss. Instruction fine-tuning commonly masks the prompt portion so the loss focuses on the desired response, but the exact masking convention depends on the template and objective. If padding, assistant boundaries, or end-of-turn tokens are mishandled, the model can learn to emit padding, repeat prompts, or miss when a response should stop. Inspect decoded batches, shifted labels, and loss masks before scaling training. A plausible scalar loss can coexist with a broken data pipeline.
 
-## Evaluation and testing
+## Make adaptation choices from the target behavior
 
-Model evaluation must reflect the real use case:
+Supervised classification fine-tuning and instruction fine-tuning optimize different outputs. A classifier can add a task head and train on labeled classes; this is often simpler and easier to calibrate than asking a generative model to produce a label in prose. Instruction tuning trains response behavior over prompt/response examples and is useful when the desired interaction pattern generalizes across inputs. It teaches patterns represented by demonstrations; it does not automatically optimize human preference, guarantee grounded domain knowledge, or make policy decisions correct.
 
-- **Benchmark on domain data** — Generic benchmarks do not predict performance on customer-specific tasks.
-- **Test edge cases** — What happens with ambiguous inputs, adversarial inputs, or inputs outside the training distribution?
-- **Measure over time** — Model performance can degrade as the data distribution shifts. Establish monitoring for key metrics.
-- **Compare to baselines** — Always measure against the current process (human-only or rule-based) to quantify improvement.
+Prefer a task-specific classifier when the label space is stable, labels are available, and calibrated ranking or thresholding is central. Prefer a generative model when outputs need flexible language or multiple structured fields, but constrain and validate them. Prefer retrieval when answers must use changing source evidence. Prefer rules for authoritative deterministic decisions. Fine-tune when a repeatable behavior gap remains after prompt/context and workflow fixes, and when training examples represent the desired behavior. This order is a diagnostic heuristic, not a mandatory ladder: privacy, latency, data rights, or integration constraints can change the viable options.
+
+Parameter-efficient methods such as LoRA learn a low-rank update to selected weight matrices while freezing most base weights. They reduce trainable parameter count and can lower storage/compute requirements; they do not eliminate the need for suitable data, stable evaluation, serving compatibility, or base-model version tracking. An adapter is coupled to the base model and often to tokenizer/template assumptions. Evaluate the adapter with the exact base, prompt format, and runtime used in deployment. Check for regressions on general capability, safety, refusal behavior, and prior tasks: specializing on a narrow dataset can trade away behavior that the dataset did not represent.
+
+## Read training evidence as a diagnostic, not a trophy
+
+Before accepting a training run, ask:
+
+1. Are examples authorized, representative, deduplicated, and split at the entity/document/time boundary relevant to deployment?
+2. Do labels express the desired policy and behavior, or merely reproduce inconsistent historical decisions?
+3. Are train and validation losses computed with the intended shifts, masks, and comparable preprocessing?
+4. Does the model beat a simple baseline on held-out task outcomes, including harmful errors and subgroup slices?
+5. Are improvements larger than sampling and annotation uncertainty, and do they persist across seeds or resamples when practical?
+6. Can the exact weights, tokenizer, template, data version, code, and inference settings be reproduced and rolled back?
+
+Training from scratch is rarely the right enterprise delivery choice: it needs substantial data, compute, expertise, and ongoing maintenance, and may still underperform an available pretrained model. Its value is educational, research-oriented, or justified by unusually strong control requirements - not a default route to customization. Loading pretrained weights transfers learned parameters, but not their provenance, rights, safety guarantees, or suitability. Establish those separately.
+
+Use this decision chain when evidence conflicts: **task requirement → failure consequence → observable baseline → candidate mechanism → controlled test → release boundary → owner for residual risk**. If a proposed model change cannot name the failure it targets and the measurement that would falsify the proposal, it is not yet an engineering decision. The judgment is to spend complexity only where it buys an evidenced improvement that the workflow can safely use.
+
+## Define the task and its failure costs
+
+Specify input, expected output, permitted evidence, downstream action, and unacceptable errors. “Summarize a claim” is not measurable until the audience, required facts, omissions that matter, and allowable latency are defined. Separate hard constraints (must never disclose another tenant’s data) from quality preferences (prefer concise wording). Decide which outputs may be automated and which require a person or deterministic check.
+
+Build a representative evaluation set from permitted cases. Include common cases, edge cases, missing or contradictory evidence, out-of-scope requests, adversarial content, and meaningful subgroups. Document sampling source and limitations. Keep a development set for iteration and a stable regression set for release comparisons; repeated tuning on a tiny static set can overfit the evaluation itself. Version cases, labels, rubric, and policy context.
+
+The set is a measurement instrument, so its construction controls what the score means. Sample from the actual task population, deduplicate near-identical records, and split by the right unit (for example, customer, source document, or time period) to prevent leakage between development and test sets. Check whether annotators agree, how disagreements are resolved, and whether labels encode policy or merely past practice. Keep sensitive data minimized and access-controlled. Synthetic data can probe a known edge case, but it cannot establish prevalence or substitute for representative production sampling.
+
+## Evaluate the system at multiple layers
+
+There is no single “model quality” score that captures an application. Evaluate:
+
+1. **Component behavior:** extraction correctness, classification precision/recall, ranking quality, or schema validity as appropriate.
+2. **Evidence behavior:** whether required evidence was found, authorized, current, and actually supports the output.
+3. **Workflow outcome:** whether a user completed the task correctly, safely, and with acceptable effort.
+4. **Operational behavior:** latency distribution, failure rate, escalation, capacity, and cost under realistic load.
+
+Choose metrics from the error consequences. In an extraction task, exact match may be appropriate for an identifier; for long-form advice, a documented rubric and human review may be needed. Precision measures how many positive predictions are correct; recall measures how many actual positives are found. A threshold trades these off and should reflect the cost of false positives versus false negatives. Aggregate scores can hide poor performance on a language, document type, or risk group, so report meaningful slices and uncertainty.
+
+Deterministic checks are strongest for exact invariants. Human reviewers are needed for consequential judgment and for calibrating subjective rubrics. Model-based graders can help scale review only after agreement and failure modes are measured against human judgments. A passing test set is evidence bounded by its sample and rubric, not a proof of future correctness.
+
+For small sets, a percentage can move sharply because of one case. Report counts alongside rates and, when decisions depend on close comparisons, uncertainty intervals or repeated samples. Compare candidate models on the same cases (paired comparison) and inspect which cases changed; a small aggregate gain can conceal severe regressions. Do not repeatedly tune on the final holdout and continue calling it independent. When labels arrive late, report both the prediction-time result and the later adjudicated outcome, with the delay and selection process visible.
+
+Language-model cross-entropy measures the average negative log probability of the target tokens. Perplexity is its exponential under natural logarithms. Lower perplexity indicates a better fit to the evaluated token sequence, but tokenizers and test distributions change the scale. Compare across models only with compatible tokenization or a normalized unit such as bits per byte. A continuation score cannot establish factual or task correctness; use exact checks, executable tests or grounded evaluation where they match the task. Calibrate model judges against human ratings, randomize candidate order in pairwise comparison, and inspect systematic preferences for verbosity or style.
+
+## Select a model by constrained comparison
+
+Compare candidate systems on the same cases, prompts, context policy, output validation, and serving conditions. A useful objective is not “best model,” but the best acceptable point on a quality–latency–cost–risk frontier. Include:
+
+- task success and error severity, including subgroup slices;
+- p50/p95 latency and timeout behavior under expected concurrency;
+- input/output token or compute cost per completed workflow, including retries and human review;
+- data handling, residency, retention, access, and contractual boundaries;
+- context capacity, structured output, tool support, availability, and version stability;
+- operational ownership, fallback, and ability to reproduce the result.
+
+Use a stronger model only where it measurably improves the task enough to justify added cost or delay. Routing can send simple cases to a smaller model and difficult cases to a stronger one, but the router adds another error surface. Test routing mistakes, avoid leaking sensitive content to unauthorized endpoints, and measure total workflow cost. A model’s benchmark rank is a prior for candidate selection, not evidence of customer-specific performance.
+
+Control experimental details: pin model snapshots where possible, record provider and region, request parameters, tool/context versions, and concurrency; randomize order when provider load or nondeterminism can bias comparisons. If an endpoint silently changes versions, the measured treatment has changed. Re-run a small sentinel suite after provider or dependency changes, and distinguish observed differences from causal claims when traffic was not randomized.
+
+## Prompting is interface and context design
+
+A prompt is one input to a probabilistic component, not a hard security boundary. Separate instructions, untrusted user input, and retrieved context; label their roles and state how conflicts are handled. Delimiters can help parsing but do not prevent prompt injection by themselves. Enforce permissions and tool authorization outside the prompt.
+
+Give the model the minimum context needed for the task. Specify objective, relevant definitions, allowed operations, output schema, and behavior when evidence is missing or conflicting. Use structured output modes where supported, then parse and validate against a schema. Syntactically valid JSON is not necessarily semantically valid or safe to execute.
+
+Treat prompts, model identifiers, decoding settings, tool schemas, and context builders as versioned application dependencies. A prompt change can alter latency, cost, refusal behavior, and failure rates. Compare changes on the stable evaluation set and inspect errors, not just average scores. Few-shot examples can clarify formats and boundaries but may bias outputs or consume context; include them only when evaluation shows benefit.
+
+## Choose retrieval, fine-tuning, or both for the right reason
+
+Retrieval supplies external evidence at inference time and is suited to changing, permissioned, or attributable knowledge. Fine-tuning changes model behavior or representation from examples and is suited to stable patterns not reliably achieved through prompting. Retrieval does not automatically make answers correct; fine-tuning does not provide a trustworthy live knowledge base. Diagnose whether a failure comes from missing evidence, poor retrieval, unclear instructions, insufficient capability, or workflow design before choosing a remedy. See [RAG Architecture](/en/learn/ai-engineering/rag-architecture) for retrieval-specific design.
+
+Fine-tuning requires a clearly defined behavior target and high-quality examples that reflect desired behavior. Split data to prevent leakage between training and evaluation; deduplicate near-identical cases; inspect label consistency and subgroup coverage. Compare the tuned model with the base model and simpler alternatives on the same held-out cases. More examples do not fix a contradictory objective. Parameter-efficient tuning reduces trainable parameters and resource needs but does not remove data quality, evaluation, or deployment responsibilities.
+
+## Manage uncertainty and abstention
+
+Raw token probabilities or a model-written confidence statement are not automatically calibrated probabilities of correctness. Evaluate confidence against outcomes for the specific task and population before using it to route work. A refusal or abstention policy should be based on observable conditions such as missing required evidence, conflicting sources, unsupported input, or an evaluation-tested score threshold.
+
+Abstention has a cost too: excessive escalation can overwhelm reviewers and erase the value of automation. Measure coverage together with error rate and reviewer workload. Design a safe path for each state: answer, answer with limitations, ask for clarification, escalate, or decline. Do not convert uncertainty into a fabricated precise value merely to satisfy a schema.
+
+## Release and learn without confusing correlation for improvement
+
+Before release, establish an agreed task-quality threshold and operational guardrails. Shadow traffic can reveal distribution and latency differences without exposing model output to users, but it cannot measure user behavior or causal business impact. A canary limits exposure while checking guardrails. A/B tests can estimate impact only when assignment and outcome measurement are sound and ethical. Keep rollback triggers and ownership explicit.
+
+After launch, distinguish model or task quality from service health and business outcomes. Store privacy-reviewed traces with model, prompt, context, and tool versions plus validation, escalation, latency, and cost signals. Limit raw content by purpose and retention. Review representative failures, identify the component that caused them, and add confirmed cases to the regression set before changing the system.
+
+User feedback is valuable but selective: people more often report striking failures or successes, and reviewer corrections can encode workload, policy, or demographic bias. Treat feedback as a signal to investigate, not ground truth by default. Sample outcomes independently, track who is missing from feedback, and validate any feedback used for training. Optimizing a proxy such as clicks, regeneration, or acceptance can create a degenerate loop if it rewards agreement or engagement instead of correct task outcomes.
+
+## Key takeaways
+
+- A foundation model generates likely continuations; fluency is not evidence, and context capacity is not equal attention.
+- Define task behavior, evidence, failure costs, and workflow outcomes before selecting a model.
+- Evaluate component quality, evidence, end-to-end outcomes, and operations separately, with meaningful slices.
+- Compare candidates under controlled conditions on the quality–latency–cost–risk frontier.
+- Prompts guide behavior; authorization, validation, and side-effect controls belong in trusted system layers.
+- Use retrieval for external evidence and fine-tuning for learned behavior patterns; diagnose the failure before selecting either.
+- Confidence needs task-specific calibration, and feedback needs bias checks before it becomes training data.
+- Release thresholds and regression sets bound evidence; production behavior still needs monitoring, rollback, and review.
+- Training optimizes a chosen objective over a chosen dataset; it does not directly optimize truth, fairness, or customer value unless these are operationalized and independently checked.
+- Before approving added complexity, state the task, failure cost, baseline, proposed mechanism, falsifying test, release limit, and residual-risk owner.

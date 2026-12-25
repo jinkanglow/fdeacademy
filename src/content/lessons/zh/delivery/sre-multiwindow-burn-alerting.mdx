@@ -1,0 +1,42 @@
+---
+title: "多时间窗错误预算燃烧率告警"
+description: "为快慢预算耗尽、低流量及噪声遥测设计可行动SLO告警。"
+section: delivery
+order: 53
+difficulty: advanced
+estimatedMinutes: 18
+related: [sre-slo-engineering, devops-telemetry-analysis-and-reliability, devops-telemetry-and-observability]
+status: reviewed
+---
+
+## 推导阈值
+
+目标S允许错误e=1−S，观察窗w总预算窗T观察错误率r。燃烧率b=r/e。流量近均匀时w耗全预算比例b×w/T。30日720小时目标99.9%，14.4倍对应1.44%错误，1小时耗2%预算；6倍6小时耗5%。流量变需按事件数算实际预算，时间近似仅辅助。
+
+告重大预算消耗。窄窗快检严重故障但抖，长窗平噪但恢复后仍可告。多窗同燃烧阈短长条件组合，多严重级。示例寻呼1小时且5分钟均至少14.4倍，或6小时且30分钟均至少6倍。按流量响应需要调，慢燃烧可工单。
+
+## 可执行算例
+
+```python
+target = 0.999
+allowed = 1 - target
+hours = 30 * 24
+for burn, hours_observed in [(14.4, 1), (6, 6), (1, 72)]:
+    print(round(burn * allowed * 100, 3),
+          round(burn * hours_observed / hours * 100, 2))
+assert abs(14.4 / hours - 0.02) < 1e-9
+```
+
+列为错误百分比及近预算百分比。每窗坏合格事件分别求和后比，勿实例比例不加权均值。显处理空分母计数重置遥测故障。
+
+## 低流与极端目标
+
+10事件一坏10%，对99.9%为100倍燃烧。伤害可重要但估稀疏。合适同质服务合并、安全合成探针、增样窗或按用户需要协商目标。区分无流与无遥测。极端可靠单严重事件关键，适当硬事故信号。
+
+## 判断检查
+
+历史事故模拟计数含恢复缺数部分断低流验规则。记检测精确重置时间操作行动。需及时人工才寻呼，慢调查用工单面板。
+
+## 参考书籍
+
+Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne (eds.), *The Site Reliability Workbook*, O’Reilly Media, 2018, Chapter 5.

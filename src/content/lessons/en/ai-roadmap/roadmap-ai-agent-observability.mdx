@@ -1,0 +1,34 @@
+---
+title: "What is AI Agent Observability? Traces, Spans, and Metrics Explained"
+description: "Observability links a request trace to model, retrieval, tool and workflow spans, with timestamps, versions, errors and metrics."
+section: ai-roadmap
+order: 805
+difficulty: advanced
+estimatedMinutes: 12
+related: [evaluation-security-and-adaptation, model-monitoring, roadmap-ai-agent-evaluation, roadmap-data-drift-vs-concept-drift]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Observability links a request trace to model, retrieval, tool and workflow spans, with timestamps, versions, errors and metrics. Correlation IDs connect external effects; sampling and redaction influence diagnostic coverage.
+
+## Customer decision and evidence
+
+When a customer reports duplicate booking, locate action ID and spans showing timeout/retry and downstream state. Aggregate p95 and failure classes, keep sensitive content scoped, and turn verified failures into regression cases.
+
+## Decision checkpoint
+
+Instrumentation gate — Propagate correlation ID from client through model/tool spans to business transaction. Redact secrets, record versions and timestamps, and test failed spans even under sampled logging.
+
+## Common questions and worked examples
+
+Framework instrumentation can capture model/tool spans automatically but custom business outcomes and correlation often require explicit code. Logs detail events, metrics aggregate rates/latency, traces connect causal spans; complementary. Session groups multiple related runs/turns, subject to tenant scope.
+
+Add instrumentation during prototype to diagnose failures and validate evaluation. Full prompts may include personal data, secrets or copyrighted/customer content; use minimization, redaction, access control and retention. Example session IDs connect retrieval response, model version, tool action ID to actual transaction.
+
+Test sampled failures, trace propagation and redaction; no raw secrets in logs.
+
+## Applied example verification
+
+- Propagate trace ID through planning, retrieval, model calls and side effects; record span timing, version, tool outcome and redacted metadata. Diagnose wrong booking by comparing input constraints, selected candidate and confirmed state. Track p95, retry rates and terminal success with evaluation fixtures; restrict sensitive trace access.

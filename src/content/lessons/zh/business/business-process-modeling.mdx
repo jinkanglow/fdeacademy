@@ -1,73 +1,261 @@
 ---
 title: 业务流程建模
-description: 将客户运营转化为正式流程模型、实体关系和业务规则的技术方法。
+description: 将工作表示为活动、决策、状态、约束和队列，从而定位真实的运营瓶颈。
 section: business
 order: 3
 difficulty: intermediate
-estimatedMinutes: 12
-related: [industry-analysis, value-quantification]
-status: reviewed
+estimatedMinutes: 28
+related: [discovery-process, business-rule-formalization, domain-driven-design, value-quantification, bpm-lifecycle-and-intelligence]
+status: demonstration
 ---
 
-业务流程建模是连接"理解客户运营"与"设计技术方案"的桥梁。好的模型捕获足够的细节以驱动实施，同时不会淹没在复杂性中。
+流程模型揭示工作在哪里等待、责任在哪里转移、异常怎样引发返工。通过时间戳与状态变化追踪实际业务，定位限制产出的约束。
 
-## 为什么要建模
+## 从一个真实案例开始
 
-模型对 FDE 有三重作用：
+选取近期案例，从触发事件一直追踪到结果。对每项活动记录执行角色、输入、输出、使用的系统、经过时间，并区分实际操作与等待。标出决策、交接、返工循环和异常路径。让一线人员核对流程图：管理者描述的规范流程，可能没有包含维持实际工作所需的电子表格或升级处理。
 
-1. **共识达成** — 一个可视化的模型让你可以与利益相关者验证你的理解。如果模型是错的，方案也会是错的。
-2. **差距识别** — 建模当前状态时会暴露低效、冗余和痛点，这些在对话中可能并不明显。
-3. **方案设计输入** — 模型直接影响系统架构、数据模型和集成需求。
+在发票处理中，比较接收、采购订单匹配、更正、审批和付款时间戳。采购订单引用缺失会在审批开始前触发上游对账返工。将返工循环与审批队列分别衡量，明确各自到达率、处理时间和负责人。
 
-## 流程映射
+```mermaid
+flowchart LR
+  A[收到发票] --> B{有采购订单编号？}
+  B -- 否 --> C[请求补正]
+  C --> D[采购人员核对记录]
+  D --> B
+  B -- 是 --> E[等待审批]
+  E --> F[付款]
+```
 
-从端到端流程开始：
+这张图揭示了一个可验证的区别：缩短审批时间并不能减少补正循环耗费的时间。提出自动化方案前，先记录各路径出现的频率和持续时间。
 
-**识别触发事件。** 什么事件启动了流程？一个客户订单、一条传感器读数、一个监管截止日期、一次用户操作。
+## 表达流程机制
 
-**映射活动。** 对于每个步骤，记录：谁执行、使用什么系统、需要什么数据、产出什么结果、耗时多长。
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="cw1z-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="cw1z-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a9ab0"/><stop offset="100%" stop-color="#4a5a6e"/></linearGradient>
+  </defs>
+  <g transform="translate(360,250)">
+    <path d="M-220,-110 L0,-220 L220,-110 L0,0 Z" fill="#1e2430" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-220,-110 L-220,-90 L0,20 L0,0 Z" fill="#151a24" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M220,-110 L220,-90 L0,20 L0,0 Z" fill="#0d1117" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
+  <g transform="translate(240,180)">
+    <circle cx="0" cy="0" r="55" fill="none" stroke="#4a5a6e" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="50" fill="none" stroke="#5a6b80" stroke-width="8" stroke-dasharray="12,8" opacity="0.7"/>
+    <circle cx="0" cy="0" r="38" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="6" fill="url(#cw1z-brass)" stroke="#806020" stroke-width="0.5"/>
+    <line x1="0" y1="-38" x2="0" y2="-6" stroke="#3d4a5c" stroke-width="1"/>
+    <line x1="-33" y1="19" x2="-5" y2="3" stroke="#3d4a5c" stroke-width="1"/>
+    <line x1="33" y1="19" x2="5" y2="3" stroke="#3d4a5c" stroke-width="1"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">触发</text>
+    <text x="0" y="70" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">启动案例</text>
+  </g>
+  <g transform="translate(380,140)">
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#4a5a6e" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="35" fill="none" stroke="#5a6b80" stroke-width="7" stroke-dasharray="10,7" opacity="0.7"/>
+    <circle cx="0" cy="0" r="25" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="5" fill="url(#cw1z-brass)" stroke="#806020" stroke-width="0.5"/>
+    <line x1="0" y1="-25" x2="0" y2="-5" stroke="#3d4a5c" stroke-width="1"/>
+    <line x1="-22" y1="12" x2="-4" y2="3" stroke="#3d4a5c" stroke-width="1"/>
+    <line x1="22" y1="12" x2="4" y2="3" stroke="#3d4a5c" stroke-width="1"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffe87a">决策</text>
+    <text x="0" y="55" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">路由案例</text>
+  </g>
+  <g transform="translate(490,180)">
+    <circle cx="0" cy="0" r="32" fill="none" stroke="#4a5a6e" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="27" fill="none" stroke="#5a6b80" stroke-width="6" stroke-dasharray="8,6" opacity="0.7"/>
+    <circle cx="0" cy="0" r="18" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="4" fill="url(#cw1z-brass)" stroke="#806020" stroke-width="0.5"/>
+    <line x1="0" y1="-18" x2="0" y2="-4" stroke="#3d4a5c" stroke-width="1"/>
+    <line x1="-16" y1="9" x2="-3" y2="2" stroke="#3d4a5c" stroke-width="1"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">活动</text>
+    <text x="0" y="48" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">转换输入</text>
+  </g>
+  <g transform="translate(560,120)">
+    <circle cx="0" cy="0" r="20" fill="none" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="0" cy="0" r="15" fill="#1e2430" stroke="#ff6b6b" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="3" fill="#ff6b6b"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b6b">限制</text>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">约束</text>
+    <line x1="0" y1="20" x2="0" y2="55" stroke="#c8a84a" stroke-width="1"/>
+    <circle cx="0" cy="58" r="5" fill="url(#cw1z-brass)" stroke="#806020" stroke-width="0.5"/>
+  </g>
+  <g transform="translate(360,280)">
+    <path d="M80,0 Q40,30 -80,0" fill="none" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="4,3"/>
+    <path d="M-80,0 L-72,-5 L-72,5 Z" fill="#ff6b6b"/>
+    <text x="0" y="20" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b6b">返工</text>
+  </g>
+  <g transform="translate(150,300)">
+    <rect x="-20" y="-8" width="40" height="16" rx="2" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
+    <rect x="-15" y="-4" width="8" height="8" fill="#4a9eff" opacity="0.4"/>
+    <rect x="-5" y="-4" width="8" height="8" fill="#4a9eff" opacity="0.6"/>
+    <rect x="5" y="-4" width="8" height="8" fill="#4a9eff" opacity="0.8"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">队列</text>
+  </g>
+  <line x1="288" y1="168" x2="342" y2="152" stroke="#4a5a6e" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5"/>
+  <line x1="418" y1="152" x2="460" y2="168" stroke="#4a5a6e" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5"/>
+  <line x1="518" y1="168" x2="542" y2="130" stroke="#4a5a6e" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5"/>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">流程即钟表机芯</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">齿轮咬合 — 一个卡住，整个机构停转</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff6b6b">擒纵轮（约束）决定节拍</text>
+</svg>
+<figcaption>流程建模为钟表机芯：触发事件、决策、活动和约束是互相咬合的齿轮。擒纵轮（约束）决定整个系统的节拍。任何一个齿轮卡住，机构就会停转；返工把案例送回齿轮链上游。</figcaption>
+</figure>
 
-**标记决策点。** 人们在哪里做选择？使用什么信息？可能的结果是什么？决策点通常揭示了自动化或增强的最佳机会。
+统一使用少量基本元素：
 
-**记录异常情况。** 正常路径容易绘制。价值在异常情况中：数据缺失时怎么办、某个步骤失败时怎么办、紧急案例插队时怎么办。异常往往消耗不成比例的时间并导致最多的错误。
+- **触发事件与结果：** 什么事件启动案例，达到什么状态才算完成。
+- **活动：** 把输入转化为输出的工作；注明负责角色和系统。
+- **决策：** 根据条件将案例分流；记录决策当时可用的信息和可能路径。
+- **状态：** 案例有意义的阶段，例如已接收、待补全、已批准或已付款。说明哪些状态转换允许发生、由谁操作。
+- **约束：** 限制流程的容量、政策、依赖或时限。
+- **队列与返工：** 等待处理能力，或退回此前步骤。将等待时间与实际操作时间分开记录。
 
-## 实体关系建模
+## 明确分支、同步与异常的含义
 
-业务领域由实体（客户、订单、产品、货运）通过关系（客户下订单、订单包含产品、货运履行订单）连接而成。实体关系建模捕获这一结构：
+使用 BPMN 风格网关时，要准确表达控制流语义：
 
-- **识别核心实体** — 从利益相关者访谈和流程观察中提取
-- **定义属性** — 每个实体用什么数据来描述
-- **映射关系** — 实体之间的关系类型（一对一、一对多、多对多）及规则
-- **捕获业务规则** — 控制实体行为的约束、验证和状态流转
+| 模式 | 含义 | 建模检查 |
+|---|---|---|
+| 排他选择（XOR） | 只选择一条输出路径。 | 条件应互斥并覆盖所有有效案例，或明确设置默认/错误路径。排他汇合用于合并替代路径，不会等待所有输入路径。 |
+| 并行分叉/汇合（AND） | 分叉会启动全部分支；对应汇合会等待所有预期分支。 | 只有分支确实同时启动且汇合前都必须完成时才使用。如果某分支有条件或可能提前终止，汇合可能死锁。 |
+| 包容选择/汇合（OR） | 可以启动一个或多个分支；汇合等待本次选择实际启动的分支。 | 明确条件，并验证汇合能够判断还需等待哪些分支。若不需要包容式同步，优先采用更简单模式。 |
+| 基于事件的选择 | 根据哪个候选事件先发生来决定下一条路径，例如回复或超时。 | 明确竞争事件及未获胜订阅的处理；这不是基于数据条件的决策网关。 |
 
-这个模型将成为数据建模和 API 设计的基础。
+顺序流描述一个参与者内部的执行顺序；消息流描述参与者之间的通信。不要用消息流暗示内部控制，也不要用顺序流跨越参与者边界。泳道可以显示某参与者内部的责任分配，但不自动等同于正式组织架构图。活动应使用清楚的“动词—对象”名称；开始和结束事件应写明触发条件和结果。循环必须有退出条件、未解决案例的负责人，以及限制或升级路径，避免“重复直到解决”变成无人察觉的无限循环。
 
-## 业务规则形式化
+只在会改变行为时表示异常：超时、取消、外部故障、升级或可恢复错误。边界事件可以中断活动，也可以发出并行响应信号；应说明预期行为。补偿是抵消先前影响的新业务动作，不是数据库回滚。只有当数据工件和资源会影响决策、交接或控制时才标出来；不要加入读者无法验证的装饰性细节。
 
-业务规则是组织运营的逻辑：
+交接意味着存在依赖：一个角色或系统必须先提供另一个角色或系统可用的信息。每次交接都会增加协调成本并可能形成队列；但审批也可能是必要控制，因此交接不等于浪费。约束会限制整个流程的处理速率。改善一个不受约束的步骤，可以让该步骤更快，却未必增加整个流程的完成量。
 
-- **验证规则** — "订单必须至少包含一个明细项"
-- **推导规则** — "总成本 = 明细项合计 + 税费 + 运费"
-- **约束规则** — "货运不能超过承运人的重量限制"
-- **触发规则** — "当库存低于阈值时，自动生成采购订单"
+## 管理系统约束，而不是局部利用率
 
-形式化这些规则至关重要，因为它们最终会变成代码。模糊的规则产生缺陷，矛盾的规则产生系统错误，遗漏的规则产生意外行为。
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="hg1z-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80" stop-opacity="0.3"/><stop offset="100%" stop-color="#2a3040" stop-opacity="0.1"/></linearGradient>
+    <linearGradient id="hg1z-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe87a"/><stop offset="100%" stop-color="#c8a84a"/></linearGradient>
+    <linearGradient id="hg1z-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="hg1z-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#3a2820"/></linearGradient>
+  </defs>
+  <g transform="translate(360,420)">
+    <path d="M-80,0 L0,-20 L80,0 L0,20 Z" fill="url(#hg1z-wood)" stroke="#2a1810" stroke-width="0.5"/>
+    <path d="M-80,0 L-80,8 L0,28 L0,20 Z" fill="#3a2820" stroke="#2a1810" stroke-width="0.5"/>
+    <path d="M80,0 L80,8 L0,28 L0,20 Z" fill="#2a1810" stroke="#1a0a00" stroke-width="0.5"/>
+  </g>
+  <rect x="295" y="100" width="6" height="310" rx="1" fill="url(#hg1z-brass)" stroke="#806020" stroke-width="0.3"/>
+  <rect x="419" y="100" width="6" height="310" rx="1" fill="url(#hg1z-brass)" stroke="#806020" stroke-width="0.3"/>
+  <path d="M290,100 L360,80 L430,100 L360,120 Z" fill="url(#hg1z-brass)" stroke="#806020" stroke-width="0.5"/>
+  <path d="M290,410 L360,390 L430,410 L360,430 Z" fill="url(#hg1z-brass)" stroke="#806020" stroke-width="0.5"/>
+  <path d="M310,120 Q310,250 360,260 Q410,250 410,120" fill="url(#hg1z-glass)" stroke="#5a6b80" stroke-width="0.8" opacity="0.6"/>
+  <path d="M310,400 Q310,270 360,260 Q410,270 410,400" fill="url(#hg1z-glass)" stroke="#5a6b80" stroke-width="0.8" opacity="0.6"/>
+  <rect x="352" y="252" width="16" height="16" rx="2" fill="none" stroke="#ff6b6b" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <path d="M320,180 Q320,245 360,255 Q400,245 400,180 Z" fill="url(#hg1z-sand)" opacity="0.5"/>
+  <path d="M315,395 Q315,310 360,270 Q405,310 405,395 Z" fill="url(#hg1z-sand)" opacity="0.6"/>
+  <line x1="360" y1="255" x2="360" y2="270" stroke="#ffe87a" stroke-width="1.5" opacity="0.7"/>
+  <circle cx="359" cy="280" r="1" fill="#ffe87a" opacity="0.6"/>
+  <circle cx="361" cy="290" r="1" fill="#ffe87a" opacity="0.5"/>
+  <circle cx="360" cy="300" r="1" fill="#ffe87a" opacity="0.4"/>
+  <text x="200" y="170" text-anchor="end" font-family="monospace" font-size="8" fill="#ffe87a">在制品</text>
+  <text x="200" y="182" text-anchor="end" font-family="monospace" font-size="6" fill="#5a6b80">等待中的工作</text>
+  <line x1="205" y1="175" x2="315" y2="200" stroke="#5a6b80" stroke-width="0.5" stroke-dasharray="2,2"/>
+  <text x="490" y="258" font-family="monospace" font-size="8" fill="#ff6b6b">约束</text>
+  <text x="490" y="270" font-family="monospace" font-size="6" fill="#5a6b80">限制吞吐量</text>
+  <line x1="485" y1="262" x2="370" y2="260" stroke="#ff6b6b" stroke-width="0.5" stroke-dasharray="2,2"/>
+  <text x="200" y="360" text-anchor="end" font-family="monospace" font-size="8" fill="#4aff8b">已完成</text>
+  <text x="200" y="372" text-anchor="end" font-family="monospace" font-size="6" fill="#5a6b80">吞吐量</text>
+  <line x1="205" y1="365" x2="315" y2="370" stroke="#5a6b80" stroke-width="0.5" stroke-dasharray="2,2"/>
+  <g transform="translate(560,140)">
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#4a9eff">1. 识别</text>
+    <text x="0" y="40" font-family="monospace" font-size="7" fill="#4a9eff">2. 利用</text>
+    <text x="0" y="80" font-family="monospace" font-size="7" fill="#4a9eff">3. 迁就</text>
+    <text x="0" y="120" font-family="monospace" font-size="7" fill="#4a9eff">4. 提升</text>
+    <text x="0" y="160" font-family="monospace" font-size="7" fill="#4a9eff">5. 重复</text>
+    <path d="M-5,165 Q-15,180 -5,195 Q5,210 15,195" fill="none" stroke="#4a9eff" stroke-width="0.8"/>
+    <path d="M15,195 L18,188 L11,190 Z" fill="#4a9eff"/>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">沙漏瓶颈</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">瓶颈决定流量 — 加宽其他地方毫无作用</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff6b6b">识别 · 利用 · 迁就 · 提升 · 重复</text>
+</svg>
+<figcaption>沙漏作为瓶颈模型：沙子（工作）在上方容器（在制品队列）中积累，以固定速率通过狭窄的瓶口（系统约束），无论上方积累了多少。右侧列出了约束理论的五个聚焦步骤。</figcaption>
+</figure>
 
-## 自动化评估
+把约束理论的五个聚焦步骤作为反复执行的运营循环：
 
-并非每个流程步骤都应该自动化。从两个维度评估每个步骤：
+1. **识别**当前限制系统目标的约束。它可能是资源、政策、需求上限、审批规则、数据依赖或市场限制；不要想当然地认为约束一定是机器或最忙的团队。
+2. **挖尽**现有约束的能力：保护其工作时间，避免把可预防的返工送到它那里，确保输入已准备好，并把能力留给能够完成且可被使用的工作。
+3. **服从**约束来安排其他决策。按受限步骤能够吸收的速度放入工作，避免为了让每个局部资源都忙碌而制造过量上游在制品。非约束资源暂时有空闲，也可能正是系统的正确状态。
+4. **提升**约束，但要先移除可避免的损失：增加能力、改变政策、改进工具、重设计流程，或在有依据时转移需求。比较新增系统吞吐所带来的价值、成本和风险。
+5. **重复**以上步骤，因为约束可能转移。一个限制解除后，另一个资源或政策可能成为新约束。不要让旧方案或指标因惯性而继续主导决策。
 
-- **自动化潜力** — 该步骤是否基于规则且可重复？输入输出是否明确？数据是否以数字化形式存在？
-- **自动化价值** — 自动化该步骤是否能显著节省时间、减少错误或实现规模化？
+Goldratt 的三个运营度量有特定的财务核算含义：**吞吐量**是系统通过销售产生资金的速率，并扣除完全可变成本；**库存**是投入到系统计划出售的物品中的资金；**运营费用**是系统为把库存转化成吞吐量而花费的资金。不要把这些概念重新定义成通用活动指标。在服务流程中，应使用清楚标注的运营代理指标，例如每期解决案例数、周期时间和在制工作量；这些代理指标不能自动等同于 TOC 财务吞吐量或库存。还应同时设置质量、安全、服务和人员影响等护栏。
 
-两个维度都高的步骤是自动化候选项。需要人类判断、处理新颖情况或涉及敏感决策的步骤可能更适合增强——为人类提供更好的信息以更快决策。
+设想评审团队有快速的材料接收步骤和稀缺的专家审批步骤。提高接收速度或追求每位评审人员都满负荷，可能增加等待队列，却不增加已完成且被接受的案例。应先保护专家时间，使其处理资料齐全的高优先级案例；减少因输入缺失造成的往返；控制上游放入节奏；然后再评估增加专家能力是否值得成本。衡量端到端完成量和队列年龄，而不只是局部活动量。如果审批队列缩短后，返工变成最长延迟，说明约束已转移，下一轮就应改变重点。
 
-## 从模型到规格说明
+约束不一定是单个处理时间最长的步骤。应结合队列增长、利用率与饥饿/阻塞现象、能力变化对输出的影响，以及具体案例证据来验证。长队列也可能来自到达波动、批量政策、优先级失当或下游接收上限。把约束当成可检验的系统假设，而不是贴在某个团队身上的标签。
 
-完整的业务流程模型为方案设计提供所需的输入：
+## 用证据识别瓶颈
 
-- 流程图定义系统必须支持的用户工作流
-- 实体关系模型定义数据架构
-- 业务规则定义应用逻辑
-- 异常处理定义系统必须覆盖的边界情况
-- 自动化评估定义需要构建哪些组件
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="hgz-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a5a6e" stop-opacity="0.3"/><stop offset="100%" stop-color="#2a3040" stop-opacity="0.6"/></linearGradient>
+    <linearGradient id="hgz-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe87a"/><stop offset="100%" stop-color="#c8a84a"/></linearGradient>
+  </defs>
+  <g transform="translate(180,240)">
+    <ellipse cx="0" cy="-100" rx="50" ry="15" fill="url(#hgz-glass)" stroke="#5a6b80" stroke-width="0.8"/>
+    <path d="M-50,-100 C-50,-20 -8,0 -8,0 L8,0 C8,0 50,-20 50,-100" fill="url(#hgz-glass)" stroke="#5a6b80" stroke-width="0.8"/>
+    <ellipse cx="0" cy="-60" rx="35" ry="10" fill="url(#hgz-sand)" opacity="0.6"/>
+    <path d="M-8,0 C-8,0 -50,20 -50,100 L50,100 C50,20 8,0 8,0" fill="url(#hgz-glass)" stroke="#5a6b80" stroke-width="0.8"/>
+    <ellipse cx="0" cy="80" rx="30" ry="8" fill="url(#hgz-sand)" opacity="0.4"/>
+    <line x1="-2" y1="0" x2="-2" y2="15" stroke="#ffe87a" stroke-width="1" opacity="0.6"/>
+    <text x="0" y="130" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">宽颈</text>
+  </g>
+  <g transform="translate(360,240)">
+    <ellipse cx="0" cy="-100" rx="50" ry="15" fill="url(#hgz-glass)" stroke="#ff6b6b" stroke-width="1"/>
+    <path d="M-50,-100 C-50,-20 -3,0 -3,0 L3,0 C3,0 50,-20 50,-100" fill="url(#hgz-glass)" stroke="#ff6b6b" stroke-width="0.8"/>
+    <ellipse cx="0" cy="-50" rx="40" ry="12" fill="url(#hgz-sand)" opacity="0.8"/>
+    <path d="M-3,0 C-3,0 -50,20 -50,100 L50,100 C50,20 3,0 3,0" fill="url(#hgz-glass)" stroke="#ff6b6b" stroke-width="0.8"/>
+    <ellipse cx="0" cy="90" rx="15" ry="4" fill="url(#hgz-sand)" opacity="0.3"/>
+    <line x1="0" y1="0" x2="0" y2="8" stroke="#ff6b6b" stroke-width="0.5" opacity="0.6"/>
+    <text x="0" y="130" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b6b">瓶颈</text>
+  </g>
+  <g transform="translate(540,240)">
+    <ellipse cx="0" cy="-100" rx="50" ry="15" fill="url(#hgz-glass)" stroke="#5a6b80" stroke-width="0.8"/>
+    <path d="M-50,-100 C-50,-20 -8,0 -8,0 L8,0 C8,0 50,-20 50,-100" fill="url(#hgz-glass)" stroke="#5a6b80" stroke-width="0.8"/>
+    <ellipse cx="0" cy="-70" rx="30" ry="8" fill="url(#hgz-sand)" opacity="0.5"/>
+    <path d="M-8,0 C-8,0 -50,20 -50,100 L50,100 C50,20 8,0 8,0" fill="url(#hgz-glass)" stroke="#5a6b80" stroke-width="0.8"/>
+    <ellipse cx="0" cy="85" rx="25" ry="6" fill="url(#hgz-sand)" opacity="0.35"/>
+    <text x="0" y="130" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">宽颈</text>
+  </g>
+  <line x1="230" y1="240" x2="310" y2="240" stroke="#c8a84a" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="410" y1="240" x2="490" y2="240" stroke="#c8a84a" stroke-width="1" stroke-dasharray="4,3"/>
+  <g transform="translate(360,390)">
+    <rect x="-40" y="0" width="80" height="20" rx="2" fill="#2a3040" stroke="#c8a84a" stroke-width="0.8"/>
+    <text x="0" y="14" text-anchor="middle" font-family="monospace" font-size="6" fill="#c8a84a">卡尺测量</text>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">可调颈沙漏</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">三段沙漏串联——中间最窄的颈口就是系统瓶颈</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff6b6b">到达率 · 处理能力 · 队列长度 · 经过时间</text>
+</svg>
+<figcaption>可调颈沙漏：沙粒通过三段串联的沙漏腔体，中间的颈口最窄（瓶颈）。卡尺测量颈口宽度。系统吞吐量受限于最窄的一环。</figcaption>
+</figure>
+
+逐步比较到达率、处理能力、队列长度和经过时间。如果案例到达速度超过某步骤的处理能力，该步骤的队列就会增长。在稳定流程中，Little 定律描述了平均在制工作量、吞吐量和周期时间之间的关系：**在制工作量 = 吞吐量 × 周期时间**。这有助于解释观察结果，但不能单独指出原因；不同类型的案例也不能未经区分就混算。
+
+分别记录实际操作时间、等待时间和返工时间，再按案例类型及异常情况细分。总体平均值可能掩盖少数占用大量处理能力的长尾案例。不要只凭图表断定原因，应结合时间戳和案例样本核实。
+
+## 从流程模型走向工程决策
+
+流程图可以为方案设计提供依据，却不会直接指定系统架构。对于重复发生、条件确定且输入可信的决策，可以考虑自动化；若判断依赖不确定证据或后果重大，则可能需要向人提供建议与依据，并保留明确的人工审批责任。若队列是源系统数据缺失造成的，应先解决数据采集或核对问题；只改进操作界面，可能只是把延迟推到了下游。
+
+开发前，与实际操作人员共同确定基线和要观察的变化。例如，记录从接收到处理完毕的中位时间和第 90 百分位时间、补正循环比例、审批队列等待时间。明确案例的范围和排除项，确保前后对比有意义。试点后重新检查流程图：路径改变、变通做法和新队列都是流程发生变化的证据。
+
+关于完整流程生命周期、模型质量、重设计、自动化与流程智能判断，继续学习[BPM 生命周期与流程智能](/zh/learn/business/bpm-lifecycle-and-intelligence)。规则条件与边界案例见[业务规则形式化](/zh/learn/business/business-rule-formalization)；将已验证的问题转化为方案边界见[从需求到解决方案](/zh/learn/workflow/requirements-to-solution)；选择领域概念与边界见[领域驱动设计](/zh/learn/architecture/domain-driven-design)。

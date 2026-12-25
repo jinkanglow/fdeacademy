@@ -1,0 +1,44 @@
+---
+title: "How do Query Rewriting and Multi-Query Retrieval work?"
+description: "Query rewriting clarifies or normalizes a request; multi-query retrieval generates alternate search formulations and unions candidates."
+section: ai-roadmap
+order: 517
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-does-hyde-work, roadmap-decoding-colbert]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Query rewriting clarifies or normalizes a request; multi-query retrieval generates alternate search formulations and unions candidates. Wider coverage trades precision and extra computation. Preserve entities, negation, time and permission scope.
+
+## Customer decision and evidence
+
+For 'policy before June 2024 excluding contractors', assert rewritten queries retain both date and exclusion. Compare unique supporting passages and false positives. Deduplicate and rerank against original request; bound query count.
+
+## Decision checkpoint
+
+Acceptance — Compare original vs rewritten queries for invariant constraints and inspect union recall by query count. More results alone are not evidence of improvement; assess precision and final task outcome.
+
+## Common questions and worked examples
+
+Rewrites are normally internal unless product shows traces; retain original user intent and provenance. Rewrite and multi-query can coexist, and retaining original query prevents an erroneous rewrite excluding exact terms or constraints. RRF k is a tunable rank-damping constant (60 is a common heuristic, not universal).
+
+For two searches yielding ranks 1 and 4 for same passage, k=60 gives 1/61+1/64≈.032; deduplicate source/version across queries. Test original, single rewrite, multiple rewrites and fusion with ambiguous/negative constraints, measure added recall, irrelevant candidates and p95; bound queries and do not widen authorization.
+
+### Reproducible calculation and test
+
+Union candidate sets while retaining the original query path and source identities.
+
+```python
+original = {"policy-v7", "identifier-X"}
+rewrite = {"policy-v7", "similar-topic"}
+union = original | rewrite
+assert "identifier-X" in union
+assert len(union) == 3
+```
+
+## Applied example verification
+
+- For a device overheating question, generate variants covering thermal limits, workload and cooling while preserving model/version constraints. Deduplicate results, rerank against original intent and enforce retrieval budget. Compare single rewrite and multi-query recall, drift, latency and context noise.

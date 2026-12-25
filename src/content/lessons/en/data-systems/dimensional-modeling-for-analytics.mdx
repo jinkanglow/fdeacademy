@@ -1,0 +1,196 @@
+---
+title: Dimensional Modeling for Analytics
+description: Design analytical models from business process grain, facts, dimensions, history, and shared meaning rather than copying operational schemas.
+section: data-systems
+order: 10
+difficulty: advanced
+estimatedMinutes: 28
+related: [data-engineering-fundamentals, data-quality-management, data-intensive-systems, enterprise-messaging-patterns, value-quantification]
+status: reviewed
+---
+
+Dimensional modeling is a way to present business processes so people can ask consistent questions across useful slices of time and context. It is not a rule that every dataset must be a star schema, and it does not replace normalized operational models. Its value comes from explicit grain, understandable facts, reusable dimensions, and controlled history.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="dm-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="dm-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+
+  {/* FILING CABINET — central fact table as deep center drawer */}
+  <g transform="translate(360,240)">
+    {/* Cabinet body */}
+    <path d="M-60,-140 L0,-170 L60,-140 L60,100 L0,130 L-60,100 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M60,-140 L60,100 L0,130 L0,-170 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-60,-140 L0,-170 L60,-140 L0,-110 Z" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
+
+    {/* FACT TABLE DRAWER — deepest, center, highlighted */}
+    <g transform="translate(0,-20)">
+      <path d="M-50,0 L0,-15 L50,0 L0,15 Z" fill="#4a5a6e" stroke="#4a9eff" stroke-width="0.8"/>
+      <path d="M-50,0 L-50,30 L0,45 L0,15 Z" fill="#3d4a5c" stroke="#4a9eff" stroke-width="0.5"/>
+      <path d="M50,0 L50,30 L0,45 L0,15 Z" fill="#2a3040" stroke="#4a9eff" stroke-width="0.5"/>
+      <ellipse cx="0" cy="12" rx="8" ry="3" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+      <rect x="-18" y="-8" width="36" height="10" rx="1" fill="#4a9eff" opacity="0.2" stroke="#4a9eff" stroke-width="0.3"/>
+      <text x="0" y="0" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">FACT: Sales</text>
+    </g>
+
+    {/* DIMENSION DRAWERS — shallower, flanking */}
+    {/* Dim: Time (top) */}
+    <g transform="translate(0,-80)">
+      <path d="M-45,0 L0,-12 L45,0 L0,12 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+      <path d="M-45,0 L-45,18 L0,30 L0,12 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+      <path d="M45,0 L45,18 L0,30 L0,12 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.4"/>
+      <ellipse cx="0" cy="8" rx="6" ry="2.5" fill="url(#dm-brass)" stroke="#806020" stroke-width="0.2"/>
+      <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">DIM: Time</text>
+    </g>
+    {/* Dim: Product */}
+    <g transform="translate(0,-45)">
+      <path d="M-45,0 L0,-12 L45,0 L0,12 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+      <path d="M-45,0 L-45,18 L0,30 L0,12 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+      <path d="M45,0 L45,18 L0,30 L0,12 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.4"/>
+      <ellipse cx="0" cy="8" rx="6" ry="2.5" fill="url(#dm-brass)" stroke="#806020" stroke-width="0.2"/>
+      <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">DIM: Product</text>
+    </g>
+    {/* Dim: Customer */}
+    <g transform="translate(0,30)">
+      <path d="M-45,0 L0,-12 L45,0 L0,12 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+      <path d="M-45,0 L-45,18 L0,30 L0,12 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+      <path d="M45,0 L45,18 L0,30 L0,12 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.4"/>
+      <ellipse cx="0" cy="8" rx="6" ry="2.5" fill="url(#dm-brass)" stroke="#806020" stroke-width="0.2"/>
+      <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">DIM: Customer</text>
+    </g>
+    {/* Dim: Store */}
+    <g transform="translate(0,65)">
+      <path d="M-45,0 L0,-12 L45,0 L0,12 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+      <path d="M-45,0 L-45,18 L0,30 L0,12 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+      <path d="M45,0 L45,18 L0,30 L0,12 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.4"/>
+      <ellipse cx="0" cy="8" rx="6" ry="2.5" fill="url(#dm-brass)" stroke="#806020" stroke-width="0.2"/>
+      <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">DIM: Store</text>
+    </g>
+  </g>
+
+  {/* MEASURING RULERS — alongside cabinet */}
+  <g transform="translate(460,180)">
+    <rect x="0" y="-80" width="8" height="200" rx="1" fill="url(#dm-steel)" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Tick marks */}
+    <g stroke="#4a5a6e" stroke-width="0.4">
+      <line x1="8" y1="-70" x2="14" y2="-70"/><line x1="8" y1="-50" x2="12" y2="-50"/>
+      <line x1="8" y1="-30" x2="14" y2="-30"/><line x1="8" y1="-10" x2="12" y2="-10"/>
+      <line x1="8" y1="10" x2="14" y2="10"/><line x1="8" y1="30" x2="12" y2="30"/>
+      <line x1="8" y1="50" x2="14" y2="50"/><line x1="8" y1="70" x2="12" y2="70"/>
+      <line x1="8" y1="90" x2="14" y2="90"/><line x1="8" y1="110" x2="12" y2="110"/>
+    </g>
+    {/* Depth labels */}
+    <text x="18" y="-67" font-family="monospace" font-size="5" fill="#5a6b80">grain</text>
+    <text x="18" y="-27" font-family="monospace" font-size="5" fill="#5a6b80">measures</text>
+    <text x="18" y="13" font-family="monospace" font-size="5" fill="#5a6b80">keys</text>
+    <text x="18" y="53" font-family="monospace" font-size="5" fill="#5a6b80">attributes</text>
+  </g>
+
+  {/* STAR SCHEMA VIEW — from above, shown as overlay */}
+  <g transform="translate(170,200)">
+    <text x="0" y="-60" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">STAR VIEW</text>
+    {/* Center fact */}
+    <rect x="-18" y="-18" width="36" height="20" rx="3" fill="#0d1117" stroke="#4a9eff" stroke-width="0.8"/>
+    <text x="0" y="-5" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">FACT</text>
+    {/* Dimension arms */}
+    <line x1="0" y1="-18" x2="0" y2="-45" stroke="#c8a84a" stroke-width="0.8"/>
+    <rect x="-12" y="-55" width="24" height="12" rx="2" fill="#0d1117" stroke="#c8a84a" stroke-width="0.5"/>
+    <text x="0" y="-47" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">Time</text>
+
+    <line x1="18" y1="-8" x2="45" y2="-8" stroke="#c8a84a" stroke-width="0.8"/>
+    <rect x="45" y="-14" width="28" height="12" rx="2" fill="#0d1117" stroke="#c8a84a" stroke-width="0.5"/>
+    <text x="59" y="-6" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">Product</text>
+
+    <line x1="0" y1="2" x2="0" y2="25" stroke="#c8a84a" stroke-width="0.8"/>
+    <rect x="-15" y="25" width="30" height="12" rx="2" fill="#0d1117" stroke="#c8a84a" stroke-width="0.5"/>
+    <text x="0" y="33" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">Customer</text>
+
+    <line x1="-18" y1="-8" x2="-45" y2="-8" stroke="#c8a84a" stroke-width="0.8"/>
+    <rect x="-68" y="-14" width="24" height="12" rx="2" fill="#0d1117" stroke="#c8a84a" stroke-width="0.5"/>
+    <text x="-56" y="-6" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">Store</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 10</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">MEASUREMENT CABINET</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Fact table drawer (deep) flanked by dimension drawers (shallow) · ruler measures grain</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">1 fact · 4 dimensions · star schema overlay</text>
+</svg>
+<figcaption>Dimensional modeling as a filing cabinet with measurement drawers: the deep center drawer holds the fact table (Sales), flanked by shallower dimension drawers (Time, Product, Customer, Store). A measuring ruler alongside shows the grain depth. The star schema overlay on the left shows the logical topology from above.</figcaption>
+</figure>
+
+## Separate operational capture from analytical use
+
+Operational systems record and change the state needed to run a transaction. Analytical systems preserve and organize observations so users can compare, aggregate, and explain outcomes over time. The same source entity may need different representations for each use. Copying an operational schema into a warehouse often carries source-specific codes and joins into every report; aggressively denormalizing without a declared grain can make totals wrong.
+
+Use a dimensional model when users need repeatable measures across shared business concepts, trends, and drill paths. Keep an operational or normalized model when enforcing current-state invariants, representing complex relationships, or serving transactional updates. Many platforms need both, connected by governed transformations and stable business identity.
+
+## Design in four deliberate steps
+
+1. **Select the business process.** Name the event or process being measured, its owner, and the decisions the analysis should support. “Sales” is too broad until it means an order line, shipment, invoice, return, or another event.
+2. **Declare the grain.** State exactly what one fact row represents, in business language. Example: “one row per product line on an accepted order at the time the line is recorded.” The grain is the contract for every measure and dimension in that table.
+3. **Choose dimensions.** Identify the who, what, where, when, why, and how that are true at that grain. Include dimensions because they support real filtering, grouping, or interpretation, not to maximize column count.
+4. **Choose facts.** Define numeric observations at the same grain, including unit, currency, event time, source, null meaning, and aggregation behavior. Verify each proposed calculation against the business event and source system.
+
+If the grain is ambiguous, stop before creating measures. A transaction line, order header, daily product balance, and fulfillment milestone can all be valid grains, but combining them in one fact table duplicates or suppresses observations. State the grain in model documentation and encode tests that detect violations.
+
+## Match fact-table type to process behavior
+
+| Fact pattern | Row meaning | Useful for | Main judgment |
+|---|---|---|---|
+| Transaction fact | One observed event at declared grain | Detailed activity and flexible aggregation | Events may be corrected, canceled, or arrive late; preserve source identity and correction semantics. |
+| Periodic snapshot | One entity/process state per regular period | Balances, inventory, headcount, and backlog trends | Snapshot rows are often semi-additive across time; do not sum a daily balance across days as if it were flow. |
+| Accumulating snapshot | One process instance updated as milestones occur | Pipeline duration, current stage, and milestone lag | Updates overwrite milestone columns unless history is separately retained; define reopen, reset, and late milestone behavior. |
+
+Factless fact tables record that an event or relationship existed even when no numeric measure is natural—for example attendance, eligibility, or a promotion's coverage window. They can support counts and presence/absence analysis. Absence is meaningful only if the expected population and observation window are known; missing data is not automatically a negative event.
+
+## Protect meaning and aggregation
+
+Facts can be **additive**, **semi-additive**, or **non-additive**. Revenue by transaction may add across products and dates if currency and accounting rules align. A balance may add across accounts but not across time. A ratio should generally be recomputed from additive numerator and denominator rather than summed or averaged without weights. Publish calculation definitions and test aggregation behavior at the intended levels.
+
+Keep units and currencies explicit. Mixed currencies cannot be summed until an approved conversion basis, rate source, and effective time are applied. Quantity across incompatible units is similarly invalid. Distinguish an actual zero from unknown, not applicable, suppressed, or not yet observed; null handling changes denominators and business conclusions.
+
+Define the event time, business-effective time, source-recorded time, and warehouse observation time when they answer different questions. Late-arriving facts can require an inferred or placeholder dimension member, later repair, and a restatement policy. Do not silently attach the “current” customer or product description to a historical event if the question asks what was known or true at event time.
+
+## Govern dimensions and historical change
+
+Dimensions provide stable, comprehensible context. Use a warehouse surrogate key to identify a dimension version when source keys can collide, change, or need historical versions; preserve the natural/source key for traceability and integration. A surrogate key does not prove two source records refer to the same real-world entity.
+
+Choose a slowly changing dimension behavior by the question users must answer:
+
+- **Type 1 overwrite:** show the corrected/current value and intentionally discard the old attribute value from that dimension view. Keep separate audit evidence if correction history matters.
+- **Type 2 version row:** preserve effective-from/to dates and a current flag so facts can join to the version valid at a chosen time. Handle late corrections, open-ended intervals, and overlapping versions explicitly.
+- **Type 3 limited prior value:** retain a bounded number of alternate values when users need a specific comparison, recognizing that it is not a full history.
+
+Hybrid patterns are possible, but extra columns and rows increase interpretation and ETL burden. Never select a type by habit: write the historical question first, then define which reports restate, which preserve as-known history, and who can approve corrections.
+
+Role-playing dimensions reuse one logical dimension for multiple roles, such as order date and ship date; each role must retain its own meaning. Degenerate dimensions keep a transaction identifier in the fact when no separate descriptive dimension is needed. Junk dimensions group low-cardinality indicators only when doing so clarifies rather than obscures semantics. Multivalued relationships need a bridge or explicit allocation rule; joining a fact to several dimension members can multiply amounts unless weights or distinct-count semantics are defined.
+
+Hierarchies and parent-child relationships can be represented with flattened attributes or bridge structures. Flattening is easy to query but changes require controlled rebuilding; bridges preserve variable-depth structure but create join and double-count risks. Define whether a member may have multiple parents, how effective dates work, and whether measures are allocated, duplicated, or counted distinctly.
+
+## Integrate processes with conformed meaning
+
+A warehouse bus matrix lists business processes against candidate dimensions. It helps prioritize incrementally deliverable data marts and exposes shared concepts. A dimension is conformed when its definitions, keys, and relevant attributes mean the same thing across fact tables. Identically named columns are not enough; “customer,” “product,” “net sales,” and “active” may have different business definitions in different processes.
+
+Conformed dimensions let reports compare processes, but require stewardship of identity resolution, definitions, hierarchy changes, and release compatibility. Preserve source lineage and local meaning where concepts are not truly shared. Do not force a canonical enterprise dimension prematurely; document mappings and unresolved differences until owners approve harmonization.
+
+Conformed facts likewise require compatible grain, units, filters, time basis, and calculation. A consolidated fact table is not safe merely because fields can be unioned. First test whether the underlying events and populations are semantically comparable. If not, report separate measures or make the conversion rule visible.
+
+## Make ETL preserve the contract
+
+An analytical model is only as trustworthy as the loading process. ETL/ELT should preserve source identity and lineage; validate required keys and domain values; conform approved shared dimensions; handle late facts and dimensions; apply time and currency rules; and publish only when the batch or stream's completeness status is known.
+
+For each load, design idempotent restart, source-to-target reconciliation, duplicate detection, invalid-row quarantine, correction and backfill, audit metadata, and access control. Track both technical failures and semantic checks: row counts can reconcile while a sign, unit, grain, or effective-date rule is wrong. Define who can approve restatement and how downstream users are notified.
+
+Build in increments around a business process and the shared dimensions it truly needs. Use a bus matrix and prioritized requirements, not an enterprise-wide perfect-schema exercise. Each increment should deliver usable measures and quality evidence while keeping later integration feasible. Existing source-era examples for Hadoop and “big data” describe historical architecture options; assess current engines and guarantees separately.
+
+## Core judgments
+
+- Grain is the foundation of correctness. Measures and dimensions that do not share it can multiply, omit, or misattribute facts.
+- A star schema optimizes a particular analytical contract; it is not a universal replacement for operational normalization or every semantic model.
+- A dimension is an interpretation of identity and history. A surrogate key helps manage versions but cannot establish identity by itself.
+- Snapshot balances and ratios have non-additive behavior. Aggregation rules are part of the metric definition, not a presentation detail.
+- Conformance is shared meaning plus governed change, not matching column names. Preserve differences until owners authorize a mapping.
+- A warehouse can be technically fresh and semantically wrong. Reconcile meaning, grain, time, units, population, and corrections—not only row counts.

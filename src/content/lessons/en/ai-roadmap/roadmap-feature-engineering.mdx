@@ -1,0 +1,28 @@
+---
+title: "What is Feature Engineering in Machine Learning?"
+description: "Feature engineering maps information available at prediction time to numerical inputs."
+section: ai-roadmap
+order: 103
+difficulty: beginner
+estimatedMinutes: 12
+related: [ml-decision-foundations, training-and-context-mechanics, roadmap-supervised-vs-unsupervised-learning, roadmap-one-hot-encoding]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Feature engineering maps information available at prediction time to numerical inputs. Missingness, scaling, categorical encoding and interaction terms alter the learned hypothesis. Fit transformations only on training data and version them with the model.
+
+## Customer decision and evidence
+
+A loan feature derived from repayment history after approval leaks future information. Reconstruct features at the historical decision timestamp and test online/offline parity; dropping a proxy can improve robustness even when offline accuracy falls.
+
+## Decision checkpoint
+
+Validation — Freeze a timestamped sample and run identical raw records through offline and online feature pipelines. Assert exact matching categorical values and tolerance for floats. Reject any feature unavailable at that timestamp.
+
+## Common questions and worked examples
+
+Feature creation includes selecting, deleting, transforming, aggregating and interaction/crossing. Cleaning precedes many transformations, but the process is iterative and must be fitted on the training partition. A crossed feature can be a product, category pair, geospatial cell or interaction term; concatenating raw latitude/longitude is not generally useful without appropriate geometry.
+
+For property valuation, distance to a transport hub plus neighborhood category can capture interaction; check availability at prediction time and temporal consistency. Automated feature generation explores candidates but adds compute and leakage risk. Use validation-based selection, ablations and feature versioning; if a feature disappears online, test default behavior rather than silently impute data from the future.

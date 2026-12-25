@@ -1,0 +1,44 @@
+---
+title: "How to Evaluate AI Agents? Metrics, Methods, and Best Practices"
+description: "Agent evaluation considers final verified state, policy compliance, action efficiency, tool errors and recovery."
+section: ai-roadmap
+order: 804
+difficulty: advanced
+estimatedMinutes: 12
+related: [evaluation-security-and-adaptation, model-monitoring, roadmap-rag-evaluation, roadmap-ai-agent-observability]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Agent evaluation considers final verified state, policy compliance, action efficiency, tool errors and recovery. A plausible final message or recommended plan cannot establish execution success. Evaluate multi-turn interruptions and retries.
+
+## Customer decision and evidence
+
+For booking, verify downstream appointment ID, date, identity and exactly one record. Simulate tool timeout after commit and wrong user scope. Measure completion, duplicate actions, escalation correctness and cost per resolved task.
+
+## Decision checkpoint
+
+Session fixture — Assert expected downstream rows and event count, not just final text. Replay after tool timeout or user correction; track policy violations, false completion and cost separately.
+
+## Common questions and worked examples
+
+An agent may return correct text yet fail if unauthorized side effects, duplicate writes, excessive cost or missing required downstream action occurred. Benchmark scores don't establish specific workflow safety. Repeat stochastic scenarios enough for confidence and critical failure detection, not fixed runs; use controlled deterministic fixtures plus calibrated judge for open-ended quality.
+
+Production experiments require authorized safe rollout/shadow/canary, no unapproved actions. For appointment task, assert exactly one downstream record with final confirmed date; simulate timeout/retry and mismatched permission. Track pass rate, confidence intervals, cost, recovery and policy violations; model judge cannot replace state validation.
+
+### Reproducible calculation and test
+
+A plausible assistant success message is insufficient when verified state contains duplicate actions.
+
+```python
+def passed(records, expected_date):
+    return len(records) == 1 and records[0]["date"] == expected_date
+duplicate = [{"date":"Thursday"}, {"date":"Thursday"}]
+assert not passed(duplicate,"Thursday")
+assert passed([{"date":"Thursday"}],"Thursday")
+```
+
+## Applied example verification
+
+- Use simulated booking fixtures with known eligible inventory and exact terminal database state. Evaluate outcome, valid tool arguments, dependency order, authorization, recovery and tool budget. Inject sold-out, timeout and ambiguous constraints; verify no duplicate bookings and no false success. Allow distinct valid trajectories.

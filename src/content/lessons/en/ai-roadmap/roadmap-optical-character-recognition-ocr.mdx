@@ -1,0 +1,32 @@
+---
+title: "How does OCR with Deep Learning work?"
+description: "OCR detects text regions, recognizes characters and may reconstruct reading order/layout."
+section: ai-roadmap
+order: 513
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-does-a-reranker-work, roadmap-chunking-strategies-for-rag]
+status: reviewed
+---
+
+## Underlying mechanism
+
+OCR detects text regions, recognizes characters and may reconstruct reading order/layout. Modern pipelines use vision models and sequence recognition; confidence and geometry are important artifacts. Character accuracy may hide critical field errors.
+
+## Customer decision and evidence
+
+A scanned invoice has 99% character accuracy but a decimal point misread changes payment. Evaluate exact fields, table associations, confidence and page coordinates. Escalate uncertain values and preserve source image for audit.
+
+## Decision checkpoint
+
+Audit test — Select low-resolution, rotated, handwritten and table-heavy files. Compare extraction with source-image bounding boxes and reconcile line totals; review uncertain high-value fields.
+
+## Common questions and worked examples
+
+Legacy deep OCR often uses CNN for image features and RNN for ordered sequence context; modern models may use transformers or other architectures, not necessarily both. CTC loss aligns variable-length frame/token outputs to target strings without known character alignment, collapsing repeats/blanks; for repeated letters a blank can distinguish them. Bounding boxes locate detected text/regions; table reading order matters as much as text recognition.
+
+Use pretrained OCR and fine-tune only if domain benchmark justifies. For meter reading '008.1', compare exact value and leading zeros on rotated/noisy images; preserve boxes, recognition confidence and verify units. Separate detection, recognition and field assembly failures.
+
+## Applied example verification
+
+- Process scanned invoices through text-region detection, crop rectification, recognition and layout assembly. A CTC recognizer collapses repeated symbols and blanks; repeated letters need separation by blanks in the alignment. For a 100-character reference with 2 substitutions and 1 deletion, CER=3%. Test rotation, blur, tables, scripts and numeric fields with exact matching; route low-confidence fields for review.

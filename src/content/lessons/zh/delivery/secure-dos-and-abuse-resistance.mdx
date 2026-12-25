@@ -1,0 +1,30 @@
+---
+title: "拒绝服务抵抗与滥用感知容量"
+description: "通过成本感知准入、隔离及退化保护合法流量与有状态资源。"
+section: delivery
+order: 69
+difficulty: advanced
+estimatedMinutes: 18
+related: [sre-load-control-and-overload-recovery, secure-resilience-and-blast-radius, enterprise-security]
+status: reviewed
+---
+
+## 资源耗尽同时安全可靠风险
+
+可用攻击利用带宽连接态算力库工作贵请求下游。合法峰及内部重试风暴可同耗尽。防御保合法用户限贵滥用。各边界建成本模型，限无界分配，可行时昂贵操作前执行政策。
+
+分层：边缘供应容量过滤、适当认证、按租户身份速并发配额、限请求大小复杂、超时安全缓存优先减载。单IP可多合法或分布攻击；多信号风险政策。勿全依隐规则。
+
+## 推演
+
+公共AI每秒100普通20超长，普通1工作单位长30，总700对容量500。单请求限漏不对称。限词元、成本加权准入、范围并发隔贵作业。保关键授权操作容量明拒过载。测好完成任务误阻延迟成本攻击影响。
+
+自适应防御随情境而不放大损害。渐发布新限流观察分群合法拒及受控例外。用户错不泄敏检测参数。授权合成流测含依赖饱热点冷缓存。
+
+## 判断检查
+
+加设施贵仍攻击，识约束资源准入边际成本。失败关闭鉴权依赖可成DoS目标；保安全公共能力，计划政策一致冗余或许可缓存决定。评恢复公平非仅阻量。
+
+## 参考书籍
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapter 10.

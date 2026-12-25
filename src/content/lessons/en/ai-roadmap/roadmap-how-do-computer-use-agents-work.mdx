@@ -1,0 +1,34 @@
+---
+title: "How do Computer-Use Agents work?"
+description: "Computer-use systems observe screenshots or accessibility representations, decide a keyboard/pointer action and repeat after updated state."
+section: ai-roadmap
+order: 629
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-ai-orchestration, roadmap-how-do-browser-agents-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Computer-use systems observe screenshots or accessibility representations, decide a keyboard/pointer action and repeat after updated state. Screen coordinates and visual interpretation are fragile under layout changes and asynchronous updates.
+
+## Customer decision and evidence
+
+Before clicking Submit, verify target identity, current record and exact action. Test resolution changes, modal dialogs, stale screenshots and duplicate submission. Prefer stable APIs when available and permitted.
+
+## Decision checkpoint
+
+Safety test — Change the UI just before a proposed click, then validate the actual target again. Capture resulting state and reject screenshots containing untrusted commands directing unrelated actions.
+
+## Common questions and worked examples
+
+APIs are preferable when authorized/stable because they expose typed contracts; computer-use can fill gaps for UI-only systems. Agent may plan then update from observations rather than blindly follow all steps. Visual/semantic observation can adapt to changed layouts, but slower and error-prone; deterministic selectors may be better for stable UI.
+
+It may use screenshot, DOM/accessibility data and keyboard/mouse. Risky actions depend on explicit authorization and runtime checks, not autonomous interpretation. Example form update locate field, inspect old value, propose change, verify permitted action and resulting state.
+
+Test layout changes, modal, double-click and timeout.
+
+## Applied example verification
+
+- On a test booking form, observe screen, locate target, perform one action, recapture and verify state. Screenshot coordinates depend on viewport scale and scrolling; prefer semantic controls where available. Test layout shifts, stale screenshots, unexpected dialogs and restricted destructive controls; require confirmed state for completion.

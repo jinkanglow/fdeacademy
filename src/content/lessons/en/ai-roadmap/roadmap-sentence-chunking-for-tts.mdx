@@ -1,0 +1,34 @@
+---
+title: "How does sentence chunking feed LLM output into TTS faster?"
+description: "Chunkers buffer partial generated text until a meaningful phrase or sentence boundary, then send it to TTS."
+section: ai-roadmap
+order: 1321
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-time-to-first-audio, roadmap-streaming-tts]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Chunkers buffer partial generated text until a meaningful phrase or sentence boundary, then send it to TTS. Too-small chunks lose prosody and may split numbers; too-large chunks increase first audio latency. Rules need language-aware boundaries.
+
+## Customer decision and evidence
+
+For 'The total is $1,250.50', avoid splitting decimal or currency. Compare sentence/phrase chunking on TTFA, prosody, exact values and interruption. Maintain chunk IDs for cancellation and playback tracking.
+
+## Decision checkpoint
+
+Boundary test — Use decimals, abbreviations, names, URLs and clause boundaries in target languages. Verify audio pronounces values correctly, and chunk cancellation leaves no broken fragments.
+
+## Common questions and worked examples
+
+Waiting for space after period may help distinguish decimal/abbreviation boundaries but not universal across languages; use tokenizer/punctuation/parser rules. When LLM ends, flush remaining meaningful text if complete/authorized and not cancelled; do not speak incomplete stale content. Prosody includes rhythm, stress and intonation, requiring linguistic context.
+
+Streaming-text TTS may internally buffer/look ahead, external chunking can still manage semantics/cancellation; measure rather than duplicate buffering. Example output 'The total is 12.50 dollars. I can send a receipt.' preserve decimal and send first complete phrase at arrival.
+
+Compare first audio/prosody and critical field correctness.
+
+## Applied example verification
+
+- At 20 tokens/s, 80-token reply with first speakable clause at 12 tokens can feed TTS after 0.6 s versus 4 s whole reply, excluding startup. Buffer punctuation ambiguity, decimals and abbreviations; choose clause boundaries and avoid unsafe partial claims. Test pronunciation continuity, TTFA and interruption waste.

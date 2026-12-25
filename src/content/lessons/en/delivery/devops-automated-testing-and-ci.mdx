@@ -1,0 +1,164 @@
+---
+title: "Automated testing and continuous integration"
+description: "Build fast trustworthy validation and frequent integration to detect incompatibility at its source."
+section: delivery
+order: 38
+difficulty: intermediate
+estimatedMinutes: 18
+related: [devops-reproducible-environments, agile-engineering-quality, project-quality-and-assurance]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="ci-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2a3040"/><stop offset="50%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="ci-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="310" ry="25" fill="#080c12" opacity="0.4"/>
+    <path d="M-290,0 L0,-60 L290,0 L0,60 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-290,0 L-290,8 L0,68 L0,60 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M290,0 L290,8 L0,68 L0,60 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
+  {/* INPUT HOPPER (left) */}
+  <g transform="translate(80,180)">
+    <path d="M-30,-60 L0,-75 L30,-60 L20,0 L-20,0 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M30,-60 L20,0 L0,10 L0,-75 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,-60 L0,-75 L30,-60 Z" fill="none" stroke="#4a5a6e" stroke-width="0.3"/>
+    {/* Items in hopper */}
+    <rect x="-10" y="-50" width="12" height="8" rx="2" fill="#4a9eff" opacity="0.6"/>
+    <rect x="2" y="-42" width="12" height="8" rx="2" fill="#4a9eff" opacity="0.5"/>
+    <rect x="-8" y="-34" width="12" height="8" rx="2" fill="#4a9eff" opacity="0.7"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">COMMITS</text>
+  </g>
+  {/* MAIN CONVEYOR */}
+  <g transform="translate(130,250)">
+    <rect x="0" y="0" width="460" height="6" rx="1" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="0" y="30" width="460" height="6" rx="1" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="6" y="8" width="448" height="20" rx="1" fill="url(#ci-belt)" stroke="#1e2430" stroke-width="0.3"/>
+    {/* Belt segments */}
+    <line x1="60" y1="8" x2="60" y2="28" stroke="#1e2430" stroke-width="0.4"/>
+    <line x1="120" y1="8" x2="120" y2="28" stroke="#1e2430" stroke-width="0.4"/>
+    <line x1="180" y1="8" x2="180" y2="28" stroke="#1e2430" stroke-width="0.4"/>
+    <line x1="240" y1="8" x2="240" y2="28" stroke="#1e2430" stroke-width="0.4"/>
+    <line x1="300" y1="8" x2="300" y2="28" stroke="#1e2430" stroke-width="0.4"/>
+    <line x1="360" y1="8" x2="360" y2="28" stroke="#1e2430" stroke-width="0.4"/>
+    <line x1="420" y1="8" x2="420" y2="28" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Rollers */}
+    <ellipse cx="6" cy="18" rx="4" ry="11" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <ellipse cx="454" cy="18" rx="4" ry="11" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Items on belt */}
+    <rect x="50" y="0" width="16" height="10" rx="2" fill="#4a9eff" opacity="0.8"/>
+    <rect x="190" y="0" width="16" height="10" rx="2" fill="#4a9eff" opacity="0.7"/>
+    <rect x="350" y="0" width="16" height="10" rx="2" fill="#4aff8b" opacity="0.8"/>
+  </g>
+  {/* TESTING STATION 1: Unit Test Camera */}
+  <g transform="translate(220,170)">
+    {/* Camera body */}
+    <rect x="-15" y="-30" width="30" height="22" rx="3" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="0" cy="-19" r="8" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="0" cy="-19" r="5" fill="#4a9eff" opacity="0.4"/>
+    {/* Lens */}
+    <circle cx="0" cy="-19" r="3" fill="#0d1117"/>
+    {/* Mount post */}
+    <rect x="-3" y="-8" width="6" height="58" fill="url(#ci-brass)" stroke="#806020" stroke-width="0.4"/>
+    <text x="0" y="-38" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">UNIT</text>
+  </g>
+  {/* TESTING STATION 2: Integration Camera */}
+  <g transform="translate(320,170)">
+    <rect x="-15" y="-30" width="30" height="22" rx="3" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="0" cy="-19" r="8" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="0" cy="-19" r="5" fill="#ffaa00" opacity="0.4"/>
+    <circle cx="0" cy="-19" r="3" fill="#0d1117"/>
+    <rect x="-3" y="-8" width="6" height="58" fill="url(#ci-brass)" stroke="#806020" stroke-width="0.4"/>
+    <text x="0" y="-38" text-anchor="middle" font-family="monospace" font-size="6" fill="#ffaa00">INTEG</text>
+  </g>
+  {/* TESTING STATION 3: E2E Camera */}
+  <g transform="translate(420,170)">
+    <rect x="-15" y="-30" width="30" height="22" rx="3" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="0" cy="-19" r="8" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="0" cy="-19" r="5" fill="#4aff8b" opacity="0.4"/>
+    <circle cx="0" cy="-19" r="3" fill="#0d1117"/>
+    <rect x="-3" y="-8" width="6" height="58" fill="url(#ci-brass)" stroke="#806020" stroke-width="0.4"/>
+    <text x="0" y="-38" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">E2E</text>
+  </g>
+  {/* SORTING GATE */}
+  <g transform="translate(530,230)">
+    <rect x="-8" y="-20" width="16" height="70" rx="2" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
+    <rect x="-4" y="-15" width="8" height="6" rx="1" fill="#4aff8b" opacity="0.8"/>
+    <rect x="-4" y="-5" width="8" height="6" rx="1" fill="#ff4444" opacity="0.8"/>
+    <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">GATE</text>
+  </g>
+  {/* PASS BIN (green, right-top) */}
+  <g transform="translate(620,210)">
+    <path d="M-25,0 L0,-12 L25,0 L0,12 Z" fill="#1a3020" stroke="#2a5030" stroke-width="0.5"/>
+    <path d="M-25,0 L-25,30 L0,42 L0,12 Z" fill="#153020" stroke="#2a5030" stroke-width="0.5"/>
+    <path d="M25,0 L25,30 L0,42 L0,12 Z" fill="#102818" stroke="#2a5030" stroke-width="0.5"/>
+    <rect x="-8" y="-5" width="16" height="8" rx="2" fill="#4aff8b" opacity="0.6"/>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">PASS</text>
+  </g>
+  {/* FAIL BIN (red, right-bottom) */}
+  <g transform="translate(620,320)">
+    <path d="M-25,0 L0,-12 L25,0 L0,12 Z" fill="#3a1a1a" stroke="#5a2020" stroke-width="0.5"/>
+    <path d="M-25,0 L-25,30 L0,42 L0,12 Z" fill="#301515" stroke="#5a2020" stroke-width="0.5"/>
+    <path d="M25,0 L25,30 L0,42 L0,12 Z" fill="#281010" stroke="#5a2020" stroke-width="0.5"/>
+    <rect x="-8" y="-5" width="16" height="8" rx="2" fill="#ff4444" opacity="0.6"/>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff4444">FAIL</text>
+  </g>
+  {/* Chute lines from gate to bins */}
+  <line x1="542" y1="230" x2="596" y2="218" stroke="#4a5a6e" stroke-width="2" stroke-linecap="round"/>
+  <line x1="542" y1="260" x2="596" y2="320" stroke="#4a5a6e" stroke-width="2" stroke-linecap="round"/>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">AUTOMATED TEST BENCH</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Commits enter hopper → inspection cameras scan → gate sorts pass/fail</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">3 cameras · 1 gate · 2 bins</text>
+</svg>
+<figcaption>Automated testing and CI as a production inspection line: commits enter the hopper, pass under inspection cameras (unit, integration, end-to-end), and a sorting gate directs them to the green pass bin or the red fail bin.</figcaption>
+</figure>
+
+## Testing economics and layers
+
+A defect is cheapest to diagnose when the change and context are fresh. Automated validation shortens feedback and makes repeatable checks affordable. Choose tests by risk and observable behavior: unit tests isolate logic, contract tests verify interfaces, integration tests check real components, end-to-end tests confirm representative journeys, and nonfunctional checks address performance, security and recovery. More tests do not necessarily produce better evidence if they repeat identical coverage or are flaky.
+
+Use deterministic fixtures and test independence. A flaky test must be investigated, tracked and repaired; retrying until green can hide uncertainty. Parallelize independent tests and profile critical path. For three independent suites of 2, 5 and 7 minutes, serial time 14 minutes, ideal parallel 7 before overhead. If tests contend for a shared database, parallelism may reduce reliability.
+
+## Continuous integration
+
+Integrate small changes into a shared mainline frequently, with automatic builds and verification on every relevant change. Trunk-based development uses short-lived branches or direct controlled integration. Long-lived branches accumulate incompatible assumptions and delay discovery. Feature flags or compatible incremental slices allow unfinished behavior to remain disabled. Always protect the shared branch through appropriate validation, review and access controls.
+
+When the pipeline breaks, make the failure visible and restore trustworthy flow quickly. A designated responder investigates the smallest change set, reverts or repairs as authorized, and records cause. A red pipeline with a growing queue increases ambiguity. The goal is a system that detects defects before downstream users suffer.
+
+## Example
+
+A retrieval service changes an API field from number to string. Unit tests for its serializer pass; a consumer still expects numeric IDs. Add a contract test using legacy consumer fixtures, introduce compatible parsing and migrate consumers incrementally. Integrate each step, monitor schema usage and only remove old format after verified transition.
+
+For AI services, test model/dataset/prompt versions, deterministic tool contracts, evaluation cases, grounding and safety constraints. A passing unit suite cannot establish model quality. Run costlier representative evals at suitable pipeline gates and compare against approved baseline. Keep fast feedback on frequent changes and robust evidence before exposure.
+
+## Judgment checkpoint
+
+A team proposes disabling a slow suite to increase deployments. Identify which failures it uniquely detects, repair slow or flaky cases, split fast and release-gate checks, and compare escaped defects, lead time and reliability. Cutting validation without replacing its protective function creates hidden risk.
+
+## Case analysis and visual interpretation
+
+- **Chapter 10 · 01** — Google web-server history illustrates late regression detection and testing infrastructure investment. Create layered pipeline with quick unit/contract checks first, representative integration later and acceptance before exposure. Figure pipeline and pyramid express feedback cost and scope; choose counts from risk and unique coverage rather than fixed ratios.
+
+- **Chapter 10 · 02** — Run independent tests concurrently, isolate state and profile runtime; automate repetitive manual checks while retaining exploratory and contextual judgment. Test-first fixes encode expected behavior, then performance/security/recovery tests cover nonfunctional requirements. A passing mocked test cannot establish real dependency compatibility.
+
+- **Chapter 10 · 03** — A broken shared pipeline blocks unreliable promotion. Assign response, identify recent change, revert or repair through authorized path, verify green state and prevent recurrence. Avoid everyone continuing conflicting changes during ambiguity; define when independent work can proceed without worsening diagnosis.
+
+- **Figure 10.1** — Separate commit, acceptance, exploratory, staging and production stages with tested artifact transitions and explicit approval policy.
+
+- **Figure 10.2** — Use more quick low-level checks where they provide useful coverage and targeted expensive UI/exploratory checks for actual workflows; avoid fixed pyramid quotas.
+
+- **Figure 10.3** — Parallelize independent capacity, UAT and exploratory activities when safe; identify join requirements and state isolation before measuring speedup.
+
+- **Chapter 11 · 01** — HP firmware case illustrates long integration/regression cycles restricting innovation. On embedded or enterprise systems, shorten branches, continuously compile representative configurations, automate costly regression tiers and preserve hardware/real-environment validation. Measure actual integration wait, escaped faults and feature capacity; frequent builds alone do not prove deployability.
+
+- **Chapter 11 · 02** — Bazaarvoice's CI case shows frequent integration as a prerequisite for faster release goals. Move feature work into compatible mainline increments, use flags and deterministic tests, monitor branch age and merge conflicts. If test pipeline cannot keep pace, improve capacity/reliability rather than bypassing checks.
+
+## Source
+
+Gene Kim, Jez Humble, Patrick Debois, John Willis, and Nicole Forsgren, *The DevOps Handbook*, 2nd ed., IT Revolution Press, 2021, Chapters 10–11.

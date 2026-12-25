@@ -1,0 +1,50 @@
+---
+title: "语义答案缓存与等价性"
+description: "语义缓存按相似检索旧问题并可能复用答案。"
+section: ai-roadmap
+order: 521
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-does-an-embedding-cache-work, roadmap-rag-vs-cag]
+status: reviewed
+---
+
+## 底层机制
+
+语义缓存按相似检索旧问题并可能复用答案。相似意图在时间、权限、实体或事实变化下不必等价。缓存增加答案授权及时效边界。
+
+## 客户场景中的判断与验证
+
+两个查询问不同国家退款政策，余弦可能很高却政策不同。按租户、政策版本及任务身份约束查找；测困难负例、错误命中及成本节省。不能绕过当前权限。
+
+## 工程判断检查点
+
+阈值实验：在已知等价及含实体时间差异的不等价对上扫描阈值。在明确错误命中上限下优化减少推理减去纠正成本。
+
+## 常见问题与进阶实例
+
+语义答案复用不同于精确前缀计算缓存。相似可误等不同实体权限日期意图，返回错误越权。当前天气价格等变化事实需时效缓存或不复用，精确查询也不够。
+
+缓存嵌入可向量索引或内存，连答案来源版本范围按规模运营选。两请求 .95 相似但一问昨天退款另一政策变化后，版本键阻复用。标注等价非等价对扫阈值，测错误命中过时、延迟及节省。
+
+### 可复现实验与校验
+
+相似复用前必须检查范围版本。
+
+```python
+entry = {"tenant": "A", "policy": 7, "answer": "Eligible"}
+def acceptable(entry, tenant, policy, similarity):
+    return entry["tenant"] == tenant and entry["policy"] == policy and similarity >= .95
+assert acceptable(entry, "A", 7, .98)
+assert not acceptable(entry, "B", 7, .99)
+assert not acceptable(entry, "A", 8, .99)
+```
+
+
+## 实例推演与验证
+
+- 存查询嵌入及验证答案、模型政策版本、范围有效期。不同辖区或否定条件查询余弦可高但答案不兼容。标注等价及近误匹配对调阈值，设精确元数据守卫，测假命中、节省调用及失效延迟。
+
+## 参考资料
+
+- [AWS – Semantic caching in a Text-to-SQL system](https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/)

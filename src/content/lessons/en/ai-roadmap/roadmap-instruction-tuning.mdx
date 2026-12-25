@@ -1,0 +1,32 @@
+---
+title: "How does Instruction Tuning work?"
+description: "Instruction tuning trains a base model on instruction-response examples, often masking prompt positions to optimize assistant targets."
+section: ai-roadmap
+order: 1103
+difficulty: advanced
+estimatedMinutes: 12
+related: [evaluation-security-and-adaptation, model-runtime-and-adaptation, roadmap-rag-vs-fine-tuning, roadmap-lora-low-rank-adaptation-of-llms]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Instruction tuning trains a base model on instruction-response examples, often masking prompt positions to optimize assistant targets. Chat templates, end tokens and treatment of multi-turn data affect learned interaction. Quality depends on representative instructions.
+
+## Customer decision and evidence
+
+Decode a training batch and verify labels, shifted targets, assistant masks and end markers. Evaluate held-out instructions, refusals and output formats. Falling training loss with worse compliance suggests data or masking problems.
+
+## Decision checkpoint
+
+Data gate — Check exact chat serialization and assistant labels on a small decoded batch, including padding and end-of-turn. Test whether newly trained model repeats prompts or fails to stop before larger training.
+
+## Common questions and worked examples
+
+Instruction tuning is commonly supervised fine-tuning on instruction-response demonstrations, a subset rather than all SFT. It may encode new facts but not authoritative or reliably updated knowledge. Data quantity depends on behavior coverage and quality; inspect user/assistant boundary, masks and stop labels.
+
+A different chat template can mismatch training token distribution and roles, leading to format errors. Example train input role markers with target answer only (where objective masks prompt); verify decoded labels and shifted positions for multi-turn data. Compare base vs adapted on held-out tasks and safe refusals, test exact deployment template and version.
+
+## Applied example verification
+
+- Convert existing task examples into instruction-response pairs, format with chat template and mask loss according to training objective. Include diverse tasks and held-out instruction variants. Compare base and supervised tuned models on compliance, generalization and factual errors; synthetic examples need validation and preference data captures relative quality.

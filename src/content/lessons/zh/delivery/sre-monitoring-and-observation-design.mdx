@@ -1,0 +1,30 @@
+---
+title: "监控设计与可信运行信号"
+description: "构建有明确用途的指标日志及告警测试，暴露客户影响故障。"
+section: delivery
+order: 54
+difficulty: advanced
+estimatedMinutes: 18
+related: [devops-telemetry-and-observability, sre-multiwindow-burn-alerting, observability-monitoring]
+status: reviewed
+---
+
+## 度量成本与信息价值
+
+频汇总告警用指标，详细事件上下文用日志，分布调用因果路径用trace。监控速度含采集延迟查询告警评估，控制回路不比证据到达快。错误日志迟5分钟，1分钟窗难可靠检当前影响。及时聚合重要时直接埋请求结果计数，详细事件供调查。
+
+有目的测量组：预期变更（版本配置）、依赖（成功延迟队列）、饱和（容量内存积压）、服务流量（合格好结果）。定义单位汇总，同桶直方可跨实例汇分布，分位均值一般无效。
+
+## 诊断推演
+
+两实例服务100、900请求，错10、9。实例错误10%及1%，均5.5%误导。正确聚合19/1000=1.9%。各群比找热点。请求ID等高基数标签造成本，放受限trace日志而非普通指标。
+
+监控配置作代码审规则责任自动测。告警测合成序列部署变缺样路由。采集分析通知松耦隔故障，监自身管线。关键可用必要时独立外探针。
+
+## 判断检查
+
+事故无指标峰用户报错。查用户边界合格采样日志延迟复现旅程补结果埋点。设施面板单独不可推出用户可靠，平衡快检隐私保留成本。
+
+## 参考书籍
+
+Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne (eds.), *The Site Reliability Workbook*, O’Reilly Media, 2018, Chapter 4.

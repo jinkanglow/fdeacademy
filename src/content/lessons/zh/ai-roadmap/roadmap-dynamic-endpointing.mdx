@@ -1,0 +1,43 @@
+---
+title: "动态端点阈值"
+description: "动态端点根据语速、近期停顿、转录完整及上下文调整等待。"
+section: ai-roadmap
+order: 1308
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-silence-vs-model-based-turn-detection, roadmap-voice-agents-cutting-users-off]
+status: reviewed
+---
+
+## 底层机制
+
+动态端点根据语速、近期停顿、转录完整及上下文调整等待。未完成实体增加延迟、清楚完成缩短，适配必须有界。
+
+## 客户场景中的判断与验证
+
+客户缓慢报地址，在预期字段完整前延长等待；直接是非回答可更快响应。按说话风格测 P95 可听延迟及提前截断，不能只看整体平均。
+
+## 工程判断检查点
+
+控制检查：限制最小最大阈值，并在适当说话者会话边界重置适配状态。测试异常停顿避免漂向过长静音或截断。
+
+## 常见问题与进阶实例
+
+样本不足以保守默认，近期稳健统计适语速变化非永久历史。语速句完整字段期待声学停顿可组合。噪声可 VAD 误测污染适配，用置信门槛与上下界。
+
+玩具有效停顿 [.20,.35,.45] 中位.35，阈值 clamp(1.5×.35,.25,1.2)=.525秒非生产普适。测冷启突变噪声未完数字及会话重置，比截断延迟分布。
+
+### 可复现实验与校验
+
+演示有界中位数启发式，非通用语音检测器。
+
+```python
+from statistics import median
+recent = [.20, .35, .45]
+threshold = max(.25, min(1.2, 1.5 * median(recent)))
+assert abs(threshold - .525) < 1e-9
+```
+
+## 实例推演与验证
+
+- 近期轮内暂停200、300、400ms均300，乘2得600并夹350–1800ms。样本足前用默认，排端点静默异常值。结合完整韵律；分语速比误截延迟并避免不稳震荡。

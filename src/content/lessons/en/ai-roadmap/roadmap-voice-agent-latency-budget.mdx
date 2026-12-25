@@ -1,0 +1,43 @@
+---
+title: "How do you build a latency budget for a voice AI agent?"
+description: "A latency budget assigns time to endpointing, recognition, model, tool, synthesis, transport and playback."
+section: ai-roadmap
+order: 1318
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-false-interruption-recovery, roadmap-voice-to-voice-latency]
+status: reviewed
+---
+
+## Underlying mechanism
+
+A latency budget assigns time to endpointing, recognition, model, tool, synthesis, transport and playback. Many stages overlap, so measure the critical path rather than add durations blindly. Include tail latency and deadlines.
+
+## Customer decision and evidence
+
+Illustrative serial budget: 250+150+300+150+100 ms=950 ms before useful sound. Instrument actual endpoints and p95; prioritize largest bottleneck. Validate latency improvement does not increase premature cutoff or wrong actions.
+
+## Decision checkpoint
+
+Budget review — Break down p50/p95 for each stage and compare critical path under slow tool and network cases. Set deadline and fallback for every external dependency rather than using mean-only targets.
+
+## Common questions and worked examples
+
+Voice-to-voice is user speech end to first audible response. Largest stage varies prompt, endpoint, tool, network, synthesis and load. P95 captures tail, but sum of each stage's p95 is not generally p95 of end-to-end, because stages overlap and distributions correlate.
+
+Measure network via synchronized clocks or round-trip/probe and client playout, not arbitrary half RTT when asymmetric. Example stages overlap: endpoint/ASR finish .3s, model first phrase .65s, synth .8s, audible .95s, end-to-end .95 not sum absolute times. Trace per call critical path and compute end-to-end percentiles from measured samples.
+
+### Reproducible calculation and test
+
+Calculate elapsed latency from event timestamps; do not add absolute timestamps or unrelated percentiles.
+
+```python
+events = {"speech_end": 10.0, "asr_done": 10.3, "phrase": 10.65,
+          "first_pcm": 10.8, "audible": 10.95}
+elapsed_ms = round((events["audible"] - events["speech_end"]) * 1000)
+assert elapsed_ms == 950
+```
+
+## Applied example verification
+
+- Illustrative 900 ms budget: endpoint 250, ASR final 100, model first token 250, TTS startup 150, transport/playback 150. Stages overlap so use traced critical path and end-to-end p95 rather than adding individual p95. Tool calls add decision, execution and follow-up; measure separately under concurrency and slow dependencies.

@@ -1,0 +1,32 @@
+---
+title: "How does a voice agent recover from a false interruption?"
+description: "A provisional pause can allow classification before destructive cancellation."
+section: ai-roadmap
+order: 1317
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-truncating-context-on-interruption, roadmap-voice-agent-latency-budget]
+status: reviewed
+---
+
+## Underlying mechanism
+
+A provisional pause can allow classification before destructive cancellation. If interruption proves false, resume the unplayed coherent suffix or regenerate a short continuation based on the heard prefix. Playback state and transactional state are separate.
+
+## Customer decision and evidence
+
+A cough pauses an agent at a sentence boundary. Resume promptly if appropriate, avoid repeating heard words and preserve pending tool state. Measure false pause duration, repeated speech and recovered task completion.
+
+## Decision checkpoint
+
+Acceptance — After a cough or echo, resume within target latency using the unplayed suffix when safe. Assert neither duplicate words nor duplicate tool actions; evaluate naturalness and final outcome.
+
+## Common questions and worked examples
+
+False-interruption timeout is a bounded interval to decide if apparent overlap becomes meaningful user turn; implementation may pause/resume or cancel/regenerate. Not all TTS/media/model APIs preserve resumable state. If no true request, resume unplayed audio or regenerate coherent continuation with heard prefix; avoid duplicate tool calls.
+
+Echo cancellation prevents own voice mis-trigger, noise suppression/semantic classifier further helps. Example cough causes .2s pause, determine false, resume sentence suffix; if user actually corrects value, cancel and invalidate draft. Test actual audio gap, repeated words and no duplicate business transaction, choose timeout from workload.
+
+## Applied example verification
+
+- Use tentative pause state after weak interruption signal, retain cancellable playback position and wait a bounded reclassification window. If no meaningful user turn arrives, resume from acknowledged boundary where supported; otherwise generate replacement from heard context. Test sneeze, echo and real correction, measuring silence gap and duplicate audio.

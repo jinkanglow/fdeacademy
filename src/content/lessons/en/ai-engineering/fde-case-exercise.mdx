@@ -1,0 +1,33 @@
+---
+title: FDE Case Interview and Delivery Exercise
+description: Practice customer discovery, architecture and delivery judgment through a complete case.
+section: ai-engineering
+order: 14
+difficulty: advanced
+estimatedMinutes: 20
+related: [ai-application-design, agent-execution-and-harness, evaluation-security-and-adaptation]
+status: reviewed
+---
+
+## Case: a customer requests an autonomous support assistant
+
+The customer has 10,000 monthly tickets, a policy wiki, an account API and a six-person support team. They ask for an autonomous agent in two weeks. Start by asking which ticket classes consume time, how outcomes are recorded, what actions require approval, and whether the knowledge base is current and authorized. Establish the baseline resolution time, repeat contact rate and error costs. These answers determine the problem.
+
+Assume 40% of tickets are policy questions and a pilot can resolve half of that slice with verified correct answers. That yields 2,000 candidate resolutions per month. At five minutes saved per resolution, the theoretical time saving is about 167 hours. Subtract review, maintenance and repeat contacts before converting it into value. Confirm whether the support team can redeploy this capacity.
+
+## Design and implement a thin slice
+
+Build an authenticated read-only retrieval endpoint for policy questions. Preserve source/version and access filters. Return cited evidence, answer and abstention. Use a time-bounded model call and a clear escalation path. Evaluate representative questions, stale policy, restricted documents and injection. In a timed coding exercise use a coding agent to implement the normal path, then inspect changes, run tests and demonstrate failure handling.
+
+For account actions, propose a separate authorized tool with typed arguments, idempotency and confirmation. Test timeout after commit, duplicate requests and permission changes. A diagram should show identity flow, data boundaries, execution state and telemetry. Explain which parts can be reused across customers and which policies require configuration.
+
+## Defend the decision
+
+| Interview prompt | Strong evidence |
+|---|---|
+| Why not fine-tune? | Evidence freshness, baseline, measured behavior gap |
+| How do you prove value? | Paired task outcomes, cost per resolved ticket, customer acceptance |
+| What happens during outage? | Deadline, queue limits, escalation, reconciliation |
+| What changes your architecture? | Explicit volume, risk and quality thresholds |
+
+Present a delivery decision in three minutes: customer objective, evidence, chosen slice, quantified trade-off, unresolved assumptions and next validation. The interviewer should be able to reproduce your decision from those inputs. A working demo with undocumented assumptions leaves the production decision unsupported.

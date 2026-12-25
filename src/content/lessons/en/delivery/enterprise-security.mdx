@@ -9,18 +9,34 @@ related: [project-delivery, change-management]
 status: reviewed
 ---
 
-An FDE builds software that runs inside a customer's enterprise. That environment has security policies, compliance requirements, and threat models that constrain what you can build and how you deploy it. Security is not a phase at the end — it is a set of constraints that shapes every design decision from the start.
+Draw security boundaries around identities, data and actions before connecting customer systems. Enforce least privilege at each service, preserve the evidence of access and ensure credentials and permissions can be revoked independently.
+
+## Secure and reliable systems learning path
+
+- [Security and reliability design judgment](/en/learn/delivery/secure-reliable-design-and-threat-models)
+- [Least privilege, zero trust and safe operational proxies](/en/learn/delivery/secure-least-privilege-and-safe-proxies)
+- [Understandable architecture and security change readiness](/en/learn/delivery/secure-understandable-evolvable-systems)
+- [Defense in depth, failure domains and controlled degradation](/en/learn/delivery/secure-resilience-and-blast-radius)
+- [Secure recovery, disaster planning and emergency readiness](/en/learn/delivery/secure-recovery-and-disaster-planning)
+- [Denial-of-service resistance and abuse-aware capacity](/en/learn/delivery/secure-dos-and-abuse-resistance)
+- [PKI and high-assurance service design](/en/learn/delivery/secure-pki-and-high-assurance-service-design)
+- [Secure-by-default code and adversarial testing](/en/learn/delivery/secure-code-and-testing-strategies)
+- [Secure deployment and artifact trust chains](/en/learn/delivery/secure-deployment-and-artifact-trust)
+- [Secure debugging, forensics and auditability](/en/learn/delivery/secure-investigation-and-auditability)
+- [Security crisis command and trusted recovery](/en/learn/delivery/secure-crisis-response-and-recovery)
+- [Security and reliability organization, roles and culture](/en/learn/delivery/secure-organization-and-culture)
+- [FDE capstone: secure and reliable AI service](/en/learn/delivery/secure-reliable-fde-capstone)
 
 ## Data classification
 
 Enterprise data is classified by sensitivity. Common tiers:
 
-- **Public** — Marketing materials, published reports. No restrictions.
-- **Internal** — Business documents, internal communications. Accessible to employees, not to outsiders.
-- **Confidential** — Financial records, customer data, trade secrets. Restricted to authorized personnel.
-- **Restricted** — Regulated data (health records, payment card data, classified information). Subject to specific legal requirements.
+- **Public**. Marketing materials, published reports. No restrictions.
+- **Internal**. Business documents, internal communications. Accessible to employees, not to outsiders.
+- **Confidential**. Financial records, customer data, trade secrets. Restricted to authorized personnel.
+- **Restricted**. Regulated data (health records, payment card data, classified information). Subject to specific legal requirements.
 
-Your solution's data classification determines its security requirements. A dashboard showing internal metrics needs different controls than a system processing patient health records. Establish the classification early — it drives architecture decisions about encryption, access control, storage location, and audit logging.
+Your solution's data classification determines its security requirements. A dashboard showing internal metrics needs different controls than a system processing patient health records. Establish the classification early, it drives architecture decisions about encryption, access control, storage location, and audit logging.
 
 ## Least privilege
 
@@ -28,10 +44,10 @@ Every component of your solution should have the minimum permissions necessary t
 
 Apply least privilege to:
 
-- **Service accounts** — Each service gets its own credentials with minimal scope
-- **API access** — Tokens are scoped to specific operations and resources
-- **Database access** — Use views or row-level security rather than granting table access
-- **Network access** — Services communicate only with the systems they need
+- **Service accounts**. Each service gets its own credentials with minimal scope
+- **API access**. Tokens are scoped to specific operations and resources
+- **Database access**. Use views or row-level security rather than granting table access
+- **Network access**. Services communicate only with the systems they need
 
 This limits the blast radius when a credential is compromised or a bug creates unintended behavior.
 
@@ -39,11 +55,11 @@ This limits the blast radius when a credential is compromised or a bug creates u
 
 Never store credentials, API keys, or certificates in source code, configuration files, or environment variables checked into version control. Use a secrets manager:
 
-- **Cloud-native options** — AWS Secrets Manager, GCP Secret Manager, Azure Key Vault
-- **Self-hosted** — HashiCorp Vault
-- **CI/CD integration** — Most CI systems support injecting secrets at build or deploy time
+- **Cloud-native options**. AWS Secrets Manager, GCP Secret Manager, Azure Key Vault
+- **Self-hosted**. HashiCorp Vault
+- **CI/CD integration**. Most CI systems support injecting secrets at build or deploy time
 
-Rotate secrets on a schedule. Monitor for leaked credentials. If a secret is exposed, rotate it immediately — do not assume no one noticed.
+Rotate secrets on a schedule. Monitor for leaked credentials. If a secret is exposed, rotate it immediately, do not assume no one noticed.
 
 ## Audit logging
 
@@ -54,31 +70,31 @@ Enterprise environments require a record of who did what, when, and to which dat
 - Log data access and modification (who read which records, who changed what)
 - Log administrative actions (configuration changes, permission changes)
 
-Audit logs must be immutable — writing to an append-only store or a separate system that the application cannot modify. They must also be retained according to the customer's compliance requirements, which may specify minimum retention periods.
+Audit logs must be immutable, writing to an append-only store or a separate system that the application cannot modify. They must also be retained according to the customer's compliance requirements, which may specify minimum retention periods.
 
 ## Compliance awareness
 
 FDEs do not need to be compliance experts, but you must recognize when compliance applies:
 
-- **GDPR** — Personal data of EU residents requires consent management, data minimization, right to deletion, and breach notification
-- **HIPAA** — Protected health information requires encryption, access controls, audit trails, and business associate agreements
-- **SOC 2** — Service organizations must demonstrate security, availability, and confidentiality controls
-- **PCI DSS** — Payment card data requires network segmentation, encryption, and access restrictions
-- **Industry-specific** — Financial services (SOX, FINRA), government (FedRAMP, ITAR), energy (NERC CIP)
+- **GDPR**. Personal data of EU residents requires consent management, data minimization, right to deletion, and breach notification
+- **HIPAA**. Protected health information requires encryption, access controls, audit trails, and business associate agreements
+- **SOC 2**. Service organizations must demonstrate security, availability, and confidentiality controls
+- **PCI DSS**. Payment card data requires network segmentation, encryption, and access restrictions
+- **Industry-specific**. Financial services (SOX, FINRA), government (FedRAMP, ITAR), energy (NERC CIP)
 
 When you encounter regulated data, involve the customer's compliance team early. They define the requirements; your job is to design a solution that meets them.
 
 ## Security in deployment
 
-- **Dependency scanning** — Check for known vulnerabilities in libraries and container images before deploying
-- **Static analysis** — Use automated tools to detect common security flaws (SQL injection, XSS, insecure deserialization) in your code
-- **Network policies** — Restrict which services can communicate with each other and with the internet
-- **Encryption in transit** — Use TLS for all network communication, including internal service-to-service calls
-- **Encryption at rest** — Encrypt stored data using the customer's key management infrastructure
+- **Dependency scanning**. Check for known vulnerabilities in libraries and container images before deploying
+- **Static analysis**. Use automated tools to detect common security flaws (SQL injection, XSS, insecure deserialization) in your code
+- **Network policies**. Restrict which services can communicate with each other and with the internet
+- **Encryption in transit**. Use TLS for all network communication, including internal service-to-service calls
+- **Encryption at rest**. Encrypt stored data using the customer's key management infrastructure
 
 ## Working with customer security teams
 
-The customer's security team is not an obstacle — they are a stakeholder with legitimate requirements. Build a productive relationship:
+The customer's security team is not an obstacle, they are a stakeholder with legitimate requirements. Build a productive relationship:
 
 - Engage security early in the design process, not after implementation
 - Ask about existing security standards and tools rather than introducing your own

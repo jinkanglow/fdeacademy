@@ -1,0 +1,34 @@
+---
+title: "How does In-Context Learning work?"
+description: "Zero-shot provides instructions, few-shot provides demonstrations."
+section: ai-roadmap
+order: 403
+difficulty: intermediate
+estimatedMinutes: 12
+related: [training-and-context-mechanics, agent-execution-and-harness, roadmap-system-prompt, roadmap-how-does-chain-of-thought-prompting-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Zero-shot provides instructions, few-shot provides demonstrations. In-context learning changes conditional predictions without changing stored parameters. Examples can communicate label semantics, format and boundary cases, but selection and order matter.
+
+## Customer decision and evidence
+
+Use a small set of representative positive, negative and ambiguous examples for classification. Test unseen categories, shuffled ordering and conflicting instructions. Remove examples that consume budget without improving held-out outcomes.
+
+## Decision checkpoint
+
+Ablation — Compare zero-, one- and few-shot variants with the same held-out cases and shuffle examples. Retain examples only when benefit persists beyond nearby memorized cases.
+
+## Common questions and worked examples
+
+Examples influence predictions through context, with no gradient update in standard in-context learning. Appropriate count depends on complexity, representativeness and budget; no universal optimum. Zero-shot is enough when instructions and label semantics are clear.
+
+Order and recency may shift output. Construct an intent classifier with two demonstrations of valid categories and one ambiguous abstention example; compare no examples, few examples, shuffled order and examples from different customers. Select minimal set that improves held-out per-label recall and invalid-label rate.
+
+Avoid leaking test examples into prompts or transferring another tenant's sensitive examples.
+
+## Applied example verification
+
+- Give a model balanced demonstrations of support-ticket urgency including ambiguous cases. Compare zero-shot, few-shot and shuffled-label examples on disjoint records. Parameters remain frozen; prompt examples condition next-token predictions. Evaluate label-order bias, changes in examples and context cost.

@@ -1,0 +1,34 @@
+---
+title: "Engineering quality and Extreme Programming"
+description: "Connect technical practices to the economics of reversible change and independently verified increments."
+section: delivery
+order: 12
+difficulty: intermediate
+estimatedMinutes: 16
+related: [agile-delivery-practices, enterprise-security, continuous-optimization]
+status: reviewed
+---
+
+## Why technical quality enables adaptation
+
+A change is cheap when its dependencies are understood, verification is quick and deployment is reversible. Untested coupling increases the cost of new requirements. XP integrates frequent feedback with engineering practices: test-first development, continuous integration, incremental design, refactoring, pairing, collective code ownership, close customer collaboration and sustainable pace. Practices reinforce one another. Refactoring without reliable behavioral checks can introduce defects; frequent integration without shared interfaces can multiply conflicts.
+
+## Build the control system
+
+Define the API and user outcome, write a failing executable check for a known regression, implement the smallest coherent change and refactor while checks pass. Run fast checks per change, integration and security checks at suitable checkpoints, and staged production verification. Test doubles isolate a component; contract tests and representative end-to-end trials establish integration behavior. A green test suite gives evidence within its coverage boundaries.
+
+For AI systems add versioned datasets, evaluation rubrics, grounded answer checks, safety and performance thresholds. A changed retrieval index can affect quality without a source-code change. Evaluate the entire system artifact, including prompts, model version, data and tool schemas.
+
+## Worked case
+
+A customer identity service changes identifier format. A developer patches the UI while a background service still stores the old format. A passing UI unit test misses the mismatch. The team first codifies a compatibility contract, tests legacy and new identifiers, introduces a migration with rollback, and monitors error rates after a staged release. Pair with the owning team to avoid inconsistent semantics.
+
+Technical debt is a future cost obligation. If skipping a test saves half a day but causes even a 10% probability of ten days of future rework, expected rework is one day, ignoring incident impact. Discuss deliberate debt with the owner and record repayment trigger and exposure.
+
+## Decision checkpoint
+
+When a review or test is slow, measure the critical path, flakiness and defect detection value. Improve the mechanism or isolate expensive checks instead of removing protection blindly. Maintain invariants and acceptance evidence when tailoring engineering practices.
+
+## Source
+
+Project Management Institute and Agile Alliance, *Agile Practice Guide* (2017), Section 5.2.7, Annex A3.3 and Appendix X2.

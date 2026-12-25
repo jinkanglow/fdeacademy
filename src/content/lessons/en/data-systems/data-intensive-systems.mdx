@@ -1,0 +1,231 @@
+---
+title: Designing Data-Intensive Systems
+description: Derive data-system decisions from workload, invariants, failure semantics, dataflow, and social responsibility.
+section: data-systems
+order: 8
+difficulty: advanced
+estimatedMinutes: 28
+related: [data-engineering-fundamentals, data-quality-management, event-driven-architecture, system-integration-patterns, observability-monitoring, scalability-planning]
+status: reviewed
+---
+
+A data-intensive system is difficult because useful data must remain correct while volume, latency, failure, change, and human consequences pull the design in different directions. The design task is to preserve the properties users and the business rely on, using the least operational complexity that can meet the evidence-backed requirements.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="di-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="di-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2a3040"/><stop offset="50%" stop-color="#354050"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <filter id="di-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* FACTORY FLOOR BASE */}
+  <g transform="translate(360,410)">
+    <path d="M-290,0 L0,-72 L290,0 L0,72 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-290,0 L-290,10 L0,82 L0,72 Z" fill="#181e28" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M290,0 L290,10 L0,82 L0,72 Z" fill="#141a22" stroke="#1e2430" stroke-width="0.5"/>
+  </g>
+
+  {/* INTAKE CONVEYOR — raw materials in */}
+  <g>
+    <path d="M60,230 L200,230" fill="none" stroke="#3d4a5c" stroke-width="10" stroke-linecap="round"/>
+    <path d="M60,230 L200,230" fill="none" stroke="url(#di-belt)" stroke-width="8" stroke-linecap="round"/>
+    <g stroke="#4a5a6e" stroke-width="0.3" opacity="0.4">
+      <line x1="80" y1="225" x2="80" y2="235"/><line x1="100" y1="225" x2="100" y2="235"/>
+      <line x1="120" y1="225" x2="120" y2="235"/><line x1="140" y1="225" x2="140" y2="235"/>
+      <line x1="160" y1="225" x2="160" y2="235"/><line x1="180" y1="225" x2="180" y2="235"/>
+    </g>
+    {/* Raw data blocks */}
+    <g filter="url(#di-glow)">
+      <rect x="85" y="220" width="12" height="8" rx="1" fill="#ff6b4a" opacity="0.7"/>
+      <rect x="115" y="220" width="12" height="8" rx="1" fill="#ff6b4a" opacity="0.6"/>
+      <rect x="150" y="220" width="12" height="8" rx="1" fill="#ff6b4a" opacity="0.8"/>
+    </g>
+    <text x="130" y="210" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">INGEST</text>
+  </g>
+
+  {/* STAMPING PRESS — transformation station 1 */}
+  <g transform="translate(240,210)">
+    <path d="M-25,0 L0,-12 L25,0 L0,12 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-25,0 L-25,45 L0,57 L0,12 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M25,0 L25,45 L0,57 L0,12 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Press ram */}
+    <rect x="-8" y="-45" width="16" height="35" rx="2" fill="url(#di-steel)" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-12" y="-50" width="24" height="8" rx="2" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Flywheel */}
+    <circle cx="20" cy="-30" r="10" fill="none" stroke="#5a6b80" stroke-width="1.5"/>
+    <circle cx="20" cy="-30" r="2" fill="#4a5a6e"/>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">VALIDATE</text>
+  </g>
+
+  {/* ASSEMBLY STATION — transformation station 2 */}
+  <g transform="translate(380,200)">
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,40 L0,55 L0,15 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M30,0 L30,40 L0,55 L0,15 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Robotic arm */}
+    <line x1="0" y1="-15" x2="0" y2="-55" stroke="#5a6b80" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="-55" x2="20" y2="-45" stroke="#5a6b80" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="0" cy="-55" r="3" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Gripper */}
+    <line x1="18" y1="-48" x2="25" y2="-42" stroke="#c8a84a" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="22" y1="-48" x2="25" y2="-52" stroke="#c8a84a" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="0" y="66" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">TRANSFORM</text>
+  </g>
+
+  {/* QUALITY GATE */}
+  <g transform="translate(500,220)">
+    <rect x="-4" y="-40" width="8" height="50" rx="1" fill="url(#di-steel)" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="12" y="-40" width="8" height="50" rx="1" fill="url(#di-steel)" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Gate bar */}
+    <rect x="-6" y="-42" width="28" height="6" rx="1" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Green light */}
+    <circle cx="8" cy="-50" r="4" fill="#4aff8b" opacity="0.7" filter="url(#di-glow)"/>
+    <text x="8" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">QA GATE</text>
+  </g>
+
+  {/* OUTPUT CONVEYOR */}
+  <g>
+    <path d="M530,240 L660,240" fill="none" stroke="#3d4a5c" stroke-width="10" stroke-linecap="round"/>
+    <path d="M530,240 L660,240" fill="none" stroke="url(#di-belt)" stroke-width="8" stroke-linecap="round"/>
+    <g filter="url(#di-glow)">
+      <rect x="555" y="231" width="12" height="8" rx="1" fill="#4aff8b" opacity="0.7"/>
+      <rect x="590" y="231" width="12" height="8" rx="1" fill="#4aff8b" opacity="0.6"/>
+      <rect x="625" y="231" width="12" height="8" rx="1" fill="#4aff8b" opacity="0.8"/>
+    </g>
+  </g>
+
+  {/* WAREHOUSE — storage at end */}
+  <g transform="translate(640,310)">
+    <path d="M-40,0 L0,-20 L40,0 L0,20 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-40,0 L-40,50 L0,70 L0,20 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M40,0 L40,50 L0,70 L0,20 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Shelving lines */}
+    <line x1="-35" y1="15" x2="-5" y2="35" stroke="#3d4a5c" stroke-width="0.4"/>
+    <line x1="-35" y1="30" x2="-5" y2="50" stroke="#3d4a5c" stroke-width="0.4"/>
+    <line x1="5" y1="30" x2="35" y2="15" stroke="#3d4a5c" stroke-width="0.4"/>
+    <line x1="5" y1="45" x2="35" y2="30" stroke="#3d4a5c" stroke-width="0.4"/>
+    {/* Loading dock door */}
+    <rect x="-12" y="-10" width="24" height="16" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    <text x="0" y="82" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">STORAGE</text>
+  </g>
+
+  {/* CONNECTING PATHS between stations */}
+  <g stroke="#3d4a5c" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5">
+    <path d="M200,230 L215,225"/>
+    <path d="M265,225 L355,210"/>
+    <path d="M405,215 L480,225"/>
+    <path d="M520,230 L530,235"/>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 11</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">FACTORY FLOOR</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Raw data → stamping press (validate) → assembly (transform) → QA gate → warehouse</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">conveyor lines · robotic arm · quality gate · warehouse</text>
+</svg>
+<figcaption>Data-intensive systems as a factory floor: raw data enters on an intake conveyor, passes through a stamping press (validation), an assembly station with a robotic arm (transformation), and a quality gate before reaching the storage warehouse. Each station has its own throughput and failure characteristics.</figcaption>
+</figure>
+
+## Start with guarantees and workload, not products
+
+Translate “reliable,” “fast,” and “scalable” into scenarios. Describe the request or job, its rate and size, concurrency, latency distribution, acceptable errors or staleness, recovery objective, and the consequence of failure. Separate average load from bursts and read traffic from write traffic. A system that averages 100 requests per second but receives 10,000 in a short burst has a queueing and capacity problem that the average hides.
+
+Use four design goals as a balanced test:
+
+- **Reliability:** the system continues to behave correctly despite faults. Correctness includes preserving invariants, not merely returning HTTP 200.
+- **Scalability:** it can handle growth by adding resources or changing structure without cost or latency growing unacceptably.
+- **Maintainability:** operators can understand, observe, repair, and evolve it; teams can change it without unsafe coordination.
+- **Simplicity:** the design exposes the real complexity and avoids accidental state, duplicate authority, and unnecessary moving parts.
+
+These are not independent scores. Replication can improve availability while introducing stale reads and conflict handling. A cache can reduce latency while creating invalidation and freshness obligations. Add a mechanism only when it protects a named requirement, and name the new failure or operating work it introduces.
+
+## Separate authoritative data from derived views
+
+Operational systems answer requests and change state; analytical systems scan and aggregate data to learn about behavior. Their access patterns differ, so one schema and storage engine may not serve both well. A system of record owns authoritative facts and invariants. Search indexes, caches, warehouses, materialized views, and recommendation features are derived state: useful copies that can lag or be rebuilt from sources if lineage and replay are sound.
+
+Before choosing a model or database, write representative reads and writes. A relational model is strong when relationships, constraints, and joins are central. Document models can make aggregate-shaped access local, but nested duplication creates update anomalies when duplicated facts change independently. Graph models help when traversing relationships is the core query. Key-value and wide-column designs can fit known lookup or partition access patterns but make ad hoc relationships and query flexibility harder. These are tendencies; compare the actual queries, data growth, consistency needs, and operational skills.
+
+Storage-engine structure also affects that choice. B-trees maintain ordered pages and support predictable point and range lookup, with page writes and write-ahead logging to manage updates and crash recovery. Log-structured merge trees buffer writes into sorted runs and compact them later; this often favors write throughput but creates read, write, and space amplification during compaction. These are not universal product labels or guarantees: measure the engine under the actual key distribution, value size, update rate, and query mix.
+
+Operational transaction workloads often retrieve or update a small number of records by key, while analytical workloads scan and aggregate many records. Row-oriented storage can make whole-record access efficient; column-oriented storage can avoid reading unused columns and compress repeated values for scans. Hybrid systems exist, but they create synchronization and ownership questions. Indexes are additional data structures maintained to accelerate reads. They consume storage and write work and can become stale or expensive to rebuild. Materialized views move computation from reads to writes or background jobs; they make freshness and repair explicit. The judgment question is not “which database is best?” but “which queries and invariants must this system make cheap and correct, and what work will each data structure add?”
+
+## Make change compatible across time
+
+Data lives longer than a process version. During a rolling deployment, old and new readers or writers may coexist; backups may be restored by newer code; events may be replayed months later. An encoding change must therefore define compatibility for stored records, APIs, and event streams.
+
+Use an **expand–migrate–contract** sequence for risky changes: first make readers accept old and new forms; then write the new form or migrate data; verify counts and semantics; only then remove old support. A successful parse is not semantic compatibility: changing units, defaults, identity meaning, or null interpretation can corrupt behavior while every field still decodes. Keep migrations observable, resumable, and reversible where practical. State who owns the schema and who can approve changes to it.
+
+## Distinguish replication, partitioning, and transactions
+
+Replication keeps copies of the same logical data on multiple nodes. It can improve read locality, availability, or recovery, but copies diverge while updates propagate. Synchronous replication waits for a defined number of copies before acknowledging; this can strengthen durability or read freshness under a specified failure model but increases latency and may reduce availability. Asynchronous replication lowers write latency and tolerates distance but creates a lag window and possible loss of acknowledged writes depending on the protocol and failure.
+
+Partitioning (sharding) divides data among nodes so storage and work can grow. A good key distributes load and keeps common queries local. A poor key creates hot partitions, cross-shard transactions, scatter/gather reads, or painful rebalancing. Hash partitioning tends to distribute keys but weakens range locality; range partitioning preserves ranges but can overload a hot range. Measure skew and query shape before selecting a key. Replication and partitioning solve different problems and can be combined.
+
+Transactions define which state changes must appear together. Put an invariant in the smallest boundary that can enforce it atomically. Isolation levels matter: a transaction can be atomic yet still allow anomalies such as lost updates, write skew, or inconsistent reads under weaker isolation. Choose the weakest isolation that demonstrably preserves the invariant, and test concurrent schedules that could violate it. If a workflow crosses independent services, do not assume a local database transaction extends across the network. Use an explicit workflow, idempotent steps, durable progress, and compensation or manual resolution where business rules permit intermediate states.
+
+## Treat distributed uncertainty as a first-class input
+
+In a distributed system, a timeout means the caller does not know whether the remote operation committed. It does not mean “nothing happened.” A retry can duplicate a charge or reservation unless the operation has a stable idempotency key and the receiver records its outcome. A remote node can be slow, unreachable, overloaded, or failed; those states are not always distinguishable immediately.
+
+Wall clocks can disagree or jump, so timestamps alone do not establish causal order. Leases and lock expirations depend on timing assumptions that must be explicit. Consensus protocols can help nodes agree on a replicated decision despite defined failures, but they do not make arbitrary network partitions disappear or provide a free global transaction. Understand what is ordered, what is durable, what failures are tolerated, and what happens when a quorum or coordinator is unavailable.
+
+Use the consistency guarantee that matches the user-visible invariant. Eventual consistency is reasonable for some search indexes and analytics if the allowed delay is stated. A user may still require read-your-writes after saving a record, monotonic reads while following a workflow, or a unique constraint at write time. “Strong consistency” without a named read/write behavior and failure model is too vague to evaluate.
+
+Do not conflate **serializability** with **linearizability**. Serializability asks whether concurrent transactions have an outcome equivalent to some serial order. Linearizability asks whether individual operations appear to take effect atomically in an order that respects real-time completion. Strict serializability combines transaction serializability with real-time order. Causal consistency preserves cause-before-effect relationships but may allow concurrent unrelated writes to be observed in different orders. Choose the guarantee that matches the invariant; each stronger coordination guarantee can add latency or reduce availability under some failures.
+
+## Design dataflow for replay and end-to-end correctness
+
+Batch processes bounded datasets and can recompute a result over a known input range. Stream processors handle an ongoing, potentially unbounded flow and must define time, windows, state, and late arrivals. The distinction is about the shape of computation and its correctness contract, not simply whether a tool runs continuously. A stream can use micro-batches; a batch can be triggered frequently.
+
+For every derived result, identify its source of truth, transformation, schema version, watermark or completion signal, and rebuild path. Event time (when something happened) can differ from processing time (when a system observed it). Late and corrected records require a policy: update old windows, emit correction records, or document a bounded approximation. Deduplication needs a key and retention horizon; “exactly once” within one processor does not automatically make external side effects exactly once.
+
+The end-to-end argument applies: a broker acknowledgement or successful job is not proof that a business outcome is correct. Validate at the boundary where correctness matters: reconcile source and destination counts or totals, enforce domain constraints, trace lineage, and make freshness visible to consumers. A derived view should be rebuildable, and its owner should know when it is safe to trust it.
+
+Publishing an event after committing a database transaction creates a dual-write gap: the process can crash between the commit and publish. Use a transactional outbox or change-data capture when the source database must atomically record both business state and publication intent, then make consumers idempotent. Reconciliation remains necessary because operators, bugs, and retention boundaries can still create drift. Combining specialized stores can improve query fit, but each extra derived representation adds a dataflow and repair contract. Total ordering across all events is expensive and often unnecessary; preserve the causal or per-entity order the business actually needs.
+
+## Include social and ethical consequences in correctness
+
+Data systems shape what an organization can observe, infer, decide, and deny. Data that is technically valid can still be collected without a legitimate purpose, expose people through linkage, encode historical bias, or create harmful downstream decisions. Minimize collection, limit access, define retention and deletion across copies and derived datasets, protect sensitive joins, and make provenance and decision use reviewable. Evaluate who benefits, who bears error, and how affected people can challenge or correct outcomes.
+
+Privacy and fairness are not solved by an architecture diagram or a compliance checkbox. Translate policy into enforceable controls and evidence, but also review actual use, access patterns, retention, and impact with accountable domain owners. Consider misuse and secondary use before a data product becomes easy to query at scale. “We can collect it” is not a reason to collect it.
+
+| Risk area | Questions that expose the design decision |
+|---|---|
+| Predictive analytics | What outcome is predicted, who is affected, which labels encode past decisions, and how are error rates and consequences examined across relevant groups? |
+| Feedback loops | Could a prediction change behavior or enforcement in a way that generates future training data that appears to confirm the original prediction? Who detects and interrupts that loop? |
+| Accountability | Who owns the decision, can affected people understand and challenge it, and is there a safe correction or appeal path? |
+| Privacy and surveillance | Is collection necessary for a stated purpose? Can people meaningfully choose, access, correct, or delete data? Do joins or retention make tracking more revealing than each source alone? |
+| Data power | Who can combine or repurpose the data, and who bears harm from a breach, inference, or secondary use? What is explicitly prohibited and technically constrained? |
+
+Metrics should reveal subgroup harm and uncertainty, not hide them behind one aggregate accuracy number. Consent and legal basis are contextual and jurisdiction-dependent; technically available data is not automatically fair or legitimate to use.
+
+## A practical decision sequence
+
+1. State user outcomes, actors, data sensitivity, and the system's authority boundary.
+2. Write workload and correctness scenarios, including bursts, concurrency, staleness, and recovery.
+3. Specify source-of-record facts, invariants, derived views, and the queries each must serve.
+4. Choose model, storage, indexes, and encoding evolution from those access and change patterns.
+5. Decide whether replication or partitioning is needed; state lag, failure, key, and rebalancing behavior.
+6. Place transactions around invariants; define distributed workflows for work that crosses those boundaries.
+7. Design batch/stream processing with event-time, replay, idempotency, correction, reconciliation, and lineage rules.
+8. Add security, privacy, retention, and impact controls across source and derived copies.
+9. Test the riskiest assumption with representative data and failure cases; assign operational and data ownership.
+
+## Worked example: orders, inventory, and analytics
+
+A retailer needs order submission to remain correct during a seasonal burst, show the purchaser a confirmed result, and provide near-real-time sales dashboards. Start by separating the invariant from the derived view: the order must not be accepted twice, and inventory reservation must follow a defined policy; the dashboard can lag by 60 seconds if that limit is visible.
+
+Keep the order and reservation decision within a transaction boundary that can enforce the chosen invariant, or define a durable reservation workflow with explicit states if inventory is owned elsewhere. Persist an idempotency key together with the operation's outcome so retrying after an unknown timeout returns the original result rather than creating another order. Load-test the actual burst, including hot products; do not shard by a key that puts one popular item on one overloaded partition. If read replicas serve order status, define how the purchaser gets a read-your-writes result despite replica lag.
+
+Record publication intent atomically with the authoritative change using an outbox or a database change log; publish from there and make downstream handling idempotent. A stream updates the dashboard projection; it records event time, deduplicates by event identity, exposes processing lag, and supports replay. Reconcile dashboard totals against the order ledger. Preserve deletion and retention rules in the warehouse and backups, and do not expose customer-level event data to every analyst by default. This design uses asynchronous dataflow where delay is tolerable and stronger coordination where the business invariant requires it.
+
+## Key takeaways
+
+- Derive design from workload and user-visible guarantees; do not infer requirements from technology fashion.
+- Separate systems of record from derived state and make freshness, lineage, and rebuild ownership explicit.
+- Replication copies data; partitioning divides it. Both add failure, consistency, and operational consequences.
+- A timeout is an unknown outcome; retries need idempotency and reconciliation.
+- Transactions protect invariants only within their actual isolation and authority boundary.
+- Batch and stream systems need explicit time, replay, correction, and end-to-end validation semantics.
+- Correctness includes social impact, privacy, retention, and accountable use of data.

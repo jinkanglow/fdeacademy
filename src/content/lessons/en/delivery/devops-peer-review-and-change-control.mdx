@@ -1,0 +1,57 @@
+---
+title: "Peer review and risk-based change control"
+description: "Use review, coordination and automated evidence to reduce change risk without creating needless approval queues."
+section: delivery
+order: 45
+difficulty: intermediate
+estimatedMinutes: 18
+related: [project-integration-and-governance, devops-automated-testing-and-ci, agile-contracts-and-governance]
+status: reviewed
+---
+
+## Approval is a control function
+
+Change review should detect consequential mistakes, coordinate dependent changes and establish accountability. Central meetings may lack code/domain context and create large batches. Peer review close to authors can identify issues earlier; automated policy checks enforce repeatable constraints. Independent authorization may remain essential for high-risk changes, privileged operations or regulated environments. Tailor controls to actual risk and applicable requirements.
+
+A reviewer needs the intent, affected boundaries, diff, tests, migration compatibility, rollout/rollback and operational evidence. Small coherent changes are easier to reason about. Pair programming supplies immediate scrutiny and knowledge transfer; it does not automatically satisfy every independent approval or segregation requirement.
+
+## Risk-based policy
+
+| Change type | Example | Evidence and path |
+|---|---|---|
+| Repeated, preauthorized low-risk pattern | Routine configuration within allowed bounds | Automated validation, approved standard procedure, audit trail |
+| Normal change | New endpoint, changed behavior | Peer review, tests, risk/impact assessment and appropriate approval |
+| High-risk/exception | Irreversible migration, security boundary | Independent authorization, recovery/contingency, staged verification |
+| Emergency | Incident mitigation | Authorized emergency path, record decision and evidence, retrospective review |
+
+Classification is organization-specific. A standard change is preauthorized because its procedure and risk are understood, not because developers assign it that label. Coordinate cross-service change windows when necessary, and track dependencies.
+
+## Worked intervention
+
+A release board meets weekly and approves every patch. Historical evidence shows most routine updates are low-risk and already pass automated checks, while schema changes need deeper review. Propose an approved standard path for repeatable updates with digest, tests, policy checks and rollback evidence; retain independent review for exceptional changes. Compare approval delay, failed changes, audit completeness and customer impact. If automation fails, block or route to authorized review.
+
+## Judgment checkpoint
+
+A faster approval path is justified by equivalent or stronger assurance, explicit risk boundaries and traceability. When reviewing bureaucracy, identify which decision or protection each step supplies before modifying it.
+
+## Case analysis and visual interpretation
+
+- **Chapter 18 · 01** — GitHub peer review and Google change-size figure illustrate feedback close to work. Smaller coherent changes narrow review cognitive load; compare review latency by size/risk, defects and reviewer expertise. Central approval can be appropriate for independent risk decisions; replace routine delay only after equivalent control evidence. Coordinate inter-service dependencies separately.
+
+- **Chapter 18 · 02** — Adidas case illustrates moving from repeated multi-person approvals toward risk-based automation and explicit release restrictions. Encode ordinary control checks and protected blackout windows, preserve manual authorization for exceptions. Test blocked policy, false refusal, emergency route and evidence; frequent deployment is conditional on risk class.
+
+- **Chapter 18 · 03** — Pivotal pair programming case describes long reviewer queues and immediate shared scrutiny. Pilot pairs on suitable changes, record author/reviewer and test evidence, retain required independent checks for sensitive actions. Compare wait, quality, knowledge transfer and capacity. Remove process only when its function is preserved, not because all meetings are waste.
+
+- **Figure 18.1** — Inline review comments expose specific ambiguity close to code. Resolve meaningful feedback with evidence and keep traceable approvals.
+
+- **Figure 18.2** — Scatter shows larger changes tend to take longer to review, with high variation; segment by risk and complexity rather than promising a fixed response time.
+
+## Distinct case transfer decisions
+
+- GitHub: short-lived branch and pull request make the proposed change and feedback inspectable. Require appropriate approvals and CI before merge; deploy the verified revision through the normal path. Distinguish review from production authorization, and ensure the deployed revision matches the reviewed one.
+
+- Google: the scatterplot separates size-related review latency from unusually complex small changes. Use ownership, readability and design expertise to route review; set a service expectation by risk class and inspect tail latency. Avoid splitting changes in a way that hides a coherent security-relevant effect.
+
+## Source
+
+Gene Kim, Jez Humble, Patrick Debois, John Willis, and Nicole Forsgren, *The DevOps Handbook*, 2nd ed., IT Revolution Press, 2021, Chapter 18.

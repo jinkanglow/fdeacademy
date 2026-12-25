@@ -1,0 +1,44 @@
+---
+title: "700 亿参数模型内存算例"
+description: "仅权重内存等于参数数乘元素字节。"
+section: ai-roadmap
+order: 1004
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-llm-gpu-memory, roadmap-kv-cache-in-llms]
+status: reviewed
+---
+
+## 底层机制
+
+仅权重内存等于参数数乘元素字节。70B 参数 BF16 约 140 GB 十进制，理想 INT4 约 35 GB，均未算元数据。KV、工作区、分片通信及碎片增加实际需求。
+
+## 客户场景中的判断与验证
+
+两块 80 GB 标称设备扣 BF16 权重余 20 GB，但并非全部可用。按实际层、头、头维及上下文计算 KV，再测峰并发。按质量及 P95 选择拓扑和量化。
+
+## 工程判断检查点
+
+测算区别：GB 是 10^9 字节，GiB 是 2^30，使用真实设备运行时测量而非约数。规划冗余考虑副本容量及分片失效。
+
+## 常见问题与进阶实例
+
+理想4位70B 全权重约35 GB十进制，24 GB GPU 不经卸载分片更压缩无法全装，速度质量可损。元数据缩放零点增。KV 依实际架构上下文非仅总参数。
+
+假80层8 KV头128维 BF16：2×80×8×128×2=327680字节每词元≈320 KiB，8192词元约2.5 GiB每序列，十约25 GiB加权重工作区。引擎可预留大 KV 池，nvidia-smi 显保留非仅当前张量。测实际模型分配并发，GB/GiB 一致。
+
+### 可复现实验与校验
+
+区分十进制权重与二进制缓存，工作区元数据另加。
+
+```python
+params = 70_000_000_000
+weight_bytes = params * 4 / 8
+kv_bytes = 2 * 80 * 8 * 128 * 2 * 8192 * 10
+assert weight_bytes / 10**9 == 35
+assert kv_bytes / 1024**3 == 25
+```
+
+## 实例推演与验证
+
+- 示例GQA模型80层8KV头头维128 FP16缓存，每词元2×80×8×128×2=327680字节。10并发8192序列KV原26.84GB，加真实量化权重及运行开销。测分配器峰值留余量。

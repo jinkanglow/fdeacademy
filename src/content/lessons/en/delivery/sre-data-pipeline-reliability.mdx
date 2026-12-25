@@ -1,0 +1,28 @@
+---
+title: "Data pipeline SLOs, correctness and recoverable processing"
+description: "Model batch and streaming correctness, freshness, coverage and recovery under delayed or duplicate input."
+section: delivery
+order: 60
+difficulty: advanced
+estimatedMinutes: 18
+related: [data-engineering-fundamentals, data-quality-management, sre-slo-engineering]
+status: reviewed
+---
+
+## The output matters more than job status
+
+A green pipeline job can produce incomplete or stale data. Define freshness from source event or expected availability to usable output, coverage as processed eligible inputs divided by expected inputs, correctness as validated output behavior. Include watermark, source lag, schema validation, lineage and reconciliation. Batch jobs use deadlines and expected partitions; streaming use event-time processing, late arrivals and backpressure. Check exact semantics of source/platform guarantees.
+
+## Worked scenario
+
+A daily feed expects 100,000 unique records by 06:00. At the deadline, 98,000 unique records have been processed, 1,000 duplicate deliveries rejected and 2,000 expected records remain unprocessed. Processed coverage is 98%; duplicate deliveries are extra traffic and do not count toward the unique-record denominator. Reconcile the missing IDs. If 97,500 processed outputs pass correctness checks, verified correct coverage is 97.5%. Freshness is separately measured by event-to-output age.
+
+Retries and replay must avoid duplicate effects. Use durable checkpoint, stable event ID, idempotent writes or transactional mechanisms where supported; distinguish exactly-once processing claims from actual business side effects. Schema evolution requires compatibility and versioned transformations. Quarantine malformed inputs with owner, reason and bounded retention; do not silently drop.
+
+## Recovery and judgment
+
+A pipeline falls behind when downstream database throttles. Apply backpressure, monitor queue age and capacity, reduce nonessential work and restore throughput. If input is 1000/s and processing 1200/s after recovery, a backlog of 36,000 needs about 180 seconds to drain under constant rates. Validate output after replay and keep downstream users informed about freshness. Do not equate empty queue with complete reconciliation.
+
+## Source
+
+Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne (eds.), *The Site Reliability Workbook*, O’Reilly Media, 2018, Chapter 13.

@@ -1,0 +1,39 @@
+---
+title: "Cost, budgeting and earned value"
+description: "Connect cost forecasts, reserves and earned value measures to scope and business decisions."
+section: delivery
+order: 25
+difficulty: intermediate
+estimatedMinutes: 18
+related: [project-schedule-and-critical-path, value-quantification, agile-contracts-and-governance]
+status: reviewed
+---
+
+## Cost management is not just accounting
+
+Plan how cost is estimated, budgeted, measured and controlled. Estimate resources, quantities, rates, uncertainty and lifecycle obligations. Analogous estimates use comparable past work; parametric estimates use calibrated rates; bottom-up estimates roll up detailed work packages. Use ranges when information is immature. Determine budget by aggregating approved estimates and contingency for identified risks into the cost baseline. Management reserve addresses unknown or unforeseen work under authorized governance and is outside the cost baseline, while within project budget. Control cost compares actuals, forecast and authorized changes.
+
+## Earned value example
+
+A project has budget at completion BAC=100,000. By the reporting date, planned value PV=50,000, earned value EV=40,000 based on completed accepted work at budgeted value, and actual cost AC=48,000.
+
+- Schedule variance SV = EV − PV = −10,000.
+- Cost variance CV = EV − AC = −8,000.
+- Schedule performance index SPI = EV/PV = 0.8.
+- Cost performance index CPI = EV/AC ≈ 0.8333.
+- If current cost efficiency persists across remaining work, estimate at completion EAC = BAC/CPI ≈ 120,000; estimate to complete ETC = EAC − AC ≈ 72,000.
+- Required future cost efficiency to meet original BAC: TCPI = (BAC − EV)/(BAC − AC) ≈ 1.154.
+
+The negative schedule variance is in budget units, not calendar days; critical path analysis is still required. EV must represent objective progress using agreed measurement rules. Early purchase costs can affect AC before value is earned. Avoid equating story points with monetary EV without an approved consistent measurement method.
+
+## Forecast assumptions
+
+If earlier cost variance was exceptional and remaining work can meet original estimate, EAC = AC + (BAC − EV) = 108,000. If future work is affected by both current cost and schedule efficiency, the illustrative combined formula AC + (BAC − EV)/(CPI×SPI) yields 138,000. These formulas encode different assumptions, not competing certainties. Assess actual remaining dependencies, risk and capacity before choosing forecast. Explain uncertainty to sponsor and use bottom-up ETC for significant changed scope.
+
+## Business judgment
+
+If an AI inference service costs more because accuracy needs a larger model, reduce cost by testing routing or caching while preserving constraints, revise unit economics, or limit eligible use. Distinguish project spend from recurring operating cost and business value. A budget underrun with no adopted capability is not success. When cost forecasts exceed approved authorization, obtain a decision on scope, funding or timing before committing additional spend.
+
+## Source
+
+Project Management Institute, *A Guide to the Project Management Body of Knowledge (PMBOK® Guide)*, 6th ed., 2017, Chapter 7.

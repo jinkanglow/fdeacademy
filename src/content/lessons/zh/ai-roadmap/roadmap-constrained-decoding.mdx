@@ -1,0 +1,45 @@
+---
+title: "约束解码与语义验证"
+description: "约束解码按语法或结构状态限制下一词元候选。"
+section: ai-roadmap
+order: 608
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-how-does-function-calling-work-in-llms, roadmap-ai-agent-loop]
+status: reviewed
+---
+
+## 底层机制
+
+约束解码按语法或结构状态限制下一词元候选。在运行时支持条件下可保证表面结构。业务规则、来源及身份仍须外部验证。
+
+## 客户场景中的判断与验证
+
+合法 JSON 日期可能为二月三十日或服务时间外。解码后验证日期语义、权限与下游约束。比较无约束生成加重试的失败率和延迟。
+
+## 工程判断检查点
+
+结构覆盖：核实运行时支持枚举、嵌套字段、列表长度等约束。合法输出仍须语义校验，错误或提前终止不能误当有效 JSON。
+
+## 常见问题与进阶实例
+
+语法解码掩码与当前解析态不一致词元，剩合法候选正常打分，无需重训。保证支持结构约束不保证事实业务正确。语法解析或增算力，减重试可节端到端。
+
+托管 API 按型号版本支持 JSON schema 或约束工具，可能部分关键词。枚举通过拒绝及金额数字例，语法保形状，政策验资格数值身份。测畸形结构、不支持语法、截断；成功解析加业务验证。
+
+### 可复现实验与校验
+
+结构合法与故意失败业务约束分开。
+
+```python
+import json
+proposal = json.loads('{"amount": 500, "account": "A"}')
+assert isinstance(proposal["amount"], int)
+def permitted(proposal, allowed_account, limit):
+    return proposal["account"] == allowed_account and 0 < proposal["amount"] <= limit
+assert not permitted(proposal, "A", 100)
+```
+
+## 实例推演与验证
+
+- 标签A B和非法C概率0.3、0.2、0.5，掩C重归一0.6、0.4。语法定义允许的下一字节词元转移含跨符号文本词元。测嵌套JSON转义必填及早终止；语义与权限外部检查。

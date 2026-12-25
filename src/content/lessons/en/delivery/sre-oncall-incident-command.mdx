@@ -1,0 +1,149 @@
+---
+title: "On-call health and incident command"
+description: "Design sustainable on-call, explicit incident roles and verified restoration workflows."
+section: delivery
+order: 56
+difficulty: advanced
+estimatedMinutes: 18
+related: [devops-operational-readiness-and-oncall, sre-multiwindow-burn-alerting, project-communications-and-information]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="fs-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="fs-pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+  </defs>
+  {/* BASE PLATE */}
+  <g transform="translate(360,415)">
+    <ellipse cx="0" cy="8" rx="300" ry="26" fill="#080c12" opacity="0.4"/>
+    <path d="M-280,0 L0,-60 L280,0 L0,60 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,68 L0,60 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,68 L0,60 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <circle cx="-240" cy="-8" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="240" cy="-8" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+  </g>
+  {/* ALARM BELL (top center) */}
+  <g transform="translate(360,65)">
+    <ellipse cx="0" cy="0" rx="22" ry="14" fill="#c8a84a" stroke="#806020" stroke-width="0.8"/>
+    <ellipse cx="0" cy="-4" rx="18" ry="10" fill="#d8b85a" stroke="#a08030" stroke-width="0.5"/>
+    <rect x="-2" y="-20" width="4" height="16" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+    <circle cx="0" cy="8" r="4" fill="#806020"/>
+    {/* Clapper */}
+    <line x1="0" y1="8" x2="8" y2="14" stroke="#806020" stroke-width="1.5"/>
+    <circle cx="9" cy="15" r="2.5" fill="#a08030"/>
+    {/* Sound waves */}
+    <path d="M28,0 C34,-8 34,8 28,0" fill="none" stroke="#ff6b4a" stroke-width="0.8" opacity="0.6"/>
+    <path d="M34,0 C42,-12 42,12 34,0" fill="none" stroke="#ff6b4a" stroke-width="0.6" opacity="0.4"/>
+    <path d="M-28,0 C-34,-8 -34,8 -28,0" fill="none" stroke="#ff6b4a" stroke-width="0.8" opacity="0.6"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b4a">ALARM</text>
+  </g>
+  {/* DISPATCH BOARD (left) */}
+  <g transform="translate(140,170)">
+    {/* Board frame */}
+    <rect x="-70" y="-60" width="140" height="120" rx="3" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
+    <rect x="-62" y="-52" width="124" height="104" rx="2" fill="#1e2430" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Roster slots */}
+    <rect x="-55" y="-45" width="50" height="12" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-55" y="-28" width="50" height="12" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-55" y="-11" width="50" height="12" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-55" y="6" width="50" height="12" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-55" y="23" width="50" height="12" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Active indicator */}
+    <circle cx="-58" cy="-39" r="2.5" fill="#4aff8b" opacity="0.8"/>
+    <circle cx="-58" cy="-22" r="2.5" fill="#3d4a5c"/>
+    <circle cx="-58" cy="-5" r="2.5" fill="#3d4a5c"/>
+    <circle cx="-58" cy="12" r="2.5" fill="#3d4a5c"/>
+    <circle cx="-58" cy="29" r="2.5" fill="#3d4a5c"/>
+    {/* Role labels */}
+    <text x="8" y="-36" font-family="monospace" font-size="5" fill="#4aff8b">IC</text>
+    <text x="8" y="-19" font-family="monospace" font-size="5" fill="#5a6b80">OPS LEAD</text>
+    <text x="8" y="-2" font-family="monospace" font-size="5" fill="#5a6b80">COMMS</text>
+    <text x="8" y="15" font-family="monospace" font-size="5" fill="#5a6b80">SCRIBE</text>
+    <text x="8" y="32" font-family="monospace" font-size="5" fill="#5a6b80">ESCALATE</text>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">DISPATCH BOARD</text>
+  </g>
+  {/* SLIDING POLE (center) */}
+  <g transform="translate(320,140)">
+    <rect x="-4" y="0" width="8" height="220" rx="4" fill="url(#fs-brass)" stroke="#806020" stroke-width="0.5"/>
+    {/* Floor hole */}
+    <ellipse cx="0" cy="220" rx="12" ry="5" fill="#1e2430" stroke="#2a3040" stroke-width="0.5"/>
+    {/* Ceiling mount */}
+    <ellipse cx="0" cy="0" rx="10" ry="4" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+    <text x="0" y="236" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">ESCALATION</text>
+  </g>
+  {/* SITUATION MAP (right) */}
+  <g transform="translate(530,160)">
+    <rect x="-80" y="-55" width="160" height="110" rx="3" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
+    <rect x="-72" y="-47" width="144" height="94" rx="2" fill="#0d1117" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Map grid */}
+    <line x1="-60" y1="-30" x2="60" y2="-30" stroke="#1e2430" stroke-width="0.3"/>
+    <line x1="-60" y1="-10" x2="60" y2="-10" stroke="#1e2430" stroke-width="0.3"/>
+    <line x1="-60" y1="10" x2="60" y2="10" stroke="#1e2430" stroke-width="0.3"/>
+    <line x1="-60" y1="30" x2="60" y2="30" stroke="#1e2430" stroke-width="0.3"/>
+    <line x1="-30" y1="-40" x2="-30" y2="40" stroke="#1e2430" stroke-width="0.3"/>
+    <line x1="0" y1="-40" x2="0" y2="40" stroke="#1e2430" stroke-width="0.3"/>
+    <line x1="30" y1="-40" x2="30" y2="40" stroke="#1e2430" stroke-width="0.3"/>
+    {/* Incident markers */}
+    <circle cx="-20" cy="-20" r="5" fill="#ff4444" opacity="0.7"/>
+    <circle cx="30" cy="10" r="4" fill="#ffaa00" opacity="0.6"/>
+    <circle cx="-10" cy="25" r="3" fill="#4aff8b" opacity="0.5"/>
+    <text x="0" y="62" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">SITUATION MAP</text>
+  </g>
+  {/* RADIO EQUIPMENT (bottom right) */}
+  <g transform="translate(560,340)">
+    <rect x="-20" y="-25" width="40" height="40" rx="3" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
+    <rect x="-15" y="-20" width="30" height="14" rx="1" fill="#0d1117" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Frequency display */}
+    <text x="0" y="-10" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">CH.1</text>
+    {/* Knobs */}
+    <circle cx="-8" cy="4" r="4" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="8" cy="4" r="4" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    {/* Antenna */}
+    <line x1="15" y1="-25" x2="20" y2="-55" stroke="#5a6b80" stroke-width="1.5"/>
+    <circle cx="20" cy="-57" r="2" fill="#ff6b4a" opacity="0.7"/>
+    <text x="0" y="26" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">RADIO</text>
+  </g>
+  {/* RESPONSE VEHICLE (bottom left) */}
+  <g transform="translate(160,350)">
+    {/* Vehicle body (isometric box) */}
+    <path d="M-35,0 L0,-17 L35,0 L0,17 Z" fill="#3a2020" stroke="#5a2020" stroke-width="0.5"/>
+    <path d="M-35,0 L-35,20 L0,37 L0,17 Z" fill="#301818" stroke="#5a2020" stroke-width="0.5"/>
+    <path d="M35,0 L35,20 L0,37 L0,17 Z" fill="#281414" stroke="#5a2020" stroke-width="0.5"/>
+    {/* Light bar on top */}
+    <rect x="-15" y="-6" width="10" height="4" rx="1" fill="#ff4444" opacity="0.8"/>
+    <rect x="5" y="-6" width="10" height="4" rx="1" fill="#4a9eff" opacity="0.8"/>
+    {/* Wheels */}
+    <ellipse cx="-20" cy="22" rx="6" ry="3" fill="#1e2430" stroke="#2a3040" stroke-width="0.4"/>
+    <ellipse cx="20" cy="22" rx="6" ry="3" fill="#1e2430" stroke="#2a3040" stroke-width="0.4"/>
+    <text x="0" y="46" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">RESPONSE</text>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">FIRE STATION</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Alarm triggers → dispatch assigns roles → responders slide to action</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">dispatch · escalation · situation · radio</text>
+</svg>
+<figcaption>Incident command as a fire station: the alarm bell triggers the response. The dispatch board assigns incident roles (IC, ops lead, comms, scribe). The brass pole represents escalation paths. The situation map tracks active incidents, and the radio keeps all responders coordinated.</figcaption>
+</figure>
+
+## On-call is an operational control system
+
+A page requires timely human action. An on-call rotation needs sufficient trained coverage, escalation, clear service objectives, accessible runbooks, authority and protected recovery time. Track page volume, actionable ratio, sleep interruption, time to acknowledge and restore, and distribution across people. A team that spends all time reacting cannot invest in reliability. Measure toil and workload, improve alerts and transfer responsibility only after readiness.
+
+Use runbooks with signal, possible impact, safe checks, mitigation, authority and verification. Avoid treating every diagnostic symptom as a page. When automation is possible, make it bounded, test rollback and residual effects, and monitor false actions.
+
+## Incident command
+
+Declare incident based on severity and coordination needs. Assign incident commander (overall coordination and priorities), operations lead (technical response), communications lead (stakeholder updates) and scribe as appropriate to size. Keep a shared incident state including impact, timeline, current hypothesis, actions and owners. Separate restoration from later detailed causal analysis. A command structure prevents multiple responders from independently executing conflicting actions.
+
+Example: policy answer service has elevated critical errors. Stop canary exposure, verify authorized fallback availability, confirm user-visible recovery, preserve relevant evidence and communicate scope. If a database failover is being considered concurrently, commander coordinates to avoid incompatible actions. Do not declare resolution until agreed exit conditions and backlogs are checked.
+
+## Handoff and exercise
+
+Define handover with current status, open hypotheses, mitigation state, pending risks and next update. In a tabletop, simulate a regional dependency failure and one unavailable responder. Verify escalation and failover authority, time to acknowledge, time to mitigation and correctness of status communication. If the team lacks authority to restore service, fix governance before assigning additional pager duties.
+
+## Source
+
+Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne (eds.), *The Site Reliability Workbook*, O’Reilly Media, 2018, Chapters 8–9.

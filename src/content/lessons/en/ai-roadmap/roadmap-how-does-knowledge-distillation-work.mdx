@@ -1,0 +1,47 @@
+---
+title: "How does Knowledge Distillation work?"
+description: "Distillation trains a student to approximate a teacher's soft class probabilities, outputs or intermediate representations."
+section: ai-roadmap
+order: 1107
+difficulty: advanced
+estimatedMinutes: 12
+related: [evaluation-security-and-adaptation, model-runtime-and-adaptation, roadmap-how-does-prefix-tuning-work, roadmap-synthetic-data-for-llms]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Distillation trains a student to approximate a teacher's soft class probabilities, outputs or intermediate representations. Temperature and objective influence information transferred. Student capacity and teacher bias limit outcomes.
+
+## Customer decision and evidence
+
+For a stable narrow classifier, train small student on teacher soft targets plus verified labels. Evaluate disagreement and deployment slices against ground truth, not teacher alone. Price per resolved task determines whether lower latency is worth quality loss.
+
+## Decision checkpoint
+
+Calibration gate — Compare teacher and student to ground truth independently, including disagreement examples and out-of-distribution inputs. Track student confidence and route/abstain when it lacks capacity.
+
+## Common questions and worked examples
+
+Teacher commonly frozen during distillation; some joint/online variants differ. Soft targets expose relative class probabilities (dark knowledge) beyond hard labels; combine with verified true labels to avoid teacher bias. Higher temperature softens distributions during training; deployed student often normal temperature or calibrated separately.
+
+Student can reproduce teacher mistakes, but independent labels, architecture/training and data may improve some tasks. Distillation changes behavior by training, quantization changes numerical representation. Example teacher [.7,.2,.1] vs hard one-hot offers relative alternatives; train and compare both teacher/student against independent gold, including disagreement and rare classes.
+
+Choose smallest student meeting quality cost.
+
+### Reproducible calculation and test
+
+Compare a soft categorical cross-entropy target with a hard target to illustrate distinct training signals.
+
+```python
+from math import log
+student = [.6,.3,.1]
+teacher = [.7,.2,.1]
+soft_loss = -sum(t*log(s) for t,s in zip(teacher,student))
+hard_loss = -log(student[0])
+assert soft_loss > hard_loss
+```
+
+## Applied example verification
+
+- Teacher soft labels (0.7,0.2,0.1) encode relative alternatives beyond hard label. Train student with supervised cross entropy plus temperature-scaled KL to teacher distribution, commonly multiply soft term by temperature squared. Compare equal-size student without distillation and measure domain shifts; teacher errors propagate. Feature/relational matching can require compatible projections.

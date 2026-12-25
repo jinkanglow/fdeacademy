@@ -1,0 +1,142 @@
+---
+title: Training, Decoding and Context Mechanics
+description: Trace training and inference choices to measurable quality and compute outcomes.
+section: ai-engineering
+order: 15
+difficulty: advanced
+estimatedMinutes: 25
+related: [ml-decision-foundations, model-engineering, model-selection-and-inference]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="tc-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="tc-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a3040"/><stop offset="100%" stop-color="#1e2430"/></linearGradient>
+  </defs>
+
+  {/* PRINT SHOP FLOOR */}
+  <g transform="translate(360,400)">
+    <path d="M-290,0 L0,-72 L290,0 L0,72 Z" fill="#2a2520" stroke="#1e1a15" stroke-width="0.5"/>
+  </g>
+
+  {/* LETTER TRAYS (Token vocabulary) — left side */}
+  <g transform="translate(130,250)">
+    {/* Tray cabinet */}
+    <path d="M-50,-50 L0,-70 L50,-50 L50,50 L0,70 L-50,50 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M50,-50 L50,50 L0,70 L0,-70 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.4"/>
+    {/* Individual compartments (grid) */}
+    <g transform="translate(-40,-40)">
+      <rect x="0" y="0" width="12" height="10" fill="#3a2820" stroke="#4a3828" stroke-width="0.2"/>
+      <rect x="14" y="0" width="12" height="10" fill="#3a2820" stroke="#4a3828" stroke-width="0.2"/>
+      <rect x="28" y="0" width="12" height="10" fill="#3a2820" stroke="#4a3828" stroke-width="0.2"/>
+      <rect x="0" y="12" width="12" height="10" fill="#3a2820" stroke="#4a3828" stroke-width="0.2"/>
+      <rect x="14" y="12" width="12" height="10" fill="#3a2820" stroke="#4a3828" stroke-width="0.2"/>
+      <rect x="28" y="12" width="12" height="10" fill="#3a2820" stroke="#4a3828" stroke-width="0.2"/>
+      <rect x="0" y="24" width="12" height="10" fill="#3a2820" stroke="#4a3828" stroke-width="0.2"/>
+      <rect x="14" y="24" width="12" height="10" fill="#3a2820" stroke="#4a3828" stroke-width="0.2"/>
+      <rect x="28" y="24" width="12" height="10" fill="#3a2820" stroke="#4a3828" stroke-width="0.2"/>
+      {/* Tiny letters in compartments */}
+      <text x="6" y="8" text-anchor="middle" font-family="serif" font-size="6" fill="#8a7060">a</text>
+      <text x="20" y="8" text-anchor="middle" font-family="serif" font-size="6" fill="#8a7060">b</text>
+      <text x="34" y="8" text-anchor="middle" font-family="serif" font-size="6" fill="#8a7060">c</text>
+      <text x="6" y="20" text-anchor="middle" font-family="serif" font-size="6" fill="#8a7060">the</text>
+      <text x="20" y="20" text-anchor="middle" font-family="serif" font-size="6" fill="#8a7060">is</text>
+      <text x="34" y="20" text-anchor="middle" font-family="serif" font-size="6" fill="#8a7060">of</text>
+    </g>
+    <text x="0" y="82" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">TOKEN TRAYS</text>
+  </g>
+
+  {/* COMPOSING STICK — center, tokens being arranged */}
+  <g transform="translate(320,310)">
+    {/* Stick body */}
+    <rect x="-60" y="-10" width="120" height="20" rx="2" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.5"/>
+    {/* Token blocks in stick */}
+    <rect x="-55" y="-7" width="18" height="14" rx="1" fill="#354050" stroke="#4a5a6e" stroke-width="0.3"/>
+    <text x="-46" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#8a9ab0">The</text>
+    <rect x="-35" y="-7" width="18" height="14" rx="1" fill="#354050" stroke="#4a5a6e" stroke-width="0.3"/>
+    <text x="-26" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#8a9ab0">cat</text>
+    <rect x="-15" y="-7" width="18" height="14" rx="1" fill="#354050" stroke="#4a5a6e" stroke-width="0.3"/>
+    <text x="-6" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#8a9ab0">sat</text>
+    <rect x="5" y="-7" width="18" height="14" rx="1" fill="#354050" stroke="#4a9eff" stroke-width="0.5"/>
+    <text x="14" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">on</text>
+    {/* Empty slots showing context window limit */}
+    <rect x="25" y="-7" width="18" height="14" rx="1" fill="#1e2430" stroke="#2a3040" stroke-width="0.3" stroke-dasharray="2,2"/>
+    <rect x="45" y="-7" width="12" height="14" rx="1" fill="#1e2430" stroke="#2a3040" stroke-width="0.3" stroke-dasharray="2,2"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">CONTEXT WINDOW</text>
+  </g>
+
+  {/* PRINTING PRESS — right side, large */}
+  <g transform="translate(550,250)">
+    {/* Press frame uprights */}
+    <rect x="-60" y="-80" width="10" height="160" rx="2" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="50" y="-80" width="10" height="160" rx="2" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Top cross beam */}
+    <rect x="-60" y="-82" width="120" height="10" rx="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Platen (the press plate — represents context window size) */}
+    <rect x="-45" y="-40" width="90" height="12" rx="2" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.5"/>
+    <text x="0" y="-32" text-anchor="middle" font-family="monospace" font-size="5" fill="#2a3040">PLATEN</text>
+    {/* Bed with type */}
+    <rect x="-45" y="10" width="90" height="12" rx="2" fill="#354050" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Ink roller */}
+    <ellipse cx="0" cy="-55" rx="30" ry="6" fill="url(#tc-ink)" stroke="#2a3040" stroke-width="0.4"/>
+    {/* Roller handle */}
+    <line x1="-30" y1="-55" x2="-45" y2="-55" stroke="#6a5040" stroke-width="2" stroke-linecap="round"/>
+    {/* Press screw */}
+    <rect x="-4" y="-80" width="8" height="38" rx="2" fill="#c8a84a" stroke="#a08030" stroke-width="0.4"/>
+    {/* Printed page emerging */}
+    <rect x="-40" y="30" width="80" height="40" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="-30" y1="40" x2="30" y2="40" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="-30" y1="45" x2="30" y2="45" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="-30" y1="50" x2="20" y2="50" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="-30" y1="55" x2="30" y2="55" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="85" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">PRESS</text>
+  </g>
+
+  {/* Flow arrows */}
+  <g opacity="0.5">
+    <path d="M180,280 L260,300" fill="none" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <polygon points="260,300 254,296 254,304" fill="#4a9eff"/>
+    <path d="M390,310 L490,280" fill="none" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <polygon points="490,280 484,276 484,284" fill="#4a9eff"/>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">PRINT SHOP</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Token trays → Composing stick (context window) → Press (inference) → Output</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">tokenize · attend · decode · generate</text>
+</svg>
+<figcaption>Training and context mechanics as a print shop: tokens are sorted in letter trays (vocabulary), arranged on a composing stick (context window — fixed length, dashed slots show the limit), and printed on the press. The platen size is the context window; the ink roller is the attention mechanism that transfers meaning to output.</figcaption>
+</figure>
+
+## Training mechanics and decision metrics
+
+For 10,003 examples and batch size 128, a full epoch has ceil(10003/128) = 79 batches if the last partial batch is retained. With eight gradient accumulation steps, there are 10 optimizer updates if the final partial accumulation is flushed. Data parallelism increases the global batch across workers. Record actual examples and tokens processed, not only epochs. A larger batch can improve accelerator utilization while changing gradient noise and required learning-rate tuning. Drop-last, padding, repeated windows and distributed sampling change the effective exposure.
+
+A logit is an unconstrained class score. Sigmoid maps one logit to a number in (0,1); tanh maps to (-1,1); ReLU is max(0,z). Sigmoid and tanh saturate at large magnitudes, reducing gradients. ReLU has zero gradient for negative inputs and can leave units inactive. For mutually exclusive classes, softmax normalizes the exponentials of logits. In computation subtract the maximum logit before exponentiating to avoid overflow. For logits (2,1,0), the approximate distribution is (0.665,0.245,0.090). Multilabel outputs usually need independent sigmoid scores. A normalized score still requires calibration against representative outcomes.
+
+For an actual-positive row and actual-negative row, with predicted-positive first, a confusion matrix [[15,5],[35,945]] represents 15 true positives, 5 false negatives, 35 false positives and 945 true negatives. Specificity = 945/980, false positive rate = 35/980, recall = 15/20. Report the matrix convention explicitly. Rare positives make accuracy misleading; optimize the expected loss under a capacity constraint and test threshold sensitivity.
+
+## Inference-time computation
+
+Test-time computation can mean longer generated reasoning, repeated samples, verification, or explicit search. Compare quality at matched latency and cost. Self-consistency aggregates multiple paths; if all samples share the wrong premise, voting reinforces it. Tree search expands alternative intermediate states and prunes low-scoring states; a poor evaluator can prune the correct path. Limit branching, depth, tokens and wall time. External verifiers are especially valuable for arithmetic, executable code and constrained plans.
+
+For a rate-limited service, five independent model calls do not necessarily mean five times wall-clock time if parallelized, but they do consume additional quota and cost. Record total tokens, p95, timeout frequency and verified task success. Route additional computation to cases whose expected benefit exceeds incremental expense.
+
+## Prompt and context budget
+
+Prompts specify goals, constraints, output contract and relevant examples. Context assembly controls information availability. Separate stable instructions, retrieved evidence, user input and tool outputs with unambiguous boundaries; enforce permissions in application code. Evaluate prompt variants on a fixed suite. Put the most decision-critical evidence in an accessible position and reserve output tokens. For 16,384 available tokens, 2,000 stable instructions plus 2,000 conversation history plus 1,000 user/task tokens plus 2,000 output reserve leave 9,384 for retrieved context, assuming the model counts all these within one limit. Provider-specific accounting can differ.
+
+A compaction summary loses detail. Maintain identity, confirmed facts, outstanding commitments and tool transaction IDs in durable structured state. For long tasks, substitute exact evidence when needed. A system that forgets an approval after context compaction has a state management problem.
+
+## Model and image choices
+
+Open weights allow local execution when licensing and compatibility permit; the training data and code may remain unavailable. Evaluate distribution rights, acceptable use, data residency, hardware and operational ownership separately. CLIP training aligns text/image pairs using contrastive objectives with other pairs providing negatives. An embedding is useful for retrieval; a visual classifier or OCR parser may be more appropriate for exact structured fields. Verify negative examples such as similar product photographs with different serial numbers.
+
+The engineering question is which mechanism improves the customer outcome under the actual operating constraints. Diagnose the failed layer before purchasing more compute.
+
+## References
+
+- [Goodfellow, Bengio and Courville, Deep Learning](https://mitpress.mit.edu/9780262337373/deep-learning/)

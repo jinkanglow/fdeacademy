@@ -1,0 +1,32 @@
+---
+title: "What is Generative AI?"
+description: "Generative models learn a distribution over observations or conditional outputs."
+section: ai-roadmap
+order: 201
+difficulty: intermediate
+estimatedMinutes: 12
+related: [model-engineering, model-selection-and-inference, roadmap-large-language-model-llm]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Generative models learn a distribution over observations or conditional outputs. Language prediction, diffusion and other architectures generate different modalities under different objectives. Generation quality is task dependent; fluent text can be unsupported.
+
+## Customer decision and evidence
+
+For a contract extraction task, compare structured extraction, deterministic parsing and generation. Score field correctness, unsupported claims and review minutes; generative flexibility is valuable only when it reduces total failure cost.
+
+## Decision checkpoint
+
+Boundary test — Use the same input for extraction and creative drafting and change the acceptance rubric; exact fields need deterministic comparison, while drafts can use human rubric and evidence support.
+
+## Common questions and worked examples
+
+Generative AI comprises multiple learned generative families; LLMs are one text-oriented family and ChatGPT is a product built around generative models, sometimes with external tools. Outputs are generally sampled or decoded from learned distributions rather than fetched verbatim from a lookup table, although memorization and reproduction of training data can occur. Temperature and sampling constraints alter diversity, and training/post-training shape the distribution; low temperature is not a safety mechanism.
+
+A diffusion image model iteratively transforms noise under learned conditioning, unlike sequential language tokens. For customer deployment, test memorization risk with approved synthetic canaries, factual claims with authoritative evidence, and use rights for input/output separately. Creative success and factual reliability need different evaluations.
+
+## Applied example verification
+
+- Compare a deterministic tax calculation, a database lookup and a learned product-description generator. A conditional generator assigns probabilities to outputs based on training and conditioning. A language model samples token distributions sequentially, while image diffusion typically iterates denoising steps. Run repeated prompts and score diversity, factual consistency and memorization separately.

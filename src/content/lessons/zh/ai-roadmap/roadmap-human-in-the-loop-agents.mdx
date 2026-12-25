@@ -1,0 +1,45 @@
+---
+title: "人工在环与审批绑定"
+description: "人工在环在政策、不确定性或后果边界插入复核。"
+section: ai-roadmap
+order: 613
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-reflection-agent, roadmap-ai-agent-memory]
+status: reviewed
+---
+
+## 底层机制
+
+人工在环在政策、不确定性或后果边界插入复核。审批应绑定精确拟议效果、身份和输入版本。提议变化使相关同意失效。
+
+## 客户场景中的判断与验证
+
+人工审批账户 A 退款 60 后账户信息变化，提交前重新验证或审批。评估审核负担、耗时、复核错误及无人审批时的安全回退。
+
+## 工程判断检查点
+
+审计门槛：记录审批者、时间、精确字段、政策版本及授权范围。模拟审批后变更及审批者撤权，落实过期升级。
+
+## 常见问题与进阶实例
+
+审批在后果不确定边界而非每琐碎读。拒批取消提议、求纠正或授权内升级；超时进入待定过期替代，不当同意。LangGraph 等 interrupt/resume 运行时依版本检查点，恢复时中断前代码可能重跑，副作用在核审批后并幂等。
+
+退款提议显示金额账户政策，拒绝不写，纠正新提议。持久记录测试崩溃恢复、过期审批及字段变更。
+
+### 可复现实验与校验
+
+审批绑定精确版本效果而非口头是。
+
+```python
+proposal = ("refund", "acct-7", 60, 3)
+approval = proposal
+changed = ("refund", "acct-7", 100, 4)
+assert approval == proposal
+assert approval != changed
+# Runtime must require a new approval for the changed effect.
+```
+
+## 实例推演与验证
+
+- 模糊旅行日期或高额退款暂停，展示准确行动金额目标有效期。持久化检查点版本；恢复验审批权、时效、参数未变及幂等再执行。测拒绝重复审批进程崩溃报价过期。

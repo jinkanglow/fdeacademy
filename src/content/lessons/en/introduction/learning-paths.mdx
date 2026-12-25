@@ -1,6 +1,6 @@
 ---
 title: Learning Paths
-description: Three structured paths through the FDE knowledge system — speed track, systematic track, and tech expert transition.
+description: The three role-based learning routes I designed for developing FDE capability.
 section: introduction
 order: 3
 difficulty: beginner
@@ -9,15 +9,23 @@ related: [what-is-fde, fde-knowledge-domains]
 status: reviewed
 ---
 
-The FDE knowledge system offers three learning paths designed for different starting points and goals. Each path selects a subset of the 75 knowledge points and sequences them for progressive skill building.
+I designed three routes for different starting points. Choose the route by the capability you lack in actual delivery work, and use its outputs to demonstrate progress. The durations are planning estimates adjusted for experience and practice.
 
 ## Speed Track (快速通道)
 
-**For:** Beginners entering an FDE-like role for the first time.
-**Duration:** Approximately 55 hours.
-**Focus:** Core competencies that enable productive contribution within weeks.
+For: Software or data engineers with about two or more years of experience who are transitioning into an FDE role.
+Duration: Approximately 55 hours.
+Focus: Core competencies that enable productive contribution within weeks.
+My framework: 34 knowledge points across four stages.
 
-The speed track prioritizes breadth over depth. It covers the highest-importance knowledge points from each domain, giving you a working vocabulary across business understanding, technical fundamentals, and delivery basics. You will not become an expert in any domain, but you will be able to participate meaningfully in customer engagements and understand what your more experienced colleagues are doing.
+I built the speed route around five practical capabilities: business conversation, current-state process understanding, data-to-prototype work, bounded AI assistance, and delivery communication. It assumes basic programming and data skills, so it spends less time reteaching those foundations. The route is deliberately selective; use the systematic route when you need deeper platform or architecture practice.
+
+| Stage | Time | Input → activity → verifiable output |
+|---|---:|---|
+| Business thinking | 15h | A customer request → interview and map the current process → a validated operating problem and a concise requirement. |
+| Data and prototype | 20h | An agreed operating problem and accessible sample data → build an ingestion-to-interface slice → a working prototype shown with real workflow data. |
+| AI augmentation | 12h | A bounded task and baseline → use an AI tool and validate its output → a tested time-saving workflow with failure cases recorded. |
+| Delivery and communication | 8h | A prototype and intended users → demo, collect feedback, and report status → a release recommendation and next-step agreement. |
 
 Key topics include: stakeholder interview basics, data pipeline fundamentals, rapid prototyping, prompt engineering essentials, agile delivery practices, and executive communication.
 
@@ -25,23 +33,40 @@ Key topics include: stakeholder interview basics, data pipeline fundamentals, ra
 
 ## Systematic Track (系统化路径)
 
-**For:** Advanced practitioners building comprehensive FDE expertise.
-**Duration:** Approximately 130 hours.
-**Focus:** Deep competency across all six domains with emphasis on integration.
+For: Practitioners with work experience who want broad FDE capability, including senior FDEs and team leads.
+Duration: Approximately 130 hours.
+Focus: Deep competency across all six domains with emphasis on integration.
+My framework: 99 knowledge nodes across five stages, including 75 assessable core points.
 
-The systematic track covers all 75 knowledge points in a carefully sequenced order. It builds from foundational concepts to advanced techniques, with each module building on previous ones. This path is designed for people who want to develop the full range of FDE capabilities and lead complex engagements independently.
+I designed the systematic route to connect industry and business analysis with data and platform work, architecture and solution narrative, AI engineering, delivery and change, and communication and field judgment. Its purpose is integration: you should be able to explain how a customer problem becomes a safe, operable solution and how evidence changes the next decision. Platform-specific practice still depends on access to the relevant environment.
 
-The sequence follows a deliberate progression: business insight first (because understanding the problem must precede solving it), then technical engineering and solution architecture (the building blocks), followed by AI augmentation (an increasingly essential capability), and finally delivery, change management, and leadership (which require all previous skills to execute well).
+| Stage | Time | Why this order / stage output |
+|---|---:|---|
+| Business foundation | 20h | Establish industry and problem context before valuing a proposed change; output a current-state/problem/value brief. |
+| Data and platform engineering | 28h | Build on the defined problem to connect and model data; output a working data path and governed prototype. |
+| Solution to scale | 24h | Turn the prototype into an architecture and phased plan; output an explained solution, PoC evidence, and scale criteria. |
+| AI in delivery | 18h | Apply AI after workflow and data constraints are understood; output an evaluated AI-assisted workflow and controls. |
+| Delivery, change, and leadership | 24h | Prepare people and operations for sustained use; output a delivery plan, adoption measures, and operational handoff. |
+
+I sequence this route from problem and industry understanding through solution and technical capability, AI, delivery and change, then communication and judgment. The listed stage allocations total 114 hours. I reserve the remaining 16 hours of the 130-hour estimate for an integrated delivery exercise, evaluation and review. Adjust practice time to your prior experience and available environment.
 
 **Recommended section order:** Introduction → Workflow → Business (all) → Data & Systems (all) → Architecture (all) → AI Engineering (all) → Delivery (all) → FDE Thinking (all). Each section builds on the previous. Do not skip ahead without understanding the prerequisites.
 
 ## Tech Expert Transition (技术专家转型)
 
-**For:** Experienced software engineers transitioning into FDE roles.
-**Duration:** Approximately 50 hours.
-**Focus:** Business and delivery skills that complement existing technical expertise.
+For: Software or data engineers with about five or more years of experience who need to strengthen business, customer, and delivery skills.
+Duration: Approximately 50 hours.
+Focus: Business and delivery skills that complement existing technical expertise.
+My framework: 49 knowledge points across four stages.
 
-If you are already a strong engineer, your gap is not technical — it is in business understanding, stakeholder management, and change delivery. The tech expert transition path skips foundational technical content and focuses on the capabilities that distinguish an FDE from a backend or platform engineer.
+I designed this route for engineers with substantial experience who want to strengthen business problem definition, customer communication, AI-assisted work, and delivery. It does not reduce the need for technical judgment; it avoids spending time reteaching programming and data-engineering foundations.
+
+| Stage | Time | Stage output |
+|---|---:|---|
+| Shift from engineer to field practitioner | 12h | A customer-validated problem and a decision-ready, testable requirement. |
+| AI acceleration | 15h | A repeatable AI-assisted engineering workflow with validation and failure handling. |
+| Customer communication and solution narrative | 12h | A concise solution story, technical discussion, and scenario-based demo. |
+| Delivery and on-site judgment | 11h | A scoped iteration plan, transparent status, and a documented response to a live constraint or incident. |
 
 Key topics include: requirements discovery techniques, industry analysis frameworks, business modeling, value quantification, change management, executive communication, and knowledge management. Technical topics are included only where they differ from standard engineering practice, such as rapid prototyping under uncertainty and architecture evaluation in customer-facing contexts.
 
@@ -51,18 +76,26 @@ Key topics include: requirements discovery techniques, industry analysis framewo
 
 Whichever path you follow, three practices accelerate learning:
 
-1. **Apply concepts to a real or simulated engagement.** Reading about stakeholder mapping is useful; drawing a stakeholder map for a project you know is transformative.
+1. **Apply concepts to a real or simulated engagement.** Reading about stakeholder mapping helps; drawing a map for a project you know tests whether you can use it.
 2. **Study across domains, not just within them.** The value of FDE knowledge comes from connecting business insight with technical capability. If you just finished a data engineering section, review how data quality affects the delivery topics you studied earlier.
 3. **Revisit early material after gaining experience.** The introduction sections take on new meaning after you have worked through business modeling or change management. Spaced review builds durable understanding.
+
+## Demonstrate capability in the field
+
+A portfolio is evidence of decisions made under constraints. Include a problem statement grounded in actual work, a reproducible application, an evaluation set and a deployment or recovery procedure. Protect customer data and publish only permitted materials. A code repository should show why the approach was selected, which failures the tests cover and what a maintainer needs to run it.
+
+The transition depends on which capability the candidate already possesses. Engineers must practice diagnosis and outcome framing; consultants need to demonstrate working code and operational recovery; product managers need to establish technical and evaluation depth; founders need to demonstrate repeatable delivery within another organization. Early-career candidates can use authorized open-source or internal projects to establish the same evidence.
+
+During interviews, explain the evidence behind a decision, show what you actually built, and walk through the failure path. In the first engagement, establish dependencies and instrumentation with support from an experienced engineer, then own a bounded slice and its evaluation. Take on an end-to-end engagement once you can prove release readiness and transfer operations. Document recurring patterns for product review.
 
 ## Choosing your path
 
 | Criterion | Speed | Systematic | Tech Expert |
 |-----------|-------|------------|-------------|
-| Prior engineering experience | None required | Some helpful | Strong required |
+| Prior engineering experience | 2+ years recommended | Some work experience helpful | 5+ years recommended |
 | Prior business experience | None required | None required | None required |
 | Time commitment | ~55 hours | ~130 hours | ~50 hours |
-| Depth of coverage | Survey | Comprehensive | Targeted |
+| Knowledge points in my framework | 34 | 99 nodes (75 core points) | 49 |
 | Goal | Get productive fast | Full mastery | Role transition |
 
-You can switch paths at any time. The knowledge points are the same — only the selection and sequencing differ. If you start on the speed track and want deeper coverage of a domain, the systematic track's sequence for that domain will show you what to study next.
+I recommend switching routes as your responsibilities change. Use the systematic route to deepen a topic, and use the knowledge-domain map to follow connections across business, engineering, architecture, delivery, and communication. The stage outputs are there to help you test what you can do, not just count what you have read.

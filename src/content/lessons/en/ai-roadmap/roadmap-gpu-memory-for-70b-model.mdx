@@ -1,0 +1,46 @@
+---
+title: "How Much GPU Memory Does a 70B Model Need?"
+description: "Weight-only memory equals parameter count times bytes per element: 70B parameters at BF16 ≈140 GB decimal, ideal INT4≈35 GB before metadata."
+section: ai-roadmap
+order: 1004
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-llm-gpu-memory, roadmap-kv-cache-in-llms]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Weight-only memory equals parameter count times bytes per element: 70B parameters at BF16 ≈140 GB decimal, ideal INT4≈35 GB before metadata. KV, workspace, sharding communication and fragmentation add real capacity needs.
+
+## Customer decision and evidence
+
+Two 80 GB devices nominally leave 20 GB after BF16 weights; not all usable. Compute KV from actual layers, heads, head size and context, then profile peak concurrency. Select topology and quantization against quality and p95.
+
+## Decision checkpoint
+
+Sizing distinction — GB uses 10^9 bytes and GiB uses 2^30; use actual device/runtime measurements rather than round figures. Include replica capacity and failure of one shard when sizing redundancy.
+
+## Common questions and worked examples
+
+A full ideal 4-bit 70B weight image is ~35 GB decimal, so a 24 GB GPU cannot hold all weights at that precision without offload/sharding or more compressed configuration; latency/quality may suffer. Metadata adds scale/zero points. KV depends on actual architecture and context, not parameter count alone.
+
+Hypothetical 80 layers, 8 KV heads,128 head dim,BF16: 2×80×8×128×2=327680 bytes/token≈320 KiB. At 8192 tokens ~2.5 GiB/sequence, ten ~25 GiB plus weights/workspace. Some engines reserve large KV pools, nvidia-smi shows reserved memory, not only current tensor use.
+
+Profile actual model, allocator and concurrency; use GB/GiB consistently.
+
+### Reproducible calculation and test
+
+Separate decimal weight memory from binary cache memory. Workspace and metadata are additional.
+
+```python
+params = 70_000_000_000
+weight_bytes = params * 4 / 8
+kv_bytes = 2 * 80 * 8 * 128 * 2 * 8192 * 10
+assert weight_bytes / 10**9 == 35
+assert kv_bytes / 1024**3 == 25
+```
+
+## Applied example verification
+
+- For an illustrative GQA model with 80 layers, 8 KV heads, head dimension 128 and FP16 cache, bytes/token=2×80×8×128×2=327680. Ten concurrent 8192-token sequences require 26.84 GB raw KV; add actual quantized weight size and runtime overhead. Benchmark allocator peak and reserve headroom.

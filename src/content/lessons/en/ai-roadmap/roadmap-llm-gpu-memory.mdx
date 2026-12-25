@@ -1,0 +1,32 @@
+---
+title: "How does an LLM use GPU memory?"
+description: "Inference VRAM includes model weights, KV cache, activations, kernel workspaces and allocator overhead."
+section: ai-roadmap
+order: 1003
+difficulty: advanced
+estimatedMinutes: 12
+related: [model-runtime-and-adaptation, model-deployment, roadmap-prefill-vs-decode-llm-inference-optimization, roadmap-gpu-memory-for-70b-model]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Inference VRAM includes model weights, KV cache, activations, kernel workspaces and allocator overhead. Training additionally needs gradients and optimizer states. Cache grows with active tokens and model dimensions; memory headroom is needed for peaks.
+
+## Customer decision and evidence
+
+Track allocated vs reserved memory under maximum prompt and concurrency. A model fitting at idle may fail during load. Use actual runtime telemetry and stress tests; reduce context, concurrency or precision only after checking quality.
+
+## Decision checkpoint
+
+Operational limit — Admission should track expected sequence growth and KV capacity, not merely current free memory. Reserve workspace and safety headroom; reject/queue boundedly when new requests cannot fit.
+
+## Common questions and worked examples
+
+Weights are fixed for a loaded model and precision; longer conversations grow KV state and sometimes workspace, while more users increase active cached sequences. For 7B FP16 weights ~14 GB decimal; ideal 4-bit ~3.5 GB before metadata/cache. Runtime overhead cannot generally be zero (allocator, kernels, activations, communication).
+
+Example 7B with hypothetical 32 layers,8 KV heads,128 head dim,BF16 yields 128 KiB per token; 4k tokens≈.5 GiB each, eight active sequences≈4 GiB cache. Confirm actual config and measured memory, distinguish allocated/reserved and headroom. Test load peak and OOM path; model fits alone does not mean serving capacity.
+
+## Applied example verification
+
+- Budget raw weights, KV, activations, engine workspace, allocator fragmentation and communication buffers. A 7B FP16 model has 14 GB decimal raw weights; KV depends on layers, KV heads, head dimension, dtype and active tokens. Measure peak allocated and reserved memory at full concurrency; load success alone cannot establish serving capacity.

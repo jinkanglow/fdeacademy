@@ -1,0 +1,32 @@
+---
+title: "RAG vs CAG: What is the Difference?"
+description: "RAG retrieves relevant subsets per request."
+section: ai-roadmap
+order: 522
+difficulty: advanced
+estimatedMinutes: 12
+related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-does-semantic-caching-work, roadmap-agentic-rag]
+status: reviewed
+---
+
+## Underlying mechanism
+
+RAG retrieves relevant subsets per request. Cache-augmented generation can preload a bounded knowledge corpus and reuse eligible prefix/KV computation. Context size, updates, permissions and workload repetition determine feasibility.
+
+## Customer decision and evidence
+
+For a stable 10-page handbook, cached context may avoid repeated retrieval. For a million dynamic records, scoped retrieval is more defensible. Test corpus fit, updates, tenant isolation, evidence position and actual cache billing.
+
+## Decision checkpoint
+
+Change test — Revoke or update a handbook paragraph during a warm cached session. Cache strategy must avoid returning old policy beyond defined window. Compare full-context cost and position-sensitive quality against RAG.
+
+## Common questions and worked examples
+
+CAG preloads a bounded knowledge corpus in context and can reuse eligible computation via prefix caching; prompt caching is a broader mechanism independent of knowledge strategy. CAG usually need not hold a separate vector database if whole authorized corpus fits, but updates invalidate cached prefix/version and long context can degrade retrieval of details. RAG+CAG hybrid can preload stable rules and retrieve dynamic documents.
+
+Compare 20-page stable handbook against large changing corpus with same task labels; measure input bills, cache hits, position sensitivity and update/revocation latency. Ensure tenant-specific cached knowledge is appropriately scoped.
+
+## Applied example verification
+
+- For a stable 20000-token policy set that fits the model budget, compare full-prefix reuse with retrieval of relevant sections. Prefix caching saves repeated prefill where supported; decoding still attends to cached context. For a larger heterogeneous corpus, use retrieval and optionally cache shared context. Benchmark cold/warm latency, exception recall, freshness and token costs.

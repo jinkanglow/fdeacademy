@@ -1,0 +1,30 @@
+---
+title: "Secure deployment and artifact trust chains"
+description: "Protect deployment from source compromise, artifact substitution and unauthorized production changes."
+section: delivery
+order: 72
+difficulty: advanced
+estimatedMinutes: 18
+related: [devops-continuous-security-and-supply-chain, devops-pipeline-governance-and-compliance, secure-code-and-testing-strategies]
+status: reviewed
+---
+
+## Deployment is a privileged state transition
+
+The trusted path includes source, review, build worker, dependency retrieval, artifact registry, signing/attestation, promotion, production identity and runtime. Threats include compromised developer credentials, malicious dependency/build input, artifact substitution, policy modification and unauthorized override. Define which identity may perform each transition and which evidence permits it.
+
+Build from pinned reviewed inputs in isolated controlled environments. Bind output digest to provenance; sign or attest using protected appropriate identities. Verify digest, provenance and policy at promotion and runtime where feasible. A signature proves only the corresponding identity signed data; approval, build integrity and code behavior need independent evidence. Restrict production writes to deployment mechanisms, monitor drift and use scoped emergency path.
+
+## Worked chain
+
+Revision R approved by required reviewer; build B produces digest D using locked dependencies and trusted workflow; validation attaches result to D; authorized deployment controller promotes D to one cell, verifies expected runtime digest and checks telemetry. If registry tag changes to different digest, promotion still selects D; if pipeline definition changes, independent review and policy validation apply. An attacker who gains one contributor credential should not be able to bypass required review, forge build identity and deploy directly.
+
+Use separate credentials across stages and environments, protect attestation keys, minimize long-lived secrets and preserve tamper-resistant audit. Handle failures: stop on missing evidence, reconcile partial deployment, restore verified previous artifact or forward fix depending on data state. For AI, tie model weights, prompt, eval dataset and retrieval index revisions to deployment.
+
+## Judgment checkpoint
+
+A critical fix is ready but normal build system is unavailable. Use predesigned authorized emergency process and verified known-good tooling, record evidence and reconcile. Never rely on an unverified local artifact merely because outage urgency is high. Test emergency recovery path before incident.
+
+## Source
+
+Heather Adkins, Betsy Beyer, Paul Blankinship, Piotr Lewandowski, Ana Oprea, and Adam Stubblefield, *Building Secure and Reliable Systems*, O’Reilly Media, 2020, Chapter 14.

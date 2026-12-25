@@ -1,0 +1,32 @@
+---
+title: "How does Claude Code work?"
+description: "Coding agents use a language model with repository search, file edits, command execution and iterative tests in a harness."
+section: ai-roadmap
+order: 707
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-execution-and-harness, fde-case-exercise, roadmap-langchain-vs-langgraph-vs-langsmith, roadmap-how-does-cursor-work]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Coding agents use a language model with repository search, file edits, command execution and iterative tests in a harness. Product-specific capabilities depend on version, settings and allowed tools; model output must be verified through actual behavior.
+
+## Customer decision and evidence
+
+For a feature change, give acceptance criteria and repository conventions, inspect the diff and run normal tests. If a command is denied or test fails, diagnose the actual blocker. Avoid treating generated code as deployed functionality.
+
+## Decision checkpoint
+
+Quality gate — Preserve existing caller behavior and inspect newly introduced branches and dependencies. A test pass is scoped to assertions; demonstrate normal entry point and a representative failure path.
+
+## Common questions and worked examples
+
+A coding agent differs from a chatbot by tool-driven repository inspection, edits and command feedback; current Claude Code behaviors depend on version/configuration. Search may use file listing, grep-like tools and context retrieval rather than assuming a permanent full semantic index. Permission mode and workspace rules determine edits/commands and approvals.
+
+A repository instruction file communicates context; hooks are configured event-triggered code, which can enforce or automate tasks depending on setup. Plan mode is helpful for high-impact changes and design review, but implementation must validate actual behavior. Example bug: reproduce through normal entry, search callers, make minimal fix, run regression/build, inspect diff and document remaining failure evidence.
+
+## Applied example verification
+
+- For a failing login fixture, locate test and call chain, reproduce failure, make minimal code change and rerun affected/full checks. Use repository instructions, relevant file retrieval and scoped tools; hooks can enforce formatting or validation. Test context pruning, tool permissions and unrelated diff preservation; verify behavior through normal entry points.

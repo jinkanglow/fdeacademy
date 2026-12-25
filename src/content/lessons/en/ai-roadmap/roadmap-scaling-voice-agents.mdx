@@ -1,0 +1,43 @@
+---
+title: "How do you scale a voice AI agent to thousands of concurrent calls?"
+description: "Voice calls are long-lived sessions consuming media, recognition, synthesis, inference and tools."
+section: ai-roadmap
+order: 1348
+difficulty: advanced
+estimatedMinutes: 12
+related: [voice-agent-systems, voice-telephony-and-operations, roadmap-voice-agent-guardrails, roadmap-voice-agent-cost-per-minute]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Voice calls are long-lived sessions consuming media, recognition, synthesis, inference and tools. Under steady conditions, Little's law estimates concurrent connected calls as arrival rate times mean duration. Peaks, ringing and handoff add resource usage.
+
+## Customer decision and evidence
+
+100 new connected calls/min and mean 3 minutes imply ≈300 active calls. Benchmark worker/session limits and provider quotas, reserve capacity, drain active calls during scale-down and offer explicit overload fallback to new callers.
+
+## Decision checkpoint
+
+Load design — Simulate sustained calls, arrival bursts, scaling delay and failed worker. Measure concurrency headroom in each dependency; preserve admitted sessions and route new calls to defined overload path.
+
+## Common questions and worked examples
+
+Session affinity commonly keeps media and ephemeral state on one worker, but migration possible with external state and compatible transport; plan crash/handoff. Warm workers loaded dependencies reduce startup delay while autoscaler reacts. Full pool should reject/queue boundedly or transfer under approved policy, not overload active audio.
+
+Provider refuses STT stream: try permitted compatible fallback if capacity and data policy allow; otherwise explain failure/escalate; check quotas proactively. 50 arrivals/min with 4 min connected mean ≈200 sessions in steady state, add ringing/fallback. Load test bursts, worker failure, provider limits and p95 across dependency chain, maintain drain-on-scale-down.
+
+### Reproducible calculation and test
+
+Little's law requires a steady flow and mean lifetime in consistent units.
+
+```python
+arrivals_per_minute, mean_minutes = 50, 4
+active = arrivals_per_minute * mean_minutes
+assert active == 200
+# Reserve additional capacity for ringing, transfers and bursts.
+```
+
+## Applied example verification
+
+- Little's law: 2 new calls/sec with mean duration 180 s gives approximately 360 concurrent calls in steady state. At validated 20 sessions/worker need at least 18 workers before headroom. Load test peak, media CPU and provider stream limits, autoscale with admission control. Drain active calls on deployment and test failover affinity/state recovery.

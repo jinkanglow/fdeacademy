@@ -1,0 +1,36 @@
+---
+title: "Hypothesis-driven development and controlled experimentation"
+description: "Turn product ideas into falsifiable experiments with meaningful outcomes, guardrails and decision criteria."
+section: delivery
+order: 44
+difficulty: intermediate
+estimatedMinutes: 18
+related: [devops-low-risk-release-patterns, value-quantification, change-adoption-economics]
+status: reviewed
+---
+
+## A feature is a hypothesis
+
+A request expresses a belief that a change improves an outcome. Before building the full feature, define target population, specific behavior, expected effect, evaluation horizon, success threshold, constraints and stop conditions. Build the smallest reversible intervention that can test the belief. Feature flags can support controlled exposure; they do not automatically provide a valid experiment.
+
+A/B testing assigns comparable units, preferably randomized where appropriate, to control and treatment variants. Select assignment unit carefully: users can contaminate each other in shared workflows, and repeated requests from one user are correlated. Predefine primary metric and guardrails, sample size considerations and analysis plan. Avoid repeatedly peeking and stopping at a favorable random fluctuation. Interpret uncertainty and practical magnitude rather than only significance.
+
+## Worked experiment
+
+Control has 1000 eligible cases and 600 successful completions (60%); treatment 1000 and 650 (65%). Observed absolute difference is 5 percentage points; relative improvement 8.3%. Under independent Bernoulli assumptions, approximate standard error of difference is sqrt(0.6×0.4/1000 + 0.65×0.35/1000) ≈ 0.0216. A simple approximate 95% interval is 0.05 ± 1.96×0.0216, roughly 0.8 to 9.2 percentage points. Clustered users, nonrandom allocation and repeated testing invalidate that simple inference. Check critical error, review burden, cost and adoption distribution.
+
+If treatment saves active time but increases incorrect high-priority routing beyond tolerance, stop or redesign. For high-risk situations use offline evaluation, shadow testing or staged supervised pilots when live randomized exposure is inappropriate.
+
+## Judgment checkpoint
+
+For an FDE customer pilot, distinguish technical capability, usability, actual use and outcome. A positive experiment supports a bounded causal claim under its assignment and measurement conditions; scaling to other cohorts needs evidence. A failed hypothesis can be productive learning if it prevents wasted investment. Record the decision to expand, change or stop and retire unused flags.
+
+## Case analysis and visual interpretation
+
+- **Chapter 17 · 01** — Intuit's experimentation history links smaller feedback cycles to learning. Define falsifiable hypothesis, control/treatment allocation, primary outcome, quality guardrails and review horizon. A/B test tooling should separate deploy from exposure and account for user clustering/interference. Compare incremental decision cost and effect size; a correlation is not a causal result.
+
+- **Chapter 17 · 02** — Yahoo Answers case illustrates release bottlenecks limiting experiment frequency. Reduce time from idea to measured exposure using flags, safe deployment and analytics. Rank hypotheses by expected value and information gain, stop weak ideas and avoid cherry-picking successful trials. Revenue growth is multi-causal; evaluate matched experiments and unit economics.
+
+## Source
+
+Gene Kim, Jez Humble, Patrick Debois, John Willis, and Nicole Forsgren, *The DevOps Handbook*, 2nd ed., IT Revolution Press, 2021, Chapter 17.

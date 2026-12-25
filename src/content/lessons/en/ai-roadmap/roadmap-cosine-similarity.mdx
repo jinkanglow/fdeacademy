@@ -1,0 +1,48 @@
+---
+title: "How does Cosine Similarity work?"
+description: "Cosine equals dot(a,b)/(norm(a) times norm(b))."
+section: ai-roadmap
+order: 210
+difficulty: intermediate
+estimatedMinutes: 12
+related: [model-engineering, model-selection-and-inference, roadmap-embeddings-vs-vectors, roadmap-decoding-transformer-architecture]
+status: reviewed
+---
+
+## Underlying mechanism
+
+Cosine equals dot(a,b)/(norm(a) times norm(b)). It measures direction, ignores positive scaling and is undefined for zero vectors. On unit-normalized vectors, Euclidean squared distance equals 2-2cosine.
+
+## Customer decision and evidence
+
+With a=(1,0), b=(2,2), cosine≈0.707; scaling b leaves the score unchanged. Verify whether magnitude carries useful confidence and test chosen metric against labeled retrieval. Similarity thresholds are embedding-model dependent.
+
+## Decision checkpoint
+
+Metric test — For a=(1,0) and b=(2,0), cosine=1 but Euclidean distance=1. If magnitude encodes quantity rather than irrelevant scale, normalization discards information; choose metric by labeled task.
+
+## Common questions and worked examples
+
+Cosine ranges from -1 to 1 for nonzero real vectors: negative means opposed directions, zero means orthogonality, not automatically no semantic relationship. Dot product includes magnitudes; cosine normalizes them. Let a=(1,2,2), b=(2,0,1): dot=4, norms 3 and sqrt(5), cosine=4/(3sqrt(5))≈.596.
+
+Rescaling a changes the dot product but preserves cosine for positive scaling. Computation extends to thousands of coordinates via vectorized kernels, with numerical safeguards for near-zero norms. Compare cosine, dot and euclidean with normalized data and evaluate on labeled neighbors; never interpret score as calibrated probability of relevance.
+
+### Reproducible calculation and test
+
+Guard zero norms and distinguish dot-product magnitude from direction.
+
+```python
+from math import sqrt, isclose
+def cosine(a, b):
+    assert len(a) == len(b)
+    denominator = sqrt(sum(x*x for x in a) * sum(x*x for x in b))
+    if denominator == 0:
+        raise ValueError("zero vector")
+    return sum(x*y for x, y in zip(a, b)) / denominator
+assert isclose(cosine([1, 0], [5, 0]), 1)
+assert isclose(cosine([1, 0], [0, 1]), 0)
+```
+
+## Applied example verification
+
+- Compare A=(3,4), B=(6,8), C=(4,-3). A dot B is 50, norms 5 and 10, cosine 1; A dot C is 0, cosine 0. Scaling positive magnitudes leaves cosine unchanged. Reject zero vectors and compare ranking to Euclidean distance before choosing a retrieval metric.

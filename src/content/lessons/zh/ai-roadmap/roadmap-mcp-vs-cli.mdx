@@ -1,0 +1,32 @@
+---
+title: "MCP 与命令行工具的选择"
+description: "CLI 暴露命令、参数、标准输入输出与退出行为；MCP 经协议暴露结构化模型能力。"
+section: ai-roadmap
+order: 619
+difficulty: advanced
+estimatedMinutes: 12
+related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-mcp-server, roadmap-what-are-agent-skills]
+status: reviewed
+---
+
+## 底层机制
+
+CLI 暴露命令、参数、标准输入输出与退出行为；MCP 经协议暴露结构化模型能力。CLI 可复用成熟工具，MCP 发现及结构接口支持互操作宿主。
+
+## 客户场景中的判断与验证
+
+仓库诊断使用类型化 CLI 可能足够。远程多用户访问可用 MCP 集中身份控制。避免不可信值拼接 shell，检查退出码及结构结果。
+
+## 工程判断检查点
+
+故障测试：输入含空格、换行及 shell 元字符。参数不经 shell 求值传递，核实退出错误及范围。协议封装不能扩大权限。
+
+## 常见问题与进阶实例
+
+MCP 不替代 CLI；仅宿主有授权 shell 运行器时可运行，浏览器聊天不自动有本地命令。工具结构描述耗上下文，但 CLI help 发现也耗，负载依赖。模型可读帮助文档示例学习参数，危险命令不猜。
+
+仓库搜索比类型 CLI 子进程 MCP，参数数组、退出码结构输出期限范围，验注入防护。按可移植集成远程授权及运营复杂度选。
+
+## 实例推演与验证
+
+- 比较CLI读工作项和类型化MCP列表工具。CLI需处理参数转义、退出码、stdout JSON及认证；MCP用发现模式结构结果。比部署可靠恢复，限制命令或调用并验不可信输出。

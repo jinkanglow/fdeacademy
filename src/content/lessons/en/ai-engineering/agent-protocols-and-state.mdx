@@ -1,0 +1,171 @@
+---
+title: Agent Protocols, Memory and Durable Execution
+description: Choose integration contracts and reliable state transitions under customer constraints.
+section: ai-engineering
+order: 17
+difficulty: advanced
+estimatedMinutes: 25
+related: [agent-execution-and-harness, evaluation-security-and-adaptation, human-ai-workflows]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+  <defs>
+    <linearGradient id="ap-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="ap-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <filter id="ap-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* TELEGRAPH DESK */}
+  <g transform="translate(360,350)">
+    <path d="M-220,0 L0,-55 L220,0 L0,55 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-220,0 L-220,15 L0,70 L0,55 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M220,0 L220,15 L0,70 L0,55 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    {/* Desk legs */}
+    <rect x="-210" y="15" width="8" height="40" fill="#4a3828" stroke="#3a2820" stroke-width="0.3"/>
+    <rect x="202" y="15" width="8" height="40" fill="#3a2820" stroke="#3a2820" stroke-width="0.3"/>
+  </g>
+
+  {/* TELEGRAPH KEY — center of desk */}
+  <g transform="translate(320,310)">
+    {/* Base plate */}
+    <path d="M-30,0 L0,-10 L30,0 L0,10 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Lever arm */}
+    <rect x="-20" y="-8" width="40" height="4" rx="1" fill="url(#ap-brass)" stroke="#806020" stroke-width="0.3"/>
+    {/* Knob */}
+    <ellipse cx="18" cy="-10" rx="8" ry="5" fill="#c8a84a" stroke="#a08030" stroke-width="0.4"/>
+    {/* Contact points */}
+    <circle cx="-10" cy="-2" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    {/* Pivot screw */}
+    <circle cx="-20" cy="-6" r="1.5" fill="#5a6b80" stroke="#2a3040" stroke-width="0.2"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">KEY</text>
+  </g>
+
+  {/* SOUNDER — left of key */}
+  <g transform="translate(200,290)">
+    {/* Base */}
+    <rect x="-15" y="0" width="30" height="8" rx="2" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    {/* Sounder arm */}
+    <rect x="-12" y="-20" width="4" height="20" rx="1" fill="url(#ap-brass)" stroke="#806020" stroke-width="0.3"/>
+    <rect x="-10" y="-22" width="20" height="4" rx="1" fill="#c8a84a" stroke="#a08030" stroke-width="0.3"/>
+    {/* Electromagnet coils */}
+    <rect x="2" y="-10" width="10" height="14" rx="2" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.3"/>
+    <line x1="4" y1="-8" x2="4" y2="2" stroke="#c8a84a" stroke-width="0.3" opacity="0.5"/>
+    <line x1="6" y1="-8" x2="6" y2="2" stroke="#c8a84a" stroke-width="0.3" opacity="0.5"/>
+    <line x1="8" y1="-8" x2="8" y2="2" stroke="#c8a84a" stroke-width="0.3" opacity="0.5"/>
+    <line x1="10" y1="-8" x2="10" y2="2" stroke="#c8a84a" stroke-width="0.3" opacity="0.5"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">SOUNDER</text>
+  </g>
+
+  {/* PAPER TAPE PRINTER — right side of desk */}
+  <g transform="translate(500,280)">
+    {/* Printer housing */}
+    <rect x="-25" y="-20" width="50" height="40" rx="3" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Paper tape emerging */}
+    <rect x="-20" y="-30" width="40" height="12" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    {/* Printed dots on tape */}
+    <circle cx="-10" cy="-24" r="1.5" fill="#2a3040"/>
+    <circle cx="-5" cy="-24" r="1.5" fill="#2a3040"/>
+    <circle cx="5" cy="-24" r="1.5" fill="#2a3040"/>
+    <circle cx="10" cy="-24" r="1.5" fill="#2a3040"/>
+    <circle cx="-10" cy="-21" r="1.5" fill="#2a3040"/>
+    <circle cx="0" cy="-21" r="1.5" fill="#2a3040"/>
+    <circle cx="10" cy="-21" r="1.5" fill="#2a3040"/>
+    {/* Feed rollers */}
+    <circle cx="-22" cy="0" r="4" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="22" cy="0" r="4" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">TAPE PRINTER</text>
+  </g>
+
+  {/* PROTOCOL CODEBOOK — on desk */}
+  <g transform="translate(420,330)">
+    <rect x="-18" y="-12" width="36" height="20" rx="2" fill="#2a4a5a" stroke="#1e3a4a" stroke-width="0.3"/>
+    <text x="0" y="-1" text-anchor="middle" font-family="monospace" font-size="5" fill="#8a9ab0">MCP</text>
+    <text x="0" y="6" text-anchor="middle" font-family="monospace" font-size="4" fill="#6a7d94">PROTOCOL</text>
+  </g>
+
+  {/* SIGNAL LAMP — above desk */}
+  <g transform="translate(150,210)">
+    {/* Lamp housing */}
+    <rect x="-12" y="-15" width="24" height="30" rx="4" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    {/* Lens */}
+    <circle cx="0" cy="0" r="8" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
+    <circle cx="0" cy="0" r="5" fill="#4aff8b" opacity="0.6" filter="url(#ap-glow)"/>
+    {/* Mount */}
+    <rect x="-3" y="15" width="6" height="30" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.3"/>
+    <text x="0" y="55" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">SIGNAL</text>
+  </g>
+
+  {/* STATE BOARD — wall-mounted behind desk */}
+  <g transform="translate(580,160)">
+    {/* Board */}
+    <rect x="-55" y="-60" width="110" height="100" rx="3" fill="#1e2430" stroke="#2a3040" stroke-width="0.5"/>
+    {/* State indicators */}
+    <g transform="translate(0,-40)">
+      <circle cx="-30" cy="0" r="5" fill="#4aff8b" opacity="0.6"/>
+      <text x="-15" y="3" font-family="monospace" font-size="6" fill="#5a6b80">CONNECTED</text>
+    </g>
+    <g transform="translate(0,-20)">
+      <circle cx="-30" cy="0" r="5" fill="#4a9eff" opacity="0.6"/>
+      <text x="-15" y="3" font-family="monospace" font-size="6" fill="#5a6b80">TOOL READY</text>
+    </g>
+    <g transform="translate(0,0)">
+      <circle cx="-30" cy="0" r="5" fill="#ffa040" opacity="0.4"/>
+      <text x="-15" y="3" font-family="monospace" font-size="6" fill="#5a6b80">EXECUTING</text>
+    </g>
+    <g transform="translate(0,20)">
+      <circle cx="-30" cy="0" r="5" fill="#ff6b4a" opacity="0.3"/>
+      <text x="-15" y="3" font-family="monospace" font-size="6" fill="#5a6b80">ERROR</text>
+    </g>
+    <text x="0" y="55" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">STATE BOARD</text>
+  </g>
+
+  {/* WIRES connecting components */}
+  <g opacity="0.4">
+    <path d="M220,300 C260,300 280,310 310,310" fill="none" stroke="#c8a84a" stroke-width="1"/>
+    <path d="M350,310 C400,310 430,300 470,290" fill="none" stroke="#c8a84a" stroke-width="1"/>
+    <path d="M150,245 L150,290" fill="none" stroke="#4aff8b" stroke-width="1"/>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">TELEGRAPH STATION</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Key sends · Sounder receives · Tape records · Protocol codebook governs</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">MCP · tools · state · memory</text>
+</svg>
+<figcaption>Agent protocols as a telegraph station: the key sends structured messages, the sounder receives responses, and a paper tape printer records the conversation. A protocol codebook (MCP) defines the message format, the signal lamp shows connection status, and the state board tracks execution progress.</figcaption>
+</figure>
+
+## Capability and authority
+
+Generative AI produces content conditioned on inputs. An agent selects actions in a loop using observations and a goal; agentic systems may coordinate several components. A language model by itself generates proposals. The runtime owns execution. For a known sequence of business rules, a deterministic workflow can carry the same model calls with fewer uncertain branches. Introduce dynamic action selection only where observations change the required next step.
+
+MCP defines a client/server exchange for discovering and invoking tools and accessing resources or prompts. The host controls model context, identity and permission. A server implements request validation and its own access controls. A client can reach an API through an MCP adapter; direct API calls are simpler when integration is fixed. A CLI can expose operational commands in a local environment, but flags, stdout, exit codes and shell boundaries need a reliable contract. An agent skill can supply task instructions and resources, while a tool executes a capability. These layers can coexist. Verify the particular implementation's authentication and transport support against its documentation.
+
+A2A-style protocols coordinate independently hosted agents through task requests, status, messages and artifacts. An agent may use MCP for its tools and an agent-to-agent interface for delegation. Prefer a direct function when the other component is simply a bounded computation. Network delegation introduces identity propagation, cancellation, deadlines, artifact provenance and partial failure.
+
+## Memory and graph execution
+
+A conversational memory may contain recent turns, summarized history, retrieved previous interactions and durable user preferences. Products differ in persistence controls and retention. Distinguish transient attention state from application memory. A language model's KV cache is inference state; losing it may require recomputation. Customer commitments belong in durable application state. A user may request deletion or revoke permissions, so track provenance and ownership of retained facts.
+
+A graph runtime represents nodes as operations and edges as transitions determined by state. Model calls can choose among allowed edges. Checkpoint each important state transition, but account for the case where a tool succeeded and the checkpoint failed. Store action identifiers and reconcile the authoritative downstream state before replay. Separate read, draft, approved, submitted and confirmed states. Add a deadline, maximum step count and a terminal error/approval state.
+
+LangChain provides composable model and tool integration abstractions; LangGraph provides stateful graph-style orchestration; LangSmith is associated with tracing and evaluation. Use the underlying architectural capabilities to compare frameworks and verify current feature support. A simple typed function and persistent state machine may be sufficient for a narrow pilot. Evaluate debugging, persistence, concurrency, deployment footprint and team ability to maintain the system.
+
+## Browser, computer use and research
+
+Browser agents may access DOM elements, accessibility trees or rendered screenshots. Computer-use agents interact through screen coordinates, keyboard and pointer events. DOM automation gives semantic selectors where available; screenshots cover custom controls but introduce perception and coordinate errors. Pages change asynchronously and hostile content can include prompt injection. Verify element identity and current state immediately before consequential clicks. A network retry after a form submit can duplicate an action, so reconcile rather than blindly replay.
+
+Research agents decompose questions, retrieve sources, extract evidence, resolve contradictions and produce cited synthesis. Enforce source allowlists when required, preserve source dates and provenance, distinguish an observed fact from an inference, and cap search depth. A source count is not a quality measure. Evaluate claims against cited passages and require abstention when evidence is incomplete.
+
+## Judgment under real failure
+
+Imagine an agent delegates customer lookup and refund calculation in parallel. The two branches return different account versions. The coordinator must resolve which version is current before proposing payment. A timeout after payment submission requires querying transaction status. User confirmation must bind to exact amount, recipient and version. A second approval may be required if any of those fields change. Use recorded state and external truth to decide recovery, never a model's memory alone.
+
+The customer pays for successful, authorized outcomes. Measure reconciliation rate, false completion, repeated actions, approval delays and maintenance burden alongside task quality.
+
+## References
+
+- [Anthropic – Introducing MCP](https://www.anthropic.com/news/model-context-protocol)
+- [Google Developers Blog – Agent2Agent protocol](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)
