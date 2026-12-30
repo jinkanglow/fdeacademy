@@ -126,7 +126,7 @@ npm run build              # Full build
 
 ## 📄 License
 
-All rights reserved. A license will be added in a future release.
+FDE Academy is licensed under the [MIT License](LICENSE). You may use, copy, modify, distribute, sublicense, and sell copies of the software, subject to the license terms.
 
 ---
 
