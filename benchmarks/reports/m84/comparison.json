@@ -1,0 +1,64 @@
+{
+  "challenge": "payment-idempotency",
+  "trials": [
+    {
+      "mode": "baseline",
+      "trials": 3,
+      "passed": 3,
+      "success_rate": 1,
+      "invariant_failure_rate": 0,
+      "regression_rate": 0,
+      "mean_seconds": 14.25,
+      "input_tokens": 39555,
+      "output_tokens": 1144,
+      "tool_calls": 0,
+      "cost_per_success": null
+    },
+    {
+      "mode": "skill-only",
+      "trials": 3,
+      "passed": 3,
+      "success_rate": 1,
+      "invariant_failure_rate": 0,
+      "regression_rate": 0,
+      "mean_seconds": 18.74,
+      "input_tokens": 39869,
+      "output_tokens": 1785,
+      "tool_calls": 0,
+      "cost_per_success": null
+    },
+    {
+      "mode": "full",
+      "trials": 3,
+      "passed": 3,
+      "success_rate": 1,
+      "invariant_failure_rate": 0,
+      "regression_rate": 0,
+      "mean_seconds": 27.12,
+      "input_tokens": 43300,
+      "output_tokens": 3047,
+      "tool_calls": 0,
+      "cost_per_success": null
+    }
+  ],
+  "comparisons": [
+    {
+      "from_mode": "baseline",
+      "to_mode": "skill-only",
+      "percentage_points": 0
+    },
+    {
+      "from_mode": "skill-only",
+      "to_mode": "full",
+      "percentage_points": 0
+    },
+    {
+      "from_mode": "baseline",
+      "to_mode": "full",
+      "percentage_points": 0
+    }
+  ],
+  "negative_control_rejections": 3,
+  "inference": "Descriptive only. One task, small sample, no deterministic seed.",
+  "pilot": "Trial 0 excluded after concurrent timing and task wording changed."
+}

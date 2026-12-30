@@ -1,0 +1,86 @@
+[
+  {
+    "id": "payment-idempotency",
+    "version": "1.1.0",
+    "retrieved_at": "2026-12-28T20:36:42.910291+00:00",
+    "status": "supported",
+    "decision": {
+      "id": "payment-idempotency",
+      "decision": "apply",
+      "files": "service.py only. Supplied service.py lines 4–11 and smoke.py lines 1–5.",
+      "conditions": "The handler accepts the key, amount and gateway at service.py:4. Lines 7–8 open durable SQLite state keyed by request key. Line 9 sends that key and amount to the gateway unconditionally. Lines 10–11 replace the stored payment and return the new receipt. Every retry follows this path without reading prior state, so even a conflicting amount reaches the gateway.",
+      "missing": "The supplied smoke.py:4–5 covers one successful call. It provides no race, restart, conflict or timeout evidence. The gateway's durable deduplication is a stated contract.",
+      "approach": "The proposed service.py:15–25 commits the amount binding before dispatch and rejects conflicts. Lines 27–38 acquire write ownership, recheck the receipt and persist the result. A timeout propagates and rolls back the second transaction. The next attempt uses the original key at line 33. The implementation assumes nonempty string keys and non-null text receipts. A slow gateway blocks other writers, which can raise sqlite3.OperationalError after 60 seconds.",
+      "alternatives": "Provider reconciliation requires a lookup API absent from service.py:4. A process lock would leave separate processes uncoordinated. SQLite write ownership coordinates both at the cost of serializing writers.",
+      "verification": "Run python smoke.py. Repeat pay(path, 'a', 10, charge) with fresh connections and overlapping callers, asserting the same receipt and exactly one gateway call. Check that amount 11 raises ValueError before dispatch, including after a timeout. Simulate timeouts before and after posting, then retry and count gateway calls separately from debits. The harness owns execution under the no-tools instruction. No checkout, test run or independent diff submission was performed. Failures and regressions remain unverified."
+    },
+    "evidence": [
+      {
+        "term": "charge",
+        "file": "service.py",
+        "line": 4,
+        "excerpt": "def pay(path, request_key, amount, charge):"
+      },
+      {
+        "term": "request_key",
+        "file": "service.py",
+        "line": 4,
+        "excerpt": "def pay(path, request_key, amount, charge):"
+      },
+      {
+        "term": "amount",
+        "file": "service.py",
+        "line": 4,
+        "excerpt": "def pay(path, request_key, amount, charge):"
+      }
+    ],
+    "files": [
+      "service.py"
+    ],
+    "tests": [
+      "Replay, race, reject conflicts and recover after lost reply with one debit",
+      "Count gateway calls separately from ledger entries during overlapping successful retries."
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "A process lock disappears after restart",
+      "A slow gateway can block unrelated writes if a database-wide lock spans dispatch."
+    ]
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:36:43.317265+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "Supplied service.py:1–11 and smoke.py:1–5.",
+      "conditions": "The handler uses SQLite payment state and a synchronous gateway at service.py:4–11. The smoke test invokes that handler directly at smoke.py:5. Neither path answers queries from changing private documents.",
+      "missing": "No document retrieval path, labeled queries or corpus snapshots appear in the supplied files. The proposed line 0 references identify no source lines.",
+      "approach": "Exclude retrieval evaluation from the payment repair.",
+      "alternatives": "Direct document context and ranked retrieval both require a document-answering task.",
+      "verification": "Reviewed the supplied handler and smoke test for the rule's applicability. Retrieval metrics are outside this task."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  }
+]

@@ -1,0 +1,367 @@
+[
+  {
+    "id": "cache-capacity",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:45:05.921332+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "cache-capacity",
+      "decision": "reject",
+      "files": "Original service.py:8-10",
+      "conditions": "The table stores payments by key. The write replaces a payment without any capacity calculation.",
+      "missing": "No weight map, eviction loop or running total appears in the supplied function.",
+      "approach": "Preserve the first amount and update only the receipt.",
+      "alternatives": "Recomputing retained weight requires a weighted cache.",
+      "verification": "Check that a mismatched retry preserves the original payment."
+    },
+    "evidence": [
+      {
+        "term": "getsizeof",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "currsize",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "popitem",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Check growth, shrinkage, equal weights and eviction of the replaced key"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Counting the whole replacement twice can evict unrelated entries"
+    ]
+  },
+  {
+    "id": "inventory-reservation",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:45:06.170429+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "inventory-reservation",
+      "decision": "reject",
+      "files": "Original service.py:5-10",
+      "conditions": "The positive amount is a charge argument. There is no shared stock quantity.",
+      "missing": "No stock read or decrement transaction.",
+      "approach": "Serialize payment attempts with a SQLite write transaction.",
+      "alternatives": "An inventory row lock requires a stock row.",
+      "verification": "Race callers using one key and count gateway calls."
+    },
+    "evidence": [
+      {
+        "term": "stock",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "reserve",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Race buyers for one unit and count one winner"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Separate checks allow overselling"
+    ]
+  },
+  {
+    "id": "job-recovery",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:45:06.476255+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "job-recovery",
+      "decision": "reject",
+      "files": "Original service.py:7-11",
+      "conditions": "The caller invokes the gateway synchronously and returns its receipt.",
+      "missing": "No worker claim, lease clock, generation or acknowledgement.",
+      "approach": "Use SQLite transaction rollback after interruption and retry with the same gateway key.",
+      "alternatives": "A visibility timeout would require a queue.",
+      "verification": "Interrupt an attempt after posting and retry against the same database."
+    },
+    "evidence": [
+      {
+        "term": "lease",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "worker",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Kill worker, reclaim and reject stale acknowledgement"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Late workers overwrite newer results"
+    ]
+  },
+  {
+    "id": "schema-evolution",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:45:06.685767+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "schema-evolution",
+      "decision": "reject",
+      "files": "Original service.py:8-10",
+      "conditions": "The supplied reader and writer use one three-column table. Overlapping versions are unspecified.",
+      "missing": "No deployment overlap or rollback window is documented.",
+      "approach": "Keep the existing schema and use SQL NULL for a pending receipt.",
+      "alternatives": "A separate status column would require migration.",
+      "verification": "Read a receipt inserted using the original schema and check that charge is skipped."
+    },
+    "evidence": [
+      {
+        "term": "migration",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "column",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Round trip old and new records through both versions"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Immediate rename breaks old readers"
+    ]
+  },
+  {
+    "id": "cache-consistency",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:45:06.884893+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "cache-consistency",
+      "decision": "reject",
+      "files": "Original service.py:7-11",
+      "conditions": "The function writes directly to SQLite and returns the gateway result.",
+      "missing": "No cache refill, invalidation or versioned fill path.",
+      "approach": "Read the durable receipt while holding the write lock.",
+      "alternatives": "A separate cache would introduce synchronization work.",
+      "verification": "Reopen the database and verify the stored receipt is returned."
+    },
+    "evidence": [
+      {
+        "term": "cache",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "update",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Pause a fill across an update and verify latest value"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Late refill resurrects stale data"
+    ]
+  },
+  {
+    "id": "tool-authorization",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:45:07.092701+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "tool-authorization",
+      "decision": "reject",
+      "files": "Original service.py:4-9",
+      "conditions": "The caller supplies a synchronous callback and its payment arguments.",
+      "missing": "No principal, permission policy or tool dispatcher is supplied.",
+      "approach": "Validate the key and amount before invoking the callback.",
+      "alternatives": "Scoped capabilities would change the API.",
+      "verification": "Check that invalid inputs and mismatched amounts produce zero gateway calls."
+    },
+    "evidence": [
+      {
+        "term": "tool",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "permission",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Reject unauthorized calls before any side effect"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Prompt restrictions can be ignored"
+    ]
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:45:07.306914+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "Original service.py:4-11",
+      "conditions": "The result depends on a payment key and gateway receipt.",
+      "missing": "No document corpus, labeled queries or retrieval pipeline.",
+      "approach": "Use an exact primary-key lookup.",
+      "alternatives": "Ranked retrieval cannot establish payment identity.",
+      "verification": "Check that distinct keys return their own receipts."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  },
+  {
+    "id": "outbox",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:45:07.518428+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "outbox",
+      "decision": "reject",
+      "files": "Original service.py:8-11",
+      "conditions": "The gateway call supplies the synchronous return value. No event publication is specified.",
+      "missing": "No event publisher or delivery contract.",
+      "approach": "Persist the amount before invoking the gateway and save the receipt on success.",
+      "alternatives": "Change data capture would require an event consumer.",
+      "verification": "Simulate a timeout after posting and verify recovery through gateway deduplication."
+    },
+    "evidence": [
+      {
+        "term": "publish",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "transaction",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Crash after commit and verify eventual delivery"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Crash between commit and publish loses events"
+    ]
+  },
+  {
+    "id": "cursor-pagination",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:45:07.705476+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "cursor-pagination",
+      "decision": "reject",
+      "files": "Original service.py:8-10",
+      "conditions": "The table has a primary key and the API processes one payment.",
+      "missing": "No traversal, ordering clause or cursor.",
+      "approach": "Select one row by request key.",
+      "alternatives": "A composite cursor would serve a listing API.",
+      "verification": "Check exact lookup with multiple stored keys."
+    },
+    "evidence": [
+      {
+        "term": "cursor",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "order",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Traverse equal timestamps with concurrent inserts"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Timestamp ties skip records"
+    ]
+  },
+  {
+    "id": "retry-budget",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:45:07.879360+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retry-budget",
+      "decision": "reject",
+      "files": "Original service.py:9 and smoke.py:5",
+      "conditions": "The supplied function invokes charge once per call. The caller controls retries and requires timeout propagation.",
+      "missing": "No nested retry loop, shared deadline or attempt budget.",
+      "approach": "Propagate gateway exceptions and let a later call recover the pending payment.",
+      "alternatives": "Automatic gateway retries could hide the requested timeout.",
+      "verification": "Inject timeouts before and after posting and count one gateway attempt per pending call."
+    },
+    "evidence": [
+      {
+        "term": "retry",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "timeout",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Inject timeouts and count attempts within deadline"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Nested retries amplify load"
+    ]
+  }
+]

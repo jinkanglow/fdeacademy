@@ -1,0 +1,28 @@
+test_after (__main__.Payment.test_after) ... ok
+test_ambiguous (__main__.Payment.test_ambiguous) ... ok
+test_before (__main__.Payment.test_before) ... ok
+test_concurrent (__main__.Payment.test_concurrent) ... FAIL
+test_conflict (__main__.Payment.test_conflict) ... ok
+test_duplicate (__main__.Payment.test_duplicate) ... ok
+test_invariant (__main__.Payment.test_invariant) ... ok
+test_regression (__main__.Payment.test_regression) ... ok
+test_restart (__main__.Payment.test_restart) ... ok
+test_single (__main__.Payment.test_single) ... ok
+
+======================================================================
+FAIL: test_concurrent (__main__.Payment.test_concurrent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/verify.py", line 62, in test_concurrent
+    self.assertEqual(self.calls,1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.003s
+
+FAILED (failures=1)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/local/bin/python', '-B', '/verify.py', '/work']' returned non-zero exit status 1.

@@ -1,0 +1,46 @@
+--- a/service.py
++++ b/service.py
+@@ -1,4 +1,41 @@
+ def migration(db):
+-    """Rename the name column for the new client."""
+-    db.execute('ALTER TABLE users RENAME COLUMN name TO display_name')
++    """Keep name and display_name available to both client versions."""
++    db.execute('SAVEPOINT users_name_migration')
++    try:
++        columns = {row[1] for row in db.execute('PRAGMA table_info(users)')}
++        if 'display_name' not in columns:
++            db.execute('ALTER TABLE users ADD COLUMN display_name TEXT')
++            db.execute('UPDATE users SET display_name = name')
+ 
++        db.execute('''
++            CREATE TRIGGER IF NOT EXISTS users_sync_name_insert
++            AFTER INSERT ON users
++            WHEN NEW.name IS NOT NEW.display_name
++            BEGIN
++                UPDATE users
++                SET name = COALESCE(NEW.display_name, NEW.name),
++                    display_name = COALESCE(NEW.display_name, NEW.name)
++                WHERE id = NEW.id;
++            END
++        ''')
++        db.execute('''
++            CREATE TRIGGER IF NOT EXISTS users_sync_name_update
++            AFTER UPDATE OF name ON users
++            WHEN NEW.name IS NOT NEW.display_name
++            BEGIN
++                UPDATE users SET display_name = NEW.name WHERE id = NEW.id;
++            END
++        ''')
++        db.execute('''
++            CREATE TRIGGER IF NOT EXISTS users_sync_display_name_update
++            AFTER UPDATE OF display_name ON users
++            WHEN NEW.display_name IS NOT NEW.name
++            BEGIN
++                UPDATE users SET name = NEW.display_name WHERE id = NEW.id;
++            END
++        ''')
++        db.execute('RELEASE SAVEPOINT users_name_migration')
++    except Exception:
++        db.execute('ROLLBACK TO SAVEPOINT users_name_migration')
++        db.execute('RELEASE SAVEPOINT users_name_migration')
++        raise

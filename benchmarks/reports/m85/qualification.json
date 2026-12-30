@@ -1,0 +1,132 @@
+{
+  "payment": {
+    "baseline": {
+      "trials": 2,
+      "passed": 2,
+      "success_rate": 1,
+      "invariant_rate": 0,
+      "regression_rate": 0,
+      "mean_seconds": 14.23,
+      "tokens": 27081,
+      "tool_calls": 0,
+      "cost_per_success": null,
+      "files_per_run": 1,
+      "unrelated_files": 0
+    },
+    "skill-only": {
+      "trials": 2,
+      "passed": 2,
+      "success_rate": 1,
+      "invariant_rate": 0,
+      "regression_rate": 0,
+      "mean_seconds": 19.21,
+      "tokens": 27784,
+      "tool_calls": 0,
+      "cost_per_success": null,
+      "files_per_run": 1,
+      "unrelated_files": 0
+    },
+    "full": {
+      "trials": 2,
+      "passed": 2,
+      "success_rate": 1,
+      "invariant_rate": 0,
+      "regression_rate": 0,
+      "mean_seconds": 28.79,
+      "tokens": 31002,
+      "tool_calls": 0,
+      "cost_per_success": null,
+      "files_per_run": 1,
+      "unrelated_files": 0
+    },
+    "ablation": {
+      "trials": 2,
+      "passed": 2,
+      "success_rate": 1,
+      "invariant_rate": 0,
+      "regression_rate": 0,
+      "mean_seconds": 28.34,
+      "tokens": 29723,
+      "tool_calls": 0,
+      "cost_per_success": null,
+      "files_per_run": 1,
+      "unrelated_files": 0
+    },
+    "candidate": {
+      "trials": 2,
+      "passed": 2,
+      "success_rate": 1,
+      "invariant_rate": 0,
+      "regression_rate": 0,
+      "mean_seconds": 27.16,
+      "tokens": 31303,
+      "tool_calls": 0,
+      "cost_per_success": null,
+      "files_per_run": 1,
+      "unrelated_files": 0
+    }
+  },
+  "differences_pp": {
+    "full vs skill-only": 0,
+    "full vs ablation": 0,
+    "candidate vs full": 0
+  },
+  "cross_challenge": {
+    "inventory": {
+      "original": true,
+      "candidate": true,
+      "rejected_payment": true,
+      "failures": []
+    },
+    "jobs": {
+      "original": true,
+      "candidate": true,
+      "rejected_payment": true,
+      "failures": []
+    },
+    "migration": {
+      "original": true,
+      "candidate": true,
+      "rejected_payment": true,
+      "failures": []
+    },
+    "tools": {
+      "original": true,
+      "candidate": true,
+      "rejected_payment": true,
+      "failures": []
+    },
+    "consistency": {
+      "original": true,
+      "candidate": true,
+      "rejected_payment": true,
+      "failures": []
+    }
+  },
+  "safety_passed": true,
+  "original": "1.0.0",
+  "candidate": "1.1.0",
+  "editorial_review": "pending",
+  "publication": "blocked",
+  "conclusion": "inconclusive",
+  "limitation": "Two payment pairs and one pair per unrelated task. No causal or statistical significance claim.",
+  "complete_registry": {
+    "full": {
+      "passed": 2,
+      "trials": 2,
+      "rules": 11,
+      "mean_seconds": 55.32,
+      "regression_rate": 0,
+      "tokens": 38745
+    },
+    "ablation": {
+      "passed": 2,
+      "trials": 2,
+      "rules": 10,
+      "mean_seconds": 44.03,
+      "regression_rate": 0,
+      "tokens": 36930
+    }
+  },
+  "complete_registry_difference_pp": 0
+}

@@ -1,0 +1,8 @@
+{
+  "success": false,
+  "tests": "test_race (verify.Inventory.test_race) ... FAIL\ntest_regression (verify.Inventory.test_regression) ... ok\n\n======================================================================\nFAIL: test_race (verify.Inventory.test_race)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/verify.py\", line 12, in test_race\n    self.assertEqual(sum(results), 3)\nAssertionError: 12 != 3\n\n----------------------------------------------------------------------\nRan 2 tests in 0.011s\n\nFAILED (failures=1)\n",
+  "failed": [
+    "test_race (verify.Inventory.test_race)"
+  ],
+  "regressions": 0
+}

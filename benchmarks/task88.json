@@ -1,0 +1,13 @@
+﻿{
+  "version":"8.8.1",
+  "repository":"https://github.com/sindresorhus/p-retry",
+  "commit":"127e14ef77ddb49c32615cbfd45d5584bdcdaae0",
+  "reference":"11cd55b001a076d72fbcd57ae48ab131dd56f49e",
+  "license":"MIT",
+  "language":"JavaScript",
+  "domain":"retry-control",
+  "target":"index.js",
+  "task":"Avoid computing a randomized retry delay after the retry budget is exhausted. Preserve the original error, callback order and retry count.",
+  "invariants":["No random draw after the final failure","Keep retries within budget","Preserve cancellation and callbacks"],
+  "dependencies":{"is-network-error":"1.3.2","delay":"7.0.0","execa":"10.0.1"}
+}

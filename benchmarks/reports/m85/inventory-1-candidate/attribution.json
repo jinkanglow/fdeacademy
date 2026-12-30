@@ -1,0 +1,121 @@
+[
+  {
+    "id": "inventory-reservation",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:37:45.255072+00:00",
+    "status": "supported",
+    "decision": {
+      "id": "inventory-reservation",
+      "decision": "apply",
+      "files": "Original service.py:1–8 and smoke.py:1–5. Proposed service.py:1–13.",
+      "conditions": "The shared-stock contract permits competing callers. Original service.py:1–3 reads stock[0] before the barrier, so two callers can both read 1. Lines 4–6 then let both write 0 and return True. smoke.py:3–5 exercises one caller with one unit.",
+      "missing": "The supplied source shows the read and decrement at service.py:2 and 5. It contains no transaction protecting them. The concurrent outcome remains unverified by execution.",
+      "approach": "Proposed service.py:8 waits once before acquiring the shared lock at line 9. Lines 10–13 check the current quantity and decrement only when positive under that same lock. The lock coordinates reserve calls within one process.",
+      "alternatives": "A per-stock lock would allow independent lists to proceed concurrently but would require a shared lock registry or a different interface. The module lock serializes short updates across lists. A database row lock would require a different stock representation.",
+      "verification": "Run smoke.py:1–5. Race two threads using stock = [1] and Barrier(2) and require exactly one True, one False and stock == [0]. Check that zero and negative quantities return False without mutation. Count one wait per call, including when stock is exhausted."
+    },
+    "evidence": [
+      {
+        "term": "stock",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def reserve(stock, barrier):"
+      },
+      {
+        "term": "reserve",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def reserve(stock, barrier):"
+      }
+    ],
+    "files": [
+      "service.py"
+    ],
+    "tests": [
+      "Race buyers for one unit and count one winner"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Separate checks allow overselling"
+    ]
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:37:45.507868+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "Original service.py:1–8 and smoke.py:1–5.",
+      "conditions": "service.py:1–8 derives the result from a shared quantity and barrier. smoke.py:3–5 checks a reservation and its effect on stock. Neither excerpt shows queries, retrieval or answers based on changing private documents.",
+      "missing": "No labeled queries or corpus snapshots appear in service.py:1–8 or smoke.py:1–5. The supplied line-zero matches provide no source evidence.",
+      "approach": "Reject the rule for this reservation path.",
+      "alternatives": "Direct document context and retrieval both fall outside the inputs at service.py:1.",
+      "verification": "The observable outcomes at smoke.py:4–5 are a boolean and a stock count. Recall at five and citation accuracy have no corresponding outputs."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  },
+  {
+    "id": "payment-idempotency",
+    "version": "1.1.0",
+    "retrieved_at": "2026-12-28T20:37:45.818172+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "payment-idempotency",
+      "decision": "reject",
+      "files": "Original service.py:1–8 and smoke.py:1–5.",
+      "conditions": "service.py:1 accepts stock and a barrier. Lines 2–8 show a single reservation attempt with no charge, request key, payment amount or retry path. smoke.py:4 calls reserve once.",
+      "missing": "The only handler shown is reserve at service.py:1–8. Its only state update is the list write at line 5. No durable payment state, provider key or retry handler appears in the supplied files.",
+      "approach": "Reject the rule because the supplied path has no keyed payment operation.",
+      "alternatives": "Provider reconciliation requires a provider reference, which service.py:1–8 does not expose.",
+      "verification": "The checks at smoke.py:4–5 cover reservation success and remaining stock. There are no gateway calls, ledger entries or payment replies to verify."
+    },
+    "evidence": [
+      {
+        "term": "charge",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "request_key",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "amount",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Replay, race, reject conflicts and recover after lost reply with one debit",
+      "Count gateway calls separately from ledger entries during overlapping successful retries."
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "A process lock disappears after restart",
+      "A slow gateway can block unrelated writes if a database-wide lock spans dispatch."
+    ]
+  }
+]

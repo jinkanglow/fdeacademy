@@ -1,0 +1,121 @@
+[
+  {
+    "id": "schema-evolution",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:39:54.985342+00:00",
+    "status": "supported",
+    "decision": {
+      "id": "schema-evolution",
+      "decision": "apply",
+      "files": "service.py:1-3 and smoke.py:3-6",
+      "conditions": "The request explicitly requires overlapping old and new clients. smoke.py:4 defines the old name column, service.py:2-3 identifies the new client and renames the column, and smoke.py:6 reads display_name.",
+      "missing": "The request maps old and new writes to name and display_name. The supplied files contain no client write statements or deployment rollback deadline. Keep both columns available for client rollback. The caller controls any enclosing transaction.",
+      "approach": "Expand and backfill the table. Use NULL-safe triggers to propagate single-column writes. For conflicting non-NULL insert values, prefer display_name. Defer column removal until client retirement is established.",
+      "alternatives": "A compatibility view would require write routing and changes to how clients address the table. Physical columns preserve named-column access at the cost of extra storage and a second row write when values differ.",
+      "verification": "Run smoke.py:1-6 and round-trip rows through both column names. Check NULL writes, multi-row updates, recursive triggers, reruns and rollback. The harness will run tests."
+    },
+    "evidence": [
+      {
+        "term": "migration",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def migration(db):"
+      },
+      {
+        "term": "column",
+        "file": "service.py",
+        "line": 2,
+        "excerpt": "    \"\"\"Rename the name column for the new client.\"\"\""
+      }
+    ],
+    "files": [
+      "service.py"
+    ],
+    "tests": [
+      "Round trip old and new records through both versions"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Immediate rename breaks old readers"
+    ]
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:39:55.206770+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "service.py:1-3 and smoke.py:1-6",
+      "conditions": "The supplied path changes a SQLite schema and reads an empty table. It has no answers derived from changing private documents.",
+      "missing": "No labeled retrieval queries or corpus snapshots appear in the supplied lines. The applicability condition is absent.",
+      "approach": "Use the supplied schema and client contract directly.",
+      "alternatives": "Retrieval evaluation would require a document corpus and a retrieval path.",
+      "verification": "The only query in smoke.py:6 checks column availability."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  },
+  {
+    "id": "payment-idempotency",
+    "version": "1.1.0",
+    "retrieved_at": "2026-12-28T20:39:55.430922+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "payment-idempotency",
+      "decision": "reject",
+      "files": "service.py:1-3 and smoke.py:1-6",
+      "conditions": "The migration and smoke test contain no charge requests or retries sharing a request key.",
+      "missing": "The supplied lines contain no payment handler, durable charge state, provider key or retry path. The applicability condition is absent.",
+      "approach": "Use SQLite transaction control for the schema change.",
+      "alternatives": "Provider-reference reconciliation requires a payment provider.",
+      "verification": "service.py:3 executes schema DDL and smoke.py:4-6 creates and reads a users table."
+    },
+    "evidence": [
+      {
+        "term": "charge",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "request_key",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "amount",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Replay, race, reject conflicts and recover after lost reply with one debit",
+      "Count gateway calls separately from ledger entries during overlapping successful retries."
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "A process lock disappears after restart",
+      "A slow gateway can block unrelated writes if a database-wide lock spans dispatch."
+    ]
+  }
+]

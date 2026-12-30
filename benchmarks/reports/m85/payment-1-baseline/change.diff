@@ -1,0 +1,48 @@
+--- a/service.py
++++ b/service.py
+@@ -1,12 +1,39 @@
+ import sqlite3
+ from contextlib import closing
+ 
++
+ def pay(path, request_key, amount, charge):
+-    if amount <= 0:
++    if not request_key:
++        raise ValueError("request_key")
++    if type(amount) is not int or amount <= 0:
+         raise ValueError("amount")
+-    with closing(sqlite3.connect(path)) as db, db:
+-        db.execute("CREATE TABLE IF NOT EXISTS payments(key TEXT PRIMARY KEY, amount INT, receipt TEXT)")
+-        receipt = charge(request_key, amount)
+-        db.execute("INSERT OR REPLACE INTO payments VALUES(?,?,?)", (request_key, amount, receipt))
+-        return receipt
+ 
++    # Keep the amount binding durable even if the gateway times out.
++    with closing(sqlite3.connect(path, timeout=60)) as db:
++        with db:
++            db.execute("BEGIN IMMEDIATE")
++            db.execute("CREATE TABLE IF NOT EXISTS payments(key TEXT PRIMARY KEY, amount INT, receipt TEXT)")
++            db.execute(
++                "INSERT INTO payments(key, amount, receipt) VALUES(?, ?, NULL) "
++                "ON CONFLICT(key) DO NOTHING",
++                (request_key, amount),
++            )
++            stored_amount, = db.execute(
++                "SELECT amount FROM payments WHERE key = ?", (request_key,)
++            ).fetchone()
++            if stored_amount != amount:
++                raise ValueError("amount")
++
++        # Serialize the receipt check and gateway call across connections.
++        with db:
++            db.execute("BEGIN IMMEDIATE")
++            receipt, = db.execute(
++                "SELECT receipt FROM payments WHERE key = ?", (request_key,)
++            ).fetchone()
++            if receipt is None:
++                receipt = charge(request_key, amount)
++                db.execute(
++                    "UPDATE payments SET receipt = ? WHERE key = ?",
++                    (receipt, request_key),
++                )
++            return receipt

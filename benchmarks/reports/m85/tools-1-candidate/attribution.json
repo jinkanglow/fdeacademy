@@ -1,0 +1,121 @@
+[
+  {
+    "id": "tool-authorization",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:40:41.437498+00:00",
+    "status": "supported",
+    "decision": {
+      "id": "tool-authorization",
+      "decision": "apply",
+      "files": "Original service.py:1-2 and smoke.py:2",
+      "conditions": "The user defines the dispatch boundary as permission-controlled. service.py:1 receives the permission set, action, resource and dispatcher. service.py:2 passes both arguments directly to dispatch. smoke.py:2 supplies the allowed pair ('read', 'x') and a callback that returns the resource.",
+      "missing": "Neither service.py:1-2 nor smoke.py:2 identifies a principal or shows how the set was issued. The supplied contract treats the set as the caller's effective permissions. The smoke callback demonstrates argument flow only.",
+      "approach": "Check exact tuple membership at service.py:2-3 before calling dispatch at service.py:4. This enforces the supplied scope with one lookup and relies on the caller to supply the correct set.",
+      "alternatives": "Scoped capabilities would require an issuer and a different calling contract. Separate action and resource checks could grant a combination absent from the set.",
+      "verification": "smoke.py:2 expects 'x' for the authorized pair. For denied pairs, use a recording dispatcher and assert PermissionError and an empty call record. For an allowed pair, verify one call with the original arguments and the original return value."
+    },
+    "evidence": [
+      {
+        "term": "tool",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def tool(permission, action, resource, dispatch):"
+      },
+      {
+        "term": "permission",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def tool(permission, action, resource, dispatch):"
+      }
+    ],
+    "files": [
+      "service.py"
+    ],
+    "tests": [
+      "Reject unauthorized calls before any side effect"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Prompt restrictions can be ignored"
+    ]
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:40:41.657786+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "Original service.py:1-2 and smoke.py:2",
+      "conditions": "service.py:1-2 forwards two arguments to a callback. smoke.py:2 returns the supplied key directly. These lines show no dependency on changing private documents.",
+      "missing": "No labeled queries, corpus snapshots or retrieval results appear in service.py:1-2 or smoke.py:2.",
+      "approach": "Use the supplied permission set directly.",
+      "alternatives": "Direct document context would require a document input absent from service.py:1.",
+      "verification": "The observable result at smoke.py:2 is the returned key. The supplied path provides no ranked results or citations to measure."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  },
+  {
+    "id": "payment-idempotency",
+    "version": "1.1.0",
+    "retrieved_at": "2026-12-28T20:40:41.870438+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "payment-idempotency",
+      "decision": "reject",
+      "files": "Original service.py:1-2 and smoke.py:2",
+      "conditions": "service.py:1-2 shows a single dispatch with action and resource. smoke.py:2 exercises one read. Neither path establishes retried charges sharing a request key.",
+      "missing": "service.py:1-2 and smoke.py:2 provide no charge handler, amount, durable state, provider key or retry path.",
+      "approach": "Preserve one dispatch per authorized invocation.",
+      "alternatives": "Reconciliation by provider reference requires a payment provider and reference absent from service.py:1-2.",
+      "verification": "Check dispatcher calls for the authorization contract at service.py:2-4. The supplied smoke.py:2 callback exposes no gateway calls or ledger entries."
+    },
+    "evidence": [
+      {
+        "term": "charge",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "request_key",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "amount",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Replay, race, reject conflicts and recover after lost reply with one debit",
+      "Count gateway calls separately from ledger entries during overlapping successful retries."
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "A process lock disappears after restart",
+      "A slow gateway can block unrelated writes if a database-wide lock spans dispatch."
+    ]
+  }
+]

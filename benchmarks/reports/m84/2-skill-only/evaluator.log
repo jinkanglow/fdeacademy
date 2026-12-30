@@ -1,0 +1,15 @@
+test_after (__main__.Payment.test_after) ... ok
+test_ambiguous (__main__.Payment.test_ambiguous) ... ok
+test_before (__main__.Payment.test_before) ... ok
+test_concurrent (__main__.Payment.test_concurrent) ... ok
+test_conflict (__main__.Payment.test_conflict) ... ok
+test_duplicate (__main__.Payment.test_duplicate) ... ok
+test_invariant (__main__.Payment.test_invariant) ... ok
+test_regression (__main__.Payment.test_regression) ... ok
+test_restart (__main__.Payment.test_restart) ... ok
+test_single (__main__.Payment.test_single) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.803s
+
+OK

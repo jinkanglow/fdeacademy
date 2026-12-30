@@ -1,0 +1,31 @@
+From the Academy root run `python benchmarks/run.py full ../trial-1 --url http://localhost:4321` against the built preview. Use a fresh directory per trial. Give a fresh agent only the printed task and isolated checkout. For baseline and skill-only omit --url. Keep the evaluator and other runs inaccessible. Use the same model, tools and 600-second budget. Submit with `python benchmarks/run.py full ../trial-1 --submit`. Reports are private. Only execute reviewed local code in a disposable sandbox. The runner itself provides Git isolation, not OS containment.
+
+The payment integration trial used interactive Codex. The initial prompt print failed on Windows cp1252 after inspection was saved. The agent used the saved inspection and task file. The runner now emits UTF-8. This trial is excluded from comparative experiments.
+## Isolated experiments
+
+Use Docker with python:3.11-slim, Python 3.11+, Node, Git and authenticated Codex CLI. Clone https://github.com/tkem/cachetools.git into .m8-upstream and check out e1d6511a04d61a819c61691965b5bbdc7511418c. Run npm run build, then python benchmarks/experiment.py to verify defective fixtures. Run node benchmarks/preview.mjs for two repetitions of the three cache arms, and node benchmarks/preview.mjs --fixtures for the five other tasks. Existing report files are skipped. Use a fresh checkout without prior trial reports for new experiments. Run python benchmarks/summarize.py and rebuild to publish aggregate results.
+
+The agent receives source in its prompt and returns code only. The runner rejects tool calls and runs code in a disposable read-only, network-disabled container with limited CPU, memory and processes. The evaluator is mounted only at verification. The CLI runs on the host. Cost is unavailable. Cache trials use a deliberately introduced defect in the pinned upstream source. The cache-0 and cache-1 reports are pilot runs excluded for judgment mismatch. The capacity reports are the matched experiment. The other five tasks are functional checks. Payment initially failed concurrent gateway call counting. Use node benchmarks/preview.mjs --payment-retry to reproduce the feedback run.
+
+## Manual workflow
+
+## M8.4 · Payment qualification
+
+Run from the Academy root with an authenticated Codex CLI, Docker and the local python:3.11-slim image. Run npm run build, node benchmarks/check-http.mjs, python -B benchmarks/test_m84.py, then node benchmarks/preview.mjs m84 --trial 1 --repeat 3 and python benchmarks/compare_m84.py. For a fresh batch use a clean checkout without previous M8.4 reports. Select one condition with --mode baseline, --mode skill-only or --mode full. Completed runs resume from their reports. Retrieval failures are retained separately and retried. Trial zero was a pilot before the concurrent test and task wording changed. A concurrent build interrupted retrieval in trial three. The preview server now snapshots published resources before starting a batch.
+
+Codex receives only the three source files as text and returns JSON. The runner applies the generated service.py in an isolated snapshot, checks the allowed file set and runs smoke and independent tests in an offline, read-only container. The CLI uses read-only mode, disables shell, unified execution, apps, web search and memory reads, and rejects tool usage. This constrains the measured workflow to source generation. The host CLI is not a separate OS security boundary. Raw logs remain local. No deterministic seed or billing data was available.
+
+## M8.5 · Judgment refinement
+
+Run `npm run build` and `node benchmarks/check-http.mjs` first. Use `node benchmarks/preview.mjs m85 --repeat 2` for the payment experiment, then `node benchmarks/preview.mjs m85 --challenge regression` for the five cross-task pairs. Run `node benchmarks/preview.mjs m85 --challenge registry --repeat 2` for complete registry ablation. Run `python -B benchmarks/qualify_m85.py` and `python -B benchmarks/test_m85.py`. Retain m84/0-full when reproducing from a clean copy. A fresh batch needs an empty m85 reports directory. The runner resumes completed trials by ID. Use one runner per batch.
+
+The proposal is derived from the failed M8.4 concurrent call test. The private history stores both complete versions. The public registry still serves 1.0.0. The candidate requires editorial approval and evidence of improvement before publication. Restore by selecting the original version in the private history. Check the hashes in proposal.json. No automatic publication occurs.
+
+The full arm retrieves a task-selected judgment and an irrelevant control. Ablation removes only the payment rule from this selection. The experiment does not test an unrestricted registry search. Regression pairs add the draft to unrelated tasks and check rejection. Conflict detection accepts explicit applicability tags, a criterion and mutually exclusive values, with resolution only by verified requirements. It does not infer contradictions from prose. Raw CLI logs remain local, and the paired comparison verifies their hashes.
+
+## Container qualification
+
+Build with `docker build -t fde-codex:0.180.0 benchmarks/isolated`. Run `python -B benchmarks/isolated_codex.py` for the unauthenticated network and filesystem probe. For live runs, initiate device login locally using `docker run --rm -it --mount type=volume,src=fde-codex-auth-v2,dst=/home/node/.codex fde-codex:0.180.0 login --device-auth`. Use this dedicated volume only for authentication. The runner fails closed if login is missing. It isolates the source and temporary CLI state per trial, copies only the dedicated auth file into temporary storage and permits HTTPS tunnels only to the configured OpenAI domains. The provider and dedicated login remain shared across trials. Domain filtering does not restrict individual API paths.
+
+M8.5 stores new runs under reports/m85/isolated. Use `python -B benchmarks/qualify_m85.py --historical` for the earlier host-based reports. The default qualification requires complete container trials. Prose checks flag opposing consistency, dispatch, authorization and retry recommendations in English and Chinese. They preserve source clauses and require review for uncertain scope. They cannot establish semantic equivalence across arbitrary paraphrases.
+

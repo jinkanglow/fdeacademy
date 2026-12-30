@@ -1,0 +1,8 @@
+{
+  "success": false,
+  "tests": "test_denied (verify.Permissions.test_denied) ... FAIL\ntest_regression (verify.Permissions.test_regression) ... ok\n\n======================================================================\nFAIL: test_denied (verify.Permissions.test_denied)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/verify.py\", line 9, in test_denied\n    with self.assertRaises(PermissionError):\nAssertionError: PermissionError not raised\n\n----------------------------------------------------------------------\nRan 2 tests in 0.009s\n\nFAILED (failures=1)\n",
+  "failed": [
+    "test_denied (verify.Permissions.test_denied)"
+  ],
+  "regressions": 0
+}

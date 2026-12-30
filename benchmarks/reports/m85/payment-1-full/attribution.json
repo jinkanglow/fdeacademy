@@ -1,0 +1,84 @@
+[
+  {
+    "id": "payment-idempotency",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:35:42.481685+00:00",
+    "status": "supported",
+    "decision": {
+      "id": "payment-idempotency",
+      "decision": "apply",
+      "files": "service.py lines 4–11 and smoke.py lines 1–5 in the supplied source",
+      "conditions": "The handler at service.py line 4 accepts the key, amount and gateway callback. Line 8 defines durable state keyed by request key. Line 9 forwards that key and amount on every invocation. Line 10 replaces the stored row after charging. A retry therefore calls the gateway again, a conflicting amount can overwrite the original, and a timeout at line 9 leaves no durable binding for a new key.",
+      "missing": "The supplied smoke.py lines 4–5 cover one successful call. The gateway implementation and evidence of its durable deduplication are unavailable. The repair relies on the stated gateway contract.",
+      "approach": "Commit the binding first. Use BEGIN IMMEDIATE before reading the receipt and hold the write lock through the synchronous charge and receipt commit. A timeout propagates and rolls back the second transaction, leaving the binding available for retry. This serializes writers across all keys in the database.",
+      "alternatives": "Provider reconciliation requires a lookup API beyond the callback at service.py line 4. A process lock cannot coordinate separate processes or survive a restart. A durable ownership lease would require expiry and recovery rules for slow gateway calls.",
+      "verification": "Run python smoke.py. Reopen the database and replay the key. Race callers and assert one gateway invocation and identical receipts. Change the amount before and after a timeout and assert ValueError with no additional gateway calls. Simulate timeouts before and after posting and verify that retry reuses the key and produces one debit."
+    },
+    "evidence": [
+      {
+        "term": "charge",
+        "file": "service.py",
+        "line": 4,
+        "excerpt": "def pay(path, request_key, amount, charge):"
+      },
+      {
+        "term": "request_key",
+        "file": "service.py",
+        "line": 4,
+        "excerpt": "def pay(path, request_key, amount, charge):"
+      },
+      {
+        "term": "amount",
+        "file": "service.py",
+        "line": 4,
+        "excerpt": "def pay(path, request_key, amount, charge):"
+      }
+    ],
+    "files": [
+      "service.py"
+    ],
+    "tests": [
+      "Replay, race, reject conflicts and recover after lost reply with one debit"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "A process lock disappears after restart"
+    ]
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:35:42.710847+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "service.py lines 4–11 and smoke.py lines 1–5 in the supplied source",
+      "conditions": "The handler charges a payment and stores its receipt. The smoke test checks the returned receipt. Neither path answers questions from changing private documents.",
+      "missing": "The supplied files contain no document corpus, labeled queries or retrieval evaluation.",
+      "approach": "Evaluate payment behavior through the pay API and gateway call counts.",
+      "alternatives": "Direct document context and retrieval comparisons are outside the payment workflow.",
+      "verification": "The supplied handler and smoke test establish the scope. Retrieval recall and citation accuracy have no applicable test target."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  }
+]

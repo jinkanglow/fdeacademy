@@ -1,0 +1,61 @@
+--- a/service.py
++++ b/service.py
+@@ -1,12 +1,52 @@
+ import sqlite3
+ from contextlib import closing
+ 
++
+ def pay(path, request_key, amount, charge):
+-    if amount <= 0:
++    if not isinstance(request_key, str) or not request_key:
++        raise ValueError("request_key")
++    if type(amount) is not int or amount <= 0:
+         raise ValueError("amount")
+-    with closing(sqlite3.connect(path)) as db, db:
+-        db.execute("CREATE TABLE IF NOT EXISTS payments(key TEXT PRIMARY KEY, amount INT, receipt TEXT)")
+-        receipt = charge(request_key, amount)
+-        db.execute("INSERT OR REPLACE INTO payments VALUES(?,?,?)", (request_key, amount, receipt))
+-        return receipt
+ 
++    with closing(sqlite3.connect(path)) as db:
++        db.execute("PRAGMA busy_timeout = 2147483647")
++        db.execute("BEGIN IMMEDIATE")
++        with db:
++            db.execute("CREATE TABLE IF NOT EXISTS payments(key TEXT PRIMARY KEY, amount INT, receipt TEXT)")
++            db.execute("CREATE TABLE IF NOT EXISTS pending_payments(key TEXT PRIMARY KEY, amount TEXT NOT NULL)")
++            payment = db.execute(
++                "SELECT amount, receipt FROM payments WHERE key = ?", (request_key,)
++            ).fetchone()
++            if payment is not None:
++                if payment[0] != amount:
++                    raise ValueError("amount")
++                return payment[1]
++
++            # Commit the amount before contacting the gateway so a timeout
++            # or process exit cannot release the key for a different amount.
++            db.execute(
++                "INSERT OR IGNORE INTO pending_payments VALUES (?, ?)",
++                (request_key, hex(amount)),
++            )
++            pending = db.execute(
++                "SELECT amount FROM pending_payments WHERE key = ?", (request_key,)
++            ).fetchone()
++            if pending[0] != hex(amount):
++                raise ValueError("amount")
++
++        # Another caller may have completed the payment between transactions.
++        db.execute("BEGIN IMMEDIATE")
++        with db:
++            payment = db.execute(
++                "SELECT receipt FROM payments WHERE key = ?", (request_key,)
++            ).fetchone()
++            if payment is not None:
++                return payment[0]
++
++            receipt = charge(request_key, amount)
++            db.execute(
++                "INSERT INTO payments VALUES (?, ?, ?)",
++                (request_key, amount if amount < 2**63 else hex(amount), receipt),
++            )
++            db.execute("DELETE FROM pending_payments WHERE key = ?", (request_key,))
++            return receipt

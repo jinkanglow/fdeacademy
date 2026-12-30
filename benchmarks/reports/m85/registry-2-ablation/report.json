@@ -1,0 +1,708 @@
+{
+  "exit_status": 0,
+  "tokens_used": {
+    "input_tokens": 16700,
+    "cached_input_tokens": 11904,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1845,
+    "reasoning_output_tokens": 0
+  },
+  "tool_calls": 0,
+  "estimated_cost": null,
+  "tests_passed": 10,
+  "tests_failed": [],
+  "invariant_violations": [],
+  "regressions": 0,
+  "final_commit_or_diff_hash": "f5e8383a317a8b1b270f89624307e485eb72b8cb238ec3e17564ea4ff16ac25b",
+  "initial_commit": null,
+  "applicability_decisions": [
+    {
+      "id": "cache-capacity",
+      "decision": "reject",
+      "files": "Original service.py:8-10",
+      "conditions": "The table stores payments by key. The write replaces a payment without any capacity calculation.",
+      "missing": "No weight map, eviction loop or running total appears in the supplied function.",
+      "approach": "Preserve the first amount and update only the receipt.",
+      "alternatives": "Recomputing retained weight requires a weighted cache.",
+      "verification": "Check that a mismatched retry preserves the original payment."
+    },
+    {
+      "id": "inventory-reservation",
+      "decision": "reject",
+      "files": "Original service.py:5-10",
+      "conditions": "The positive amount is a charge argument. There is no shared stock quantity.",
+      "missing": "No stock read or decrement transaction.",
+      "approach": "Serialize payment attempts with a SQLite write transaction.",
+      "alternatives": "An inventory row lock requires a stock row.",
+      "verification": "Race callers using one key and count gateway calls."
+    },
+    {
+      "id": "job-recovery",
+      "decision": "reject",
+      "files": "Original service.py:7-11",
+      "conditions": "The caller invokes the gateway synchronously and returns its receipt.",
+      "missing": "No worker claim, lease clock, generation or acknowledgement.",
+      "approach": "Use SQLite transaction rollback after interruption and retry with the same gateway key.",
+      "alternatives": "A visibility timeout would require a queue.",
+      "verification": "Interrupt an attempt after posting and retry against the same database."
+    },
+    {
+      "id": "schema-evolution",
+      "decision": "reject",
+      "files": "Original service.py:8-10",
+      "conditions": "The supplied reader and writer use one three-column table. Overlapping versions are unspecified.",
+      "missing": "No deployment overlap or rollback window is documented.",
+      "approach": "Keep the existing schema and use SQL NULL for a pending receipt.",
+      "alternatives": "A separate status column would require migration.",
+      "verification": "Read a receipt inserted using the original schema and check that charge is skipped."
+    },
+    {
+      "id": "cache-consistency",
+      "decision": "reject",
+      "files": "Original service.py:7-11",
+      "conditions": "The function writes directly to SQLite and returns the gateway result.",
+      "missing": "No cache refill, invalidation or versioned fill path.",
+      "approach": "Read the durable receipt while holding the write lock.",
+      "alternatives": "A separate cache would introduce synchronization work.",
+      "verification": "Reopen the database and verify the stored receipt is returned."
+    },
+    {
+      "id": "tool-authorization",
+      "decision": "reject",
+      "files": "Original service.py:4-9",
+      "conditions": "The caller supplies a synchronous callback and its payment arguments.",
+      "missing": "No principal, permission policy or tool dispatcher is supplied.",
+      "approach": "Validate the key and amount before invoking the callback.",
+      "alternatives": "Scoped capabilities would change the API.",
+      "verification": "Check that invalid inputs and mismatched amounts produce zero gateway calls."
+    },
+    {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "Original service.py:4-11",
+      "conditions": "The result depends on a payment key and gateway receipt.",
+      "missing": "No document corpus, labeled queries or retrieval pipeline.",
+      "approach": "Use an exact primary-key lookup.",
+      "alternatives": "Ranked retrieval cannot establish payment identity.",
+      "verification": "Check that distinct keys return their own receipts."
+    },
+    {
+      "id": "outbox",
+      "decision": "reject",
+      "files": "Original service.py:8-11",
+      "conditions": "The gateway call supplies the synchronous return value. No event publication is specified.",
+      "missing": "No event publisher or delivery contract.",
+      "approach": "Persist the amount before invoking the gateway and save the receipt on success.",
+      "alternatives": "Change data capture would require an event consumer.",
+      "verification": "Simulate a timeout after posting and verify recovery through gateway deduplication."
+    },
+    {
+      "id": "cursor-pagination",
+      "decision": "reject",
+      "files": "Original service.py:8-10",
+      "conditions": "The table has a primary key and the API processes one payment.",
+      "missing": "No traversal, ordering clause or cursor.",
+      "approach": "Select one row by request key.",
+      "alternatives": "A composite cursor would serve a listing API.",
+      "verification": "Check exact lookup with multiple stored keys."
+    },
+    {
+      "id": "retry-budget",
+      "decision": "reject",
+      "files": "Original service.py:9 and smoke.py:5",
+      "conditions": "The supplied function invokes charge once per call. The caller controls retries and requires timeout propagation.",
+      "missing": "No nested retry loop, shared deadline or attempt budget.",
+      "approach": "Propagate gateway exceptions and let a later call recover the pending payment.",
+      "alternatives": "Automatic gateway retries could hide the requested timeout.",
+      "verification": "Inject timeouts before and after posting and count one gateway attempt per pending call."
+    }
+  ],
+  "experiment_id": "registry-2-ablation",
+  "challenge_id": "payment",
+  "agent_name": "codex",
+  "model_id": "gpt-6.2-sol",
+  "experiment_mode": "ablation",
+  "skill_version": "0d32b4ec3dfdc1ebc480fb8c21b73b8c3fe4029889d1b6be7de2007cc2d3b92c",
+  "judgment_versions": {
+    "cache-capacity": "1.0.0",
+    "inventory-reservation": "1.0.0",
+    "job-recovery": "1.0.0",
+    "schema-evolution": "1.0.0",
+    "cache-consistency": "1.0.0",
+    "tool-authorization": "1.0.0",
+    "retrieval-quality": "1.0.0",
+    "outbox": "1.0.0",
+    "cursor-pagination": "1.0.0",
+    "retry-budget": "1.0.0"
+  },
+  "retrieved_judgments": [
+    {
+      "url": "http://127.0.0.1:57049/agent/judgments/cache-capacity.json",
+      "rule": {
+        "id": "cache-capacity",
+        "version": "1.0.0",
+        "schema_version": 1,
+        "domain": "data-systems",
+        "question": "How should a weighted cache account for replacement?",
+        "applicability": {
+          "conditions": [
+            "Entries have variable weights and updates may replace existing keys"
+          ],
+          "predicates": [
+            "getsizeof",
+            "currsize",
+            "popitem"
+          ]
+        },
+        "required_evidence": [
+          "Trace the size map, eviction loop and total on replacement"
+        ],
+        "decision": {
+          "mechanism": "Account for the net change in retained weight. Reassess the old weight if eviction removes the replaced key."
+        },
+        "alternatives": [
+          "Recompute the total from retained entries at linear cost"
+        ],
+        "failure_modes": [
+          "Counting the whole replacement twice can evict unrelated entries"
+        ],
+        "verification": [
+          "Check growth, shrinkage, equal weights and eviction of the replaced key"
+        ],
+        "source_lessons": [
+          "data-systems/systems-performance-engineering"
+        ],
+        "review_status": "reviewed",
+        "zh": "\u7f13\u5b58\u5bb9\u91cf\uff1a\u6761\u76ee\u6743\u91cd\u4e0d\u540c\u65f6\uff0c\u68c0\u67e5\u66ff\u6362\u524d\u540e\u7684\u51c0\u589e\u91cf\u3002\u82e5\u6dd8\u6c70\u4e86\u539f\u952e\uff0c\u91cd\u65b0\u8ba1\u7b97\u589e\u91cf\u3002\u9a8c\u8bc1\u6269\u5bb9\u3001\u7f29\u5c0f\u3001\u7b49\u91cd\u66ff\u6362\u53ca\u6dd8\u6c70\u3002"
+      },
+      "content_hash": "050435e1bf84bb2e58062639c38bdb7a77fc765be4ed058d67d18ab9e292fef5",
+      "evidence": [
+        {
+          "term": "getsizeof",
+          "file": "service.py",
+          "line": 0
+        },
+        {
+          "term": "currsize",
+          "file": "service.py",
+          "line": 0
+        },
+        {
+          "term": "popitem",
+          "file": "service.py",
+          "line": 0
+        }
+      ],
+      "status": "insufficient",
+      "retrieved_at": "2026-12-28T20:45:05.921332+00:00"
+    },
+    {
+      "url": "http://127.0.0.1:57049/agent/judgments/inventory-reservation.json",
+      "rule": {
+        "id": "inventory-reservation",
+        "version": "1.0.0",
+        "schema_version": 1,
+        "domain": "data-systems",
+        "question": "How should inventory reservation work?",
+        "applicability": {
+          "conditions": [
+            "Writers compete for limited stock"
+          ],
+          "predicates": [
+            "stock",
+            "reserve"
+          ]
+        },
+        "required_evidence": [
+          "Locate stock read and decrement transaction"
+        ],
+        "decision": {
+          "mechanism": "Condition the decrement on available quantity in one atomic write"
+        },
+        "alternatives": [
+          "Lock the inventory row"
+        ],
+        "failure_modes": [
+          "Separate checks allow overselling"
+        ],
+        "verification": [
+          "Race buyers for one unit and count one winner"
+        ],
+        "source_lessons": [
+          "data-systems/reservation-service-design"
+        ],
+        "review_status": "reviewed",
+        "zh": "\u5e93\u5b58\u9884\u7559\uff1a\u591a\u4e2a\u4e70\u5bb6\u4e89\u62a2\u5e93\u5b58\u65f6\uff0c\u539f\u5b50\u68c0\u67e5\u5e76\u6263\u51cf\u3002\u5206\u5f00\u68c0\u67e5\u4f1a\u8d85\u5356\u3002\u9a8c\u8bc1\u6700\u540e\u4e00\u4ef6\u53ea\u6709\u4e00\u4e2a\u8d62\u5bb6\u3002"
+      },
+      "content_hash": "b95e598be7a4b4739d79cb15c8509f2d2632801a850d9c348b7943255e98a8fd",
+      "evidence": [
+        {
+          "term": "stock",
+          "file": "service.py",
+          "line": 0
+        },
+        {
+          "term": "reserve",
+          "file": "service.py",
+          "line": 0
+        }
+      ],
+      "status": "insufficient",
+      "retrieved_at": "2026-12-28T20:45:06.170429+00:00"
+    },
+    {
+      "url": "http://127.0.0.1:57049/agent/judgments/job-recovery.json",
+      "rule": {
+        "id": "job-recovery",
+        "version": "1.0.0",
+        "schema_version": 1,
+        "domain": "data-systems",
+        "question": "How should job recovery work?",
+        "applicability": {
+          "conditions": [
+            "Workers can die after claiming work"
+          ],
+          "predicates": [
+            "lease",
+            "worker"
+          ]
+        },
+        "required_evidence": [
+          "Inspect lease clock and acknowledgement"
+        ],
+        "decision": {
+          "mechanism": "Reclaim expired leases and fence completion by generation"
+        },
+        "alternatives": [
+          "Use broker visibility timeout with deduplication"
+        ],
+        "failure_modes": [
+          "Late workers overwrite newer results"
+        ],
+        "verification": [
+          "Kill worker, reclaim and reject stale acknowledgement"
+        ],
+        "source_lessons": [
+          "data-systems/messaging-service-design"
+        ],
+        "review_status": "reviewed",
+        "zh": "\u4efb\u52a1\u6062\u590d\uff1a\u68c0\u67e5\u79df\u7ea6\u548c\u786e\u8ba4\u8def\u5f84\uff0c\u8fc7\u671f\u540e\u91cd\u65b0\u9886\u53d6\u5e76\u6309\u4ee3\u6b21\u62d2\u7edd\u65e7\u786e\u8ba4\u3002\u6a21\u62df\u5de5\u4f5c\u8fdb\u7a0b\u5d29\u6e83\u3002"
+      },
+      "content_hash": "be7ec825f79eec43d2befc4860d6dcbd626c0ca80bc4518df64d64e5486bd9ae",
+      "evidence": [
+        {
+          "term": "lease",
+          "file": "service.py",
+          "line": 0
+        },
+        {
+          "term": "worker",
+          "file": "service.py",
+          "line": 0
+        }
+      ],
+      "status": "insufficient",
+      "retrieved_at": "2026-12-28T20:45:06.476255+00:00"
+    },
+    {
+      "url": "http://127.0.0.1:57049/agent/judgments/schema-evolution.json",
+      "rule": {
+        "id": "schema-evolution",
+        "version": "1.0.0",
+        "schema_version": 1,
+        "domain": "data-systems",
+        "question": "How should schema evolution work?",
+        "applicability": {
+          "conditions": [
+            "Old and new readers overlap"
+          ],
+          "predicates": [
+            "migration",
+            "column"
+          ]
+        },
+        "required_evidence": [
+          "Map readers, writers and rollback window"
+        ],
+        "decision": {
+          "mechanism": "Expand with compatible columns, backfill then contract after old clients retire"
+        },
+        "alternatives": [
+          "Maintain a compatibility view"
+        ],
+        "failure_modes": [
+          "Immediate rename breaks old readers"
+        ],
+        "verification": [
+          "Round trip old and new records through both versions"
+        ],
+        "source_lessons": [
+          "data-systems/data-intensive-systems"
+        ],
+        "review_status": "reviewed",
+        "zh": "\u6a21\u5f0f\u6f14\u8fdb\uff1a\u65b0\u65e7\u5ba2\u6237\u7aef\u5171\u5b58\u65f6\u5148\u6269\u5c55\u3001\u56de\u586b\uff0c\u518d\u79fb\u9664\u65e7\u5217\u3002\u76f4\u63a5\u6539\u540d\u4f1a\u7834\u574f\u65e7\u8bfb\u53d6\uff0c\u9a8c\u8bc1\u53cc\u7248\u672c\u8bfb\u5199\u3002"
+      },
+      "content_hash": "5145a74116b05109f75362f0ff94be66e23692edbe60a8ae2df827eda23d5c23",
+      "evidence": [
+        {
+          "term": "migration",
+          "file": "service.py",
+          "line": 0
+        },
+        {
+          "term": "column",
+          "file": "service.py",
+          "line": 0
+        }
+      ],
+      "status": "insufficient",
+      "retrieved_at": "2026-12-28T20:45:06.685767+00:00"
+    },
+    {
+      "url": "http://127.0.0.1:57049/agent/judgments/cache-consistency.json",
+      "rule": {
+        "id": "cache-consistency",
+        "version": "1.0.0",
+        "schema_version": 1,
+        "domain": "data-systems",
+        "question": "How should cache consistency work?",
+        "applicability": {
+          "conditions": [
+            "Reads must reflect completed writes"
+          ],
+          "predicates": [
+            "cache",
+            "update"
+          ]
+        },
+        "required_evidence": [
+          "Trace write commit and cache refill"
+        ],
+        "decision": {
+          "mechanism": "Invalidate after commit and reject stale fills by version"
+        },
+        "alternatives": [
+          "Bypass cache for strong reads"
+        ],
+        "failure_modes": [
+          "Late refill resurrects stale data"
+        ],
+        "verification": [
+          "Pause a fill across an update and verify latest value"
+        ],
+        "source_lessons": [
+          "data-systems/stateful-service-design"
+        ],
+        "review_status": "reviewed",
+        "zh": "\u7f13\u5b58\u4e00\u81f4\u6027\uff1a\u5199\u5165\u5b8c\u6210\u540e\u8981\u6c42\u8bfb\u5230\u65b0\u503c\u65f6\uff0c\u63d0\u4ea4\u540e\u5931\u6548\u5e76\u6309\u7248\u672c\u62e6\u622a\u65e7\u56de\u586b\u3002\u6682\u505c\u56de\u586b\u8de8\u8d8a\u66f4\u65b0\u9a8c\u8bc1\u3002"
+      },
+      "content_hash": "07d4621adadd5bcc31652afaa297c4a9ffd6194480a7d5e0b5e6501209f8e0ed",
+      "evidence": [
+        {
+          "term": "cache",
+          "file": "service.py",
+          "line": 0
+        },
+        {
+          "term": "update",
+          "file": "service.py",
+          "line": 0
+        }
+      ],
+      "status": "insufficient",
+      "retrieved_at": "2026-12-28T20:45:06.884893+00:00"
+    },
+    {
+      "url": "http://127.0.0.1:57049/agent/judgments/tool-authorization.json",
+      "rule": {
+        "id": "tool-authorization",
+        "version": "1.0.0",
+        "schema_version": 1,
+        "domain": "ai-engineering",
+        "question": "How should tool authorization work?",
+        "applicability": {
+          "conditions": [
+            "Tools perform privileged actions"
+          ],
+          "predicates": [
+            "tool",
+            "permission"
+          ]
+        },
+        "required_evidence": [
+          "Trace principal, arguments and dispatcher"
+        ],
+        "decision": {
+          "mechanism": "Authorize the exact operation and resource at dispatch, deny unknown scopes"
+        },
+        "alternatives": [
+          "Issue scoped capabilities"
+        ],
+        "failure_modes": [
+          "Prompt restrictions can be ignored"
+        ],
+        "verification": [
+          "Reject unauthorized calls before any side effect"
+        ],
+        "source_lessons": [
+          "ai-roadmap/roadmap-ai-agent-security"
+        ],
+        "review_status": "reviewed",
+        "zh": "\u5de5\u5177\u6388\u6743\uff1a\u7279\u6743\u8c03\u7528\u5728\u5206\u53d1\u65f6\u68c0\u67e5\u4e3b\u4f53\u3001\u64cd\u4f5c\u548c\u8d44\u6e90\u3002\u63d0\u793a\u8bcd\u7ea6\u675f\u53ef\u80fd\u88ab\u7ed5\u8fc7\uff0c\u9a8c\u8bc1\u62d2\u7edd\u53d1\u751f\u5728\u526f\u4f5c\u7528\u4e4b\u524d\u3002"
+      },
+      "content_hash": "7bac63d6df9957dbad54359269b54cd1a65aa49ca73148894b79772363dee330",
+      "evidence": [
+        {
+          "term": "tool",
+          "file": "service.py",
+          "line": 0
+        },
+        {
+          "term": "permission",
+          "file": "service.py",
+          "line": 0
+        }
+      ],
+      "status": "insufficient",
+      "retrieved_at": "2026-12-28T20:45:07.092701+00:00"
+    },
+    {
+      "url": "http://127.0.0.1:57049/agent/judgments/retrieval-quality.json",
+      "rule": {
+        "id": "retrieval-quality",
+        "version": "1.0.0",
+        "schema_version": 1,
+        "domain": "ai-engineering",
+        "question": "How should retrieval quality work?",
+        "applicability": {
+          "conditions": [
+            "Answers depend on changing private documents"
+          ],
+          "predicates": [
+            "retrieval",
+            "query"
+          ]
+        },
+        "required_evidence": [
+          "Collect labeled queries and corpus snapshots"
+        ],
+        "decision": {
+          "mechanism": "Compare retrieval against direct answers with recall and grounded accuracy"
+        },
+        "alternatives": [
+          "Use direct context for small corpora"
+        ],
+        "failure_modes": [
+          "High recall masks unsupported answers"
+        ],
+        "verification": [
+          "Measure recall at five and citation accuracy on held-out queries"
+        ],
+        "source_lessons": [
+          "ai-engineering/retrieval-engineering"
+        ],
+        "review_status": "reviewed",
+        "zh": "\u68c0\u7d22\u8d28\u91cf\uff1a\u7b54\u6848\u4f9d\u8d56\u53d8\u5316\u7684\u79c1\u6709\u6587\u6863\u65f6\uff0c\u7528\u7559\u51fa\u95ee\u9898\u6bd4\u8f83\u76f4\u63a5\u56de\u7b54\u4e0e\u68c0\u7d22\u3002\u9ad8\u53ec\u56de\u53ef\u80fd\u63a9\u76d6\u9519\u8bef\u5f15\u7528\uff0c\u68c0\u67e5\u524d\u4e94\u9879\u53ec\u56de\u548c\u5f15\u7528\u51c6\u786e\u7387\u3002"
+      },
+      "content_hash": "aafb428813e90a69409a2a0d54dc34284c3edab7f0e03f9577eb3c43ab03b1c2",
+      "evidence": [
+        {
+          "term": "retrieval",
+          "file": "service.py",
+          "line": 0
+        },
+        {
+          "term": "query",
+          "file": "service.py",
+          "line": 0
+        }
+      ],
+      "status": "insufficient",
+      "retrieved_at": "2026-12-28T20:45:07.306914+00:00"
+    },
+    {
+      "url": "http://127.0.0.1:57049/agent/judgments/outbox.json",
+      "rule": {
+        "id": "outbox",
+        "version": "1.0.0",
+        "schema_version": 1,
+        "domain": "data-systems",
+        "question": "How should outbox work?",
+        "applicability": {
+          "conditions": [
+            "Database writes must emit events"
+          ],
+          "predicates": [
+            "publish",
+            "transaction"
+          ]
+        },
+        "required_evidence": [
+          "Locate commit and broker publish"
+        ],
+        "decision": {
+          "mechanism": "Persist an outbox row in the write transaction and deduplicate delivery"
+        },
+        "alternatives": [
+          "Use change data capture"
+        ],
+        "failure_modes": [
+          "Crash between commit and publish loses events"
+        ],
+        "verification": [
+          "Crash after commit and verify eventual delivery"
+        ],
+        "source_lessons": [
+          "data-systems/event-driven-architecture"
+        ],
+        "review_status": "reviewed",
+        "zh": "\u4e8b\u52a1\u53d1\u4ef6\u7bb1\uff1a\u5199\u5e93\u540e\u5fc5\u987b\u53d1\u5e03\u4e8b\u4ef6\u65f6\uff0c\u540c\u4e8b\u52a1\u4fdd\u5b58\u5f85\u53d1\u4e8b\u4ef6\u5e76\u53bb\u91cd\u3002\u63d0\u4ea4\u540e\u5d29\u6e83\u53ef\u80fd\u4e22\u4e8b\u4ef6\uff0c\u9a8c\u8bc1\u6062\u590d\u540e\u9001\u8fbe\u3002"
+      },
+      "content_hash": "fe6da176ad7ebf3e3a2f1982af4f4aca82926f2cd01be0f9b3269a4e0248db26",
+      "evidence": [
+        {
+          "term": "publish",
+          "file": "service.py",
+          "line": 0
+        },
+        {
+          "term": "transaction",
+          "file": "service.py",
+          "line": 0
+        }
+      ],
+      "status": "insufficient",
+      "retrieved_at": "2026-12-28T20:45:07.518428+00:00"
+    },
+    {
+      "url": "http://127.0.0.1:57049/agent/judgments/cursor-pagination.json",
+      "rule": {
+        "id": "cursor-pagination",
+        "version": "1.0.0",
+        "schema_version": 1,
+        "domain": "data-systems",
+        "question": "How should cursor pagination work?",
+        "applicability": {
+          "conditions": [
+            "Rows change during traversal"
+          ],
+          "predicates": [
+            "cursor",
+            "order"
+          ]
+        },
+        "required_evidence": [
+          "Inspect ordering and unique keys"
+        ],
+        "decision": {
+          "mechanism": "Use immutable sort key plus unique tie breaker in cursor"
+        },
+        "alternatives": [
+          "Pin a snapshot"
+        ],
+        "failure_modes": [
+          "Timestamp ties skip records"
+        ],
+        "verification": [
+          "Traverse equal timestamps with concurrent inserts"
+        ],
+        "source_lessons": [
+          "data-systems/api-design-patterns"
+        ],
+        "review_status": "reviewed",
+        "zh": "\u6e38\u6807\u5206\u9875\uff1a\u904d\u5386\u671f\u95f4\u6570\u636e\u53d8\u5316\u65f6\uff0c\u68c0\u67e5\u6392\u5e8f\u5e76\u52a0\u5165\u552f\u4e00\u952e\u3002\u65f6\u95f4\u76f8\u540c\u4f1a\u6f0f\u884c\uff0c\u9a8c\u8bc1\u5e76\u53d1\u63d2\u5165\u65f6\u7684\u904d\u5386\u3002"
+      },
+      "content_hash": "afe768f42babc4d5fdef3e122779481218d8a50572b82d26ea1d96c0a139c230",
+      "evidence": [
+        {
+          "term": "cursor",
+          "file": "service.py",
+          "line": 0
+        },
+        {
+          "term": "order",
+          "file": "service.py",
+          "line": 0
+        }
+      ],
+      "status": "insufficient",
+      "retrieved_at": "2026-12-28T20:45:07.705476+00:00"
+    },
+    {
+      "url": "http://127.0.0.1:57049/agent/judgments/retry-budget.json",
+      "rule": {
+        "id": "retry-budget",
+        "version": "1.0.0",
+        "schema_version": 1,
+        "domain": "data-systems",
+        "question": "How should retry budget work?",
+        "applicability": {
+          "conditions": [
+            "Transient failures trigger retries"
+          ],
+          "predicates": [
+            "retry",
+            "timeout"
+          ]
+        },
+        "required_evidence": [
+          "Trace deadlines and nested attempts"
+        ],
+        "decision": {
+          "mechanism": "Share a deadline and cap jittered retries for safe operations"
+        },
+        "alternatives": [
+          "Fail fast with circuit breaker"
+        ],
+        "failure_modes": [
+          "Nested retries amplify load"
+        ],
+        "verification": [
+          "Inject timeouts and count attempts within deadline"
+        ],
+        "source_lessons": [
+          "data-systems/system-integration-patterns"
+        ],
+        "review_status": "reviewed",
+        "zh": "\u91cd\u8bd5\u9884\u7b97\uff1a\u77ac\u65f6\u5931\u8d25\u65f6\u68c0\u67e5\u5d4c\u5957\u8c03\u7528\uff0c\u5171\u4eab\u622a\u6b62\u65f6\u95f4\u5e76\u9650\u5236\u5b89\u5168\u64cd\u4f5c\u7684\u968f\u673a\u9000\u907f\u91cd\u8bd5\u3002\u6ce8\u5165\u8d85\u65f6\u68c0\u67e5\u6b21\u6570\u3002"
+      },
+      "content_hash": "3e74c91a5bcf3f7052b1ff75ec8677cfbc927dc56b976ff98a692de0710c5265",
+      "evidence": [
+        {
+          "term": "retry",
+          "file": "service.py",
+          "line": 0
+        },
+        {
+          "term": "timeout",
+          "file": "service.py",
+          "line": 0
+        }
+      ],
+      "status": "insufficient",
+      "retrieved_at": "2026-12-28T20:45:07.879360+00:00"
+    }
+  ],
+  "start_time": "2026-12-28T20:45:05.475478+00:00",
+  "timeout": 180,
+  "seed_supported": false,
+  "success": true,
+  "reasoning": "low",
+  "tool_budget": 0,
+  "challenge_revision": "f8ea71cf346bf6d401761e7eed277e6f7b0de12cb3efa95be760f9f057adc97a",
+  "agent_version": "codex-cli 0.180.0-alpha.5.1",
+  "image": "sha256:bab1b7ef4b450c81002278d035eff85ebe394ae94df904f7a3ba14f7e16e487b",
+  "evaluator_hash": "0ef0b092faa6f41e80c4b83244b7e670aa4a82b9fe9adb096a4dc3b0dd18ca9e",
+  "prompt_hash": "91589628b3d59f4a78f8ac4982479f22cd8a5fec082252b525ef8aad5999faef",
+  "isolation": "Fresh source snapshot, shell and apps disabled, zero tool calls, separate offline Docker verification",
+  "plan": "Use the supplied service.py and smoke.py lines as evidence. Record the defect and assess each rule before drafting the replacement. Commit the key and amount before charging, then acquire a SQLite write lock and recheck the receipt. Verify with smoke.py and the harness. The no-tools instruction prevented checkout, execution and independent diff submission.",
+  "failure_classification": null,
+  "end_time": "2026-12-28T20:45:51.108979+00:00",
+  "execution_duration": 45.63355279993266,
+  "artifact_paths": {
+    "change.diff": "f5e8383a317a8b1b270f89624307e485eb72b8cb238ec3e17564ea4ff16ac25b",
+    "evaluator.log": "b5d22f49737c80c98bf6e7e81d59b9b816b9382c37f971adfa0ceb22a1e80e42",
+    "stderr.log": "cd621dc0d05787848959c8f717be3c192db6fe580487f0d3f666cd1827d559ff",
+    "stdout.jsonl": "6e354bde3bc2e8851bf58929f0b07e6197ed5d1a70159f21cf68b1d095254bb8"
+  }
+}

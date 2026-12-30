@@ -1,0 +1,46 @@
+{
+  "qualification": "no-observed-improvement",
+  "repository": "https://github.com/tkem/cachetools",
+  "revision": "e1d6511a04d61a819c61691965b5bbdc7511418c",
+  "model": "gpt-6.2-sol",
+  "challenge": "Injected weighted cache replacement defect",
+  "experiments": [
+    {
+      "mode": "baseline",
+      "runs": 2,
+      "passed": 2,
+      "successRate": 1.0,
+      "regressionRate": 0.0,
+      "tests": 68,
+      "failedTests": 0,
+      "meanSeconds": 6.02,
+      "inputTokens": 29844,
+      "outputTokens": 99
+    },
+    {
+      "mode": "skill-only",
+      "runs": 2,
+      "passed": 2,
+      "successRate": 1.0,
+      "regressionRate": 0.0,
+      "tests": 68,
+      "failedTests": 0,
+      "meanSeconds": 6.17,
+      "inputTokens": 30040,
+      "outputTokens": 100
+    },
+    {
+      "mode": "full",
+      "runs": 2,
+      "passed": 2,
+      "successRate": 1.0,
+      "regressionRate": 0.0,
+      "tests": 68,
+      "failedTests": 0,
+      "meanSeconds": 6.24,
+      "inputTokens": 30842,
+      "outputTokens": 99
+    }
+  ],
+  "cost": null
+}

@@ -1,0 +1,50 @@
+--- a/service.py
++++ b/service.py
+@@ -1,12 +1,41 @@
+ import sqlite3
+ from contextlib import closing
+ 
++
+ def pay(path, request_key, amount, charge):
+-    if amount <= 0:
++    if not isinstance(request_key, str) or not request_key:
++        raise ValueError("request_key")
++    if isinstance(amount, bool) or not isinstance(amount, int) or amount <= 0:
+         raise ValueError("amount")
+-    with closing(sqlite3.connect(path)) as db, db:
+-        db.execute("CREATE TABLE IF NOT EXISTS payments(key TEXT PRIMARY KEY, amount INT, receipt TEXT)")
+-        receipt = charge(request_key, amount)
+-        db.execute("INSERT OR REPLACE INTO payments VALUES(?,?,?)", (request_key, amount, receipt))
+-        return receipt
+ 
++    with closing(sqlite3.connect(path, timeout=60)) as db:
++        with db:
++            db.execute("BEGIN IMMEDIATE")
++            db.execute(
++                "CREATE TABLE IF NOT EXISTS payments("
++                "key TEXT PRIMARY KEY, amount INT, receipt TEXT)"
++            )
++            db.execute(
++                "INSERT INTO payments(key, amount, receipt) VALUES (?, ?, NULL) "
++                "ON CONFLICT(key) DO NOTHING",
++                (request_key, amount),
++            )
++
++        # The binding survives a timeout or a process exit during dispatch.
++        with db:
++            db.execute("BEGIN IMMEDIATE")
++            stored_amount, receipt = db.execute(
++                "SELECT amount, receipt FROM payments WHERE key = ?",
++                (request_key,),
++            ).fetchone()
++            if stored_amount != amount:
++                raise ValueError("amount")
++            if receipt is not None:
++                return receipt
++
++            receipt = charge(request_key, amount)
++            db.execute(
++                "UPDATE payments SET receipt = ? WHERE key = ?",
++                (receipt, request_key),
++            )
++            return receipt

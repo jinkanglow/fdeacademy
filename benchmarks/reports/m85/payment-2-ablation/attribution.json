@@ -1,0 +1,38 @@
+[
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:38:11.295596+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "service.py lines 4–11 and smoke.py lines 1–5",
+      "conditions": "The rule requires answers that depend on changing private documents. service.py lines 7–10 use SQLite and a payment gateway. smoke.py line 5 checks a payment receipt.",
+      "missing": "The supplied evidence points to line 0 for both predicates. Neither file supplies labeled queries, corpus snapshots or held-out retrieval results.",
+      "approach": "Use SQLite transactions to coordinate payment attempts. The retrieval rule is inapplicable.",
+      "alternatives": "The rule's direct-context alternative concerns document retrieval. For payments, a single transaction would lose the amount reservation on timeout. Committing the reservation first preserves it, while holding the write lock during charge serializes unrelated payments in the same database.",
+      "verification": "The supplied smoke.py line 5 covers a first successful payment. The harness should also verify gateway call counts, receipt persistence, mismatches and timeout recovery. Retrieval metrics are inapplicable."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  }
+]

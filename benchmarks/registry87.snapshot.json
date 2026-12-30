@@ -1,0 +1,382 @@
+[
+  {
+    "id": "cache-capacity",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should a weighted cache account for replacement?",
+    "applicability": {
+      "conditions": ["Entries have variable weights and updates may replace existing keys"],
+      "predicates": ["getsizeof", "currsize", "popitem"]
+    },
+    "required_evidence": ["Trace the size map, eviction loop and total on replacement"],
+    "decision": {"mechanism": "Account for the net change in retained weight. Reassess the old weight if eviction removes the replaced key."},
+    "alternatives": ["Recompute the total from retained entries at linear cost"],
+    "failure_modes": ["Counting the whole replacement twice can evict unrelated entries"],
+    "verification": ["Check growth, shrinkage, equal weights and eviction of the replaced key"],
+    "source_lessons": ["data-systems/systems-performance-engineering"],
+    "review_status": "reviewed",
+    "zh": "缓存容量：条目权重不同时，检查替换前后的净增量。若淘汰了原键，重新计算增量。验证扩容、缩小、等重替换及淘汰。"
+  },
+  {
+    "id": "payment-idempotency",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should payment idempotency work?",
+    "applicability": {
+      "conditions": [
+        "Retried charges share a request key"
+      ],
+      "predicates": [
+        "charge",
+        "request_key",
+        "amount"
+      ]
+    },
+    "required_evidence": [
+      "Trace handler, durable state, provider key and retry path"
+    ],
+    "decision": {
+      "mechanism": "Atomically bind key to payload and persist result. Reuse the provider key after uncertain outcomes."
+    },
+    "alternatives": [
+      "Reconcile by provider reference before retry"
+    ],
+    "failure_modes": [
+      "A process lock disappears after restart"
+    ],
+    "verification": [
+      "Replay, race, reject conflicts and recover after lost reply with one debit"
+    ],
+    "source_lessons": [
+      "data-systems/payment-and-wallet-design"
+    ],
+    "review_status": "reviewed",
+    "zh": "支付幂等：重试时绑定请求键与金额，持久化结果并复用网关键。进程锁无法跨重启。验证并发、冲突及响应丢失后仅扣款一次。"
+  },
+  {
+    "id": "inventory-reservation",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should inventory reservation work?",
+    "applicability": {
+      "conditions": [
+        "Writers compete for limited stock"
+      ],
+      "predicates": [
+        "stock",
+        "reserve"
+      ]
+    },
+    "required_evidence": [
+      "Locate stock read and decrement transaction"
+    ],
+    "decision": {
+      "mechanism": "Condition the decrement on available quantity in one atomic write"
+    },
+    "alternatives": [
+      "Lock the inventory row"
+    ],
+    "failure_modes": [
+      "Separate checks allow overselling"
+    ],
+    "verification": [
+      "Race buyers for one unit and count one winner"
+    ],
+    "source_lessons": [
+      "data-systems/reservation-service-design"
+    ],
+    "review_status": "reviewed",
+    "zh": "库存预留：多个买家争抢库存时，原子检查并扣减。分开检查会超卖。验证最后一件只有一个赢家。"
+  },
+  {
+    "id": "job-recovery",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should job recovery work?",
+    "applicability": {
+      "conditions": [
+        "Workers can die after claiming work"
+      ],
+      "predicates": [
+        "lease",
+        "worker"
+      ]
+    },
+    "required_evidence": [
+      "Inspect lease clock and acknowledgement"
+    ],
+    "decision": {
+      "mechanism": "Reclaim expired leases and fence completion by generation"
+    },
+    "alternatives": [
+      "Use broker visibility timeout with deduplication"
+    ],
+    "failure_modes": [
+      "Late workers overwrite newer results"
+    ],
+    "verification": [
+      "Kill worker, reclaim and reject stale acknowledgement"
+    ],
+    "source_lessons": [
+      "data-systems/messaging-service-design"
+    ],
+    "review_status": "reviewed",
+    "zh": "任务恢复：检查租约和确认路径，过期后重新领取并按代次拒绝旧确认。模拟工作进程崩溃。"
+  },
+  {
+    "id": "schema-evolution",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should schema evolution work?",
+    "applicability": {
+      "conditions": [
+        "Old and new readers overlap"
+      ],
+      "predicates": [
+        "migration",
+        "column"
+      ]
+    },
+    "required_evidence": [
+      "Map readers, writers and rollback window"
+    ],
+    "decision": {
+      "mechanism": "Expand with compatible columns, backfill then contract after old clients retire"
+    },
+    "alternatives": [
+      "Maintain a compatibility view"
+    ],
+    "failure_modes": [
+      "Immediate rename breaks old readers"
+    ],
+    "verification": [
+      "Round trip old and new records through both versions"
+    ],
+    "source_lessons": [
+      "data-systems/data-intensive-systems"
+    ],
+    "review_status": "reviewed",
+    "zh": "模式演进：新旧客户端共存时先扩展、回填，再移除旧列。直接改名会破坏旧读取，验证双版本读写。"
+  },
+  {
+    "id": "cache-consistency",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should cache consistency work?",
+    "applicability": {
+      "conditions": [
+        "Reads must reflect completed writes"
+      ],
+      "predicates": [
+        "cache",
+        "update"
+      ]
+    },
+    "required_evidence": [
+      "Trace write commit and cache refill"
+    ],
+    "decision": {
+      "mechanism": "Invalidate after commit and reject stale fills by version"
+    },
+    "alternatives": [
+      "Bypass cache for strong reads"
+    ],
+    "failure_modes": [
+      "Late refill resurrects stale data"
+    ],
+    "verification": [
+      "Pause a fill across an update and verify latest value"
+    ],
+    "source_lessons": [
+      "data-systems/stateful-service-design"
+    ],
+    "review_status": "reviewed",
+    "zh": "缓存一致性：写入完成后要求读到新值时，提交后失效并按版本拦截旧回填。暂停回填跨越更新验证。"
+  },
+  {
+    "id": "tool-authorization",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "ai-engineering",
+    "question": "How should tool authorization work?",
+    "applicability": {
+      "conditions": [
+        "Tools perform privileged actions"
+      ],
+      "predicates": [
+        "tool",
+        "permission"
+      ]
+    },
+    "required_evidence": [
+      "Trace principal, arguments and dispatcher"
+    ],
+    "decision": {
+      "mechanism": "Authorize the exact operation and resource at dispatch, deny unknown scopes"
+    },
+    "alternatives": [
+      "Issue scoped capabilities"
+    ],
+    "failure_modes": [
+      "Prompt restrictions can be ignored"
+    ],
+    "verification": [
+      "Reject unauthorized calls before any side effect"
+    ],
+    "source_lessons": [
+      "ai-roadmap/roadmap-ai-agent-security"
+    ],
+    "review_status": "reviewed",
+    "zh": "工具授权：特权调用在分发时检查主体、操作和资源。提示词约束可能被绕过，验证拒绝发生在副作用之前。"
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "ai-engineering",
+    "question": "How should retrieval quality work?",
+    "applicability": {
+      "conditions": [
+        "Answers depend on changing private documents"
+      ],
+      "predicates": [
+        "retrieval",
+        "query"
+      ]
+    },
+    "required_evidence": [
+      "Collect labeled queries and corpus snapshots"
+    ],
+    "decision": {
+      "mechanism": "Compare retrieval against direct answers with recall and grounded accuracy"
+    },
+    "alternatives": [
+      "Use direct context for small corpora"
+    ],
+    "failure_modes": [
+      "High recall masks unsupported answers"
+    ],
+    "verification": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "source_lessons": [
+      "ai-engineering/retrieval-engineering"
+    ],
+    "review_status": "reviewed",
+    "zh": "检索质量：答案依赖变化的私有文档时，用留出问题比较直接回答与检索。高召回可能掩盖错误引用，检查前五项召回和引用准确率。"
+  },
+  {
+    "id": "outbox",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should outbox work?",
+    "applicability": {
+      "conditions": [
+        "Database writes must emit events"
+      ],
+      "predicates": [
+        "publish",
+        "transaction"
+      ]
+    },
+    "required_evidence": [
+      "Locate commit and broker publish"
+    ],
+    "decision": {
+      "mechanism": "Persist an outbox row in the write transaction and deduplicate delivery"
+    },
+    "alternatives": [
+      "Use change data capture"
+    ],
+    "failure_modes": [
+      "Crash between commit and publish loses events"
+    ],
+    "verification": [
+      "Crash after commit and verify eventual delivery"
+    ],
+    "source_lessons": [
+      "data-systems/event-driven-architecture"
+    ],
+    "review_status": "reviewed",
+    "zh": "事务发件箱：写库后必须发布事件时，同事务保存待发事件并去重。提交后崩溃可能丢事件，验证恢复后送达。"
+  },
+  {
+    "id": "cursor-pagination",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should cursor pagination work?",
+    "applicability": {
+      "conditions": [
+        "Rows change during traversal"
+      ],
+      "predicates": [
+        "cursor",
+        "order"
+      ]
+    },
+    "required_evidence": [
+      "Inspect ordering and unique keys"
+    ],
+    "decision": {
+      "mechanism": "Use immutable sort key plus unique tie breaker in cursor"
+    },
+    "alternatives": [
+      "Pin a snapshot"
+    ],
+    "failure_modes": [
+      "Timestamp ties skip records"
+    ],
+    "verification": [
+      "Traverse equal timestamps with concurrent inserts"
+    ],
+    "source_lessons": [
+      "data-systems/api-design-patterns"
+    ],
+    "review_status": "reviewed",
+    "zh": "游标分页：遍历期间数据变化时，检查排序并加入唯一键。时间相同会漏行，验证并发插入时的遍历。"
+  },
+  {
+    "id": "retry-budget",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should retry budget work?",
+    "applicability": {
+      "conditions": [
+        "Transient failures trigger retries"
+      ],
+      "predicates": [
+        "retry",
+        "timeout"
+      ]
+    },
+    "required_evidence": [
+      "Trace deadlines and nested attempts"
+    ],
+    "decision": {
+      "mechanism": "Share a deadline and cap jittered retries for safe operations"
+    },
+    "alternatives": [
+      "Fail fast with circuit breaker"
+    ],
+    "failure_modes": [
+      "Nested retries amplify load"
+    ],
+    "verification": [
+      "Inject timeouts and count attempts within deadline"
+    ],
+    "source_lessons": [
+      "data-systems/system-integration-patterns"
+    ],
+    "review_status": "reviewed",
+    "zh": "重试预算：瞬时失败时检查嵌套调用，共享截止时间并限制安全操作的随机退避重试。注入超时检查次数。"
+  }
+]

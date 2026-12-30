@@ -1,0 +1,37 @@
+{
+  "id": "payment-idempotency",
+  "version": "1.0.0",
+  "schema_version": 1,
+  "domain": "data-systems",
+  "question": "How should payment idempotency work?",
+  "applicability": {
+    "conditions": [
+      "Retried charges share a request key"
+    ],
+    "predicates": [
+      "charge",
+      "request_key",
+      "amount"
+    ]
+  },
+  "required_evidence": [
+    "Trace handler, durable state, provider key and retry path"
+  ],
+  "decision": {
+    "mechanism": "Atomically bind key to payload and persist result. Reuse the provider key after uncertain outcomes."
+  },
+  "alternatives": [
+    "Reconcile by provider reference before retry"
+  ],
+  "failure_modes": [
+    "A process lock disappears after restart"
+  ],
+  "verification": [
+    "Replay, race, reject conflicts and recover after lost reply with one debit"
+  ],
+  "source_lessons": [
+    "data-systems/payment-and-wallet-design"
+  ],
+  "review_status": "reviewed",
+  "zh": "支付幂等：重试时绑定请求键与金额，持久化结果并复用网关键。进程锁无法跨重启。验证并发、冲突及响应丢失后仅扣款一次。"
+}

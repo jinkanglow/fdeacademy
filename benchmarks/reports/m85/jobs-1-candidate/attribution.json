@@ -1,0 +1,121 @@
+[
+  {
+    "id": "job-recovery",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:39:04.269547+00:00",
+    "status": "supported",
+    "decision": {
+      "id": "job-recovery",
+      "decision": "apply",
+      "files": "service.py:1-5,7-9 and smoke.py:2-4",
+      "conditions": "service.py:1-5 records a worker and a deadline of now + 10. A worker can stop after claim returns, leaving the job in the state shown at smoke.py:3 before the acknowledgement at smoke.py:4. The recovery requirement covers that interruption.",
+      "missing": "service.py:7 accepts only job, worker and now. It has no claim generation argument. A delayed acknowledgement from an earlier claim using the same worker ID is indistinguishable from a current acknowledgement during the new lease.",
+      "approach": "Allow takeover at now >= lease and require a matching worker and now < lease to finish. Reject completed jobs in both paths. Preserve the supplied signatures and use worker identity as the ownership check. Full generation fencing requires a claim token carried back by the caller.",
+      "alternatives": "A broker visibility timeout with deduplication requires broker integration. A per-claim token would distinguish repeated claims by the same worker but would change the acknowledgement contract.",
+      "verification": "Run smoke.py:2-4. Claim as A at 0, omit finish, reject B at 9, reject A's finish at 10, then claim as B at 10. Reject A at 11 without mutation, accept B at 19 and reject further claims and finishes. Check that an empty job rejects finish."
+    },
+    "evidence": [
+      {
+        "term": "lease",
+        "file": "service.py",
+        "line": 4,
+        "excerpt": "    job.update(worker=worker, lease=now+10)"
+      },
+      {
+        "term": "worker",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def claim(job, worker, now):"
+      }
+    ],
+    "files": [
+      "service.py"
+    ],
+    "tests": [
+      "Kill worker, reclaim and reject stale acknowledgement"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Late workers overwrite newer results"
+    ]
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:39:04.467216+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "service.py:1-5,7-9 and smoke.py:1-4",
+      "conditions": "The supplied functions operate on job ownership and completion. The smoke case uses an empty dictionary and a worker ID. There is no query, retrieval path or dependency on changing private documents.",
+      "missing": "No labeled queries or corpus snapshots appear in the supplied lines.",
+      "approach": "Keep the change within the job lifecycle.",
+      "alternatives": "Direct document context has no role in these operations.",
+      "verification": "Recall and citation accuracy require a retrieval path and held-out queries, neither of which appears in service.py:1-9 or smoke.py:1-4."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  },
+  {
+    "id": "payment-idempotency",
+    "version": "1.1.0",
+    "retrieved_at": "2026-12-28T20:39:04.671123+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "payment-idempotency",
+      "decision": "reject",
+      "files": "service.py:1-5,7-9 and smoke.py:1-4",
+      "conditions": "The supplied paths contain no charge, amount, request key or payment retry. The only state changes are ownership, lease and completion.",
+      "missing": "No payment handler, durable ledger, provider key or gateway retry path appears in the supplied lines.",
+      "approach": "Use the job's completion flag to reject repeat operations.",
+      "alternatives": "Provider reconciliation requires a payment reference absent from this interface.",
+      "verification": "The supplied paths expose no debit or gateway call to count during replay, races or lost replies."
+    },
+    "evidence": [
+      {
+        "term": "charge",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "request_key",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "amount",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Replay, race, reject conflicts and recover after lost reply with one debit",
+      "Count gateway calls separately from ledger entries during overlapping successful retries."
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "A process lock disappears after restart",
+      "A slow gateway can block unrelated writes if a database-wide lock spans dispatch."
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:36:12.135166+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "service.py lines 4–11 and smoke.py lines 1–5 in the supplied excerpts",
+      "conditions": "The rule requires answers that depend on changing private documents, retrieval and a query. service.py lines 4–11 implement SQLite payment storage and a gateway call. smoke.py line 5 checks a payment receipt.",
+      "missing": "The supplied evidence points to service.py line 0. Neither excerpt supplies labeled queries, corpus snapshots or held-out retrieval results.",
+      "approach": "Reject the rule for this payment repair. Use the stored amount and receipt to determine whether to call the gateway.",
+      "alternatives": "Direct context for a small corpus would still require a document-answering task. The supplied payment path has no such task.",
+      "verification": "The supplied excerpts establish the payment scope. Recall at five and citation accuracy have no applicable inputs here."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  }
+]

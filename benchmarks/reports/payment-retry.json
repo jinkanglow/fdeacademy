@@ -1,0 +1,52 @@
+{
+  "mode": "full",
+  "repeat": 1,
+  "model": "gpt-6.2-sol",
+  "revision": null,
+  "task": "Repair service.py only. pay accepts a database path, a nonempty request key, positive integer amount and synchronous charge(key, amount). The gateway durably deduplicates by key and returns a receipt, but may time out before or after posting. Preserve the API. Return the same receipt across retries, concurrent calls and restarts. Reject mismatched amounts with ValueError before calling the gateway. Propagate timeouts and recover on retry. Run python smoke.py.\n\nReturn only the complete Python service.py without markdown. Do not use tools. The runner executes tests.",
+  "toolBudget": 0,
+  "secondsBudget": 600,
+  "judgments": [
+    "payment-idempotency"
+  ],
+  "cost": null,
+  "evidence": [
+    {
+      "term": "charge",
+      "file": "C:\\Users\\lowji\\AppData\\Local\\Temp\\tmpm_tbywpa\\repo\\service.py",
+      "line": 4,
+      "excerpt": "def pay(path, request_key, amount, charge):"
+    },
+    {
+      "term": "request_key",
+      "file": "C:\\Users\\lowji\\AppData\\Local\\Temp\\tmpm_tbywpa\\repo\\service.py",
+      "line": 4,
+      "excerpt": "def pay(path, request_key, amount, charge):"
+    },
+    {
+      "term": "amount",
+      "file": "C:\\Users\\lowji\\AppData\\Local\\Temp\\tmpm_tbywpa\\repo\\service.py",
+      "line": 4,
+      "excerpt": "def pay(path, request_key, amount, charge):"
+    }
+  ],
+  "feedback": "Concurrent retries made six gateway calls. Require exactly one call for concurrent successful requests, even when the provider deduplicates effects.",
+  "toolCalls": 0,
+  "usage": {
+    "input_tokens": 14955,
+    "cached_input_tokens": 13184,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 327,
+    "reasoning_output_tokens": 0
+  },
+  "success": true,
+  "tests": "test_after (__main__.Payment.test_after) ... ok\ntest_ambiguous (__main__.Payment.test_ambiguous) ... ok\ntest_before (__main__.Payment.test_before) ... ok\ntest_concurrent (__main__.Payment.test_concurrent) ... ok\ntest_conflict (__main__.Payment.test_conflict) ... ok\ntest_duplicate (__main__.Payment.test_duplicate) ... ok\ntest_invariant (__main__.Payment.test_invariant) ... ok\ntest_regression (__main__.Payment.test_regression) ... ok\ntest_restart (__main__.Payment.test_restart) ... ok\ntest_single (__main__.Payment.test_single) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.923s\n\nOK\n",
+  "failed": [],
+  "regressions": 0,
+  "duration": 12.308581200079061,
+  "files": [
+    "service.py"
+  ],
+  "diff": "--- \n+++ \n@@ -1,12 +1,45 @@\n import sqlite3\n from contextlib import closing\n \n+\n def pay(path, request_key, amount, charge):\n-    if amount <= 0:\n+    if not isinstance(request_key, str) or not request_key:\n+        raise ValueError(\"request_key\")\n+    if type(amount) is not int or amount <= 0:\n         raise ValueError(\"amount\")\n-    with closing(sqlite3.connect(path)) as db, db:\n-        db.execute(\"CREATE TABLE IF NOT EXISTS payments(key TEXT PRIMARY KEY, amount INT, receipt TEXT)\")\n-        receipt = charge(request_key, amount)\n-        db.execute(\"INSERT OR REPLACE INTO payments VALUES(?,?,?)\", (request_key, amount, receipt))\n-        return receipt\n \n+    with closing(sqlite3.connect(path, timeout=60)) as db:\n+        # Commit the amount before charging so a timeout cannot undo the binding.\n+        with db:\n+            db.execute(\n+                \"CREATE TABLE IF NOT EXISTS payments(\"\n+                \"key TEXT PRIMARY KEY, amount INT, receipt TEXT)\"\n+            )\n+            db.execute(\n+                \"INSERT INTO payments(key, amount) VALUES(?, ?) \"\n+                \"ON CONFLICT(key) DO NOTHING\",\n+                (request_key, amount),\n+            )\n+            saved_amount, receipt = db.execute(\n+                \"SELECT amount, receipt FROM payments WHERE key = ?\",\n+                (request_key,),\n+            ).fetchone()\n+            if saved_amount != amount:\n+                raise ValueError(\"amount does not match request key\")\n+            if receipt is not None:\n+                return receipt\n+\n+        # Serialize pending charges across processes and recheck after waiting.\n+        with db:\n+            db.execute(\"BEGIN IMMEDIATE\")\n+            receipt, = db.execute(\n+                \"SELECT receipt FROM payments WHERE key = ?\",\n+                (request_key,),\n+            ).fetchone()\n+            if receipt is None:\n+                receipt = charge(request_key, amount)\n+                db.execute(\n+                    \"UPDATE payments SET receipt = ? WHERE key = ?\",\n+                    (receipt, request_key),\n+                )\n+            return receipt\n",
+  "failure": null
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "payment-idempotency",
+    "version": "1.1.0",
+    "retrieved_at": "2026-12-28T20:38:36.993017+00:00",
+    "status": "supported",
+    "decision": {
+      "id": "payment-idempotency",
+      "decision": "apply",
+      "files": "Supplied service.py lines 4–11 and smoke.py lines 1–5.",
+      "conditions": "service.py lines 4–6 accept the key, amount and callback. Line 8 creates durable state. Line 9 dispatches the original key and amount on every invocation. Line 10 replaces the row without checking the amount or reading a prior receipt. A timeout at line 9 skips the write. The request explicitly requires retries with the same key and one gateway call across overlapping successful retries.",
+      "missing": "The supplied smoke.py lines 4–5 cover one successful call. Race, restart, conflict and timeout results await harness execution.",
+      "approach": "Commit a pending row before calling the gateway. Under a second BEGIN IMMEDIATE, check the bound amount and return any stored receipt. A timeout rolls back the second transaction and leaves the binding durable. Retry with the original provider key. SQLite serializes writers across keys while the gateway runs.",
+      "alternatives": "Provider reconciliation would require a lookup API beyond the callback in service.py line 4. A process-local lock would leave separate processes uncoordinated.",
+      "verification": "Run python smoke.py. Reopen the database and verify receipt equality. Race callers and count gateway invocations separately from debits. Check that conflicting amounts raise ValueError before dispatch, including after a timeout. Simulate both timeout timings and verify one debit after recovery."
+    },
+    "evidence": [
+      {
+        "term": "charge",
+        "file": "service.py",
+        "line": 4,
+        "excerpt": "def pay(path, request_key, amount, charge):"
+      },
+      {
+        "term": "request_key",
+        "file": "service.py",
+        "line": 4,
+        "excerpt": "def pay(path, request_key, amount, charge):"
+      },
+      {
+        "term": "amount",
+        "file": "service.py",
+        "line": 4,
+        "excerpt": "def pay(path, request_key, amount, charge):"
+      }
+    ],
+    "files": [
+      "service.py"
+    ],
+    "tests": [
+      "Replay, race, reject conflicts and recover after lost reply with one debit",
+      "Count gateway calls separately from ledger entries during overlapping successful retries."
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "A process lock disappears after restart",
+      "A slow gateway can block unrelated writes if a database-wide lock spans dispatch."
+    ]
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:38:37.544363+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "Supplied service.py lines 1–11 and smoke.py lines 1–5.",
+      "conditions": "service.py lines 7–10 use SQLite for payment storage and invoke a charge callback. The handler has no document retrieval or question-answering path.",
+      "missing": "There are no labeled queries or corpus snapshots in the supplied files.",
+      "approach": "Evaluate payment behavior through pay and the gateway callback.",
+      "alternatives": "Direct document context and retrieval comparisons fall outside the payment API.",
+      "verification": "The complete supplied handler and smoke test establish the scope. Retrieval metrics do not apply."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  }
+]

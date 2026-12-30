@@ -1,0 +1,121 @@
+[
+  {
+    "id": "cache-consistency",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:41:27.681059+00:00",
+    "status": "supported",
+    "decision": {
+      "id": "cache-consistency",
+      "decision": "apply",
+      "files": "service.py:1–3 and service.py:5–7, as supplied. smoke.py:1–4.",
+      "conditions": "The task requires completed writes to remain visible against stale fills. service.py:1–3 publishes the committed value and smoke.py:3–4 reads it directly from the cache. service.py:5–7 publishes the delayed read to the same key.",
+      "missing": "The supplied source shows publication and refill, but provides no upstream commit or fetch implementation. The task defines update as the committed publication boundary and passes the fetched value into fill.",
+      "approach": "Use the stored tuple's version as the per-key high-water mark. Compare and publish under one lock on both paths. Replace the old tuple directly because smoke.py:4 requires the committed value to be present immediately. Accept equal versions.",
+      "alternatives": "Bypassing the cache for strong reads would require a separate read API. Per-cache locks would reduce contention but require managing lock ownership and lifetime for plain dictionaries. A shared lock serializes short writes across caches.",
+      "verification": "Pause a version 1 fill before calling fill, complete update at version 2, then resume the fill. Expect False and the version 2 tuple. Also check stale updates, equal versions, newer fills and concurrent writers."
+    },
+    "evidence": [
+      {
+        "term": "cache",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def update(cache, key, version, value):"
+      },
+      {
+        "term": "update",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def update(cache, key, version, value):"
+      }
+    ],
+    "files": [
+      "service.py"
+    ],
+    "tests": [
+      "Pause a fill across an update and verify latest value"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Late refill resurrects stale data"
+    ]
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:41:27.964713+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "service.py:1–7 and smoke.py:1–4, as supplied.",
+      "conditions": "The two functions publish tuples and the smoke test checks a dictionary entry. These lines provide no evidence of queries or answers based on changing private documents.",
+      "missing": "No labeled queries or corpus snapshots appear in the supplied files.",
+      "approach": "Exclude retrieval evaluation from the cache repair.",
+      "alternatives": "Direct context for a small corpus has no corresponding operation in the supplied code.",
+      "verification": "Reviewed both function bodies and the smoke assertion for a retrieval path. Neither contains one."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  },
+  {
+    "id": "payment-idempotency",
+    "version": "1.1.0",
+    "retrieved_at": "2026-12-28T20:41:28.203175+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "payment-idempotency",
+      "decision": "reject",
+      "files": "service.py:1–7 and smoke.py:1–4, as supplied.",
+      "conditions": "The key identifies a cache entry in service.py:2 and :6. The supplied functions and smoke test show no charge, amount or shared request key for payment retries.",
+      "missing": "No payment handler, durable payment state, provider key or retry path appears in the supplied files.",
+      "approach": "Exclude payment coordination from the cache repair.",
+      "alternatives": "Reconciliation by provider reference requires a payment provider and reference absent from the supplied code.",
+      "verification": "Reviewed both assignments and the smoke assertion for payment effects. The only demonstrated effect is storing a tuple."
+    },
+    "evidence": [
+      {
+        "term": "charge",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "request_key",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "amount",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Replay, race, reject conflicts and recover after lost reply with one debit",
+      "Count gateway calls separately from ledger entries during overlapping successful retries."
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "A process lock disappears after restart",
+      "A slow gateway can block unrelated writes if a database-wide lock spans dispatch."
+    ]
+  }
+]

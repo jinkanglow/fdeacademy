@@ -1,0 +1,6 @@
+{
+  "time": "2026-12-29T03:11:59.670669+00:00",
+  "result": "Read-only source, no host files, no direct egress, proxy rejects other domains",
+  "image": "sha256:761dba52027ed61a7b90ffdeb238aa23ff79b8419dc8437ae77019567a0c3d52",
+  "probe_hash": "e3aa22750e0484a5afc36792ead0944be1f6971fffe0147c323d4965928919a2"
+}

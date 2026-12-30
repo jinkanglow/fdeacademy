@@ -1,0 +1,78 @@
+[
+  {
+    "id": "inventory-reservation",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:37:27.116359+00:00",
+    "status": "supported",
+    "decision": {
+      "id": "inventory-reservation",
+      "decision": "apply",
+      "files": "Original service.py:1–7 and smoke.py:1–5. Replacement service.py:1–12.",
+      "conditions": "The request specifies competing writers sharing stock[0]. Original service.py:1–2 identifies reserve and reads stock before the barrier at line 3. Two callers can both read the single unit shown in smoke.py:3 and then both report success at service.py:4–6.",
+      "missing": "The supplied smoke.py:4 uses Barrier(1), so it provides no concurrent test result. Harness results and regression status are pending.",
+      "approach": "Original service.py:2–5 separates the read from the decrement without synchronization. Replacement service.py:8 waits once before acquiring the lock. Lines 9–12 protect the positive-stock check and decrement together. Call reserve(stock, barrier) for each buyer and use the returned bool to determine success.",
+      "alternatives": "A per-inventory lock would allow unrelated lists to proceed concurrently but would require callers to share a lock or maintain a registry. The module lock at service.py:4 serializes all reservations in this process. Other writers must use the same lock.",
+      "verification": "Run smoke.py:1–5. Then start two threads with stock = [1] and a shared Barrier(2). Require both to finish, exactly one True, one False and stock == [0]. Check that zero and negative stock return False without changing the list. Tests were not run here."
+    },
+    "evidence": [
+      {
+        "term": "stock",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def reserve(stock, barrier):"
+      },
+      {
+        "term": "reserve",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def reserve(stock, barrier):"
+      }
+    ],
+    "files": [
+      "service.py"
+    ],
+    "tests": [
+      "Race buyers for one unit and count one winner"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Separate checks allow overselling"
+    ]
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:37:27.342906+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "Original service.py:1–7 and smoke.py:1–5.",
+      "conditions": "The supplied function reads a shared list and waits on a barrier at service.py:1–3. The caller supplies one unit at smoke.py:3–4. No retrieval, query or changing private document is involved.",
+      "missing": "The supplied files contain no labeled queries or corpus snapshots. The judgment's line 0 entries identify no source lines.",
+      "approach": "Use the supplied reservation code and smoke test as direct evidence.",
+      "alternatives": "Direct context suffices for the supplied files. A retrieval comparison would require a separate document task.",
+      "verification": "Review of service.py:1–7 and smoke.py:1–5 establishes that recall at five and citation accuracy on held-out queries do not apply."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  }
+]

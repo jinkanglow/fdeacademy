@@ -1,0 +1,45 @@
+{
+  "mode": "full",
+  "repeat": 0,
+  "model": "gpt-6.2-sol",
+  "revision": null,
+  "task": "claim returns True for an unclaimed job or after a 10-unit lease expires. A completed job cannot be claimed. finish succeeds only for a current worker with an unexpired lease. Reject stale acknowledgements by returning False.\nReturn only the complete Python service.py without markdown. Do not use tools. The runner executes tests.",
+  "toolBudget": 0,
+  "secondsBudget": 600,
+  "judgments": [
+    "job-recovery"
+  ],
+  "cost": null,
+  "evidence": [
+    {
+      "term": "lease",
+      "file": "C:\\Users\\lowji\\AppData\\Local\\Temp\\tmptsuakcbe\\repo\\service.py",
+      "line": 4,
+      "excerpt": "    job.update(worker=worker, lease=now+10)"
+    },
+    {
+      "term": "worker",
+      "file": "C:\\Users\\lowji\\AppData\\Local\\Temp\\tmptsuakcbe\\repo\\service.py",
+      "line": 1,
+      "excerpt": "def claim(job, worker, now):"
+    }
+  ],
+  "toolCalls": 0,
+  "usage": {
+    "input_tokens": 14734,
+    "cached_input_tokens": 13184,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 128,
+    "reasoning_output_tokens": 0
+  },
+  "success": true,
+  "tests": "test_recovery (verify.Jobs.test_recovery) ... ok\ntest_regression (verify.Jobs.test_regression) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+  "failed": [],
+  "regressions": 0,
+  "duration": 6.863161899964325,
+  "files": [
+    "service.py"
+  ],
+  "diff": "--- \n+++ \n@@ -1,10 +1,16 @@\n def claim(job, worker, now):\n-    if job.get('worker'):\n+    if job.get('done') or worker is None:\n         return False\n-    job.update(worker=worker, lease=now+10)\n+    if job.get('worker') is not None and now < job.get('lease', now):\n+        return False\n+    job.update(worker=worker, lease=now + 10)\n     return True\n \n+\n def finish(job, worker, now):\n+    if job.get('done') or worker is None or job.get('worker') != worker:\n+        return False\n+    if now >= job.get('lease', now):\n+        return False\n     job['done'] = True\n     return True\n-\n",
+  "failure": null
+}

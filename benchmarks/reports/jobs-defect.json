@@ -1,0 +1,8 @@
+{
+  "success": false,
+  "tests": "test_recovery (verify.Jobs.test_recovery) ... FAIL\ntest_regression (verify.Jobs.test_regression) ... ok\n\n======================================================================\nFAIL: test_recovery (verify.Jobs.test_recovery)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/verify.py\", line 9, in test_recovery\n    self.assertTrue(claim(job, 'b', 10))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 2 tests in 0.004s\n\nFAILED (failures=1)\n",
+  "failed": [
+    "test_recovery (verify.Jobs.test_recovery)"
+  ],
+  "regressions": 0
+}

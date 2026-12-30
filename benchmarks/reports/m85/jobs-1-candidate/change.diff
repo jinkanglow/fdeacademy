@@ -1,0 +1,24 @@
+--- a/service.py
++++ b/service.py
+@@ -1,10 +1,18 @@
+ def claim(job, worker, now):
+-    if job.get('worker'):
++    if job.get('done'):
+         return False
+-    job.update(worker=worker, lease=now+10)
++    if job.get('worker') is not None and now < job['lease']:
++        return False
++    job.update(worker=worker, lease=now + 10)
+     return True
+ 
++
+ def finish(job, worker, now):
++    if job.get('done'):
++        return False
++    if job.get('worker') is None or job['worker'] != worker:
++        return False
++    if now >= job['lease']:
++        return False
+     job['done'] = True
+     return True
+-

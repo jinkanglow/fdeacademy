@@ -1,0 +1,39 @@
+{
+  "id": "payment-idempotency",
+  "version": "1.1.0",
+  "schema_version": 1,
+  "domain": "data-systems",
+  "question": "How should payment idempotency work?",
+  "applicability": {
+    "conditions": [
+      "Retried charges share a request key"
+    ],
+    "predicates": [
+      "charge",
+      "request_key",
+      "amount"
+    ]
+  },
+  "required_evidence": [
+    "Trace handler, durable state, provider key and retry path"
+  ],
+  "decision": {
+    "mechanism": "Atomically bind key to payload and persist result. Reuse the provider key after uncertain outcomes. If the contract limits gateway calls, coordinate concurrent callers before dispatch and recheck completed state after acquiring ownership. Provider deduplication alone limits effects, not calls."
+  },
+  "alternatives": [
+    "Reconcile by provider reference before retry"
+  ],
+  "failure_modes": [
+    "A process lock disappears after restart",
+    "A slow gateway can block unrelated writes if a database-wide lock spans dispatch."
+  ],
+  "verification": [
+    "Replay, race, reject conflicts and recover after lost reply with one debit",
+    "Count gateway calls separately from ledger entries during overlapping successful retries."
+  ],
+  "source_lessons": [
+    "data-systems/payment-and-wallet-design"
+  ],
+  "review_status": "draft",
+  "zh": "支付幂等：重试时绑定请求键与金额，持久化结果并复用网关键。进程锁无法跨重启。验证并发、冲突及响应丢失后仅扣款一次。若契约限制网关调用次数，发送前协调并发请求并重新检查结果。分别统计调用与扣款，检查慢网关对其他写入的影响。"
+}

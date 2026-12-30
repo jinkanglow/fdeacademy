@@ -1,0 +1,9 @@
+{
+  "success": false,
+  "tests": "test_compatibility (verify.Migration.test_compatibility) ... ERROR\ntest_regression (verify.Migration.test_regression) ... ERROR\n\n======================================================================\nERROR: test_compatibility (verify.Migration.test_compatibility)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/verify.py\", line 17, in test_compatibility\n    self.db.execute(\"INSERT INTO users(id,name) VALUES(2,'Bob')\")\nsqlite3.OperationalError: table users has no column named name\n\n======================================================================\nERROR: test_regression (verify.Migration.test_regression)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/verify.py\", line 14, in test_regression\n    self.assertEqual(self.db.execute('SELECT name FROM users').fetchone(), ('Ada',))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: no such column: name\n\n----------------------------------------------------------------------\nRan 2 tests in 0.005s\n\nFAILED (errors=2)\n",
+  "failed": [
+    "test_compatibility (verify.Migration.test_compatibility)",
+    "test_regression (verify.Migration.test_regression)"
+  ],
+  "regressions": 1
+}

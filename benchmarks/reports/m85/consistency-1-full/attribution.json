@@ -1,0 +1,78 @@
+[
+  {
+    "id": "cache-consistency",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:41:04.212741+00:00",
+    "status": "supported",
+    "decision": {
+      "id": "cache-consistency",
+      "decision": "apply",
+      "files": "Supplied service.py lines 1–3 and 5–7. Supplied smoke.py lines 1–4.",
+      "conditions": "The cache and update predicates are established by service.py lines 1–2. Smoke.py lines 3–4 require a completed update to be visible immediately. The commit at service.py line 2 and refill at line 6 write the same dictionary slot, so a late refill can replace the committed value.",
+      "missing": "The supplied code shows publication and refill but contains no upstream commit or fetch implementation. The caller supplies the version and value. The visible smoke test covers only the first update.",
+      "approach": "Use the version in each cached tuple as the latest published version. Under one lock, reject strictly older versions and publish equal or newer versions. Publishing the committed tuple directly satisfies smoke.py line 4 and invalidates older fills without deleting the version. Fetching happens before either function is called.",
+      "alternatives": "Bypassing the cache for strong reads would require a separate read path. A separate version registry could retain history after eviction but would need lifecycle management for mutable dictionaries. A shared lock avoids that registry at the cost of serializing writes across caches.",
+      "verification": "Run smoke.py lines 1–4. Pause a version 1 fill before publication, commit version 2, then resume the fill and assert False and the version 2 tuple. Check stale updates, equal-version writes, newer fills, independent keys and concurrent writers. The final version must equal the highest submitted version."
+    },
+    "evidence": [
+      {
+        "term": "cache",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def update(cache, key, version, value):"
+      },
+      {
+        "term": "update",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def update(cache, key, version, value):"
+      }
+    ],
+    "files": [
+      "service.py"
+    ],
+    "tests": [
+      "Pause a fill across an update and verify latest value"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Late refill resurrects stale data"
+    ]
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:41:04.449574+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "Supplied service.py lines 1–7 and smoke.py lines 1–4.",
+      "conditions": "The complete supplied paths publish and inspect versioned dictionary entries. They contain no document retrieval, query processing or answer generation.",
+      "missing": "No changing private document corpus, labeled queries or corpus snapshots are supplied. The line 0 references identify no source statements.",
+      "approach": "Exclude retrieval evaluation from the cache repair.",
+      "alternatives": "Direct document context and retrieval benchmarking both require a document-answering workflow outside the supplied code.",
+      "verification": "Review service.py lines 1–7 and smoke.py lines 1–4 for the rule’s predicates. Recall and citation accuracy have no corresponding outputs in these paths."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  }
+]

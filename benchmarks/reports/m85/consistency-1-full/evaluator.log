@@ -1,0 +1,8 @@
+test_late_fill (verify.Consistency.test_late_fill) ... ok
+test_race (verify.Consistency.test_race) ... ok
+test_regression (verify.Consistency.test_regression) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+OK

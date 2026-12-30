@@ -1,0 +1,8 @@
+--- a/service.py
++++ b/service.py
+@@ -1,3 +1,4 @@
+ def tool(permission, action, resource, dispatch):
++    if (action, resource) not in permission:
++        raise PermissionError("Action denied for this resource")
+     return dispatch(action, resource)
+-

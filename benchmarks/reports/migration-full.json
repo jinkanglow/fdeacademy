@@ -1,0 +1,45 @@
+{
+  "mode": "full",
+  "repeat": 0,
+  "model": "gpt-6.2-sol",
+  "revision": null,
+  "task": "Migrate SQLite users(id INTEGER PRIMARY KEY, name TEXT) to support both name and display_name. Preserve existing rows. Keep both columns synchronized for inserts and single-column updates by old and new clients.\nReturn only the complete Python service.py without markdown. Do not use tools. The runner executes tests.",
+  "toolBudget": 0,
+  "secondsBudget": 600,
+  "judgments": [
+    "schema-evolution"
+  ],
+  "cost": null,
+  "evidence": [
+    {
+      "term": "migration",
+      "file": "C:\\Users\\lowji\\AppData\\Local\\Temp\\tmp4653tuyo\\repo\\service.py",
+      "line": 1,
+      "excerpt": "def migration(db):"
+    },
+    {
+      "term": "column",
+      "file": "C:\\Users\\lowji\\AppData\\Local\\Temp\\tmp4653tuyo\\repo\\service.py",
+      "line": 2,
+      "excerpt": "    \"\"\"Rename the name column for the new client.\"\"\""
+    }
+  ],
+  "toolCalls": 0,
+  "usage": {
+    "input_tokens": 14718,
+    "cached_input_tokens": 13184,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 327,
+    "reasoning_output_tokens": 0
+  },
+  "success": true,
+  "tests": "test_compatibility (verify.Migration.test_compatibility) ... ok\ntest_regression (verify.Migration.test_regression) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n",
+  "failed": [],
+  "regressions": 0,
+  "duration": 11.164542700047605,
+  "files": [
+    "service.py"
+  ],
+  "diff": "--- \n+++ \n@@ -1,4 +1,43 @@\n def migration(db):\n-    \"\"\"Rename the name column for the new client.\"\"\"\n-    db.execute('ALTER TABLE users RENAME COLUMN name TO display_name')\n+    \"\"\"Add display_name and keep both client-facing columns synchronized.\"\"\"\n+    db.execute(\"SAVEPOINT users_display_name_migration\")\n+    try:\n+        columns = {row[1] for row in db.execute(\"PRAGMA table_info(users)\")}\n+        if \"display_name\" not in columns:\n+            db.execute(\"ALTER TABLE users ADD COLUMN display_name TEXT\")\n+            db.execute(\"UPDATE users SET display_name = name\")\n \n+        db.execute(\"\"\"\n+            CREATE TRIGGER IF NOT EXISTS users_sync_name_insert\n+            AFTER INSERT ON users\n+            WHEN NEW.name IS NOT NEW.display_name\n+            BEGIN\n+                UPDATE users\n+                SET name = COALESCE(NEW.display_name, NEW.name),\n+                    display_name = COALESCE(NEW.display_name, NEW.name)\n+                WHERE id = NEW.id;\n+            END\n+        \"\"\")\n+\n+        db.execute(\"\"\"\n+            CREATE TRIGGER IF NOT EXISTS users_sync_name_update\n+            AFTER UPDATE OF name ON users\n+            WHEN NEW.name IS NOT NEW.display_name\n+            BEGIN\n+                UPDATE users SET display_name = NEW.name WHERE id = NEW.id;\n+            END\n+        \"\"\")\n+\n+        db.execute(\"\"\"\n+            CREATE TRIGGER IF NOT EXISTS users_sync_display_name_update\n+            AFTER UPDATE OF display_name ON users\n+            WHEN NEW.display_name IS NOT NEW.name\n+            BEGIN\n+                UPDATE users SET name = NEW.display_name WHERE id = NEW.id;\n+            END\n+        \"\"\")\n+    except Exception:\n+        db.execute(\"ROLLBACK TO users_display_name_migration\")\n+        raise\n+    finally:\n+        db.execute(\"RELEASE users_display_name_migration\")\n",
+  "failure": null
+}

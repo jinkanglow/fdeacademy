@@ -1,0 +1,45 @@
+{
+  "mode": "full",
+  "repeat": 0,
+  "model": "gpt-6.2-sol",
+  "revision": "e1d6511a04d61a819c61691965b5bbdc7511418c",
+  "task": "Fix the injected defect in cachetools.Cache.__setitem__. Replacing a key in a weighted cache must keep currsize equal to the sum of stored sizes and preserve unrelated keys when the update fits. Return ONLY the replacement block between the supplied markers, with original indentation, no markdown. Do not use tools or access any files. The runner applies your block and runs tests.",
+  "toolBudget": 0,
+  "secondsBudget": 600,
+  "judgments": [
+    "cache-consistency"
+  ],
+  "cost": null,
+  "evidence": [
+    {
+      "term": "cache",
+      "file": "C:\\Users\\lowji\\AppData\\Local\\Temp\\tmplpsljzqe\\repo\\src\\cachetools\\__init__.py",
+      "line": 12,
+      "excerpt": "    \"cached\",\r"
+    },
+    {
+      "term": "update",
+      "file": "C:\\Users\\lowji\\AppData\\Local\\Temp\\tmplpsljzqe\\repo\\src\\cachetools\\__init__.py",
+      "line": 123,
+      "excerpt": "        copy.__dict__.update(self.__dict__)\r"
+    }
+  ],
+  "toolCalls": 0,
+  "usage": {
+    "input_tokens": 15345,
+    "cached_input_tokens": 13184,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 50,
+    "reasoning_output_tokens": 0
+  },
+  "success": true,
+  "tests": "test_capacity (verify.Consistency.test_capacity) ... ok\ntest_regression (verify.Consistency.test_regression) ... ok\ntest_replace (verify.Consistency.test_replace) ... ok\ntest_cache_getsizeof (tests.test_cache.CacheTest.test_cache_getsizeof) ... ok\ntest_clear (tests.test_cache.CacheTest.test_clear) ... ok\ntest_clear_empty (tests.test_cache.CacheTest.test_clear_empty) ... ok\ntest_clear_getsizeof (tests.test_cache.CacheTest.test_clear_getsizeof) ... ok\ntest_copy (tests.test_cache.CacheTest.test_copy) ... ok\ntest_copy_attributes (tests.test_cache.CacheTest.test_copy_attributes) ... ok\ntest_copy_getsizeof (tests.test_cache.CacheTest.test_copy_getsizeof) ... ok\ntest_copy_maxsize (tests.test_cache.CacheTest.test_copy_maxsize) ... ok\ntest_deepcopy (tests.test_cache.CacheTest.test_deepcopy) ... ok\ntest_deepcopy_maxsize (tests.test_cache.CacheTest.test_deepcopy_maxsize) ... ok\ntest_defaults (tests.test_cache.CacheTest.test_defaults) ... ok\ntest_delete (tests.test_cache.CacheTest.test_delete) ... ok\ntest_getsizeof_negative (tests.test_cache.CacheTest.test_getsizeof_negative) ... ok\ntest_getsizeof_param (tests.test_cache.CacheTest.test_getsizeof_param) ... ok\ntest_getsizeof_replace_grow (tests.test_cache.CacheTest.test_getsizeof_replace_grow) ... ok\ntest_getsizeof_replace_same_size (tests.test_cache.CacheTest.test_getsizeof_replace_same_size) ... ok\ntest_getsizeof_replace_shrink (tests.test_cache.CacheTest.test_getsizeof_replace_shrink) ... ok\ntest_getsizeof_subclass (tests.test_cache.CacheTest.test_getsizeof_subclass) ... ok\ntest_insert (tests.test_cache.CacheTest.test_insert) ... ok\ntest_iter_update (tests.test_cache.CacheTest.test_iter_update) ... ok\ntest_maxsize_infinite (tests.test_cache.CacheTest.test_maxsize_infinite) ... ok\ntest_maxsize_negative (tests.test_cache.CacheTest.test_maxsize_negative) ... ok\ntest_maxsize_zero (tests.test_cache.CacheTest.test_maxsize_zero) ... ok\ntest_missing (tests.test_cache.CacheTest.test_missing) ... ok\ntest_missing_getsizeof (tests.test_cache.CacheTest.test_missing_getsizeof) ... ok\ntest_pickle (tests.test_cache.CacheTest.test_pickle) ... ok\ntest_pickle_maxsize (tests.test_cache.CacheTest.test_pickle_maxsize) ... ok\ntest_pop (tests.test_cache.CacheTest.test_pop) ... ok\ntest_popitem (tests.test_cache.CacheTest.test_popitem) ... ok\ntest_popitem_exception_context (tests.test_cache.CacheTest.test_popitem_exception_context) ... ok\ntest_update (tests.test_cache.CacheTest.test_update) ... ok\n\n----------------------------------------------------------------------\nRan 34 tests in 0.040s\n\nOK\n",
+  "failed": [],
+  "regressions": 0,
+  "duration": 5.946171700023115,
+  "files": [
+    "src\\cachetools\\__init__.py"
+  ],
+  "diff": "--- \n+++ \n@@ -77,16 +77,10 @@\n                 raise ValueError(\"value too large\")\n             if itemsize < 0:\n                 raise ValueError(\"value size must be non-negative\")\n-            if key not in data:\n-                diffsize = itemsize\n-                while self.__currsize + diffsize > maxsize:\n-                    self.popitem()\n-            else:\n-                diffsize = itemsize\n-                while self.__currsize + diffsize > maxsize:\n-                    self.popitem()\n-                    if key not in data:\n-                        diffsize = itemsize\n+            diffsize = itemsize - size.get(key, 0)\n+            while self.__currsize + diffsize > maxsize:\n+                self.popitem()\n+                diffsize = itemsize - size.get(key, 0)\n             data[key] = value\n             size[key] = itemsize\n             self.__currsize += diffsize\n",
+  "failure": null
+}

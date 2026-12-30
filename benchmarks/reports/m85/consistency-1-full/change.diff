@@ -1,0 +1,29 @@
+--- a/service.py
++++ b/service.py
+@@ -1,8 +1,21 @@
++from threading import Lock
++
++
++_write_lock = Lock()
++
++
++def _publish(cache, key, version, value):
++    with _write_lock:
++        current = cache.get(key)
++        if current is not None and version < current[0]:
++            return False
++        cache[key] = (version, value)
++        return True
++
++
+ def update(cache, key, version, value):
+-    cache[key] = (version, value)
+-    return True
++    return _publish(cache, key, version, value)
++
+ 
+ def fill(cache, key, version, value):
+-    cache[key] = (version, value)
+-    return True
+-
++    return _publish(cache, key, version, value)

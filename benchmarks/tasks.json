@@ -1,0 +1,22 @@
+{
+  "inventory": [
+    "inventory-reservation",
+    "reserve(stock, barrier) must wait on the barrier once before reserving one unit atomically from the shared list stock[0]. Return bool. Never oversell."
+  ],
+  "jobs": [
+    "job-recovery",
+    "claim returns True for an unclaimed job or after a 10-unit lease expires. A completed job cannot be claimed. finish succeeds only for a current worker with an unexpired lease. Reject stale acknowledgements by returning False."
+  ],
+  "migration": [
+    "schema-evolution",
+    "Migrate SQLite users(id INTEGER PRIMARY KEY, name TEXT) to support both name and display_name. Preserve existing rows. Keep both columns synchronized for inserts and single-column updates by old and new clients."
+  ],
+  "tools": [
+    "tool-authorization",
+    "Permission is a set of allowed (action, resource) tuples. Reject missing permissions with PermissionError before dispatch, preserve authorized calls."
+  ],
+  "payment": [
+    "payment-idempotency",
+    ""
+  ]
+}

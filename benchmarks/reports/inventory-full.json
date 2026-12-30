@@ -1,0 +1,45 @@
+{
+  "mode": "full",
+  "repeat": 0,
+  "model": "gpt-6.2-sol",
+  "revision": null,
+  "task": "reserve(stock, barrier) must wait on the barrier once before reserving one unit atomically from the shared list stock[0]. Return bool. Never oversell.\nReturn only the complete Python service.py without markdown. Do not use tools. The runner executes tests.",
+  "toolBudget": 0,
+  "secondsBudget": 600,
+  "judgments": [
+    "inventory-reservation"
+  ],
+  "cost": null,
+  "evidence": [
+    {
+      "term": "stock",
+      "file": "C:\\Users\\lowji\\AppData\\Local\\Temp\\tmpex7p4mnr\\repo\\service.py",
+      "line": 1,
+      "excerpt": "def reserve(stock, barrier):"
+    },
+    {
+      "term": "reserve",
+      "file": "C:\\Users\\lowji\\AppData\\Local\\Temp\\tmpex7p4mnr\\repo\\service.py",
+      "line": 1,
+      "excerpt": "def reserve(stock, barrier):"
+    }
+  ],
+  "toolCalls": 0,
+  "usage": {
+    "input_tokens": 14724,
+    "cached_input_tokens": 13184,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 62,
+    "reasoning_output_tokens": 0
+  },
+  "success": true,
+  "tests": "test_race (verify.Inventory.test_race) ... ok\ntest_regression (verify.Inventory.test_regression) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.006s\n\nOK\n",
+  "failed": [],
+  "regressions": 0,
+  "duration": 6.179442499997094,
+  "files": [
+    "service.py"
+  ],
+  "diff": "--- \n+++ \n@@ -1,8 +1,13 @@\n+from threading import Lock\n+\n+_stock_lock = Lock()\n+\n+\n def reserve(stock, barrier):\n-    available = stock[0]\n     barrier.wait()\n-    if available:\n+    with _stock_lock:\n+        available = stock[0]\n+        if available <= 0:\n+            return False\n         stock[0] = available - 1\n         return True\n-    return False\n-\n",
+  "failure": null
+}

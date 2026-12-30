@@ -1,0 +1,78 @@
+[
+  {
+    "id": "tool-authorization",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:40:24.425115+00:00",
+    "status": "supported",
+    "decision": {
+      "id": "tool-authorization",
+      "decision": "apply",
+      "files": "service.py:1-2 and smoke.py:1-2 as supplied",
+      "conditions": "service.py:1 accepts permission, action, resource and dispatch. Line 2 forwards every pair unconditionally, so a missing grant reaches the dispatcher. smoke.py:2 supplies a read grant for x and expects x back.",
+      "missing": "service.py:1-2 exposes no principal identity or grant provenance. The caller supplies the effective permission set at smoke.py:2. The example dispatcher returns a key, so actual privileged side effects remain unverified.",
+      "approach": "Use the explicit permission contract at service.py:1. Proposed lines 2-3 reject an absent pair before the sole dispatch at line 4. This assumes the caller supplies the correct grants.",
+      "alternatives": "Scoped capabilities could bind grants to a principal but would require changes to the interface at service.py:1 and its caller at smoke.py:2.",
+      "verification": "Run smoke.py:2. With only ('read', 'x') granted, try ('write', 'x') and ('read', 'y'). Also try ('read', 'x') with an empty set. Each denial must raise PermissionError with zero dispatcher calls."
+    },
+    "evidence": [
+      {
+        "term": "tool",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def tool(permission, action, resource, dispatch):"
+      },
+      {
+        "term": "permission",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def tool(permission, action, resource, dispatch):"
+      }
+    ],
+    "files": [
+      "service.py"
+    ],
+    "tests": [
+      "Reject unauthorized calls before any side effect"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Prompt restrictions can be ignored"
+    ]
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:40:24.693801+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "service.py:1-2 and smoke.py:1-2 as supplied",
+      "conditions": "service.py:1-2 forwards an action and resource. smoke.py:2 returns the resource key. Neither excerpt establishes a query or dependence on changing private documents.",
+      "missing": "No labeled queries or corpus snapshots appear in service.py:1-2 or smoke.py:1-2.",
+      "approach": "Stop the retrieval assessment because its applicability and required evidence are missing.",
+      "alternatives": "Direct context for a small corpus would require an identified corpus.",
+      "verification": "Recall at five and citation accuracy require held-out queries and reference answers. The supplied smoke.py:2 checks only the returned key."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  }
+]

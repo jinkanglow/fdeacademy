@@ -1,0 +1,7 @@
+test_recovery (verify.Jobs.test_recovery) ... ok
+test_regression (verify.Jobs.test_regression) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

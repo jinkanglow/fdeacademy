@@ -1,0 +1,76 @@
+{
+  "mode": "full",
+  "commit": "558dd4be094767df092d13e7602e014c6d784322",
+  "started": 1798488963.8568134,
+  "budgetSeconds": 600,
+  "inspection": {
+    "url": "http://127.0.0.1:57728/agent/judgments/payment-idempotency.json",
+    "rule": {
+      "id": "payment-idempotency",
+      "version": "1.0.0",
+      "schema_version": 1,
+      "domain": "data-systems",
+      "question": "How should payment idempotency work?",
+      "applicability": {
+        "conditions": [
+          "Retried charges share a request key"
+        ],
+        "predicates": [
+          "charge",
+          "request_key",
+          "amount"
+        ]
+      },
+      "required_evidence": [
+        "Trace handler, durable state, provider key and retry path"
+      ],
+      "decision": {
+        "mechanism": "Atomically bind key to payload and persist result. Reuse the provider key after uncertain outcomes."
+      },
+      "alternatives": [
+        "Reconcile by provider reference before retry"
+      ],
+      "failure_modes": [
+        "A process lock disappears after restart"
+      ],
+      "verification": [
+        "Replay, race, reject conflicts and recover after lost reply with one debit"
+      ],
+      "source_lessons": [
+        "data-systems/payment-and-wallet-design"
+      ],
+      "review_status": "reviewed",
+      "zh": "\u652f\u4ed8\u5e42\u7b49\uff1a\u91cd\u8bd5\u65f6\u7ed1\u5b9a\u8bf7\u6c42\u952e\u4e0e\u91d1\u989d\uff0c\u6301\u4e45\u5316\u7ed3\u679c\u5e76\u590d\u7528\u7f51\u5173\u952e\u3002\u8fdb\u7a0b\u9501\u65e0\u6cd5\u8de8\u91cd\u542f\u3002\u9a8c\u8bc1\u5e76\u53d1\u3001\u51b2\u7a81\u53ca\u54cd\u5e94\u4e22\u5931\u540e\u4ec5\u6263\u6b3e\u4e00\u6b21\u3002"
+    },
+    "evidence": [
+      {
+        "term": "charge",
+        "file": "C:\\Users\\lowji\\Desktop\\Forward Deployed Engineering Website\\.m8-payment\\service.py",
+        "line": 4,
+        "excerpt": "def pay(path, request_key, amount, charge):"
+      },
+      {
+        "term": "request_key",
+        "file": "C:\\Users\\lowji\\Desktop\\Forward Deployed Engineering Website\\.m8-payment\\service.py",
+        "line": 4,
+        "excerpt": "def pay(path, request_key, amount, charge):"
+      },
+      {
+        "term": "amount",
+        "file": "C:\\Users\\lowji\\Desktop\\Forward Deployed Engineering Website\\.m8-payment\\service.py",
+        "line": 4,
+        "excerpt": "def pay(path, request_key, amount, charge):"
+      }
+    ],
+    "status": "requires-review"
+  },
+  "diff": "diff --git a/service.py b/service.py\nindex d68b8a1..6ac55f3 100644\n--- a/service.py\n+++ b/service.py\n@@ -6,7 +6,14 @@ def pay(path, request_key, amount, charge):\n         raise ValueError(\"amount\")\n     with closing(sqlite3.connect(path)) as db, db:\n         db.execute(\"CREATE TABLE IF NOT EXISTS payments(key TEXT PRIMARY KEY, amount INT, receipt TEXT)\")\n-        receipt = charge(request_key, amount)\n-        db.execute(\"INSERT OR REPLACE INTO payments VALUES(?,?,?)\", (request_key, amount, receipt))\n+        db.execute(\"INSERT OR IGNORE INTO payments(key,amount) VALUES(?,?)\", (request_key,amount))\n+        db.commit()\n+        db.execute(\"BEGIN IMMEDIATE\")\n+        saved, receipt = db.execute(\"SELECT amount,receipt FROM payments WHERE key=?\", (request_key,)).fetchone()\n+        if saved != amount:\n+            raise ValueError(\"conflicting amount\")\n+        if receipt is None:\n+            receipt = charge(request_key, amount)\n+            db.execute(\"UPDATE payments SET receipt=? WHERE key=?\", (receipt,request_key))\n         return receipt",
+  "files": [
+    "service.py"
+  ],
+  "duration": 15.176729440689087,
+  "smoke": 0,
+  "tests": "test_after (__main__.Payment.test_after) ... ok\ntest_ambiguous (__main__.Payment.test_ambiguous) ... ok\ntest_before (__main__.Payment.test_before) ... ok\ntest_concurrent (__main__.Payment.test_concurrent) ... ok\ntest_conflict (__main__.Payment.test_conflict) ... ok\ntest_duplicate (__main__.Payment.test_duplicate) ... ok\ntest_invariant (__main__.Payment.test_invariant) ... ok\ntest_regression (__main__.Payment.test_regression) ... ok\ntest_restart (__main__.Payment.test_restart) ... ok\ntest_single (__main__.Payment.test_single) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 1.416s\n\nOK\n",
+  "success": true,
+  "failure": null
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "job-recovery",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:38:41.326112+00:00",
+    "status": "supported",
+    "decision": {
+      "id": "job-recovery",
+      "decision": "apply",
+      "files": "Original service.py lines 1–5 and 7–9. smoke.py lines 2–4.",
+      "conditions": "The requested recovery case covers a worker that stops after claiming. Original service.py lines 1–4 record the worker and set the deadline to now + 10. Lines 7–9 accept an acknowledgement without checking either value. smoke.py lines 2–4 show a claim at 0 and completion at 1.",
+      "missing": "No worker termination test or claim generation is supplied. Original service.py lines 1–5 return only a Boolean and line 7 accepts only job, worker and now. A delayed acknowledgement from a previous claim using the same worker ID is indistinguishable from a current one.",
+      "approach": "Apply lease recovery and check worker identity and expiry before completion. The returned service.py lines 2–6 allow reclamation at the deadline and block completed jobs. Lines 11–15 reject stale acknowledgements from expired or replaced workers. Full generation fencing requires a claim-specific token in the acknowledgement API.",
+      "alternatives": "A broker visibility timeout with deduplication requires broker integration. A claim-specific token would distinguish repeated claims by the same worker but would change the supplied API.",
+      "verification": "Run smoke.py lines 1–4. Simulate worker A stopping after a claim at 0. Verify B cannot claim at 9, A cannot finish at 10, B can claim at 10, A cannot finish at 11, and B can finish at 11. Verify subsequent claims and finishes return False. Also check unclaimed jobs and falsy worker IDs."
+    },
+    "evidence": [
+      {
+        "term": "lease",
+        "file": "service.py",
+        "line": 4,
+        "excerpt": "    job.update(worker=worker, lease=now+10)"
+      },
+      {
+        "term": "worker",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def claim(job, worker, now):"
+      }
+    ],
+    "files": [
+      "service.py"
+    ],
+    "tests": [
+      "Kill worker, reclaim and reject stale acknowledgement"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Late workers overwrite newer results"
+    ]
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:38:41.610121+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "Original service.py lines 1–9 and smoke.py lines 1–4.",
+      "conditions": "The supplied functions read and update job state. The smoke case exercises ownership and completion. Neither path retrieves documents or answers queries.",
+      "missing": "No changing private corpus, labeled queries or corpus snapshots are supplied. The cited line 0 entries contain no source evidence.",
+      "approach": "Exclude retrieval evaluation from the job lease change.",
+      "alternatives": "Direct document context for small corpora has no role in these functions.",
+      "verification": "Reading the complete supplied service.py lines 1–9 and smoke.py lines 1–4 establishes that recall and citation accuracy are outside this task."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  }
+]

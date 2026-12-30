@@ -1,0 +1,107 @@
+{
+  "original": {
+    "id": "payment-idempotency",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should payment idempotency work?",
+    "applicability": {
+      "conditions": [
+        "Retried charges share a request key"
+      ],
+      "predicates": [
+        "charge",
+        "request_key",
+        "amount"
+      ]
+    },
+    "required_evidence": [
+      "Trace handler, durable state, provider key and retry path"
+    ],
+    "decision": {
+      "mechanism": "Atomically bind key to payload and persist result. Reuse the provider key after uncertain outcomes."
+    },
+    "alternatives": [
+      "Reconcile by provider reference before retry"
+    ],
+    "failure_modes": [
+      "A process lock disappears after restart"
+    ],
+    "verification": [
+      "Replay, race, reject conflicts and recover after lost reply with one debit"
+    ],
+    "source_lessons": [
+      "data-systems/payment-and-wallet-design"
+    ],
+    "review_status": "reviewed",
+    "zh": "支付幂等：重试时绑定请求键与金额，持久化结果并复用网关键。进程锁无法跨重启。验证并发、冲突及响应丢失后仅扣款一次。"
+  },
+  "candidate": {
+    "id": "payment-idempotency",
+    "version": "1.1.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should payment idempotency work?",
+    "applicability": {
+      "conditions": [
+        "Retried charges share a request key"
+      ],
+      "predicates": [
+        "charge",
+        "request_key",
+        "amount"
+      ]
+    },
+    "required_evidence": [
+      "Trace handler, durable state, provider key and retry path"
+    ],
+    "decision": {
+      "mechanism": "Atomically bind key to payload and persist result. Reuse the provider key after uncertain outcomes. If the contract limits gateway calls, coordinate concurrent callers before dispatch and recheck completed state after acquiring ownership. Provider deduplication alone limits effects, not calls."
+    },
+    "alternatives": [
+      "Reconcile by provider reference before retry"
+    ],
+    "failure_modes": [
+      "A process lock disappears after restart",
+      "A slow gateway can block unrelated writes if a database-wide lock spans dispatch."
+    ],
+    "verification": [
+      "Replay, race, reject conflicts and recover after lost reply with one debit",
+      "Count gateway calls separately from ledger entries during overlapping successful retries."
+    ],
+    "source_lessons": [
+      "data-systems/payment-and-wallet-design"
+    ],
+    "review_status": "draft",
+    "zh": "支付幂等：重试时绑定请求键与金额，持久化结果并复用网关键。进程锁无法跨重启。验证并发、冲突及响应丢失后仅扣款一次。若契约限制网关调用次数，发送前协调并发请求并重新检查结果。分别统计调用与扣款，检查慢网关对其他写入的影响。"
+  },
+  "evidence": "m84/0-full",
+  "failure": [
+    "test_concurrent (__main__.Payment.test_concurrent)"
+  ],
+  "evidence_hashes": {
+    "change.diff": "bddfb18f7ec278ff4cb8fa434c5b00de9518d2a3d5996fc0b562d0bf017ce224",
+    "evaluator.log": "9ce2edc74a9faeadd00446c21a440cdfb4df0f203500e31a753a3098ee41aef7",
+    "stderr.log": "e49be63fba4489ec36714666f3e476365b0f7011c84d56db42a2f46dbde1b35c",
+    "stdout.jsonl": "84a7e5062506a0266336626ff7458b58caad5d8a23c725c9704a58f4b9d5e10a"
+  },
+  "original_hash": "0db886cedc8a1339b26ed45fff4a35aa977b7ff8847cf4a9d41a4c1df07c0950",
+  "candidate_hash": "177ab8c766bb01344c4f65c12482c01a58bd14634e6764ec364b7d0fd9393041",
+  "mechanism": "The handler released its transaction before dispatch. Two callers observed an empty receipt. The original rule did not distinguish call count from debit count.",
+  "expected": "One gateway call for overlapping successful requests, one debit across ambiguous retries.",
+  "risks": [
+    "Database-wide lock contention",
+    "Lost recovery after a timeout"
+  ],
+  "required_tests": [
+    "payment",
+    "inventory",
+    "jobs",
+    "migration",
+    "cache",
+    "tools"
+  ],
+  "editorial_review": "pending",
+  "publication": "blocked",
+  "rollback": "1.0.0"
+}

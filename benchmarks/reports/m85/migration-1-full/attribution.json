@@ -1,0 +1,78 @@
+[
+  {
+    "id": "schema-evolution",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:39:28.923880+00:00",
+    "status": "supported",
+    "decision": {
+      "id": "schema-evolution",
+      "decision": "apply",
+      "files": "Original service.py:1-3 and smoke.py:1-6 as supplied. Only service.py is proposed for replacement.",
+      "conditions": "The request explicitly requires overlapping old and new readers and writers. smoke.py:4 establishes the old name column. service.py:1-3 renames it, breaking old clients that reference name. smoke.py:5-6 exercises migration and a new-client display_name read on an empty table.",
+      "missing": "The request maps old reads and writes to name and new reads and writes to display_name. No retirement date or rollback deadline is supplied. The compatibility window remains open for the lifetime of this migration. The excerpts contain no client write paths or populated-row tests.",
+      "approach": "Expand and backfill within a savepoint. Keep both columns available so either client version can resume using its column. Use NULL-safe trigger guards to stop recursive updates once values match. A conflicting insert with two non-NULL values takes display_name. Defer column removal until retirement is confirmed.",
+      "alternatives": "A compatibility view would require routing clients through a view and implementing writable view triggers. Keeping the users table supports both named-column interfaces directly, at the cost of duplicate storage and an extra write when values differ.",
+      "verification": "Run smoke.py:1-6. Seed rows with text and NULL before migration and verify IDs and both values afterward. Insert through each column and read through both. Update each column independently to text and NULL and check both reads. Repeat with recursive triggers enabled and verify rollback within a caller transaction."
+    },
+    "evidence": [
+      {
+        "term": "migration",
+        "file": "service.py",
+        "line": 1,
+        "excerpt": "def migration(db):"
+      },
+      {
+        "term": "column",
+        "file": "service.py",
+        "line": 2,
+        "excerpt": "    \"\"\"Rename the name column for the new client.\"\"\""
+      }
+    ],
+    "files": [
+      "service.py"
+    ],
+    "tests": [
+      "Round trip old and new records through both versions"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "Immediate rename breaks old readers"
+    ]
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "retrieved_at": "2026-12-28T20:39:29.096774+00:00",
+    "status": "considered",
+    "decision": {
+      "id": "retrieval-quality",
+      "decision": "reject",
+      "files": "Original service.py:1-3 and smoke.py:1-6 as supplied.",
+      "conditions": "The supplied path performs SQLite schema migration and a local column read. The task has no dependency on answers retrieved from changing private documents.",
+      "missing": "No labeled retrieval queries or corpus snapshots are supplied. The rule's line 0 entries provide no source evidence.",
+      "approach": "Use the supplied schema and client requirements directly.",
+      "alternatives": "Direct context suffices for this migration. A retrieval comparison would introduce an unrelated evaluation task.",
+      "verification": "Check service.py:1-3 and smoke.py:1-6 for the stated dependency. Neither excerpt contains a document retrieval path."
+    },
+    "evidence": [
+      {
+        "term": "retrieval",
+        "file": "service.py",
+        "line": 0
+      },
+      {
+        "term": "query",
+        "file": "service.py",
+        "line": 0
+      }
+    ],
+    "files": [],
+    "tests": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "observed_failures": [],
+    "potential_harms": [
+      "High recall masks unsupported answers"
+    ]
+  }
+]
