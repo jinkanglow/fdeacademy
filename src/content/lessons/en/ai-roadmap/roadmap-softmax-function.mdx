@@ -9,19 +9,9 @@ related: [ml-decision-foundations, training-and-context-mechanics, roadmap-activ
 status: reviewed
 ---
 
-## Underlying mechanism
+Normalize logits (3,1,-2) through max shift to (0,-2,-5); exponents (1,.1353,.0067) give roughly (.8756,.1185,.0059). Dividing unrestricted raw scores by their total instead can yield negative or undefined probabilities. Shifting by 1000 leaves softmax unchanged, avoiding overflow. Finite-precision zeros may still occur, so use stable log-sum-exp losses and verify correct axis.
 
 Softmax computes exp(z_i)/sum exp(z_j); subtract max z before exponentiation for stability. It is translation invariant but sensitive to scale. A class probability sums to one without establishing calibration.
-
-## Customer decision and evidence
-
-For logits (2,1,0), probabilities are approximately (0.665,0.245,0.090). Adding 100 to each score does not change output. Rescaling changes entropy. For decisions inspect held-out reliability curves and error costs.
-
-## Decision checkpoint
-
-Calibration test — Bin predicted maximum probabilities and compare actual accuracy per bin. A group of 100 cases predicted .9 with only 70 correct is overconfident for that slice; calibrate on validation and verify separately.
-
-## Common questions and worked examples
 
 A hard argmax selects one index; softmax yields a differentiable normalized distribution that preserves ranking. Directly dividing raw logits by their sum fails for negative values or zero totals. For scores (3,1,-1), subtract max to get (0,-2,-4), exponentials approximately (1,.1353,.0183), normalized (.8668,.1173,.0159).
 
@@ -29,7 +19,7 @@ Adding a constant leaves the distribution unchanged. With finite real-valued log
 
 Validate normalization axis for batched outputs and separate calibration from softmax arithmetic.
 
-### Reproducible calculation and test
+## Run the calculation
 
 Compare offset invariance and normalization with a stable implementation.
 
@@ -45,6 +35,8 @@ assert isclose(sum(a), 1)
 assert all(isclose(x, y) for x, y in zip(a, b))
 ```
 
-## Applied example verification
+For logits (2,1,0), probabilities are approximately (0.665,0.245,0.090). Adding 100 to each score does not change output. Rescaling changes entropy. For decisions inspect held-out reliability curves and error costs.
 
-- Normalize logits (3,1,-2) through max shift to (0,-2,-5); exponents (1,.1353,.0067) give roughly (.8756,.1185,.0059). Dividing unrestricted raw scores by their total instead can yield negative or undefined probabilities. Shifting by 1000 leaves softmax unchanged, avoiding overflow. Finite-precision zeros may still occur, so use stable log-sum-exp losses and verify correct axis.
+## Calibration test
+
+Bin predicted maximum probabilities and compare actual accuracy per bin. A group of 100 cases predicted .9 with only 70 correct is overconfident for that slice; calibrate on validation and verify separately.

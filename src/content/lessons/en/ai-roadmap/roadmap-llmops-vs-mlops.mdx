@@ -9,24 +9,16 @@ related: [model-deployment, model-selection-and-inference, roadmap-shadow-deploy
 status: reviewed
 ---
 
-## Underlying mechanism
+Version model, data, preprocessing and metrics in classical ML; extend LLM operations to prompts, retrieval corpus, tool schemas, safety policy and token economics. For support releases test grounded answer, drift, latency and cost by version, then trace regressions to changed artifact and verify rollback.
 
 MLOps manages data, training, model serving, monitoring and retraining. LLM applications add prompt/context versions, retrieval indexes, tool policies, open-ended evaluation and provider-routing dependencies. Reproducibility needs the full system configuration.
-
-## Customer decision and evidence
-
-A model unchanged but index update causes regression. Trace source version, embedding model, prompt, route and runtime; evaluate changed dependency and rollback individually. Maintain immutable release manifests and task-level monitoring.
-
-## Decision checkpoint
-
-Reproduction test — Recreate a known historical failure using pinned model, prompts, indexes, parser, tool policy and routing config. If reproduction fails, missing dependencies become release manifest requirements.
-
-## Common questions and worked examples
 
 LLMOps builds on MLOps/DevOps principles and manages full language-model system even when using hosted models without training. Prompt versions change behavior independently of weights, and retrieval/parser/tool policies need manifest. Open-ended outputs, stochasticity, tool side effects and evidence complicate eval vs many fixed-label predictors.
 
 MLOps cost often includes data/train/serve/label; LLMOps additionally context/model calls, tool/retrieval, eval and review, workload dependent. Example unchanged model but prompt version changes tool authorization proposal: trace prompt, schema, source and policy; regress verified outcomes and roll back dependency. Report total cost per successful task.
 
-## Applied example verification
+A model unchanged but index update causes regression. Trace source version, embedding model, prompt, route and runtime; evaluate changed dependency and rollback individually. Maintain immutable release manifests and task-level monitoring.
 
-- Version model, data, preprocessing and metrics in classical ML; extend LLM operations to prompts, retrieval corpus, tool schemas, safety policy and token economics. For support releases test grounded answer, drift, latency and cost by version, then trace regressions to changed artifact and verify rollback.
+## Reproduction test
+
+Recreate a known historical failure using pinned model, prompts, indexes, parser, tool policy and routing config. If reproduction fails, missing dependencies become release manifest requirements.

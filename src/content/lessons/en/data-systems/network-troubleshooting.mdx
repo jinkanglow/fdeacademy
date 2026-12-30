@@ -1,0 +1,144 @@
+---
+title: Network Troubleshooting for Service Integrations
+description: Trace a request through DNS, connection setup, TLS and load balancing to isolate a failed customer integration.
+section: data-systems
+order: 15
+difficulty: intermediate
+estimatedMinutes: 10
+related: [systems-performance-engineering, api-design-patterns, observability-monitoring]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="nt-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="nt-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="nt-cable" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#62d2bd"/><stop offset="100%" stop-color="#3ddc84"/></linearGradient>
+    <filter id="nt-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-55 L280,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* SWITCHBOARD CABINET — tall upright panel */}
+  <g transform="translate(260,180)">
+    {/* Back panel */}
+    <path d="M-120,0 L0,-60 L120,0 L0,60 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-120,0 L-120,180 L0,240 L0,60 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M120,0 L120,180 L0,240 L0,60 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-120,0 L0,-60 L120,0 L0,60 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Jack rows — DNS */}
+    <circle cx="-60" cy="30" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="-40" cy="20" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="-20" cy="10" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="20" cy="10" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="40" cy="20" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <text x="-70" y="55" font-family="monospace" font-size="7" fill="#4a7078">DNS</text>
+    {/* Jack rows — TCP */}
+    <circle cx="-60" cy="80" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="-40" cy="70" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="-20" cy="60" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="50" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="20" cy="60" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="40" cy="70" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <text x="-70" y="105" font-family="monospace" font-size="7" fill="#4a7078">TCP</text>
+    {/* Jack rows — TLS */}
+    <circle cx="-60" cy="130" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="-40" cy="120" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="-20" cy="110" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="100" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="20" cy="110" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="40" cy="120" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <text x="-70" y="155" font-family="monospace" font-size="7" fill="#4a7078">TLS</text>
+    {/* Jack rows — LB */}
+    <circle cx="-60" cy="180" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="-40" cy="170" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="-20" cy="160" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="150" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="20" cy="160" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="40" cy="170" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <text x="-70" y="205" font-family="monospace" font-size="7" fill="#4a7078">LOAD BAL</text>
+    {/* Patch cables — connected jacks */}
+    <path d="M-60,30 C-80,60 -80,80 -60,80" fill="none" stroke="#62d2bd" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-20,10 C-50,40 -50,110 -20,110" fill="none" stroke="#3ddc84" stroke-width="2" stroke-linecap="round"/>
+    <path d="M20,60 C50,90 50,160 20,160" fill="none" stroke="#ff7a5c" stroke-width="2" stroke-linecap="round"/>
+    <path d="M40,20 C70,50 70,170 40,170" fill="none" stroke="#c8a84a" stroke-width="2" stroke-linecap="round"/>
+    {/* Active light */}
+    <circle cx="60" cy="0" r="3" fill="#3ddc84" filter="url(#nt-glow)"/>
+    <circle cx="60" cy="50" r="3" fill="#3ddc84" filter="url(#nt-glow)"/>
+    <circle cx="60" cy="100" r="3" fill="#ff7a5c" filter="url(#nt-glow)"/>
+    <circle cx="60" cy="150" r="3" fill="#3ddc84" filter="url(#nt-glow)"/>
+  </g>
+
+  {/* MULTIMETER — right side */}
+  <g transform="translate(530,260)">
+    {/* Body */}
+    <path d="M-50,0 L0,-25 L50,0 L0,25 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-50,0 L-50,80 L0,105 L0,25 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M50,0 L50,80 L0,105 L0,25 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Dial face */}
+    <ellipse cx="0" cy="-5" rx="30" ry="15" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <path d="M0,-15 L3,-5 L-3,-5 Z" fill="#ff7a5c"/>
+    {/* Scale marks */}
+    <line x1="-20" y1="-8" x2="-18" y2="-7" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="-10" y1="-13" x2="-9" y2="-11" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="0" y1="-15" x2="0" y2="-13" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="10" y1="-13" x2="9" y2="-11" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="20" y1="-8" x2="18" y2="-7" stroke="#4a7078" stroke-width="0.5"/>
+    {/* Probe leads */}
+    <path d="M-30,60 C-60,80 -120,100 -180,120" fill="none" stroke="#ff7a5c" stroke-width="2" stroke-linecap="round"/>
+    <path d="M30,60 C40,80 30,100 20,120" fill="none" stroke="#1a2a2e" stroke-width="2" stroke-linecap="round"/>
+    {/* Dial selector */}
+    <circle cx="0" cy="40" r="8" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <line x1="0" y1="35" x2="3" y2="40" stroke="#c8a84a" stroke-width="1.5"/>
+    <text x="0" y="120" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078">MULTIMETER</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">TELEPHONE SWITCHBOARD</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">DNS → TCP → TLS → Load Balancer → Service</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">trace · isolate · verify</text>
+</svg>
+<figcaption>Network troubleshooting as a telephone switchboard: each row of jacks represents a protocol layer (DNS, TCP, TLS, load balancer). Patch cables trace the request path; the multimeter probes measure latency and connectivity at each hop to isolate the failure.</figcaption>
+</figure>
+
+A warehouse can submit dispatch requests from headquarters but not from its branch office. Both use the same hostname. The branch reports a timeout, and the application team sees no matching request. Start with one failed attempt and one successful attempt at the same time. Record the caller, destination, timestamp and last completed step.
+
+## Trace the request from the caller
+
+| Step | Evidence to collect | Decision |
+| --- | --- | --- |
+| Name resolution | Compare the addresses returned inside each network and the remaining cache lifetime. | A private address may be correct at headquarters but unreachable from the branch. Check the intended DNS view with the network owner. |
+| Connection | Record the destination IP, port and connection outcome. | A timeout warrants checking routing and firewall logs. A refusal warrants checking the listener and any explicit rejection. |
+| TLS | Compare the requested hostname, certificate chain and trust configuration. | A successful connection followed by a certificate error points to identity or trust configuration. |
+| HTTP | Match the request ID in the reverse proxy and upstream logs. | A proxy response proves the request reached that proxy. Check the selected backend and upstream timing before assigning ownership. |
+
+A forward proxy handles outbound traffic for callers. A reverse proxy accepts requests for services and may distribute them across backends. A successful test from a laptop can take a different path from the deployed application. Repeat the test from the affected workload with its normal proxy settings.
+
+## Locate the failure by layer
+
+Use the seven OSI layers as a diagnostic checklist. Check the physical link and local frame delivery first, then IP routing and transport. Session state, representation and application behavior help explain failures after connection setup. In a web service these last three responsibilities often overlap. A successful IP probe alone says little about whether a request can complete.
+
+### Choose TCP or UDP by the cost of delay
+
+A warehouse scanner must deliver a dispatch confirmation intact. TCP provides an ordered byte stream and retransmits missing data. Frame each message explicitly and require an application acknowledgement after commit. A broken connection can leave the sender uncertain about the outcome.
+
+A live position display can discard an old update once a newer one arrives. UDP preserves datagram boundaries but provides no delivery or ordering guarantee. Include sequence numbers, discard older updates and bound the send rate. If the display stops receiving data, mark the position stale.
+
+**Exercise.** Drop one packet and reorder two others in a test environment. Compare the time until the next usable update with the time until the confirmation completes. A transport checksum detects many accidental corruptions but cannot prove the sender's identity. Compare a file digest against a trusted manifest when validating a complete upload.
+
+## Diagnose intermittent failures
+
+Suppose all branches resolve the same address and complete TLS. Of 100 requests, 24 return HTTP 503. The gateway records all 24 against backend B. Check how many requests B received. If B handled 25 requests, its failure rate is 96 percent. Compare its readiness check with the dispatch operation. A process can answer a health probe while lacking access to the dispatch database.
+
+**Exercise.** In staging, remove B from rotation and repeat the same workload. Record the error rate and response time of the remaining instances. Restore B after correcting its dependency configuration and verify a dispatch through each backend. If removing B raises latency beyond the target, document the capacity needed to tolerate losing one instance.
+
+**Output.** Give the customer a timeline showing the last successful step, the failing boundary, the owner of that boundary and the evidence that the fix worked.

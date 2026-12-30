@@ -9,19 +9,9 @@ related: [training-and-context-mechanics, agent-execution-and-harness, roadmap-h
 status: reviewed
 ---
 
-## Underlying mechanism
+Sample five solutions and normalize equivalent answer representations before voting. If answers are 12,12,14,12,14, vote yields 12 with 60% agreement, which is no calibrated confidence. Compare with a single solution and executable verifier at equal budget; report disagreement and correlated failure.
 
 Self-consistency samples several candidate reasoning paths and aggregates their normalized final answers. Diversity and aggregation reliability influence benefit; sampling paths can share mistaken assumptions. Normalize answer equivalence before voting.
-
-## Customer decision and evidence
-
-If five outputs give A,A,A,B,B, majority picks A even if all three A paths use wrong data. Compare with an external verifier and report task improvement per extra token. Cap attempts and return uncertainty when consensus is weak.
-
-## Decision checkpoint
-
-Cost experiment — Compare one, three and five samples using same inputs and external verifier. Stop when extra calls no longer improve verified accuracy or threaten p95 deadline.
-
-## Common questions and worked examples
 
 Repeated sampling and aggregating answers needs no parameter training. At temperature zero with identical deterministic inputs samples may be identical, offering no diversity. Majority voting suits canonicalizable answers; open-ended essays need a calibrated rubric, human review or explicit constraints, not naive string voting.
 
@@ -29,6 +19,8 @@ Correlated errors can produce unanimous wrong outputs. Example 7 samples (three 
 
 Do not turn majority agreement into confidence without empirical calibration.
 
-## Applied example verification
+If five outputs give A,A,A,B,B, majority picks A even if all three A paths use wrong data. Compare with an external verifier and report task improvement per extra token. Cap attempts and return uncertainty when consensus is weak.
 
-- Sample five solutions and normalize equivalent answer representations before voting. If answers are 12,12,14,12,14, vote yields 12 with 60% agreement, which is no calibrated confidence. Compare with a single solution and executable verifier at equal budget; report disagreement and correlated failure.
+## Cost experiment
+
+Compare one, three and five samples using same inputs and external verifier. Stop when extra calls no longer improve verified accuracy or threaten p95 deadline.

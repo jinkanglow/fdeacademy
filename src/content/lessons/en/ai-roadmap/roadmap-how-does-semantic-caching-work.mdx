@@ -9,25 +9,15 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-d
 status: reviewed
 ---
 
-## Underlying mechanism
+Store query embedding plus validated answer, model/policy version, scope and expiration. Similar queries requesting different jurisdictions or negated conditions can have high cosine but incompatible answers. Tune hit threshold on labeled equivalent and near-miss pairs, impose exact metadata guards and measure false-hit rate, saved calls and invalidation lag.
 
 Semantic caches retrieve previous questions by similarity and may reuse their answers. Similar intent is not necessarily equivalent under time, user rights, entities or changing facts. A semantic cache adds an answer authorization and freshness boundary.
-
-## Customer decision and evidence
-
-Two queries ask refund policy for different countries; cosine may be high while policies differ. Constrain cache lookup by tenant, policy version and task identity; test hard negatives, false hits and cost saved. Never bypass current permission checks.
-
-## Decision checkpoint
-
-Threshold experiment — Sweep similarity threshold on known equivalent and non-equivalent pairs with entity/time differences. Optimize avoided inference minus correction cost under an explicit false-hit ceiling.
-
-## Common questions and worked examples
 
 Semantic answer reuse differs from exact prefix compute caching. Similarity can falsely equate different entities, permissions, dates or intents, returning wrong or unauthorized answers. Current weather/prices and other changing facts need freshness-aware cache or no reuse; exact query alone is insufficient.
 
 Cache embeddings may live in a vector index or in-memory store along with answer, source/version and scope; selection by size/operations. Example two requests score .95 but one asks refund yesterday and another after policy change; the version key prevents reuse. Sweep threshold on labeled equivalent/non-equivalent pairs and measure false-hit rate, stale answers, latency and saved cost.
 
-### Reproducible calculation and test
+## Run the calculation
 
 A scope/version check must precede similarity-based reuse.
 
@@ -40,10 +30,11 @@ assert not acceptable(entry, "B", 7, .99)
 assert not acceptable(entry, "A", 8, .99)
 ```
 
+Two queries ask refund policy for different countries; cosine may be high while policies differ. Constrain cache lookup by tenant, policy version and task identity; test hard negatives, false hits and cost saved. Never bypass current permission checks.
 
-## Applied example verification
+## Threshold experiment
 
-- Store query embedding plus validated answer, model/policy version, scope and expiration. Similar queries requesting different jurisdictions or negated conditions can have high cosine but incompatible answers. Tune hit threshold on labeled equivalent and near-miss pairs, impose exact metadata guards and measure false-hit rate, saved calls and invalidation lag.
+Sweep similarity threshold on known equivalent and non-equivalent pairs with entity/time differences. Optimize avoided inference minus correction cost under an explicit false-hit ceiling.
 
 ## References
 

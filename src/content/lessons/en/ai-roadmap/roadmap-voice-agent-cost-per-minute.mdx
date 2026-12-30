@@ -9,25 +9,15 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-scaling-v
 status: reviewed
 ---
 
-## Underlying mechanism
+For 10000 connected minutes, illustrative telephony 0.01/min, ASR 0.006/min, TTS averaged 0.012/min and model 0.008/min total 360 dollars before infrastructure/retries. Meter audio, characters or tokens according to actual billing, track speculative/cancelled work and vendor rounding. Calculate cost per verified completion and compare quality/latency sensitivity.
 
 Voice cost includes telephone minute fees, streaming recognition/synthesis, model tokens or audio usage, runtime infrastructure and downstream tools. Connected duration, failure rate, transfers and retries change business economics. Unit pricing can vary by billing semantics.
-
-## Customer decision and evidence
-
-Illustrative per-minute costs .02 phone + .01 ASR + .04 TTS + .03 compute = .10. Four minutes costs .40; 70% verified resolution means ≈.57 direct cost per resolved call before overhead. Compare total cost with baseline and quality gates.
-
-## Decision checkpoint
-
-Business comparison — Build cost ledger per attempted/connected/resolved call, include failed calls, repeat contacts, transfer, staffing and reserved idle capacity. Use realistic duration distributions and quality gates when projecting savings.
-
-## Common questions and worked examples
 
 Largest cost depends on text/audio model, recognition/synthesis pricing, telephony, usage and operations; no universal component. Connected silence often billed by carrier, STT billing may include sent audio/silence depending on provider; VAD gating can reduce usage but risk missing speech. Prompt caching saves eligible repeated prefix computation where billing supports, not all output/tool costs.
 
 Interrupted replies may already incur generation/synthesis/phone charges; timely cancel and phrase streaming can avoid future work. Example 100 calls ×4 min×.10=40 direct, 60 verified resolved =&gt; .667 per resolution before overhead. Include failed calls, repeated contact, staffing and reserved capacity; compare actual invoices and cancellation metrics.
 
-### Reproducible calculation and test
+## Run the calculation
 
 Include all attempts in cost, divide only by verified completed outcomes.
 
@@ -38,6 +28,8 @@ assert total == 40
 assert round(total/resolved, 3) == .667
 ```
 
-## Applied example verification
+Illustrative per-minute costs .02 phone + .01 ASR + .04 TTS + .03 compute = .10. Four minutes costs .40; 70% verified resolution means ≈.57 direct cost per resolved call before overhead. Compare total cost with baseline and quality gates.
 
-- For 10000 connected minutes, illustrative telephony 0.01/min, ASR 0.006/min, TTS averaged 0.012/min and model 0.008/min total 360 dollars before infrastructure/retries. Meter audio, characters or tokens according to actual billing, track speculative/cancelled work and vendor rounding. Calculate cost per verified completion and compare quality/latency sensitivity.
+## Business comparison
+
+Build cost ledger per attempted/connected/resolved call, include failed calls, repeat contacts, transfer, staffing and reserved idle capacity. Use realistic duration distributions and quality gates when projecting savings.

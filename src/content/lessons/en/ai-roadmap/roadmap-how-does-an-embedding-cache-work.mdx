@@ -9,24 +9,16 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-d
 status: reviewed
 ---
 
-## Underlying mechanism
+A nightly import sees 10,000 unchanged passages and 100 edits. If the encoder and preprocessing settings are unchanged, a content-based cache needs only 100 new embeddings.
 
-An embedding cache stores outputs for exact normalized inputs and model/preprocessing versions. It saves repeated encoding without changing retrieval semantics if the cache key is correct. Eviction, storage and isolation affect reliability.
+## What counts as the same input?
 
-## Customer decision and evidence
+Build the cache entry around the exact normalized text, model revision, input type, language preprocessing, instruction prefix and pooling method. Include tenant scope where required. A different prefix can change the vector even when the passage is identical.
 
-For 1000 requests with 40% exact repeats, encoding calls can fall near 600 excluding misses and warm-up. Include model, input type, language preprocessing and tenant scope where needed. Invalidate on model migration.
+A semantic cache may reuse an answer for a similar query. An exact embedding cache returns the encoder output only for a matching input and configuration. Compare retrieval with the uncached path, allowing for numerical differences.
 
-## Decision checkpoint
+## Does it save enough work?
 
-Invalidation test — Change encoder version and preprocessing independently. Old cached vector must not be used under the new key. Compare cached vs uncached retrieval and check tenant scoping and cache stampede handling.
+Suppose 400 of 1,000 requests repeat an earlier input. With a warm cache and no evictions, expect about 600 encoder calls. Include storage and lookup costs. Use an expiry policy or evict the least recently used entries to limit storage.
 
-## Common questions and worked examples
-
-An exact embedding cache returns the same encoder output for identical normalized input and configuration; quality should match uncached path barring implementation/numerical differences. Semantic cache instead reuses answers for similar queries. Similar-but-different text shouldn't hit an exact cache unless explicit normalization maps it identically.
-
-Upgrade requires model/version namespace invalidation or re-embedding; old vectors cannot be reused across arbitrary spaces. Example exact normalized query repeats 400 times in 1000 requests, savings are roughly 400 encoder calls excluding warm-up and evictions; include datastore cost. Test same text/different prefix, preprocessing and encoder version, and ensure cache misses/collisions and tenant scopes are safe.
-
-## Applied example verification
-
-- For 10000 unchanged chunks and 100 changed chunks, content-keyed ingestion computes only 100 fresh embeddings if settings match. Key includes exact normalized content, model revision, pooling/instruction and tenant scope where needed. Version changes require recomputation; LRU/TTL bound resources. Test concurrent misses, stale vectors and deletion propagation.
+Change the encoder version and preprocessing independently. Check that the old vector stays out of both runs. Test collisions, simultaneous misses and deletion across replicas. When migrating models, isolate the old entries and recompute vectors for the new space.

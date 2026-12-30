@@ -9,28 +9,19 @@ related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-agent-
 status: reviewed
 ---
 
-## Underlying mechanism
+Compare instantaneous quote lookup through a tool interface with delegation of a multi-step sourcing task to a remote agent. The latter has a task lifecycle, artifacts and possible clarification. Trace auth, deadline and cancellation on both, choose based on actual service contract and do not expose broader credentials.
 
 MCP supports interaction with resources and tools, A2A focuses on inter-agent task coordination. One system can use both. Selection follows interaction granularity, authority and lifecycle requirements rather than protocol popularity.
-
-## Customer decision and evidence
-
-A remote agent handles vendor research asynchronously using MCP search tools. The parent uses A2A for task status and artifacts; tools remain scoped to the delegated user. Test identity propagation, cancellation and output verification.
-
-## Decision checkpoint
-
-Selection gate — If all work is an immediate typed function result, tool/API interaction usually suffices. If an independently hosted agent owns asynchronous goal completion, evaluate task-level protocol and recovery.
-
-## Common questions and worked examples
 
 MCP originated from Anthropic, A2A from Google initiative; both protocols evolve. MCP standardizes discovery/invocation of resources/tools, A2A task-level agent cooperation. A remote agent need not expose its internal tools; it exposes supported capabilities, and a long task can return status over supported asynchronous mechanisms.
 
 A2A bindings may use different transports/message encodings including JSON-based interfaces; verify current spec. For procurement research, call remote agent with scope/deadline, it uses MCP to query permitted records, returns verified artifacts. Identity, cancellation, retry and effect authorization need both layers aligned.
 
+A remote agent handles vendor research asynchronously using MCP search tools. The parent uses A2A for task status and artifacts; tools remain scoped to the delegated user. Test identity propagation, cancellation and output verification.
 
-## Applied example verification
+## Selection gate
 
-- Compare instantaneous quote lookup through a tool interface with delegation of a multi-step sourcing task to a remote agent. The latter has a task lifecycle, artifacts and possible clarification. Trace auth, deadline and cancellation on both, choose based on actual service contract and do not expose broader credentials.
+If all work is an immediate typed function result, tool/API interaction usually suffices. If an independently hosted agent owns asynchronous goal completion, evaluate task-level protocol and recovery.
 
 ## References
 

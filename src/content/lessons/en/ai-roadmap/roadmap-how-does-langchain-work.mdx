@@ -9,19 +9,9 @@ related: [agent-execution-and-harness, fde-case-exercise, roadmap-what-is-graph-
 status: reviewed
 ---
 
-## Underlying mechanism
+Compose prompt, model and structured parser with explicitly passed conversation state. For policy QA, retrieve authorized chunks, include source IDs and parse a validated output. Delegate arithmetic to deterministic code: 17×24=408. Test parser failures, stale state, retrieval misses and tool errors with mocked dependencies; compare framework overhead to direct composition.
 
 LangChain provides model, prompt, tool and retrieval integration abstractions; available APIs depend on installed version. Composability can reduce adapter writing but abstracted defaults may hide timeouts, token usage and errors.
-
-## Customer decision and evidence
-
-Prototype a model plus retriever chain, instrument request and response boundaries, and compare with direct SDK calls. Choose framework when reuse, observability and maintainability justify dependency cost; pin versions and test normal entrypoints.
-
-## Decision checkpoint
-
-Dependency gate — Pin package versions and write integration tests for failure propagation, streaming completion and callbacks. Inspect actual input/context construction to avoid hidden defaults or excessive prompt tokens.
-
-## Common questions and worked examples
 
 LangChain is a software integration library, not an LLM. The model proposes tool calls and framework/runtime executes through allowed adapters. State must be supplied or stored explicitly; no automatic memory from repeated calls.
 
@@ -29,6 +19,8 @@ In LangChain Expression Language, the pipe operator commonly composes runnable c
 
 Compare direct SDK with chain under failure and streaming, pin dependencies and introduce graph only if state/recovery requires it.
 
-## Applied example verification
+Prototype a model plus retriever chain, instrument request and response boundaries, and compare with direct SDK calls. Choose framework when reuse, observability and maintainability justify dependency cost; pin versions and test normal entrypoints.
 
-- Compose prompt, model and structured parser with explicitly passed conversation state. For policy QA, retrieve authorized chunks, include source IDs and parse a validated output. Delegate arithmetic to deterministic code: 17×24=408. Test parser failures, stale state, retrieval misses and tool errors with mocked dependencies; compare framework overhead to direct composition.
+## Dependency gate
+
+Pin package versions and write integration tests for failure propagation, streaming completion and callbacks. Inspect actual input/context construction to avoid hidden defaults or excessive prompt tokens.

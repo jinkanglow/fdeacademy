@@ -4,7 +4,7 @@ description: Translate business constraints into measurable architecture charact
 section: architecture
 order: 8
 difficulty: advanced
-estimatedMinutes: 22
+estimatedMinutes: 24
 related: [solution-design, architecture-evaluation, domain-driven-design, scalability-planning]
 status: reviewed
 ---
@@ -12,86 +12,86 @@ status: reviewed
 An architecture style determines where changes, failures and coordination costs accumulate. Select boundaries that isolate the quality requirements the customer actually pays for, and validate those boundaries before committing to expensive distribution.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="as-pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="as-pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
     <linearGradient id="as-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
   </defs>
 
   {/* STREET BASE — cobblestone road */}
   <g transform="translate(360,410)">
-    <path d="M-320,0 L0,-60 L320,0 L0,60 Z" fill="#252830" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-320,0 L-320,8 L0,68 L0,60 Z" fill="#1e2228" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M320,0 L320,8 L0,68 L0,60 Z" fill="#181c22" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-320,0 L0,-60 L320,0 L0,60 Z" fill="#252830" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-320,0 L-320,8 L0,68 L0,60 Z" fill="#1e2228" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M320,0 L320,8 L0,68 L0,60 Z" fill="#181c22" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Cobble lines */}
-    <line x1="-240" y1="-15" x2="80" y2="45" stroke="#2a3040" stroke-width="0.3" stroke-dasharray="8,6"/>
-    <line x1="-160" y1="-30" x2="160" y2="30" stroke="#2a3040" stroke-width="0.3" stroke-dasharray="8,6"/>
-    <line x1="-80" y1="-45" x2="240" y2="15" stroke="#2a3040" stroke-width="0.3" stroke-dasharray="8,6"/>
+    <line x1="-240" y1="-15" x2="80" y2="45" stroke="#243438" stroke-width="0.3" stroke-dasharray="8,6"/>
+    <line x1="-160" y1="-30" x2="160" y2="30" stroke="#243438" stroke-width="0.3" stroke-dasharray="8,6"/>
+    <line x1="-80" y1="-45" x2="240" y2="15" stroke="#243438" stroke-width="0.3" stroke-dasharray="8,6"/>
   </g>
 
   {/* BUILDING 1 — COTTAGE (Monolith): short, solid, one block */}
   <g transform="translate(120,310)">
     {/* Foundation */}
-    <path d="M-50,10 L0,-15 L50,10 L0,35 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-50,10 L0,-15 L50,10 L0,35 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Left wall */}
-    <path d="M-50,10 L-50,-80 L0,-105 L0,-15 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-50,10 L-50,-80 L0,-105 L0,-15 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Right wall */}
-    <path d="M50,10 L50,-80 L0,-105 L0,-15 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M50,10 L50,-80 L0,-105 L0,-15 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Roof left */}
-    <path d="M-50,-80 L0,-130 L0,-105 Z" fill="#5a6b80" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-50,-80 L0,-130 L0,-105 Z" fill="#4a7078" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Roof right */}
-    <path d="M50,-80 L0,-130 L0,-105 Z" fill="#485a6e" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M50,-80 L0,-130 L0,-105 Z" fill="#485a6e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Roof ridge cap */}
-    <path d="M0,-130 L55,-78 L0,-105 L-55,-78 Z" fill="#6a7d94" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M0,-130 L55,-78 L0,-105 L-55,-78 Z" fill="#5a8890" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Door */}
-    <path d="M-15,-15 L0,-22 L15,-15 L0,-8 Z" fill="#1e2430"/>
-    <rect x="-12" y="-55" width="24" height="38" rx="1" fill="#1e2430" transform="skewY(-27)"/>
+    <path d="M-15,-15 L0,-22 L15,-15 L0,-8 Z" fill="#1a2a2e"/>
+    <rect x="-12" y="-55" width="24" height="38" rx="1" fill="#1a2a2e" transform="skewY(-27)"/>
     {/* Window left */}
-    <rect x="-40" y="-60" width="14" height="12" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.4" transform="skewY(27)"/>
+    <rect x="-40" y="-60" width="14" height="12" fill="#143840" stroke="#3e6068" stroke-width="0.4" transform="skewY(27)"/>
     {/* Chimney */}
-    <rect x="20" y="-130" width="10" height="25" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.4"/>
-    <path d="M18,-130 L25,-133 L32,-130" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.4"/>
+    <rect x="20" y="-130" width="10" height="25" fill="#345258" stroke="#1a2a2e" stroke-width="0.4"/>
+    <path d="M18,-130 L25,-133 L32,-130" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.4"/>
     {/* Corner screws on foundation */}
-    <circle cx="-40" cy="5" r="1.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="40" cy="5" r="1.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80" letter-spacing="0.5">MONOLITH</text>
+    <circle cx="-40" cy="5" r="1.5" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="40" cy="5" r="1.5" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.5">MONOLITH</text>
   </g>
 
   {/* BUILDING 2 — SKYSCRAPER (Layered): tall, stacked floors */}
   <g transform="translate(290,280)">
     {/* Foundation */}
-    <path d="M-35,40 L0,22 L35,40 L0,58 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-35,40 L0,22 L35,40 L0,58 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Tower body — stacked layers with visible floor lines */}
-    <path d="M-30,35 L-30,-140 L0,-158 L0,18 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M30,35 L30,-140 L0,-158 L0,18 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,35 L-30,-140 L0,-158 L0,18 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M30,35 L30,-140 L0,-158 L0,18 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Floor separation lines — left face */}
-    <line x1="-30" y1="0" x2="0" y2="-17" stroke="#4a5a6e" stroke-width="0.4"/>
-    <line x1="-30" y1="-35" x2="0" y2="-52" stroke="#4a5a6e" stroke-width="0.4"/>
-    <line x1="-30" y1="-70" x2="0" y2="-87" stroke="#4a5a6e" stroke-width="0.4"/>
-    <line x1="-30" y1="-105" x2="0" y2="-122" stroke="#4a5a6e" stroke-width="0.4"/>
+    <line x1="-30" y1="0" x2="0" y2="-17" stroke="#3e6068" stroke-width="0.4"/>
+    <line x1="-30" y1="-35" x2="0" y2="-52" stroke="#3e6068" stroke-width="0.4"/>
+    <line x1="-30" y1="-70" x2="0" y2="-87" stroke="#3e6068" stroke-width="0.4"/>
+    <line x1="-30" y1="-105" x2="0" y2="-122" stroke="#3e6068" stroke-width="0.4"/>
     {/* Floor separation lines — right face */}
-    <line x1="30" y1="0" x2="0" y2="-17" stroke="#354050" stroke-width="0.4"/>
-    <line x1="30" y1="-35" x2="0" y2="-52" stroke="#354050" stroke-width="0.4"/>
-    <line x1="30" y1="-70" x2="0" y2="-87" stroke="#354050" stroke-width="0.4"/>
-    <line x1="30" y1="-105" x2="0" y2="-122" stroke="#354050" stroke-width="0.4"/>
+    <line x1="30" y1="0" x2="0" y2="-17" stroke="#2e4448" stroke-width="0.4"/>
+    <line x1="30" y1="-35" x2="0" y2="-52" stroke="#2e4448" stroke-width="0.4"/>
+    <line x1="30" y1="-70" x2="0" y2="-87" stroke="#2e4448" stroke-width="0.4"/>
+    <line x1="30" y1="-105" x2="0" y2="-122" stroke="#2e4448" stroke-width="0.4"/>
     {/* Roof */}
-    <path d="M-30,-140 L0,-158 L30,-140 L0,-122 Z" fill="#5a6b80" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,-140 L0,-158 L30,-140 L0,-122 Z" fill="#4a7078" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Windows — left face grid */}
-    <rect x="-26" y="-28" width="8" height="6" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.3" transform="skewY(27)"/>
-    <rect x="-14" y="-28" width="8" height="6" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.3" transform="skewY(27)"/>
-    <rect x="-26" y="-63" width="8" height="6" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.3" transform="skewY(27)"/>
-    <rect x="-14" y="-63" width="8" height="6" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.3" transform="skewY(27)"/>
-    <rect x="-26" y="-98" width="8" height="6" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.3" transform="skewY(27)"/>
-    <rect x="-14" y="-98" width="8" height="6" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.3" transform="skewY(27)"/>
+    <rect x="-26" y="-28" width="8" height="6" fill="#143840" stroke="#3e6068" stroke-width="0.3" transform="skewY(27)"/>
+    <rect x="-14" y="-28" width="8" height="6" fill="#143840" stroke="#3e6068" stroke-width="0.3" transform="skewY(27)"/>
+    <rect x="-26" y="-63" width="8" height="6" fill="#143840" stroke="#3e6068" stroke-width="0.3" transform="skewY(27)"/>
+    <rect x="-14" y="-63" width="8" height="6" fill="#143840" stroke="#3e6068" stroke-width="0.3" transform="skewY(27)"/>
+    <rect x="-26" y="-98" width="8" height="6" fill="#143840" stroke="#3e6068" stroke-width="0.3" transform="skewY(27)"/>
+    <rect x="-14" y="-98" width="8" height="6" fill="#143840" stroke="#3e6068" stroke-width="0.3" transform="skewY(27)"/>
     {/* Antenna */}
-    <line x1="0" y1="-158" x2="0" y2="-180" stroke="#5a6b80" stroke-width="1"/>
-    <circle cx="0" cy="-180" r="2" fill="#ff6b4a"/>
+    <line x1="0" y1="-158" x2="0" y2="-180" stroke="#4a7078" stroke-width="1"/>
+    <circle cx="0" cy="-180" r="2" fill="#ff7a5c"/>
     {/* Layer labels */}
-    <text x="-35" y="10" font-family="monospace" font-size="6" fill="#4a5a6e">UI</text>
-    <text x="-35" y="-25" font-family="monospace" font-size="6" fill="#4a5a6e">BIZ</text>
-    <text x="-35" y="-60" font-family="monospace" font-size="6" fill="#4a5a6e">SVC</text>
-    <text x="-35" y="-95" font-family="monospace" font-size="6" fill="#4a5a6e">DB</text>
-    <text x="0" y="72" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80" letter-spacing="0.5">LAYERED</text>
+    <text x="-35" y="10" font-family="monospace" font-size="6" fill="#3e6068">UI</text>
+    <text x="-35" y="-25" font-family="monospace" font-size="6" fill="#3e6068">BIZ</text>
+    <text x="-35" y="-60" font-family="monospace" font-size="6" fill="#3e6068">SVC</text>
+    <text x="-35" y="-95" font-family="monospace" font-size="6" fill="#3e6068">DB</text>
+    <text x="0" y="72" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.5">LAYERED</text>
   </g>
 
   {/* BUILDING 3 — TOWNHOUSES (Microservices): row of small independent units */}
@@ -99,83 +99,83 @@ An architecture style determines where changes, failures and coordination costs 
     {/* Row of 4 small independent houses */}
     {/* House 1 */}
     <g transform="translate(-40,0)">
-      <path d="M-12,8 L0,2 L12,8 L0,14 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M-12,8 L-12,-30 L0,-36 L0,2 Z" fill="#4a7a5c" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M12,8 L12,-30 L0,-36 L0,2 Z" fill="#3a6a4c" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M-12,-30 L0,-42 L12,-30 L0,-36 Z" fill="#5a9a7e" stroke="#1e2430" stroke-width="0.4"/>
-      <rect x="-8" y="-22" width="5" height="4" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.2" transform="skewY(27)"/>
+      <path d="M-12,8 L0,2 L12,8 L0,14 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M-12,8 L-12,-30 L0,-36 L0,2 Z" fill="#4a7a5c" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M12,8 L12,-30 L0,-36 L0,2 Z" fill="#3a6a4c" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M-12,-30 L0,-42 L12,-30 L0,-36 Z" fill="#5a9a7e" stroke="#1a2a2e" stroke-width="0.4"/>
+      <rect x="-8" y="-22" width="5" height="4" fill="#143840" stroke="#3e6068" stroke-width="0.2" transform="skewY(27)"/>
     </g>
     {/* House 2 */}
     <g transform="translate(-13,5)">
-      <path d="M-12,8 L0,2 L12,8 L0,14 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M-12,8 L-12,-35 L0,-41 L0,2 Z" fill="#5a6b80" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M12,8 L12,-35 L0,-41 L0,2 Z" fill="#485a6e" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M-12,-35 L0,-47 L12,-35 L0,-41 Z" fill="#6a7d94" stroke="#1e2430" stroke-width="0.4"/>
-      <rect x="-8" y="-27" width="5" height="4" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.2" transform="skewY(27)"/>
+      <path d="M-12,8 L0,2 L12,8 L0,14 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M-12,8 L-12,-35 L0,-41 L0,2 Z" fill="#4a7078" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M12,8 L12,-35 L0,-41 L0,2 Z" fill="#485a6e" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M-12,-35 L0,-47 L12,-35 L0,-41 Z" fill="#5a8890" stroke="#1a2a2e" stroke-width="0.4"/>
+      <rect x="-8" y="-27" width="5" height="4" fill="#143840" stroke="#3e6068" stroke-width="0.2" transform="skewY(27)"/>
     </g>
     {/* House 3 */}
     <g transform="translate(14,10)">
-      <path d="M-12,8 L0,2 L12,8 L0,14 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M-12,8 L-12,-28 L0,-34 L0,2 Z" fill="#6a5a80" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M12,8 L12,-28 L0,-34 L0,2 Z" fill="#5a4a70" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M-12,-28 L0,-40 L12,-28 L0,-34 Z" fill="#7a6a90" stroke="#1e2430" stroke-width="0.4"/>
-      <rect x="-8" y="-20" width="5" height="4" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.2" transform="skewY(27)"/>
+      <path d="M-12,8 L0,2 L12,8 L0,14 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M-12,8 L-12,-28 L0,-34 L0,2 Z" fill="#6a5a80" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M12,8 L12,-28 L0,-34 L0,2 Z" fill="#5a4a70" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M-12,-28 L0,-40 L12,-28 L0,-34 Z" fill="#7a6a90" stroke="#1a2a2e" stroke-width="0.4"/>
+      <rect x="-8" y="-20" width="5" height="4" fill="#143840" stroke="#3e6068" stroke-width="0.2" transform="skewY(27)"/>
     </g>
     {/* House 4 */}
     <g transform="translate(41,15)">
-      <path d="M-12,8 L0,2 L12,8 L0,14 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M-12,8 L-12,-25 L0,-31 L0,2 Z" fill="#7a6a5a" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M12,8 L12,-25 L0,-31 L0,2 Z" fill="#6a5a4a" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M-12,-25 L0,-37 L12,-25 L0,-31 Z" fill="#8a7a6a" stroke="#1e2430" stroke-width="0.4"/>
-      <rect x="-8" y="-17" width="5" height="4" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.2" transform="skewY(27)"/>
+      <path d="M-12,8 L0,2 L12,8 L0,14 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M-12,8 L-12,-25 L0,-31 L0,2 Z" fill="#7a6a5a" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M12,8 L12,-25 L0,-31 L0,2 Z" fill="#6a5a4a" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M-12,-25 L0,-37 L12,-25 L0,-31 Z" fill="#8a7a6a" stroke="#1a2a2e" stroke-width="0.4"/>
+      <rect x="-8" y="-17" width="5" height="4" fill="#143840" stroke="#3e6068" stroke-width="0.2" transform="skewY(27)"/>
     </g>
     {/* Connecting paths between houses */}
-    <line x1="-28" y1="10" x2="-13" y2="13" stroke="#4a5a6e" stroke-width="0.5" stroke-dasharray="2,2"/>
-    <line x1="-1" y1="13" x2="14" y2="16" stroke="#4a5a6e" stroke-width="0.5" stroke-dasharray="2,2"/>
-    <line x1="26" y1="16" x2="41" y2="19" stroke="#4a5a6e" stroke-width="0.5" stroke-dasharray="2,2"/>
-    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80" letter-spacing="0.5">MICROSERVICES</text>
+    <line x1="-28" y1="10" x2="-13" y2="13" stroke="#3e6068" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <line x1="-1" y1="13" x2="14" y2="16" stroke="#3e6068" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <line x1="26" y1="16" x2="41" y2="19" stroke="#3e6068" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.5">MICROSERVICES</text>
   </g>
 
   {/* BUILDING 4 — WAREHOUSE (Event-Driven): wide, with conveyor tubes */}
   <g transform="translate(610,320)">
     {/* Wide base */}
-    <path d="M-55,10 L0,-18 L55,10 L0,38 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-55,10 L0,-18 L55,10 L0,38 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Left wall — wide and low */}
-    <path d="M-55,10 L-55,-40 L0,-68 L0,-18 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-55,10 L-55,-40 L0,-68 L0,-18 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Right wall */}
-    <path d="M55,10 L55,-40 L0,-68 L0,-18 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M55,10 L55,-40 L0,-68 L0,-18 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Curved roof */}
-    <path d="M-55,-40 L0,-68 L55,-40 L0,-52 Z" fill="#5a6b80" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-55,-40 L0,-68 L55,-40 L0,-52 Z" fill="#4a7078" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Loading dock doors */}
-    <rect x="-45" y="-30" width="18" height="20" fill="#1e2430" stroke="#2a3040" stroke-width="0.3" transform="skewY(27)"/>
-    <rect x="-22" y="-30" width="18" height="20" fill="#1e2430" stroke="#2a3040" stroke-width="0.3" transform="skewY(27)"/>
+    <rect x="-45" y="-30" width="18" height="20" fill="#1a2a2e" stroke="#243438" stroke-width="0.3" transform="skewY(27)"/>
+    <rect x="-22" y="-30" width="18" height="20" fill="#1a2a2e" stroke="#243438" stroke-width="0.3" transform="skewY(27)"/>
     {/* Conveyor tubes on top */}
-    <line x1="-40" y1="-55" x2="40" y2="-55" stroke="#5a6b80" stroke-width="3" stroke-linecap="round"/>
-    <line x1="-35" y1="-50" x2="35" y2="-50" stroke="#3d4a5c" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-40" y1="-55" x2="40" y2="-55" stroke="#4a7078" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-35" y1="-50" x2="35" y2="-50" stroke="#345258" stroke-width="2" stroke-linecap="round"/>
     {/* Signal lights */}
-    <circle cx="-30" cy="-58" r="2" fill="#4aff8b"/>
-    <circle cx="0" cy="-58" r="2" fill="#4a9eff"/>
-    <circle cx="30" cy="-58" r="2" fill="#ff6b4a"/>
-    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80" letter-spacing="0.5">EVENT-DRIVEN</text>
+    <circle cx="-30" cy="-58" r="2" fill="#3ddc84"/>
+    <circle cx="0" cy="-58" r="2" fill="#62d2bd"/>
+    <circle cx="30" cy="-58" r="2" fill="#ff7a5c"/>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.5">EVENT-DRIVEN</text>
   </g>
 
   {/* Street lamps */}
   <g transform="translate(210,370)">
-    <rect x="-2" y="-50" width="4" height="50" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.3"/>
-    <ellipse cx="0" cy="-52" rx="8" ry="4" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-2" y="-50" width="4" height="50" fill="#345258" stroke="#1a2a2e" stroke-width="0.3"/>
+    <ellipse cx="0" cy="-52" rx="8" ry="4" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
     <circle cx="0" cy="-55" r="3" fill="#ffe8a0" opacity="0.4"/>
   </g>
   <g transform="translate(530,380)">
-    <rect x="-2" y="-50" width="4" height="50" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.3"/>
-    <ellipse cx="0" cy="-52" rx="8" ry="4" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-2" y="-50" width="4" height="50" fill="#345258" stroke="#1a2a2e" stroke-width="0.3"/>
+    <ellipse cx="0" cy="-52" rx="8" ry="4" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
     <circle cx="0" cy="-55" r="3" fill="#ffe8a0" opacity="0.4"/>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">ARCHITECTURE STREET</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Each building type embodies a different structural trade-off</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">4 styles · same street · different forces</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">ARCHITECTURE STREET</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Each building type embodies a different structural trade-off</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">4 styles · same street · different forces</text>
 </svg>
 <figcaption>Architecture styles as buildings on a street: a solid cottage (monolith), a floor-stacked skyscraper (layered), independent townhouses (microservices), and a wide warehouse with conveyor tubes (event-driven). Each structure embodies different trade-offs in coupling, change isolation, and coordination cost.</figcaption>
 </figure>
@@ -221,71 +221,71 @@ Keep domain boundaries and deployment boundaries distinct. A bounded context ide
 
 ## Read each style as a set of constraints
 
-<figure style=”margin:2rem 0;text-align:center”>
-<svg xmlns=”http://www.w3.org/2000/svg” viewBox=”0 0 720 480” style=”max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e”>
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id=”ash-shelf” x1=”0” y1=”0” x2=”0” y2=”1”><stop offset=”0%” stop-color=”#5a4535”/><stop offset=”100%” stop-color=”#3a2818”/></linearGradient>
+    <linearGradient id="ash-shelf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a4535"/><stop offset="100%" stop-color="#3a2818"/></linearGradient>
   </defs>
   {/* DISPLAY SHELF */}
-  <g transform=”translate(360,380)”>
-    <path d=”M-300,-10 L0,-80 L300,-10 L0,60 Z” fill=”url(#ash-shelf)” stroke=”#2a1808” stroke-width=”0.5”/>
-    <path d=”M-300,-10 L-300,5 L0,75 L0,60 Z” fill=”#3a2818” stroke=”#2a1808” stroke-width=”0.5”/>
-    <path d=”M300,-10 L300,5 L0,75 L0,60 Z” fill=”#2a1808” stroke=”#1a0808” stroke-width=”0.5”/>
+  <g transform="translate(360,380)">
+    <path d="M-300,-10 L0,-80 L300,-10 L0,60 Z" fill="url(#ash-shelf)" stroke="#2a1808" stroke-width="0.5"/>
+    <path d="M-300,-10 L-300,5 L0,75 L0,60 Z" fill="#3a2818" stroke="#2a1808" stroke-width="0.5"/>
+    <path d="M300,-10 L300,5 L0,75 L0,60 Z" fill="#2a1808" stroke="#1a0808" stroke-width="0.5"/>
   </g>
   {/* MONOLITH — single heavy stone block */}
-  <g transform=”translate(140,280)”>
-    <path d=”M-40,-20 L0,-40 L40,-20 L0,0 Z” fill=”#6a6a6a” stroke=”#4a4a4a” stroke-width=”0.5”/>
-    <path d=”M-40,-20 L-40,40 L0,60 L0,0 Z” fill=”#4a4a4a” stroke=”#3a3a3a” stroke-width=”0.5”/>
-    <path d=”M40,-20 L40,40 L0,60 L0,0 Z” fill=”#3a3a3a” stroke=”#2a2a2a” stroke-width=”0.5”/>
-    <text x=”0” y=”-50” text-anchor=”middle” font-family=”monospace” font-size=”7” fill=”#8a9ab0”>MONOLITH</text>
-    <text x=”0” y=”78” text-anchor=”middle” font-family=”monospace” font-size=”6” fill=”#5a6b80”>one deployable</text>
+  <g transform="translate(140,280)">
+    <path d="M-40,-20 L0,-40 L40,-20 L0,0 Z" fill="#6a6a6a" stroke="#4a4a4a" stroke-width="0.5"/>
+    <path d="M-40,-20 L-40,40 L0,60 L0,0 Z" fill="#4a4a4a" stroke="#3a3a3a" stroke-width="0.5"/>
+    <path d="M40,-20 L40,40 L0,60 L0,0 Z" fill="#3a3a3a" stroke="#2a2a2a" stroke-width="0.5"/>
+    <text x="0" y="-50" text-anchor="middle" font-family="monospace" font-size="7" fill="#7aa0a0">MONOLITH</text>
+    <text x="0" y="78" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">one deployable</text>
   </g>
   {/* MICROSERVICES — many small bricks on a wire frame */}
-  <g transform=”translate(310,260)”>
+  <g transform="translate(310,260)">
     {/* Frame */}
-    <line x1=”-35” y1=”-15” x2=”-35” y2=”45” stroke=”#5a6b80” stroke-width=”0.8”/>
-    <line x1=”35” y1=”-15” x2=”35” y2=”45” stroke=”#5a6b80” stroke-width=”0.8”/>
-    <line x1=”-35” y1=”0” x2=”35” y2=”0” stroke=”#5a6b80” stroke-width=”0.5”/>
-    <line x1=”-35” y1=”20” x2=”35” y2=”20” stroke=”#5a6b80” stroke-width=”0.5”/>
+    <line x1="-35" y1="-15" x2="-35" y2="45" stroke="#4a7078" stroke-width="0.8"/>
+    <line x1="35" y1="-15" x2="35" y2="45" stroke="#4a7078" stroke-width="0.8"/>
+    <line x1="-35" y1="0" x2="35" y2="0" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="-35" y1="20" x2="35" y2="20" stroke="#4a7078" stroke-width="0.5"/>
     {/* Bricks */}
     {[[-25,-12],[0,-12],[25,-12],[-25,5],[0,5],[25,5],[-25,25],[0,25],[25,25]].map(([bx,by], i) => (
-      <rect key={`b${i}`} x={bx-8} y={by-6} width=”16” height=”12” rx=”1” fill={i%3===0?'#4a9eff':i%3===1?'#4aff8b':'#ffe87a'} opacity=”0.6” stroke=”#2a3040” stroke-width=”0.3”/>
+      <rect key={`b${i}`} x={bx-8} y={by-6} width="16" height="12" rx="1" fill={i%3===0?'#62d2bd':i%3===1?'#3ddc84':'#ffe87a'} opacity="0.6" stroke="#243438" stroke-width="0.3"/>
     ))}
-    <text x=”0” y=”-25” text-anchor=”middle” font-family=”monospace” font-size=”7” fill=”#4a9eff”>MICROSERVICES</text>
-    <text x=”0” y=”58” text-anchor=”middle” font-family=”monospace” font-size=”6” fill=”#5a6b80”>many small units</text>
+    <text x="0" y="-25" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">MICROSERVICES</text>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">many small units</text>
   </g>
   {/* EVENT-DRIVEN — dominoes in chain */}
-  <g transform=”translate(470,280)”>
+  <g transform="translate(470,280)">
     {[-24,-12,0,12,24].map((x, i) => (
       <g key={`d${i}`} transform={`rotate(${-10+i*5},${x},0)`}>
-        <rect x={x-4} y=”-30” width=”8” height=”40” rx=”1” fill=”#c8a84a” opacity={0.5+i*0.1} stroke=”#806020” stroke-width=”0.3”/>
-        <circle cx={x} cy=”-18” r=”1.5” fill=”#806020”/>
-        <circle cx={x} cy=”-8” r=”1.5” fill=”#806020”/>
+        <rect x={x-4} y="-30" width="8" height="40" rx="1" fill="#c8a84a" opacity={0.5+i*0.1} stroke="#806020" stroke-width="0.3"/>
+        <circle cx={x} cy="-18" r="1.5" fill="#806020"/>
+        <circle cx={x} cy="-8" r="1.5" fill="#806020"/>
       </g>
     ))}
-    <text x=”0” y=”-42” text-anchor=”middle” font-family=”monospace” font-size=”7” fill=”#c8a84a”>EVENT-DRIVEN</text>
-    <text x=”0” y=”30” text-anchor=”middle” font-family=”monospace” font-size=”6” fill=”#5a6b80”>cascade of events</text>
+    <text x="0" y="-42" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a">EVENT-DRIVEN</text>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">cascade of events</text>
   </g>
   {/* LAYERED — stacked plates */}
-  <g transform=”translate(610,270)”>
+  <g transform="translate(610,270)">
     {[0,1,2,3].map((i) => {
       const labels = ['UI','LOGIC','DATA','INFRA'];
-      const colors = ['#c0a0ff','#4a9eff','#4aff8b','#5a6b80'];
+      const colors = ['#c0a0ff','#62d2bd','#3ddc84','#4a7078'];
       return (
         <g key={`l${i}`}>
-          <path d={`M-30,${i*16-24} L0,${i*16-34} L30,${i*16-24} L0,${i*16-14} Z`} fill={colors[i]} opacity=”0.5” stroke=”#2a3040” stroke-width=”0.4”/>
-          <text x=”0” y={i*16-20} text-anchor=”middle” font-family=”monospace” font-size=”5” fill=”#e8e8e8”>{labels[i]}</text>
+          <path d={`M-30,${i*16-24} L0,${i*16-34} L30,${i*16-24} L0,${i*16-14} Z`} fill={colors[i]} opacity="0.5" stroke="#243438" stroke-width="0.4"/>
+          <text x="0" y={i*16-20} text-anchor="middle" font-family="monospace" font-size="5" fill="#e8e8e8">{labels[i]}</text>
         </g>
       );
     })}
-    <text x=”0” y=”-46” text-anchor=”middle” font-family=”monospace” font-size=”7” fill=”#c0a0ff”>LAYERED</text>
-    <text x=”0” y=”52” text-anchor=”middle” font-family=”monospace” font-size=”6” fill=”#5a6b80”>separated tiers</text>
+    <text x="0" y="-46" text-anchor="middle" font-family="monospace" font-size="7" fill="#c0a0ff">LAYERED</text>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">separated tiers</text>
   </g>
   {/* Title card */}
-  <text x=”20” y=”28” font-family=”monospace” font-size=”10” fill=”#4a5a6e” letter-spacing=”1”>Fig 2</text>
-  <text x=”700” y=”28” text-anchor=”end” font-family=”monospace” font-size=”10” fill=”#5a6b80” letter-spacing=”0.5”>ARCHITECTURE BUILDING BLOCKS</text>
-  <text x=”20” y=”468” font-family=”monospace” font-size=”8” fill=”#3d4a5c”>Each style shapes the system differently — a stone, bricks on a frame, dominoes, stacked plates</text>
-  <text x=”700” y=”468” text-anchor=”end” font-family=”monospace” font-size=”8” fill=”#4a9eff”>monolith · microservices · event-driven · layered</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">ARCHITECTURE BUILDING BLOCKS</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Each style shapes the system differently — a stone, bricks on a frame, dominoes, stacked plates</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">monolith · microservices · event-driven · layered</text>
 </svg>
 <figcaption>Architecture styles as building blocks on a display shelf: a monolith as a single heavy stone, microservices as small bricks on a wire frame, event-driven as a chain of dominoes, and layered as stacked plates. Each form imposes different constraints on what you can build.</figcaption>
 </figure>
@@ -332,7 +332,7 @@ These are not mutually exclusive boxes. A system can use layers inside a service
 
 Start with use cases and business concepts, then identify candidate components by responsibility, data authority, and reason to change. Give each component a contract covering inputs, outputs, errors, identity, timeouts, versioning, and ownership. Prefer a component that owns a coherent decision and its data over one that merely mirrors a table or technical layer.
 
-Avoid splitting solely because a codebase is large, and avoid combining solely because deployment is initially simpler. Estimate the real change pattern: how often do capabilities change independently, how many teams need to coordinate, and what is the consequence of a bad release? A boundary is valuable when the autonomy it enables exceeds the contract, observability, deployment, and support cost it adds.
+Avoid splitting solely because a codebase is large, and avoid combining solely because deployment is initially simpler. Estimate the real change pattern: how often do capabilities change independently, how many teams need to coordinate, and what is the consequence of a bad release? A boundary is useful when the autonomy it enables exceeds the contract, observability, deployment, and support cost it adds.
 
 ## Make decisions and preserve reversibility
 
@@ -345,66 +345,66 @@ Architecture governance should protect intent without freezing design. Automate 
 ## A practical decision sequence
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="saf-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7a8a"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="saf-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7a8a"/><stop offset="100%" stop-color="#345258"/></linearGradient>
     <linearGradient id="saf-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
   </defs>
   {/* SAFE BODY */}
   <g transform="translate(360,260)">
-    <ellipse cx="0" cy="120" rx="160" ry="20" fill="#080c12" opacity="0.4"/>
+    <ellipse cx="0" cy="120" rx="160" ry="20" fill="#081012" opacity="0.4"/>
     {/* Safe front */}
-    <path d="M-120,-100 L0,-160 L120,-100 L120,80 L0,140 L-120,80 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.8"/>
+    <path d="M-120,-100 L0,-160 L120,-100 L120,80 L0,140 L-120,80 Z" fill="#345258" stroke="#243438" stroke-width="0.8"/>
     {/* Safe side */}
-    <path d="M120,-100 L180,-80 L180,100 L120,80 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M120,-100 L180,-80 L180,100 L120,80 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Safe top */}
-    <path d="M-120,-100 L0,-160 L120,-100 L60,-80 L-60,-80 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-120,-100 L0,-160 L120,-100 L60,-80 L-60,-80 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
     {/* Door frame */}
-    <path d="M-90,-80 L0,-125 L90,-80 L90,55 L0,100 L-90,55 Z" fill="#354050" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-90,-80 L0,-125 L90,-80 L90,55 L0,100 L-90,55 Z" fill="#2e4448" stroke="#243438" stroke-width="0.5"/>
     {/* DIAL 1: COUPLING */}
     <g transform="translate(-40,-30)">
-      <circle cx="0" cy="0" r="22" fill="#2a3040" stroke="url(#saf-gold)" stroke-width="1.5"/>
-      <circle cx="0" cy="0" r="18" fill="#1a2030" stroke="#3d4a5c" stroke-width="0.3"/>
+      <circle cx="0" cy="0" r="22" fill="#243438" stroke="url(#saf-gold)" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="18" fill="#142428" stroke="#345258" stroke-width="0.3"/>
       {[0,36,72,108,144,180,216,252,288,324].map((a, i) => (
-        <line key={`d1${i}`} x1={Math.sin(a*Math.PI/180)*14} y1={-Math.cos(a*Math.PI/180)*14} x2={Math.sin(a*Math.PI/180)*17} y2={-Math.cos(a*Math.PI/180)*17} stroke="#5a6b80" stroke-width="0.6"/>
+        <line key={`d1${i}`} x1={Math.sin(a*Math.PI/180)*14} y1={-Math.cos(a*Math.PI/180)*14} x2={Math.sin(a*Math.PI/180)*17} y2={-Math.cos(a*Math.PI/180)*17} stroke="#4a7078" stroke-width="0.6"/>
       ))}
-      <line x1="0" y1="2" x2={Math.sin(-30*Math.PI/180)*12} y2={-Math.cos(-30*Math.PI/180)*12} stroke="#4a9eff" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="0" y1="2" x2={Math.sin(-30*Math.PI/180)*12} y2={-Math.cos(-30*Math.PI/180)*12} stroke="#62d2bd" stroke-width="1.2" stroke-linecap="round"/>
       <circle cx="0" cy="0" r="2.5" fill="#c8a84a"/>
-      <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">COUPLING</text>
+      <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">COUPLING</text>
     </g>
     {/* DIAL 2: SCALABILITY */}
     <g transform="translate(40,-30)">
-      <circle cx="0" cy="0" r="22" fill="#2a3040" stroke="url(#saf-gold)" stroke-width="1.5"/>
-      <circle cx="0" cy="0" r="18" fill="#1a2030" stroke="#3d4a5c" stroke-width="0.3"/>
+      <circle cx="0" cy="0" r="22" fill="#243438" stroke="url(#saf-gold)" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="18" fill="#142428" stroke="#345258" stroke-width="0.3"/>
       {[0,36,72,108,144,180,216,252,288,324].map((a, i) => (
-        <line key={`d2${i}`} x1={Math.sin(a*Math.PI/180)*14} y1={-Math.cos(a*Math.PI/180)*14} x2={Math.sin(a*Math.PI/180)*17} y2={-Math.cos(a*Math.PI/180)*17} stroke="#5a6b80" stroke-width="0.6"/>
+        <line key={`d2${i}`} x1={Math.sin(a*Math.PI/180)*14} y1={-Math.cos(a*Math.PI/180)*14} x2={Math.sin(a*Math.PI/180)*17} y2={-Math.cos(a*Math.PI/180)*17} stroke="#4a7078" stroke-width="0.6"/>
       ))}
-      <line x1="0" y1="2" x2={Math.sin(50*Math.PI/180)*12} y2={-Math.cos(50*Math.PI/180)*12} stroke="#4aff8b" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="0" y1="2" x2={Math.sin(50*Math.PI/180)*12} y2={-Math.cos(50*Math.PI/180)*12} stroke="#3ddc84" stroke-width="1.2" stroke-linecap="round"/>
       <circle cx="0" cy="0" r="2.5" fill="#c8a84a"/>
-      <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">SCALABILITY</text>
+      <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#3ddc84">SCALABILITY</text>
     </g>
     {/* DIAL 3: AUTONOMY */}
     <g transform="translate(0,35)">
-      <circle cx="0" cy="0" r="22" fill="#2a3040" stroke="url(#saf-gold)" stroke-width="1.5"/>
-      <circle cx="0" cy="0" r="18" fill="#1a2030" stroke="#3d4a5c" stroke-width="0.3"/>
+      <circle cx="0" cy="0" r="22" fill="#243438" stroke="url(#saf-gold)" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="18" fill="#142428" stroke="#345258" stroke-width="0.3"/>
       {[0,36,72,108,144,180,216,252,288,324].map((a, i) => (
-        <line key={`d3${i}`} x1={Math.sin(a*Math.PI/180)*14} y1={-Math.cos(a*Math.PI/180)*14} x2={Math.sin(a*Math.PI/180)*17} y2={-Math.cos(a*Math.PI/180)*17} stroke="#5a6b80" stroke-width="0.6"/>
+        <line key={`d3${i}`} x1={Math.sin(a*Math.PI/180)*14} y1={-Math.cos(a*Math.PI/180)*14} x2={Math.sin(a*Math.PI/180)*17} y2={-Math.cos(a*Math.PI/180)*17} stroke="#4a7078" stroke-width="0.6"/>
       ))}
       <line x1="0" y1="2" x2={Math.sin(10*Math.PI/180)*12} y2={-Math.cos(10*Math.PI/180)*12} stroke="#ffe87a" stroke-width="1.2" stroke-linecap="round"/>
       <circle cx="0" cy="0" r="2.5" fill="#c8a84a"/>
       <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#ffe87a">AUTONOMY</text>
     </g>
     {/* Handle */}
-    <circle cx="75" cy="-10" r="8" fill="#4a5a6e" stroke="url(#saf-gold)" stroke-width="1"/>
-    <circle cx="75" cy="-10" r="4" fill="#2a3040"/>
+    <circle cx="75" cy="-10" r="8" fill="#3e6068" stroke="url(#saf-gold)" stroke-width="1"/>
+    <circle cx="75" cy="-10" r="4" fill="#243438"/>
     {/* ADR scroll visible inside */}
     <rect x="-15" y="-110" width="30" height="18" rx="2" fill="#e8e0d0" opacity="0.15" stroke="#c0b8a0" stroke-width="0.3" opacity="0.2"/>
     <text x="0" y="-100" text-anchor="middle" font-family="monospace" font-size="4" fill="#c0b8a0" opacity="0.3">ADR</text>
   </g>
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THE ARCHITECTURE DECISION SAFE</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Align all three dials — coupling, scalability, autonomy — to unlock the architecture decision record</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">coupling · scalability · autonomy → ADR</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">THE ARCHITECTURE DECISION SAFE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Align all three dials — coupling, scalability, autonomy — to unlock the architecture decision record</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">coupling · scalability · autonomy → ADR</text>
 </svg>
 <figcaption>Architecture decision as a combination safe: three dials — coupling, scalability, and team autonomy — must align before the door opens. Inside sits the Architecture Decision Record. Each dial constrains the others; turning one changes what the others can reach.</figcaption>
 </figure>
@@ -423,7 +423,11 @@ Inspect the actual change history and release ownership. A single release team w
 
 Test the existing identity provider with permitted and denied users, verify audit completeness, and trace recovery after an enrichment timeout. Measure save latency and the effort to implement a real category change. Separate services when ownership, load measurements or fault isolation justify their additional network, compatibility and operating costs.
 
-## Key takeaways
+## Distribute large files between peers
+
+A factory sends a signed software image to 100 workstations. In a client-server design each workstation downloads from the origin. In a peer-to-peer design, workstations can also serve verified chunks to one another. Keep authorization and the trusted manifest with the publisher. Verify every chunk before sharing it.
+
+Disconnect half the peers during rollout. Compare origin traffic and completion time with direct downloads. If the network blocks peer connections, retain an origin fallback.
 
 - Architecture exists to meet business outcomes and quality constraints; style names do not guarantee those outcomes.
 - Translate vague characteristics into scenarios with workload, environment, response, and measurable consequence.

@@ -1,0 +1,112 @@
+---
+title: Design Collaborative Editing and File Sync
+description: Recover concurrent edits and interrupted transfers without silent data loss.
+section: data-systems
+order: 21
+difficulty: intermediate
+estimatedMinutes: 10
+related: [api-design-patterns, data-intensive-systems, systems-performance-engineering]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="col-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="col-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  <ellipse cx="360" cy="420" rx="300" ry="35" fill="#081012" opacity="0.4"/>
+  {/* DRAFTING TABLE — large central surface */}
+  <g transform="translate(360,310)">
+    <path d="M-200,-20 L0,-80 L200,-20 L0,40 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-200,-20 L-200,5 L0,65 L0,40 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M200,-20 L200,5 L0,65 L0,40 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    {/* Drawing paper */}
+    <path d="M-120,-12 L0,-50 L120,-12 L0,26 Z" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    {/* Text lines on paper */}
+    <line x1="-80" y1="-5" x2="80" y2="-30" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-80" y1="2" x2="80" y2="-23" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-80" y1="9" x2="50" y2="-10" stroke="#8a8070" stroke-width="0.4"/>
+    {/* Cursor A — green */}
+    <rect x="-20" y="-18" width="2" height="10" fill="#62d2bd" opacity="0.8"/>
+    <text x="-19" y="-20" font-family="monospace" font-size="5" fill="#62d2bd">A</text>
+    {/* Cursor B — gold */}
+    <rect x="30" y="-28" width="2" height="10" fill="#c8a84a" opacity="0.8"/>
+    <text x="31" y="-30" font-family="monospace" font-size="5" fill="#c8a84a">B</text>
+    {/* Legs */}
+    <rect x="-190" y="5" width="6" height="45" fill="#4a3828" stroke="#3a2820" stroke-width="0.4"/>
+    <rect x="184" y="5" width="6" height="45" fill="#3a2820" stroke="#3a2820" stroke-width="0.4"/>
+  </g>
+  {/* SYNCHRONIZED CLOCKS — above table, left and right */}
+  <g transform="translate(160,160)">
+    <circle cx="0" cy="0" r="28" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="25" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    {/* Clock face */}
+    <circle cx="0" cy="0" r="22" fill="#0a1a1e"/>
+    {/* Hour marks */}
+    <line x1="0" y1="-20" x2="0" y2="-17" stroke="#c8a84a" stroke-width="1"/>
+    <line x1="17" y1="0" x2="20" y2="0" stroke="#c8a84a" stroke-width="0.5"/>
+    <line x1="0" y1="17" x2="0" y2="20" stroke="#c8a84a" stroke-width="0.5"/>
+    <line x1="-17" y1="0" x2="-20" y2="0" stroke="#c8a84a" stroke-width="0.5"/>
+    {/* Hands */}
+    <line x1="0" y1="0" x2="0" y2="-14" stroke="#f0e8d8" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="10" y2="6" stroke="#f0e8d8" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2" fill="#c8a84a"/>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">v.14</text>
+  </g>
+  <g transform="translate(560,160)">
+    <circle cx="0" cy="0" r="28" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="25" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="22" fill="#0a1a1e"/>
+    <line x1="0" y1="-20" x2="0" y2="-17" stroke="#c8a84a" stroke-width="1"/>
+    <line x1="17" y1="0" x2="20" y2="0" stroke="#c8a84a" stroke-width="0.5"/>
+    <line x1="0" y1="17" x2="0" y2="20" stroke="#c8a84a" stroke-width="0.5"/>
+    <line x1="-17" y1="0" x2="-20" y2="0" stroke="#c8a84a" stroke-width="0.5"/>
+    <line x1="0" y1="0" x2="0" y2="-14" stroke="#f0e8d8" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="10" y2="6" stroke="#f0e8d8" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2" fill="#c8a84a"/>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">v.14</text>
+  </g>
+  {/* Sync signal between clocks */}
+  <path d="M195,160 L525,160" fill="none" stroke="#62d2bd" stroke-width="1" stroke-dasharray="6,4" opacity="0.5"/>
+  <text x="360" y="152" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">SYNC</text>
+  {/* CARBON COPY PAPER — beside table */}
+  <g transform="translate(540,350)">
+    <rect x="-20" y="-25" width="40" height="30" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <rect x="-18" y="-22" width="36" height="27" rx="1" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <rect x="-16" y="-19" width="32" height="24" rx="1" fill="#d8d0c0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">VERSIONS</text>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">DRAFTING TABLE AND CLOCKS</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Edit → Transform → Merge → Sync → Confirm</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">conflict-free · versioned · synced</text>
+</svg>
+<figcaption>Collaborative editing as a shared drafting table: two cursors (A and B) write simultaneously, synchronized clocks keep versions aligned, and carbon copy paper stacks preserve every revision for conflict resolution.</figcaption>
+</figure>
+
+Recover concurrent edits and interrupted transfers without silent data loss.
+
+## Shared documents
+
+Two editors insert text at the same position while offline. Assign operation IDs and use a deterministic merge rule with stable character identifiers. Save snapshots with the last included operation so clients can replay later edits.
+
+A client opens revision 80 and sends an insert anchored to a character ID. The server persists the operation and broadcasts it. Reconnecting clients fetch operations after their last acknowledged position. If the anchor was deleted, apply the agreed merge rule and retain the operation for audit.
+
+**Test.** Deliver the inserts in opposite orders to two replicas. Verify identical text and preserve both inserts.
+
+## Online code editor
+
+Bind each run to an immutable source revision. Isolate execution and limit CPU, memory and runtime. Show which revision produced the output when someone edits during a run.
+
+For a class of 30 learners, allow five simultaneous runs and queue the rest. Return a run ID and stream output by sequence number. After a connection loss, fetch output from the last received sequence. Enforce a deadline even if the browser closes.
+
+**Test.** Edit a file during execution and cancel the run. Check revision labels and resource cleanup.
+
+## File synchronization
+
+Upload missing chunks and commit a manifest against the expected file version. If two devices replace the same binary file, preserve a conflict copy for review. Check folder permissions before sharing.
+
+A 100 MB file has ten equal chunks. A local edit changes two chunks. Query the server for missing digests and upload only those chunks when the other eight remain available. A conditional manifest update detects a concurrent edit before publication.
+
+**Test.** Interrupt a transfer and edit the file elsewhere. Resume and verify both versions and the complete file digest.

@@ -9,20 +9,14 @@ related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-ai-age
 status: reviewed
 ---
 
-## Underlying mechanism
-
-ReAct alternates model-generated reasoning or action selection with tool observations, enabling incremental adaptation. The runtime needs a typed action interface and state checks. Textual reasoning is not an independently verified trace.
-
-## Customer decision and evidence
-
 When inventory lookup returns out of stock, choose an allowed alternate search rather than promise fulfillment. Record actual observations and provenance. Compare with fixed workflow on dynamic exceptions and cap steps.
 
-## Decision checkpoint
-
-Evaluation — Compare ReAct loop with fixed retrieval using identical tool contracts, including changing availability and network failures. Verify state mutations independently; extra iterations should improve final verified success.
-
-## Common questions and worked examples
+ReAct alternates model-generated reasoning or action selection with tool observations, enabling incremental adaptation. The runtime needs a typed action interface and state checks. Textual reasoning is not an independently verified trace.
 
 ReAct interleaves reasoning/selection and observations; depending on runtime, one inference may propose multiple independent calls. Modern tool-enabled APIs generally use their structured tool format rather than parsing original ReAct Action strings; follow interface. CoT requests intermediate reasoning, ReAct adds actions and external feedback.
 
 A failed tool should return typed error and bounded retry/alternate strategy if safe; no simulated success. Example research question finds stale source, fetches current source, cross-checks and ends. Verify citations, authorized scope and terminal conditions; do not expose or rely on private reasoning as authoritative trace.
+
+## Evaluation
+
+Compare ReAct loop with fixed retrieval using identical tool contracts, including changing availability and network failures. Verify state mutations independently; extra iterations should improve final verified success.

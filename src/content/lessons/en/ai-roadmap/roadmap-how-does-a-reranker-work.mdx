@@ -9,29 +9,17 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-d
 status: reviewed
 ---
 
-## Underlying mechanism
+A search returns 50 passages. The answer cites the wrong one. Before adding a reranker, check whether the passage you needed made the list.
 
-A reranker scores initial candidates more precisely, often using joint query-passage cross-encoding. It can change ranking but cannot recover omitted evidence. Compute generally grows with candidate count and sequence length.
+## Which stage lost the evidence?
 
-## Customer decision and evidence
+A bi-encoder can compute document vectors ahead of time. A cross-encoder reads each query and passage together to score relevance. That can work directly on a small collection. Across a large corpus, the cost rises with the number and length of the pairs.
 
-If correct evidence is absent from top-50 candidates, reranker cannot fix it. Compare Recall@50, nDCG and answer accuracy before/after ranking, and measure p95 extra cost. Use selective reranking when benefits justify latency.
+A reranker usually scores only the candidates from the first search. Its score may be a logit or a model-specific value. Check calibration before interpreting it as a probability.
 
-## Decision checkpoint
+## Follow one search
 
-Decision gate — Compare candidate recall before and after changing first-stage k; then measure reranker improvement at fixed k. A costly reranker with no final answer increase is unnecessary.
-
-## Common questions and worked examples
-
-Bi-encoders precompute document representations; cross-encoders score query-document pairs jointly and are often slower over large corpora. A reranker cannot recover an absent candidate; direct cross-encoder retrieval is feasible over tiny/filtered candidate sets but costly at scale. Number reranked depends on accuracy/latency tradeoff, not fixed top-50.
-
-Local rerankers exist depending on licenses/runtime. Scores may be logits or model-specific relevance values; not universally calibrated probabilities. For candidate sizes 10,30,100, measure gold recall before ranking, nDCG after, answer support and p95.
-
-If gold absent then improve retrieval; if included but ranked low, evaluate reranker before widening context.
-
-### Reproducible calculation and test
-
-A reranking function only sorts retrieved candidates and cannot add a missing required passage.
+The scores put b first. What happens to the missing passage?
 
 ```python
 candidates = ["a", "b", "c"]
@@ -41,6 +29,6 @@ assert ranked == ["b","c","a"]
 assert "required-evidence" not in ranked
 ```
 
-## Applied example verification
+If Recall@50 is low, try changing retrieval first. Then hold the candidate set fixed and compare nDCG, answer accuracy and evidence support with and without reranking. Repeat with 10, 30 and 100 candidates.
 
-- Retrieve 100 candidates via bi-encoder/lexical search then cross-encode query-document pairs. A high topical similarity passage can omit the requested exception; jointly score direct support. Measure candidate recall ceiling and nDCG@10 before/after reranking. Sweep shortlist size and batch latency; missing candidates cannot be recovered by a reranker.
+Measure the added p95 latency. If only ambiguous questions benefit, reserve reranking for those. For local deployment, check the model license and runtime requirements.

@@ -1,0 +1,133 @@
+---
+title: Design Commerce and Booking Workflows
+description: Coordinate inventory, pricing and fulfilment across independent services.
+section: data-systems
+order: 29
+difficulty: advanced
+estimatedMinutes: 13
+related: [api-design-patterns, data-intensive-systems, systems-performance-engineering]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="com-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="com-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="com-shelf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3e6068"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+  </defs>
+  {/* BASE SHADOW */}
+  <ellipse cx="360" cy="410" rx="300" ry="40" fill="#081012" opacity="0.4"/>
+  {/* SHOP COUNTER — large isometric counter */}
+  <g transform="translate(360,340)">
+    <path d="M-220,-20 L0,-90 L220,-20 L0,50 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-220,-20 L-220,10 L0,80 L0,50 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M220,-20 L220,10 L0,80 L0,50 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    <rect x="-210" y="10" width="8" height="45" fill="#4a3828" stroke="#3a2820" stroke-width="0.4"/>
+    <rect x="202" y="10" width="8" height="45" fill="#3a2820" stroke="#3a2820" stroke-width="0.4"/>
+  </g>
+  {/* CASH REGISTER — on the counter right side */}
+  <g transform="translate(440,260)">
+    <path d="M-30,-5 L0,-20 L30,-5 L0,10 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,-5 L-30,30 L0,45 L0,10 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M30,-5 L30,30 L0,45 L0,10 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,-5 L0,-20 L30,-5 L0,10 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Keys */}
+    <rect x="-15" y="-12" width="6" height="4" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <rect x="-5" y="-14" width="6" height="4" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <rect x="5" y="-12" width="6" height="4" rx="1" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    {/* Display */}
+    <rect x="-12" y="-24" width="24" height="10" rx="1" fill="#0a1a1e" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="-17" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">$42.00</text>
+    {/* Drawer */}
+    <path d="M-25,20 L0,10 L25,20 L0,30 Z" fill="#2e4448" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="0" cy="22" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.3">CHECKOUT</text>
+  </g>
+  {/* INVENTORY SHELVES — behind counter, left */}
+  <g transform="translate(160,180)">
+    {/* Back panel */}
+    <path d="M-50,-60 L0,-85 L50,-60 L0,-35 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-50,-60 L-50,60 L0,85 L0,-35 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M50,-60 L50,60 L0,85 L0,-35 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Shelf 1 */}
+    <path d="M-45,-30 L0,-50 L45,-30 L0,-10 Z" fill="url(#com-shelf)" stroke="#1a2a2e" stroke-width="0.3"/>
+    {/* Items on shelf 1 */}
+    <rect x="-25" y="-48" width="10" height="14" rx="1" fill="#62d2bd" opacity="0.7"/>
+    <rect x="-10" y="-50" width="10" height="14" rx="1" fill="#3ddc84" opacity="0.6"/>
+    <rect x="5" y="-48" width="10" height="14" rx="1" fill="#62d2bd" opacity="0.8"/>
+    {/* Shelf 2 */}
+    <path d="M-45,10 L0,-10 L45,10 L0,30 Z" fill="url(#com-shelf)" stroke="#1a2a2e" stroke-width="0.3"/>
+    {/* Items on shelf 2 */}
+    <rect x="-20" y="-8" width="10" height="14" rx="1" fill="#c8a84a" opacity="0.5"/>
+    <rect x="0" y="-10" width="10" height="14" rx="1" fill="#c8a84a" opacity="0.7"/>
+    {/* Shelf 3 */}
+    <path d="M-45,50 L0,30 L45,50 L0,70 Z" fill="url(#com-shelf)" stroke="#1a2a2e" stroke-width="0.3"/>
+    <text x="0" y="100" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.3">INVENTORY</text>
+  </g>
+  {/* RECEIPT PRINTER — on counter left side */}
+  <g transform="translate(280,280)">
+    <path d="M-18,0 L0,-9 L18,0 L0,9 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.4"/>
+    <path d="M-18,0 L-18,15 L0,24 L0,9 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+    <path d="M18,0 L18,15 L0,24 L0,9 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.4"/>
+    {/* Receipt paper */}
+    <path d="M-10,-2 L0,-7 L10,-2 L5,-18 L-5,-15 Z" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="-3" y1="-8" x2="5" y2="-12" stroke="#8a8070" stroke-width="0.3"/>
+    <line x1="-3" y1="-6" x2="5" y2="-10" stroke="#8a8070" stroke-width="0.3"/>
+    <text x="0" y="36" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">RECEIPT</text>
+  </g>
+  {/* FLOW ARROWS */}
+  <path d="M210,240 C250,250 260,260 275,275" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="275,275 269,271 270,278" fill="#62d2bd" opacity="0.6"/>
+  <path d="M310,285 C350,275 380,268 420,265" fill="none" stroke="#3ddc84" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+  <polygon points="420,265 414,262 415,269" fill="#3ddc84" opacity="0.5"/>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">SHOP COUNTER</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Browse → Cart → Checkout → Fulfilment</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">inventory · pricing · receipt</text>
+</svg>
+<figcaption>Commerce as a shop counter: inventory shelves hold stock, the cash register processes checkout, and the receipt printer confirms fulfilment. Items flow from shelves through pricing to the customer.</figcaption>
+</figure>
+
+Coordinate inventory, pricing and fulfilment across independent services.
+
+## Online store
+
+A shopper buys two items from different warehouses. One runs out during checkout.
+
+Freeze the quoted price and create an order with one line per item. Reserve each line under the order ID. If any reservation fails, release the others and offer a revised cart. Capture payment only after the agreed inventory is secured.
+
+**Test.** Fail the second reservation and replay the cancellation. Check that the first stock count is restored once and no charge was created.
+
+## Multi-tenant storefront
+
+Two merchants use the same product code and change prices during a sale.
+
+Scope catalogue, stock and checkout records by merchant. Publish a versioned storefront view. Carry the quoted version into checkout and ask for confirmation if the price changes. Limit bulk imports per merchant.
+
+**Test.** Run one merchant’s import during the other’s checkout. Verify price isolation and compare checkout latency with the target.
+
+## Accommodation booking
+
+A guest requests three nights. A competing booking overlaps only the middle night.
+
+Represent each unit and local night as a unique inventory row. Claim the half-open stay interval in one transaction. If any night is unavailable, roll back all claims. Store the cancellation policy with the booking.
+
+**Test.** Race overlapping stays and then book the departure date. Verify no double-booking and that adjacent stays remain possible.
+
+## Flight booking
+
+A connecting itinerary needs inventory on two flights operated by different carriers.
+
+Request time-limited holds per segment and track carrier references. Use the earliest expiry as the payment deadline. Issue the itinerary only after both confirmations. Route partial ticketing to compensation or manual review.
+
+**Test.** Expire the second hold after the first confirms. Verify that the customer sees a pending resolution and that the first ticket is reconciled before retry.
+
+## Food delivery
+
+A restaurant accepts an order but no courier is available.
+
+Keep preparation and delivery states separate. Publish readiness estimates and offer the task to nearby couriers. Accept the first valid claim atomically. Set a deadline for reassignment and expose delay to the customer.
+
+**Test.** Cancel after preparation and replay the courier acceptance. Check that no new assignment appears and that the refund follows the agreed policy.

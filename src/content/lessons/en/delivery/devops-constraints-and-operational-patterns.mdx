@@ -9,6 +9,78 @@ related: [devops-three-ways-and-flow, devops-incident-learning-and-resilience, d
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="dc-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#62d2bd" stop-opacity="0.3"/><stop offset="100%" stop-color="#62d2bd" stop-opacity="0.05"/></linearGradient>
+    <linearGradient id="dc-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="dc-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#a08030"/></linearGradient>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="250" ry="20" fill="#081012" opacity="0.4"/>
+    <path d="M-230,0 L0,-45 L230,0 L0,45 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-230,0 L-230,8 L0,53 L0,45 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M230,0 L230,8 L0,53 L0,45 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* HOURGLASS FRAME — brass stand */}
+  <g transform="translate(360,240)">
+    {/* Top cap */}
+    <ellipse cx="0" cy="-150" rx="60" ry="12" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <ellipse cx="0" cy="-145" rx="58" ry="10" fill="#a08030"/>
+    {/* Bottom cap */}
+    <ellipse cx="0" cy="150" rx="60" ry="12" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <ellipse cx="0" cy="145" rx="58" ry="10" fill="#a08030"/>
+    {/* Support pillars */}
+    <rect x="-55" y="-145" width="5" height="290" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    <rect x="50" y="-145" width="5" height="290" fill="#806020" stroke="#806020" stroke-width="0.3"/>
+
+    {/* Glass bulb — upper (Dev side) */}
+    <path d="M-50,-140 C-50,-60 -12,-15 -8,0" fill="none" stroke="#4a7078" stroke-width="1"/>
+    <path d="M50,-140 C50,-60 12,-15 8,0" fill="none" stroke="#4a7078" stroke-width="1"/>
+    <path d="M-50,-140 C-50,-60 -12,-15 -8,0 L8,0 C12,-15 50,-60 50,-140" fill="url(#dc-glass)"/>
+
+    {/* Glass bulb — lower (Ops side) */}
+    <path d="M-8,0 C-12,15 -50,60 -50,140" fill="none" stroke="#4a7078" stroke-width="1"/>
+    <path d="M8,0 C12,15 50,60 50,140" fill="none" stroke="#4a7078" stroke-width="1"/>
+    <path d="M-8,0 C-12,15 -50,60 -50,140 L50,140 C50,60 12,15 8,0" fill="url(#dc-glass)"/>
+
+    {/* Sand in upper bulb */}
+    <path d="M-35,-120 C-35,-50 -12,-20 -8,0 L8,0 C12,-20 35,-50 35,-120 Z" fill="#c8a84a" opacity="0.4"/>
+    {/* Sand in lower bulb (accumulated) */}
+    <path d="M-45,140 C-45,100 -20,80 0,70 C20,80 45,100 45,140 Z" fill="#c8a84a" opacity="0.6"/>
+    {/* Sand stream through neck */}
+    <line x1="0" y1="-5" x2="0" y2="70" stroke="#c8a84a" stroke-width="2" opacity="0.7"/>
+
+    {/* CONSTRAINT label at neck */}
+    <rect x="-40" y="-8" width="80" height="16" rx="3" fill="#1a2a2e" stroke="#ff7a5c" stroke-width="1"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff7a5c" font-weight="bold">CONSTRAINT</text>
+
+    {/* Labels */}
+    <text x="70" y="-80" font-family="monospace" font-size="8" fill="#62d2bd">DEV</text>
+    <text x="70" y="-65" font-family="monospace" font-size="6" fill="#4a7078">changes queue</text>
+    <text x="70" y="100" font-family="monospace" font-size="8" fill="#ff7a5c">OPS</text>
+    <text x="70" y="115" font-family="monospace" font-size="6" fill="#4a7078">stable service</text>
+
+    {/* Change items queued in upper bulb */}
+    <rect x="-20" y="-110" width="10" height="6" rx="1" fill="#62d2bd" opacity="0.7"/>
+    <rect x="-5" y="-100" width="10" height="6" rx="1" fill="#3ddc84" opacity="0.6"/>
+    <rect x="10" y="-108" width="10" height="6" rx="1" fill="#62d2bd" opacity="0.8"/>
+    <rect x="-15" y="-90" width="10" height="6" rx="1" fill="#3ddc84" opacity="0.7"/>
+    <rect x="0" y="-80" width="10" height="6" rx="1" fill="#62d2bd" opacity="0.6"/>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">BOTTLENECK HOURGLASS</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Large batches → narrow constraint → delayed delivery</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">identify · exploit · subordinate</text>
+</svg>
+<figcaption>Delivery constraints as an hourglass: changes queue in the upper bulb (development), flow through a narrow neck (the constraint), and accumulate in the lower bulb (operations). The constraint determines throughput — widen it with small verified changes, not by piling more sand above.</figcaption>
+</figure>
+
 ## Why the same conflict repeats
 
 Development wants changes to reach users, operations wants stable service. If every release is large, manually coordinated and hard to reverse, both local goals rationally reinforce a downward spiral: delays increase batch size, large batches increase risk, failures drive stricter approvals and longer queues. Resolve underlying assumptions through small verified changes, reproducible environments and production feedback. This is a system-design problem rather than a permanent conflict between people.
@@ -38,11 +110,7 @@ Commercial off-the-shelf (COTS) software may constrain source control, build rep
 
 Transparent uptime reporting needs defined service boundaries, measurement windows and incident disclosure appropriate to customers. Separate provider availability from actual user journey success. A public or internal status page should reflect verified impact and recovery, while protecting sensitive context. Run resilience rehearsals and fault-injection experiments (the Simian Army is a historical example) only with bounded scope and approved safeguards.
 
-## Judgment exercise
-
 A release delay causes management to add approval steps, increasing batches and incidents. Draw the reinforcing causal loop; identify which assumptions can be tested through a low-risk automated standard change path. Include incident retrospective, recovery exercise, clear uptime metrics and a reassessment date. Preserve mandated controls while testing whether the redesigned process improves both stability and flow.
-
-## Case analysis and visual interpretation
 
 - **Chapter 3 · 01** — Complex systems require visible abnormalities and authority to respond. If integration feedback takes five days, changes accumulate and diagnosis expands; a ten-minute check narrows candidate causes. On critical failure halt affected promotion, swarm with relevant owners, restore a verified state and learn why earlier controls missed it.
 
@@ -73,9 +141,6 @@ A release delay causes management to add approval steps, increasing batches and 
 - **Table A.2** — Compare hindsight explanations with the information and constraints available at incident time; investigate failed defenses and test corrective actions with accountability.
 
 - **Figure A.3** — A stop signal makes abnormality visible, summons assistance and provides a defined resumption condition. Design equivalent response ownership in software delivery.
-
-## Paragraph-level engineering judgments
-
 
 ### Chapter 3
 

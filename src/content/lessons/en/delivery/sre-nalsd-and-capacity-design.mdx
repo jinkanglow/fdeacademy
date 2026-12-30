@@ -9,6 +9,91 @@ related: [scalability-planning, data-intensive-systems, sre-load-control-and-ove
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="sna-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="sna-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0e8d8"/><stop offset="100%" stop-color="#e0d8c8"/></linearGradient>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,400)">
+    <ellipse cx="0" cy="8" rx="290" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-270,0 L0,-55 L270,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-270,0 L-270,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M270,0 L270,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* DRAFTING TABLE — angled surface */}
+  <g transform="translate(360,280)">
+    {/* Table legs */}
+    <line x1="-180" y1="10" x2="-170" y2="80" stroke="#4a3028" stroke-width="4" stroke-linecap="round"/>
+    <line x1="180" y1="10" x2="170" y2="80" stroke="#4a3028" stroke-width="4" stroke-linecap="round"/>
+    {/* Table surface — slightly angled */}
+    <path d="M-190,0 L0,-55 L190,0 L0,55 Z" fill="#6a5040" stroke="#4a3028" stroke-width="0.5"/>
+    <path d="M-190,0 L-190,10 L0,65 L0,55 Z" fill="#5a4030" stroke="#4a3028" stroke-width="0.5"/>
+    <path d="M190,0 L190,10 L0,65 L0,55 Z" fill="#4a3028" stroke="#4a3028" stroke-width="0.5"/>
+  </g>
+
+  {/* BLUEPRINT — on the table */}
+  <g transform="translate(360,260)">
+    <path d="M-120,-10 L0,-42 L120,-10 L0,22 Z" fill="#1a2a4a" stroke="#243458" stroke-width="0.3"/>
+    {/* Blueprint grid */}
+    <line x1="-90" y1="0" x2="90" y2="0" stroke="#2a4a6a" stroke-width="0.3" opacity="0.5"/>
+    <line x1="-60" y1="10" x2="60" y2="10" stroke="#2a4a6a" stroke-width="0.3" opacity="0.5"/>
+    <line x1="-30" y1="-20" x2="-30" y2="15" stroke="#2a4a6a" stroke-width="0.3" opacity="0.5"/>
+    <line x1="30" y1="-20" x2="30" y2="15" stroke="#2a4a6a" stroke-width="0.3" opacity="0.5"/>
+    {/* Architecture boxes */}
+    <rect x="-80" y="-18" width="30" height="14" rx="2" fill="none" stroke="#62d2bd" stroke-width="0.8"/>
+    <text x="-65" y="-9" text-anchor="middle" font-family="monospace" font-size="4" fill="#62d2bd">LB</text>
+    <rect x="-20" y="-28" width="30" height="14" rx="2" fill="none" stroke="#62d2bd" stroke-width="0.8"/>
+    <text x="-5" y="-19" text-anchor="middle" font-family="monospace" font-size="4" fill="#62d2bd">APP</text>
+    <rect x="40" y="-18" width="30" height="14" rx="2" fill="none" stroke="#62d2bd" stroke-width="0.8"/>
+    <text x="55" y="-9" text-anchor="middle" font-family="monospace" font-size="4" fill="#62d2bd">DB</text>
+    {/* Connection lines */}
+    <line x1="-50" y1="-11" x2="-20" y2="-21" stroke="#62d2bd" stroke-width="0.5"/>
+    <line x1="10" y1="-21" x2="40" y2="-11" stroke="#62d2bd" stroke-width="0.5"/>
+  </g>
+
+  {/* T-SQUARE AND TOOLS */}
+  <g transform="translate(220,230)">
+    <line x1="0" y1="0" x2="80" y2="-25" stroke="#c8a84a" stroke-width="2" stroke-linecap="round"/>
+    <rect x="-5" y="-5" width="15" height="10" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+  </g>
+
+  {/* CAPACITY CALCULATIONS — right side notepad */}
+  <g transform="translate(580,210)">
+    <rect x="-45" y="-60" width="90" height="100" rx="2" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <text x="-35" y="-44" font-family="monospace" font-size="5" fill="#345258" font-weight="bold">CAPACITY</text>
+    <text x="-35" y="-32" font-family="monospace" font-size="4" fill="#345258">QPS: 50,000</text>
+    <text x="-35" y="-22" font-family="monospace" font-size="4" fill="#345258">Storage: 2TB</text>
+    <text x="-35" y="-12" font-family="monospace" font-size="4" fill="#345258">BW: 10Gbps</text>
+    <text x="-35" y="-2" font-family="monospace" font-size="4" fill="#345258">Replicas: N+2</text>
+    <line x1="-38" y1="6" x2="38" y2="6" stroke="#c0b8a8" stroke-width="0.3"/>
+    <text x="-35" y="16" font-family="monospace" font-size="4" fill="#ff7a5c">Headroom: 30%</text>
+    <text x="-35" y="26" font-family="monospace" font-size="4" fill="#62d2bd">Failover: 2 AZ</text>
+    <text x="0" y="56" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">QUANTITIES</text>
+  </g>
+
+  {/* COMPASS — precision tool */}
+  <g transform="translate(140,220)">
+    <line x1="0" y1="-30" x2="-15" y2="20" stroke="#a08030" stroke-width="1.5"/>
+    <line x1="0" y1="-30" x2="15" y2="20" stroke="#a08030" stroke-width="1.5"/>
+    <circle cx="0" cy="-30" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    <circle cx="-15" cy="20" r="2" fill="#a08030"/>
+    <circle cx="15" cy="20" r="2" fill="#a08030"/>
+    <text x="0" y="36" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">PRECISION</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">ARCHITECT'S DRAFTING TABLE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Architecture → demand model → storage + bandwidth + redundancy → capacity plan</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">model · quantify · provision</text>
+</svg>
+<figcaption>An architect's drafting table: the blueprint shows system components (load balancer, app servers, database) with capacity annotations. The notepad lists concrete quantities — QPS, storage, bandwidth, replicas — with headroom and failover requirements. Precision tools ensure exact calculations.</figcaption>
+</figure>
+
 ## NALSD moves from abstraction to quantities
 
 Start with functional requirements, SLOs and demand, then sketch a simple design and quantify resource needs. Iterate from one process toward partitions, replicas and regional failure domains only as required. Capacity calculations expose assumptions and bottlenecks. Distinguish order-of-magnitude exploration from procurement sizing; real benchmark and headroom determine production capacity.
@@ -18,8 +103,6 @@ Start with functional requirements, SLOs and demand, then sketch a simple design
 A document API serves 2,000 requests/s peak with average 10 KiB request and 40 KiB response. Payload ingress is about 19.5 MiB/s and egress 78.1 MiB/s, before protocol overhead. If a single instance handles 250 requests/s at required p95, eight instances cover peak with zero headroom; if target utilization 70%, ceil(2000/(250×0.7))=12 instances. To tolerate losing one of three equally sized zones and still serve at 70%, remaining zones need 12 instances, so provision 18 (six per zone) under this simplified model.
 
 If 10 million records average 2 KiB, raw data is about 19.1 GiB; three replicas 57.2 GiB before indexing, metadata, compression and backups. Measure read/write skew, cache hit rate, replication bandwidth and rebuild time. Availability depends on common-mode failures and quorum, not replica count alone.
-
-## Judgment checkpoint
 
 A design that assumes perfectly balanced demand may fail on hot keys. Test realistic distributions, failover and degraded dependencies. State throughput, tail latency, resource budget, partition scheme, consistency requirements, recovery targets and unknowns. Revise architecture when quantitative reasoning exposes a constraint.
 

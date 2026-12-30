@@ -9,13 +9,108 @@ related: [sre-load-control-and-overload-recovery, sre-nalsd-and-capacity-design,
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="sbr-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6a7a"/><stop offset="100%" stop-color="#3a4a5a"/></linearGradient>
+    <linearGradient id="sbr-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <filter id="sbr-glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* BASE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="310" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-290,0 L0,-58 L290,0 L0,58 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-290,0 L-290,8 L0,66 L0,58 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M290,0 L290,8 L0,66 L0,58 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* COMPARTMENT 1 — intact (left) */}
+  <g transform="translate(140,220)">
+    <path d="M-60,0 L0,-30 L60,0 L0,30 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-60,0 L-60,120 L0,150 L0,30 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M60,0 L60,120 L0,150 L0,30 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-60,0 L0,-30 L60,0 L0,30 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Green status light */}
+    <circle cx="0" cy="10" r="5" fill="#62d2bd" opacity="0.7"/>
+    <circle cx="0" cy="10" r="8" fill="#62d2bd" opacity="0.15"/>
+    {/* Rivets */}
+    <circle cx="-40" cy="30" r="2" fill="#4a5868" stroke="#2a3848" stroke-width="0.3"/>
+    <circle cx="-40" cy="80" r="2" fill="#4a5868" stroke="#2a3848" stroke-width="0.3"/>
+    <circle cx="40" cy="30" r="2" fill="#4a5868" stroke="#2a3848" stroke-width="0.3"/>
+    <circle cx="40" cy="80" r="2" fill="#4a5868" stroke="#2a3848" stroke-width="0.3"/>
+    <text x="0" y="165" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">ZONE A — OK</text>
+  </g>
+
+  {/* BULKHEAD 1 — between compartments */}
+  <g transform="translate(280,220)">
+    <path d="M-10,0 L0,-5 L10,0 L0,5 Z" fill="#5a6a7a" stroke="#3a4a5a" stroke-width="0.5"/>
+    <path d="M-10,0 L-10,140 L0,145 L0,5 Z" fill="url(#sbr-steel)" stroke="#3a4a5a" stroke-width="0.8"/>
+    <path d="M10,0 L10,140 L0,145 L0,5 Z" fill="#3a4a5a" stroke="#2a3a4a" stroke-width="0.8"/>
+    {/* Bulkhead seal indicator */}
+    <circle cx="0" cy="70" r="4" fill="url(#sbr-brass)" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">SEAL</text>
+  </g>
+
+  {/* COMPARTMENT 2 — breached (center) */}
+  <g transform="translate(360,220)">
+    <path d="M-55,0 L0,-28 L55,0 L0,28 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-55,0 L-55,120 L0,148 L0,28 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M55,0 L55,120 L0,148 L0,28 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-55,0 L0,-28 L55,0 L0,28 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Red alert — compromised */}
+    <circle cx="0" cy="10" r="5" fill="#ff7a5c" opacity="0.8"/>
+    <circle cx="0" cy="10" r="12" fill="#ff7a5c" opacity="0.1" filter="url(#sbr-glow)"/>
+    {/* Blast damage marks */}
+    <line x1="-30" y1="50" x2="-20" y2="45" stroke="#ff7a5c" stroke-width="0.5" opacity="0.4"/>
+    <line x1="-25" y1="70" x2="-15" y2="68" stroke="#ff7a5c" stroke-width="0.5" opacity="0.3"/>
+    <line x1="20" y1="60" x2="30" y2="55" stroke="#ff7a5c" stroke-width="0.5" opacity="0.3"/>
+    {/* Rivets */}
+    <circle cx="-38" cy="30" r="2" fill="#4a5868" stroke="#2a3848" stroke-width="0.3"/>
+    <circle cx="-38" cy="80" r="2" fill="#4a5868" stroke="#2a3848" stroke-width="0.3"/>
+    <circle cx="38" cy="30" r="2" fill="#4a5868" stroke="#2a3848" stroke-width="0.3"/>
+    <circle cx="38" cy="80" r="2" fill="#4a5868" stroke="#2a3848" stroke-width="0.3"/>
+    <text x="0" y="163" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff7a5c">ZONE B — BREACH</text>
+  </g>
+
+  {/* BULKHEAD 2 */}
+  <g transform="translate(440,220)">
+    <path d="M-10,0 L0,-5 L10,0 L0,5 Z" fill="#5a6a7a" stroke="#3a4a5a" stroke-width="0.5"/>
+    <path d="M-10,0 L-10,140 L0,145 L0,5 Z" fill="url(#sbr-steel)" stroke="#3a4a5a" stroke-width="0.8"/>
+    <path d="M10,0 L10,140 L0,145 L0,5 Z" fill="#3a4a5a" stroke="#2a3a4a" stroke-width="0.8"/>
+    <circle cx="0" cy="70" r="4" fill="url(#sbr-brass)" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">SEAL</text>
+  </g>
+
+  {/* COMPARTMENT 3 — intact (right) */}
+  <g transform="translate(560,220)">
+    <path d="M-55,0 L0,-28 L55,0 L0,28 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-55,0 L-55,120 L0,148 L0,28 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M55,0 L55,120 L0,148 L0,28 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-55,0 L0,-28 L55,0 L0,28 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="10" r="5" fill="#62d2bd" opacity="0.7"/>
+    <circle cx="0" cy="10" r="8" fill="#62d2bd" opacity="0.15"/>
+    <circle cx="-38" cy="30" r="2" fill="#4a5868" stroke="#2a3848" stroke-width="0.3"/>
+    <circle cx="-38" cy="80" r="2" fill="#4a5868" stroke="#2a3848" stroke-width="0.3"/>
+    <circle cx="38" cy="30" r="2" fill="#4a5868" stroke="#2a3848" stroke-width="0.3"/>
+    <circle cx="38" cy="80" r="2" fill="#4a5868" stroke="#2a3848" stroke-width="0.3"/>
+    <text x="0" y="163" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">ZONE C — OK</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">BLAST-PROOF COMPARTMENTS</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Zone A (OK) | Bulkhead | Zone B (breached) | Bulkhead | Zone C (OK)</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">isolate · contain · survive</text>
+</svg>
+<figcaption>Defense in depth as blast-proof compartments: three isolated zones are separated by steel bulkheads with brass seals. Zone B is breached (red alert), but the sealed bulkheads contain the blast radius — Zones A and C continue operating with green status lights. Independent failure domains prevent a single compromise from spreading.</figcaption>
+</figure>
+
 ## Redundancy is only useful across meaningful failure domains
 
 Resilience preserves essential service and security properties under faults or attacks. Defense in depth combines controls with distinct failure modes, so a single compromise is insufficient to reach asset. Segment by tenant, service, region, identity and administrative authority according to threat and dependency model. Shared control plane, keys, DNS or identity can create correlated failures. Redundant replicas sharing same compromised credential do not provide security independence.
 
 Define blast radius as impact across users, data, functions, regions and time. Limit with quotas, isolation, separate credentials, staged release and constrained recovery. Controlled degradation preserves critical behavior while disabling optional work. Security-sensitive actions may need to stop if authorization or integrity evidence is missing; public safe functions may continue.
-
-## Worked scenario
 
 A global configuration deploy affects all regions simultaneously. Even three healthy regional replicas can fail together. Introduce regional/cell stages, versioned config, independent validation and automated stop conditions. A first cell serves 2% traffic; error rises from 0.1% to 5%. Stop propagation, restore known-good revision and verify affected tenant outcome. Shared backend state may still expose wider impact, so inspect cross-cell dependencies and data mutations.
 

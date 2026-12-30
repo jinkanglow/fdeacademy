@@ -1,8 +1,12 @@
 {
   "term": "Observability",
-  "definition": "The ability to understand a system's internal state from its external outputs — logs, metrics, and traces.",
+  "definition": "The ability to explain what happened inside a system from its outputs. A request trace can show which service stalled, while logs and metrics help explain why.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "可观测性",
-  "definition_zh": "通过日志、指标和追踪数据，理解系统内部状态和行为的能力。"
+  "definition_zh": "根据系统输出追查内部行为的能力。请求追踪能定位卡住的服务，日志和指标帮助解释原因。",
+  "relatedLessons": [
+    "observability-monitoring",
+    "model-monitoring"
+  ]
 }

@@ -1,10 +1,14 @@
 {
   "term": "Feature Flag",
-  "definition": "A technique that allows teams to enable or disable functionality without deploying new code, used for gradual rollouts and experimentation.",
+  "definition": "A switch that controls a feature independently of deployment. Ship the code today, enable it for one team tomorrow and turn it off if errors rise.",
   "relatedArticles": [],
   "aliases": [
     "Feature Toggle"
   ],
   "term_zh": "功能开关",
-  "definition_zh": "允许在不重新部署代码的情况下，动态启用或禁用软件功能的技术机制。"
+  "definition_zh": "独立于部署的功能开关。今天发布代码，明天只给一个团队开放，错误率升高时可以直接关掉。",
+  "relatedLessons": [
+    "platform-tooling",
+    "continuous-optimization"
+  ]
 }

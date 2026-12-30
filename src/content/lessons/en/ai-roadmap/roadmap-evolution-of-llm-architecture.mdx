@@ -9,24 +9,16 @@ related: [model-engineering, model-selection-and-inference, roadmap-self-attenti
 status: reviewed
 ---
 
-## Underlying mechanism
+Evaluate recurrent models on increasingly long dependency distances versus attention models; measure retrieval accuracy and training parallelism. In MoE with 2B shared parameters and eight 1B experts, total is 10B and top-two active is approximately 4B, ignoring routing overhead. All weights need storage and routing can cause imbalance. Compare equal quality, memory, latency and training compute.
 
 Recurrent networks update hidden state sequentially; attention exposes direct paths among positions and enables parallel training over sequence positions. Transformer variations modify attention, expert routing and cache representation for scale and efficiency.
-
-## Customer decision and evidence
-
-For deployment, choose architecture through measured task fit and serving support. Long-context availability, hardware kernels, tokenizer and license are separate constraints. A newer architecture may be harder to operationalize at a particular customer.
-
-## Decision checkpoint
-
-Selection artifact — Record architecture, context mechanism, KV head count, accelerator support, and supported precision for candidates. Reject unsupported model/runtime combinations before quality-cost comparison.
-
-## Common questions and worked examples
 
 RNNs maintain recurrent hidden state; state-space architectures such as Mamba use structured/selective state evolution and may improve sequence scaling, but are not simply conventional RNNs. Transformer prefill parallelizes input positions; causal generation is sequential. MoE activates a subset of experts per token but usually stores all weights, so total memory is not active compute.
 
 A model named 8×7B need not total exactly 56B since attention/shared layers and expert modules have different counts; verify actual configuration and artifact. Larger parameter count does not guarantee customer task quality; training, architecture, data and constraints matter. Compare dense, sparse and state-space approaches with workload-specific quality, context support, memory, latency and runtime compatibility.
 
-## Applied example verification
+For deployment, choose architecture through measured task fit and serving support. Long-context availability, hardware kernels, tokenizer and license are separate constraints. A newer architecture may be harder to operationalize at a particular customer.
 
-- Evaluate recurrent models on increasingly long dependency distances versus attention models; measure retrieval accuracy and training parallelism. In MoE with 2B shared parameters and eight 1B experts, total is 10B and top-two active is approximately 4B, ignoring routing overhead. All weights need storage and routing can cause imbalance. Compare equal quality, memory, latency and training compute.
+## Selection artifact
+
+Record architecture, context mechanism, KV head count, accelerator support, and supported precision for candidates. Reject unsupported model/runtime combinations before quality-cost comparison.

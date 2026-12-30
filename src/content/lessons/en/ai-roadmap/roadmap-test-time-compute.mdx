@@ -9,19 +9,9 @@ related: [model-selection-and-inference, model-runtime-and-adaptation, roadmap-l
 status: reviewed
 ---
 
-## Underlying mechanism
+Training changes parameters, inference search changes candidate outputs. For five independent attempts with 0.7 success probability, majority success is about 0.837; correlated errors weaken this gain. Compare voting, width-limited search and executable test verification at equal cost, and include hidden tests to avoid rewarding overfitting.
 
 Test-time computation allocates additional inference work through longer generation, multiple samples, verification or search. Returns depend on the difficulty, diversity of candidates and verifier reliability. Budget limits bound total work.
-
-## Customer decision and evidence
-
-Suppose extra verification costs 0.02 dollars and avoids expected rework of 0.10 dollars on 30% of cases. Expected gross benefit is 0.03, above extra cost under assumptions. Measure per category and deadline; adaptive budgets need monitored routing.
-
-## Decision checkpoint
-
-Budget rule — Compare direct, multi-sample and verifier-based strategies on paired cases. Increase budget only for task types with measurable marginal improvements; limit total calls, elapsed time and external actions.
-
-## Common questions and worked examples
 
 Test-time computation is additional work during inference, potentially generating candidate sequences, verifying or refining them; weights usually remain fixed. It is within inference but may include orchestration beyond a single model call. More thinking cannot supply unavailable current facts, though retrieval can.
 
@@ -29,6 +19,8 @@ Self-refinement can degrade a correct answer if the critique is weak or introduc
 
 Keep best independently verified solution instead of latest revision and calculate marginal success per extra cost.
 
-## Applied example verification
+Suppose extra verification costs 0.02 dollars and avoids expected rework of 0.10 dollars on 30% of cases. Expected gross benefit is 0.03, above extra cost under assumptions. Measure per category and deadline; adaptive budgets need monitored routing.
 
-- Training changes parameters, inference search changes candidate outputs. For five independent attempts with 0.7 success probability, majority success is about 0.837; correlated errors weaken this gain. Compare voting, width-limited search and executable test verification at equal cost, and include hidden tests to avoid rewarding overfitting.
+## Budget rule
+
+Compare direct, multi-sample and verifier-based strategies on paired cases. Increase budget only for task types with measurable marginal improvements; limit total calls, elapsed time and external actions.

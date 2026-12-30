@@ -4,7 +4,7 @@ description: Reason from pages, indexes, logs, and concurrency through replicati
 section: data-systems
 order: 14
 difficulty: advanced
-estimatedMinutes: 34
+estimatedMinutes: 40
 related: [data-intensive-systems, systems-performance-engineering, data-engineering-fundamentals, event-driven-architecture, system-integration-patterns, operating-systems-fundamentals]
 status: reviewed
 ---
@@ -12,7 +12,7 @@ status: reviewed
 A database is not a single table abstraction. It is a set of protocols and structures that turn logical reads and writes into memory operations, page changes, durable logs, recovery work, and sometimes messages between machines. Performance and correctness follow from those mechanisms. Product names conceal the details that matter: what is acknowledged, what is durable, what is isolated, and how the system repairs after interruption.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="db-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a4030"/><stop offset="50%" stop-color="#4a3020"/><stop offset="100%" stop-color="#3a2418"/></linearGradient>
     <linearGradient id="db-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
@@ -82,13 +82,13 @@ A database is not a single table abstraction. It is a set of protocols and struc
         <path d="M-20,0 L-20,20 L0,27 L0,7 Z" fill="#5a4030" stroke="#3a2418" stroke-width="0.3"/>
         <path d="M20,0 L20,20 L0,27 L0,7 Z" fill="#4a3020" stroke="#3a2418" stroke-width="0.3"/>
         {/* Index cards (white tabs) */}
-        <rect x="-14" y="-4" width="4" height="10" rx="0.5" fill="#e8ecf0" opacity="0.8" transform="rotate(-3,-12,1)"/>
-        <rect x="-8" y="-5" width="4" height="10" rx="0.5" fill="#e8ecf0" opacity="0.7" transform="rotate(-1,-6,0)"/>
-        <rect x="-2" y="-5" width="4" height="10" rx="0.5" fill="#e8ecf0" opacity="0.8"/>
-        <rect x="4" y="-4" width="4" height="10" rx="0.5" fill="#e8ecf0" opacity="0.7" transform="rotate(1,6,1)"/>
-        <rect x="10" y="-3" width="4" height="10" rx="0.5" fill="#e8ecf0" opacity="0.8" transform="rotate(3,12,2)"/>
+        <rect x="-14" y="-4" width="4" height="10" rx="0.5" fill="#e0f0ee" opacity="0.8" transform="rotate(-3,-12,1)"/>
+        <rect x="-8" y="-5" width="4" height="10" rx="0.5" fill="#e0f0ee" opacity="0.7" transform="rotate(-1,-6,0)"/>
+        <rect x="-2" y="-5" width="4" height="10" rx="0.5" fill="#e0f0ee" opacity="0.8"/>
+        <rect x="4" y="-4" width="4" height="10" rx="0.5" fill="#e0f0ee" opacity="0.7" transform="rotate(1,6,1)"/>
+        <rect x="10" y="-3" width="4" height="10" rx="0.5" fill="#e0f0ee" opacity="0.8" transform="rotate(3,12,2)"/>
         {/* Highlighted card */}
-        <rect x="-2" y="-8" width="4" height="6" rx="0.5" fill="#4a9eff" opacity="0.9"/>
+        <rect x="-2" y="-8" width="4" height="6" rx="0.5" fill="#62d2bd" opacity="0.9"/>
       </g>
     </g>
     <g transform="translate(25,-30)">
@@ -145,21 +145,21 @@ A database is not a single table abstraction. It is a set of protocols and struc
 
   {/* WAL LEDGER — write-ahead log book on shelf beside cabinet */}
   <g transform="translate(560,310)">
-    <path d="M-25,0 L0,-10 L25,0 L0,10 Z" fill="#3a2020" stroke="#2a1810" stroke-width="0.4"/>
+    <path d="M-25,0 L0,-10 L25,0 L0,10 Z" fill="#4a2828" stroke="#2a1810" stroke-width="0.4"/>
     <path d="M-25,0 L-25,8 L0,18 L0,10 Z" fill="#301818" stroke="#2a1810" stroke-width="0.4"/>
     <path d="M25,0 L25,8 L0,18 L0,10 Z" fill="#281414" stroke="#2a1810" stroke-width="0.4"/>
     {/* Book pages (edge view) */}
-    <line x1="-20" y1="2" x2="20" y2="2" stroke="#e8ecf0" stroke-width="2" opacity="0.3"/>
+    <line x1="-20" y1="2" x2="20" y2="2" stroke="#e0f0ee" stroke-width="2" opacity="0.3"/>
     {/* Bookmark */}
-    <rect x="15" y="-5" width="3" height="12" fill="#ff6b4a" opacity="0.7"/>
-    <text x="0" y="28" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">WAL</text>
+    <rect x="15" y="-5" width="3" height="12" fill="#ff7a5c" opacity="0.7"/>
+    <text x="0" y="28" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">WAL</text>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 6</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">LIBRARY CARD CATALOG</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">B-tree branching: root → branches → leaf drawers with index cards</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">3 levels · brass pulls · WAL ledger · open drawer lookup</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 6</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">LIBRARY CARD CATALOG</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">B-tree branching: root → branches → leaf drawers with index cards</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">3 levels · brass pulls · WAL ledger · open drawer lookup</text>
 </svg>
 <figcaption>Database internals as a library card catalog: drawers are organized in a B-tree hierarchy — one root drawer (A–Z) branches into two range drawers, which branch into leaf drawers holding index cards. Pulling open a drawer performs a lookup. The WAL ledger beside the cabinet records every change before cards are filed.</figcaption>
 </figure>
@@ -180,6 +180,14 @@ Log-structured merge (LSM) trees buffer writes and merge sorted runs through com
 
 File formats, checksums, compression, tombstones, and versioning determine compatibility and repair options. A storage migration is not merely a file rewrite when old and new binaries, backups, or replicas may coexist. Define upgrade order, rollback, verification, and how obsolete data is reclaimed.
 
+### Choose a storage model and test its guarantees
+
+A repair shop needs to transfer parts between bins and read device reports by serial number. A relational SQL database can enforce bin references and query transfers across locations. A NoSQL document store can keep each device report together when fields vary by model. A key-value store suits direct lookups by serial number. Check transaction support and query patterns for the actual product.
+
+For a transfer of five parts, test the four ACID properties. Atomicity keeps the debit and credit together. Consistency preserves the nonnegative stock constraint. Isolation prevents concurrent transfers from spending the same stock. Durability preserves a committed transfer after restart. Interrupt the transaction halfway and repeat with two simultaneous transfers.
+
+A Bloom filter can skip disk reads for absent serial numbers. Insert each key by setting several bit positions. A missing bit rules out membership in a complete filter. All bits set means the key might exist, so verify against storage. With 10,000 absent lookups and a one percent false-positive rate, expect about 100 unnecessary reads. Measure that rate after the key count doubles.
+
 ## Understand buffers, concurrency, and recovery together
 
 The buffer pool or page cache avoids repeated storage reads, but dirty-page eviction must respect the log and recovery protocol. Cache hit rate alone can mislead if misses are cheap or the working set shifts. Memory pressure, scan pollution, pinning, and eviction policy affect both latency and storage traffic.
@@ -198,6 +206,12 @@ Consistency models define observable guarantees: linearizability respects real-t
 
 Anti-entropy and dissemination repair divergence. Read repair, hinted handoff, gossip, digest comparisons, Merkle trees, and version vectors each address particular replica and bandwidth conditions. Repair is not free: it consumes resources, can expose conflict policy, and may not fix semantic errors. Measure convergence and repair backlog, and preserve enough version/context information to distinguish stale data from concurrent updates.
 
+### Apply CAP to one operation
+
+During a network partition, two offices cannot communicate. Both see the last available machine. If both can confirm its allocation, they can double-book it. If confirmation requires agreement from a majority of replicas, an isolated minority must refuse or wait.
+
+The CAP theorem rules out guaranteeing both linearizable operations and a response to every request at a healthy node during a partition. Test the allocation and the availability display separately. The display can show a timestamped estimate while confirmation waits for authority. Reconnect the offices and verify that at most one allocation succeeded.
+
 ## Place transactions and consensus at justified boundaries
 
 Two-phase commit coordinates a distributed transaction across participants but can block when the coordinator or required participants are unavailable. Three-phase commit relies on stronger timing assumptions. Deterministic ordering systems and consensus-based databases use different trade-offs around scheduling, replication, and coordination. Consensus protocols such as Paxos or Raft can replicate an ordered decision under defined crash and network assumptions; they do not make application invariants correct or remove the need to understand membership and reconfiguration.
@@ -206,13 +220,19 @@ Partitioning distributes data and workload but creates routing, rebalancing, cro
 
 Coordination avoidance can improve availability and scale when operations commute or can be partitioned safely. CRDTs are useful for specific mergeable state, but their algebraic properties and business semantics must match. A counter that merges safely does not imply that a financial balance or unique reservation can be updated without coordination.
 
+### Stop a stale worker from publishing a report
+
+A scheduler grants worker A a lease to publish a daily report. A pauses long enough for the lease to expire. Worker B takes over and publishes a corrected report. When A resumes, its old calculation can overwrite B's result even if the scheduler issued only one valid lease at a time.
+
+Assign a strictly increasing fencing token to each grant for this report. A receives 17 and B receives 18. The storage service checks the token and updates the published report pointer in one atomic operation. Once it accepts 18, it rejects 17. A check in the worker before writing leaves a gap where the worker can pause again.
+
+**Exercise.** Pause A immediately before publication, let B publish, then resume A. Verify that the pointer still references B's report. Repeat with a lost acknowledgement from B. Use the publication ID to recognize a retry of the same operation. If the destination cannot enforce the token, publish immutable files and protect the pointer in a store that can.
+
 ## Diagnose storage cost and operational symptoms
 
 Read/write/space amplification describes extra work performed relative to logical operations or useful data. A system can show low query latency while compaction debt, cache pressure, replica lag, or disk growth accumulates. Track queueing, cache behavior, compaction/checkpoint work, WAL growth, lock waits, replication lag, repair backlog, and recovery time alongside user-visible latency and errors.
 
 Benchmark realistic mixes and state: warm versus cold cache, small versus large values, skewed keys, range scans, updates/deletes, compaction, failover, and concurrent workloads. Measure tail latency and resource cost, not only operations per second. Compare a storage-engine change against a baseline with the same durability and consistency guarantees; a faster benchmark that weakens the contract is a different product behavior.
-
-## Core judgments
 
 - Trace durability from acknowledgement to log, page, storage device, replica, and recovery contract.
 - Treat indexes, caches, compaction, and replicas as maintained structures with explicit amplification and repair costs.

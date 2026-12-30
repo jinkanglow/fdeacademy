@@ -1,93 +1,63 @@
 ---
 title: "Evaluation and Trust"
-description: "Evaluate AI behavior against real tasks, communicate limits, and build safeguards people can use."
+description: "Move from a customer workflow to a defensible evaluation, safe pilot, and evidence-led production loop."
 track: "ai-engineering"
 order: 4
-readingTime: 11
+readingTime: 9
 relatedArticles: [enterprise-delivery/post-deployment]
 keywords: [evaluation, trust, safety, quality]
-lastUpdated: 2026-12-21
+lastUpdated: 2026-12-23
 draft: false
 ---
 
-Trust in an AI system is earned through useful performance, understandable limits, and a workable response when things go wrong. It does not come from a model name or a successful demo. Evaluation should reflect the decisions and users the system will encounter.
+Turn the customer's acceptance criteria into executable evaluation cases. Use the results to set release gates and convert production corrections into regression tests. Related lessons: [Model Engineering](/en/learn/ai-engineering/model-engineering), [Human-AI Workflows](/en/learn/ai-engineering/human-ai-workflows), [Model Monitoring](/en/learn/ai-engineering/model-monitoring).
 
-## Build an evaluation set from the workflow
+## 1. Define the decision and consequence
 
-Collect representative examples with the appropriate approvals and privacy controls. Include ordinary cases, difficult inputs, missing context, adversarial content, and groups that may experience different outcomes. Define expected behavior with domain experts. For some tasks, there may be several acceptable responses; evaluate the properties that matter instead of exact wording.
+Start with the workflow and the decision this evaluation must support: prototype, pilot, expand access, or pause. Name the decision owner and identify unacceptable failure modes. A metric is useful only if its result changes a decision. Separate component quality from end-to-end outcome: a correct extraction may still fail if the reviewer cannot verify it or the next system rejects it.
 
-Measure the system at more than one level. Component checks can assess retrieval or output structure. Workflow measures can assess completion time, reviewer effort, error correction, and escalation. Safety checks can assess sensitive data exposure, disallowed actions, and behavior under prompt injection. Establish thresholds tied to consequences and a release decision.
+Write down a bounded use case, user and decision owner, baseline, error-cost map, and proposed release decision.
 
-## Give users useful control
+## 2. Build the evaluation set as a specification
 
-Show when content is generated, expose relevant sources, and let people edit or reject suggestions. Make uncertainty and limitations understandable. Provide a route to a human or a non-AI workflow when the system abstains or fails. Record feedback in a way that can support improvement without collecting more data than needed.
+Select permitted, representative customer cases. Include routine work, exceptions, missing or conflicting evidence, and cases that should be declined. Define expected behavior with domain experts, including acceptable variation and harmful outcomes. Keep a stable regression set separate from cases used during prompt or model iteration. Label synthetic cases clearly and report sample limits.
 
-<Callout type="key-concept">Evaluation is an ongoing operating practice. Changes to prompts, data, models, or workflow can alter behavior, so recheck the system after meaningful changes.</Callout>
+Use exact assertions for deterministic properties, human review for consequential judgments, and model-based graders only after checking agreement with people. Review disagreement and rubric ambiguity. Version the rubric and evaluation data so a change in policy or workflow cannot silently change what “pass” means.
 
-## Monitor and respond
+Write down a versioned case set, rubric, slice plan, privacy boundary, and quality plus operational thresholds.
 
-Monitor quality signals, latency, cost, fallback rates, and user corrections. Define who investigates an incident and how to pause or roll back the AI feature. Review failures with affected teams and update test cases, guidance, and safeguards. Communicate known limitations to stakeholders before deployment and when they change.
+## 3. Test the whole user task
 
-<MermaidDiagram alt="Representative cases are evaluated before release, then production signals and user feedback feed ongoing improvement." caption="Evaluation continues after launch as data, models, and workflows change.">
+Evaluate retrieval, extraction, schema validation, and tool behavior as components, then test the complete workflow. Count review effort, correction, escalation, fallback, latency, and cost. Examine slices such as language, document type, risk tier, and incomplete evidence. Do not let one aggregate score hide a high-cost failure class.
+
+Decide where a person must approve an action and what happens when the model abstains or the service is unavailable. Make the fallback usable and measure whether reviewers have enough evidence, authority, and time to make an independent decision.
+
+Write down a component and workflow report, failure categories, human handoff, fallback, and rollback plan.
+
+## 4. Use a release gate, then instrument the slice
+
+A demo is not a release gate. Require the agreed evaluation threshold, permission checks, exercised failure routes, an operating owner, and a tested pause or rollback path. Keep the first slice narrow enough to observe its full behavior in real work. Record only the telemetry approved for that workflow; version and timing metadata may be sufficient where storing raw content is not permitted.
+
+Write down a go/narrow/stop decision with evidence, known limits, owners, and monitoring plan.
+
+## 5. Turn production evidence into the next evaluation
+
+Review representative traces, including user-reported failures and cases flagged by deterministic checks. Classify the cause before changing anything: retrieval, prompt, model, tool, permission, interface, or source-data issue. Turn confirmed failures into regression cases; test the smallest proposed change against the standing set before a staged rollout. Retraining is only one possible response.
+
+Report the customer’s agreed outcomes alongside exceptions and limitations. Keep customer-specific data and policy out of shared product artifacts unless their use is authorized and reviewed. The related operational loop is covered in [Model Monitoring](/en/learn/ai-engineering/model-monitoring); this track sets the sequence and its decision outputs.
+
+Write down an updated evaluation set, verified change, transparent outcome review, and a named owner for the next cycle.
+
+<MermaidDiagram alt="Evaluation cases inform a release gate; production traces become new cases for the next verified change." caption="Every production change returns through the same evaluation gate.">
 flowchart LR
-  A[Representative cases] --> B[Pre-release evaluation]
-  B --> C[Release]
-  C --> D[Monitoring and feedback]
-  D --> A
+  A[Workflow and risk] --> B[Versioned eval set]
+  B --> C[Whole-task validation]
+  C --> D[Release gate]
+  D -->|pass| E[Bounded rollout]
+  D -->|fail| F[Narrow or stop]
+  E --> G[Privacy-aware traces]
+  G --> H[Failure analysis]
+  H --> B
 </MermaidDiagram>
 
-<KeyTakeaways><ul><li>Evaluate representative cases against workflow outcomes and consequence-aware thresholds.</li><li>Give users evidence, editing control, and a path to human review.</li><li>Monitor changes over time and maintain a clear incident response path.</li></ul></KeyTakeaways>
-
-## Build an evaluation plan before selecting a score
-
-Start with the decision the evaluation should inform: whether to prototype, release to a pilot, expand access, or pause a feature. Define who owns that decision and which failures are unacceptable. A metric has value only when its result changes what the team does. For example, a high extraction score may not matter if users cannot verify the extracted field or if one incorrect value can trigger a costly action.
-
-Create a dataset from representative workflows with appropriate authorization and privacy controls. Include typical inputs, boundary cases, incomplete context, conflicting sources, and adversarial content. Ensure the set reflects the range of users, languages, document quality, and operating environments expected in practice. When examples are rare, simulate carefully and label them as synthetic rather than blending them invisibly with observed cases.
-
-Define expected behavior with domain experts. Some outputs can be checked against labels; others require criteria such as supported claims, appropriate abstention, or readability. Identify acceptable variation and unacceptable harm. Use more than one reviewer for subjective judgments when the consequence warrants it, and resolve disagreements into clearer criteria. Preserve examples of past failures as regression cases.
-
-## Evaluate the complete workflow
-
-Test components such as retrieval ranking, extraction, classification, and output validation, but also test the user’s end-to-end task. Can the person find evidence, correct a response, and complete work? Does the model save time after review is counted? Does the system respect role permissions? Does a fallback allow work to continue? A component can improve while the overall workflow becomes slower or less safe.
-
-Measure false positives and false negatives separately where they have different consequences. In a triage queue, missing an urgent case may be more harmful than showing an extra case. In document extraction, an unsupported value may be more dangerous than an empty field sent for review. Choose thresholds in consultation with process and risk owners. Do not report a single accuracy figure when the class balance or error cost makes it misleading.
-
-Check results across relevant slices. A model may behave differently on scanned documents, uncommon terminology, certain languages, or newer policy versions. Small samples create uncertainty; report that uncertainty rather than overstating conclusions. If a group has too few examples for a confident result, add cases or keep the feature under closer review.
-
-## Create meaningful human oversight
-
-Reviewers need enough context and authority to make an independent decision. Present evidence and uncertainty, allow correction, and make it easy to reject an output. Avoid interface designs that anchor users on a confident generated answer while hiding conflicting sources. Give reviewers time and training, and measure whether they actually inspect the evidence. A human-in-the-loop process is not a safeguard if people are expected to rubber-stamp every result at impossible volume.
-
-Define escalation and appeal paths before deployment. Decide how a user reports a harmful result, how support preserves relevant evidence, who investigates, and how affected records can be corrected. For consequential tasks, specify whether the AI output is advisory or authoritative. Communicate the distinction in product language and organizational procedures.
-
-## Monitor change and respond to incidents
-
-Production monitoring should cover task success, user corrections, escalation, latency, cost, fallback frequency, and security signals. Establish a baseline and alerts for meaningful changes. Review data drift and retrieval freshness when source material changes. Log model and prompt versions along with minimal diagnostic metadata. Store content for quality review only under an approved purpose, access policy, and retention period.
-
-Prepare a response playbook. It should explain how to pause a model feature, route work to a safe fallback, notify affected owners, and restore service. Preserve enough evidence to investigate without creating an unnecessary data copy. After an incident, update the evaluation set, workflow guidance, and controls. Share what changed with users when their work was affected.
-
-## Trust review exercise
-
-Choose a candidate workflow and define five representative cases, including a case that should be declined. Write success criteria for quality, safety, user effort, and access control. Ask who can review each output and what evidence they need. Then simulate a wrong answer, unavailable model, and user appeal. Identify the owner, response, and rollback action for each.
-
-Use the exercise to decide what a pilot can safely test and what remains unproven. Set expansion criteria before observing results. At the end of the pilot, review failures and user feedback alongside aggregate measures. Continue only when the evidence supports the intended use and the operating team can respond to the failures that remain.
-
-## Make evaluation transparent to stakeholders
-
-Explain what the evaluation included and what it did not. State dataset size, source, time period, known gaps, and review method. Describe the target population and conditions under which results apply. A success rate has little meaning without defining success, tested cases, and the consequence of failures.
-
-Present results with examples and failure categories. Show where the feature worked, abstained, and produced a problematic result. Explain which safeguards catch those failures and which require human review. Avoid burying high-impact errors inside an aggregate score. Stakeholders need enough detail to decide whether the feature is appropriate for their workflow.
-
-When evidence is limited, narrow the deployment boundary and gather more. A small pilot can be useful if its scope and stop conditions are explicit. Do not generalize from a narrow pilot to every location, language, role, or document type. Expansion should follow additional evaluation and operational readiness, not just enthusiastic feedback from a few early users.
-
-## Connect evaluation evidence to a release decision
-
-Define who can accept residual risk and what evidence they need. A product owner may accept usability limitations, while a security owner must decide whether a data exposure risk is acceptable under policy. Keep these responsibilities distinct. Record the decision, scope, conditions, and review date so a pilot approval does not become blanket authorization for unrelated workflows.
-
-Set a monitoring period and a trigger for re-evaluation. A new model, prompt, source collection, user group, or policy can materially change behavior. The team should know which changes require a full evaluation and which can use a smaller regression check. This keeps evaluation proportional while ensuring consequential changes receive attention.
-
-Before changing a release threshold, review both the new cases and prior failures. A threshold that catches more risky outputs may also send more ordinary work to review. Measure the effect on the reviewers and confirm that the safer path remains usable at expected volume. Record the reason for the threshold so future maintainers do not relax it without understanding the risk.
-
-Review this evidence with the affected teams, not only the development group. Their interpretation of a failure may reveal operational consequences that a metric does not capture. Use the review to update both the evaluation set and the guidance people rely on in production.
-
-Make the evidence and decision process repeatable. Keep evaluation data, instructions, and review guidance versioned with access restricted to authorized owners. When a result changes, record whether the cause was a model update, source change, prompt revision, or user workflow. This trace helps teams distinguish meaningful behavior drift from ordinary variation and choose a proportionate response.
+The track is complete when a learner can explain what the evaluation decides, show representative cases and limitations, demonstrate a safe fallback, and trace one production failure into a verified regression test. A score without a decision owner or response path is not an evaluation program.

@@ -9,6 +9,94 @@ related: [risk-management, project-cost-and-earned-value, project-integration-an
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="pru-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="pru-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,400)">
+    <ellipse cx="0" cy="8" rx="290" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-270,0 L0,-55 L270,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-270,0 L-270,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M270,0 L270,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* BAROMETER — large central gauge */}
+  <g transform="translate(360,200)">
+    <circle cx="0" cy="0" r="65" fill="#243438" stroke="#345258" stroke-width="2"/>
+    <circle cx="0" cy="0" r="58" fill="#1a2a2e" stroke="#243438" stroke-width="0.5"/>
+    {/* Pressure zones */}
+    <path d="M-50,-20 A55,55 0 0,1 -30,-46" fill="none" stroke="#62d2bd" stroke-width="5" opacity="0.4"/>
+    <path d="M-30,-46 A55,55 0 0,1 10,-54" fill="none" stroke="#3ddc84" stroke-width="5" opacity="0.4"/>
+    <path d="M10,-54 A55,55 0 0,1 40,-38" fill="none" stroke="#c8a84a" stroke-width="5" opacity="0.4"/>
+    <path d="M40,-38 A55,55 0 0,1 50,-20" fill="none" stroke="#ff7a5c" stroke-width="5" opacity="0.4"/>
+    {/* Labels */}
+    <text x="-48" y="-8" font-family="monospace" font-size="5" fill="#62d2bd">LOW</text>
+    <text x="-20" y="-48" font-family="monospace" font-size="5" fill="#3ddc84">MED</text>
+    <text x="22" y="-42" font-family="monospace" font-size="5" fill="#c8a84a">HIGH</text>
+    <text x="42" y="-10" font-family="monospace" font-size="5" fill="#ff7a5c">CRIT</text>
+    {/* Needle — pointing to HIGH */}
+    <line x1="0" y1="5" x2="32" y2="-35" stroke="#c8a84a" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="6" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    {/* Text */}
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">EXPOSURE</text>
+    <text x="0" y="85" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078">RISK BAROMETER</text>
+  </g>
+
+  {/* STORM GAUGE — right side, smaller */}
+  <g transform="translate(560,220)">
+    <rect x="-18" y="-70" width="36" height="100" rx="4" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-14" y="-65" width="28" height="90" rx="3" fill="#1a2a2e"/>
+    {/* Liquid level — storm rising */}
+    <rect x="-14" y="-30" width="28" height="55" rx="3" fill="#ff7a5c" opacity="0.4"/>
+    {/* Bubble */}
+    <circle cx="-4" cy="-10" r="3" fill="#ff7a5c" opacity="0.2"/>
+    <circle cx="6" cy="-20" r="2" fill="#ff7a5c" opacity="0.15"/>
+    {/* Scale marks */}
+    <line x1="16" y1="-60" x2="22" y2="-60" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="16" y1="-38" x2="22" y2="-38" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="16" y1="-16" x2="22" y2="-16" stroke="#4a7078" stroke-width="0.5"/>
+    <text x="0" y="48" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff7a5c">UNCERTAINTY</text>
+  </g>
+
+  {/* WIND VANE — threat direction indicator, left */}
+  <g transform="translate(160,220)">
+    <rect x="-2" y="-70" width="4" height="100" fill="#4a3028" stroke="#3a2820" stroke-width="0.3"/>
+    {/* Vane arrow */}
+    <path d="M2,-65 L35,-55 L2,-50 Z" fill="#c8a84a" opacity="0.7" stroke="#806020" stroke-width="0.3"/>
+    <path d="M-2,-65 L-15,-57 L-2,-50 Z" fill="#a08030" opacity="0.5"/>
+    {/* Compass */}
+    <circle cx="0" cy="-72" r="6" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <text x="0" y="-70" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">N</text>
+    <text x="0" y="48" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a">THREAT DIR.</text>
+  </g>
+
+  {/* OPPORTUNITY SUNBURST — small, bottom right */}
+  <g transform="translate(500,320)">
+    <circle cx="0" cy="0" r="18" fill="#c8a84a" opacity="0.15"/>
+    <circle cx="0" cy="0" r="12" fill="#c8a84a" opacity="0.2"/>
+    <circle cx="0" cy="0" r="6" fill="#c8a84a" opacity="0.4"/>
+    {/* Rays */}
+    <line x1="0" y1="-20" x2="0" y2="-28" stroke="#c8a84a" stroke-width="1" opacity="0.4"/>
+    <line x1="14" y1="-14" x2="20" y2="-20" stroke="#c8a84a" stroke-width="1" opacity="0.4"/>
+    <line x1="20" y1="0" x2="28" y2="0" stroke="#c8a84a" stroke-width="1" opacity="0.4"/>
+    <line x1="14" y1="14" x2="20" y2="20" stroke="#c8a84a" stroke-width="1" opacity="0.4"/>
+    <line x1="-14" y1="-14" x2="-20" y2="-20" stroke="#c8a84a" stroke-width="1" opacity="0.4"/>
+    <text x="0" y="38" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a">OPPORTUNITY</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">RISK WEATHER STATION</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Threats + opportunities → probability × impact → response → monitoring</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">identify · analyze · respond</text>
+</svg>
+<figcaption>A risk weather station: the central barometer measures exposure from low to critical, the storm gauge tracks rising uncertainty, the wind vane indicates threat direction, and the sunburst marks opportunities worth pursuing.</figcaption>
+</figure>
+
 ## Risk is uncertain and time-dependent
 
 An individual project risk is an uncertain event or condition affecting objectives. Overall risk concerns exposure of the project as a whole. An issue has occurred and needs resolution. Assumptions and constraints can create risk when unverified or changed. Track cause, event, effect, probability/impact range, trigger, owner, response, residual risk and review date. Record opportunities as well as threats.
@@ -23,13 +111,9 @@ A decision tree compares branches weighted by estimated probability, including c
 
 ## Response choices
 
-For threats: avoid by changing plan, mitigate probability/impact, transfer appropriate financial or responsibility exposure by agreement, accept residual within delegated tolerance, or escalate beyond project authority. Transfer does not necessarily remove operational impacts. For opportunities: exploit to ensure benefit, enhance likelihood/impact, share with a capable partner, accept or escalate. A contingency is a preplanned response activated by a trigger. A fallback handles failure of the initial response.
-
-## Applied scenario
+For threats: avoid by changing plan, mitigate probability/impact, transfer appropriate financial or responsibility exposure by agreement, accept residual within delegated tolerance, or escalate beyond project authority. Transfer does not necessarily remove operational impacts. For opportunities: exploit to ensure benefit, improve likelihood/impact, share with a capable partner, accept or escalate. A contingency is a preplanned response activated by a trigger. A fallback handles failure of the initial response.
 
 An AI pilot may retrieve obsolete policy. Mitigate with versioned ingestion and freshness checks; define trigger when synchronization lag exceeds agreed threshold, route affected queries to approved static/manual process and alert owner. Test restored synchronization and quality before reenabling. Monitor actual lag, false stale flags, backlog and consequences. Risk becomes issue when stale data is detected. Review secondary risk introduced by fallback workload.
-
-## Judgment checkpoint
 
 Risk review should change a decision: fund an experiment, adjust plan, restrict capability, obtain authority or accept documented exposure. If a matrix remains unchanged while evidence changes, it is a reporting artifact rather than an active control.
 

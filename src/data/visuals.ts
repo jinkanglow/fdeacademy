@@ -13,7 +13,7 @@ export function getWorkflowSteps(locale: Locale): WorkflowStep[] {
       id: 'discover',
       title: localize(locale, 'Discover', '探索发现'),
       description: localize(locale,
-        'Identify the real problem through stakeholder interviews, process observation, and data landscape assessment.',
+        'Identify the real problem through stakeholder interviews, process observation, and inspection of source systems.',
         '通过干系人访谈、流程观察和数据现状评估，识别真实问题。'),
     },
     {
@@ -140,3 +140,4 @@ export function getComparisonRows(locale: Locale): ComparisonRow[] {
     },
   ];
 }
+

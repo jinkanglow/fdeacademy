@@ -1,6 +1,6 @@
 {
   "term": "Ontology",
-  "definition": "A structured model of concepts and relationships within a business domain, capturing how entities, behaviors, rules, and events connect.",
+  "definition": "A model of concepts and their relationships. RDFS or OWL axioms can let a reasoner infer that every branch is an organization. A business ontology can define terms without supporting that inference.",
   "relatedArticles": [
     "business/domain-modeling"
   ],
@@ -8,5 +8,9 @@
     "business ontology"
   ],
   "term_zh": "本体模型",
-  "definition_zh": "对业务领域中的概念及其关系进行结构化建模，描述实体、行为、规则和事件之间的联系。"
+  "definition_zh": "描述概念及其关系的模型。RDFS 或 OWL 公理可以让推理器推出每个分行都是机构。业务本体也可以只定义术语，不提供这种推理能力。",
+  "relatedLessons": [
+    "industry-data-patterns",
+    "domain-driven-design"
+  ]
 }

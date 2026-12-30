@@ -1,0 +1,108 @@
+---
+title: Design Short Links, Parking and Vending Services
+description: Resolve conflicts between recorded state and physical actions.
+section: data-systems
+order: 18
+difficulty: intermediate
+estimatedMinutes: 10
+related: [api-design-patterns, data-intensive-systems, systems-performance-engineering]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="stf-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="stf-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a8a9a"/><stop offset="100%" stop-color="#4a5a6a"/></linearGradient>
+  </defs>
+  <ellipse cx="360" cy="420" rx="300" ry="35" fill="#081012" opacity="0.4"/>
+  {/* BASE PLATE */}
+  <g transform="translate(360,390)">
+    <path d="M-250,0 L0,-45 L250,0 L0,45 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-250,0 L-250,8 L0,53 L0,45 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M250,0 L250,8 L0,53 L0,45 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+  {/* LARGE GEAR — center (current state) */}
+  <g transform="translate(360,230)">
+    <circle cx="0" cy="0" r="70" fill="#2e4448" stroke="#1a2a2e" stroke-width="1"/>
+    <circle cx="0" cy="0" r="62" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    {/* Gear teeth */}
+    <rect x="-8" y="-75" width="16" height="12" rx="2" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <rect x="-8" y="63" width="16" height="12" rx="2" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <rect x="-75" y="-8" width="12" height="16" rx="2" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <rect x="63" y="-8" width="12" height="16" rx="2" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    {/* Diagonal teeth */}
+    <rect x="42" y="-58" width="14" height="12" rx="2" fill="#3e6068" stroke="#243438" stroke-width="0.5" transform="rotate(45,49,-52)"/>
+    <rect x="-56" y="-58" width="14" height="12" rx="2" fill="#3e6068" stroke="#243438" stroke-width="0.5" transform="rotate(-45,-49,-52)"/>
+    <rect x="42" y="46" width="14" height="12" rx="2" fill="#3e6068" stroke="#243438" stroke-width="0.5" transform="rotate(-45,49,52)"/>
+    <rect x="-56" y="46" width="14" height="12" rx="2" fill="#3e6068" stroke="#243438" stroke-width="0.5" transform="rotate(45,-49,52)"/>
+    {/* Inner ring */}
+    <circle cx="0" cy="0" r="35" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* State indicator */}
+    <circle cx="0" cy="0" r="20" fill="#1a2a2e" stroke="#243438" stroke-width="0.5"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="9" fill="#62d2bd" font-weight="bold">STATE</text>
+    {/* Axle */}
+    <circle cx="0" cy="0" r="6" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+  </g>
+  {/* SMALL GEAR — upper-left (input events) */}
+  <g transform="translate(200,150)">
+    <circle cx="0" cy="0" r="35" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="30" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <rect x="-6" y="-39" width="12" height="8" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <rect x="-6" y="31" width="12" height="8" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <rect x="-39" y="-6" width="8" height="12" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <rect x="31" y="-6" width="8" height="12" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="0" cy="0" r="12" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">EVENTS</text>
+  </g>
+  {/* SMALL GEAR — upper-right (output / side effects) */}
+  <g transform="translate(530,155)">
+    <circle cx="0" cy="0" r="35" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="30" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <rect x="-6" y="-39" width="12" height="8" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <rect x="-6" y="31" width="12" height="8" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <rect x="-39" y="-6" width="8" height="12" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <rect x="31" y="-6" width="8" height="12" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="0" cy="0" r="12" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">ACTIONS</text>
+  </g>
+  {/* Mesh lines showing gear teeth interlocking */}
+  <path d="M230,170 C260,185 280,195 295,200" fill="none" stroke="#62d2bd" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+  <path d="M425,200 C460,190 490,180 500,175" fill="none" stroke="#3ddc84" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">CLOCKWORK MECHANISM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Event → Transition → State → Side-effect → Persist</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">deterministic · recoverable · auditable</text>
+</svg>
+<figcaption>Stateful services as clockwork: the large central gear holds current state, the input gear delivers events that drive transitions, and the output gear triggers side effects. Teeth meshing ensures deterministic, ordered processing.</figcaption>
+</figure>
+
+Resolve conflicts between recorded state and physical actions.
+
+## Short links
+
+A TinyURL-style service has two paths with different demands. Creating a link requires a unique mapping. Following it requires a fast lookup. How does the design change when the destination is a private report?
+
+A support team needs revocable links to incident reports. Allocate a unique code and store its destination, owner and expiry. Check access on every redirect. A permanent redirect can survive revocation in a browser cache.
+
+A team creates 10,000 links a day and expects 100 redirects per second. Return a short code from the create operation. Resolve it with a temporary redirect and prevent caching for sensitive links. A collision on insert triggers a fresh code. Return an expired response after the deadline.
+
+**Test.** Open a link, revoke it and retry from the same browser. Verify that the destination also enforces access.
+
+## Parking garage
+
+Two gates share one remaining space. Reserve capacity atomically before opening a gate. Track each visit by ticket and release capacity once on exit. A failed gate opening needs a cancellation path.
+
+For a 300-space garage, count active visits and pending gate openings together. The entry controller sends a ticket ID and receives a permit with a deadline. If the gate opens but the sensor is silent, keep the permit pending until a second sensor or an operator confirms the outcome.
+
+**Test.** Send simultaneous entries and replay an exit signal. Compare the count with a physical audit after a sensor outage.
+
+## Vending machine
+
+Reserve a product and authorize payment before dispensing. Persist the sale ID before commanding the motor. A missing sensor response leaves the outcome uncertain. Inspect the device journal before retrying or refunding.
+
+The machine reports stock by slot. A sale moves from reserved to authorized to dispensing. Capture payment only after a confirmed dispense. If the slot is empty, release the authorization. A technician can resolve uncertain sales using the journal and the physical stock count.
+
+**Test.** Cut power after the motor turns. Verify that recovery avoids a second dispense and exposes uncertain sales to support.

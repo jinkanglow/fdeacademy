@@ -12,85 +12,85 @@ status: reviewed
 Team design is part of system design. The way teams communicate and divide responsibility tends to shape the software boundaries they can safely change. A useful topology reduces the time from a validated need to a safe outcome, including the work to operate and improve that outcome. It does not optimize headcount utilization or minimize every conversation in isolation.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="tt-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="tt-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="100%" stop-color="#243438"/></linearGradient>
   </defs>
   {/* FLOOR / RAIL GRID */}
   <g transform="translate(360,380)">
-    <path d="M-300,0 L0,-75 L300,0 L0,75 Z" fill="#1a2030" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-300,0 L0,-75 L300,0 L0,75 Z" fill="#142428" stroke="#243438" stroke-width="0.5"/>
     {/* Rail tracks */}
-    <line x1="-250" y1="0" x2="250" y2="0" stroke="#3d4a5c" stroke-width="1.5" stroke-dasharray="8,4"/>
-    <line x1="-200" y1="-25" x2="200" y2="-25" stroke="#3d4a5c" stroke-width="1.5" stroke-dasharray="8,4"/>
-    <line x1="-150" y1="25" x2="150" y2="25" stroke="#3d4a5c" stroke-width="1.5" stroke-dasharray="8,4"/>
+    <line x1="-250" y1="0" x2="250" y2="0" stroke="#345258" stroke-width="1.5" stroke-dasharray="8,4"/>
+    <line x1="-200" y1="-25" x2="200" y2="-25" stroke="#345258" stroke-width="1.5" stroke-dasharray="8,4"/>
+    <line x1="-150" y1="25" x2="150" y2="25" stroke="#345258" stroke-width="1.5" stroke-dasharray="8,4"/>
     {/* Cross rails */}
-    <line x1="-100" y1="-50" x2="-100" y2="50" stroke="#3d4a5c" stroke-width="1" stroke-dasharray="6,4"/>
-    <line x1="100" y1="-50" x2="100" y2="50" stroke="#3d4a5c" stroke-width="1" stroke-dasharray="6,4"/>
+    <line x1="-100" y1="-50" x2="-100" y2="50" stroke="#345258" stroke-width="1" stroke-dasharray="6,4"/>
+    <line x1="100" y1="-50" x2="100" y2="50" stroke="#345258" stroke-width="1" stroke-dasharray="6,4"/>
   </g>
   {/* STATION 1: STREAM-ALIGNED — welding station (left) */}
   <g transform="translate(160,260)">
-    <path d="M-50,0 L0,-25 L50,0 L0,25 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-50,0 L-50,40 L0,65 L0,25 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M50,0 L50,40 L0,65 L0,25 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-50,0 L0,-25 L50,0 L0,25 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-50,0 L-50,40 L0,65 L0,25 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M50,0 L50,40 L0,65 L0,25 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Equipment on station */}
-    <rect x="-20" y="-50" width="12" height="50" rx="2" fill="url(#tt-steel)" stroke="#1e2430" stroke-width="0.4"/>
-    <rect x="8" y="-35" width="10" height="35" rx="2" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.4"/>
+    <rect x="-20" y="-50" width="12" height="50" rx="2" fill="url(#tt-steel)" stroke="#1a2a2e" stroke-width="0.4"/>
+    <rect x="8" y="-35" width="10" height="35" rx="2" fill="#345258" stroke="#1a2a2e" stroke-width="0.4"/>
     {/* Welding arc (lit accent) */}
-    <circle cx="-14" cy="-52" r="4" fill="#4a9eff" opacity="0.6"/>
+    <circle cx="-14" cy="-52" r="4" fill="#62d2bd" opacity="0.6"/>
     {/* Wheels on rails */}
-    <circle cx="-40" cy="40" r="5" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <circle cx="40" cy="40" r="5" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <text x="0" y="78" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff" font-weight="bold">STREAM</text>
-    <text x="0" y="88" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">aligned</text>
+    <circle cx="-40" cy="40" r="5" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="40" cy="40" r="5" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <text x="0" y="78" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd" font-weight="bold">STREAM</text>
+    <text x="0" y="88" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">aligned</text>
   </g>
   {/* STATION 2: PLATFORM — assembly bench (center) */}
   <g transform="translate(360,230)">
-    <path d="M-55,0 L0,-28 L55,0 L0,28 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-55,0 L-55,45 L0,73 L0,28 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M55,0 L55,45 L0,73 L0,28 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-55,0 L0,-28 L55,0 L0,28 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-55,0 L-55,45 L0,73 L0,28 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M55,0 L55,45 L0,73 L0,28 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Platform tools */}
-    <rect x="-30" y="-55" width="60" height="8" rx="1" fill="#5a6b80" stroke="#2a3040" stroke-width="0.4"/>
-    <rect x="-25" y="-45" width="50" height="6" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-30" y="-55" width="60" height="8" rx="1" fill="#4a7078" stroke="#243438" stroke-width="0.4"/>
+    <rect x="-25" y="-45" width="50" height="6" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
     {/* Self-service API ports */}
-    <rect x="-40" y="-20" width="8" height="8" rx="1" fill="#4aff8b" opacity="0.4" stroke="#2ab060" stroke-width="0.3"/>
-    <rect x="-28" y="-20" width="8" height="8" rx="1" fill="#4aff8b" opacity="0.4" stroke="#2ab060" stroke-width="0.3"/>
-    <rect x="-16" y="-20" width="8" height="8" rx="1" fill="#4aff8b" opacity="0.4" stroke="#2ab060" stroke-width="0.3"/>
-    <circle cx="-36" cy="45" r="5" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <circle cx="36" cy="45" r="5" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <text x="0" y="86" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b" font-weight="bold">PLATFORM</text>
-    <text x="0" y="96" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">self-service</text>
+    <rect x="-40" y="-20" width="8" height="8" rx="1" fill="#3ddc84" opacity="0.4" stroke="#2ab060" stroke-width="0.3"/>
+    <rect x="-28" y="-20" width="8" height="8" rx="1" fill="#3ddc84" opacity="0.4" stroke="#2ab060" stroke-width="0.3"/>
+    <rect x="-16" y="-20" width="8" height="8" rx="1" fill="#3ddc84" opacity="0.4" stroke="#2ab060" stroke-width="0.3"/>
+    <circle cx="-36" cy="45" r="5" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="36" cy="45" r="5" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <text x="0" y="86" text-anchor="middle" font-family="monospace" font-size="7" fill="#3ddc84" font-weight="bold">PLATFORM</text>
+    <text x="0" y="96" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">self-service</text>
   </g>
   {/* STATION 3: ENABLING — testing bench (right) */}
   <g transform="translate(560,260)">
-    <path d="M-50,0 L0,-25 L50,0 L0,25 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-50,0 L-50,40 L0,65 L0,25 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M50,0 L50,40 L0,65 L0,25 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-50,0 L0,-25 L50,0 L0,25 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-50,0 L-50,40 L0,65 L0,25 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M50,0 L50,40 L0,65 L0,25 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Test instruments */}
-    <circle cx="-10" cy="-30" r="12" fill="#1a2030" stroke="#354050" stroke-width="0.5"/>
+    <circle cx="-10" cy="-30" r="12" fill="#142428" stroke="#2e4448" stroke-width="0.5"/>
     <line x1="-10" y1="-30" x2="-5" y2="-38" stroke="#c8a84a" stroke-width="0.8"/>
     <circle cx="-10" cy="-30" r="2" fill="#c8a84a"/>
-    <rect x="10" y="-40" width="15" height="30" rx="2" fill="#2a3040" stroke="#1e2430" stroke-width="0.3"/>
-    <circle cx="-40" cy="40" r="5" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <circle cx="40" cy="40" r="5" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <rect x="10" y="-40" width="15" height="30" rx="2" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
+    <circle cx="-40" cy="40" r="5" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="40" cy="40" r="5" fill="#345258" stroke="#243438" stroke-width="0.4"/>
     <text x="0" y="78" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a" font-weight="bold">ENABLING</text>
-    <text x="0" y="88" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">time-boxed</text>
+    <text x="0" y="88" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">time-boxed</text>
   </g>
   {/* MATERIAL FLOW PATHS between stations */}
   <g opacity="0.5">
     {/* Stream → Platform (collaboration) */}
-    <path d="M210,260 C260,240 310,240 325,245" fill="none" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,3"/>
-    <text x="265" y="235" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">X-as-a-Service</text>
+    <path d="M210,260 C260,240 310,240 325,245" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="265" y="235" text-anchor="middle" font-family="monospace" font-size="5" fill="#62d2bd">X-as-a-Service</text>
     {/* Enabling → Stream (facilitating) */}
     <path d="M510,260 C460,220 300,230 210,250" fill="none" stroke="#c8a84a" stroke-width="1.5" stroke-dasharray="4,3"/>
     <text x="380" y="210" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">facilitating</text>
     {/* Platform → both (collaboration) */}
-    <path d="M395,245 C440,240 480,250 510,255" fill="none" stroke="#4aff8b" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <path d="M395,245 C440,240 480,250 510,255" fill="none" stroke="#3ddc84" stroke-width="1.5" stroke-dasharray="4,3"/>
   </g>
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 12</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">MODULAR WORKSHOP</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Stations roll on rails — teams reconfigure as value streams change</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">3 team types · rail-mounted · fast flow</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 12</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">MODULAR WORKSHOP</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Stations roll on rails — teams reconfigure as value streams change</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">3 team types · rail-mounted · fast flow</text>
 </svg>
 <figcaption>Team topologies as a modular workshop: each station (stream-aligned, platform, enabling) sits on rails and can be reconfigured as work changes. Material flows between stations follow defined interaction modes — X-as-a-Service, facilitating, collaborating. The rail grid makes reconfiguration cheap.</figcaption>
 </figure>
@@ -128,7 +128,7 @@ Do not infer topology from job titles or reporting lines. Identify the service a
 | **X-as-a-Service** | One team consumes a capability through a documented, supported interface | The provider can offer a usable service with low coordination and predictable support | Consumers can complete common work without waiting for provider-specific meetings or tickets |
 | **Facilitating** | One team helps another learn and adopt a capability | The recipient can own the work after targeted coaching or pairing | Success is recipient independence and demonstrated practice, not facilitator activity volume |
 
-Modes can change over time. Collaboration is often valuable during discovery but expensive as the permanent operating mode. A platform should aim for X-as-a-Service for routine consumption while offering facilitating support when a consumer is learning. If one FDE, architect, or platform engineer must repeatedly translate, approve, or perform work for many teams, treat that queue as evidence about the interface, capability, or boundary—not as a heroic staffing plan.
+Modes can change over time. Collaboration is often useful during discovery but expensive as the permanent operating mode. A platform should aim for X-as-a-Service for routine consumption while offering facilitating support when a consumer is learning. If one FDE, architect, or platform engineer must repeatedly translate, approve, or perform work for many teams, treat that queue as evidence about the interface, capability, or boundary—not as a heroic staffing plan.
 
 ## Derive boundaries from change and ownership
 
@@ -165,8 +165,6 @@ Four product teams each wait several days for the data team to create routine de
 Do not split the data team simply because its queue is long. Classify the work. If routine environment and access requests follow repeatable policy, build a platform capability with approved self-service paths, audit evidence, and clear support boundaries. Use an enabling interaction to teach product teams how to use it safely, then measure whether requests and waiting time decline without increasing access exceptions. Keep the specialist subsystem ownership explicit, with documented contracts and a succession plan. Preserve collaboration for genuinely novel privacy or data-model decisions, and time-box it until the contract or decision is understood.
 
 The judgment is to remove repeatable waiting from the stream while keeping scarce expertise available for work that truly needs it. A self-service portal without a supported product, safe policy, or consumer feedback only moves the queue into a worse interface.
-
-## Key takeaways
 
 - Optimize end-to-end value flow, not utilization or local speed alone.
 - Cognitive load and operational responsibility are architectural constraints on team boundaries.

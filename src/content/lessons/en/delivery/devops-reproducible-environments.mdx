@@ -9,6 +9,80 @@ related: [platform-tooling, devops-organization-and-operating-model, agile-engin
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="re-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a8a9a"/><stop offset="100%" stop-color="#345258"/></linearGradient>
+    <linearGradient id="re-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="re-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a2a2e"/><stop offset="100%" stop-color="#0a1215"/></linearGradient>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-55 L280,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* PRINTING PRESS — large central machine */}
+  <g transform="translate(300,240)">
+    {/* Frame */}
+    <path d="M-80,0 L0,-40 L80,0 L0,40 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-80,0 L-80,120 L0,160 L0,40 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M80,0 L80,120 L0,160 L0,40 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Rollers */}
+    <ellipse cx="0" cy="20" rx="50" ry="12" fill="#4a7078" stroke="#243438" stroke-width="0.5"/>
+    <ellipse cx="0" cy="60" rx="50" ry="12" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <ellipse cx="0" cy="100" rx="50" ry="12" fill="#4a7078" stroke="#243438" stroke-width="0.5"/>
+    {/* Roller details */}
+    <line x1="-40" y1="20" x2="40" y2="20" stroke="#243438" stroke-width="0.5"/>
+    <line x1="-40" y1="60" x2="40" y2="60" stroke="#243438" stroke-width="0.5"/>
+    <line x1="-40" y1="100" x2="40" y2="100" stroke="#243438" stroke-width="0.5"/>
+    {/* Handle/wheel */}
+    <circle cx="65" cy="60" r="16" fill="none" stroke="#c8a84a" stroke-width="3"/>
+    <circle cx="65" cy="60" r="3" fill="#a08030"/>
+    <line x1="65" y1="44" x2="65" y2="48" stroke="#c8a84a" stroke-width="2"/>
+    <line x1="65" y1="72" x2="65" y2="76" stroke="#c8a84a" stroke-width="2"/>
+    <line x1="49" y1="60" x2="53" y2="60" stroke="#c8a84a" stroke-width="2"/>
+    <line x1="77" y1="60" x2="81" y2="60" stroke="#c8a84a" stroke-width="2"/>
+  </g>
+
+  {/* TYPE PLATE — the template */}
+  <g transform="translate(150,290)">
+    <path d="M-35,0 L0,-14 L35,0 L0,14 Z" fill="#1a2a2e" stroke="#0a1215" stroke-width="0.5"/>
+    <path d="M-35,0 L-35,6 L0,20 L0,14 Z" fill="#0a1215" stroke="#0a1215" stroke-width="0.3"/>
+    {/* Raised type */}
+    <line x1="-20" y1="-2" x2="-5" y2="-7" stroke="#345258" stroke-width="1"/>
+    <line x1="-20" y1="2" x2="-5" y2="-3" stroke="#345258" stroke-width="1"/>
+    <line x1="5" y1="-8" x2="20" y2="-3" stroke="#345258" stroke-width="1"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">TYPE PLATE</text>
+  </g>
+
+  {/* PRINTED COPIES — identical outputs */}
+  <g transform="translate(500,280)">
+    <path d="M-25,0 L0,-10 L25,0 L0,10 Z" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <path d="M-25,5 L0,-5 L25,5 L0,15 Z" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.2"/>
+    <path d="M-25,10 L0,0 L25,10 L0,20 Z" fill="#ddd5c5" stroke="#c0b8a8" stroke-width="0.2"/>
+    <line x1="-15" y1="3" x2="-2" y2="-2" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-15" y1="6" x2="-2" y2="1" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="2" y1="-4" x2="15" y2="1" stroke="#8a8070" stroke-width="0.4"/>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">IDENTICAL COPIES</text>
+  </g>
+
+  {/* Flow arrow */}
+  <path d="M380,290 C420,285 450,282 475,280" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="475,280 469,276 470,284" fill="#62d2bd" opacity="0.6"/>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">PRINTING PRESS</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Declarative template → Identical environments every time</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">declare · version · reproduce</text>
+</svg>
+<figcaption>Reproducible environments as a printing press: the type plate defines the declarative state (versions, packages, configuration), rollers apply it uniformly, and identical copies emerge. If test and production use the same plate, drift disappears and passing tests supply real confidence.</figcaption>
+</figure>
+
 ## Environment drift is a hidden failure source
 
 Running code depends on runtime versions, packages, network, identity, configuration, schemas and infrastructure state. If test and production differ silently, passing tests supply limited confidence. Define declarative environment state, pin versions and store configuration templates, pipeline definitions, migration code and application sources under reviewable version control. Secrets and actual regulated customer data belong in approved secure stores rather than source code.
@@ -28,15 +102,9 @@ An immutable build artifact has a unique digest and provenance. Build once, prom
 
 Ensure production-like environments match relevant behavior and constraints, not necessarily scale or real data. Test isolated representative fixtures; evaluate load with appropriate infrastructure. Different credentials should enforce separation. A definition of done includes tested operation in a representative environment and observability, not a successful local build.
 
-## Applied example
-
 A service uses a schema migration and environment variable. Developer machines have the new schema, integration remains old. A pipeline creates a clean database from versioned migrations, tests both upgrading a legacy fixture and new initialization, then runs the same application digest with staging configuration. A deployment refuses incompatible schema versions. After an emergency repair, record the authorized change back into reviewed source and re-establish the desired state.
 
-## Judgment checkpoint
-
 If environment creation takes days, measure wait, manual steps, variance and failure. Provide a self-service environment template with constrained quotas and access, then test rebuild time, cost and parity. Automating an unreliable manual sequence without validating actual state reproduces defects faster.
-
-## Case analysis and visual interpretation
 
 - **Chapter 9 · 01** — The enterprise data warehouse case connects environment wait and drift to delivery failures. Build a reproducible environment from versioned infrastructure, migration, locked dependencies and sanitized fixtures. Compare actual production artifact/config digest to desired state; test rebuild after drift. Measure provisioning lead time and escaped environment defects; source control excludes plaintext secrets.
 

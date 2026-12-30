@@ -9,24 +9,16 @@ related: [evaluation-security-and-adaptation, model-monitoring, roadmap-ai-agent
 status: reviewed
 ---
 
-## Underlying mechanism
+Compare training and recent feature distributions P(X) using quantiles and drift tests; distribution change may preserve P(Y given X). A changed labeling relationship requires delayed ground truth and performance monitoring. Measure subgroup error, calibration and seasonality before retraining; compare challenger on time-based holdout and monitor deployment.
 
 Data drift changes input distribution P(X); concept drift changes conditional outcomes P(Y given X). Label delay and selection bias complicate detection. Monitoring proxies indicates possible changes but cannot independently prove concept drift.
-
-## Customer decision and evidence
-
-If customer language mix changes, examine per-language errors before retraining. If fraud behavior changes under same features, outcome labels may reveal concept drift. Compare recent validated cohorts and choose preprocessing repair, retraining or policy update accordingly.
-
-## Decision checkpoint
-
-Action criterion — Distribution alarms prompt investigation. Only retrain when validated task deterioration and causal diagnosis justify it; a new input mix can coexist with stable conditional performance.
-
-## Common questions and worked examples
 
 Drift indicates distribution changes, not necessarily failing model; concept drift is harder because often needs outcome labels, delayed/selection-biased. Both P(X) and conditional P(Y given X) may change together. Retrain cadence driven by outcome deterioration, operational cost and forecast change, not fixed calendar; some changes require data pipeline or policy update.
 
 Example new customer region changes feature mix (data drift), fraud tactics change relation of features to fraud (concept drift). Compare recent labeled cohorts under same definition, monitor coverage and missingness, confirm changes after pipeline modifications. Use shadow/canary and rollback when retraining justified.
 
-## Applied example verification
+If customer language mix changes, examine per-language errors before retraining. If fraud behavior changes under same features, outcome labels may reveal concept drift. Compare recent validated cohorts and choose preprocessing repair, retraining or policy update accordingly.
 
-- Compare training and recent feature distributions P(X) using quantiles and drift tests; distribution change may preserve P(Y given X). A changed labeling relationship requires delayed ground truth and performance monitoring. Measure subgroup error, calibration and seasonality before retraining; compare challenger on time-based holdout and monitor deployment.
+## Action criterion
+
+Distribution alarms prompt investigation. Only retrain when validated task deterioration and causal diagnosis justify it; a new input mix can coexist with stable conditional performance.

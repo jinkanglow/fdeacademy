@@ -9,24 +9,16 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-what-is-b
 status: reviewed
 ---
 
-## Underlying mechanism
+Replay labeled foreground speech, nearby speakers, street noise and acoustic echo. Noise suppression and VAD reduce noise but cannot establish speaker intent. Add source/semantic cues and minimum duration with immediate high-priority stop handling. Report false interruption and missed interruption rates by noise condition.
 
 An interruption detector may combine acoustic VAD, echo cancellation, duration, recognition and semantic intent. Short noises or background speech can trigger false positives; overly strict rules can miss urgent corrections.
-
-## Customer decision and evidence
-
-Build labeled samples of coughs, nearby speakers, agent echo, 'stop' and normal overlapping speech. Measure precision/recall and response delay. Use provisional pause with recovery when confidence is uncertain.
-
-## Decision checkpoint
-
-Classifier trade-off — A low threshold improves interruption recall but raises false pauses. Choose threshold using labeled noise and genuine speech, with a provisional-pause path and fast stop for high-confidence correction.
-
-## Common questions and worked examples
 
 False interruption is mistaken interruption triggered by noise/echo or backchannel, not genuine request to stop. Noise suppression improves signals but cannot distinguish semantic intent reliably; may remove quiet speech. Short agreement may not require stop; actual 'no' may need immediate interruption despite brevity.
 
 Minimum speech duration threshold trades false positives vs delay, no universal milliseconds. Combine echo cancellation, VAD, transcript/context and tentative pause. Labeled set coughs, background speakers, agreement and urgent commands; sweep duration and semantic threshold, measure precision/recall and audible cancellation timing by slice.
 
-## Applied example verification
+Build labeled samples of coughs, nearby speakers, agent echo, 'stop' and normal overlapping speech. Measure precision/recall and response delay. Use provisional pause with recovery when confidence is uncertain.
 
-- Replay labeled foreground speech, nearby speakers, street noise and acoustic echo. Noise suppression and VAD reduce noise but cannot establish speaker intent. Add source/semantic cues and minimum duration with immediate high-priority stop handling. Report false interruption and missed interruption rates by noise condition.
+## Classifier trade-off
+
+A low threshold improves interruption recall but raises false pauses. Choose threshold using labeled noise and genuine speech, with a provisional-pause path and fast stop for high-confidence correction.

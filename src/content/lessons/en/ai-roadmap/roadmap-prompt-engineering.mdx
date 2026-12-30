@@ -9,18 +9,20 @@ related: [training-and-context-mechanics, agent-execution-and-harness, roadmap-s
 status: reviewed
 ---
 
+Design an extraction prompt with task, domain, quoted input, schema and evidence requirements. A vague product name can indicate multiple entities; clarify or ask for missing identifiers. For arithmetic request verifiable intermediate quantities and validate independently. Test ambiguity, injection and malformed output under authentic system/user roles.
+
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="pe-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
   </defs>
   {/* WORKBENCH */}
   <g transform="translate(360,400)">
-    <path d="M-280,0 L0,-60 L280,0 L0,60 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-280,0 L-280,12 L0,72 L0,60 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M280,0 L280,12 L0,72 L0,60 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
-    <circle cx="-240" cy="-8" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
-    <circle cx="240" cy="-8" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <path d="M-280,0 L0,-60 L280,0 L0,60 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,12 L0,72 L0,60 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,12 L0,72 L0,60 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="-240" cy="-8" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="240" cy="-8" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
   </g>
   {/* INSTRUCTION CARD — large, center, tilted on stand */}
   <g transform="translate(300,270)">
@@ -30,84 +32,74 @@ status: reviewed
     {/* Instruction sheet */}
     <rect x="-72" y="-92" width="144" height="180" rx="2" fill="#f4f4f8" stroke="#d4dae0" stroke-width="0.5"/>
     {/* Section: SYSTEM ROLE */}
-    <rect x="-66" y="-86" width="132" height="22" rx="1" fill="#e8ecf0"/>
-    <text x="-60" y="-72" font-family="monospace" font-size="7" fill="#2a5e9e" font-weight="bold">SYSTEM ROLE</text>
-    <line x1="-60" y1="-66" x2="40" y2="-66" stroke="#b8c4d0" stroke-width="0.3"/>
+    <rect x="-66" y="-86" width="132" height="22" rx="1" fill="#e0f0ee"/>
+    <text x="-60" y="-72" font-family="monospace" font-size="7" fill="#1a7a7a" font-weight="bold">SYSTEM ROLE</text>
+    <line x1="-60" y1="-66" x2="40" y2="-66" stroke="#a0c0be" stroke-width="0.3"/>
     {/* Section: TASK */}
     <rect x="-66" y="-58" width="132" height="30" rx="1" fill="#f8f8fc"/>
-    <text x="-60" y="-44" font-family="monospace" font-size="7" fill="#2a5e9e" font-weight="bold">TASK</text>
-    <line x1="-60" y1="-38" x2="50" y2="-38" stroke="#b8c4d0" stroke-width="0.3"/>
-    <line x1="-60" y1="-32" x2="30" y2="-32" stroke="#b8c4d0" stroke-width="0.3"/>
+    <text x="-60" y="-44" font-family="monospace" font-size="7" fill="#1a7a7a" font-weight="bold">TASK</text>
+    <line x1="-60" y1="-38" x2="50" y2="-38" stroke="#a0c0be" stroke-width="0.3"/>
+    <line x1="-60" y1="-32" x2="30" y2="-32" stroke="#a0c0be" stroke-width="0.3"/>
     {/* Section: CONSTRAINTS */}
-    <rect x="-66" y="-22" width="132" height="25" rx="1" fill="#e8ecf0"/>
-    <text x="-60" y="-8" font-family="monospace" font-size="7" fill="#2a5e9e" font-weight="bold">CONSTRAINTS</text>
-    <line x1="-60" y1="-2" x2="45" y2="-2" stroke="#b8c4d0" stroke-width="0.3"/>
+    <rect x="-66" y="-22" width="132" height="25" rx="1" fill="#e0f0ee"/>
+    <text x="-60" y="-8" font-family="monospace" font-size="7" fill="#1a7a7a" font-weight="bold">CONSTRAINTS</text>
+    <line x1="-60" y1="-2" x2="45" y2="-2" stroke="#a0c0be" stroke-width="0.3"/>
     {/* Section: EXAMPLES */}
     <rect x="-66" y="8" width="132" height="30" rx="1" fill="#f8f8fc"/>
-    <text x="-60" y="22" font-family="monospace" font-size="7" fill="#2a5e9e" font-weight="bold">EXAMPLES</text>
-    <line x1="-60" y1="28" x2="40" y2="28" stroke="#b8c4d0" stroke-width="0.3"/>
-    <line x1="-60" y1="34" x2="30" y2="34" stroke="#b8c4d0" stroke-width="0.3"/>
+    <text x="-60" y="22" font-family="monospace" font-size="7" fill="#1a7a7a" font-weight="bold">EXAMPLES</text>
+    <line x1="-60" y1="28" x2="40" y2="28" stroke="#a0c0be" stroke-width="0.3"/>
+    <line x1="-60" y1="34" x2="30" y2="34" stroke="#a0c0be" stroke-width="0.3"/>
     {/* Section: OUTPUT FORMAT */}
-    <rect x="-66" y="44" width="132" height="22" rx="1" fill="#e8ecf0"/>
-    <text x="-60" y="58" font-family="monospace" font-size="7" fill="#2a5e9e" font-weight="bold">OUTPUT FORMAT</text>
-    <line x1="-60" y1="62" x2="50" y2="62" stroke="#b8c4d0" stroke-width="0.3"/>
+    <rect x="-66" y="44" width="132" height="22" rx="1" fill="#e0f0ee"/>
+    <text x="-60" y="58" font-family="monospace" font-size="7" fill="#1a7a7a" font-weight="bold">OUTPUT FORMAT</text>
+    <line x1="-60" y1="62" x2="50" y2="62" stroke="#a0c0be" stroke-width="0.3"/>
     {/* Checkmarks for completed sections */}
-    <text x="60" y="-72" font-family="monospace" font-size="8" fill="#4aff8b">✓</text>
-    <text x="60" y="-38" font-family="monospace" font-size="8" fill="#4aff8b">✓</text>
-    <text x="60" y="-2" font-family="monospace" font-size="8" fill="#4aff8b">✓</text>
-    <text x="60" y="28" font-family="monospace" font-size="8" fill="#4a9eff">✓</text>
-    <text x="60" y="58" font-family="monospace" font-size="8" fill="#4a9eff">✓</text>
+    <text x="60" y="-72" font-family="monospace" font-size="8" fill="#3ddc84">✓</text>
+    <text x="60" y="-38" font-family="monospace" font-size="8" fill="#3ddc84">✓</text>
+    <text x="60" y="-2" font-family="monospace" font-size="8" fill="#3ddc84">✓</text>
+    <text x="60" y="28" font-family="monospace" font-size="8" fill="#62d2bd">✓</text>
+    <text x="60" y="58" font-family="monospace" font-size="8" fill="#62d2bd">✓</text>
   </g>
   {/* PENCIL */}
   <g transform="translate(470,320)">
     <rect x="0" y="-40" width="4" height="50" rx="0.5" fill="#c8a84a" stroke="#806020" stroke-width="0.2"/>
     <polygon points="0,10 4,10 2,16" fill="#3a2818"/>
-    <rect x="-1" y="-42" width="6" height="4" rx="0.5" fill="#ff6b4a" opacity="0.7"/>
+    <rect x="-1" y="-42" width="6" height="4" rx="0.5" fill="#ff7a5c" opacity="0.7"/>
   </g>
   {/* MATERIAL SPEC BOOK — right */}
   <g transform="translate(540,350)">
-    <rect x="-22" y="-30" width="44" height="50" rx="2" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <rect x="-18" y="-26" width="36" height="42" rx="1" fill="#354050"/>
-    <text x="0" y="-10" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">MODEL</text>
-    <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">SPECS</text>
-    <line x1="-12" y1="6" x2="12" y2="6" stroke="#2a3040" stroke-width="0.3"/>
-    <line x1="-12" y1="12" x2="8" y2="12" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-22" y="-30" width="44" height="50" rx="2" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-18" y="-26" width="36" height="42" rx="1" fill="#2e4448"/>
+    <text x="0" y="-10" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">MODEL</text>
+    <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">SPECS</text>
+    <line x1="-12" y1="6" x2="12" y2="6" stroke="#243438" stroke-width="0.3"/>
+    <line x1="-12" y1="12" x2="8" y2="12" stroke="#243438" stroke-width="0.3"/>
   </g>
   {/* OUTPUT PART — precision machined piece emerging */}
   <g transform="translate(550,250)">
-    <path d="M-20,0 L0,-10 L20,0 L0,10 Z" fill="#4aff8b" opacity="0.3" stroke="#4aff8b" stroke-width="0.5"/>
-    <path d="M-20,0 L-20,25 L0,35 L0,10 Z" fill="#4aff8b" opacity="0.2" stroke="#4aff8b" stroke-width="0.5"/>
-    <path d="M20,0 L20,25 L0,35 L0,10 Z" fill="#4aff8b" opacity="0.15" stroke="#4aff8b" stroke-width="0.5"/>
-    <text x="0" y="45" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">OUTPUT</text>
+    <path d="M-20,0 L0,-10 L20,0 L0,10 Z" fill="#3ddc84" opacity="0.3" stroke="#3ddc84" stroke-width="0.5"/>
+    <path d="M-20,0 L-20,25 L0,35 L0,10 Z" fill="#3ddc84" opacity="0.2" stroke="#3ddc84" stroke-width="0.5"/>
+    <path d="M20,0 L20,25 L0,35 L0,10 Z" fill="#3ddc84" opacity="0.15" stroke="#3ddc84" stroke-width="0.5"/>
+    <text x="0" y="45" text-anchor="middle" font-family="monospace" font-size="6" fill="#3ddc84">OUTPUT</text>
     {/* Arrow from card to output */}
-    <path d="M140,30 C160,20 170,10 180,0" fill="none" stroke="#4a9eff" stroke-width="1" stroke-dasharray="3,2"/>
+    <path d="M140,30 C160,20 170,10 180,0" fill="none" stroke="#62d2bd" stroke-width="1" stroke-dasharray="3,2"/>
   </g>
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 10</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">INSTRUCTION CARD</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Clear, structured instructions yield precise output</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">5 sections · role · task · constraints · examples · format</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 10</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">INSTRUCTION CARD</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Clear, structured instructions yield precise output</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">5 sections · role · task · constraints · examples · format</text>
 </svg>
 <figcaption>Prompt engineering as a machinist's instruction card: each section (system role, task, constraints, examples, output format) is a precise specification. Clear instructions yield the exact output part. The model spec book provides capabilities and limits.</figcaption>
 </figure>
 
-## Underlying mechanism
-
 Prompt engineering defines task instructions, constraints, examples, context and expected output. Models condition on the serialized input; prompt changes can alter distribution without updating weights. Build a fixed evaluation before iterating.
-
-## Customer decision and evidence
-
-For support classification, specify allowed labels, ambiguous-case handling and structured output. Change one component per experiment and compare against representative cases, including out-of-scope inputs. A prompt that solves one demo can overfit examples.
-
-## Decision checkpoint
-
-Change control — Use a versioned prompt and evaluation fixture. Separate exact output contract from style preferences, and reject edits that improve aggregate scores while violating a critical business rule.
-
-## Common questions and worked examples
 
 More text may dilute critical instructions and exceed token budget; use concise task, constraints, output contract and relevant evidence. Few-shot examples help when implicit label/format conventions are hard to express; zero-shot may suffice for clear tasks. In-context examples change conditioning, not model weights.
 
 System prompts can be concealed in normal UI but may leak through outputs or tooling; never store secrets in them. When quality is weak, diagnose missing evidence, prompt ambiguity, capability, workflow or evaluation before adding words. Example: label tickets into defined categories with one ambiguous and one out-of-scope demonstration; test held-out cases, varied order, adversarial input and invalid labels, compare against schema validator.
 
-## Applied example verification
+For support classification, specify allowed labels, ambiguous-case handling and structured output. Change one component per experiment and compare against representative cases, including out-of-scope inputs. A prompt that solves one demo can overfit examples.
 
-- Design an extraction prompt with task, domain, quoted input, schema and evidence requirements. A vague product name can indicate multiple entities; clarify or ask for missing identifiers. For arithmetic request verifiable intermediate quantities and validate independently. Test ambiguity, injection and malformed output under authentic system/user roles.
+## Change control
+
+Use a versioned prompt and evaluation fixture. Separate exact output contract from style preferences, and reject edits that improve aggregate scores while violating a critical business rule.

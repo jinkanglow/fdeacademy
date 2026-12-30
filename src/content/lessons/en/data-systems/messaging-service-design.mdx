@@ -1,0 +1,127 @@
+---
+title: Design Messaging and Notification Services
+description: Follow a message from durable acceptance to delivery and recovery.
+section: data-systems
+order: 28
+difficulty: advanced
+estimatedMinutes: 11
+related: [api-design-patterns, data-intensive-systems, systems-performance-engineering]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="msg-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="msg-tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+  </defs>
+  <ellipse cx="360" cy="410" rx="300" ry="40" fill="#081012" opacity="0.4"/>
+  {/* BASE PLATE */}
+  <g transform="translate(360,400)">
+    <path d="M-280,0 L0,-55 L280,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+  {/* SENDING STATION — left */}
+  <g transform="translate(140,280)">
+    <path d="M-40,-10 L0,-30 L40,-10 L0,10 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-40,-10 L-40,40 L0,60 L0,10 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M40,-10 L40,40 L0,60 L0,10 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-40,-10 L0,-30 L40,-10 L0,10 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Tube opening */}
+    <ellipse cx="0" cy="-20" rx="12" ry="6" fill="#1a2a2e" stroke="#243438" stroke-width="0.4"/>
+    <ellipse cx="0" cy="-22" rx="10" ry="5" fill="#0a1a1e"/>
+    {/* Capsule entering */}
+    <ellipse cx="0" cy="-28" rx="7" ry="4" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    <text x="0" y="75" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.3">SENDER</text>
+  </g>
+  {/* PNEUMATIC TUBES — connecting stations */}
+  <g>
+    {/* Tube left to center */}
+    <path d="M180,260 C250,200 320,190 360,200" fill="none" stroke="url(#msg-tube)" stroke-width="8" opacity="0.6"/>
+    <path d="M180,260 C250,200 320,190 360,200" fill="none" stroke="#4a7078" stroke-width="2" stroke-dasharray="6,4"/>
+    {/* Capsule in transit */}
+    <ellipse cx="280" cy="218" rx="8" ry="5" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    <ellipse cx="282" cy="216" rx="3" ry="2" fill="#ffe87a" opacity="0.4"/>
+    {/* Tube center to right */}
+    <path d="M400,210 C440,220 510,250 560,280" fill="none" stroke="url(#msg-tube)" stroke-width="8" opacity="0.6"/>
+    <path d="M400,210 C440,220 510,250 560,280" fill="none" stroke="#4a7078" stroke-width="2" stroke-dasharray="6,4"/>
+  </g>
+  {/* ROUTING HUB — center */}
+  <g transform="translate(380,200)">
+    <ellipse cx="0" cy="10" rx="35" ry="18" fill="#081012" opacity="0.3"/>
+    <ellipse cx="0" cy="0" rx="30" ry="15" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <ellipse cx="0" cy="-5" rx="30" ry="15" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Direction arrows on hub */}
+    <polygon points="-10,-8 0,-14 -2,-6" fill="#62d2bd" opacity="0.7"/>
+    <polygon points="10,-8 0,-14 2,-6" fill="#62d2bd" opacity="0.7"/>
+    {/* Brass ring */}
+    <ellipse cx="0" cy="-5" rx="30" ry="15" fill="none" stroke="#c8a84a" stroke-width="1"/>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.3">ROUTER</text>
+  </g>
+  {/* RECEIVING STATION — right */}
+  <g transform="translate(580,280)">
+    <path d="M-40,-10 L0,-30 L40,-10 L0,10 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-40,-10 L-40,40 L0,60 L0,10 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M40,-10 L40,40 L0,60 L0,10 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-40,-10 L0,-30 L40,-10 L0,10 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    <ellipse cx="0" cy="-20" rx="12" ry="6" fill="#1a2a2e" stroke="#243438" stroke-width="0.4"/>
+    <ellipse cx="0" cy="-22" rx="10" ry="5" fill="#0a1a1e"/>
+    {/* Delivered capsule */}
+    <ellipse cx="5" cy="-10" rx="7" ry="4" fill="#3ddc84" stroke="#243438" stroke-width="0.4"/>
+    <text x="0" y="75" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.3">RECEIVER</text>
+  </g>
+  {/* DURABLE QUEUE — below tubes */}
+  <g transform="translate(360,340)">
+    <path d="M-60,0 L0,-20 L60,0 L0,20 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+    <path d="M-60,0 L-60,15 L0,35 L0,20 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+    <path d="M60,0 L60,15 L0,35 L0,20 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.4"/>
+    {/* Queued capsules */}
+    <ellipse cx="-25" cy="-4" rx="6" ry="3" fill="#c8a84a" opacity="0.5"/>
+    <ellipse cx="-10" cy="-8" rx="6" ry="3" fill="#c8a84a" opacity="0.6"/>
+    <ellipse cx="5" cy="-6" rx="6" ry="3" fill="#c8a84a" opacity="0.7"/>
+    <text x="0" y="48" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">DURABLE QUEUE</text>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">PNEUMATIC TUBE SYSTEM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Accept → Queue → Route → Deliver → Acknowledge</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">durable · routed · acknowledged</text>
+</svg>
+<figcaption>Messaging as a pneumatic tube network: capsules (messages) enter the sending station, travel through tubes to a central routing hub, and arrive at the receiving station. A durable queue below holds messages that cannot be delivered immediately.</figcaption>
+</figure>
+
+Follow a message from durable acceptance to delivery and recovery.
+
+## Private chat
+
+In a WhatsApp-style design exercise, a sender expects a message to reach an offline recipient and appear on linked devices. The following support conversation tests those requirements.
+
+A support agent sends a message to a customer with two devices, one offline.
+
+Authorize conversation membership. Store the message under a client ID and assign a conversation sequence in the same transaction. Acknowledge durable acceptance, then notify connected devices. Each device resumes from its own last sequence.
+
+**Test.** Disconnect after acceptance but before acknowledgement. Retry the same ID, then reconnect both devices. Verify one message in order and distinguish sent, delivered and read receipts.
+
+### Slack’s regional gateways
+
+Slack described a system where a client keeps a WebSocket open to a nearby gateway. The gateway subscribes to the servers responsible for the user’s channels. Channel ownership follows consistent hashing. A channel server distributes an event to subscribed gateways, which then deliver it to connected clients.
+
+**Follow a message.** Put three readers of one channel behind two gateways. Trace the event to each gateway and then to the three clients. Disconnect one gateway and measure the subscription traffic when its clients reconnect. Keep the cost of distributing a channel event separate from the cost of delivering it to individual devices.
+
+[Slack Engineering](https://slack.engineering/real-time-messaging/)
+
+## Notification service
+
+A dispatch change needs an immediate in-app alert and an optional email.
+
+Commit the change and an event together. Expand the event into recipient and channel tasks. Check current preferences before each send. Track attempts separately so an email failure cannot repeat a successful in-app alert.
+
+**Test.** Disable email while a retry is queued. Verify suppression, one visible alert and an audit record. For uncertain provider responses, reconcile by message ID before retrying.
+
+## Distributed message log
+
+A warehouse publishes 12,000 events per second. One partition handles 2,000 at the target latency.
+
+Start with at least six partitions and add headroom for skew. Route by shipment ID to preserve order within a shipment. Replicate each append and acknowledge committed offsets. Consumer groups track independent positions for billing and analytics.
+
+**Test.** Stop billing after it writes a charge but before it commits its offset. Resume and deduplicate by event ID. Measure lag and check that analytics continues. Retain enough history for the agreed recovery window.

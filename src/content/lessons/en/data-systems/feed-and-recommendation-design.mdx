@@ -1,0 +1,136 @@
+---
+title: Design Feeds and Recommendations
+description: Choose how to distribute posts, rank candidates and enforce visibility.
+section: data-systems
+order: 19
+difficulty: intermediate
+estimatedMinutes: 16
+related: [api-design-patterns, data-intensive-systems, systems-performance-engineering]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="fed-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#243438"/><stop offset="50%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <linearGradient id="fed-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  <ellipse cx="360" cy="420" rx="300" ry="35" fill="#081012" opacity="0.4"/>
+  {/* HOPPER — input at top-left */}
+  <g transform="translate(140,140)">
+    <path d="M-35,-30 L0,-45 L35,-30 L0,-15 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-35,-30 L-20,10 L0,0 L0,-15 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M35,-30 L20,10 L0,0 L0,-15 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-20,10 L0,0 L20,10 L0,20 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.4"/>
+    {/* Items dropping in */}
+    <rect x="-10" y="-38" width="8" height="8" rx="1" fill="#62d2bd" opacity="0.7"/>
+    <rect x="2" y="-42" width="8" height="8" rx="1" fill="#3ddc84" opacity="0.6"/>
+    <rect x="-5" y="-32" width="8" height="8" rx="1" fill="#c8a84a" opacity="0.5"/>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.3">POSTS</text>
+  </g>
+  {/* SORTING CONVEYOR — main belt, center */}
+  <g transform="translate(140,220)">
+    <rect x="0" y="0" width="440" height="8" rx="2" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="0" y="40" width="440" height="8" rx="2" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="10" y="10" width="420" height="28" rx="1" fill="url(#fed-belt)" stroke="#1a2a2e" stroke-width="0.3"/>
+    {/* Belt segments */}
+    <line x1="80" y1="10" x2="80" y2="38" stroke="#1a2a2e" stroke-width="0.5"/>
+    <line x1="150" y1="10" x2="150" y2="38" stroke="#1a2a2e" stroke-width="0.5"/>
+    <line x1="220" y1="10" x2="220" y2="38" stroke="#1a2a2e" stroke-width="0.5"/>
+    <line x1="290" y1="10" x2="290" y2="38" stroke="#1a2a2e" stroke-width="0.5"/>
+    <line x1="360" y1="10" x2="360" y2="38" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Rollers */}
+    <ellipse cx="10" cy="24" rx="6" ry="14" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <ellipse cx="430" cy="24" rx="6" ry="14" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    {/* Items being sorted (scored) */}
+    <rect x="60" y="2" width="16" height="10" rx="2" fill="#62d2bd" opacity="0.6"/>
+    <rect x="170" y="2" width="16" height="10" rx="2" fill="#3ddc84" opacity="0.8"/>
+    <rect x="310" y="2" width="16" height="10" rx="2" fill="#c8a84a" opacity="0.7"/>
+    {/* Score labels */}
+    <text x="68" y="-4" font-family="monospace" font-size="5" fill="#62d2bd">0.3</text>
+    <text x="178" y="-4" font-family="monospace" font-size="5" fill="#3ddc84">0.8</text>
+    <text x="318" y="-4" font-family="monospace" font-size="5" fill="#c8a84a">0.6</text>
+    <text x="220" y="62" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">RANKING ENGINE</text>
+  </g>
+  {/* PERSONALIZED TRAYS — output, right side */}
+  <g transform="translate(540,300)">
+    {/* Tray 1 */}
+    <path d="M-40,0 L0,-16 L40,0 L0,16 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+    <path d="M-40,0 L-40,8 L0,24 L0,16 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+    <rect x="-15" y="-10" width="10" height="8" rx="1" fill="#3ddc84" opacity="0.8"/>
+    <rect x="0" y="-12" width="10" height="8" rx="1" fill="#c8a84a" opacity="0.7"/>
+    <text x="50" y="4" font-family="monospace" font-size="6" fill="#62d2bd">User A</text>
+    {/* Tray 2 */}
+    <path d="M-40,35 L0,19 L40,35 L0,51 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+    <path d="M-40,35 L-40,43 L0,59 L0,51 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+    <rect x="-15" y="25" width="10" height="8" rx="1" fill="#62d2bd" opacity="0.7"/>
+    <rect x="0" y="23" width="10" height="8" rx="1" fill="#3ddc84" opacity="0.6"/>
+    <text x="50" y="39" font-family="monospace" font-size="6" fill="#62d2bd">User B</text>
+    {/* Tray 3 */}
+    <path d="M-40,70 L0,54 L40,70 L0,86 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+    <path d="M-40,70 L-40,78 L0,94 L0,86 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+    <rect x="-10" y="60" width="10" height="8" rx="1" fill="#c8a84a" opacity="0.6"/>
+    <text x="50" y="74" font-family="monospace" font-size="6" fill="#62d2bd">User C</text>
+  </g>
+  {/* Flow arrows from belt to trays */}
+  <path d="M580,244 C590,260 560,280 540,295" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="540,295 545,289 538,290" fill="#62d2bd" opacity="0.6"/>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">SORTING MACHINE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Publish → Fan-out → Score → Rank → Personalize</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">score · rank · deliver</text>
+</svg>
+<figcaption>Feed generation as a sorting machine: posts drop into the hopper, travel along a conveyor where a ranking engine scores each item, then fall into personalized trays — each user receives a differently ordered feed.</figcaption>
+</figure>
+
+Choose how to distribute posts, rank candidates and enforce visibility.
+
+## Photo feed
+
+In an Instagram-style photo feed, the author expects followers to see a new post quickly and lose access when the audience changes. Trace the image and its visibility rules separately.
+
+Store the original privately and publish a post only after its thumbnail is ready. Put post IDs in follower feeds and check visibility when reading.
+
+A creator uploads a 12 MB photo. Return an upload ID immediately and show processing until the image worker writes a thumbnail. A failed resize leaves the post unpublished. Retry by upload ID and publish the post and its image reference together.
+
+**Test.** Revoke access after a feed is built. Check both the feed and image URL.
+
+## Friend updates
+
+A workplace network ranks updates from approved connections. Store the friendship once and derive both users’ views. Apply audience rules before ranking.
+
+A member follows 300 colleagues. Fetch recent candidate IDs from their activity streams, then rank by recency and interaction. Return a cursor tied to the ranking snapshot. When a colleague changes audience settings, filter the old snapshot at read time.
+
+**Test.** Remove a connection while its posts are cached. Verify that private updates disappear.
+
+## High-volume timelines
+
+Deliver ordinary posts to follower inboxes at write time. For an account with two million followers, merge its recent posts at read time to avoid two million writes per post. Use timestamp and post ID for stable ordering.
+
+At 100 posts per second and 200 followers per author, ordinary fan-out requires 20,000 inbox writes per second. Queue the writes by recipient and deduplicate by recipient and post ID. If the queue falls behind, merge recent source posts while rebuilding the inbox.
+
+**Test.** Switch a publisher between modes while paging. Check for missing or repeated IDs.
+
+## Community voting
+
+Keep one vote per member and thread. Derive rankings from vote changes and let moderators hide a thread immediately even if the ranking is stale.
+
+A thread receives 500 votes in a minute. Store the current vote and its revision. A change from upvote to downvote changes the score by minus two. Apply the difference once, and rebuild the ranking if the projection falls behind.
+
+**Test.** Replay a vote change twice and rebuild the score from current votes. Compare both totals.
+
+## Mutual matching
+
+Record each preference privately. Create one match for a canonical pair only after both parties opt in. Check blocks before exposing the match.
+
+The app serves a batch of 20 candidates. Filter by eligibility and prior decisions before ranking. When a member withdraws approval, close the match and cancel unsent notifications. A delayed approval must carry the current preference version to take effect.
+
+**Test.** Submit both approvals concurrently and block one participant during notification. Check for duplicate matches and disclosure.
+
+## Short video recommendations
+
+Generate candidates from recent viewing activity, filter unavailable clips and rank the rest. Reserve some positions for new creators. Track skips alongside completion to detect repetitive recommendations.
+
+Generate 100 candidates for a page of ten clips. Record impressions separately from plays so skipped clips can be identified. If the ranking service times out, use a recent approved list and still apply current visibility rules.
+
+**Test.** Replay a session with repeated skips. Check how quickly the next page changes and whether removed clips reappear.

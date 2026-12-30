@@ -1,0 +1,104 @@
+---
+title: Service Discovery and Scheduled Work
+description: Trace worker membership, failure detection and job recovery through a regional outage.
+section: data-systems
+order: 17
+difficulty: advanced
+estimatedMinutes: 8
+related: [network-troubleshooting, database-internals-and-distributed-storage, enterprise-messaging-patterns]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="sd-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="sd-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <filter id="sd-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-55 L280,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* DISPATCHER'S BOARD — large vertical board with track diagram */}
+  <g transform="translate(300,160)">
+    {/* Board frame */}
+    <path d="M-160,0 L0,-80 L160,0 L0,80 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-160,0 L-160,180 L0,260 L0,80 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M160,0 L160,180 L0,260 L0,80 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Track lines on board */}
+    <line x1="-120" y1="20" x2="80" y2="-20" stroke="#4a7078" stroke-width="1.5"/>
+    <line x1="-120" y1="50" x2="80" y2="10" stroke="#4a7078" stroke-width="1.5"/>
+    <line x1="-120" y1="80" x2="80" y2="40" stroke="#4a7078" stroke-width="1.5"/>
+    {/* Junction points */}
+    <circle cx="-40" cy="30" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="20" cy="10" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="-40" cy="60" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    {/* Train tokens — small rectangles on tracks */}
+    <rect x="-100" y="16" width="14" height="8" rx="2" fill="#62d2bd" opacity="0.9"/>
+    <rect x="-10" y="2" width="14" height="8" rx="2" fill="#3ddc84" opacity="0.8"/>
+    <rect x="-80" y="46" width="14" height="8" rx="2" fill="#62d2bd" opacity="0.7"/>
+    <rect x="40" y="14" width="14" height="8" rx="2" fill="#ff7a5c" opacity="0.8"/>
+    <rect x="-60" y="76" width="14" height="8" rx="2" fill="#c8a84a" opacity="0.8"/>
+    {/* Signal lights */}
+    <circle cx="100" cy="-15" r="4" fill="#3ddc84" filter="url(#sd-glow)"/>
+    <circle cx="100" cy="0" r="4" fill="#3ddc84" filter="url(#sd-glow)"/>
+    <circle cx="100" cy="15" r="4" fill="#ff7a5c" filter="url(#sd-glow)"/>
+    {/* Region labels */}
+    <text x="-120" y="105" font-family="monospace" font-size="6" fill="#4a7078">REGION-A</text>
+    <text x="-120" y="135" font-family="monospace" font-size="6" fill="#4a7078">REGION-B</text>
+    <text x="-120" y="165" font-family="monospace" font-size="6" fill="#4a7078">REGION-C</text>
+  </g>
+
+  {/* TIMETABLE BOOK — on a small desk to the right */}
+  <g transform="translate(560,300)">
+    {/* Desk surface */}
+    <path d="M-50,-5 L0,-25 L50,-5 L0,15 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.4"/>
+    <path d="M-50,-5 L-50,5 L0,25 L0,15 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.4"/>
+    <path d="M50,-5 L50,5 L0,25 L0,15 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.4"/>
+    {/* Open book */}
+    <path d="M-30,-15 L0,-25 L0,-5 L-30,5 Z" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <path d="M0,-25 L30,-15 L30,5 L0,-5 Z" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="0" y1="-25" x2="0" y2="-5" stroke="#6a5040" stroke-width="1"/>
+    {/* Schedule lines */}
+    <line x1="-25" y1="-8" x2="-5" y2="-15" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-25" y1="-4" x2="-5" y2="-11" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-25" y1="0" x2="-5" y2="-7" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="5" y1="-18" x2="25" y2="-12" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="5" y1="-14" x2="25" y2="-8" stroke="#8a8070" stroke-width="0.4"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">TIMETABLE</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">RAILWAY DISPATCHER'S BOARD</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Register → Discover → Assign → Heartbeat → Recover</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">discover · schedule · recover</text>
+</svg>
+<figcaption>Service discovery as a railway dispatcher's board: track lines represent service routes across regions, train tokens are running workers, junction points are registries, and signal lights show health status. The timetable holds the nightly schedule for each region's export jobs.</figcaption>
+</figure>
+
+A retailer runs a nightly export for each store. The scheduler must find a worker in the right region and recover when a worker disappears. The customer wants one published export per store and business date.
+
+## Find an eligible worker
+
+Each worker registers its endpoint, region and supported export format. The scheduler queries the registry and caches the result briefly. A worker that is draining stops taking new jobs. A stale cached address can still receive a request, so the worker checks eligibility before accepting it.
+
+## Interpret missing heartbeats
+
+Workers renew registrations every five seconds. After three missed renewals, remove the endpoint from new assignments. A network partition can hide a healthy worker. Treat the 15-second threshold as a routing decision. Keep job ownership in durable storage and check the current assignment when publishing.
+
+## Compare a registry with gossip
+
+A registry gives callers a shared place to read membership. With gossip, each worker periodically exchanges recent membership changes with a few peers. Workers can temporarily disagree. Include an incarnation number so an old failure report cannot override a newer registration. Use gossip for approximate availability and a transactional claim for exclusive work.
+
+## Schedule the export
+
+Create one durable job per store and business date, using the store's time zone. A unique key prevents two scheduler replicas from creating duplicate jobs. Claim due jobs in a transaction, record the attempt and set a deadline. After expiry, another worker can claim the job with a higher attempt number. Publish only if the attempt still owns the job. Keep failed attempts visible and cap retries.
+
+**Exercise.** Isolate a worker after it starts writing. Let another worker finish, then reconnect the first. Verify one published export and measure the delay from missed heartbeat to reassignment. Repeat during a daylight saving transition and check that every business date has one job.

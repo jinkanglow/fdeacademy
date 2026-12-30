@@ -6,263 +6,257 @@ order: 3
 difficulty: intermediate
 estimatedMinutes: 28
 related: [discovery-process, business-rule-formalization, domain-driven-design, value-quantification, bpm-lifecycle-and-intelligence]
-status: demonstration
+status: reviewed
 ---
 
-A process model exposes where work waits, ownership changes and exceptions cause rework. Follow actual cases through timestamps and state changes, then locate the constraint that limits completed work.
+import MermaidDiagram from '../../../../components/diagrams/MermaidDiagram.astro';
+
+An invoice waits two days for a signature that takes three minutes. Did the approver even see it on day one?
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="bpm-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2a3040"/><stop offset="50%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
-    <linearGradient id="bpm-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="bpm-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#243438"/><stop offset="50%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <linearGradient id="bpm-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
     <linearGradient id="bpm-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
   </defs>
 
   {/* BASE PLATE */}
   <g transform="translate(360,420)">
-    <path d="M-320,0 L0,-80 L320,0 L0,80 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-320,0 L-320,10 L0,90 L0,80 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M320,0 L320,10 L0,90 L0,80 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
-    <circle cx="-280" cy="-10" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
-    <circle cx="280" cy="-10" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
-    <circle cx="0" cy="-70" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
-    <circle cx="0" cy="70" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <path d="M-320,0 L0,-80 L320,0 L0,80 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-320,0 L-320,10 L0,90 L0,80 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M320,0 L320,10 L0,90 L0,80 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="-280" cy="-10" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="280" cy="-10" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="0" cy="-70" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="0" cy="70" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
   </g>
 
   {/* CONVEYOR BELT - main backbone */}
   <g>
     {/* Belt supports (legs) */}
-    <rect x="100" y="340" width="8" height="60" fill="url(#bpm-metal)" stroke="#1e2430" stroke-width="0.5"/>
-    <rect x="260" y="320" width="8" height="70" fill="url(#bpm-metal)" stroke="#1e2430" stroke-width="0.5"/>
-    <rect x="420" y="310" width="8" height="75" fill="url(#bpm-metal)" stroke="#1e2430" stroke-width="0.5"/>
-    <rect x="580" y="300" width="8" height="80" fill="url(#bpm-metal)" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="100" y="340" width="8" height="60" fill="url(#bpm-metal)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="260" y="320" width="8" height="70" fill="url(#bpm-metal)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="420" y="310" width="8" height="75" fill="url(#bpm-metal)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="580" y="300" width="8" height="80" fill="url(#bpm-metal)" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Belt surface */}
-    <path d="M80,340 L620,290" stroke="#3d4a5c" stroke-width="18" stroke-linecap="round"/>
+    <path d="M80,340 L620,290" stroke="#345258" stroke-width="18" stroke-linecap="round"/>
     <path d="M80,340 L620,290" stroke="url(#bpm-belt)" stroke-width="14" stroke-linecap="round"/>
     {/* Belt rollers */}
-    <ellipse cx="90" cy="340" rx="14" ry="6" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
-    <ellipse cx="610" cy="292" rx="14" ry="6" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    <ellipse cx="90" cy="340" rx="14" ry="6" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <ellipse cx="610" cy="292" rx="14" ry="6" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
     {/* Belt treads */}
-    <line x1="150" y1="334" x2="150" y2="328" stroke="#4a5a6e" stroke-width="0.5" opacity="0.5"/>
-    <line x1="200" y1="329" x2="200" y2="323" stroke="#4a5a6e" stroke-width="0.5" opacity="0.5"/>
-    <line x1="250" y1="324" x2="250" y2="318" stroke="#4a5a6e" stroke-width="0.5" opacity="0.5"/>
-    <line x1="300" y1="319" x2="300" y2="313" stroke="#4a5a6e" stroke-width="0.5" opacity="0.5"/>
-    <line x1="350" y1="314" x2="350" y2="308" stroke="#4a5a6e" stroke-width="0.5" opacity="0.5"/>
-    <line x1="400" y1="309" x2="400" y2="303" stroke="#4a5a6e" stroke-width="0.5" opacity="0.5"/>
-    <line x1="450" y1="304" x2="450" y2="298" stroke="#4a5a6e" stroke-width="0.5" opacity="0.5"/>
-    <line x1="500" y1="300" x2="500" y2="294" stroke="#4a5a6e" stroke-width="0.5" opacity="0.5"/>
-    <line x1="550" y1="296" x2="550" y2="290" stroke="#4a5a6e" stroke-width="0.5" opacity="0.5"/>
+    <line x1="150" y1="334" x2="150" y2="328" stroke="#3e6068" stroke-width="0.5" opacity="0.5"/>
+    <line x1="200" y1="329" x2="200" y2="323" stroke="#3e6068" stroke-width="0.5" opacity="0.5"/>
+    <line x1="250" y1="324" x2="250" y2="318" stroke="#3e6068" stroke-width="0.5" opacity="0.5"/>
+    <line x1="300" y1="319" x2="300" y2="313" stroke="#3e6068" stroke-width="0.5" opacity="0.5"/>
+    <line x1="350" y1="314" x2="350" y2="308" stroke="#3e6068" stroke-width="0.5" opacity="0.5"/>
+    <line x1="400" y1="309" x2="400" y2="303" stroke="#3e6068" stroke-width="0.5" opacity="0.5"/>
+    <line x1="450" y1="304" x2="450" y2="298" stroke="#3e6068" stroke-width="0.5" opacity="0.5"/>
+    <line x1="500" y1="300" x2="500" y2="294" stroke="#3e6068" stroke-width="0.5" opacity="0.5"/>
+    <line x1="550" y1="296" x2="550" y2="290" stroke="#3e6068" stroke-width="0.5" opacity="0.5"/>
   </g>
 
   {/* STATION 1: INPUT HOPPER (raw materials bin) */}
   <g transform="translate(100,270)">
-    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,0 L-30,40 L0,55 L0,15 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M30,0 L30,40 L0,55 L0,15 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,40 L0,55 L0,15 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M30,0 L30,40 L0,55 L0,15 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Opening top */}
-    <path d="M-24,-3 L0,-15 L24,-3 L0,9 Z" fill="#0d1117" stroke="#2a3040" stroke-width="0.3"/>
+    <path d="M-24,-3 L0,-15 L24,-3 L0,9 Z" fill="#0a1214" stroke="#243438" stroke-width="0.3"/>
     {/* Parts inside */}
-    <rect x="-8" y="-6" width="6" height="4" rx="1" fill="#4a9eff" opacity="0.6"/>
-    <rect x="2" y="-8" width="5" height="4" rx="1" fill="#4a9eff" opacity="0.5"/>
-    <rect x="-4" y="-10" width="5" height="3" rx="1" fill="#4a9eff" opacity="0.4"/>
-    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">INPUT</text>
+    <rect x="-8" y="-6" width="6" height="4" rx="1" fill="#62d2bd" opacity="0.6"/>
+    <rect x="2" y="-8" width="5" height="4" rx="1" fill="#62d2bd" opacity="0.5"/>
+    <rect x="-4" y="-10" width="5" height="3" rx="1" fill="#62d2bd" opacity="0.4"/>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078">INPUT</text>
   </g>
 
   {/* STATION 2: PROCESSING (press/stamper) */}
   <g transform="translate(240,245)">
     {/* Frame uprights */}
-    <rect x="-20" y="-80" width="6" height="80" fill="url(#bpm-metal)" stroke="#1e2430" stroke-width="0.5"/>
-    <rect x="14" y="-80" width="6" height="80" fill="url(#bpm-metal)" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-20" y="-80" width="6" height="80" fill="url(#bpm-metal)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="14" y="-80" width="6" height="80" fill="url(#bpm-metal)" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Top cross-bar */}
-    <rect x="-22" y="-84" width="44" height="8" rx="1" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-22" y="-84" width="44" height="8" rx="1" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Piston ram */}
     <rect x="-6" y="-70" width="12" height="40" rx="1" fill="url(#bpm-brass)" stroke="#806020" stroke-width="0.5"/>
     {/* Stamp head */}
     <rect x="-12" y="-32" width="24" height="8" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
     {/* Anvil base */}
-    <path d="M-18,0 L0,-9 L18,0 L0,9 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-18,0 L0,-9 L18,0 L0,9 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
     {/* Workpiece on anvil */}
-    <rect x="-5" y="-6" width="10" height="4" rx="1" fill="#4a9eff" opacity="0.8"/>
-    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">PROCESS</text>
+    <rect x="-5" y="-6" width="10" height="4" rx="1" fill="#62d2bd" opacity="0.8"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078">PROCESS</text>
   </g>
 
   {/* STATION 3: QUALITY CHECK (gate with lights) */}
   <g transform="translate(390,220)">
     {/* Gate frame */}
-    <rect x="-3" y="-90" width="6" height="90" fill="url(#bpm-metal)" stroke="#1e2430" stroke-width="0.5"/>
-    <rect x="30" y="-90" width="6" height="90" fill="url(#bpm-metal)" stroke="#1e2430" stroke-width="0.5"/>
-    <rect x="-5" y="-94" width="42" height="8" rx="1" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-3" y="-90" width="6" height="90" fill="url(#bpm-metal)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="30" y="-90" width="6" height="90" fill="url(#bpm-metal)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-5" y="-94" width="42" height="8" rx="1" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Gate barrier arm */}
     <rect x="2" y="-50" width="28" height="4" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
     {/* Signal lights */}
-    <circle cx="38" cy="-80" r="5" fill="#1e2430" stroke="#2a3040" stroke-width="0.5"/>
-    <circle cx="38" cy="-80" r="3.5" fill="#4aff8b" opacity="0.9"/>
-    <circle cx="38" cy="-66" r="5" fill="#1e2430" stroke="#2a3040" stroke-width="0.5"/>
-    <circle cx="38" cy="-66" r="3.5" fill="#ff6b4a" opacity="0.3"/>
+    <circle cx="38" cy="-80" r="5" fill="#1a2a2e" stroke="#243438" stroke-width="0.5"/>
+    <circle cx="38" cy="-80" r="3.5" fill="#3ddc84" opacity="0.9"/>
+    <circle cx="38" cy="-66" r="5" fill="#1a2a2e" stroke="#243438" stroke-width="0.5"/>
+    <circle cx="38" cy="-66" r="3.5" fill="#ff7a5c" opacity="0.3"/>
     {/* Inspector gauge */}
-    <circle cx="16" cy="-70" r="10" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
-    <circle cx="16" cy="-70" r="7" fill="#0d1117"/>
-    <line x1="16" y1="-70" x2="20" y2="-75" stroke="#4aff8b" stroke-width="0.8"/>
-    <circle cx="16" cy="-70" r="1.2" fill="#4aff8b"/>
-    <text x="16" y="14" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">QA GATE</text>
+    <circle cx="16" cy="-70" r="10" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.5"/>
+    <circle cx="16" cy="-70" r="7" fill="#0a1214"/>
+    <line x1="16" y1="-70" x2="20" y2="-75" stroke="#3ddc84" stroke-width="0.8"/>
+    <circle cx="16" cy="-70" r="1.2" fill="#3ddc84"/>
+    <text x="16" y="14" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078">QA GATE</text>
   </g>
 
   {/* STATION 4: OUTPUT (finished goods crate) */}
   <g transform="translate(560,200)">
-    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,0 L-30,30 L0,45 L0,15 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M30,0 L30,30 L0,45 L0,15 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,30 L0,45 L0,15 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M30,0 L30,30 L0,45 L0,15 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Finished items stacked */}
-    <rect x="-10" y="-10" width="8" height="5" rx="1" fill="#4aff8b" opacity="0.7"/>
-    <rect x="0" y="-12" width="8" height="5" rx="1" fill="#4aff8b" opacity="0.6"/>
-    <rect x="-6" y="-16" width="8" height="5" rx="1" fill="#4aff8b" opacity="0.5"/>
+    <rect x="-10" y="-10" width="8" height="5" rx="1" fill="#3ddc84" opacity="0.7"/>
+    <rect x="0" y="-12" width="8" height="5" rx="1" fill="#3ddc84" opacity="0.6"/>
+    <rect x="-6" y="-16" width="8" height="5" rx="1" fill="#3ddc84" opacity="0.5"/>
     {/* Shipping label */}
-    <rect x="12" y="8" width="14" height="10" rx="1" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.3"/>
-    <line x1="15" y1="12" x2="23" y2="12" stroke="#4a5a6e" stroke-width="0.3"/>
-    <line x1="15" y1="15" x2="20" y2="15" stroke="#4a5a6e" stroke-width="0.3"/>
-    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">OUTPUT</text>
+    <rect x="12" y="8" width="14" height="10" rx="1" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.3"/>
+    <line x1="15" y1="12" x2="23" y2="12" stroke="#3e6068" stroke-width="0.3"/>
+    <line x1="15" y1="15" x2="20" y2="15" stroke="#3e6068" stroke-width="0.3"/>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078">OUTPUT</text>
   </g>
 
   {/* REJECT CHUTE (rework path) */}
   <g transform="translate(390,320)">
-    <path d="M0,0 C20,20 40,30 60,25" stroke="#ff6b4a" stroke-width="3" fill="none" stroke-dasharray="4,3" opacity="0.6"/>
-    <rect x="60" y="15" width="20" height="14" rx="2" fill="#3a2020" stroke="#5a2020" stroke-width="0.5"/>
-    <text x="70" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#8a4040">REWORK</text>
+    <path d="M0,0 C20,20 40,30 60,25" stroke="#ff7a5c" stroke-width="3" fill="none" stroke-dasharray="4,3" opacity="0.6"/>
+    <rect x="60" y="15" width="20" height="14" rx="2" fill="#4a2828" stroke="#6a2a2a" stroke-width="0.5"/>
+    <text x="70" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#9a4a4a">REWORK</text>
   </g>
 
   {/* Direction arrows on belt */}
-  <polygon points="170,332 180,328 175,335" fill="#4a9eff" opacity="0.6"/>
-  <polygon points="330,312 340,308 335,315" fill="#4a9eff" opacity="0.6"/>
-  <polygon points="490,296 500,292 495,299" fill="#4a9eff" opacity="0.6"/>
+  <polygon points="170,332 180,328 175,335" fill="#62d2bd" opacity="0.6"/>
+  <polygon points="330,312 340,308 335,315" fill="#62d2bd" opacity="0.6"/>
+  <polygon points="490,296 500,292 495,299" fill="#62d2bd" opacity="0.6"/>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">ASSEMBLY LINE</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Cases flow through stations: input → process → quality gate → output or rework</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">4 stations · 1 QA gate · rework loop</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">ASSEMBLY LINE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Cases flow through stations: input → process → quality gate → output or rework</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">4 stations · 1 QA gate · rework loop</text>
 </svg>
 <figcaption>Business process modeled as a factory assembly line: raw cases enter the input hopper, pass through processing stations on a conveyor belt, face a quality-check gate with pass/fail indicators, and either reach the finished-goods output or divert to the rework chute.</figcaption>
 </figure>
 
-## Start with a case, not an ideal diagram
+## Follow one invoice through the queue
 
-Choose a recent case and follow it from trigger to outcome. For each activity, record the actor, input, output, system, elapsed time, and whether the duration is active work or waiting. Mark decisions, handoffs, rework loops, and exceptions. Validate the map with the people doing the work; a manager's procedure may omit the spreadsheet or escalation that keeps the real process moving.
+Pull the receipt time and the first assignment from the case history. If the invoice spent Monday in a shared mailbox, the approval system's clock missed a full day.
 
-In invoice processing, compare invoice capture with purchase-order matching, corrections, approval and payment timestamps. An incomplete purchase-order reference returns work upstream for reconciliation before approval can begin. The mechanism is a correction loop with its own arrivals, service time and owner; measure that loop separately from the approval queue.
-
-```mermaid
-flowchart LR
+<MermaidDiagram alt="Check the invoice for a PO reference. If missing, request correction and have the buyer reconcile records before checking again. If present, queue for approval and pay.">
+{`flowchart LR
   A[Invoice received] --> B{PO reference present?}
   B -- No --> C[Request correction]
   C --> D[Buyer reconciles records]
   D --> B
   B -- Yes --> E[Approval queue]
   E --> F[Payment]
-```
-
-This model makes a testable distinction: reducing approval time will not remove time spent in the correction loop. Capture frequency and duration for each path before proposing automation.
+`}
+</MermaidDiagram>
 
 ## Represent the mechanism
 
+Draw the missing purchase order as a separate route. The clerk who asks for the reference needs a place to put the invoice while the supplier replies, and a way to resume the same case.
+
+“Waiting for a reference” describes the invoice's state. “Email the supplier” names an activity. If the supplier never replies, the diagram needs a deadline and someone to take the next decision.
+
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="cw1-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
-    <linearGradient id="cw1-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a9ab0"/><stop offset="100%" stop-color="#4a5a6e"/></linearGradient>
+    <linearGradient id="cw1-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7aa0a0"/><stop offset="100%" stop-color="#3e6068"/></linearGradient>
   </defs>
   {/* BACKPLATE — isometric diamond */}
   <g transform="translate(360,250)">
-    <path d="M-220,-110 L0,-220 L220,-110 L0,0 Z" fill="#1e2430" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-220,-110 L-220,-90 L0,20 L0,0 Z" fill="#151a24" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M220,-110 L220,-90 L0,20 L0,0 Z" fill="#0d1117" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-220,-110 L0,-220 L220,-110 L0,0 Z" fill="#1a2a2e" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-220,-110 L-220,-90 L0,20 L0,0 Z" fill="#111c20" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M220,-110 L220,-90 L0,20 L0,0 Z" fill="#0a1214" stroke="#1a2a2e" stroke-width="0.5"/>
   </g>
   {/* GEAR 1 — large main gear (Trigger/Activity) */}
   <g transform="translate(240,180)">
-    <circle cx="0" cy="0" r="55" fill="none" stroke="#4a5a6e" stroke-width="1.5"/>
-    <circle cx="0" cy="0" r="50" fill="none" stroke="#5a6b80" stroke-width="8" stroke-dasharray="12,8" opacity="0.7"/>
-    <circle cx="0" cy="0" r="38" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="55" fill="none" stroke="#3e6068" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="50" fill="none" stroke="#4a7078" stroke-width="8" stroke-dasharray="12,8" opacity="0.7"/>
+    <circle cx="0" cy="0" r="38" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
     <circle cx="0" cy="0" r="6" fill="url(#cw1-brass)" stroke="#806020" stroke-width="0.5"/>
     {/* Spokes */}
-    <line x1="0" y1="-38" x2="0" y2="-6" stroke="#3d4a5c" stroke-width="1"/>
-    <line x1="-33" y1="19" x2="-5" y2="3" stroke="#3d4a5c" stroke-width="1"/>
-    <line x1="33" y1="19" x2="5" y2="3" stroke="#3d4a5c" stroke-width="1"/>
-    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">TRIGGER</text>
-    <text x="0" y="70" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">starts the case</text>
+    <line x1="0" y1="-38" x2="0" y2="-6" stroke="#345258" stroke-width="1"/>
+    <line x1="-33" y1="19" x2="-5" y2="3" stroke="#345258" stroke-width="1"/>
+    <line x1="33" y1="19" x2="5" y2="3" stroke="#345258" stroke-width="1"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">TRIGGER</text>
+    <text x="0" y="70" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">starts the case</text>
   </g>
   {/* GEAR 2 — medium gear (Decision) */}
   <g transform="translate(380,140)">
-    <circle cx="0" cy="0" r="40" fill="none" stroke="#4a5a6e" stroke-width="1.5"/>
-    <circle cx="0" cy="0" r="35" fill="none" stroke="#5a6b80" stroke-width="7" stroke-dasharray="10,7" opacity="0.7"/>
-    <circle cx="0" cy="0" r="25" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#3e6068" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="35" fill="none" stroke="#4a7078" stroke-width="7" stroke-dasharray="10,7" opacity="0.7"/>
+    <circle cx="0" cy="0" r="25" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
     <circle cx="0" cy="0" r="5" fill="url(#cw1-brass)" stroke="#806020" stroke-width="0.5"/>
-    <line x1="0" y1="-25" x2="0" y2="-5" stroke="#3d4a5c" stroke-width="1"/>
-    <line x1="-22" y1="12" x2="-4" y2="3" stroke="#3d4a5c" stroke-width="1"/>
-    <line x1="22" y1="12" x2="4" y2="3" stroke="#3d4a5c" stroke-width="1"/>
+    <line x1="0" y1="-25" x2="0" y2="-5" stroke="#345258" stroke-width="1"/>
+    <line x1="-22" y1="12" x2="-4" y2="3" stroke="#345258" stroke-width="1"/>
+    <line x1="22" y1="12" x2="4" y2="3" stroke="#345258" stroke-width="1"/>
     <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffe87a">DECISION</text>
-    <text x="0" y="55" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">routes the case</text>
+    <text x="0" y="55" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">routes the case</text>
   </g>
   {/* GEAR 3 — small gear (Activity) */}
   <g transform="translate(490,180)">
-    <circle cx="0" cy="0" r="32" fill="none" stroke="#4a5a6e" stroke-width="1.5"/>
-    <circle cx="0" cy="0" r="27" fill="none" stroke="#5a6b80" stroke-width="6" stroke-dasharray="8,6" opacity="0.7"/>
-    <circle cx="0" cy="0" r="18" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="32" fill="none" stroke="#3e6068" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="27" fill="none" stroke="#4a7078" stroke-width="6" stroke-dasharray="8,6" opacity="0.7"/>
+    <circle cx="0" cy="0" r="18" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
     <circle cx="0" cy="0" r="4" fill="url(#cw1-brass)" stroke="#806020" stroke-width="0.5"/>
-    <line x1="0" y1="-18" x2="0" y2="-4" stroke="#3d4a5c" stroke-width="1"/>
-    <line x1="-16" y1="9" x2="-3" y2="2" stroke="#3d4a5c" stroke-width="1"/>
-    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">ACTIVITY</text>
-    <text x="0" y="48" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">transforms input</text>
+    <line x1="0" y1="-18" x2="0" y2="-4" stroke="#345258" stroke-width="1"/>
+    <line x1="-16" y1="9" x2="-3" y2="2" stroke="#345258" stroke-width="1"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#3ddc84">ACTIVITY</text>
+    <text x="0" y="48" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">transforms input</text>
   </g>
   {/* ESCAPEMENT — small pendulum gear (Constraint) */}
   <g transform="translate(560,120)">
-    <circle cx="0" cy="0" r="20" fill="none" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="3,3"/>
-    <circle cx="0" cy="0" r="15" fill="#1e2430" stroke="#ff6b6b" stroke-width="0.5"/>
-    <circle cx="0" cy="0" r="3" fill="#ff6b6b"/>
-    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b6b">LIMIT</text>
-    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">constraint</text>
+    <circle cx="0" cy="0" r="20" fill="none" stroke="#ff7a6a" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="0" cy="0" r="15" fill="#1a2a2e" stroke="#ff7a6a" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="3" fill="#ff7a6a"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff7a6a">LIMIT</text>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">constraint</text>
     {/* Pendulum arm */}
     <line x1="0" y1="20" x2="0" y2="55" stroke="#c8a84a" stroke-width="1"/>
     <circle cx="0" cy="58" r="5" fill="url(#cw1-brass)" stroke="#806020" stroke-width="0.5"/>
   </g>
   {/* REWORK return spring */}
   <g transform="translate(360,280)">
-    <path d="M80,0 Q40,30 -80,0" fill="none" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="4,3"/>
-    <path d="M-80,0 L-72,-5 L-72,5 Z" fill="#ff6b6b"/>
-    <text x="0" y="20" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b6b">REWORK</text>
+    <path d="M80,0 Q40,30 -80,0" fill="none" stroke="#ff7a6a" stroke-width="1" stroke-dasharray="4,3"/>
+    <path d="M-80,0 L-72,-5 L-72,5 Z" fill="#ff7a6a"/>
+    <text x="0" y="20" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff7a6a">REWORK</text>
   </g>
   {/* Queue indicator */}
   <g transform="translate(150,300)">
-    <rect x="-20" y="-8" width="40" height="16" rx="2" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
-    <rect x="-15" y="-4" width="8" height="8" fill="#4a9eff" opacity="0.4"/>
-    <rect x="-5" y="-4" width="8" height="8" fill="#4a9eff" opacity="0.6"/>
-    <rect x="5" y="-4" width="8" height="8" fill="#4a9eff" opacity="0.8"/>
-    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">QUEUE</text>
+    <rect x="-20" y="-8" width="40" height="16" rx="2" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.5"/>
+    <rect x="-15" y="-4" width="8" height="8" fill="#62d2bd" opacity="0.4"/>
+    <rect x="-5" y="-4" width="8" height="8" fill="#62d2bd" opacity="0.6"/>
+    <rect x="5" y="-4" width="8" height="8" fill="#62d2bd" opacity="0.8"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">QUEUE</text>
   </g>
   {/* Mesh lines showing gear engagement */}
-  <line x1="288" y1="168" x2="342" y2="152" stroke="#4a5a6e" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5"/>
-  <line x1="418" y1="152" x2="460" y2="168" stroke="#4a5a6e" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5"/>
-  <line x1="518" y1="168" x2="542" y2="130" stroke="#4a5a6e" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5"/>
+  <line x1="288" y1="168" x2="342" y2="152" stroke="#3e6068" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5"/>
+  <line x1="418" y1="152" x2="460" y2="168" stroke="#3e6068" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5"/>
+  <line x1="518" y1="168" x2="542" y2="130" stroke="#3e6068" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5"/>
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">PROCESS AS CLOCKWORK</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Gears mesh — if one jams, the whole mechanism stalls</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff6b6b">the escapement (constraint) governs pace</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">PROCESS AS CLOCKWORK</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Gears mesh — if one jams, the whole mechanism stalls</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff7a6a">the escapement (constraint) governs pace</text>
 </svg>
 <figcaption>A process modeled as a clockwork mechanism: triggers, decisions, activities, and constraints are interlocking gears. The escapement (constraint) governs the pace of the whole system. If one gear jams, the mechanism stalls; rework sends cases backward through the train.</figcaption>
 </figure>
 
-Use a small set of elements consistently:
-
-- **Trigger and outcome:** what starts the case and what counts as completion.
-- **Activity:** work that transforms an input into an output; name the responsible role and system.
-- **Decision:** a condition that routes a case. Record the information available at that moment and the possible routes.
-- **State:** the case's meaningful status, such as received, incomplete, approved, or paid. Define which transitions are allowed and who can make them.
-- **Constraint:** a capacity, policy, dependency, or deadline that limits flow.
-- **Queue and rework:** waiting for capacity or returning to an earlier step. Keep waiting time separate from touch time.
-
 ## Make branching, synchronization, and exceptions unambiguous
 
-When a model uses BPMN-style gateways, show the control-flow meaning precisely:
+Run the diagram with an invoice that needs only one signature. If the next step waits for both finance and procurement, the second signature will never arrive. Match the join to the branches the case actually took.
 
 | Pattern | Meaning | Modeling check |
 |---|---|---|
@@ -271,18 +265,16 @@ When a model uses BPMN-style gateways, show the control-flow meaning precisely:
 | Inclusive choice/join (OR) | One or more branches may activate; the join waits for the branches activated by that choice. | State the conditions and verify that the join can determine which branches are still expected. Prefer a simpler pattern when the inclusive synchronization is not needed. |
 | Event-based choice | The next path depends on which eligible event occurs first, such as a reply or timeout. | Model the competing events and what happens to losing subscriptions; this is not a data-based decision gateway. |
 
-Sequence flow describes order inside one process participant; message flow describes communication between participants. Do not use a message flow to imply internal control, or a sequence flow to cross participant boundaries. Lanes can show responsibility within a participant, but they are not automatically a formal organizational chart. Activities should use clear verb–object labels; start and end events should state the trigger and outcome. A loop needs an exit condition, an owner for unresolved cases, and a limit or escalation path so “repeat until fixed” cannot create an invisible infinite cycle.
+## When faster intake slows approval
 
-Represent exceptions at the level that changes behavior: timeout, cancellation, external failure, escalation, or a recoverable error. A boundary event can interrupt work or signal a concurrent response; state which behavior is intended. Compensation is a new business action that offsets an earlier effect, not a database rollback. Capture the required information artifact and resource when it affects a decision, handoff, or control; avoid adding decorative detail that readers cannot validate.
+A clerk can enter another batch before lunch. If the review queue already grows every afternoon, that batch adds waiting time. Try sending smaller batches when a reviewer has room.
 
-A handoff is a dependency: one role or system must produce information another can consume. Every handoff adds coordination and can create a queue; it is not automatically waste, since approvals may provide necessary control. A constraint limits the rate of the whole process. Improving a non-constraining step may make that step faster without increasing completed cases.
-
-## Manage the system constraint, not local utilization
+Before hiring another reviewer, check how much time the current team spends chasing missing paperwork. A complete packet at intake might free the capacity you need.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="hg1-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80" stop-opacity="0.3"/><stop offset="100%" stop-color="#2a3040" stop-opacity="0.1"/></linearGradient>
+    <linearGradient id="hg1-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078" stop-opacity="0.3"/><stop offset="100%" stop-color="#243438" stop-opacity="0.1"/></linearGradient>
     <linearGradient id="hg1-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe87a"/><stop offset="100%" stop-color="#c8a84a"/></linearGradient>
     <linearGradient id="hg1-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
     <linearGradient id="hg1-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#3a2820"/></linearGradient>
@@ -302,11 +294,11 @@ A handoff is a dependency: one role or system must produce information another c
   <path d="M290,410 L360,390 L430,410 L360,430 Z" fill="url(#hg1-brass)" stroke="#806020" stroke-width="0.5"/>
   {/* GLASS BULBS */}
   {/* Upper bulb */}
-  <path d="M310,120 Q310,250 360,260 Q410,250 410,120" fill="url(#hg1-glass)" stroke="#5a6b80" stroke-width="0.8" opacity="0.6"/>
+  <path d="M310,120 Q310,250 360,260 Q410,250 410,120" fill="url(#hg1-glass)" stroke="#4a7078" stroke-width="0.8" opacity="0.6"/>
   {/* Lower bulb */}
-  <path d="M310,400 Q310,270 360,260 Q410,270 410,400" fill="url(#hg1-glass)" stroke="#5a6b80" stroke-width="0.8" opacity="0.6"/>
+  <path d="M310,400 Q310,270 360,260 Q410,270 410,400" fill="url(#hg1-glass)" stroke="#4a7078" stroke-width="0.8" opacity="0.6"/>
   {/* NECK — the constraint */}
-  <rect x="352" y="252" width="16" height="16" rx="2" fill="none" stroke="#ff6b6b" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <rect x="352" y="252" width="16" height="16" rx="2" fill="none" stroke="#ff7a6a" stroke-width="1.5" stroke-dasharray="3,2"/>
   {/* Sand in upper bulb (partially drained) */}
   <path d="M320,180 Q320,245 360,255 Q400,245 400,180 Z" fill="url(#hg1-sand)" opacity="0.5"/>
   {/* Sand in lower bulb (accumulating) */}
@@ -320,60 +312,45 @@ A handoff is a dependency: one role or system must produce information another c
   {/* LABELS */}
   {/* Upper bulb = WIP / queue */}
   <text x="200" y="170" text-anchor="end" font-family="monospace" font-size="8" fill="#ffe87a">WIP</text>
-  <text x="200" y="182" text-anchor="end" font-family="monospace" font-size="6" fill="#5a6b80">work waiting</text>
-  <line x1="205" y1="175" x2="315" y2="200" stroke="#5a6b80" stroke-width="0.5" stroke-dasharray="2,2"/>
+  <text x="200" y="182" text-anchor="end" font-family="monospace" font-size="6" fill="#4a7078">work waiting</text>
+  <line x1="205" y1="175" x2="315" y2="200" stroke="#4a7078" stroke-width="0.5" stroke-dasharray="2,2"/>
   {/* Neck = constraint */}
-  <text x="490" y="258" font-family="monospace" font-size="8" fill="#ff6b6b">CONSTRAINT</text>
-  <text x="490" y="270" font-family="monospace" font-size="6" fill="#5a6b80">limits throughput</text>
-  <line x1="485" y1="262" x2="370" y2="260" stroke="#ff6b6b" stroke-width="0.5" stroke-dasharray="2,2"/>
+  <text x="490" y="258" font-family="monospace" font-size="8" fill="#ff7a6a">CONSTRAINT</text>
+  <text x="490" y="270" font-family="monospace" font-size="6" fill="#4a7078">limits throughput</text>
+  <line x1="485" y1="262" x2="370" y2="260" stroke="#ff7a6a" stroke-width="0.5" stroke-dasharray="2,2"/>
   {/* Lower bulb = completed */}
-  <text x="200" y="360" text-anchor="end" font-family="monospace" font-size="8" fill="#4aff8b">COMPLETED</text>
-  <text x="200" y="372" text-anchor="end" font-family="monospace" font-size="6" fill="#5a6b80">throughput</text>
-  <line x1="205" y1="365" x2="315" y2="370" stroke="#5a6b80" stroke-width="0.5" stroke-dasharray="2,2"/>
+  <text x="200" y="360" text-anchor="end" font-family="monospace" font-size="8" fill="#3ddc84">COMPLETED</text>
+  <text x="200" y="372" text-anchor="end" font-family="monospace" font-size="6" fill="#4a7078">throughput</text>
+  <line x1="205" y1="365" x2="315" y2="370" stroke="#4a7078" stroke-width="0.5" stroke-dasharray="2,2"/>
   {/* TOC 5 steps on the right */}
   <g transform="translate(560,140)">
-    <text x="0" y="0" font-family="monospace" font-size="7" fill="#4a9eff">1. IDENTIFY</text>
-    <text x="0" y="40" font-family="monospace" font-size="7" fill="#4a9eff">2. EXPLOIT</text>
-    <text x="0" y="80" font-family="monospace" font-size="7" fill="#4a9eff">3. SUBORDINATE</text>
-    <text x="0" y="120" font-family="monospace" font-size="7" fill="#4a9eff">4. ELEVATE</text>
-    <text x="0" y="160" font-family="monospace" font-size="7" fill="#4a9eff">5. REPEAT</text>
+    <text x="0" y="0" font-family="monospace" font-size="7" fill="#62d2bd">1. IDENTIFY</text>
+    <text x="0" y="40" font-family="monospace" font-size="7" fill="#62d2bd">2. EXPLOIT</text>
+    <text x="0" y="80" font-family="monospace" font-size="7" fill="#62d2bd">3. SUBORDINATE</text>
+    <text x="0" y="120" font-family="monospace" font-size="7" fill="#62d2bd">4. ELEVATE</text>
+    <text x="0" y="160" font-family="monospace" font-size="7" fill="#62d2bd">5. REPEAT</text>
     {/* Cycle arrow */}
-    <path d="M-5,165 Q-15,180 -5,195 Q5,210 15,195" fill="none" stroke="#4a9eff" stroke-width="0.8"/>
-    <path d="M15,195 L18,188 L11,190 Z" fill="#4a9eff"/>
+    <path d="M-5,165 Q-15,180 -5,195 Q5,210 15,195" fill="none" stroke="#62d2bd" stroke-width="0.8"/>
+    <path d="M15,195 L18,188 L11,190 Z" fill="#62d2bd"/>
   </g>
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">HOURGLASS BOTTLENECK</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">The neck governs flow — widening everything else changes nothing</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff6b6b">identify · exploit · subordinate · elevate · repeat</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">HOURGLASS BOTTLENECK</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">The neck governs flow — widening everything else changes nothing</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff7a6a">identify · exploit · subordinate · elevate · repeat</text>
 </svg>
 <figcaption>An hourglass as a bottleneck model: sand (work) accumulates in the upper bulb (WIP queue) and passes through the narrow neck (the system constraint) at a fixed rate, regardless of how much sand is above it. The Theory of Constraints five focusing steps are listed alongside.</figcaption>
 </figure>
 
-Use the Theory of Constraints five focusing steps as a repeated operating cycle:
-
-1. **Identify** the constraint currently limiting the system's goal. It may be a resource, policy, demand limit, approval rule, data dependency, or market constraint; do not assume it is a machine or the busiest team.
-2. **Exploit** it using what is already available: protect its working time, prevent avoidable rework from reaching it, ensure inputs are ready, and reserve its capacity for work that can be completed and used.
-3. **Subordinate** other decisions to that constraint. Release work at a pace the constrained step can absorb; avoid building excess upstream inventory to keep every local resource busy. A non-constraint may have idle time and still be behaving correctly for the system.
-4. **Elevate** the constraint only after avoidable loss is removed: add capacity, change policy, improve tooling, redesign the workflow, or shift demand where justified. Compare cost and risk with the value of additional system throughput.
-5. **Repeat** when the constraint moves. Once one limit is relieved, another resource or policy may become the new system constraint. Do not let a previous solution or metric become inertia.
-
-For system-level financial reasoning, Goldratt's three operational measures have specific accounting meanings: **throughput** is the rate at which the system generates money through sales, after totally variable costs; **inventory** is money invested in items the system intends to sell; **operating expense** is money spent to turn inventory into throughput. Do not redefine these as generic activity metrics. In a service workflow, use clearly labeled operational proxies such as resolved cases per period, cycle time, and work in process; those proxies are not automatically equivalent to TOC financial throughput or inventory. Pair them with quality, safety, service, and human-impact guardrails.
-
-Consider a review team with a fast intake step and a scarce expert approval step. Increasing intake speed or maximizing every reviewer's utilization can grow the waiting queue without increasing completed, accepted cases. First protect expert capacity for complete, high-priority cases; fix avoidable missing-input returns; pace upstream release; then test whether additional expert capacity is worth its cost. Measure end-to-end completions and queue age, not just local activity. If the approval queue shrinks and rework becomes the new longest delay, the constraint moved and the next cycle must change focus.
-
-The constraint is not necessarily the step with the longest individual service time. Validate it through queue growth, utilization together with starvation/blocking, output response to capacity changes, and case-level evidence. A long queue can also reflect bursty arrivals, policy batching, poor prioritization, or a downstream acceptance limit. Treat the constraint as a testable system hypothesis, not a label attached to a team.
-
 ## Find the bottleneck without guessing
 
-For each step, compare arrival rate, service capacity, queue length, and elapsed time. If cases arrive faster than a step can process them, its queue grows. In a stable process, Little's Law relates average work in process (WIP), throughput, and cycle time: **WIP = throughput × cycle time**. It helps interpret observations; it does not identify the cause by itself or excuse mixing unlike case types.
-
-Separate three quantities: touch time, waiting time, and rework. Then segment by case type and exception. Averages can hide a long tail where a small class of cases consumes most capacity. Confirm suspected causes with timestamps and case samples, not a diagram alone.
+Look at the age of the oldest open invoice alongside arrivals and completions. A large queue on Friday may simply reflect a weekly payment run. Check whether it clears on Monday.
 
 ## From map to an engineering decision
 
-The process map informs a solution, but does not prescribe its architecture. A repeated, deterministic decision with trustworthy digital inputs may be automated. A decision involving uncertain evidence or consequential judgment may need a recommendation, evidence display, and accountable human approval. A queue caused by missing source data calls for fixing capture or reconciliation; adding a faster interface may only move the delay downstream.
+If missing references explain most of the delay, validate the purchase order at intake. Run the change on one supplier's invoices and check whether earlier warnings shorten the wait or merely move it into the supplier's inbox.
 
-Before building, agree with operators on the baseline and the change to observe: for example, median and 90th-percentile time from receipt to disposition, correction-loop rate, and approval queue age. Define case boundaries and exclusions so comparisons are meaningful. Revisit the map after a pilot: changed routing, workarounds, and new queues are evidence that the process changed.
-
-For the full process lifecycle, model quality, redesign, automation, and process-intelligence decisions, continue to [BPM Lifecycle and Process Intelligence](/en/learn/business/bpm-lifecycle-and-intelligence). For exact rule conditions and boundary cases, continue to [Business Rule Formalization](/en/learn/business/business-rule-formalization). For translating a verified problem into a solution boundary, see [Requirements to Solution](/en/learn/workflow/requirements-to-solution); for choosing domain concepts and boundaries, see [Domain-Driven Design](/en/learn/architecture/domain-driven-design).
+- [BPM Lifecycle and Process Intelligence](/en/learn/business/bpm-lifecycle-and-intelligence)
+- [Business Rule Formalization](/en/learn/business/business-rule-formalization)
+- [Requirements to Solution](/en/learn/workflow/requirements-to-solution)
+- [Domain-Driven Design](/en/learn/architecture/domain-driven-design)

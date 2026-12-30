@@ -1,0 +1,118 @@
+---
+title: System Design Trade-offs in a Customer Review
+description: Evaluate fifteen decisions against a dispatch service’s workload and failure targets.
+section: architecture
+order: 12
+difficulty: intermediate
+estimatedMinutes: 10
+related: [architecture-evaluation, scalability-planning, solution-design]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="sdt-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="sdt-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a8a9a"/><stop offset="100%" stop-color="#345258"/></linearGradient>
+    <linearGradient id="sdt-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3e6068"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+  </defs>
+  {/* BASE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="280" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-260,0 L0,-55 L260,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-260,0 L-260,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M260,0 L260,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+  {/* FULCRUM — brass triangle */}
+  <g transform="translate(360,340)">
+    <path d="M0,-20 L-30,30 L30,30 Z" fill="url(#sdt-brass)" stroke="#806020" stroke-width="0.5"/>
+    <path d="M0,-20 L30,30 L20,35 L0,-10 Z" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="0" cy="-22" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+  </g>
+  {/* BEAM — tilting slightly */}
+  <g transform="translate(360,316) rotate(-3)">
+    <rect x="-240" y="-6" width="480" height="12" rx="2" fill="url(#sdt-iron)" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Pivot notch */}
+    <circle cx="0" cy="0" r="5" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    {/* LEFT PAN — chains and dish */}
+    <line x1="-200" y1="6" x2="-200" y2="60" stroke="#c8a84a" stroke-width="1.5"/>
+    <line x1="-170" y1="6" x2="-170" y2="60" stroke="#c8a84a" stroke-width="1.5"/>
+    <ellipse cx="-185" cy="62" rx="40" ry="12" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <ellipse cx="-185" cy="58" rx="40" ry="12" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    {/* Blocks on left pan — CONSISTENCY, DURABILITY */}
+    <g transform="translate(-200,30)">
+      <path d="M-18,-12 L0,-20 L18,-12 L0,-4 Z" fill="#62d2bd" stroke="#243438" stroke-width="0.3"/>
+      <path d="M-18,-12 L-18,0 L0,8 L0,-4 Z" fill="#4ab8a0" stroke="#243438" stroke-width="0.3"/>
+      <path d="M18,-12 L18,0 L0,8 L0,-4 Z" fill="#3a9a85" stroke="#243438" stroke-width="0.3"/>
+      <text x="0" y="-9" text-anchor="middle" font-family="monospace" font-size="5" fill="#f0e8d8">CONSISTENCY</text>
+    </g>
+    <g transform="translate(-170,22)">
+      <path d="M-14,-10 L0,-16 L14,-10 L0,-4 Z" fill="#62d2bd" stroke="#243438" stroke-width="0.3"/>
+      <path d="M-14,-10 L-14,0 L0,6 L0,-4 Z" fill="#4ab8a0" stroke="#243438" stroke-width="0.3"/>
+      <path d="M14,-10 L14,0 L0,6 L0,-4 Z" fill="#3a9a85" stroke="#243438" stroke-width="0.3"/>
+      <text x="0" y="-7" text-anchor="middle" font-family="monospace" font-size="5" fill="#f0e8d8">DURABILITY</text>
+    </g>
+    {/* RIGHT PAN — chains and dish */}
+    <line x1="170" y1="6" x2="170" y2="50" stroke="#c8a84a" stroke-width="1.5"/>
+    <line x1="200" y1="6" x2="200" y2="50" stroke="#c8a84a" stroke-width="1.5"/>
+    <ellipse cx="185" cy="52" rx="40" ry="12" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <ellipse cx="185" cy="48" rx="40" ry="12" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    {/* Blocks on right pan — LATENCY, THROUGHPUT */}
+    <g transform="translate(170,20)">
+      <path d="M-14,-10 L0,-16 L14,-10 L0,-4 Z" fill="#ff7a5c" stroke="#243438" stroke-width="0.3"/>
+      <path d="M-14,-10 L-14,0 L0,6 L0,-4 Z" fill="#e06040" stroke="#243438" stroke-width="0.3"/>
+      <path d="M14,-10 L14,0 L0,6 L0,-4 Z" fill="#c04830" stroke="#243438" stroke-width="0.3"/>
+      <text x="0" y="-7" text-anchor="middle" font-family="monospace" font-size="5" fill="#f0e8d8">LATENCY</text>
+    </g>
+    <g transform="translate(200,25)">
+      <path d="M-14,-10 L0,-16 L14,-10 L0,-4 Z" fill="#ff7a5c" stroke="#243438" stroke-width="0.3"/>
+      <path d="M-14,-10 L-14,0 L0,6 L0,-4 Z" fill="#e06040" stroke="#243438" stroke-width="0.3"/>
+      <path d="M14,-10 L14,0 L0,6 L0,-4 Z" fill="#c04830" stroke="#243438" stroke-width="0.3"/>
+      <text x="0" y="-7" text-anchor="middle" font-family="monospace" font-size="5" fill="#f0e8d8">THROUGHPUT</text>
+    </g>
+  </g>
+  {/* Labels */}
+  <text x="-10" y="430" text-anchor="middle" font-family="monospace" font-size="8" fill="#62d2bd" transform="translate(175,0)">correctness</text>
+  <text x="0" y="430" text-anchor="middle" font-family="monospace" font-size="8" fill="#ff7a5c" transform="translate(545,0)">performance</text>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">TRADE-OFF BALANCE SCALE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Every design choice shifts weight between competing guarantees</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">consistency · latency · durability · throughput</text>
+</svg>
+<figcaption>System design as a balance scale: consistency and durability on one pan weigh against latency and throughput on the other. Every architectural decision shifts the balance — the fulcrum is the workload's tolerance.</figcaption>
+</figure>
+
+A dispatch service receives 100 requests per second. The customer wants 99.9 percent monthly availability, a two-second confirmation target and no lost accepted orders. Define a successful request as a correct confirmation within two seconds. Over a 30-day month, a time-based availability target allows 43.2 minutes of downtime. A request-based target needs a separate count of good requests.
+
+Reliability describes whether the service works correctly over time. A service can answer every request yet lose accepted orders. Track the fraction of accepted orders that reach the warehouse exactly once as a business outcome.
+
+## Review fifteen decisions
+
+| Decision | Choice and evidence |
+| --- | --- |
+| Vertical or horizontal scaling | Add memory if the working set barely exceeds RAM. Add instances if independent requests saturate CPU. Repeat the peak test. |
+| Latency or throughput | Batch ten updates to reduce overhead. Measure the first update’s extra wait before accepting the batch size. |
+| Concurrency or parallelism | Overlap network waits on one worker. Use multiple cores for independent CPU tasks and measure contention. |
+| Stateful or stateless handlers | Keep drafts in durable storage so another instance can resume a session. Compare the added read with the cost of losing drafts. |
+| Synchronous or asynchronous work | Confirm the order synchronously. Queue the receipt and report its delivery status separately. |
+| Push or pull | Push urgent changes to active screens. Let a disconnected client pull the current snapshot on return. |
+| Batch or stream | Stream dispatch changes. Recompute daily totals in a batch and compare them with the live view. |
+| Strong or eventual consistency | Require a single winner for the last item. Allow the search index to lag within an agreed window. |
+| REST or RPC | Expose order resources to partners. Use a typed operation for internal allocation when both teams can coordinate contract changes. |
+| Long polling or WebSockets | Test the proxy’s idle timeout and measure reconnect load before choosing a persistent channel. |
+| Read-through or write-through | Compare the cold lookup cost with the extra work on each catalogue update. |
+| Replication or partitioning | Replicate to tolerate instance loss. Partition to spread writes and measure the busiest partition. |
+| Shared deployment or separate services | Split fulfilment only if its release schedule or load justifies an additional network boundary. |
+| Availability or strict coordination | During a partition, keep status lookup available but pause allocation where ownership is uncertain. |
+| Recovery speed or cost | Compare a warm standby with restore from backup. Time both against the recovery objective. |
+
+## Remove a single point of failure
+
+Two application replicas use one database endpoint. If that endpoint is the only route to the writer, losing it stops both replicas. Test failover with real connection pools. Measure time to the first successful write and verify that the old writer cannot accept new orders. Fault tolerance means the promised operation continues through the specified failure. A restart that restores service later still consumes downtime.
+
+## Contain a failing dependency
+
+A pricing dependency times out. Set a request deadline and open a circuit breaker after a measured failure threshold. While open, reject new pricing calls quickly and keep saved orders accessible. After a cooldown, allow a small number of probes in the half-open state. Close after successful probes or reopen on failure.
+
+**Exercise.** Inject sustained timeouts followed by recovery. Record calls sent to pricing, the order confirmation rate and the time to return to normal. Check that a failed price lookup never produces a fabricated quote.

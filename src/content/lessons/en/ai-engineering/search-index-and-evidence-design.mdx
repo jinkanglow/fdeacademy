@@ -10,7 +10,7 @@ status: reviewed
 ---
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="si-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
     <filter id="si-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -27,21 +27,21 @@ status: reviewed
 
   {/* STAR CHART on wall behind */}
   <g transform="translate(360,120)">
-    <rect x="-180" y="-80" width="360" height="160" rx="4" fill="#0d1117" stroke="#2a3040" stroke-width="0.5"/>
+    <rect x="-180" y="-80" width="360" height="160" rx="4" fill="#0a1214" stroke="#243438" stroke-width="0.5"/>
     {/* Stars as document vectors */}
-    <circle cx="-120" cy="-40" r="2" fill="#4a9eff" opacity="0.6"/>
-    <circle cx="-80" cy="-55" r="2.5" fill="#4a9eff" opacity="0.7"/>
-    <circle cx="-60" cy="-20" r="2" fill="#4a9eff" opacity="0.5"/>
-    <circle cx="-30" cy="-45" r="3" fill="#4a9eff" opacity="0.8"/>
-    <circle cx="10" cy="-30" r="2" fill="#4a9eff" opacity="0.6"/>
-    <circle cx="50" cy="-50" r="2.5" fill="#4a9eff" opacity="0.7"/>
-    <circle cx="80" cy="-25" r="2" fill="#4a9eff" opacity="0.5"/>
-    <circle cx="120" cy="-40" r="2" fill="#4a9eff" opacity="0.6"/>
-    <circle cx="-100" cy="10" r="2" fill="#4a9eff" opacity="0.5"/>
-    <circle cx="-40" cy="20" r="2.5" fill="#4a9eff" opacity="0.7"/>
-    <circle cx="30" cy="15" r="2" fill="#4a9eff" opacity="0.6"/>
-    <circle cx="90" cy="30" r="2" fill="#4a9eff" opacity="0.5"/>
-    <circle cx="140" cy="10" r="2" fill="#4a9eff" opacity="0.5"/>
+    <circle cx="-120" cy="-40" r="2" fill="#62d2bd" opacity="0.6"/>
+    <circle cx="-80" cy="-55" r="2.5" fill="#62d2bd" opacity="0.7"/>
+    <circle cx="-60" cy="-20" r="2" fill="#62d2bd" opacity="0.5"/>
+    <circle cx="-30" cy="-45" r="3" fill="#62d2bd" opacity="0.8"/>
+    <circle cx="10" cy="-30" r="2" fill="#62d2bd" opacity="0.6"/>
+    <circle cx="50" cy="-50" r="2.5" fill="#62d2bd" opacity="0.7"/>
+    <circle cx="80" cy="-25" r="2" fill="#62d2bd" opacity="0.5"/>
+    <circle cx="120" cy="-40" r="2" fill="#62d2bd" opacity="0.6"/>
+    <circle cx="-100" cy="10" r="2" fill="#62d2bd" opacity="0.5"/>
+    <circle cx="-40" cy="20" r="2.5" fill="#62d2bd" opacity="0.7"/>
+    <circle cx="30" cy="15" r="2" fill="#62d2bd" opacity="0.6"/>
+    <circle cx="90" cy="30" r="2" fill="#62d2bd" opacity="0.5"/>
+    <circle cx="140" cy="10" r="2" fill="#62d2bd" opacity="0.5"/>
     {/* Query vector — bright star */}
     <circle cx="-20" cy="-35" r="4" fill="#ffe87a" filter="url(#si-glow)"/>
     {/* Nearest neighbor connections */}
@@ -49,34 +49,34 @@ status: reviewed
     <line x1="-20" y1="-35" x2="10" y2="-30" stroke="#ffe87a" stroke-width="0.5" opacity="0.4"/>
     <line x1="-20" y1="-35" x2="-60" y2="-20" stroke="#ffe87a" stroke-width="0.5" opacity="0.3"/>
     {/* Cluster region */}
-    <ellipse cx="-15" cy="-35" rx="50" ry="25" fill="none" stroke="#4aff8b" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.3"/>
+    <ellipse cx="-15" cy="-35" rx="50" ry="25" fill="none" stroke="#3ddc84" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.3"/>
     {/* Labels */}
-    <text x="-160" y="-65" font-family="monospace" font-size="7" fill="#4a5a6e">EMBEDDING SPACE</text>
-    <text x="140" y="65" text-anchor="end" font-family="monospace" font-size="6" fill="#4a5a6e">★ = query  · = document</text>
+    <text x="-160" y="-65" font-family="monospace" font-size="7" fill="#3e6068">EMBEDDING SPACE</text>
+    <text x="140" y="65" text-anchor="end" font-family="monospace" font-size="6" fill="#3e6068">★ = query  · = document</text>
   </g>
 
   {/* COMPASS ROSE on table */}
   <g transform="translate(260,310)">
     {/* Compass body */}
-    <circle cx="0" cy="0" r="30" fill="#1e2430" stroke="url(#si-brass)" stroke-width="1.5"/>
-    <circle cx="0" cy="0" r="26" fill="#0d1117" stroke="#2a3040" stroke-width="0.4"/>
+    <circle cx="0" cy="0" r="30" fill="#1a2a2e" stroke="url(#si-brass)" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="26" fill="#0a1214" stroke="#243438" stroke-width="0.4"/>
     {/* Cardinal directions */}
-    <text x="0" y="-18" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">N</text>
-    <text x="20" y="2" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">E</text>
-    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">S</text>
-    <text x="-20" y="2" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">W</text>
+    <text x="0" y="-18" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">N</text>
+    <text x="20" y="2" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">E</text>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">S</text>
+    <text x="-20" y="2" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">W</text>
     {/* Compass needle */}
-    <path d="M0,-20 L3,0 L0,8 L-3,0 Z" fill="#ff6b4a" opacity="0.8"/>
-    <path d="M0,8 L3,0 L0,-20 Z" fill="#e8ecf0" opacity="0.3"/>
+    <path d="M0,-20 L3,0 L0,8 L-3,0 Z" fill="#ff7a5c" opacity="0.8"/>
+    <path d="M0,8 L3,0 L0,-20 Z" fill="#e0f0ee" opacity="0.3"/>
     <circle cx="0" cy="0" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
-    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">COSINE SIM</text>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">COSINE SIM</text>
   </g>
 
   {/* ASTROLABE — right side of table */}
   <g transform="translate(490,300)">
     {/* Outer ring */}
     <circle cx="0" cy="0" r="35" fill="none" stroke="url(#si-brass)" stroke-width="1.5"/>
-    <circle cx="0" cy="0" r="30" fill="#0d1117" stroke="#a08030" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="30" fill="#0a1214" stroke="#a08030" stroke-width="0.5"/>
     {/* Inner rete (star pointer pattern) */}
     <circle cx="0" cy="0" r="20" fill="none" stroke="#c8a84a" stroke-width="0.5" opacity="0.5"/>
     <line x1="-20" y1="0" x2="20" y2="0" stroke="#c8a84a" stroke-width="0.4" opacity="0.4"/>
@@ -94,7 +94,7 @@ status: reviewed
     </g>
     {/* Center pin */}
     <circle cx="0" cy="0" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
-    <text x="0" y="48" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">ANN INDEX</text>
+    <text x="0" y="48" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">ANN INDEX</text>
   </g>
 
   {/* SEXTANT — small, left of compass */}
@@ -105,24 +105,24 @@ status: reviewed
     <line x1="0" y1="-15" x2="-20" y2="10" stroke="#c8a84a" stroke-width="1"/>
     <line x1="0" y1="-15" x2="20" y2="10" stroke="#c8a84a" stroke-width="1"/>
     {/* Index arm */}
-    <line x1="0" y1="-15" x2="8" y2="8" stroke="#e8ecf0" stroke-width="0.8"/>
+    <line x1="0" y1="-15" x2="8" y2="8" stroke="#e0f0ee" stroke-width="0.8"/>
     {/* Mirror */}
-    <rect x="-2" y="-18" width="4" height="6" rx="0.5" fill="#8a9ab0" stroke="#6a7d94" stroke-width="0.3"/>
+    <rect x="-2" y="-18" width="4" height="6" rx="0.5" fill="#7aa0a0" stroke="#5a8890" stroke-width="0.3"/>
     {/* Telescope */}
-    <rect x="20" y="-2" width="15" height="3" rx="1" fill="#5a6b80" stroke="#4a5a6e" stroke-width="0.3"/>
-    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">BM25</text>
+    <rect x="20" y="-2" width="15" height="3" rx="1" fill="#4a7078" stroke="#3e6068" stroke-width="0.3"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">BM25</text>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">COMPASS ROOM</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Star chart (embedding space) · Compass (cosine) · Astrolabe (ANN) · Sextant (BM25)</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">index · embed · search · rank</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">COMPASS ROOM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Star chart (embedding space) · Compass (cosine) · Astrolabe (ANN) · Sextant (BM25)</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">index · embed · search · rank</text>
 </svg>
 <figcaption>Search index internals as a compass room: the star chart maps documents as points in embedding space, with the query as a bright star and nearest neighbors connected by lines. The compass measures cosine similarity, the astrolabe computes approximate nearest neighbor lookups, and the sextant provides BM25 lexical search.</figcaption>
 </figure>
 
-## Inverted indexes and BM25
+## Which documents contain the term?
 
 An inverted index stores term-to-document postings, optionally positions and frequencies. Intersect postings for conjunctive queries and union for alternatives. Position data enables phrase matching. Index segments can be written independently and merged; deletions need propagation and may leave tombstones until compaction. Permission filtering must operate on the effective corpus.
 

@@ -12,127 +12,127 @@ status: reviewed
 An operating system (OS) is a resource manager and an abstraction layer. It lets programs act as if they have a processor, memory, files, and devices of their own, while the machine actually shares finite resources among competing work. The abstraction is useful because it hides routine hardware detail; it is dangerous when a design assumes the hidden costs, timing, or failure behavior do not matter.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="os-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="os-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
     <linearGradient id="os-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a4a2a"/><stop offset="100%" stop-color="#1a3a1a"/></linearGradient>
   </defs>
 
   {/* CONTROL ROOM BACK WALL */}
   <g transform="translate(360,120)">
-    <path d="M-300,0 L0,-60 L300,0 L300,200 L0,260 L-300,200 Z" fill="#1e2430" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-300,0 L0,-60 L300,0 L300,200 L0,260 L-300,200 Z" fill="#1a2a2e" stroke="#243438" stroke-width="0.5"/>
   </g>
 
   {/* SCHEDULER BOARD — large grid on wall */}
   <g transform="translate(200,120)">
-    <rect x="-80" y="-50" width="160" height="100" rx="3" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.8"/>
-    <text x="0" y="-38" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">PROCESS SCHEDULER</text>
+    <rect x="-80" y="-50" width="160" height="100" rx="3" fill="#0a1214" stroke="#345258" stroke-width="0.8"/>
+    <text x="0" y="-38" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">PROCESS SCHEDULER</text>
     {/* Time slots (columns) */}
-    <g stroke="#2a3040" stroke-width="0.3">
+    <g stroke="#243438" stroke-width="0.3">
       <line x1="-60" y1="-30" x2="-60" y2="45"/><line x1="-30" y1="-30" x2="-30" y2="45"/>
       <line x1="0" y1="-30" x2="0" y2="45"/><line x1="30" y1="-30" x2="30" y2="45"/>
       <line x1="60" y1="-30" x2="60" y2="45"/>
     </g>
     {/* Process rows */}
-    <g stroke="#2a3040" stroke-width="0.3">
+    <g stroke="#243438" stroke-width="0.3">
       <line x1="-75" y1="-15" x2="75" y2="-15"/>
       <line x1="-75" y1="0" x2="75" y2="0"/>
       <line x1="-75" y1="15" x2="75" y2="15"/>
       <line x1="-75" y1="30" x2="75" y2="30"/>
     </g>
     {/* Process labels */}
-    <text x="-72" y="-20" font-family="monospace" font-size="5" fill="#4a9eff">P1</text>
-    <text x="-72" y="-5" font-family="monospace" font-size="5" fill="#4aff8b">P2</text>
-    <text x="-72" y="10" font-family="monospace" font-size="5" fill="#ff6b4a">P3</text>
+    <text x="-72" y="-20" font-family="monospace" font-size="5" fill="#62d2bd">P1</text>
+    <text x="-72" y="-5" font-family="monospace" font-size="5" fill="#3ddc84">P2</text>
+    <text x="-72" y="10" font-family="monospace" font-size="5" fill="#ff7a5c">P3</text>
     <text x="-72" y="25" font-family="monospace" font-size="5" fill="#c8a84a">P4</text>
     {/* Scheduled blocks (Gantt-chart style) */}
-    <rect x="-58" y="-28" width="25" height="10" rx="1" fill="#4a9eff" opacity="0.6"/>
-    <rect x="2" y="-28" width="30" height="10" rx="1" fill="#4a9eff" opacity="0.4"/>
-    <rect x="-28" y="-13" width="20" height="10" rx="1" fill="#4aff8b" opacity="0.6"/>
-    <rect x="32" y="-13" width="25" height="10" rx="1" fill="#4aff8b" opacity="0.4"/>
-    <rect x="-58" y="2" width="15" height="10" rx="1" fill="#ff6b4a" opacity="0.6"/>
-    <rect x="-10" y="2" width="35" height="10" rx="1" fill="#ff6b4a" opacity="0.4"/>
+    <rect x="-58" y="-28" width="25" height="10" rx="1" fill="#62d2bd" opacity="0.6"/>
+    <rect x="2" y="-28" width="30" height="10" rx="1" fill="#62d2bd" opacity="0.4"/>
+    <rect x="-28" y="-13" width="20" height="10" rx="1" fill="#3ddc84" opacity="0.6"/>
+    <rect x="32" y="-13" width="25" height="10" rx="1" fill="#3ddc84" opacity="0.4"/>
+    <rect x="-58" y="2" width="15" height="10" rx="1" fill="#ff7a5c" opacity="0.6"/>
+    <rect x="-10" y="2" width="35" height="10" rx="1" fill="#ff7a5c" opacity="0.4"/>
     <rect x="-28" y="17" width="50" height="10" rx="1" fill="#c8a84a" opacity="0.5"/>
     {/* Running indicator */}
-    <rect x="-58" y="-28" width="4" height="10" rx="1" fill="#4a9eff" opacity="0.9"/>
+    <rect x="-58" y="-28" width="4" height="10" rx="1" fill="#62d2bd" opacity="0.9"/>
     {/* Time header */}
-    <text x="-45" y="-32" font-family="monospace" font-size="4" fill="#4a5a6e">t0</text>
-    <text x="-15" y="-32" font-family="monospace" font-size="4" fill="#4a5a6e">t1</text>
-    <text x="15" y="-32" font-family="monospace" font-size="4" fill="#4a5a6e">t2</text>
-    <text x="45" y="-32" font-family="monospace" font-size="4" fill="#4a5a6e">t3</text>
+    <text x="-45" y="-32" font-family="monospace" font-size="4" fill="#3e6068">t0</text>
+    <text x="-15" y="-32" font-family="monospace" font-size="4" fill="#3e6068">t1</text>
+    <text x="15" y="-32" font-family="monospace" font-size="4" fill="#3e6068">t2</text>
+    <text x="45" y="-32" font-family="monospace" font-size="4" fill="#3e6068">t3</text>
   </g>
 
   {/* MEMORY GRID BOARD — right wall */}
   <g transform="translate(530,130)">
-    <rect x="-55" y="-45" width="110" height="90" rx="3" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.8"/>
-    <text x="0" y="-33" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">MEMORY MAP</text>
+    <rect x="-55" y="-45" width="110" height="90" rx="3" fill="#0a1214" stroke="#345258" stroke-width="0.8"/>
+    <text x="0" y="-33" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">MEMORY MAP</text>
     {/* Memory blocks grid */}
     <g>
       {/* Row 1: kernel space */}
-      <rect x="-45" y="-25" width="90" height="12" rx="1" fill="#3a2020" opacity="0.5" stroke="#5a2020" stroke-width="0.3"/>
-      <text x="0" y="-17" text-anchor="middle" font-family="monospace" font-size="5" fill="#8a4040">KERNEL</text>
+      <rect x="-45" y="-25" width="90" height="12" rx="1" fill="#4a2828" opacity="0.5" stroke="#6a2a2a" stroke-width="0.3"/>
+      <text x="0" y="-17" text-anchor="middle" font-family="monospace" font-size="5" fill="#9a4a4a">KERNEL</text>
       {/* Row 2-5: user space blocks */}
-      <rect x="-45" y="-10" width="22" height="12" rx="1" fill="#4a9eff" opacity="0.3" stroke="#4a9eff" stroke-width="0.3"/>
-      <rect x="-20" y="-10" width="22" height="12" rx="1" fill="#4aff8b" opacity="0.3" stroke="#4aff8b" stroke-width="0.3"/>
-      <rect x="5" y="-10" width="22" height="12" rx="1" fill="#ff6b4a" opacity="0.3" stroke="#ff6b4a" stroke-width="0.3"/>
-      <rect x="30" y="-10" width="15" height="12" rx="1" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
+      <rect x="-45" y="-10" width="22" height="12" rx="1" fill="#62d2bd" opacity="0.3" stroke="#62d2bd" stroke-width="0.3"/>
+      <rect x="-20" y="-10" width="22" height="12" rx="1" fill="#3ddc84" opacity="0.3" stroke="#3ddc84" stroke-width="0.3"/>
+      <rect x="5" y="-10" width="22" height="12" rx="1" fill="#ff7a5c" opacity="0.3" stroke="#ff7a5c" stroke-width="0.3"/>
+      <rect x="30" y="-10" width="15" height="12" rx="1" fill="#243438" stroke="#345258" stroke-width="0.3"/>
       <rect x="-45" y="5" width="30" height="12" rx="1" fill="#c8a84a" opacity="0.3" stroke="#c8a84a" stroke-width="0.3"/>
-      <rect x="-12" y="5" width="18" height="12" rx="1" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
-      <rect x="9" y="5" width="36" height="12" rx="1" fill="#4a9eff" opacity="0.2" stroke="#4a9eff" stroke-width="0.3"/>
-      <rect x="-45" y="20" width="45" height="12" rx="1" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.3"/>
-      <rect x="3" y="20" width="42" height="12" rx="1" fill="#4aff8b" opacity="0.2" stroke="#4aff8b" stroke-width="0.3"/>
+      <rect x="-12" y="5" width="18" height="12" rx="1" fill="#243438" stroke="#345258" stroke-width="0.3"/>
+      <rect x="9" y="5" width="36" height="12" rx="1" fill="#62d2bd" opacity="0.2" stroke="#62d2bd" stroke-width="0.3"/>
+      <rect x="-45" y="20" width="45" height="12" rx="1" fill="#243438" stroke="#345258" stroke-width="0.3"/>
+      <rect x="3" y="20" width="42" height="12" rx="1" fill="#3ddc84" opacity="0.2" stroke="#3ddc84" stroke-width="0.3"/>
     </g>
-    <text x="35" y="0" font-family="monospace" font-size="4" fill="#3d4a5c">free</text>
-    <text x="-3" y="15" font-family="monospace" font-size="4" fill="#3d4a5c">free</text>
+    <text x="35" y="0" font-family="monospace" font-size="4" fill="#345258">free</text>
+    <text x="-3" y="15" font-family="monospace" font-size="4" fill="#345258">free</text>
   </g>
 
   {/* DISPATCHER WINDOW — the syscall interface */}
   <g transform="translate(360,310)">
     {/* Window frame */}
-    <path d="M-50,-20 L0,-35 L50,-20 L50,20 L0,35 L-50,20 Z" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.8"/>
+    <path d="M-50,-20 L0,-35 L50,-20 L50,20 L0,35 L-50,20 Z" fill="#243438" stroke="#3e6068" stroke-width="0.8"/>
     {/* Glass */}
-    <path d="M-40,-15 L0,-28 L40,-15 L40,15 L0,28 L-40,15 Z" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    <path d="M-40,-15 L0,-28 L40,-15 L40,15 L0,28 L-40,15 Z" fill="#0a1214" stroke="#345258" stroke-width="0.3"/>
     {/* Window ledge */}
-    <path d="M-45,20 L0,35 L45,20 L45,25 L0,40 L-45,25 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M-45,20 L0,35 L45,20 L45,25 L0,40 L-45,25 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
     {/* Slot */}
-    <rect x="-15" y="20" width="30" height="4" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
-    <text x="0" y="-5" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">SYSCALL</text>
-    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">DISPATCHER</text>
+    <rect x="-15" y="20" width="30" height="4" rx="1" fill="#0a1214" stroke="#345258" stroke-width="0.3"/>
+    <text x="0" y="-5" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">SYSCALL</text>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078">DISPATCHER</text>
   </g>
 
   {/* WORKER THREADS queueing at window */}
   <g>
     {/* Worker 1 (at window) */}
-    <circle cx="310" cy="345" r="8" fill="#4a9eff" opacity="0.6" stroke="#4a9eff" stroke-width="0.5"/>
-    <text x="310" y="348" text-anchor="middle" font-family="monospace" font-size="5" fill="#e8ecf0">T1</text>
+    <circle cx="310" cy="345" r="8" fill="#62d2bd" opacity="0.6" stroke="#62d2bd" stroke-width="0.5"/>
+    <text x="310" y="348" text-anchor="middle" font-family="monospace" font-size="5" fill="#e0f0ee">T1</text>
     {/* Worker 2 */}
-    <circle cx="285" cy="365" r="8" fill="#4aff8b" opacity="0.5" stroke="#4aff8b" stroke-width="0.5"/>
-    <text x="285" y="368" text-anchor="middle" font-family="monospace" font-size="5" fill="#e8ecf0">T2</text>
+    <circle cx="285" cy="365" r="8" fill="#3ddc84" opacity="0.5" stroke="#3ddc84" stroke-width="0.5"/>
+    <text x="285" y="368" text-anchor="middle" font-family="monospace" font-size="5" fill="#e0f0ee">T2</text>
     {/* Worker 3 */}
-    <circle cx="260" cy="385" r="8" fill="#ff6b4a" opacity="0.4" stroke="#ff6b4a" stroke-width="0.5"/>
-    <text x="260" y="388" text-anchor="middle" font-family="monospace" font-size="5" fill="#e8ecf0">T3</text>
+    <circle cx="260" cy="385" r="8" fill="#ff7a5c" opacity="0.4" stroke="#ff7a5c" stroke-width="0.5"/>
+    <text x="260" y="388" text-anchor="middle" font-family="monospace" font-size="5" fill="#e0f0ee">T3</text>
     {/* Queue line */}
-    <path d="M270,380 L280,370 L295,358 L305,350" fill="none" stroke="#3d4a5c" stroke-width="0.5" stroke-dasharray="3,3"/>
+    <path d="M270,380 L280,370 L295,358 L305,350" fill="none" stroke="#345258" stroke-width="0.5" stroke-dasharray="3,3"/>
   </g>
 
   {/* FILE CABINET — persistent storage */}
   <g transform="translate(560,330)">
-    <path d="M-25,-30 L0,-40 L25,-30 L25,20 L0,30 L-25,20 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M25,-30 L25,20 L0,30 L0,-40 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-25,-30 L0,-40 L25,-30 L0,-20 Z" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-25,-30 L0,-40 L25,-30 L25,20 L0,30 L-25,20 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M25,-30 L25,20 L0,30 L0,-40 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-25,-30 L0,-40 L25,-30 L0,-20 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Drawer */}
-    <rect x="-18" y="-20" width="20" height="10" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-18" y="-20" width="20" height="10" rx="1" fill="#2e4448" stroke="#243438" stroke-width="0.3"/>
     <circle cx="-8" cy="-15" r="1.5" fill="#c8a84a"/>
-    <rect x="-18" y="-5" width="20" height="10" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-18" y="-5" width="20" height="10" rx="1" fill="#2e4448" stroke="#243438" stroke-width="0.3"/>
     <circle cx="-8" cy="0" r="1.5" fill="#c8a84a"/>
-    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">FS</text>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#3e6068">FS</text>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 12</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">FACTORY CONTROL ROOM</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Scheduler board assigns CPU time · memory map allocates space · dispatcher routes syscalls</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">4 processes · memory grid · thread queue · file cabinet</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 12</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">FACTORY CONTROL ROOM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Scheduler board assigns CPU time · memory map allocates space · dispatcher routes syscalls</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">4 processes · memory grid · thread queue · file cabinet</text>
 </svg>
 <figcaption>Operating systems as a factory control room: the scheduler board on the wall assigns CPU time slices to processes (Gantt chart). The memory map shows allocated and free blocks. Worker threads queue at the dispatcher window to make system calls. A file cabinet provides persistent storage.</figcaption>
 </figure>
@@ -206,8 +206,6 @@ Cloud block volumes, object storage, container overlays, and managed network fil
 7. **Record the contract:** capacity and latency limits, isolation assumptions, durability boundary, retry/idempotency behavior, failure handling, owner, and signals that should trigger review.
 
 Avoid changing scheduler, pool size, cache, or storage settings from a single utilization snapshot. Correlate symptoms across layers and examine tail behavior. A faster benchmark that drops writes or weakens isolation is not an improvement unless the changed contract is acceptable and explicit.
-
-## Core judgments
 
 - An abstraction hides mechanism, not cost. Identify where scheduling, translation, caching, buffering, and retries enter the path.
 - Virtual address space is not resident memory; process count is not CPU capacity; concurrency is not automatically throughput.

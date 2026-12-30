@@ -9,6 +9,98 @@ related: [agile-delivery-practices, enterprise-security, continuous-optimization
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="aeq-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a8a9a"/><stop offset="100%" stop-color="#345258"/></linearGradient>
+    <linearGradient id="aeq-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="aeq-glass" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#62d2bd" stop-opacity="0.3"/><stop offset="100%" stop-color="#62d2bd" stop-opacity="0.05"/></linearGradient>
+  </defs>
+
+  {/* CALIBRATION BENCH */}
+  <g transform="translate(360,350)">
+    <ellipse cx="0" cy="25" rx="270" ry="38" fill="#081012" opacity="0.4"/>
+    <path d="M-250,-8 L0,-80 L250,-8 L0,64 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-250,-8 L-250,8 L0,80 L0,64 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M250,-8 L250,8 L0,80 L0,64 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-240" y="8" width="6" height="45" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
+    <rect x="234" y="8" width="6" height="45" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.3"/>
+  </g>
+
+  {/* DIAL INDICATOR 1 — Code Coverage */}
+  <g transform="translate(200,200)">
+    <circle cx="0" cy="0" r="50" fill="#2e4448" stroke="#1a2a2e" stroke-width="1"/>
+    <circle cx="0" cy="0" r="45" fill="#243438" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="42" fill="url(#aeq-glass)"/>
+    {/* Dial markings */}
+    <line x1="0" y1="-38" x2="0" y2="-34" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="27" y1="-27" x2="24" y2="-24" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="38" y1="0" x2="34" y2="0" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="-38" y1="0" x2="-34" y2="0" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="-27" y1="-27" x2="-24" y2="-24" stroke="#4a7078" stroke-width="0.5"/>
+    {/* Needle — pointing to ~75% (upper right) */}
+    <line x1="0" y1="0" x2="22" y2="-28" stroke="#ff7a5c" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="4" fill="url(#aeq-brass)"/>
+    {/* GREEN zone arc */}
+    <path d="M0,-38 A38,38 0 0,1 27,-27" fill="none" stroke="#3ddc84" stroke-width="3" opacity="0.5"/>
+    {/* Label */}
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">COVERAGE</text>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">TEST COVERAGE</text>
+  </g>
+
+  {/* DIAL INDICATOR 2 — Build Health */}
+  <g transform="translate(380,180)">
+    <circle cx="0" cy="0" r="50" fill="#2e4448" stroke="#1a2a2e" stroke-width="1"/>
+    <circle cx="0" cy="0" r="45" fill="#243438" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="42" fill="url(#aeq-glass)"/>
+    <line x1="0" y1="-38" x2="0" y2="-34" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="27" y1="-27" x2="24" y2="-24" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="38" y1="0" x2="34" y2="0" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="-38" y1="0" x2="-34" y2="0" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="-27" y1="-27" x2="-24" y2="-24" stroke="#4a7078" stroke-width="0.5"/>
+    {/* Needle — pointing straight up (healthy) */}
+    <line x1="0" y1="0" x2="0" y2="-32" stroke="#3ddc84" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="4" fill="url(#aeq-brass)"/>
+    <path d="M-20,-33 A38,38 0 0,1 20,-33" fill="none" stroke="#3ddc84" stroke-width="3" opacity="0.5"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">HEALTH</text>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">BUILD HEALTH</text>
+  </g>
+
+  {/* DIAL INDICATOR 3 — Technical Debt */}
+  <g transform="translate(540,220)">
+    <circle cx="0" cy="0" r="50" fill="#2e4448" stroke="#1a2a2e" stroke-width="1"/>
+    <circle cx="0" cy="0" r="45" fill="#243438" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="42" fill="url(#aeq-glass)"/>
+    <line x1="0" y1="-38" x2="0" y2="-34" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="27" y1="-27" x2="24" y2="-24" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="38" y1="0" x2="34" y2="0" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="-38" y1="0" x2="-34" y2="0" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="-27" y1="-27" x2="-24" y2="-24" stroke="#4a7078" stroke-width="0.5"/>
+    {/* Needle — pointing to amber zone (some debt) */}
+    <line x1="0" y1="0" x2="30" y2="-10" stroke="#ffaa00" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="4" fill="url(#aeq-brass)"/>
+    <path d="M27,-27 A38,38 0 0,1 38,0" fill="none" stroke="#ffaa00" stroke-width="3" opacity="0.5"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">DEBT</text>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffaa00">TECH DEBT</text>
+  </g>
+
+  {/* MICROMETER — precision tool on bench */}
+  <g transform="translate(140,310)">
+    <rect x="-8" y="-25" width="50" height="8" rx="1" fill="url(#aeq-iron)" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-8" y="-25" width="12" height="8" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <path d="M-8,-21 L-20,-21 L-20,-17 L-8,-17 Z" fill="#7a8a9a" stroke="#345258" stroke-width="0.3"/>
+    <text x="17" y="-2" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">PRECISION</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">CALIBRATION BENCH</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Three dial indicators and a precision micrometer</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">coverage · health · debt</text>
+</svg>
+<figcaption>Engineering quality as a calibration bench: three dial indicators continuously measure test coverage, build health and technical debt. The precision micrometer represents XP's emphasis on small, verifiable changes. Green arcs mark the target zones.</figcaption>
+</figure>
+
 ## Why technical quality enables adaptation
 
 A change is cheap when its dependencies are understood, verification is quick and deployment is reversible. Untested coupling increases the cost of new requirements. XP integrates frequent feedback with engineering practices: test-first development, continuous integration, incremental design, refactoring, pairing, collective code ownership, close customer collaboration and sustainable pace. Practices reinforce one another. Refactoring without reliable behavioral checks can introduce defects; frequent integration without shared interfaces can multiply conflicts.
@@ -19,13 +111,9 @@ Define the API and user outcome, write a failing executable check for a known re
 
 For AI systems add versioned datasets, evaluation rubrics, grounded answer checks, safety and performance thresholds. A changed retrieval index can affect quality without a source-code change. Evaluate the entire system artifact, including prompts, model version, data and tool schemas.
 
-## Worked case
-
 A customer identity service changes identifier format. A developer patches the UI while a background service still stores the old format. A passing UI unit test misses the mismatch. The team first codifies a compatibility contract, tests legacy and new identifiers, introduces a migration with rollback, and monitors error rates after a staged release. Pair with the owning team to avoid inconsistent semantics.
 
 Technical debt is a future cost obligation. If skipping a test saves half a day but causes even a 10% probability of ten days of future rework, expected rework is one day, ignoring incident impact. Discuss deliberate debt with the owner and record repayment trigger and exposure.
-
-## Decision checkpoint
 
 When a review or test is slow, measure the critical path, flakiness and defect detection value. Improve the mechanism or isolate expensive checks instead of removing protection blindly. Maintain invariants and acceptance evidence when tailoring engineering practices.
 

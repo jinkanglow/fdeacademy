@@ -9,27 +9,19 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-inver
 status: reviewed
 ---
 
-## Underlying mechanism
+A part number appears six times in one repair manual and three times in another. Does the first manual score twice as high?
 
-BM25 combines inverse document frequency, saturating term frequency and document length normalization. The parameters k1 and b control saturation and length correction; implementation details vary. It is useful for rare terms and precise lexical matches.
+Assume both manuals have average length. With k1=1.2 and b=.75, the term frequency factor rises from 1.57 at three mentions to 1.83 at six. At two mentions it’s 4.4/3.2=1.375. Raising k1 gives repetition more weight. The parameter b controls how much document length affects the score.
 
-## Customer decision and evidence
+## How rare is the part number?
 
-For k1=1.2, b=.75 and average-length doc, frequency 3 contributes 1.57 before IDF; frequency 6 contributes 1.83. Repetition gives diminishing returns. Tune on representative queries and retain exact identifier matching.
+Okapi BM25 uses the inverted index to find documents containing each query term. It multiplies the frequency factor by inverse document frequency (IDF) and adds the contributions. One common formula is ln(1+(N-df+.5)/(df+.5)), where N counts documents and df counts those containing the term.
 
-## Decision checkpoint
+In a collection of 1,000 manuals, a term found in 10 has an IDF of about 4.56. A word in 500 gets about .693. The search engine needs term counts for this calculation. It can score the documents without training a neural network.
 
-Tuning check — Evaluate identifier vs common-language slices; adjust analyzer before k1/b when terms are missing or broken. A ranking hyperparameter cannot recover tokens discarded in ingestion.
+## Reproducible calculation and test
 
-## Common questions and worked examples
-
-BM means best matching in the Okapi BM25 ranking family; conventional BM25 is a lexical scoring function requiring term statistics and parameters, not neural training or GPU. It uses inverse document frequency and saturating frequency with document-length adjustment, typically over posting lists rather than scanning every document. One common IDF is ln(1+(N-df+.5)/(df+.5)); for N=1000, df=10 it is about 4.56, for df=500 about .693.
-
-With frequency 2,k1=1.2,b=.75, dl=avgdl, term factor 4.4/3.2=1.375, multiplying IDF. Synonyms need analyzer expansion, query rewriting or semantic retrieval. Tune k1,b on labels, not arbitrary defaults; exact ranking details depend on engine.
-
-### Reproducible calculation and test
-
-Compute IDF and length-normalized TF together across a small collection. Only the scoring function is illustrated; real engines use analyzers and efficient indexes.
+Run the query “red valve” against four short documents. Which one ranks first?
 
 ```python
 from math import log
@@ -48,6 +40,6 @@ ranking = sorted(range(len(docs)), key=lambda i: -score(tokens[i], ["red","valve
 assert ranking[0] == 0
 ```
 
-## Applied example verification
+Keep the term count fixed and compare documents at half and twice the average length. Vary b and watch the ranking change. For 100 documents and df=5, check that IDF is about 2.91. At average length, increasing frequency from 1 to 10 raises the factor from 1 to 1.96.
 
-- With N=100 and document frequency 5, smoothed IDF ln(1+(95.5/5.5)) is about 2.91. For k1=1.2,b=0.75 and average-length document, term frequency 1 gets factor 1, frequency 10 gets 1.96: saturation reduces repetition advantage. Compare equal term counts at half and double average length; tune on judged rankings and keep rare identifiers intact.
+If the analyzer splits a part number during indexing, fix that first. Judge identifier searches separately from everyday queries when tuning the engine. For synonyms, try query expansion, rewriting or semantic retrieval.

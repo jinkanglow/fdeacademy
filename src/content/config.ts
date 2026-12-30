@@ -19,6 +19,22 @@ const tracks = defineCollection({
     keywords: z.array(z.string()).min(1),
     lastUpdated: z.coerce.date(),
     draft: z.boolean().default(false),
+    locale: z.enum(['en', 'zh']).default('en'),
+  }),
+});
+
+const lessons = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    section: z.string(),
+    order: z.number().int(),
+    difficulty: z.enum(['beginner', 'intermediate', 'advanced']),
+    estimatedMinutes: z.number().int().positive(),
+    related: z.array(z.string()).default([]),
+    status: z.string().default('draft'),
+    draft: z.boolean().default(false),
   }),
 });
 
@@ -44,4 +60,4 @@ const glossary = defineCollection({
   }),
 });
 
-export const collections = { tracks, trackMeta, glossary };
+export const collections = { tracks, trackMeta, glossary, lessons };

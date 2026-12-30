@@ -1,88 +1,95 @@
 ---
 title: "Business Ontology"
-description: "Use explicit objects, behaviors, rules, events, scenarios, and reports to reason about a business domain."
+description: "Represent business meaning and executable workflows, and distinguish application ontologies from RDF, RDFS, and OWL semantics."
 track: "business"
 order: 4
-readingTime: 11
+readingTime: 9
 relatedArticles: [data-architecture/data-modeling]
 keywords: [ontology, business model, events, rules]
-lastUpdated: 2026-12-21
+lastUpdated: 2026-12-23
 draft: false
 ---
 
-An ontology is an explicit account of the concepts in a domain and the relationships among them. In FDE work it is a practical thinking tool: it helps a mixed team agree on what exists, what can happen, which rules apply, and what evidence should be reported.
+An application ontology connects business objects, relationships, policy and state-changing actions. Semantic Web ontologies use RDF identifiers and RDFS or OWL axioms to derive relationships from asserted facts. Decide which meaning must be shared across systems and which constraints require runtime enforcement. Related lessons: [Domain-Driven Design](/en/learn/architecture/domain-driven-design), [Business Rule Formalization](/en/learn/business/business-rule-formalization), [Platform Tooling](/en/learn/data-systems/platform-tooling).
 
-## Six useful views
-
-One useful business modeling approach separates six views. An **object** is something the business tracks, such as an order or account. A **behavior** describes what an object or actor can do. A **rule** limits which behaviors are allowed. An **event** records something that happened. A **scenario** connects events and behaviors into a meaningful workflow. A **report** summarizes information for a decision or operational task.
-
-These views are connected. An order can be submitted, reviewed, and released. A rule may require a verified account before release. Each transition creates an event. A fulfillment scenario combines the transitions, and a report lets operations find orders blocked by the account rule. Keeping these ideas distinct makes omissions easier to spot.
-
-## Model with the customer
-
-Begin with the nouns and verbs people already use. Ask which things need identity over time, which actions change them, and what conditions govern those changes. Do not assume that the same word means the same thing across departments. “Customer” may mean the payer in finance and the end user in support.
-
-Then test the model against examples. Can it represent a canceled order? A correction after release? An event arriving twice? If not, decide whether the model needs a new state, rule, or relationship. A model is useful when it explains real cases and helps teams make consistent decisions, not when it has the most boxes.
-
-<Callout type="key-concept">Treat the ontology as a shared vocabulary and a set of questions. It is not a demand to build a separate database table for every concept.</Callout>
-
-## Use the model to guide implementation
-
-The model can inform API boundaries, database structures, event contracts, user interfaces, and reporting. It does not dictate them mechanically. A workflow may be represented by a small state machine; an event log may preserve history; a report may use a derived view. The design depends on latency, ownership, audit needs, and existing systems.
-
-Review the model as the customer’s process changes. Add a term only when it clarifies a distinction that affects behavior, ownership, or decisions. Remove distinctions that create work without helping anyone reason about the domain.
-
-<MermaidDiagram alt="Objects, behaviors, and rules produce events that form scenarios and useful reports." caption="Ontology views connect operational behavior with evidence for decisions.">
+<MermaidDiagram alt="Decision sequence: Authority and identity → Facts and inference → Validation and action → Audited outcome">
 flowchart LR
-  A[Objects] --> E[Events]
-  B[Behaviors] --> E
-  C[Rules] --> B
-  E --> D[Scenarios]
-  D --> F[Reports]
+  A["Authority and identity"]
+  B["Facts and inference"]
+  C["Validation and action"]
+  D["Audited outcome"]
+  A --> B --> C --> D
 </MermaidDiagram>
 
-<KeyTakeaways><ul><li>Separate objects, behaviors, rules, events, scenarios, and reports to expose different questions.</li><li>Validate a model against ordinary cases, exceptions, and change over time.</li><li>Use the model to inform implementation while keeping technical choices grounded in constraints.</li></ul></KeyTakeaways>
+## 0. Know what kind of model you are making
 
-## Build the views from one concrete example
+| Model | Main question | Typical commitment |
+|---|---|---|
+| Vocabulary or glossary | What do people call this concept? | Labels and definitions; little or no executable meaning |
+| Domain model | What concepts, identity, behavior, and invariants belong in this software context? | Context-specific business meaning and application behavior |
+| RDF graph | Which subject is related to which object by what predicate? | Shared identifiers and graph-shaped assertions |
+| RDFS/OWL ontology | What classes and properties mean, and what follows logically from asserted facts? | Formal axioms under a particular entailment regime |
+| Data validation / policy | Which records or actions must be rejected, reviewed, or allowed here and now? | Closed-world checks, authorization, temporal policy, and operational enforcement |
 
-Suppose a field-service organization schedules visits to customer sites. Begin with the objects that retain identity: a site, a work request, a visit, and perhaps a technician assignment. Define which records can change independently and which have their own owners. Then identify behaviors such as submit request, qualify request, assign visit, complete work, or cancel. The same behavior may be initiated by a person, an external system, or a scheduled process, so note the actor and permission.
+The same term can appear in all these models with different commitments. A label matching does not prove concepts are identical. A class axiom is not automatically a validation rule, and a reasoner is not a workflow engine. Decide the intended consumer and consequence of error before selecting a representation.
 
-Rules constrain those behaviors. A visit may require an eligible technician, a confirmed time window, and a site contact. An emergency exception may permit dispatch before all details are known but require later review. The rule should name the condition and the authority for any exception. If there are multiple service regions, determine whether one policy applies or the rules vary by region. The variation itself may become a domain concept or configuration boundary.
+## 0.1 RDF facts and identity
 
-Events record that something happened at a particular time: request submitted, visit assigned, work completed, or exception approved. Events are useful for audit, integration, and understanding how a current state was reached. They are not interchangeable with a current status field. A status tells the reader what the system currently believes; an event trail helps explain how and when it changed. Some systems need both, while a small workflow may only need a simpler history.
+An RDF statement is a triple: **subject, predicate and object**. The following RDF syntax shows a resource link and a literal value:
 
-Scenarios arrange behaviors and events into a recognizable story. A routine service scenario could include submission, qualification, assignment, arrival, and completion. A rescheduling scenario may preserve the original appointment event, record the reason for change, and create a new assignment. Reports then answer operational questions: which requests need qualification, what visits are at risk, and which jobs require evidence before billing. These report needs help test whether the model preserves the right relationships and timestamps.
+```text
+:order-784  :placedBy  :customer-19 .
+:order-784  :status    "PendingReview" .
+```
 
-## Avoid common modeling mistakes
+The first triple links two resources; the second gives a literal value. Predicates are directed and named: `placedBy` is not interchangeable with `places`. Global IRIs can support graph merging, but minting an IRI does not prove that two systems' records identify the same real-world entity. Record source keys and mapping evidence, and use explicit, governed links when identity is uncertain. Blank nodes can express local structure without a globally named identity; they are not a convenient substitute for stable business identifiers.
 
-One mistake is to confuse a report with a business object. “At-risk visits” may be a useful report category derived from scheduled date, travel time, and current assignment, rather than an entity users create directly. Another mistake is to treat every screen as a scenario. A screen can expose several behaviors, and one behavior may appear in several interfaces. Model the work and decisions first, then choose interface groupings.
+RDF is a graph data model, not a requirement to store data in a graph database. It has multiple serializations, and an RDF graph may be stored in different kinds of systems. Use graph representation when relationships, extensible predicates, cross-source linking, or shared semantics materially help; account for query, governance, and operational needs too.
 
-Another common mistake is to assume every event requires event-sourcing architecture. The concept of an event is useful even when the implementation uses an audit table, a message broker, or simple application logs. Choose the storage and delivery mechanism based on audit requirements, replay needs, integrations, volume, and team capability. Ontology helps reveal what must be understood; it does not dictate the infrastructure.
+## 0.2 RDFS and OWL describe entailments, not magic truth
 
-Keep the model small and reviewable. If a concept adds vocabulary but does not affect behavior, ownership, reporting, or a meaningful distinction, it may not belong in the first version. Conversely, do not omit an important exception merely because the ordinary path is simpler. Label unresolved definitions and use examples to settle them with the people who own the work.
+RDFS can express class and property hierarchies, plus domain and range axioms. If `placedBy` has domain `Order`, asserting `:x :placedBy :y` can entail that `:x` is an `Order`; it does not necessarily reject the triple when an input omits or mislabels a type. OWL can express richer axioms such as equivalence, disjointness, inverse properties, and qualified restrictions. Under an open-world assumption, missing information is generally unknown rather than false. Under an appropriate entailment regime, a reasoner derives consequences; it does not automatically repair source data.
 
-## Facilitate a modeling session
+An identity link using OWL sameAs permits substitution in logical entailments. A mistaken link can propagate facts across records, so distinguish exact identity from vocabulary mapping such as SKOS broader and related concepts. Keep inference, validation, and authorization separate. Use a suitable validation mechanism (such as SHACL where supported) for explicit shape checks. Use trusted application/platform controls for permissions and consequential state changes. Verify the exact profile, entailment regime, and validation behavior of the tools in use. Stronger axioms can make data inconsistent or cause unexpected classification, so test both expected inferences and counterexamples.
 
-Choose one workflow with clear business value. Ask the group to tell a recent story, then capture objects, behaviors, rules, and events separately. Use different visual shapes or a table, but pair every symbol with a plain-language definition. Ask who owns each concept and who can confirm its rules. Keep technical implementation options in a separate column so the team does not mistake an early design choice for a business fact.
+### Choose the query and inference boundary
 
-Test the model with a routine case and two exceptions. Ask whether the model can explain what the user sees, what changes, and what evidence remains. Resolve high-impact contradictions or record the decision owner. End by identifying one implementation implication and one question the model cannot answer. Share the result in a format the participants can correct later.
+SPARQL matches graph patterns. SELECT returns bindings for applications, while CONSTRUCT creates a graph that can be merged with other facts. Federation queries remote graphs, which makes source identity, access, latency and partial failure part of query correctness. Preserve graph provenance and evaluate queries under the actual entailment regime.
 
-## Practice exercise
+Materialized inference computes consequences ahead of reads, accelerating repeated queries at the cost of update and invalidation work. Query-time inference trades write cost for read latency. An inferred fact must be retractable when its supporting assertions or ontology version change. Choose an OWL profile based on the expressivity and reasoning cost the application needs.
 
-Choose a process from a familiar organization. List three objects, three behaviors, two rules, and four events. Write a short scenario that uses them, then describe a report that would help someone act. Check whether the report can be derived from the events and relationships you listed. Identify an exception and decide whether it needs a new concept, a rule variation, or simply a documented operational procedure.
+| Modeling choice | Consequence to test |
+|---|---|
+| Subclass or subproperty | Inherited classifications and relations appear in downstream queries |
+| Inverse, symmetric or transitive relation | Additional edges may expand graph reach; apply only when the business semantics support them |
+| Functional or inverse-functional property | Multiple values can entail equality under OWL; a database uniqueness rejection requires separate validation |
+| Cardinality, intersection, union or disjointness | Restrictions can entail class membership, equality or inconsistency. Missing values under open-world semantics need explicit completeness checks |
+| SKOS concept scheme | Preserve multilingual labels, broader/narrower relations and cross-scheme mappings without asserting unrestricted identity |
 
-Finally, explain the model to someone outside the project in two minutes. If they cannot distinguish a rule from an event or understand who owns a decision, revise the model. The goal is a shared and useful account of the business, not a diagram that only its author can interpret.
+Unit and dimension vocabularies make quantities interoperable across sources. Keep the value with its unit and dimension, preserve conversion provenance, and reject dimension-incompatible arithmetic at the application boundary. Reuse stable vocabularies when their semantics match; publish explicit mappings when a customer's concept differs.
 
-## Align teams and systems with explicit mappings
+## 1. Define the model's purpose and authority
 
-Different teams may hold different views of a shared concept. Finance may regard an invoice as a payable obligation, operations may see it as evidence that work completed, and a vendor portal may expose it as a document. Preserve each role’s relevant behavior while clarifying whether these are views of one object or related records. This affects identity, permissions, lifecycle, and integration.
+Choose the workflow and decisions the model must support. Identify the authoritative source for each important fact and who can correct it. Distinguish a fact stored in a source system from a derived property or an AI-generated suggestion. Record provenance, valid time (when a fact applies in the business), and transaction/capture time (when the system recorded it) when historical decisions depend on both. Without authority and lineage, a polished object model may create conflicting “truth.”
 
-When translating between systems, connect source terms, shared terms, and target representations in a mapping. Record transformations, exclusions, and ownership. A mapping may reveal that a source combines two concepts or that a target cannot represent a policy distinction. Surface this mismatch instead of hiding it in an undocumented conversion. Sometimes the right response is a process change, not a more complex adapter.
+Write down purpose statement, source map, and ownership for key facts.
 
-Ontology can guide boundaries between teams. If one team owns customer identity and another owns service visits, define the event or API contract that connects them. Use stable identifiers and clear meanings. Both teams need to know who can correct a fact and how changes propagate. This prevents a shared vocabulary from being mistaken for shared authority over data.
+## 2. Connect objects, relationships, and lifecycle
 
-## Maintain the model as a social artifact
+Define object identity and links from business rules, not convenience of a source table. Model lifecycle states and valid transitions. Make cardinality, time meaning, and missing relationships explicit. In a graph, distinguish an assertion from an inferred relationship and preserve the provenance needed to explain either. An object link is useful only when users know what it means and the system can keep it current.
 
-Keep the model accessible to the people whose work it describes. Use readable terms, examples, and links to relevant policies. Assign an owner for changes and a lightweight review practice. New team members should understand the concepts without a private tour from the original author.
+Write down object and relationship sketch with lifecycle and temporal assumptions.
 
-Review the affected parts when products, policies, ownership, or recurring incidents change. Ask whether definitions still match work, whether ownership shifted, and whether a report or integration depends on the old meaning. Record decisions and dates so historical behavior can be explained. Operational, financial, and analytical views can all be valid when their boundaries and relationships are explicit.
+## 3. Model actions and constraints
+
+For each action, specify actor, preconditions, affected records, side effects, and failure response. Link actions to versioned business policies without pretending that ontology axioms alone enforce those policies. Enforce authorization and operational invariants in the trusted application or platform layer. A displayed button, inferred class, or model recommendation does not itself grant permission. Design consequential operations for approval, idempotency, and audit.
+
+Write down action contract, rule owner, and access boundary.
+
+## 4. Prove the model with scenarios and reports
+
+Walk through a normal case, an exception, a correction, and a late update. Then define the report or view users need to decide whether the workflow is working. Check data freshness, provenance, and permission filtering. Revise the model when a scenario requires an unexplained exception or a metric hides a real operational state.
+
+Write down validated scenarios and a report definition tied to decisions.
+
+Explain which kind of model is being used and why; trace a business fact to its source; distinguish asserted, inferred, and validated information; explain object identity and lifecycle; show what an action changes and who may run it; and state what a report can and cannot conclude. The ontology is useful when its semantics and controls remain reliable in use.

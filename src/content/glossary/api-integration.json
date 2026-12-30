@@ -1,8 +1,12 @@
 {
   "term": "API Integration",
-  "definition": "Connecting software systems through programmatic interfaces so they can exchange data and trigger actions.",
+  "definition": "A checkout service calls a shipping API to get a quote. The integration defines what each system sends, how it authenticates and what happens when the call fails.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "API 集成",
-  "definition_zh": "将不同软件系统通过应用程序编程接口（API）连接起来，实现数据交换和功能协作。"
+  "definition_zh": "结账服务调用物流 API 获取报价。集成时要约定双方传什么数据、如何验证身份，以及调用失败后怎么办。",
+  "relatedLessons": [
+    "api-design-patterns",
+    "system-integration-patterns"
+  ]
 }

@@ -9,24 +9,16 @@ related: [model-deployment, model-selection-and-inference, roadmap-llm-gateway]
 status: reviewed
 ---
 
-## Underlying mechanism
+Package a classifier with pinned preprocessing, model version, API schema and health checks. Four requests may share a batch forward pass but incur queue delay; evaluate batch size versus p95 and throughput. For overnight recommendations use partitioned resumable jobs and verify output coverage, freshness and retry idempotency.
 
 Serving loads versioned artifacts into a runtime, accepts requests, preprocesses, invokes inference and validates outputs. Replicas, batching, health and admission determine availability and latency. Model working in a notebook is not a service contract.
-
-## Customer decision and evidence
-
-Define readiness after weights loaded, bounded concurrency, cancellation and graceful shutdown. Measure cold start, p95 and valid completion under load. Test model startup failure and rollback with exact tokenizer and configuration.
-
-## Decision checkpoint
-
-Recovery test — Force startup failure, OOM, overload and shutdown while requests are active. Readiness must reflect actual capability, deadlines bound client wait and incomplete output should never mark success.
-
-## Common questions and worked examples
 
 Inference is mathematical execution; serving includes endpoint, batching, auth, preprocessing, versioning, monitoring and availability. Batching may delay waiting but improves utilization, continuous scheduling can balance; measure per-request latency under loads. Framework selection for LLM depends on architecture, quantization, hardware, streaming, capacity and operations, no universal engine.
 
 Rollback means route to prior verified compatible release, including tokenizer/prompt/index as needed. Example request load, tokenize, prefill/decode, validate output, trace status. Test readiness after model load, overload/cancellation and rollback across active requests; never assume inference success means business completion.
 
-## Applied example verification
+Define readiness after weights loaded, bounded concurrency, cancellation and graceful shutdown. Measure cold start, p95 and valid completion under load. Test model startup failure and rollback with exact tokenizer and configuration.
 
-- Package a classifier with pinned preprocessing, model version, API schema and health checks. Four requests may share a batch forward pass but incur queue delay; evaluate batch size versus p95 and throughput. For overnight recommendations use partitioned resumable jobs and verify output coverage, freshness and retry idempotency.
+## Recovery test
+
+Force startup failure, OOM, overload and shutdown while requests are active. Readiness must reflect actual capability, deadlines bound client wait and incomplete output should never mark success.

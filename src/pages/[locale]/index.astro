@@ -23,29 +23,71 @@ const chapters = locale === 'en'
     <section class="home-hero" aria-labelledby="home-title">
       <div class="home-hero-copy">
         <p class="home-kicker"><span></span>{localize(locale, 'THE FIELD GUIDE TO FDE', 'FDE 入门指南')}</p>
-        <h1 id="home-title">{localize(locale, 'Engineering that starts with the real problem.', '从真实问题出发的工程实践。')}</h1>
-        <p class="home-intro">{localize(locale, 'Understand what Forward Deployed Engineers do, how they connect business and technology, and why delivery matters.', '理解前线部署工程师的职责、他们如何连接业务与技术，以及交付成果为何重要。')}</p>
+        <h1 id="home-title">{localize(locale, 'Build software around how customers work.', '围绕客户的实际工作方式构建软件。')}</h1>
+        <p class="home-intro">{localize(locale, 'Trace the customer’s decision through data, software and delivery. Learn to verify the outcome and leave the customer able to operate the solution.', '沿客户决策追踪数据、软件与交付，学习如何验证业务结果并让客户具备独立运维能力。')}</p>
         <div class="home-actions">
-          <a class="home-primary" href={`/${locale}/start`}>{localize(locale, 'Start here', '从这里开始')} <span aria-hidden="true">↗</span></a>
-          <a class="home-secondary" href={`/${locale}/learn`}>{localize(locale, 'Browse the curriculum', '浏览学习目录')} <span aria-hidden="true">→</span></a>
+          <a class="home-primary" href={`/${locale}/start`}>{localize(locale, 'Start learning', '开始学习')} <span aria-hidden="true">↗</span></a>
+          <span class="home-action-note">{localize(locale, 'From first principles to real delivery.', '从基础知识到实际交付。')}</span>
         </div>
-        <p class="home-proof">{localize(locale, 'A practical guide to the work between business, engineering and delivery.', '理解业务、工程与交付之间实践工作的指南。')}</p>
+        <p class="home-proof">{localize(locale, 'For engineers who work directly with customers.', '面向直接与客户协作的工程师。')}</p>
       </div>
       <div class="home-map" aria-label={localize(locale, 'Four stages of FDE work', 'FDE 工作的四个阶段')}>
         <div class="home-map-head"><span>FDE</span><span>{localize(locale, 'FIELD NOTES · 01', '实践手册 · 01')}</span></div>
-        <p>{localize(locale, 'From the first question to lasting impact.', '从发现问题到持续创造价值。')}</p>
+        <p>{localize(locale, 'Four steps in a typical FDE engagement.', 'FDE 项目中的四个常见步骤。')}</p>
         <ol>{steps.map((step, index) => <li><span class="home-map-index">0{index + 1}</span><strong>{step}</strong><span class="home-map-arrow" aria-hidden="true">↗</span></li>)}</ol>
         <div class="home-map-foot"><span>BUSINESS</span><i></i><span>ENGINEERING</span><i></i><span>DELIVERY</span></div>
       </div>
     </section>
 
-    <section class="home-learning" aria-labelledby="learning-title">
-      <div class="home-section-heading">
-        <div><p class="home-kicker">{localize(locale, 'A GUIDED PATH', '循序学习')}</p><h2 id="learning-title">{localize(locale, 'One connected journey.', '一条连贯的学习路径。')}</h2></div>
-        <p>{localize(locale, 'Build your understanding from the role, through the systems, to the outcome.', '从岗位出发，理解系统，最终掌握如何交付成果。')}</p>
+    <section class="field-overview" aria-labelledby="learning-title">
+      <div class="field-overview-heading">
+        <p class="home-kicker">{localize(locale, 'WHAT YOU’LL TAKE AWAY', '你将收获什么')}</p>
+        <h2 id="learning-title">{localize(locale, 'A clearer view. A stronger practice.', '看得更清楚，做得更扎实。')}</h2>
+        <p>{localize(locale, 'The context to understand the work. The confidence to put it into practice.', '理解工作的全貌，建立付诸实践的信心。')}</p>
       </div>
-      <div class="home-chapters">{chapters.map((chapter) => <a class="home-chapter" href={`/${locale}/learn/${chapter.id}`}><div class="home-chapter-top"><span>{chapter.n} / 08</span><span class="home-chapter-arrow" aria-hidden="true">↗</span></div><p class="home-chapter-tag">{chapter.tag}</p><h3>{chapter.title}</h3><p class="home-chapter-description">{chapter.description}</p><span class="home-chapter-link">{localize(locale, 'Explore chapter', '查看章节')} <span aria-hidden="true">→</span></span></a>)}</div>
-      <a class="home-all-chapters" href={`/${locale}/learn`}>{localize(locale, 'View all eight chapters', '查看全部八个章节')} <span aria-hidden="true">→</span></a>
+      <ol class="field-outcomes">
+        {chapters.map((chapter) => <li>
+          <span class="field-number" aria-hidden="true">{chapter.n}</span>
+          <div><p class="field-tag">{chapter.tag}</p><h3>{chapter.title}</h3><p class="field-description">{chapter.description}</p></div>
+        </li>)}
+      </ol>
     </section>
   </div>
 </BaseLayout>
+
+<style>
+  .home-page { padding-bottom: clamp(2.5rem, 5vw, 5rem); }
+  .home-hero { min-height: 0; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3rem, 6vw, 5.5rem); }
+  .home-hero h1 { max-width: 13ch; font-size: clamp(3rem, 5.7vw, 5.6rem); line-height: 1.04; letter-spacing: -.065em; text-wrap: balance; }
+  .home-intro { max-width: 45ch; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.8; }
+  .home-actions { gap: 1rem 1.4rem; }
+  .home-primary { min-height: 3.4rem; padding-inline: 1.4rem; border-radius: .8rem; }
+  .home-primary:focus-visible { outline: 2px solid var(--color-accent-600); outline-offset: 5px; }
+  .home-action-note { max-width: 21ch; color: var(--color-primary-700); font-size: .8rem; line-height: 1.6; }
+  .home-proof { margin-top: 1.7rem; padding-top: 0; border: 0; }
+  .home-map { position: relative; border-radius: 1.5rem; padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: 0 20px 55px color-mix(in srgb, var(--color-primary-900) 8%, transparent); }
+  .home-map > p { max-width: 20ch; margin-block: 2rem; font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+  .home-map li { min-height: 4.1rem; }
+  .home-map-index { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--color-accent-100); color: var(--color-accent-600); }
+  .field-overview { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(2rem, 5vw, 5rem); padding: clamp(1.5rem, 3.5vw, 3rem); border: 1px solid var(--color-gray-200); border-radius: 1.5rem; background: linear-gradient(120deg, var(--color-accent-100), var(--surface-raised) 65%); }
+  .field-overview-heading { align-self: center; }
+  .field-overview-heading .home-kicker { margin-bottom: 1.2rem; }
+  .field-overview h2 { max-width: 16ch; margin: 0; color: var(--color-primary-900); font-size: clamp(1.9rem, 3.2vw, 2.9rem); line-height: 1.12; letter-spacing: -.05em; text-wrap: balance; }
+  .field-overview-heading > p:last-child { max-width: 35ch; margin: 1.2rem 0 0; color: var(--color-primary-700); font-size: .95rem; line-height: 1.75; }
+  .field-outcomes { margin: 0; padding: 0; list-style: none; }
+  .field-outcomes li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding-block: 1.3rem; border-bottom: 1px solid var(--color-gray-200); }
+  .field-outcomes li:first-child { padding-top: 0; }
+  .field-outcomes li:last-child { padding-bottom: 0; border-bottom: 0; }
+  .field-number { padding-top: .15rem; color: var(--color-accent-600); font-size: .8rem; font-variant-numeric: tabular-nums; }
+  .field-tag { margin: 0 0 .35rem; color: var(--color-accent-600); font-size: .62rem; font-weight: 750; letter-spacing: .14em; }
+  .field-outcomes h3 { margin: 0; color: var(--color-primary-900); font-size: 1.15rem; letter-spacing: -.025em; }
+  .field-description { margin: .4rem 0 0; color: var(--color-primary-700); font-size: .87rem; line-height: 1.65; }
+  @media (max-width: 760px) {
+    .home-hero { grid-template-columns: 1fr; padding-block: 2.5rem; }
+    .home-hero h1 { max-width: 15ch; }
+    .home-map { max-width: none; }
+    .field-overview { grid-template-columns: 1fr; gap: 2rem; }
+    .field-overview h2 { max-width: 22ch; }
+  }
+  @media (prefers-reduced-motion: reduce) { .home-primary { transition: none; } .home-primary:hover { transform: none; } }
+</style>

@@ -9,19 +9,9 @@ related: [ml-decision-foundations, training-and-context-mechanics, roadmap-softm
 status: reviewed
 ---
 
-## 底层机制
+二元p=.8，几率4、logit ln4≈1.386；logit2 sigmoid≈.881。类别共同平移不改softmax，argmax无需归一。5万词表每位置5万输出分；logits(2,1,-3) top-k2留前二归(.731,.269)。温掩改变候选概率非证据，决策用任务校准分。
 
 Logits 是融合稳定损失使用的原始分数。二元逻辑回归中标量 logit 等于模型的对数几率；多分类 logits 允许共同平移。Softmax 将相对差转换成概率。
-
-## 客户场景中的判断与验证
-
-二元 logit 为 2 时 sigmoid≈0.881，分数 2 不是 200% 置信度。保留 logits 用于校准，并比较相同标签、模型和温度；阈值基于经验证分数意义。
-
-## 工程判断检查点
-
-数值校验：使用框架对原始 logits 算交叉熵，而非先 softmax 再取对数。稳定 log-sum-exp 避免极小概率下溢及重复归一化。
-
-## 常见问题与进阶实例
 
 Logits 可为无界正负值。二元 z=0 映射 .5，z=-2 为 .119，z=2 为 .881；.5 是模型评分，未必代表认知不确定。多分类仅相对分差影响 softmax，例如 (4,1) 和 (104,101) 分布相同。
 
@@ -29,6 +19,8 @@ argmax 不必 softmax。CrossEntropyLoss 常直接接类别 logits，BCEWithLogi
 
 排名用原分，成本敏感决策用校准分，训练用稳定损失。
 
-## 实例推演与验证
+二元 logit 为 2 时 sigmoid≈0.881，分数 2 不是 200% 置信度。保留 logits 用于校准，并比较相同标签、模型和温度；阈值基于经验证分数意义。
 
-- 二元p=.8，几率4、logit ln4≈1.386；logit2 sigmoid≈.881。类别共同平移不改softmax，argmax无需归一。5万词表每位置5万输出分；logits(2,1,-3) top-k2留前二归(.731,.269)。温掩改变候选概率非证据，决策用任务校准分。
+## 数值校验
+
+使用框架对原始 logits 算交叉熵，而非先 softmax 再取对数。稳定 log-sum-exp 避免极小概率下溢及重复归一化。

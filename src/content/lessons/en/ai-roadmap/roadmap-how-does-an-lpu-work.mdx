@@ -9,24 +9,16 @@ related: [model-deployment, model-selection-and-inference, roadmap-how-does-a-go
 status: reviewed
 ---
 
-## Underlying mechanism
+Autoregressive decoding often reads large weight/KV data per generated token; specialized accelerators can favor deterministic schedules and on-chip access. Benchmark actual model compatibility, precision, batch sizes and long contexts against GPU at matched accuracy. Measure sustained throughput and energy, not advertised peak alone.
 
 LPU is a vendor-specific language processing accelerator label. Some architectures emphasize deterministic scheduling and local high-bandwidth memory for sequential token inference. General resource tradeoffs remain: capacity, communication, model support and batch patterns.
-
-## Customer decision and evidence
-
-Require benchmarks for the exact model, quantization and deployment workload. Compare TTFT, output speed, p95, maximum context/concurrency and availability. Avoid transferring vendor claims across architectures or endpoints.
-
-## Decision checkpoint
-
-Evaluation contract — Use a normalized model/version, prompt/output length mix, concurrency and quality target. Independently verify provider guarantees and pricing; reject throughput comparison when test conditions differ materially.
-
-## Common questions and worked examples
 
 The LPU label is associated with Groq's language processing accelerator architecture. Sequential batch-small decode is often memory-bandwidth constrained, so extra peak compute alone may not improve token rate; prefill differs. Dedicated designs may target efficient predictable token generation, but actual prefill/decode performance verify model and provider benchmark.
 
 Splitting weights across many chips adds interconnect/scheduling, optimized topology can offset but not eliminate costs. For a known model/context compare TTFT, decode speed, concurrency and memory economics under same conditions, including supported quantization and network. Avoid extrapolating vendor-specific claims to all workloads.
 
-## Applied example verification
+Require benchmarks for the exact model, quantization and deployment workload. Compare TTFT, output speed, p95, maximum context/concurrency and availability. Avoid transferring vendor claims across architectures or endpoints.
 
-- Autoregressive decoding often reads large weight/KV data per generated token; specialized accelerators can favor deterministic schedules and on-chip access. Benchmark actual model compatibility, precision, batch sizes and long contexts against GPU at matched accuracy. Measure sustained throughput and energy, not advertised peak alone.
+## Evaluation contract
+
+Use a normalized model/version, prompt/output length mix, concurrency and quality target. Independently verify provider guarantees and pricing; reject throughput comparison when test conditions differ materially.

@@ -9,6 +9,107 @@ related: [devops-continuous-security-and-supply-chain, project-quality-and-assur
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="pg-pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <linearGradient id="pg-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <filter id="pg-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-55 L280,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* MAIN PIPELINE — horizontal pipe */}
+  <g transform="translate(360,250)">
+    {/* Pipe body */}
+    <rect x="-280" y="-15" width="560" height="30" rx="8" fill="url(#pg-pipe)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-280" y="-12" width="560" height="4" fill="#4a7078" opacity="0.3"/>
+    {/* Flow indicators */}
+    <polygon points="-230,0 -220,-5 -220,5" fill="#62d2bd" opacity="0.6"/>
+    <polygon points="-130,0 -120,-5 -120,5" fill="#62d2bd" opacity="0.5"/>
+    <polygon points="-30,0 -20,-5 -20,5" fill="#62d2bd" opacity="0.6"/>
+    <polygon points="70,0 80,-5 80,5" fill="#62d2bd" opacity="0.5"/>
+    <polygon points="170,0 180,-5 180,5" fill="#62d2bd" opacity="0.6"/>
+  </g>
+
+  {/* VALVE 1 — Source gate */}
+  <g transform="translate(160,220)">
+    <circle cx="0" cy="0" r="18" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="12" fill="#2e4448"/>
+    <rect x="-2" y="-24" width="4" height="12" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="0" cy="-28" r="6" fill="#a08030" stroke="#806020" stroke-width="0.5"/>
+    <line x1="-5" y1="-28" x2="5" y2="-28" stroke="#806020" stroke-width="1"/>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">SOURCE</text>
+  </g>
+
+  {/* VALVE 2 — Build gate */}
+  <g transform="translate(310,220)">
+    <circle cx="0" cy="0" r="18" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="12" fill="#2e4448"/>
+    <rect x="-2" y="-24" width="4" height="12" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="0" cy="-28" r="6" fill="#a08030" stroke="#806020" stroke-width="0.5"/>
+    <line x1="-5" y1="-28" x2="5" y2="-28" stroke="#806020" stroke-width="1"/>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">BUILD</text>
+  </g>
+
+  {/* VALVE 3 — Deploy gate */}
+  <g transform="translate(460,220)">
+    <circle cx="0" cy="0" r="18" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="12" fill="#2e4448"/>
+    <rect x="-2" y="-24" width="4" height="12" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="0" cy="-28" r="6" fill="#a08030" stroke="#806020" stroke-width="0.5"/>
+    <line x1="-5" y1="-28" x2="5" y2="-28" stroke="#806020" stroke-width="1"/>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">DEPLOY</text>
+  </g>
+
+  {/* PRESSURE GAUGES — above pipe */}
+  <g transform="translate(230,160)">
+    <circle cx="0" cy="0" r="20" fill="#1a2a2e" stroke="#345258" stroke-width="1"/>
+    <circle cx="0" cy="0" r="16" fill="#0a1215"/>
+    <path d="M0,0 L10,-10" stroke="#3ddc84" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2" fill="#c8a84a"/>
+    <circle cx="0" cy="22" r="3" fill="#3ddc84" filter="url(#pg-glow)"/>
+  </g>
+
+  <g transform="translate(390,155)">
+    <circle cx="0" cy="0" r="20" fill="#1a2a2e" stroke="#345258" stroke-width="1"/>
+    <circle cx="0" cy="0" r="16" fill="#0a1215"/>
+    <path d="M0,0 L12,-6" stroke="#ffaa00" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2" fill="#c8a84a"/>
+    <circle cx="0" cy="22" r="3" fill="#ffaa00" filter="url(#pg-glow)"/>
+  </g>
+
+  <g transform="translate(540,160)">
+    <circle cx="0" cy="0" r="20" fill="#1a2a2e" stroke="#345258" stroke-width="1"/>
+    <circle cx="0" cy="0" r="16" fill="#0a1215"/>
+    <path d="M0,0 L8,-12" stroke="#3ddc84" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2" fill="#c8a84a"/>
+    <circle cx="0" cy="22" r="3" fill="#3ddc84" filter="url(#pg-glow)"/>
+  </g>
+
+  {/* CERTIFICATION SEAL — wax seal at the end */}
+  <g transform="translate(610,310)">
+    <circle cx="0" cy="0" r="18" fill="#cc4433" stroke="#8a2020" stroke-width="1"/>
+    <circle cx="0" cy="0" r="12" fill="#ff7a5c" opacity="0.6"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#f0e8d8" font-weight="bold">CERT</text>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">ATTESTATION</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">GOVERNED PIPELINE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Source → Build → Deploy — each valve gated, each gauge monitored</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">gate · measure · attest</text>
+</svg>
+<figcaption>Pipeline governance as an industrial pipe system: brass valves control flow at each stage (source, build, deploy), pressure gauges monitor compliance metrics, and a certification seal attests the artifact passed all gates. Protect the pipeline itself — it has the authority to modify production.</figcaption>
+</figure>
+
 ## The pipeline is both an asset and a control surface
 
 A pipeline can modify infrastructure and production, so compromise may bypass normal application defenses. Protect runner identity, repositories, artifact stores, signing keys, environment approvals and audit logs. Limit who can change pipeline policy itself; separate policy changes from ordinary application changes. Enforce environment-specific credentials, short-lived privileges, access reviews and controlled emergency paths.
@@ -25,11 +126,7 @@ An approved change modifies a non-sensitive service configuration within bounded
 
 A migration that deletes historical fields does not qualify under the routine pattern. Require backup/recovery plan, validated transformation, stakeholder authorization and staged verification. Emergency recovery may use a separate approved procedure, with documented evidence and later review.
 
-## Judgment checkpoint
-
 When compliance is treated as a once-yearly document exercise, identify controls that can be continuously verified through versioned evidence and monitor exceptions. Preserve human judgment for ambiguous risk and legally required approvals. Measure both delivery lead time and control effectiveness (failed unauthorized attempts, evidence completeness, recovery tests).
-
-## Case analysis and visual interpretation
 
 - **Chapter 23 · 01** — Salesforce standard-change story illustrates approved low-risk automation as a release path. Classify recurring change with understood impact, validated procedure, authorization, evidence and recovery; use normal review for new/high-risk changes. Compare lead time, control failures and recovery. Preauthorization requires designated governance agreement, not developer self-classification.
 
@@ -38,8 +135,6 @@ When compliance is treated as a once-yearly document exercise, identify controls
 - **Chapter 23 · 03** — Capital One and regulated-environment evidence cases connect business, technology and audit. Align on objective, risk taxonomy and traceable evidence chain before rollout; map change to test, approvals, artifact digest and deployed outcome. Demonstrate control effectiveness and exception handling with auditors. Deployment count cannot substitute for control evidence.
 
 - **Chapter 23 · 04** — ATM telemetry case illustrates using operational evidence in constrained environments. Track availability, transaction integrity, error/rollback and software/config version; correlate with change without collecting sensitive transaction data unnecessarily. Verify alarms, reconciliation and recovery with authorized tests. Monitoring supports assurance but cannot replace required authorization.
-
-## Distinct case transfer decisions
 
 - Capital One: modernizing an aging service platform requires customer segmentation and value validation alongside cyber-risk and expected lifecycle value. Pilot one segment, review security/operations with business owners and assess legacy coexistence. A target of ten releases per day is not appropriate for every change class.
 

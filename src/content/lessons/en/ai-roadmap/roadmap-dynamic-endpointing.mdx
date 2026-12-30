@@ -9,25 +9,15 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-silence-v
 status: reviewed
 ---
 
-## Underlying mechanism
+Recent within-turn pauses 200,300,400 ms average 300; multiplier 2 yields 600 ms, clamp between 350 and 1800 ms. Bootstrap default until enough samples; exclude end-of-turn silences and outliers. Combine completeness and prosody; compare cutoff/delay across speaking rates and adapt without unstable oscillation.
 
 Dynamic endpointing adapts waiting to speech pace, recent pause behavior, transcript completeness and context. A policy can increase delay for incomplete entities and shorten delay for clear completion. Adaptation must remain bounded.
 
-## Customer decision and evidence
-
-A caller dictates an address slowly: apply longer timeout until expected fields are complete; after a direct yes/no reply respond sooner. Evaluate p95 audible latency and premature cutoff per speaker style, not global averages.
-
-## Decision checkpoint
-
-Control check — Bound minimum and maximum thresholds and reset adaptive state at appropriate speaker/session boundaries. Test unusual pause patterns to prevent drift toward excessive silence or cutoffs.
-
-## Common questions and worked examples
-
-Start with conservative default before enough observed pauses; use recent robust statistics to adapt as speaker pace changes, rather than permanent history. Speaking rate, sentence completion, field expectations and acoustic pauses can combine. Noise may make VAD mismeasure pauses and corrupt adaptation; gate observations by confidence and bounds.
+Start with conservative default before enough observed pauses; use recent reliable statistics to adapt as speaker pace changes, rather than permanent history. Speaking rate, sentence completion, field expectations and acoustic pauses can combine. Noise may make VAD mismeasure pauses and corrupt adaptation; gate observations by confidence and bounds.
 
 Toy policy after recent valid pauses [.20,.35,.45] median .35, threshold clamp(1.5×.35,.25,1.2)=.525 seconds; not production universal. Test cold start, sudden pace change, background sound, incomplete digits and reset between sessions; compare cutoff and delay distribution.
 
-### Reproducible calculation and test
+## Run the calculation
 
 Demonstrate a bounded median-based timing heuristic, not a universal speech detector.
 
@@ -38,6 +28,8 @@ threshold = max(.25, min(1.2, 1.5 * median(recent)))
 assert abs(threshold - .525) < 1e-9
 ```
 
-## Applied example verification
+A caller dictates an address slowly: apply longer timeout until expected fields are complete; after a direct yes/no reply respond sooner. Evaluate p95 audible latency and premature cutoff per speaker style, not global averages.
 
-- Recent within-turn pauses 200,300,400 ms average 300; multiplier 2 yields 600 ms, clamp between 350 and 1800 ms. Bootstrap default until enough samples; exclude end-of-turn silences and outliers. Combine completeness and prosody; compare cutoff/delay across speaking rates and adapt without unstable oscillation.
+## Control check
+
+Bound minimum and maximum thresholds and reset adaptive state at appropriate speaker/session boundaries. Test unusual pause patterns to prevent drift toward excessive silence or cutoffs.

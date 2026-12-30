@@ -9,19 +9,9 @@ related: [agent-execution-and-harness, fde-case-exercise, roadmap-harness-engine
 status: reviewed
 ---
 
-## Underlying mechanism
+Use a measurable repair criterion, observe failing test, propose patch, run test and repeat under a budget. Record monotonic progress where possible; repeated identical errors trigger alternate diagnosis or termination. Test no-progress and timeout behavior.
 
 Loop engineering designs observe-act-verify cycles with measurable progress, retry policy and termination. Feedback quality determines whether iteration converges; repeated correlated errors can compound. State and artifacts must survive recovery.
-
-## Customer decision and evidence
-
-A test fails after code generation. Feed the concrete failure, revise once and rerun tests; if progress stalls diagnose environment or requirement. Record attempts and cap costs rather than accumulating unbounded retries.
-
-## Decision checkpoint
-
-Convergence test — Inject repeated tool errors and verify loop stops on declining progress, budget or explicit escalation. Store intermediate artifacts so a restart continues safely rather than repeating successful effects.
-
-## Common questions and worked examples
 
 A stronger model cannot fix an unconstrained or broken feedback loop reliably. Verify completion against task criteria or authoritative records, not a success string. On budget expiry persist state and return bounded failure/escalation; no automatic expansion of authority.
 
@@ -29,6 +19,8 @@ Passing full tool output can exceed context and expose untrusted data; select va
 
 Track repeated same failure and total cost.
 
-## Applied example verification
+A test fails after code generation. Feed the concrete failure, revise once and rerun tests; if progress stalls diagnose environment or requirement. Record attempts and cap costs rather than accumulating unbounded retries.
 
-- Use a measurable repair criterion, observe failing test, propose patch, run test and repeat under a budget. Record monotonic progress where possible; repeated identical errors trigger alternate diagnosis or termination. Test no-progress and timeout behavior.
+## Convergence test
+
+Inject repeated tool errors and verify loop stops on declining progress, budget or explicit escalation. Store intermediate artifacts so a restart continues safely rather than repeating successful effects.

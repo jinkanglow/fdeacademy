@@ -9,8 +9,10 @@ related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-what-i
 status: reviewed
 ---
 
+Support pipeline assigns triage, evidence lookup, drafting and independent review distinct outputs and permissions. Coordinator validates artifacts and routes unresolved cases. Compare with single-agent baseline, measure extra calls, cross-agent contradictions and quality; shared facts need provenance.
+
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="ma-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
     <filter id="ma-glow"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -32,106 +34,96 @@ status: reviewed
     <ellipse cx="0" cy="-15" rx="35" ry="15" fill="#4a3828" stroke="#2a1810" stroke-width="0.5"/>
     <ellipse cx="0" cy="-25" rx="25" ry="10" fill="#5a4838" stroke="#3a2818" stroke-width="0.5"/>
     {/* Entrance holes */}
-    <ellipse cx="-15" cy="0" rx="5" ry="3" fill="#0d1117"/>
-    <ellipse cx="15" cy="0" rx="5" ry="3" fill="#0d1117"/>
-    <ellipse cx="0" cy="-8" rx="4" ry="2.5" fill="#0d1117"/>
+    <ellipse cx="-15" cy="0" rx="5" ry="3" fill="#0a1214"/>
+    <ellipse cx="15" cy="0" rx="5" ry="3" fill="#0a1214"/>
+    <ellipse cx="0" cy="-8" rx="4" ry="2.5" fill="#0a1214"/>
     <text x="0" y="-35" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a">COORDINATOR</text>
   </g>
   {/* PHEROMONE TRAILS — glowing paths */}
   <g opacity="0.4">
-    <path d="M345,340 C280,310 200,290 150,270" fill="none" stroke="#4aff8b" stroke-width="2" stroke-dasharray="4,3"/>
-    <path d="M375,340 C420,300 500,280 560,260" fill="none" stroke="#4a9eff" stroke-width="2" stroke-dasharray="4,3"/>
-    <path d="M360,330 C340,280 300,230 280,200" fill="none" stroke="#ff6b4a" stroke-width="2" stroke-dasharray="4,3"/>
+    <path d="M345,340 C280,310 200,290 150,270" fill="none" stroke="#3ddc84" stroke-width="2" stroke-dasharray="4,3"/>
+    <path d="M375,340 C420,300 500,280 560,260" fill="none" stroke="#62d2bd" stroke-width="2" stroke-dasharray="4,3"/>
+    <path d="M360,330 C340,280 300,230 280,200" fill="none" stroke="#ff7a5c" stroke-width="2" stroke-dasharray="4,3"/>
     <path d="M360,330 C390,270 440,220 470,190" fill="none" stroke="#c8a84a" stroke-width="2" stroke-dasharray="4,3"/>
   </g>
   {/* ANT AGENTS — small automatons on trails */}
   {/* Agent 1 (carrying a document) */}
   <g transform="translate(200,285)">
-    <ellipse cx="0" cy="0" rx="12" ry="6" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <circle cx="0" cy="-4" r="5" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
-    <circle cx="-2" cy="-5" r="1.5" fill="#4aff8b" opacity="0.8"/>
-    <circle cx="3" cy="-5" r="1.5" fill="#4aff8b" opacity="0.8"/>
+    <ellipse cx="0" cy="0" rx="12" ry="6" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="-4" r="5" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+    <circle cx="-2" cy="-5" r="1.5" fill="#3ddc84" opacity="0.8"/>
+    <circle cx="3" cy="-5" r="1.5" fill="#3ddc84" opacity="0.8"/>
     {/* Carrying resource */}
-    <rect x="-6" y="-14" width="12" height="6" rx="1" fill="#4aff8b" opacity="0.5" stroke="#4aff8b" stroke-width="0.3"/>
-    <text x="0" y="-9" text-anchor="middle" font-family="monospace" font-size="4" fill="#e8ecf0">DOC</text>
+    <rect x="-6" y="-14" width="12" height="6" rx="1" fill="#3ddc84" opacity="0.5" stroke="#3ddc84" stroke-width="0.3"/>
+    <text x="0" y="-9" text-anchor="middle" font-family="monospace" font-size="4" fill="#e0f0ee">DOC</text>
     {/* Legs */}
-    <line x1="-8" y1="2" x2="-14" y2="8" stroke="#3d4a5c" stroke-width="0.8"/>
-    <line x1="8" y1="2" x2="14" y2="8" stroke="#3d4a5c" stroke-width="0.8"/>
-    <line x1="-10" y1="0" x2="-16" y2="4" stroke="#3d4a5c" stroke-width="0.8"/>
-    <line x1="10" y1="0" x2="16" y2="4" stroke="#3d4a5c" stroke-width="0.8"/>
-    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">REVIEWER A</text>
+    <line x1="-8" y1="2" x2="-14" y2="8" stroke="#345258" stroke-width="0.8"/>
+    <line x1="8" y1="2" x2="14" y2="8" stroke="#345258" stroke-width="0.8"/>
+    <line x1="-10" y1="0" x2="-16" y2="4" stroke="#345258" stroke-width="0.8"/>
+    <line x1="10" y1="0" x2="16" y2="4" stroke="#345258" stroke-width="0.8"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#3ddc84">REVIEWER A</text>
   </g>
   {/* Agent 2 */}
   <g transform="translate(520,265)">
-    <ellipse cx="0" cy="0" rx="12" ry="6" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <circle cx="0" cy="-4" r="5" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
-    <circle cx="-2" cy="-5" r="1.5" fill="#4a9eff" opacity="0.8"/>
-    <circle cx="3" cy="-5" r="1.5" fill="#4a9eff" opacity="0.8"/>
-    <rect x="-6" y="-14" width="12" height="6" rx="1" fill="#4a9eff" opacity="0.5" stroke="#4a9eff" stroke-width="0.3"/>
-    <text x="0" y="-9" text-anchor="middle" font-family="monospace" font-size="4" fill="#e8ecf0">DOC</text>
-    <line x1="-8" y1="2" x2="-14" y2="8" stroke="#3d4a5c" stroke-width="0.8"/>
-    <line x1="8" y1="2" x2="14" y2="8" stroke="#3d4a5c" stroke-width="0.8"/>
-    <line x1="-10" y1="0" x2="-16" y2="4" stroke="#3d4a5c" stroke-width="0.8"/>
-    <line x1="10" y1="0" x2="16" y2="4" stroke="#3d4a5c" stroke-width="0.8"/>
-    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">REVIEWER B</text>
+    <ellipse cx="0" cy="0" rx="12" ry="6" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="-4" r="5" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+    <circle cx="-2" cy="-5" r="1.5" fill="#62d2bd" opacity="0.8"/>
+    <circle cx="3" cy="-5" r="1.5" fill="#62d2bd" opacity="0.8"/>
+    <rect x="-6" y="-14" width="12" height="6" rx="1" fill="#62d2bd" opacity="0.5" stroke="#62d2bd" stroke-width="0.3"/>
+    <text x="0" y="-9" text-anchor="middle" font-family="monospace" font-size="4" fill="#e0f0ee">DOC</text>
+    <line x1="-8" y1="2" x2="-14" y2="8" stroke="#345258" stroke-width="0.8"/>
+    <line x1="8" y1="2" x2="14" y2="8" stroke="#345258" stroke-width="0.8"/>
+    <line x1="-10" y1="0" x2="-16" y2="4" stroke="#345258" stroke-width="0.8"/>
+    <line x1="10" y1="0" x2="16" y2="4" stroke="#345258" stroke-width="0.8"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">REVIEWER B</text>
   </g>
   {/* Agent 3 (returning to nest) */}
   <g transform="translate(300,220)">
-    <ellipse cx="0" cy="0" rx="12" ry="6" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <circle cx="0" cy="-4" r="5" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
-    <circle cx="-2" cy="-5" r="1.5" fill="#ff6b4a" opacity="0.8"/>
-    <circle cx="3" cy="-5" r="1.5" fill="#ff6b4a" opacity="0.8"/>
-    <rect x="-6" y="-14" width="12" height="6" rx="1" fill="#ff6b4a" opacity="0.5" stroke="#ff6b4a" stroke-width="0.3"/>
-    <text x="0" y="-9" text-anchor="middle" font-family="monospace" font-size="4" fill="#e8ecf0">RES</text>
-    <line x1="-8" y1="2" x2="-14" y2="8" stroke="#3d4a5c" stroke-width="0.8"/>
-    <line x1="8" y1="2" x2="14" y2="8" stroke="#3d4a5c" stroke-width="0.8"/>
-    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b4a">WRITER</text>
+    <ellipse cx="0" cy="0" rx="12" ry="6" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="-4" r="5" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+    <circle cx="-2" cy="-5" r="1.5" fill="#ff7a5c" opacity="0.8"/>
+    <circle cx="3" cy="-5" r="1.5" fill="#ff7a5c" opacity="0.8"/>
+    <rect x="-6" y="-14" width="12" height="6" rx="1" fill="#ff7a5c" opacity="0.5" stroke="#ff7a5c" stroke-width="0.3"/>
+    <text x="0" y="-9" text-anchor="middle" font-family="monospace" font-size="4" fill="#e0f0ee">RES</text>
+    <line x1="-8" y1="2" x2="-14" y2="8" stroke="#345258" stroke-width="0.8"/>
+    <line x1="8" y1="2" x2="14" y2="8" stroke="#345258" stroke-width="0.8"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff7a5c">WRITER</text>
   </g>
   {/* Agent 4 */}
   <g transform="translate(450,200)">
-    <ellipse cx="0" cy="0" rx="12" ry="6" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <circle cx="0" cy="-4" r="5" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    <ellipse cx="0" cy="0" rx="12" ry="6" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="-4" r="5" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
     <circle cx="-2" cy="-5" r="1.5" fill="#c8a84a" opacity="0.8"/>
     <circle cx="3" cy="-5" r="1.5" fill="#c8a84a" opacity="0.8"/>
-    <line x1="-8" y1="2" x2="-14" y2="8" stroke="#3d4a5c" stroke-width="0.8"/>
-    <line x1="8" y1="2" x2="14" y2="8" stroke="#3d4a5c" stroke-width="0.8"/>
+    <line x1="-8" y1="2" x2="-14" y2="8" stroke="#345258" stroke-width="0.8"/>
+    <line x1="8" y1="2" x2="14" y2="8" stroke="#345258" stroke-width="0.8"/>
     <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#c8a84a">CODER</text>
   </g>
   {/* RESOURCE PILES at destinations */}
   <g transform="translate(150,260)">
-    <rect x="-8" y="-5" width="16" height="10" rx="1" fill="#354050" stroke="#4aff8b" stroke-width="0.5"/>
-    <rect x="-6" y="-8" width="12" height="6" rx="1" fill="#354050" stroke="#4aff8b" stroke-width="0.3" opacity="0.6"/>
+    <rect x="-8" y="-5" width="16" height="10" rx="1" fill="#2e4448" stroke="#3ddc84" stroke-width="0.5"/>
+    <rect x="-6" y="-8" width="12" height="6" rx="1" fill="#2e4448" stroke="#3ddc84" stroke-width="0.3" opacity="0.6"/>
   </g>
   <g transform="translate(560,245)">
-    <rect x="-8" y="-5" width="16" height="10" rx="1" fill="#354050" stroke="#4a9eff" stroke-width="0.5"/>
-    <rect x="-6" y="-8" width="12" height="6" rx="1" fill="#354050" stroke="#4a9eff" stroke-width="0.3" opacity="0.6"/>
+    <rect x="-8" y="-5" width="16" height="10" rx="1" fill="#2e4448" stroke="#62d2bd" stroke-width="0.5"/>
+    <rect x="-6" y="-8" width="12" height="6" rx="1" fill="#2e4448" stroke="#62d2bd" stroke-width="0.3" opacity="0.6"/>
   </g>
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 11</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">ANT COLONY</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Specialized agents follow trails, carry resources, coordinate at nest</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">4 agents · coordinator · pheromone trails</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 11</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">ANT COLONY</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Specialized agents follow trails, carry resources, coordinate at nest</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">4 agents · coordinator · pheromone trails</text>
 </svg>
 <figcaption>Multi-agent systems as an ant colony: each automaton ant is a specialized agent (reviewer, writer, coder) following pheromone trails between resource piles and the central coordinator nest. Work divides by capability; coordination happens through shared state.</figcaption>
 </figure>
 
-## Underlying mechanism
-
 Multiple agents can divide work by capability or independent subtask. Coordination adds communication, shared state consistency, deadline and failure obligations. Parallel calls help only when tasks can run independently and merge reliably.
-
-## Customer decision and evidence
-
-Two agents review different documents; a coordinator merges claims with source provenance. If both modify the same record, use version checks or designate a writer. Compare against single-agent or parallel deterministic calls.
-
-## Decision checkpoint
-
-Concurrency test — Deliver two competing writes from separate agents with different record versions. Exactly one permitted transition should succeed; the loser reconciles or re-plans, not overwrite the winner silently.
-
-## Common questions and worked examples
 
 Multiple agents are helpful only when decomposition, specialization or parallel work improve verified outcomes; independent noncommunicating components may be an ensemble rather than coordinated multi-agent workflow, depending on terminology. Coding tasks suit parallel independent review but competing edits risk conflicts. Temperature zero does not make distributed tools, routing, concurrency or model runtime deterministic.
 
 Existing orchestrators can provide task/state primitives; coordination semantics still need design. Example two agents independently validate API and data model, coordinator compares constraints and merges one owner per file. Measure total time, tokens, conflicts and correctness against one agent.
 
-## Applied example verification
+Two agents review different documents; a coordinator merges claims with source provenance. If both modify the same record, use version checks or designate a writer. Compare against single-agent or parallel deterministic calls.
 
-- Support pipeline assigns triage, evidence lookup, drafting and independent review distinct outputs and permissions. Coordinator validates artifacts and routes unresolved cases. Compare with single-agent baseline, measure extra calls, cross-agent contradictions and quality; shared facts need provenance.
+## Concurrency test
+
+Deliver two competing writes from separate agents with different record versions. Exactly one permitted transition should succeed; the loser reconciles or re-plans, not overwrite the winner silently.

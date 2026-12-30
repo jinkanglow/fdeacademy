@@ -9,24 +9,16 @@ related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-react-
 status: reviewed
 ---
 
-## Underlying mechanism
+Plan two independent source lookups for regional revenue, then normalize currencies and reporting periods before calculating ratios. Save intermediate values with sources and replan if periods differ. Verify dependencies, date alignment, arithmetic and budget; avoid trusting stale numeric observations.
 
 Planning builds an explicit sequence or dependency graph before execution; executor carries out steps and may replan on unexpected observations. Up-front plans aid coordination but can become stale when the environment changes.
 
-## Customer decision and evidence
-
-A migration plan expects database schema v1 but detects v2 during execution. Stop affected steps, revalidate dependencies and obtain fresh authorization for changed operations. Test plan invalidation and rollback of partial work.
-
-## Decision checkpoint
-
-Replanning rule — Every plan step records its input version and dependency outcomes. If precondition fails, pause only affected work and re-evaluate scope; never replay committed actions without status reconciliation.
-
-## Common questions and worked examples
-
-Planner and executor may use same or distinct models; executor can be a bounded agent or deterministic function. Replanning is optional when fixed plan robust, useful after changing dependencies. Cap replans/total elapsed time and require evidence of progress; keep completed actions immutable until explicitly compensated.
+Planner and executor may use same or distinct models; executor can be a bounded agent or deterministic function. Replanning is optional when fixed plan reliable, useful after changing dependencies. Cap replans/total elapsed time and require evidence of progress; keep completed actions immutable until explicitly compensated.
 
 Example deployment plan tests then stages release; test failure invalidates release step, replan repair and retest without redoing already verified independent work. Compare planner overhead with simpler loop and measure replan frequency, stale plans, recovery and side effects.
 
-## Applied example verification
+A migration plan expects database schema v1 but detects v2 during execution. Stop affected steps, revalidate dependencies and obtain fresh authorization for changed operations. Test plan invalidation and rollback of partial work.
 
-- Plan two independent source lookups for regional revenue, then normalize currencies and reporting periods before calculating ratios. Save intermediate values with sources and replan if periods differ. Verify dependencies, date alignment, arithmetic and budget; avoid trusting stale numeric observations.
+## Replanning rule
+
+Every plan step records its input version and dependency outcomes. If precondition fails, pause only affected work and re-evaluate scope; never replay committed actions without status reconciliation.

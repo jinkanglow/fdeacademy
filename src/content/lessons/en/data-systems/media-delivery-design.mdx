@@ -1,0 +1,125 @@
+---
+title: Design Media Delivery Systems
+description: Compare recorded playback, creator uploads and interactive calls.
+section: data-systems
+order: 20
+difficulty: intermediate
+estimatedMinutes: 14
+related: [api-design-patterns, data-intensive-systems, systems-performance-engineering]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="med-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="med-light" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#ffe87a" stop-opacity="0.5"/><stop offset="100%" stop-color="#ffe87a" stop-opacity="0"/></linearGradient>
+    <filter id="med-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="360" cy="420" rx="300" ry="35" fill="#081012" opacity="0.4"/>
+  {/* FILM PROJECTOR — left-center */}
+  <g transform="translate(240,240)">
+    {/* Projector body */}
+    <path d="M-50,-10 L0,-35 L50,-10 L0,15 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-50,-10 L-50,30 L0,55 L0,15 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M50,-10 L50,30 L0,55 L0,15 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Lens */}
+    <ellipse cx="30" cy="-5" rx="8" ry="10" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <ellipse cx="32" cy="-5" rx="5" ry="7" fill="#4a7078"/>
+    <circle cx="33" cy="-5" r="3" fill="#ffe87a" opacity="0.4" filter="url(#med-glow)"/>
+    {/* Light beam */}
+    <path d="M40,-5 L180,-60 L180,20 Z" fill="url(#med-light)" opacity="0.25"/>
+    {/* Top reel */}
+    <ellipse cx="-20" cy="-45" rx="25" ry="12" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="-20" cy="-45" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    {/* Reel spokes */}
+    <line x1="-20" y1="-52" x2="-20" y2="-38" stroke="#806020" stroke-width="0.5"/>
+    <line x1="-27" y1="-45" x2="-13" y2="-45" stroke="#806020" stroke-width="0.5"/>
+    {/* Bottom reel (take-up) */}
+    <ellipse cx="20" cy="-35" rx="20" ry="10" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="20" cy="-35" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    {/* Film strip connecting reels */}
+    <path d="M-20,-33 C-10,-25 10,-25 20,-25" fill="none" stroke="#4a3028" stroke-width="2"/>
+    <text x="0" y="72" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.3">PROJECTOR</text>
+  </g>
+  {/* PROJECTION SCREEN — right side */}
+  <g transform="translate(500,180)">
+    {/* Screen frame */}
+    <rect x="-60" y="-50" width="120" height="90" rx="2" fill="#1a2a2e" stroke="#243438" stroke-width="0.5"/>
+    <rect x="-55" y="-45" width="110" height="80" rx="1" fill="#f0e8d8" opacity="0.9"/>
+    {/* Projected image (abstract bars) */}
+    <rect x="-45" y="-35" width="30" height="20" rx="1" fill="#62d2bd" opacity="0.3"/>
+    <rect x="-10" y="-35" width="50" height="20" rx="1" fill="#3ddc84" opacity="0.2"/>
+    <rect x="-45" y="-10" width="90" height="8" rx="1" fill="#c8a84a" opacity="0.15"/>
+    <rect x="-45" y="2" width="60" height="8" rx="1" fill="#62d2bd" opacity="0.2"/>
+    <rect x="-45" y="14" width="75" height="8" rx="1" fill="#3ddc84" opacity="0.15"/>
+    {/* Stand */}
+    <rect x="-3" y="40" width="6" height="50" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+    <text x="0" y="105" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.3">SCREEN</text>
+  </g>
+  {/* SWITCHBOARD — below projector */}
+  <g transform="translate(240,370)">
+    <path d="M-45,0 L0,-18 L45,0 L0,18 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.4"/>
+    <path d="M-45,0 L-45,15 L0,33 L0,18 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+    <path d="M45,0 L45,15 L0,33 L0,18 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.4"/>
+    {/* Plugs/jacks */}
+    <circle cx="-20" cy="-4" r="3" fill="#0a1a1e" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="-5" cy="-8" r="3" fill="#0a1a1e" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="10" cy="-6" r="3" fill="#0a1a1e" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="25" cy="-2" r="3" fill="#0a1a1e" stroke="#243438" stroke-width="0.3"/>
+    {/* Patch cables */}
+    <path d="M-20,-4 C-15,-15 5,-18 10,-6" fill="none" stroke="#62d2bd" stroke-width="1.5"/>
+    <path d="M-5,-8 C0,-20 20,-15 25,-2" fill="none" stroke="#c8a84a" stroke-width="1.5"/>
+    <text x="0" y="46" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">DISTRIBUTION</text>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">FILM PROJECTOR AND SWITCHBOARD</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Ingest → Encode → Store → Route → Stream</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">encode · cache · deliver</text>
+</svg>
+<figcaption>Media delivery as a film projector: reels hold encoded content, the lens projects it onto a screen, and the switchboard below routes streams to different viewers through patch cables.</figcaption>
+</figure>
+
+Compare recorded playback, creator uploads and interactive calls.
+
+## Music playback
+
+For a Spotify-style player, a listener starts a playlist on a phone and resumes on a laptop. Decide which state must follow the listener and which data can stay on the device.
+
+Resolve rights by listener region before serving a playlist. Prefetch the next track near the end of the current one. Keep playback position separate from the audio files.
+
+A player requests a playlist and receives track IDs with short-lived playback grants. For 1,000 listeners at 160 kilobits per second, plan for 160 megabits per second before overhead. Refresh expired grants before playback and skip tracks whose rights have changed.
+
+**Test.** Switch devices during playback and measure resume error and the gap between tracks.
+
+## On-demand video
+
+Encode each title at several bitrates and distribute segments through edge caches. The player selects a bitrate using recent throughput and buffer depth. A larger buffer tolerates interruptions but delays startup.
+
+A two-second segment at 4 megabits per second contains about one megabyte. Serve a manifest listing the available representations. If downloads repeatedly take longer than two seconds, reduce bitrate before the buffer empties. Retry a missing segment from another edge.
+
+**Test.** Throttle a connection halfway through a film. Compare startup time, stalls and quality changes.
+
+## Creator uploads
+
+Accept resumable chunks, verify the assembled file and queue transcoding by upload ID. Publish only playable renditions after content checks. Keep failed jobs visible to creators.
+
+A 1 GB upload split into 10 MB parts needs 100 parts using decimal units. Return the missing part numbers on reconnect. Verify the manifest before queuing work. Track the time from upload completion to the first playable rendition.
+
+**Test.** Retry the final chunk and interrupt transcoding. Verify one published asset and a recoverable processing state.
+
+### Canva’s media migration
+
+Canva reported 50 million uploads a day. During a migration from MySQL to DynamoDB, the team used queue messages to identify media records that needed copying. Workers read the current record from the MySQL primary. Creates and updates took priority over reads, and a background scan started with recent media.
+
+**Replay the migration.** Queue two edits to one asset and deliver the older notification last. Compare copying the payload in each notification with fetching current state. Measure how long a newly uploaded asset takes to appear in the destination while the background scan runs.
+
+[Canva Engineering](https://www.canva.dev/blog/engineering/from-zero-to-50-million-uploads-per-day-scaling-media-at-canva/)
+
+## Video meetings
+
+A forwarding server receives each participant’s streams and selects layers for each viewer. Prioritize audio during congestion. Unlike recorded playback, delayed frames quickly lose value.
+
+Ten participants each send a 1 megabit per second video stream. Forwarding every stream to nine others requires about 90 megabits per second of server egress. Subscribe to the active speaker at full quality and use lower layers for thumbnails. Restore subscriptions after reconnect.
+
+**Test.** Reduce one viewer’s bandwidth in a ten-person call. Measure audio gaps and confirm other viewers retain their quality.

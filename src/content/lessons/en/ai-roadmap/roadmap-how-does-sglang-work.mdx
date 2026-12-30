@@ -9,24 +9,16 @@ related: [model-runtime-and-adaptation, model-deployment, roadmap-how-does-vllm-
 status: reviewed
 ---
 
-## Underlying mechanism
+For three token sequences sharing a 1000-token prefix with distinct suffixes, radix-tree caching can reuse common KV and branch at divergence. Combine structured decoding and continuous batching with cache-aware scheduling; measure cached token fraction, fairness, JSON validity and cold/warm latency. Test version changes and eviction.
 
 SGLang offers model serving and inference programming capabilities; prefix-tree based caching can reuse shared computation across requests under supported configurations. Reuse depends on exact eligible token prefixes and eviction. Scheduling effects are workload specific.
-
-## Customer decision and evidence
-
-For repeated policy prompt prefixes, compare cache hit and uncached requests, including tenant-specific changes. Measure memory pressure and goodput. Verify structured decoding and model compatibility under pinned versions; no assumption of cross-tenant answer reuse.
-
-## Decision checkpoint
-
-Caching test — Query identical then changed prefix, verify expected hit behavior and no cross-scope state leakage. Compare cache memory churn and total request cost as prefix diversity grows.
-
-## Common questions and worked examples
 
 Prefix caching/RadixAttention-like features and defaults vary by SGLang version/configuration; verify and measure hits rather than assume always on. Full KV memory may trigger eviction, retraction/recompute, queuing or rejection depending on scheduler; ensure delay bounded. Continuous batching is shared across serving engines.
 
 Structured decoding can incur grammar overhead, but fewer invalid outputs/retries may improve end-to-end time. Vision model serving depends on supported architecture. Test exact eligible prefix reuse, diverse prefixes and cancelled requests; benchmark structured constrained vs retry parser and multimodal workload separately with target version/hardware.
 
-## Applied example verification
+For repeated policy prompt prefixes, compare cache hit and uncached requests, including tenant-specific changes. Measure memory pressure and goodput. Verify structured decoding and model compatibility under pinned versions; no assumption of cross-tenant answer reuse.
 
-- For three token sequences sharing a 1000-token prefix with distinct suffixes, radix-tree caching can reuse common KV and branch at divergence. Combine structured decoding and continuous batching with cache-aware scheduling; measure cached token fraction, fairness, JSON validity and cold/warm latency. Test version changes and eviction.
+## Caching test
+
+Query identical then changed prefix, verify expected hit behavior and no cross-scope state leakage. Compare cache memory churn and total request cost as prefix diversity grows.

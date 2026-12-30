@@ -1,0 +1,5 @@
+---
+import { locales } from '../../../data/curriculum'
+export function getStaticPaths(){ return locales.map(locale => ({params:{locale}})) }
+return Astro.redirect('/'+Astro.params.locale+'/discover')
+---

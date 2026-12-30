@@ -9,24 +9,16 @@ related: [model-engineering, model-selection-and-inference, roadmap-autoregressi
 status: reviewed
 ---
 
-## Underlying mechanism
+Shift a token sequence by one position to create self-supervised labels; no manual class annotation is needed. If the target token probability rises from 0.01 to 0.2, loss decreases from 4.605 to 1.609 nats. Track token count, deduplication, held-out perplexity and contamination; a low pretraining loss does not demonstrate instruction-following.
 
 Pretraining uses large corpora and a self-supervised prediction objective. Corpus quality, deduplication, tokenization, sampling mixtures and compute determine the learned distribution. Lower loss on a corpus does not establish domain truth or policy compliance.
-
-## Customer decision and evidence
-
-Inspect leakage between corpus and evaluation. For sensitive customer data, establish data rights and versioning before adaptation. Use retrieval for changing authoritative facts and evaluate held-out outcomes for any training change.
-
-## Decision checkpoint
-
-Data decision — If a new domain has rare jargon but authoritative retrieval already resolves factual queries, further pretraining must demonstrate incremental capability or lower inference cost to justify specialized data and compute.
-
-## Common questions and worked examples
 
 A base model can generate dialogue but may not reliably follow roles, refuse or call tools; instruction/post-training and application controls provide behavior. Dataset size ranges widely by model and disclosure, often measured in tokens rather than documents. Pretraining learns generalizable patterns and can memorize duplicates or rare strings.
 
 More low-quality or repeated data is not necessarily better; source mix, deduplication, curriculum, tokenizer and compute constraints matter. For a toy three-class next-token distribution assigning target p=.25, cross-entropy=-ln .25≈1.386; improving to .5 reduces loss to .693, without proving factual correctness. Most enterprises should compare suitable existing models, retrieval and adaptation before pretraining from scratch; do so only when data rights, distinctive capability and economic evidence justify it.
 
-## Applied example verification
+Inspect leakage between corpus and evaluation. For sensitive customer data, establish data rights and versioning before adaptation. Use retrieval for changing authoritative facts and evaluate held-out outcomes for any training change.
 
-- Shift a token sequence by one position to create self-supervised labels; no manual class annotation is needed. If the target token probability rises from 0.01 to 0.2, loss decreases from 4.605 to 1.609 nats. Track token count, deduplication, held-out perplexity and contamination; a low pretraining loss does not demonstrate instruction-following.
+## Data decision
+
+If a new domain has rare jargon but authoritative retrieval already resolves factual queries, further pretraining must demonstrate incremental capability or lower inference cost to justify specialized data and compute.

@@ -9,19 +9,9 @@ related: [training-and-context-mechanics, agent-execution-and-harness, roadmap-s
 status: reviewed
 ---
 
-## Underlying mechanism
+Give a model balanced demonstrations of support-ticket urgency including ambiguous cases. Compare zero-shot, few-shot and shuffled-label examples on disjoint records. Parameters remain frozen; prompt examples condition next-token predictions. Evaluate label-order bias, changes in examples and context cost.
 
 Zero-shot provides instructions, few-shot provides demonstrations. In-context learning changes conditional predictions without changing stored parameters. Examples can communicate label semantics, format and boundary cases, but selection and order matter.
-
-## Customer decision and evidence
-
-Use a small set of representative positive, negative and ambiguous examples for classification. Test unseen categories, shuffled ordering and conflicting instructions. Remove examples that consume budget without improving held-out outcomes.
-
-## Decision checkpoint
-
-Ablation — Compare zero-, one- and few-shot variants with the same held-out cases and shuffle examples. Retain examples only when benefit persists beyond nearby memorized cases.
-
-## Common questions and worked examples
 
 Examples influence predictions through context, with no gradient update in standard in-context learning. Appropriate count depends on complexity, representativeness and budget; no universal optimum. Zero-shot is enough when instructions and label semantics are clear.
 
@@ -29,6 +19,8 @@ Order and recency may shift output. Construct an intent classifier with two demo
 
 Avoid leaking test examples into prompts or transferring another tenant's sensitive examples.
 
-## Applied example verification
+Use a small set of representative positive, negative and ambiguous examples for classification. Test unseen categories, shuffled ordering and conflicting instructions. Remove examples that consume budget without improving held-out outcomes.
 
-- Give a model balanced demonstrations of support-ticket urgency including ambiguous cases. Compare zero-shot, few-shot and shuffled-label examples on disjoint records. Parameters remain frozen; prompt examples condition next-token predictions. Evaluate label-order bias, changes in examples and context cost.
+## Ablation
+
+Compare zero-, one- and few-shot variants with the same held-out cases and shuffle examples. Retain examples only when benefit persists beyond nearby memorized cases.

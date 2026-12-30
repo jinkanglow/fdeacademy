@@ -9,19 +9,9 @@ related: [model-runtime-and-adaptation, model-deployment, roadmap-kv-cache-in-ll
 status: reviewed
 ---
 
-## Underlying mechanism
+For block size 16 and sequences of 17,33,48 tokens, allocate 2+3+3=8 blocks or 128 slots for 98 tokens, waste 30. Fixed maximum 64 each reserves 192. Logical block tables allow noncontiguous physical allocation; shared prefixes need matching identity and reference counting with copy-on-write. Test eviction and cancellation.
 
 PagedAttention organizes KV cache in fixed-size blocks and maps logical token positions to physical blocks. It reduces waste from allocating maximum contiguous sequences and permits flexible sharing where safe. Last-block slack and bookkeeping remain.
-
-## Customer decision and evidence
-
-For block size 16 and a 17-token sequence, two blocks reserve 32 slots; 15 unused. Compare against reservation of maximum context, memory high-water mark and goodput. Page size, prefix reuse and allocator behavior depend on runtime.
-
-## Decision checkpoint
-
-Stress test — Alternate very short and near-limit sequences, measure block utilization and eviction. Ensure cancelled requests release blocks and prefix sharing does not expose another tenant's state.
-
-## Common questions and worked examples
 
 Paging changes physical allocation/fragmentation, not theoretical bytes per KV token. Dynamic output length unknown, contiguous maximum reservation wastes unused capacity and reallocation costly; block allocation grows as needed. Last block slack, metadata and shared prefix copy-on-write still consume memory.
 
@@ -29,7 +19,7 @@ PagedAttention is an algorithm/approach associated with vLLM, not the engine its
 
 Compare static max reservation, block size and churn under mixed workloads; cancel requests and verify blocks reclaimed.
 
-### Reproducible calculation and test
+## Run the calculation
 
 A fixed-block layout reduces maximum reservations but leaves final-block slack.
 
@@ -41,6 +31,8 @@ used = sum(lengths)
 assert (allocated,used,allocated-used) == (80,64,16)
 ```
 
-## Applied example verification
+For block size 16 and a 17-token sequence, two blocks reserve 32 slots; 15 unused. Compare against reservation of maximum context, memory high-water mark and goodput. Page size, prefix reuse and allocator behavior depend on runtime.
 
-- For block size 16 and sequences of 17,33,48 tokens, allocate 2+3+3=8 blocks or 128 slots for 98 tokens, waste 30. Fixed maximum 64 each reserves 192. Logical block tables allow noncontiguous physical allocation; shared prefixes need matching identity and reference counting with copy-on-write. Test eviction and cancellation.
+## Stress test
+
+Alternate very short and near-limit sequences, measure block utilization and eviction. Ensure cancelled requests release blocks and prefix sharing does not expose another tenant's state.

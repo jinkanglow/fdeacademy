@@ -12,59 +12,59 @@ status: reviewed
 Dimensional modeling is a way to present business processes so people can ask consistent questions across useful slices of time and context. It is not a rule that every dataset must be a star schema, and it does not replace normalized operational models. Its value comes from explicit grain, understandable facts, reusable dimensions, and controlled history.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="dm-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="dm-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
     <linearGradient id="dm-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
   </defs>
 
   {/* FILING CABINET — central fact table as deep center drawer */}
   <g transform="translate(360,240)">
     {/* Cabinet body */}
-    <path d="M-60,-140 L0,-170 L60,-140 L60,100 L0,130 L-60,100 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M60,-140 L60,100 L0,130 L0,-170 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-60,-140 L0,-170 L60,-140 L0,-110 Z" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-60,-140 L0,-170 L60,-140 L60,100 L0,130 L-60,100 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M60,-140 L60,100 L0,130 L0,-170 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-60,-140 L0,-170 L60,-140 L0,-110 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
 
     {/* FACT TABLE DRAWER — deepest, center, highlighted */}
     <g transform="translate(0,-20)">
-      <path d="M-50,0 L0,-15 L50,0 L0,15 Z" fill="#4a5a6e" stroke="#4a9eff" stroke-width="0.8"/>
-      <path d="M-50,0 L-50,30 L0,45 L0,15 Z" fill="#3d4a5c" stroke="#4a9eff" stroke-width="0.5"/>
-      <path d="M50,0 L50,30 L0,45 L0,15 Z" fill="#2a3040" stroke="#4a9eff" stroke-width="0.5"/>
+      <path d="M-50,0 L0,-15 L50,0 L0,15 Z" fill="#3e6068" stroke="#62d2bd" stroke-width="0.8"/>
+      <path d="M-50,0 L-50,30 L0,45 L0,15 Z" fill="#345258" stroke="#62d2bd" stroke-width="0.5"/>
+      <path d="M50,0 L50,30 L0,45 L0,15 Z" fill="#243438" stroke="#62d2bd" stroke-width="0.5"/>
       <ellipse cx="0" cy="12" rx="8" ry="3" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
-      <rect x="-18" y="-8" width="36" height="10" rx="1" fill="#4a9eff" opacity="0.2" stroke="#4a9eff" stroke-width="0.3"/>
-      <text x="0" y="0" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">FACT: Sales</text>
+      <rect x="-18" y="-8" width="36" height="10" rx="1" fill="#62d2bd" opacity="0.2" stroke="#62d2bd" stroke-width="0.3"/>
+      <text x="0" y="0" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">FACT: Sales</text>
     </g>
 
     {/* DIMENSION DRAWERS — shallower, flanking */}
     {/* Dim: Time (top) */}
     <g transform="translate(0,-80)">
-      <path d="M-45,0 L0,-12 L45,0 L0,12 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M-45,0 L-45,18 L0,30 L0,12 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M45,0 L45,18 L0,30 L0,12 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.4"/>
+      <path d="M-45,0 L0,-12 L45,0 L0,12 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M-45,0 L-45,18 L0,30 L0,12 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M45,0 L45,18 L0,30 L0,12 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.4"/>
       <ellipse cx="0" cy="8" rx="6" ry="2.5" fill="url(#dm-brass)" stroke="#806020" stroke-width="0.2"/>
       <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">DIM: Time</text>
     </g>
     {/* Dim: Product */}
     <g transform="translate(0,-45)">
-      <path d="M-45,0 L0,-12 L45,0 L0,12 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M-45,0 L-45,18 L0,30 L0,12 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M45,0 L45,18 L0,30 L0,12 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.4"/>
+      <path d="M-45,0 L0,-12 L45,0 L0,12 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M-45,0 L-45,18 L0,30 L0,12 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M45,0 L45,18 L0,30 L0,12 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.4"/>
       <ellipse cx="0" cy="8" rx="6" ry="2.5" fill="url(#dm-brass)" stroke="#806020" stroke-width="0.2"/>
       <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">DIM: Product</text>
     </g>
     {/* Dim: Customer */}
     <g transform="translate(0,30)">
-      <path d="M-45,0 L0,-12 L45,0 L0,12 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M-45,0 L-45,18 L0,30 L0,12 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M45,0 L45,18 L0,30 L0,12 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.4"/>
+      <path d="M-45,0 L0,-12 L45,0 L0,12 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M-45,0 L-45,18 L0,30 L0,12 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M45,0 L45,18 L0,30 L0,12 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.4"/>
       <ellipse cx="0" cy="8" rx="6" ry="2.5" fill="url(#dm-brass)" stroke="#806020" stroke-width="0.2"/>
       <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">DIM: Customer</text>
     </g>
     {/* Dim: Store */}
     <g transform="translate(0,65)">
-      <path d="M-45,0 L0,-12 L45,0 L0,12 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M-45,0 L-45,18 L0,30 L0,12 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
-      <path d="M45,0 L45,18 L0,30 L0,12 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.4"/>
+      <path d="M-45,0 L0,-12 L45,0 L0,12 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M-45,0 L-45,18 L0,30 L0,12 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+      <path d="M45,0 L45,18 L0,30 L0,12 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.4"/>
       <ellipse cx="0" cy="8" rx="6" ry="2.5" fill="url(#dm-brass)" stroke="#806020" stroke-width="0.2"/>
       <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">DIM: Store</text>
     </g>
@@ -72,9 +72,9 @@ Dimensional modeling is a way to present business processes so people can ask co
 
   {/* MEASURING RULERS — alongside cabinet */}
   <g transform="translate(460,180)">
-    <rect x="0" y="-80" width="8" height="200" rx="1" fill="url(#dm-steel)" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="0" y="-80" width="8" height="200" rx="1" fill="url(#dm-steel)" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Tick marks */}
-    <g stroke="#4a5a6e" stroke-width="0.4">
+    <g stroke="#3e6068" stroke-width="0.4">
       <line x1="8" y1="-70" x2="14" y2="-70"/><line x1="8" y1="-50" x2="12" y2="-50"/>
       <line x1="8" y1="-30" x2="14" y2="-30"/><line x1="8" y1="-10" x2="12" y2="-10"/>
       <line x1="8" y1="10" x2="14" y2="10"/><line x1="8" y1="30" x2="12" y2="30"/>
@@ -82,41 +82,41 @@ Dimensional modeling is a way to present business processes so people can ask co
       <line x1="8" y1="90" x2="14" y2="90"/><line x1="8" y1="110" x2="12" y2="110"/>
     </g>
     {/* Depth labels */}
-    <text x="18" y="-67" font-family="monospace" font-size="5" fill="#5a6b80">grain</text>
-    <text x="18" y="-27" font-family="monospace" font-size="5" fill="#5a6b80">measures</text>
-    <text x="18" y="13" font-family="monospace" font-size="5" fill="#5a6b80">keys</text>
-    <text x="18" y="53" font-family="monospace" font-size="5" fill="#5a6b80">attributes</text>
+    <text x="18" y="-67" font-family="monospace" font-size="5" fill="#4a7078">grain</text>
+    <text x="18" y="-27" font-family="monospace" font-size="5" fill="#4a7078">measures</text>
+    <text x="18" y="13" font-family="monospace" font-size="5" fill="#4a7078">keys</text>
+    <text x="18" y="53" font-family="monospace" font-size="5" fill="#4a7078">attributes</text>
   </g>
 
   {/* STAR SCHEMA VIEW — from above, shown as overlay */}
   <g transform="translate(170,200)">
-    <text x="0" y="-60" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">STAR VIEW</text>
+    <text x="0" y="-60" text-anchor="middle" font-family="monospace" font-size="7" fill="#3e6068">STAR VIEW</text>
     {/* Center fact */}
-    <rect x="-18" y="-18" width="36" height="20" rx="3" fill="#0d1117" stroke="#4a9eff" stroke-width="0.8"/>
-    <text x="0" y="-5" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">FACT</text>
+    <rect x="-18" y="-18" width="36" height="20" rx="3" fill="#0a1214" stroke="#62d2bd" stroke-width="0.8"/>
+    <text x="0" y="-5" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">FACT</text>
     {/* Dimension arms */}
     <line x1="0" y1="-18" x2="0" y2="-45" stroke="#c8a84a" stroke-width="0.8"/>
-    <rect x="-12" y="-55" width="24" height="12" rx="2" fill="#0d1117" stroke="#c8a84a" stroke-width="0.5"/>
+    <rect x="-12" y="-55" width="24" height="12" rx="2" fill="#0a1214" stroke="#c8a84a" stroke-width="0.5"/>
     <text x="0" y="-47" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">Time</text>
 
     <line x1="18" y1="-8" x2="45" y2="-8" stroke="#c8a84a" stroke-width="0.8"/>
-    <rect x="45" y="-14" width="28" height="12" rx="2" fill="#0d1117" stroke="#c8a84a" stroke-width="0.5"/>
+    <rect x="45" y="-14" width="28" height="12" rx="2" fill="#0a1214" stroke="#c8a84a" stroke-width="0.5"/>
     <text x="59" y="-6" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">Product</text>
 
     <line x1="0" y1="2" x2="0" y2="25" stroke="#c8a84a" stroke-width="0.8"/>
-    <rect x="-15" y="25" width="30" height="12" rx="2" fill="#0d1117" stroke="#c8a84a" stroke-width="0.5"/>
+    <rect x="-15" y="25" width="30" height="12" rx="2" fill="#0a1214" stroke="#c8a84a" stroke-width="0.5"/>
     <text x="0" y="33" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">Customer</text>
 
     <line x1="-18" y1="-8" x2="-45" y2="-8" stroke="#c8a84a" stroke-width="0.8"/>
-    <rect x="-68" y="-14" width="24" height="12" rx="2" fill="#0d1117" stroke="#c8a84a" stroke-width="0.5"/>
+    <rect x="-68" y="-14" width="24" height="12" rx="2" fill="#0a1214" stroke="#c8a84a" stroke-width="0.5"/>
     <text x="-56" y="-6" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">Store</text>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 10</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">MEASUREMENT CABINET</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Fact table drawer (deep) flanked by dimension drawers (shallow) · ruler measures grain</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">1 fact · 4 dimensions · star schema overlay</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 10</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">MEASUREMENT CABINET</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Fact table drawer (deep) flanked by dimension drawers (shallow) · ruler measures grain</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">1 fact · 4 dimensions · star schema overlay</text>
 </svg>
 <figcaption>Dimensional modeling as a filing cabinet with measurement drawers: the deep center drawer holds the fact table (Sales), flanked by shallower dimension drawers (Time, Product, Customer, Store). A measuring ruler alongside shows the grain depth. The star schema overlay on the left shows the logical topology from above.</figcaption>
 </figure>
@@ -156,7 +156,7 @@ Define the event time, business-effective time, source-recorded time, and wareho
 
 ## Govern dimensions and historical change
 
-Dimensions provide stable, comprehensible context. Use a warehouse surrogate key to identify a dimension version when source keys can collide, change, or need historical versions; preserve the natural/source key for traceability and integration. A surrogate key does not prove two source records refer to the same real-world entity.
+Dimensions provide stable, comprehensible context. Use a warehouse surrogate basis for identify a dimension version when source keys can collide, change, or need historical versions; preserve the natural/source key for traceability and integration. A surrogate key does not prove two source records refer to the same real-world entity.
 
 Choose a slowly changing dimension behavior by the question users must answer:
 
@@ -185,8 +185,6 @@ An analytical model is only as trustworthy as the loading process. ETL/ELT shoul
 For each load, design idempotent restart, source-to-target reconciliation, duplicate detection, invalid-row quarantine, correction and backfill, audit metadata, and access control. Track both technical failures and semantic checks: row counts can reconcile while a sign, unit, grain, or effective-date rule is wrong. Define who can approve restatement and how downstream users are notified.
 
 Build in increments around a business process and the shared dimensions it truly needs. Use a bus matrix and prioritized requirements, not an enterprise-wide perfect-schema exercise. Each increment should deliver usable measures and quality evidence while keeping later integration feasible. Existing source-era examples for Hadoop and “big data” describe historical architecture options; assess current engines and guarantees separately.
-
-## Core judgments
 
 - Grain is the foundation of correctness. Measures and dimensions that do not share it can multiply, omit, or misattribute facts.
 - A star schema optimizes a particular analytical contract; it is not a universal replacement for operational normalization or every semantic model.

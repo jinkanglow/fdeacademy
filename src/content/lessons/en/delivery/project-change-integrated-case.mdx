@@ -9,7 +9,110 @@ related: [project-integration-and-governance, change-adoption-economics, change-
 status: reviewed
 ---
 
-## Scenario
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="pci-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="pci-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="pci-lamp" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#ffe87a" stop-opacity="0.6"/><stop offset="100%" stop-color="#ffe87a" stop-opacity="0"/></linearGradient>
+    <filter id="pci-glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* WAR ROOM TABLE — large isometric conference table */}
+  <g transform="translate(360,320)">
+    <ellipse cx="0" cy="30" rx="260" ry="40" fill="#081012" opacity="0.4"/>
+    <path d="M-220,-10 L0,-75 L220,-10 L0,55 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-220,-10 L-220,8 L0,73 L0,55 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M220,-10 L220,8 L0,73 L0,55 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    <rect x="-210" y="8" width="8" height="50" fill="#4a3828" stroke="#3a2820" stroke-width="0.4"/>
+    <rect x="202" y="8" width="8" height="50" fill="#3a2820" stroke="#3a2820" stroke-width="0.4"/>
+    <rect x="-10" y="56" width="8" height="50" fill="#3a2820" stroke="#3a2820" stroke-width="0.4"/>
+    {/* Green felt surface */}
+    <path d="M-170,-5 L0,-55 L170,-5 L0,45 Z" fill="#2a4a3a" stroke="#1e3a2e" stroke-width="0.3"/>
+  </g>
+
+  {/* PROJECT MAP — large unrolled map on the table */}
+  <g transform="translate(320,275)">
+    <path d="M-80,-10 L0,-35 L80,-10 L0,15 Z" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <path d="M-80,-10 L-85,-8 L0,17 L0,15 Z" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.2"/>
+    {/* Map lines — project phases */}
+    <line x1="-55" y1="-5" x2="-15" y2="-18" stroke="#345258" stroke-width="0.6"/>
+    <line x1="-15" y1="-18" x2="25" y2="-10" stroke="#345258" stroke-width="0.6"/>
+    <line x1="25" y1="-10" x2="55" y2="-18" stroke="#345258" stroke-width="0.6"/>
+    {/* Milestone dots */}
+    <circle cx="-55" cy="-5" r="3" fill="#62d2bd"/>
+    <circle cx="-15" cy="-18" r="3" fill="#62d2bd"/>
+    <circle cx="25" cy="-10" r="3" fill="#c8a84a"/>
+    <circle cx="55" cy="-18" r="3" fill="#ff7a5c" opacity="0.8"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">PROJECT MAP</text>
+  </g>
+
+  {/* CHANGE ORDER STACK — right side of table */}
+  <g transform="translate(460,260)">
+    <rect x="-22" y="-2" width="44" height="56" rx="1" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3" transform="rotate(-5,0,25)"/>
+    <rect x="-20" y="-5" width="44" height="56" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3" transform="rotate(-2,0,25)"/>
+    <rect x="-18" y="-8" width="44" height="56" rx="1" fill="#f8f0e0" stroke="#c0b8a8" stroke-width="0.3"/>
+    {/* Text lines */}
+    <line x1="-10" y1="2" x2="18" y2="2" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-10" y1="8" x2="18" y2="8" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-10" y1="14" x2="12" y2="14" stroke="#8a8070" stroke-width="0.4"/>
+    {/* Red stamp */}
+    <rect x="2" y="22" width="18" height="12" rx="2" fill="none" stroke="#ff7a5c" stroke-width="1.5" opacity="0.7"/>
+    <text x="11" y="31" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff7a5c" font-weight="bold">CR</text>
+    <text x="4" y="62" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">CHANGE ORDERS</text>
+  </g>
+
+  {/* RISK FLAG — small pennant on stand */}
+  <g transform="translate(200,220)">
+    <rect x="-2" y="-60" width="4" height="80" fill="#4a3028" stroke="#3a2820" stroke-width="0.3"/>
+    <path d="M2,-60 L30,-50 L2,-38 Z" fill="#ff7a5c" opacity="0.7" stroke="#c0503a" stroke-width="0.3"/>
+    <ellipse cx="0" cy="20" rx="12" ry="6" fill="#345258" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="36" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">RISK</text>
+  </g>
+
+  {/* ADOPTION GAUGE — thermometer on the right */}
+  <g transform="translate(560,200)">
+    <rect x="-8" y="-80" width="16" height="100" rx="8" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-5" y="-75" width="10" height="90" rx="5" fill="#1a2a2e"/>
+    {/* Fill level */}
+    <rect x="-5" y="-20" width="10" height="35" rx="5" fill="#62d2bd" opacity="0.8"/>
+    {/* Bulb */}
+    <circle cx="0" cy="25" r="10" fill="#62d2bd" opacity="0.6"/>
+    {/* Tick marks */}
+    <line x1="10" y1="-70" x2="16" y2="-70" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="10" y1="-45" x2="16" y2="-45" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="10" y1="-20" x2="16" y2="-20" stroke="#4a7078" stroke-width="0.5"/>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">ADOPTION</text>
+  </g>
+
+  {/* LAMP — decision light */}
+  <g transform="translate(360,180)">
+    <ellipse cx="0" cy="0" rx="14" ry="7" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <line x1="0" y1="-2" x2="-8" y2="-55" stroke="#4a7078" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="-8" y1="-55" x2="12" y2="-68" stroke="#4a7078" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="-8" cy="-55" r="3" fill="#3e6068" stroke="#345258" stroke-width="0.4"/>
+    <path d="M0,-72 L24,-62 L20,-58 L-4,-68 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
+    <path d="M8,-60 L32,-20 L-8,-8 Z" fill="url(#pci-lamp)" opacity="0.25"/>
+    <circle cx="10" cy="-64" r="3" fill="#ffe87a" opacity="0.5" filter="url(#pci-glow)"/>
+    <text x="0" y="16" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">JUDGMENT</text>
+  </g>
+
+  {/* Flow arrows */}
+  <path d="M240,240 C270,260 290,265 310,270" fill="none" stroke="#62d2bd" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.5"/>
+  <polygon points="310,270 304,266 305,273" fill="#62d2bd" opacity="0.5"/>
+  <path d="M400,280 C420,270 440,265 450,262" fill="none" stroke="#ff7a5c" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.5"/>
+  <polygon points="450,262 444,258 445,265" fill="#ff7a5c" opacity="0.5"/>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">INTEGRATED WAR ROOM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Project baselines + change orders + risk flags + adoption gauge → governed decision</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">integrate · govern · decide</text>
+</svg>
+<figcaption>An integrated war room table: the project map shows milestones and phases, change orders stack for review, a risk pennant flags active threats, and an adoption thermometer tracks organizational readiness — all illuminated by the lamp of judgment.</figcaption>
+</figure>
+
+## Ten weeks to test a help desk assistant
 
 A service organization has 5,000 eligible requests weekly. Its sponsor funds a ten-week AI knowledge assistant pilot with a 100,000-unit ceiling. Current handling averages 15 active minutes; a representative pilot suggests potential four-minute saving with no decline in critical accuracy. Two departments rely on different approval processes; access review is scheduled for week six. Some managers reward speed without measuring rework. The project must deliver a controlled service and a sustainable change in how staff work.
 

@@ -9,19 +9,9 @@ related: [model-deployment, model-selection-and-inference, roadmap-cloud-vs-on-d
 status: reviewed
 ---
 
-## Underlying mechanism
+Mirror eligible requests to candidate model while production alone controls actions. Compare predictions on paired traffic and delayed truth, including subgroup failures and added resource load. Enforce dry-run tool adapters and separate logs; test no side effects. Shadow evidence precedes independently controlled traffic rollout.
 
 Shadow deployment duplicates eligible requests to a candidate while current production outputs remain authoritative. Compare candidate outcomes and latency under actual distribution, ensuring candidate side effects are disabled or isolated. Additional compute and data scope need planning.
-
-## Customer decision and evidence
-
-Mirror read-only classification traffic; for agents stub writes or use isolated test systems. Compare paired errors by slice, monitor load and define promotion threshold. Shadow quality cannot establish user behavior changes without controlled live rollout.
-
-## Decision checkpoint
-
-Safety invariant — Candidate should never write production or send customer messages. Use shadow copies only when authorized; sample paired outcomes and record quality changes, compute cost and impact on incumbent latency.
-
-## Common questions and worked examples
 
 Shadow candidate output is not served to actual users; it runs side-by-side on eligible traffic. Disable or isolate writes/email/payments, because duplicate side effects dangerous. Extra compute and infrastructure add cost and may degrade live service if not isolated.
 
@@ -29,6 +19,8 @@ Duration should cover representative traffic volume/slices, outcomes delay and r
 
 Define promotion/rollback thresholds and monitor incumbent latency before canary.
 
-## Applied example verification
+Mirror read-only classification traffic; for agents stub writes or use isolated test systems. Compare paired errors by slice, monitor load and define promotion threshold. Shadow quality cannot establish user behavior changes without controlled live rollout.
 
-- Mirror eligible requests to candidate model while production alone controls actions. Compare predictions on paired traffic and delayed truth, including subgroup failures and added resource load. Enforce dry-run tool adapters and separate logs; test no side effects. Shadow evidence precedes independently controlled traffic rollout.
+## Safety invariant
+
+Candidate should never write production or send customer messages. Use shadow copies only when authorized; sample paired outcomes and record quality changes, compute cost and impact on incumbent latency.

@@ -9,24 +9,16 @@ related: [agent-execution-and-harness, fde-case-exercise, roadmap-what-is-loop-e
 status: reviewed
 ---
 
-## Underlying mechanism
+Wrap a model with typed tool interfaces, scoped execution, state, trace and evaluation fixtures. Compare identical model with and without retrieval/test validation on repair tasks; measure verified success, unauthorized actions and cost. Harness changes can improve results without changing weights.
 
 A harness surrounds the model with tools, state, permission, observation, verification and execution infrastructure. It specifies what the model can observe and act on, thereby changing measured capability without changing weights.
-
-## Customer decision and evidence
-
-For a coding task, provide a reproducible repo, normal test entry points, focused read/write access and acceptance criteria. Evaluate the final running behavior and diff, not only the model's completion text.
-
-## Decision checkpoint
-
-Acceptance test — Run the same task with minimal and enhanced harnesses. Record verified completion, retries, tool coverage and cost. If the harness changes model inputs or permissions, include those variables in attribution.
-
-## Common questions and worked examples
 
 The model proposes actions but the harness executes tools and stores state. A stronger model can help reasoning; a stronger harness improves information, execution and verification, and their contributions interact. Context engineering is a subset focused on supplied input; harness includes permissions, environment, tools, retry and evaluation.
 
 Open-ended output can use rubrics calibrated against human labels, executable validators or task outcomes as appropriate. Test harness separately with fake model outputs, malformed calls, timeout and side-effect retries. For code, compare model-only vs same model with repo tools/tests; identify mismatch from tool adapter rather than model, verify actual running feature and record cost.
 
-## Applied example verification
+For a coding task, provide a reproducible repo, normal test entry points, focused read/write access and acceptance criteria. Evaluate the final running behavior and diff, not only the model's completion text.
 
-- Wrap a model with typed tool interfaces, scoped execution, state, trace and evaluation fixtures. Compare identical model with and without retrieval/test validation on repair tasks; measure verified success, unauthorized actions and cost. Harness changes can improve results without changing weights.
+## Acceptance test
+
+Run the same task with minimal and enhanced harnesses. Record verified completion, retries, tool coverage and cost. If the harness changes model inputs or permissions, include those variables in attribution.

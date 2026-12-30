@@ -9,7 +9,90 @@ related: [voice-agent-systems, agent-protocols-and-state, model-deployment]
 status: reviewed
 ---
 
-## Architecture and media transport
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="vtt-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="vtt-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+  </defs>
+  {/* BASE */}
+  <g transform="translate(360,410)">
+    <ellipse cx="0" cy="8" rx="280" ry="28" fill="#081012" opacity="0.4"/>
+    <path d="M-260,0 L0,-55 L260,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-260,0 L-260,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M260,0 L260,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+  {/* DESK SURFACE */}
+  <g transform="translate(360,320)">
+    <path d="M-220,-10 L0,-70 L220,-10 L0,50 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-220,-10 L-220,6 L0,66 L0,50 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M220,-10 L220,6 L0,66 L0,50 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+  </g>
+  {/* TELEGRAPH KEY — left (SEND) */}
+  <g transform="translate(220,270)">
+    {/* Base plate */}
+    <path d="M-45,-5 L0,-25 L45,-5 L0,15 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-45,-5 L-45,5 L0,25 L0,15 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+    <path d="M45,-5 L45,5 L0,25 L0,15 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.4"/>
+    {/* Key lever */}
+    <line x1="-20" y1="-10" x2="25" y2="-22" stroke="#c8a84a" stroke-width="3" stroke-linecap="round"/>
+    {/* Pivot point */}
+    <circle cx="25" cy="-22" r="3" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+    {/* Knob */}
+    <ellipse cx="-22" cy="-12" rx="8" ry="4" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+    <ellipse cx="-22" cy="-14" rx="8" ry="4" fill="#345258" stroke="#1a2a2e" stroke-width="0.4"/>
+    {/* Contact posts */}
+    <rect x="10" y="-6" width="4" height="8" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <rect x="-8" y="-6" width="4" height="8" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    {/* Active indicator */}
+    <circle cx="-22" cy="-20" r="4" fill="#62d2bd" opacity="0.6"/>
+    <text x="0" y="38" text-anchor="middle" font-family="monospace" font-size="8" fill="#62d2bd" font-weight="bold">SEND</text>
+  </g>
+  {/* TELEGRAPH SOUNDER — right (RECEIVE) */}
+  <g transform="translate(500,260)">
+    {/* Base plate */}
+    <path d="M-40,-5 L0,-22 L40,-5 L0,12 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-40,-5 L-40,5 L0,22 L0,12 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+    <path d="M40,-5 L40,5 L0,22 L0,12 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.4"/>
+    {/* Electromagnet coils */}
+    <rect x="-15" y="-18" width="10" height="20" rx="2" fill="#4a3828" stroke="#3a2820" stroke-width="0.4"/>
+    <rect x="5" y="-22" width="10" height="20" rx="2" fill="#4a3828" stroke="#3a2820" stroke-width="0.4"/>
+    {/* Copper wire wrapping */}
+    <rect x="-14" y="-14" width="8" height="12" rx="1" fill="#c87a4a" opacity="0.6"/>
+    <rect x="6" y="-18" width="8" height="12" rx="1" fill="#c87a4a" opacity="0.6"/>
+    {/* Armature / striker */}
+    <line x1="-20" y1="-24" x2="20" y2="-32" stroke="#c8a84a" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="-20" cy="-24" r="3" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
+    {/* Active indicator */}
+    <circle cx="20" cy="-38" r="4" fill="#ff7a5c" opacity="0.6"/>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="8" fill="#ff7a5c" font-weight="bold">RECEIVE</text>
+  </g>
+  {/* WIRE connecting key to sounder — alternating signals */}
+  <path d="M265,262 C320,240 380,235 460,252" fill="none" stroke="#c8a84a" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.6"/>
+  <polygon points="460,252 454,248 454,256" fill="#c8a84a" opacity="0.6"/>
+  {/* TIMING TAPE — paper tape below, showing turn patterns */}
+  <g transform="translate(360,350)">
+    <rect x="-150" y="0" width="300" height="12" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    {/* Send blocks (green) */}
+    <rect x="-140" y="2" width="40" height="8" rx="1" fill="#62d2bd" opacity="0.7"/>
+    <rect x="-50" y="2" width="25" height="8" rx="1" fill="#62d2bd" opacity="0.7"/>
+    <rect x="40" y="2" width="50" height="8" rx="1" fill="#62d2bd" opacity="0.7"/>
+    {/* Receive blocks (coral) */}
+    <rect x="-90" y="2" width="30" height="8" rx="1" fill="#ff7a5c" opacity="0.7"/>
+    <rect x="-15" y="2" width="45" height="8" rx="1" fill="#ff7a5c" opacity="0.7"/>
+    <rect x="100" y="2" width="40" height="8" rx="1" fill="#ff7a5c" opacity="0.7"/>
+    <text x="0" y="26" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">TURN TIMELINE</text>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">TELEGRAPH TURN-TAKING</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Send and receive keys alternate turns across the wire</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">send · listen · interrupt · resume</text>
+</svg>
+<figcaption>Voice turn-taking as a telegraph station: the send key (left) and receive sounder (right) alternate across the wire, with a timing tape below showing the interleaved pattern of speaking and listening turns.</figcaption>
+</figure>
+
+## Who has the floor when audio overlaps?
 
 A cascaded voice pipeline has independent ASR, language model and TTS interfaces. It is easier to inspect transcripts and independently replace components, while each boundary adds processing and buffering. Direct speech-to-speech systems can preserve acoustic signals and emotional cues but may expose less intermediate text depending on the implementation. Choose on evaluated field accuracy, responsiveness, cost, privacy and supportability. Full duplex captures incoming speech while output is playing; half duplex alternates channel access. Full duplex requires echo cancellation and interruption semantics.
 

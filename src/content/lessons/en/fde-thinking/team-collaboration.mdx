@@ -9,7 +9,101 @@ related: [executive-communication, knowledge-management, team-topologies]
 status: reviewed
 ---
 
-Coordination fails at shared dependencies when teams disagree about contracts or ownership. Record interface changes, integration deadlines and decision rights where the affected teams can resolve them before release.
+The API team calls an order complete when it accepts payment. Fulfillment waits until dispatch. Resolve that difference before either team ships a status change.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="tc-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="tc-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <filter id="tc-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  {/* BASE PLATFORM */}
+  <g transform="translate(360,400)">
+    <ellipse cx="0" cy="12" rx="200" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-140,0 L0,-45 L140,0 L0,45 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-140,0 L-140,10 L0,55 L0,45 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M140,0 L140,10 L0,55 L0,45 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+  {/* CENTRAL PEDESTAL */}
+  <g transform="translate(360,280)">
+    <rect x="-12" y="-20" width="24" height="140" rx="2" fill="url(#tc-metal)" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+  {/* SUN GEAR — FDE (center) */}
+  <g transform="translate(360,220)">
+    <circle cx="0" cy="0" r="38" fill="url(#tc-brass)" stroke="#806020" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="28" fill="#a08030" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="8" fill="#806020"/>
+    {/* Gear teeth */}
+    <rect x="-4" y="-42" width="8" height="10" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <rect x="-4" y="32" width="8" height="10" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <rect x="-42" y="-4" width="10" height="8" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <rect x="32" y="-4" width="10" height="8" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <rect x="-31" y="-31" width="8" height="8" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3" transform="rotate(45 -27 -27)"/>
+    <rect x="23" y="-31" width="8" height="8" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3" transform="rotate(45 27 -27)"/>
+    <rect x="-31" y="23" width="8" height="8" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3" transform="rotate(45 -27 27)"/>
+    <rect x="23" y="23" width="8" height="8" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3" transform="rotate(45 27 27)"/>
+    <text x="0" y="4" text-anchor="middle" fill="#142428" font-size="9" font-family="monospace" font-weight="bold">FDE</text>
+  </g>
+  {/* ORBITING GEAR — Business (top-left) */}
+  <g transform="translate(230,150)">
+    <circle cx="0" cy="0" r="30" fill="#345258" stroke="#4a7078" stroke-width="1"/>
+    <circle cx="0" cy="0" r="20" fill="#2e4448" stroke="#345258" stroke-width="0.5"/>
+    <rect x="-4" y="-34" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <rect x="-4" y="26" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <rect x="-34" y="-4" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <rect x="26" y="-4" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <text x="0" y="3" text-anchor="middle" fill="#62d2bd" font-size="7" font-family="monospace">BIZ</text>
+  </g>
+  {/* Arm from center to Business */}
+  <line x1="325" y1="195" x2="260" y2="165" stroke="#4a7078" stroke-width="2" opacity="0.6"/>
+  {/* ORBITING GEAR — IT (top-right) */}
+  <g transform="translate(490,150)">
+    <circle cx="0" cy="0" r="30" fill="#345258" stroke="#4a7078" stroke-width="1"/>
+    <circle cx="0" cy="0" r="20" fill="#2e4448" stroke="#345258" stroke-width="0.5"/>
+    <rect x="-4" y="-34" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <rect x="-4" y="26" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <rect x="-34" y="-4" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <rect x="26" y="-4" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <text x="0" y="3" text-anchor="middle" fill="#62d2bd" font-size="7" font-family="monospace">IT</text>
+  </g>
+  <line x1="395" y1="195" x2="460" y2="165" stroke="#4a7078" stroke-width="2" opacity="0.6"/>
+  {/* ORBITING GEAR — Data (bottom-left) */}
+  <g transform="translate(230,300)">
+    <circle cx="0" cy="0" r="30" fill="#345258" stroke="#4a7078" stroke-width="1"/>
+    <circle cx="0" cy="0" r="20" fill="#2e4448" stroke="#345258" stroke-width="0.5"/>
+    <rect x="-4" y="-34" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <rect x="-4" y="26" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <rect x="-34" y="-4" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <rect x="26" y="-4" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <text x="0" y="3" text-anchor="middle" fill="#62d2bd" font-size="7" font-family="monospace">DATA</text>
+  </g>
+  <line x1="325" y1="245" x2="260" y2="280" stroke="#4a7078" stroke-width="2" opacity="0.6"/>
+  {/* ORBITING GEAR — Users (bottom-right) */}
+  <g transform="translate(490,300)">
+    <circle cx="0" cy="0" r="30" fill="#345258" stroke="#4a7078" stroke-width="1"/>
+    <circle cx="0" cy="0" r="20" fill="#2e4448" stroke="#345258" stroke-width="0.5"/>
+    <rect x="-4" y="-34" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <rect x="-4" y="26" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <rect x="-34" y="-4" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <rect x="26" y="-4" width="8" height="8" rx="1" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <text x="0" y="3" text-anchor="middle" fill="#62d2bd" font-size="7" font-family="monospace">USER</text>
+  </g>
+  <line x1="395" y1="245" x2="460" y2="280" stroke="#4a7078" stroke-width="2" opacity="0.6"/>
+  {/* Mesh points — glowing contact */}
+  <circle cx="290" cy="178" r="3" fill="#62d2bd" opacity="0.8" filter="url(#tc-glow)"/>
+  <circle cx="430" cy="178" r="3" fill="#62d2bd" opacity="0.8" filter="url(#tc-glow)"/>
+  <circle cx="290" cy="265" r="3" fill="#62d2bd" opacity="0.8" filter="url(#tc-glow)"/>
+  <circle cx="430" cy="265" r="3" fill="#62d2bd" opacity="0.8" filter="url(#tc-glow)"/>
+  {/* Labels */}
+  <text x="360" y="52" text-anchor="middle" fill="#62d2bd" font-size="11" font-family="monospace" opacity="0.9">Cross-Functional Orrery</text>
+  <text x="145" y="150" text-anchor="middle" fill="#4a7078" font-size="8" font-family="monospace">Business</text>
+  <text x="575" y="150" text-anchor="middle" fill="#4a7078" font-size="8" font-family="monospace">Infrastructure</text>
+  <text x="145" y="300" text-anchor="middle" fill="#4a7078" font-size="8" font-family="monospace">Data Teams</text>
+  <text x="575" y="300" text-anchor="middle" fill="#4a7078" font-size="8" font-family="monospace">End Users</text>
+</svg>
+<figcaption style="font-size:0.85rem;color:#4a7078;margin-top:0.5rem">The FDE as sun gear — meshing with each function so they turn together</figcaption>
+</figure>
 
 ## Cross-functional team facilitation
 

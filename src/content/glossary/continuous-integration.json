@@ -1,10 +1,14 @@
 {
   "term": "Continuous Integration",
-  "definition": "The practice of frequently merging code changes into a shared repository, with automated builds and tests to detect problems early.",
+  "definition": "Developers merge small changes frequently. Each merge triggers a build and tests so the team can trace a failure to a recent change.",
   "relatedArticles": [],
   "aliases": [
     "CI"
   ],
   "term_zh": "持续集成",
-  "definition_zh": "开发人员频繁将代码变更合并到共享主干，并通过自动化构建和测试进行验证的实践。"
+  "definition_zh": "开发者频繁合并小改动。每次合并都触发构建和测试，方便团队追查是哪次改动引入了故障。",
+  "relatedLessons": [
+    "platform-tooling",
+    "project-delivery"
+  ]
 }

@@ -12,106 +12,106 @@ status: reviewed
 A data-intensive system is difficult because useful data must remain correct while volume, latency, failure, change, and human consequences pull the design in different directions. The design task is to preserve the properties users and the business rely on, using the least operational complexity that can meet the evidence-backed requirements.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="di-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
-    <linearGradient id="di-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2a3040"/><stop offset="50%" stop-color="#354050"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="di-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <linearGradient id="di-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#243438"/><stop offset="50%" stop-color="#2e4448"/><stop offset="100%" stop-color="#243438"/></linearGradient>
     <filter id="di-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
 
   {/* FACTORY FLOOR BASE */}
   <g transform="translate(360,410)">
-    <path d="M-290,0 L0,-72 L290,0 L0,72 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-290,0 L-290,10 L0,82 L0,72 Z" fill="#181e28" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M290,0 L290,10 L0,82 L0,72 Z" fill="#141a22" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-290,0 L0,-72 L290,0 L0,72 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-290,0 L-290,10 L0,82 L0,72 Z" fill="#181e28" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M290,0 L290,10 L0,82 L0,72 Z" fill="#141a22" stroke="#1a2a2e" stroke-width="0.5"/>
   </g>
 
   {/* INTAKE CONVEYOR — raw materials in */}
   <g>
-    <path d="M60,230 L200,230" fill="none" stroke="#3d4a5c" stroke-width="10" stroke-linecap="round"/>
+    <path d="M60,230 L200,230" fill="none" stroke="#345258" stroke-width="10" stroke-linecap="round"/>
     <path d="M60,230 L200,230" fill="none" stroke="url(#di-belt)" stroke-width="8" stroke-linecap="round"/>
-    <g stroke="#4a5a6e" stroke-width="0.3" opacity="0.4">
+    <g stroke="#3e6068" stroke-width="0.3" opacity="0.4">
       <line x1="80" y1="225" x2="80" y2="235"/><line x1="100" y1="225" x2="100" y2="235"/>
       <line x1="120" y1="225" x2="120" y2="235"/><line x1="140" y1="225" x2="140" y2="235"/>
       <line x1="160" y1="225" x2="160" y2="235"/><line x1="180" y1="225" x2="180" y2="235"/>
     </g>
     {/* Raw data blocks */}
     <g filter="url(#di-glow)">
-      <rect x="85" y="220" width="12" height="8" rx="1" fill="#ff6b4a" opacity="0.7"/>
-      <rect x="115" y="220" width="12" height="8" rx="1" fill="#ff6b4a" opacity="0.6"/>
-      <rect x="150" y="220" width="12" height="8" rx="1" fill="#ff6b4a" opacity="0.8"/>
+      <rect x="85" y="220" width="12" height="8" rx="1" fill="#ff7a5c" opacity="0.7"/>
+      <rect x="115" y="220" width="12" height="8" rx="1" fill="#ff7a5c" opacity="0.6"/>
+      <rect x="150" y="220" width="12" height="8" rx="1" fill="#ff7a5c" opacity="0.8"/>
     </g>
-    <text x="130" y="210" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">INGEST</text>
+    <text x="130" y="210" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">INGEST</text>
   </g>
 
   {/* STAMPING PRESS — transformation station 1 */}
   <g transform="translate(240,210)">
-    <path d="M-25,0 L0,-12 L25,0 L0,12 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-25,0 L-25,45 L0,57 L0,12 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M25,0 L25,45 L0,57 L0,12 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-25,0 L0,-12 L25,0 L0,12 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-25,0 L-25,45 L0,57 L0,12 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M25,0 L25,45 L0,57 L0,12 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Press ram */}
-    <rect x="-8" y="-45" width="16" height="35" rx="2" fill="url(#di-steel)" stroke="#1e2430" stroke-width="0.5"/>
-    <rect x="-12" y="-50" width="24" height="8" rx="2" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    <rect x="-8" y="-45" width="16" height="35" rx="2" fill="url(#di-steel)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-12" y="-50" width="24" height="8" rx="2" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
     {/* Flywheel */}
-    <circle cx="20" cy="-30" r="10" fill="none" stroke="#5a6b80" stroke-width="1.5"/>
-    <circle cx="20" cy="-30" r="2" fill="#4a5a6e"/>
-    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">VALIDATE</text>
+    <circle cx="20" cy="-30" r="10" fill="none" stroke="#4a7078" stroke-width="1.5"/>
+    <circle cx="20" cy="-30" r="2" fill="#3e6068"/>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="7" fill="#3e6068">VALIDATE</text>
   </g>
 
   {/* ASSEMBLY STATION — transformation station 2 */}
   <g transform="translate(380,200)">
-    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,0 L-30,40 L0,55 L0,15 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M30,0 L30,40 L0,55 L0,15 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,40 L0,55 L0,15 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M30,0 L30,40 L0,55 L0,15 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Robotic arm */}
-    <line x1="0" y1="-15" x2="0" y2="-55" stroke="#5a6b80" stroke-width="3" stroke-linecap="round"/>
-    <line x1="0" y1="-55" x2="20" y2="-45" stroke="#5a6b80" stroke-width="2.5" stroke-linecap="round"/>
-    <circle cx="0" cy="-55" r="3" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <line x1="0" y1="-15" x2="0" y2="-55" stroke="#4a7078" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="-55" x2="20" y2="-45" stroke="#4a7078" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="0" cy="-55" r="3" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
     {/* Gripper */}
     <line x1="18" y1="-48" x2="25" y2="-42" stroke="#c8a84a" stroke-width="1.5" stroke-linecap="round"/>
     <line x1="22" y1="-48" x2="25" y2="-52" stroke="#c8a84a" stroke-width="1.5" stroke-linecap="round"/>
-    <text x="0" y="66" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">TRANSFORM</text>
+    <text x="0" y="66" text-anchor="middle" font-family="monospace" font-size="7" fill="#3e6068">TRANSFORM</text>
   </g>
 
   {/* QUALITY GATE */}
   <g transform="translate(500,220)">
-    <rect x="-4" y="-40" width="8" height="50" rx="1" fill="url(#di-steel)" stroke="#1e2430" stroke-width="0.5"/>
-    <rect x="12" y="-40" width="8" height="50" rx="1" fill="url(#di-steel)" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-4" y="-40" width="8" height="50" rx="1" fill="url(#di-steel)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="12" y="-40" width="8" height="50" rx="1" fill="url(#di-steel)" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Gate bar */}
-    <rect x="-6" y="-42" width="28" height="6" rx="1" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    <rect x="-6" y="-42" width="28" height="6" rx="1" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
     {/* Green light */}
-    <circle cx="8" cy="-50" r="4" fill="#4aff8b" opacity="0.7" filter="url(#di-glow)"/>
-    <text x="8" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">QA GATE</text>
+    <circle cx="8" cy="-50" r="4" fill="#3ddc84" opacity="0.7" filter="url(#di-glow)"/>
+    <text x="8" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#3e6068">QA GATE</text>
   </g>
 
   {/* OUTPUT CONVEYOR */}
   <g>
-    <path d="M530,240 L660,240" fill="none" stroke="#3d4a5c" stroke-width="10" stroke-linecap="round"/>
+    <path d="M530,240 L660,240" fill="none" stroke="#345258" stroke-width="10" stroke-linecap="round"/>
     <path d="M530,240 L660,240" fill="none" stroke="url(#di-belt)" stroke-width="8" stroke-linecap="round"/>
     <g filter="url(#di-glow)">
-      <rect x="555" y="231" width="12" height="8" rx="1" fill="#4aff8b" opacity="0.7"/>
-      <rect x="590" y="231" width="12" height="8" rx="1" fill="#4aff8b" opacity="0.6"/>
-      <rect x="625" y="231" width="12" height="8" rx="1" fill="#4aff8b" opacity="0.8"/>
+      <rect x="555" y="231" width="12" height="8" rx="1" fill="#3ddc84" opacity="0.7"/>
+      <rect x="590" y="231" width="12" height="8" rx="1" fill="#3ddc84" opacity="0.6"/>
+      <rect x="625" y="231" width="12" height="8" rx="1" fill="#3ddc84" opacity="0.8"/>
     </g>
   </g>
 
   {/* WAREHOUSE — storage at end */}
   <g transform="translate(640,310)">
-    <path d="M-40,0 L0,-20 L40,0 L0,20 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-40,0 L-40,50 L0,70 L0,20 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M40,0 L40,50 L0,70 L0,20 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-40,0 L0,-20 L40,0 L0,20 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-40,0 L-40,50 L0,70 L0,20 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M40,0 L40,50 L0,70 L0,20 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Shelving lines */}
-    <line x1="-35" y1="15" x2="-5" y2="35" stroke="#3d4a5c" stroke-width="0.4"/>
-    <line x1="-35" y1="30" x2="-5" y2="50" stroke="#3d4a5c" stroke-width="0.4"/>
-    <line x1="5" y1="30" x2="35" y2="15" stroke="#3d4a5c" stroke-width="0.4"/>
-    <line x1="5" y1="45" x2="35" y2="30" stroke="#3d4a5c" stroke-width="0.4"/>
+    <line x1="-35" y1="15" x2="-5" y2="35" stroke="#345258" stroke-width="0.4"/>
+    <line x1="-35" y1="30" x2="-5" y2="50" stroke="#345258" stroke-width="0.4"/>
+    <line x1="5" y1="30" x2="35" y2="15" stroke="#345258" stroke-width="0.4"/>
+    <line x1="5" y1="45" x2="35" y2="30" stroke="#345258" stroke-width="0.4"/>
     {/* Loading dock door */}
-    <rect x="-12" y="-10" width="24" height="16" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
-    <text x="0" y="82" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">STORAGE</text>
+    <rect x="-12" y="-10" width="24" height="16" rx="1" fill="#0a1214" stroke="#345258" stroke-width="0.3"/>
+    <text x="0" y="82" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078">STORAGE</text>
   </g>
 
   {/* CONNECTING PATHS between stations */}
-  <g stroke="#3d4a5c" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5">
+  <g stroke="#345258" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5">
     <path d="M200,230 L215,225"/>
     <path d="M265,225 L355,210"/>
     <path d="M405,215 L480,225"/>
@@ -119,10 +119,10 @@ A data-intensive system is difficult because useful data must remain correct whi
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 11</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">FACTORY FLOOR</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Raw data → stamping press (validate) → assembly (transform) → QA gate → warehouse</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">conveyor lines · robotic arm · quality gate · warehouse</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 11</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">FACTORY FLOOR</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Raw data → stamping press (validate) → assembly (transform) → QA gate → warehouse</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">conveyor lines · robotic arm · quality gate · warehouse</text>
 </svg>
 <figcaption>Data-intensive systems as a factory floor: raw data enters on an intake conveyor, passes through a stamping press (validation), an assembly station with a robotic arm (transformation), and a quality gate before reaching the storage warehouse. Each station has its own throughput and failure characteristics.</figcaption>
 </figure>
@@ -219,8 +219,6 @@ A retailer needs order submission to remain correct during a seasonal burst, sho
 Keep the order and reservation decision within a transaction boundary that can enforce the chosen invariant, or define a durable reservation workflow with explicit states if inventory is owned elsewhere. Persist an idempotency key together with the operation's outcome so retrying after an unknown timeout returns the original result rather than creating another order. Load-test the actual burst, including hot products; do not shard by a key that puts one popular item on one overloaded partition. If read replicas serve order status, define how the purchaser gets a read-your-writes result despite replica lag.
 
 Record publication intent atomically with the authoritative change using an outbox or a database change log; publish from there and make downstream handling idempotent. A stream updates the dashboard projection; it records event time, deduplicates by event identity, exposes processing lag, and supports replay. Reconcile dashboard totals against the order ledger. Preserve deletion and retention rules in the warehouse and backups, and do not expose customer-level event data to every analyst by default. This design uses asynchronous dataflow where delay is tolerable and stronger coordination where the business invariant requires it.
-
-## Key takeaways
 
 - Derive design from workload and user-visible guarantees; do not infer requirements from technology fashion.
 - Separate systems of record from derived state and make freshness, lineage, and rebuild ownership explicit.

@@ -9,6 +9,109 @@ related: [change-individual-adkar, change-leadership-and-mobilization, project-c
 status: reviewed
 ---
 
+Technically correct solutions fail when they collide with the incentives, permissions and habits of the people expected to adopt them. Test competing explanations before repeating training or escalating resistance.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="cbc-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <linearGradient id="cbc-panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e4448"/><stop offset="100%" stop-color="#1a2a2e"/></linearGradient>
+    <linearGradient id="cbc-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <filter id="cbc-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* Shadow */}
+  <ellipse cx="360" cy="440" rx="200" ry="30" fill="#081012" opacity="0.4"/>
+
+  {/* SWITCHBOARD CABINET — isometric box */}
+  <g transform="translate(360,230)">
+    {/* Left face */}
+    <path d="M-140,-160 L-140,170 L0,220 L0,-110 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Right face */}
+    <path d="M140,-160 L140,170 L0,220 L0,-110 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Top */}
+    <path d="M-140,-160 L0,-210 L140,-160 L0,-110 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+
+    {/* Front panel (left face detail) */}
+    <rect x="-125" y="-140" width="110" height="280" rx="2" fill="url(#cbc-panel)" stroke="#345258" stroke-width="0.4" transform="skewY(26.57)"/>
+
+    {/* 7 MECHANISM SWITCHES — left face column */}
+    <g>
+      <rect x="-118" y="-120" width="50" height="10" rx="1" fill="#345258" stroke="#4a7078" stroke-width="0.3"/>
+      <circle cx="-108" cy="-115" r="3" fill="#62d2bd" filter="url(#cbc-glow)"/>
+      <text x="-62" y="-112" font-size="5.5" fill="#62d2bd" font-family="monospace">SENDER/RECV</text>
+
+      <rect x="-118" y="-100" width="50" height="10" rx="1" fill="#345258" stroke="#4a7078" stroke-width="0.3"/>
+      <circle cx="-108" cy="-95" r="3" fill="#ff7a5c" filter="url(#cbc-glow)"/>
+      <text x="-62" y="-92" font-size="5.5" fill="#ff7a5c" font-family="monospace">RESISTANCE</text>
+
+      <rect x="-118" y="-80" width="50" height="10" rx="1" fill="#345258" stroke="#4a7078" stroke-width="0.3"/>
+      <circle cx="-108" cy="-75" r="3" fill="#62d2bd" filter="url(#cbc-glow)"/>
+      <text x="-62" y="-72" font-size="5.5" fill="#62d2bd" font-family="monospace">AUTHORITY</text>
+
+      <rect x="-118" y="-60" width="50" height="10" rx="1" fill="#345258" stroke="#4a7078" stroke-width="0.3"/>
+      <circle cx="-108" cy="-55" r="3" fill="#c8a84a" filter="url(#cbc-glow)"/>
+      <text x="-62" y="-52" font-size="5.5" fill="#c8a84a" font-family="monospace">VALUES</text>
+
+      <rect x="-118" y="-40" width="50" height="10" rx="1" fill="#345258" stroke="#4a7078" stroke-width="0.3"/>
+      <circle cx="-108" cy="-35" r="3" fill="#ff7a5c" filter="url(#cbc-glow)"/>
+      <text x="-62" y="-32" font-size="5.5" fill="#ff7a5c" font-family="monospace">INCREMENTAL</text>
+
+      <rect x="-118" y="-20" width="50" height="10" rx="1" fill="#345258" stroke="#4a7078" stroke-width="0.3"/>
+      <circle cx="-108" cy="-15" r="3" fill="#c8a84a" filter="url(#cbc-glow)"/>
+      <text x="-62" y="-12" font-size="5.5" fill="#c8a84a" font-family="monospace">SOLUTION</text>
+
+      <rect x="-118" y="0" width="50" height="10" rx="1" fill="#345258" stroke="#4a7078" stroke-width="0.3"/>
+      <circle cx="-108" cy="5" r="3" fill="#3ddc84" filter="url(#cbc-glow)"/>
+      <text x="-62" y="8" font-size="5.5" fill="#3ddc84" font-family="monospace">OVER TIME</text>
+    </g>
+
+    {/* SIGNAL METER — right face */}
+    <g transform="translate(70,-80)">
+      <rect x="-30" y="-30" width="60" height="45" rx="3" fill="#142428" stroke="#345258" stroke-width="0.5"/>
+      <text x="0" y="-36" font-size="5" fill="#4a7078" font-family="monospace" text-anchor="middle">SIGNAL</text>
+      {/* Meter arc */}
+      <path d="M-20,-5 Q0,-25 20,-5" fill="none" stroke="#4a7078" stroke-width="0.5"/>
+      {/* Needle */}
+      <line x1="0" y1="8" x2="12" y2="-12" stroke="#62d2bd" stroke-width="1.2"/>
+      <circle cx="0" cy="8" r="3" fill="url(#cbc-brass)"/>
+      {/* Scale marks */}
+      <text x="-22" y="0" font-size="4" fill="#ff7a5c">LOW</text>
+      <text x="14" y="0" font-size="4" fill="#3ddc84">HIGH</text>
+    </g>
+
+    {/* PATCH CORDS — curved cables between jacks */}
+    <g>
+      {/* Sender jack row */}
+      <circle cx="-120" cy="40" r="4" fill="#243438" stroke="#62d2bd" stroke-width="0.5"/>
+      <circle cx="-120" cy="55" r="4" fill="#243438" stroke="#62d2bd" stroke-width="0.5"/>
+      <circle cx="-120" cy="70" r="4" fill="#243438" stroke="#62d2bd" stroke-width="0.5"/>
+      <text x="-120" y="88" font-size="5" fill="#62d2bd" font-family="monospace" text-anchor="middle">SENDER</text>
+
+      {/* Receiver jack row */}
+      <circle cx="-40" cy="40" r="4" fill="#243438" stroke="#ff7a5c" stroke-width="0.5"/>
+      <circle cx="-40" cy="55" r="4" fill="#243438" stroke="#ff7a5c" stroke-width="0.5"/>
+      <circle cx="-40" cy="70" r="4" fill="#243438" stroke="#ff7a5c" stroke-width="0.5"/>
+      <text x="-40" y="88" font-size="5" fill="#ff7a5c" font-family="monospace" text-anchor="middle">RECEIVER</text>
+
+      {/* Patch cables */}
+      <path d="M-116,40 Q-80,20 -44,40" fill="none" stroke="#c8a84a" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M-116,55 Q-80,75 -44,55" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M-116,70 Q-80,50 -44,70" fill="none" stroke="#ff7a5c" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+
+    {/* FEEDBACK LOOP — wire from receiver back to sender */}
+    <path d="M-36,70 Q10,120 -80,120 Q-130,120 -124,70" fill="none" stroke="#3ddc84" stroke-width="1" stroke-dasharray="4,2"/>
+    <text x="-60" y="135" font-size="5" fill="#3ddc84" font-family="monospace" text-anchor="middle">FEEDBACK LOOP</text>
+
+    {/* Corner screws */}
+    <circle cx="-130" cy="-150" r="2" fill="#4a7078" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="130" cy="-150" r="2" fill="#4a7078" stroke="#243438" stroke-width="0.3"/>
+  </g>
+</svg>
+<figcaption style="font-size:0.85rem;color:#4a7078">Telephone exchange — patch cords connect sender to receiver through seven switchable mechanisms; the signal meter reads adoption strength and a feedback wire closes the loop.</figcaption>
+</figure>
+
 ## Seven mechanisms behind behavior change
 
 The second edition of Prosci's book groups change concepts around seven themes. Use them as competing explanations when a program stalls.
@@ -30,8 +133,6 @@ Do not mistake a model of transition for a deterministic emotional curve. Indivi
 A finance team receives a new invoice review tool. Senior leaders announce a 30% potential efficiency improvement; staff fear that speed will become the only performance metric. Interview several roles and inspect the actual approval process. The manager clarifies quality remains mandatory and provides protected learning time. A pilot compares normal and new workflow on matched invoices, including exceptions, access failure and correction cost. The coalition updates process and incentive rules if quality or burden is unacceptable.
 
 If observed proficiency improves but usage remains low, test workload and permissions before repeating training. If use rises but rework increases, adjust the solution before expanding. The change program succeeds only when actual results and adoption evidence move together.
-
-## Judgment checkpoint
 
 For any intervention specify the hypothesized mechanism, target role, observable behavior, decision owner, expected evidence and review date. If predicted evidence does not appear, revise the hypothesis. Avoid interpreting resistance as a problem to suppress.
 

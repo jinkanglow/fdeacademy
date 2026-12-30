@@ -12,11 +12,11 @@ status: reviewed
 “Ontology” names more than one modeling tradition. Formal ontology engineering makes explicit what domain terms mean and what follows logically from stated axioms. Enterprise Ontology in the DEMO tradition models the human organization through actor roles, responsibilities, coordination, and production transactions. They can inform one another, but an OWL class hierarchy is not an organization model, and a DEMO transaction model is not a machine-readable domain ontology. Good judgment starts by stating which uncertainty or decision each model must improve.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="ont-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="50%" stop-color="#4a3828"/><stop offset="100%" stop-color="#3a2818"/></linearGradient>
     <linearGradient id="ont-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
-    <linearGradient id="ont-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a9eff" stop-opacity="0.25"/><stop offset="100%" stop-color="#2a5e9e" stop-opacity="0.1"/></linearGradient>
+    <linearGradient id="ont-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#62d2bd" stop-opacity="0.25"/><stop offset="100%" stop-color="#1a7a7a" stop-opacity="0.1"/></linearGradient>
   </defs>
 
   {/* CABINET BODY */}
@@ -88,41 +88,41 @@ status: reviewed
     <circle cx="0" cy="0" r="20" fill="url(#ont-glass)" stroke="#a08030" stroke-width="0.5"/>
     <line x1="15" y1="15" x2="38" y2="38" stroke="#a08030" stroke-width="3" stroke-linecap="round"/>
     {/* Lens reflection */}
-    <path d="M-10,-12 Q-4,-16 4,-10" fill="none" stroke="#4a9eff" stroke-width="0.5" opacity="0.4"/>
+    <path d="M-10,-12 Q-4,-16 4,-10" fill="none" stroke="#62d2bd" stroke-width="0.5" opacity="0.4"/>
   </g>
 
   {/* CROSS-REFERENCE INDEX CARDS on table */}
   <g transform="translate(540,210)">
-    <rect x="0" y="0" width="50" height="35" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.4" transform="rotate(-5)"/>
-    <rect x="3" y="-2" width="50" height="35" rx="1" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4" transform="rotate(2)"/>
-    <rect x="6" y="-4" width="50" height="35" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <rect x="0" y="0" width="50" height="35" rx="1" fill="#2e4448" stroke="#243438" stroke-width="0.4" transform="rotate(-5)"/>
+    <rect x="3" y="-2" width="50" height="35" rx="1" fill="#345258" stroke="#243438" stroke-width="0.4" transform="rotate(2)"/>
+    <rect x="6" y="-4" width="50" height="35" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
     {/* Card lines */}
-    <line x1="12" y1="6" x2="48" y2="6" stroke="#5a6b80" stroke-width="0.4"/>
-    <line x1="12" y1="11" x2="44" y2="11" stroke="#5a6b80" stroke-width="0.3"/>
-    <line x1="12" y1="16" x2="40" y2="16" stroke="#5a6b80" stroke-width="0.3"/>
-    <line x1="12" y1="21" x2="36" y2="21" stroke="#5a6b80" stroke-width="0.3"/>
+    <line x1="12" y1="6" x2="48" y2="6" stroke="#4a7078" stroke-width="0.4"/>
+    <line x1="12" y1="11" x2="44" y2="11" stroke="#4a7078" stroke-width="0.3"/>
+    <line x1="12" y1="16" x2="40" y2="16" stroke="#4a7078" stroke-width="0.3"/>
+    <line x1="12" y1="21" x2="36" y2="21" stroke="#4a7078" stroke-width="0.3"/>
     {/* Tab */}
-    <rect x="30" y="-10" width="16" height="8" rx="1" fill="#4a9eff" opacity="0.5"/>
-    <text x="38" y="-4" text-anchor="middle" font-family="monospace" font-size="5" fill="#e8ecf0">isA</text>
-    <text x="36" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">RELATIONS</text>
+    <rect x="30" y="-10" width="16" height="8" rx="1" fill="#62d2bd" opacity="0.5"/>
+    <text x="38" y="-4" text-anchor="middle" font-family="monospace" font-size="5" fill="#e0f0ee">isA</text>
+    <text x="36" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">RELATIONS</text>
   </g>
 
   {/* CLASSIFICATION LABEL on the wall */}
   <g transform="translate(140,100)">
-    <rect x="0" y="0" width="80" height="55" rx="2" fill="#1e2430" stroke="#2a3040" stroke-width="0.5"/>
-    <text x="40" y="15" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">TAXONOMY</text>
-    <line x1="10" y1="20" x2="70" y2="20" stroke="#2a3040" stroke-width="0.3"/>
-    <text x="14" y="30" font-family="monospace" font-size="5.5" fill="#5a6b80">Thing</text>
-    <text x="20" y="37" font-family="monospace" font-size="5" fill="#4a5a6e">└ Entity</text>
-    <text x="26" y="44" font-family="monospace" font-size="5" fill="#4a5a6e">└ Role</text>
-    <text x="32" y="51" font-family="monospace" font-size="5" fill="#4a9eff">└ Axiom</text>
+    <rect x="0" y="0" width="80" height="55" rx="2" fill="#1a2a2e" stroke="#243438" stroke-width="0.5"/>
+    <text x="40" y="15" text-anchor="middle" font-family="monospace" font-size="7" fill="#3e6068">TAXONOMY</text>
+    <line x1="10" y1="20" x2="70" y2="20" stroke="#243438" stroke-width="0.3"/>
+    <text x="14" y="30" font-family="monospace" font-size="5.5" fill="#4a7078">Thing</text>
+    <text x="20" y="37" font-family="monospace" font-size="5" fill="#3e6068">└ Entity</text>
+    <text x="26" y="44" font-family="monospace" font-size="5" fill="#3e6068">└ Role</text>
+    <text x="32" y="51" font-family="monospace" font-size="5" fill="#62d2bd">└ Axiom</text>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">TAXONOMY SPECIMEN CABINET</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Drawers narrow from general (Thing) to specific (Axiom) — hierarchy in wood</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">6 levels · cross-reference cards · magnifying glass</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">TAXONOMY SPECIMEN CABINET</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Drawers narrow from general (Thing) to specific (Axiom) — hierarchy in wood</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">6 levels · cross-reference cards · magnifying glass</text>
 </svg>
 <figcaption>Ontology modeled as a naturalist's specimen cabinet: each drawer holds concepts at one level of abstraction, narrowing from the broadest category (Thing) to the most specific (Axiom). Cross-reference index cards track relationships between drawers. A magnifying glass inspects fine-grained distinctions.</figcaption>
 </figure>
@@ -170,7 +170,7 @@ Ontology-based data access (OBDA) can expose an ontology-level query view over e
 
 In the DEMO account presented by Dietz and Mulder, actor roles carry authority and responsibility; coordination acts form conversations; and transactions involve an initiator and executor and aim at a production result. The method separates essential organizational structure from many implementation choices and uses related construction, process, action, and fact views. This can expose responsibility and coordination hidden by an application-centric diagram.
 
-The abstraction is valuable when redesigning work across people and systems, but “essential” is a modeling claim that must be examined against real practice. Interview actors in the roles, inspect accepted and rejected outcomes, exceptions, informal work, and accountability. A clean transaction pattern does not prove that every organization behaves that way. A DEMO model also does not specify every user interface, control, service, or deployment decision. Connect it to BPMN or operational procedures only where execution detail is needed, and show the translation rather than pretending the views are identical.
+The abstraction is useful when redesigning work across people and systems, but “essential” is a modeling claim that must be examined against real practice. Interview actors in the roles, inspect accepted and rejected outcomes, exceptions, informal work, and accountability. A clean transaction pattern does not prove that every organization behaves that way. A DEMO model also does not specify every user interface, control, service, or deployment decision. Connect it to BPMN or operational procedures only where execution detail is needed, and show the translation rather than pretending the views are identical.
 
 ## Connect the layers with a procurement example
 
@@ -183,8 +183,6 @@ The dangerous shortcut is to infer authorization from a relationship such as `is
 Use a staged review: (1) stakeholders can distinguish every important term with examples and counterexamples; (2) each competency question has a reproducible answer path; (3) reasoners report expected consistency and entailments; (4) validation catches intended record defects; (5) mappings preserve identity, provenance, temporal meaning, and authority; (6) organizational roles and exceptions are recognized by people doing the work; and (7) performance and change costs fit the operational need. Keep these as separate evidence items.
 
 Pause or narrow scope when no decision depends on the extra semantics, source authority is unresolved, identifiers cannot be reconciled, or nobody owns definitions and mappings. A small controlled vocabulary or explicit process/rule model may be safer. Expand only when a demonstrated interoperability or coordination problem justifies the governance burden. The deepest judgment is not how much can be modeled, but which distinctions must remain stable, which can vary by context, and who is accountable when the model changes a decision.
-
-## Key takeaways
 
 - Formal domain ontologies and DEMO enterprise models describe different things; connect them through governed mappings rather than vocabulary alone.
 - Choose notation from decisions and competency questions, then select the least costly expressive power that answers them.

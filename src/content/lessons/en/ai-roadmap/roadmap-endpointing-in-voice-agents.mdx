@@ -9,19 +9,9 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-what-is-t
 status: reviewed
 ---
 
-## Underlying mechanism
+A VAD threshold determines speech activity; endpoint detection decides whether semantic turn finished. For scores around 0.5, apply hysteresis/minimum speech duration to avoid frame oscillation. Adapt wait for identifiers and incomplete syntax; use maximum wait with clarification. Measure endpoint lag and premature commitment separately; resumed speech invalidates uncommitted response.
 
 Endpointing estimates when a user's utterance ends. VAD labels speech activity frames; a silence threshold or model uses those and language cues to decide turn completion. Thresholds directly trade latency against cutoffs.
-
-## Customer decision and evidence
-
-At 300 ms silence, a hesitant speaker may pause mid-number. Measure false endpoints and late endpoints separately; choose dynamic or semantic rules for structured values rather than one universal threshold.
-
-## Decision checkpoint
-
-Calibration — Build annotated speech-end timestamps with thinking pauses and incomplete identifiers. Sweep silence/semantic cutoffs and identify Pareto frontier of delay versus premature termination by call class.
-
-## Common questions and worked examples
 
 VAD estimates whether frames contain speech; endpointing interprets duration, transcript and conversational cues to determine end. Silence threshold is a workload-specific latency/cutoff tradeoff. Early endpoint can trigger wrong answer and duplicate correction while user still speaks.
 
@@ -29,6 +19,8 @@ Fillers 'um' may signal thinking, but semantics and prosody vary. Turn detector 
 
 Label actual turn boundaries and sweep thresholds for noise and speech pace.
 
-## Applied example verification
+At 300 ms silence, a hesitant speaker may pause mid-number. Measure false endpoints and late endpoints separately; choose dynamic or semantic rules for structured values rather than one universal threshold.
 
-- A VAD threshold determines speech activity; endpoint detection decides whether semantic turn finished. For scores around 0.5, apply hysteresis/minimum speech duration to avoid frame oscillation. Adapt wait for identifiers and incomplete syntax; use maximum wait with clarification. Measure endpoint lag and premature commitment separately; resumed speech invalidates uncommitted response.
+## Calibration
+
+Build annotated speech-end timestamps with thinking pauses and incomplete identifiers. Sweep silence/semantic cutoffs and identify Pareto frontier of delay versus premature termination by call class.

@@ -9,28 +9,19 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-agent
 status: reviewed
 ---
 
-## Underlying mechanism
+Extract entity/relation triples with document offsets, resolve aliases and store temporal validity. For client-project-vendor questions, traverse bounded paths and cite edges; for corpus-wide themes, compare community summaries with sampled originals. Test missing/spurious edges, entity ambiguity, multi-hop recall and graph build/update costs against hybrid retrieval.
 
 Graph retrieval constructs or queries entities, typed relationships and sometimes community summaries. It supports relation traversal and global themes when graph completeness and provenance are adequate. Entity resolution and updates can introduce errors.
-
-## Customer decision and evidence
-
-Question asks which supplier depends on a sanctioned subcontractor. Trace typed path and effective dates, verify edges against source. Compare graph traversal with database joins or text retrieval; graph maintenance must justify multi-hop improvement.
-
-## Decision checkpoint
-
-Graph validation — Sample entity merges and relationship edges against source. Track relation type, temporal validity and provenance. If graph errors dominate answer failure, repair entity resolution before increasing generation compute.
-
-## Common questions and worked examples
 
 GraphRAG complements embeddings, lexical and structured search; graph can provide multi-hop paths or corpus-level summaries but depends on entity/edge quality and effort. Multi-hop question requires combining relationships, such as which suppliers use a material sourced from a specific site. New docs may require entity resolution, edge provenance and community-summary refresh; incremental vs rebuild depends on implementation.
 
 Knowledge graphs can be constructed from structured databases, curated ontologies, extraction rules or LLMs. Compare graph path and SQL joins on trusted fixture, verify each edge's source and temporal validity, and report errors from entity merges separately from generation.
 
+Question asks which supplier depends on a sanctioned subcontractor. Trace typed path and effective dates, verify edges against source. Compare graph traversal with database joins or text retrieval; graph maintenance must justify multi-hop improvement.
 
-## Applied example verification
+## Graph validation
 
-- Extract entity/relation triples with document offsets, resolve aliases and store temporal validity. For client-project-vendor questions, traverse bounded paths and cite edges; for corpus-wide themes, compare community summaries with sampled originals. Test missing/spurious edges, entity ambiguity, multi-hop recall and graph build/update costs against hybrid retrieval.
+Sample entity merges and relationship edges against source. Track relation type, temporal validity and provenance. If graph errors dominate answer failure, repair entity resolution before increasing generation compute.
 
 ## References
 

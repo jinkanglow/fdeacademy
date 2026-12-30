@@ -6,214 +6,163 @@ order: 7
 difficulty: advanced
 estimatedMinutes: 10
 related: [ai-governance, human-ai-workflows]
-status: demonstration
+status: reviewed
 ---
 
-Production monitoring must connect the versioned request and its evidence to the eventual outcome. Distribution changes can signal risk, while delayed labels and user corrections establish whether task quality has actually deteriorated. Route recurring failure patterns into regression tests.
+A decision takes 200 ms. Its appeal takes a week. Keep the prediction ID on the review record so you can find out which version made the call.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="mm-panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#354050"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="mm-panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e4448"/><stop offset="100%" stop-color="#243438"/></linearGradient>
     <filter id="mm-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
 
   {/* INSTRUMENT PANEL BASE */}
   <g transform="translate(360,260)">
     {/* Panel back */}
-    <path d="M-300,-130 L0,-205 L300,-130 L0,0 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-300,-130 L0,-205 L300,-130 L0,0 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Panel front face */}
-    <path d="M-300,-130 L-300,-110 L0,20 L0,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M300,-130 L300,-110 L0,20 L0,0 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-300,-130 L-300,-110 L0,20 L0,0 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M300,-130 L300,-110 L0,20 L0,0 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Panel shelf/ledge */}
-    <path d="M-280,-120 L0,-190 L280,-120 L0,-5 Z" fill="#2d3848" stroke="#1e2430" stroke-width="0.3"/>
+    <path d="M-280,-120 L0,-190 L280,-120 L0,-5 Z" fill="#2d3848" stroke="#1a2a2e" stroke-width="0.3"/>
     {/* Corner screws */}
-    <circle cx="-260" cy="-120" r="2" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="260" cy="-120" r="2" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="0" cy="-185" r="2" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="0" cy="5" r="2" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="-260" cy="-120" r="2" fill="#4a7078" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="260" cy="-120" r="2" fill="#4a7078" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="0" cy="-185" r="2" fill="#4a7078" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="0" cy="5" r="2" fill="#4a7078" stroke="#243438" stroke-width="0.3"/>
   </g>
 
   {/* GAUGE 1: ACCURACY — large dial, top-left */}
   <g transform="translate(200,155)">
-    <circle cx="0" cy="0" r="45" fill="#1e2430" stroke="#4a5a6e" stroke-width="1"/>
-    <circle cx="0" cy="0" r="40" fill="#0d1117" stroke="#2a3040" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="45" fill="#1a2a2e" stroke="#3e6068" stroke-width="1"/>
+    <circle cx="0" cy="0" r="40" fill="#0a1214" stroke="#243438" stroke-width="0.5"/>
     {/* Scale ticks */}
-    <line x1="-30" y1="-20" x2="-35" y2="-22" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="-20" y1="-30" x2="-23" y2="-34" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="0" y1="-35" x2="0" y2="-39" stroke="#5a6b80" stroke-width="0.7"/>
-    <line x1="20" y1="-30" x2="23" y2="-34" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="30" y1="-20" x2="35" y2="-22" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="35" y1="0" x2="39" y2="0" stroke="#ff6b4a" stroke-width="0.7"/>
+    <line x1="-30" y1="-20" x2="-35" y2="-22" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="-20" y1="-30" x2="-23" y2="-34" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="0" y1="-35" x2="0" y2="-39" stroke="#4a7078" stroke-width="0.7"/>
+    <line x1="20" y1="-30" x2="23" y2="-34" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="30" y1="-20" x2="35" y2="-22" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="35" y1="0" x2="39" y2="0" stroke="#ff7a5c" stroke-width="0.7"/>
     {/* Needle pointing to good range */}
-    <line x1="0" y1="5" x2="10" y2="-30" stroke="#4aff8b" stroke-width="1.5" stroke-linecap="round"/>
-    <circle cx="0" cy="0" r="4" fill="#3d4a5c" stroke="#5a6b80" stroke-width="0.5"/>
+    <line x1="0" y1="5" x2="10" y2="-30" stroke="#3ddc84" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="4" fill="#345258" stroke="#4a7078" stroke-width="0.5"/>
     {/* Label */}
-    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">ACCURACY</text>
-    <text x="0" y="55" text-anchor="middle" font-family="monospace" font-size="8" fill="#4aff8b">0.94</text>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">ACCURACY</text>
+    <text x="0" y="55" text-anchor="middle" font-family="monospace" font-size="8" fill="#3ddc84">0.94</text>
   </g>
 
   {/* GAUGE 2: LATENCY — top-center */}
   <g transform="translate(360,120)">
-    <circle cx="0" cy="0" r="45" fill="#1e2430" stroke="#4a5a6e" stroke-width="1"/>
-    <circle cx="0" cy="0" r="40" fill="#0d1117" stroke="#2a3040" stroke-width="0.5"/>
-    <line x1="-30" y1="-20" x2="-35" y2="-22" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="0" y1="-35" x2="0" y2="-39" stroke="#5a6b80" stroke-width="0.7"/>
-    <line x1="30" y1="-20" x2="35" y2="-22" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="35" y1="0" x2="39" y2="0" stroke="#ff6b4a" stroke-width="0.7"/>
+    <circle cx="0" cy="0" r="45" fill="#1a2a2e" stroke="#3e6068" stroke-width="1"/>
+    <circle cx="0" cy="0" r="40" fill="#0a1214" stroke="#243438" stroke-width="0.5"/>
+    <line x1="-30" y1="-20" x2="-35" y2="-22" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="0" y1="-35" x2="0" y2="-39" stroke="#4a7078" stroke-width="0.7"/>
+    <line x1="30" y1="-20" x2="35" y2="-22" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="35" y1="0" x2="39" y2="0" stroke="#ff7a5c" stroke-width="0.7"/>
     {/* Needle */}
-    <line x1="0" y1="5" x2="-15" y2="-28" stroke="#ffa040" stroke-width="1.5" stroke-linecap="round"/>
-    <circle cx="0" cy="0" r="4" fill="#3d4a5c" stroke="#5a6b80" stroke-width="0.5"/>
-    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">LATENCY</text>
-    <text x="0" y="55" text-anchor="middle" font-family="monospace" font-size="8" fill="#ffa040">240ms</text>
+    <line x1="0" y1="5" x2="-15" y2="-28" stroke="#ffaa50" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="4" fill="#345258" stroke="#4a7078" stroke-width="0.5"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">LATENCY</text>
+    <text x="0" y="55" text-anchor="middle" font-family="monospace" font-size="8" fill="#ffaa50">240ms</text>
   </g>
 
   {/* GAUGE 3: DRIFT — top-right */}
   <g transform="translate(520,155)">
-    <circle cx="0" cy="0" r="45" fill="#1e2430" stroke="#4a5a6e" stroke-width="1"/>
-    <circle cx="0" cy="0" r="40" fill="#0d1117" stroke="#2a3040" stroke-width="0.5"/>
-    <line x1="-30" y1="-20" x2="-35" y2="-22" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="0" y1="-35" x2="0" y2="-39" stroke="#5a6b80" stroke-width="0.7"/>
-    <line x1="30" y1="-20" x2="35" y2="-22" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="35" y1="0" x2="39" y2="0" stroke="#ff6b4a" stroke-width="0.7"/>
+    <circle cx="0" cy="0" r="45" fill="#1a2a2e" stroke="#3e6068" stroke-width="1"/>
+    <circle cx="0" cy="0" r="40" fill="#0a1214" stroke="#243438" stroke-width="0.5"/>
+    <line x1="-30" y1="-20" x2="-35" y2="-22" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="0" y1="-35" x2="0" y2="-39" stroke="#4a7078" stroke-width="0.7"/>
+    <line x1="30" y1="-20" x2="35" y2="-22" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="35" y1="0" x2="39" y2="0" stroke="#ff7a5c" stroke-width="0.7"/>
     {/* Needle in warning zone */}
-    <line x1="0" y1="5" x2="28" y2="-12" stroke="#ff6b4a" stroke-width="1.5" stroke-linecap="round"/>
-    <circle cx="0" cy="0" r="4" fill="#3d4a5c" stroke="#5a6b80" stroke-width="0.5"/>
-    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">DRIFT</text>
-    <text x="0" y="55" text-anchor="middle" font-family="monospace" font-size="8" fill="#ff6b4a">0.12</text>
+    <line x1="0" y1="5" x2="28" y2="-12" stroke="#ff7a5c" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="4" fill="#345258" stroke="#4a7078" stroke-width="0.5"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">DRIFT</text>
+    <text x="0" y="55" text-anchor="middle" font-family="monospace" font-size="8" fill="#ff7a5c">0.12</text>
   </g>
 
   {/* STRIP CHART RECORDER — bottom center */}
   <g transform="translate(360,330)">
     {/* Paper roll housing */}
-    <rect x="-120" y="-25" width="240" height="50" rx="4" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-120" y="-25" width="240" height="50" rx="4" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Paper strip */}
     <rect x="-110" y="-18" width="220" height="36" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
     {/* Chart line (accuracy over time) */}
-    <polyline points="-100,-5 -80,-8 -60,-6 -40,-10 -20,-8 0,-5 20,-7 40,-12 60,-8 80,-6 100,-4" fill="none" stroke="#4aff8b" stroke-width="1.2"/>
+    <polyline points="-100,-5 -80,-8 -60,-6 -40,-10 -20,-8 0,-5 20,-7 40,-12 60,-8 80,-6 100,-4" fill="none" stroke="#3ddc84" stroke-width="1.2"/>
     {/* Chart line (drift) */}
-    <polyline points="-100,8 -80,6 -60,7 -40,5 -20,6 0,8 20,10 40,12 60,11 80,10 100,8" fill="none" stroke="#ff6b4a" stroke-width="0.8" stroke-dasharray="2,1"/>
+    <polyline points="-100,8 -80,6 -60,7 -40,5 -20,6 0,8 20,10 40,12 60,11 80,10 100,8" fill="none" stroke="#ff7a5c" stroke-width="0.8" stroke-dasharray="2,1"/>
     {/* Pen head */}
     <rect x="102" y="-12" width="6" height="24" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
     {/* Roll ends */}
-    <circle cx="-118" cy="0" r="8" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <circle cx="118" cy="0" r="8" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">STRIP CHART RECORDER</text>
+    <circle cx="-118" cy="0" r="8" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="118" cy="0" r="8" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">STRIP CHART RECORDER</text>
   </g>
 
   {/* WARNING LIGHTS — left side */}
   <g transform="translate(80,200)">
-    <rect x="-15" y="-50" width="30" height="80" rx="4" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-15" y="-50" width="30" height="80" rx="4" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Normal */}
-    <circle cx="0" cy="-35" r="8" fill="#1a2a1e" stroke="#2a3040" stroke-width="0.4"/>
-    <circle cx="0" cy="-35" r="5" fill="#4aff8b" opacity="0.7" filter="url(#mm-glow)"/>
+    <circle cx="0" cy="-35" r="8" fill="#1a2a1e" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="0" cy="-35" r="5" fill="#3ddc84" opacity="0.7" filter="url(#mm-glow)"/>
     {/* Warning */}
-    <circle cx="0" cy="-15" r="8" fill="#2a2a1a" stroke="#2a3040" stroke-width="0.4"/>
-    <circle cx="0" cy="-15" r="5" fill="#ffa040" opacity="0.4"/>
+    <circle cx="0" cy="-15" r="8" fill="#2a2a1a" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="0" cy="-15" r="5" fill="#ffaa50" opacity="0.4"/>
     {/* Critical */}
-    <circle cx="0" cy="5" r="8" fill="#2a1a1a" stroke="#2a3040" stroke-width="0.4"/>
-    <circle cx="0" cy="5" r="5" fill="#ff6b4a" opacity="0.3"/>
-    <text x="0" y="45" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">ALERTS</text>
+    <circle cx="0" cy="5" r="8" fill="#2a1a1a" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="0" cy="5" r="5" fill="#ff7a5c" opacity="0.3"/>
+    <text x="0" y="45" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">ALERTS</text>
   </g>
 
   {/* ALERT BUZZER — right side */}
   <g transform="translate(640,200)">
-    <circle cx="0" cy="0" r="18" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
-    <circle cx="0" cy="0" r="12" fill="#354050" stroke="#3d4a5c" stroke-width="0.3"/>
-    <circle cx="0" cy="0" r="4" fill="#4a5a6e"/>
+    <circle cx="0" cy="0" r="18" fill="#243438" stroke="#3e6068" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="12" fill="#2e4448" stroke="#345258" stroke-width="0.3"/>
+    <circle cx="0" cy="0" r="4" fill="#3e6068"/>
     {/* Concentric rings */}
-    <circle cx="0" cy="0" r="8" fill="none" stroke="#3d4a5c" stroke-width="0.3"/>
-    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">BUZZER</text>
+    <circle cx="0" cy="0" r="8" fill="none" stroke="#345258" stroke-width="0.3"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">BUZZER</text>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">GAUGE CLUSTER</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Accuracy · Latency · Drift — continuous strip chart recording</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">monitor · alert · record</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">GAUGE CLUSTER</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Accuracy · Latency · Drift — continuous strip chart recording</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">monitor · alert · record</text>
 </svg>
 <figcaption>Model monitoring as an instrument panel: three analog gauges track accuracy, latency, and drift in real time. A strip chart recorder prints continuous metrics history. Warning lights escalate from green (normal) to red (critical), and a buzzer alerts on threshold breaches.</figcaption>
 </figure>
 
 ## Why models degrade
 
-Models learn patterns from historical data and assume those patterns persist. This assumption breaks in predictable ways:
-
-- **Seasonal changes**. A demand forecasting model trained on summer data underperforms in winter
-- **Market shifts**. A credit scoring model trained during economic growth misjudges risk during a recession
-- **Operational changes**. A process optimization model becomes inaccurate after the client restructures their workflow
-- **Data pipeline changes**. An upstream system changes its data format, units, or meaning without notifying downstream consumers
-
-The question is not whether degradation will happen, but when and how fast.
+Suppose reversals rise on Monday. Check when those cases entered the queue. A team clearing last month's backlog can make today's model look worse on a chart grouped by review date.
 
 ## Data drift vs concept drift
 
-**Data drift** (covariate shift) means the input data distribution has changed. The relationship between inputs and outputs remains the same, but the model receives inputs it rarely saw during training.
-
-Example: a customer segmentation model trained on urban users is deployed to a region with more rural users. The model's learned patterns may not apply.
-
-Detection: compare the statistical distribution of incoming features against the training data distribution. Common methods include the Kolmogorov-Smirnov test for individual features, Population Stability Index (PSI), and multivariate drift detection using dimensionality reduction.
-
-**Concept drift** means the relationship between inputs and outputs has changed. The same inputs should now produce different predictions.
-
-Example: a fraud detection model learned that transactions over $10,000 from new accounts are suspicious. After a policy change allows instant high-value transfers for verified business accounts, this pattern produces false positives.
-
-Detection: concept drift requires labeled outcomes. Compare model predictions against actual outcomes over time. If accuracy degrades while input distributions remain stable, concept drift is likely.
+A new sales channel brings smaller orders. That's input drift. If orders of the same size and type now default more often, the relationship the model learned may have changed. Compare matched cases once labels arrive.
 
 ## Monitoring metrics
 
-Effective model monitoring tracks multiple signals:
+Watch missing fields and score distributions while outcomes are pending. Once reviews arrive, count missed positives and false alarms separately by channel. A stable average can hide a sharp rise in missed cases on mobile.
 
-**Prediction distribution**. Monitor the distribution of model outputs. If a classifier that normally predicts 5% positive suddenly predicts 25% positive, something has changed even if you do not yet have labels to measure accuracy.
-
-**Feature distributions**. Track the mean, variance, and distribution shape of each input feature. Alert on significant changes.
-
-**Latency and throughput**. Inference time and request volume. Latency spikes may indicate infrastructure problems; traffic changes may signal upstream issues.
-
-**Error rates**. HTTP errors, timeout rates, malformed inputs. These are operational issues, not model issues, but they affect the user experience just the same.
-
-**Business metrics**. Conversion rate, false positive rate, customer satisfaction. These are the metrics that actually matter but take longer to measure because they require outcome data.
+For a classifier, precision asks how many flagged cases deserved attention. Recall asks how many cases that deserved attention the model caught. A stricter threshold can improve the first figure while more cases slip past the team.
 
 ## Alerting thresholds
 
-Set alerts at two levels:
-
-**Warning thresholds** indicate that a metric has moved beyond normal variation. These trigger investigation but not immediate action. Example: prediction distribution shifted by 1.5 standard deviations from the training baseline.
-
-**Critical thresholds** indicate that the model is likely producing unreliable predictions. These trigger fallback mechanisms, routing to human review, disabling the model, or reverting to a previous version. Example: accuracy on the most recent labeled batch dropped below the minimum acceptable threshold.
-
-Avoid alert fatigue by tuning thresholds based on observed variance during normal operation. An alert that fires daily and is always ignored is worse than no alert, it teaches the team to ignore monitoring.
+Set the page threshold around the number of cases the duty engineer can still rescue. For a small cohort, show the denominator alongside the rate. One error in two cases deserves a look before it wakes someone up.
 
 ## Retraining strategies
 
-When monitoring detects degradation, first identify the cause; retraining is only one possible response:
+A broken parser calls for a repair and replay. If the target itself changed, relabel a recent sample and compare the candidate against the incumbent on a later period that neither saw in training.
 
-**Scheduled retraining** retrains on a fixed cadence, weekly, monthly, quarterly. Simple to implement but wasteful if the model has not degraded, and slow to respond if degradation happens between cycles.
-
-**Triggered retraining** retrains when monitoring metrics cross a threshold. More responsive but requires reliable monitoring and an automated retraining pipeline.
-
-**Continuous learning** updates the model incrementally as new labeled data arrives. Appropriate for high-volume applications where data arrives constantly and freshness matters. Requires careful validation to prevent the model from learning from noisy or adversarial data.
-
-After retraining, validate the new model against a held-out test set and against the previous model's performance before deploying. A retrained model is not automatically better, it may overfit to recent data or lose performance on previously-handled cases.
+Run the candidate on live requests without acting on its output. Compare disagreements with reviewer decisions before letting it handle a small share of traffic.
 
 ## Model versioning
 
-Maintain a registry of model versions with metadata: training data dates, hyperparameters, evaluation metrics, deployment dates, and rollback instructions. When a model misbehaves, you need to know exactly what it learned from and when it was last updated.
-
-Tools like MLflow, Weights & Biases, or cloud-native model registries (SageMaker Model Registry, Vertex AI Model Registry) provide version tracking, metric comparison, and deployment history.
-
-Treat model deployment with the same rigor as software deployment: version control, automated testing, staged rollouts, and documented rollback procedures. A model is code that makes decisions, manage it accordingly.
+A rollback needs the feature definitions that went with the weights. Save the training snapshot, code revision and decision threshold with the model so the previous release can score the same request again.
 
 ## Turn production traces into verified improvements
 
-A production trace should let the team reconstruct a decision without collecting more sensitive content than policy permits. A privacy-reviewed schema may include a trace ID, workflow and prompt version, model and tool versions, timestamps and latency, validation result, escalation or human edit, final outcome, and cost. Store raw inputs and outputs only when there is an approved purpose, access boundary, retention rule, and redaction strategy. Otherwise keep references, minimized fields, or derived labels.
-
-Review a sample of traces, including user-reported failures and cases flagged by deterministic checks. Classify the cause before changing the model: retrieval may be missing evidence, a prompt may be ambiguous, a tool may return stale data, authorization may block an action, or the interface may make a correct result unusable. Turn confirmed failures into new evaluation cases. Test the smallest plausible change against the stable regression set and operational guardrails, then use a staged rollout with a fallback and rollback owner.
-
-The customer-facing view should use the outcomes agreed during scoping and show exceptions as well as successes. Keep operational signals (latency, errors, tool failures) distinct from task quality and business impact. Review the trend with the process owner on an agreed cadence. Periodically synthesize recurring needs across engagements into product proposals; customer-specific configuration and data should not be copied into a shared product by default.
-
-Retraining is one possible response, not the default response to every quality change. Diagnose whether the cause is data, retrieval, prompt, tool behavior, model capability, workflow, or policy. Choose retraining only when the failure evidence supports it and labeled data, evaluation, governance, and rollback are ready.
-
-Feedback is not a random sample of system quality. Users who abandon a task, silently accept a wrong answer, or lack time to report an issue may be invisible; highly engaged users can dominate explicit ratings. Reviewer edits also reflect reviewer instructions, time pressure, and local policy. Preserve the distinction between observed behavior, user preference, policy-compliant outcome, and verified correctness. Sample cases independently of voluntary feedback, measure coverage gaps, and adjudicate labels before using them for training. Otherwise the model may learn to maximize acceptance or minimize complaints rather than improve the task.
-
-Close the loop with a governed dataset lifecycle: define collection purpose and consent/authority, minimize and redact records, record provenance and label versions, check duplicates and leakage, review subgroup coverage, split by customer/time/source as appropriate, and retain a truly untouched evaluation set. Establish deletion and retention behavior for derived datasets and embeddings. Dataset engineering is product behavior: changing the sample or label policy changes what the model is optimized to do.
+Take one disputed prediction and replay its inputs. If a join pulled tomorrow's balance into yesterday's training row, fix the time cutoff and rebuild the sample before comparing scores.

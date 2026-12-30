@@ -1,0 +1,115 @@
+---
+title: System Design Study and Interview Practice
+description: Turn a course, newsletter or video into a design you can defend and test.
+section: data-systems
+order: 31
+difficulty: intermediate
+estimatedMinutes: 9
+related: [solution-design, data-intensive-systems, database-internals-and-distributed-storage]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="sdsg-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="sdsg-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  {/* BASE */}
+  <g transform="translate(360,410)">
+    <ellipse cx="0" cy="8" rx="260" ry="28" fill="#081012" opacity="0.4"/>
+    <path d="M-240,0 L0,-50 L240,0 L0,50 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-240,0 L-240,8 L0,58 L0,50 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M240,0 L240,8 L0,58 L0,50 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+  {/* READING STAND — angled wooden frame */}
+  <g transform="translate(360,260)">
+    {/* Back support */}
+    <path d="M-80,-60 L0,-100 L80,-60 L0,-20 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-80,-60 L-80,10 L0,50 L0,-20 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M80,-60 L80,10 L0,50 L0,-20 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    {/* Ledge */}
+    <path d="M-70,10 L0,-15 L70,10 L0,35 Z" fill="#6a5040" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-70,10 L-70,18 L0,43 L0,35 Z" fill="#5a4030" stroke="#3a2820" stroke-width="0.3"/>
+  </g>
+  {/* OPEN MANUAL — large book on the stand */}
+  <g transform="translate(360,210)">
+    {/* Left page */}
+    <path d="M-70,-10 L0,-40 L0,15 L-70,45 Z" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    {/* Right page */}
+    <path d="M0,-40 L70,-10 L70,45 L0,15 Z" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3"/>
+    {/* Spine */}
+    <line x1="0" y1="-40" x2="0" y2="15" stroke="#6a5040" stroke-width="1.5"/>
+    {/* Text lines left page */}
+    <line x1="-58" y1="8" x2="-10" y2="-10" stroke="#8a8070" stroke-width="0.5"/>
+    <line x1="-58" y1="14" x2="-10" y2="-4" stroke="#8a8070" stroke-width="0.5"/>
+    <line x1="-58" y1="20" x2="-10" y2="2" stroke="#8a8070" stroke-width="0.5"/>
+    <line x1="-58" y1="26" x2="-30" y2="18" stroke="#8a8070" stroke-width="0.5"/>
+    <line x1="-58" y1="34" x2="-10" y2="16" stroke="#62d2bd" stroke-width="0.6"/>
+    {/* Text lines right page */}
+    <line x1="10" y1="-14" x2="58" y2="0" stroke="#8a8070" stroke-width="0.5"/>
+    <line x1="10" y1="-8" x2="58" y2="6" stroke="#8a8070" stroke-width="0.5"/>
+    <line x1="10" y1="-2" x2="58" y2="12" stroke="#8a8070" stroke-width="0.5"/>
+    <line x1="10" y1="4" x2="40" y2="12" stroke="#8a8070" stroke-width="0.5"/>
+    {/* Diagram box on right page */}
+    <rect x="15" y="16" width="40" height="20" rx="1" fill="#e0d8c8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="20" y1="22" x2="35" y2="22" stroke="#62d2bd" stroke-width="0.6"/>
+    <line x1="35" y1="22" x2="35" y2="30" stroke="#62d2bd" stroke-width="0.6"/>
+    <line x1="35" y1="30" x2="50" y2="30" stroke="#62d2bd" stroke-width="0.6"/>
+  </g>
+  {/* BOOKMARKS — colored tabs sticking out */}
+  <g transform="translate(430,185)">
+    <rect x="0" y="0" width="14" height="4" rx="1" fill="#62d2bd" opacity="0.8"/>
+    <rect x="2" y="10" width="14" height="4" rx="1" fill="#ff7a5c" opacity="0.8"/>
+    <rect x="1" y="20" width="14" height="4" rx="1" fill="#c8a84a" opacity="0.8"/>
+    <rect x="0" y="30" width="14" height="4" rx="1" fill="#3ddc84" opacity="0.8"/>
+  </g>
+  {/* STICKY NOTES — beside the stand */}
+  <g transform="translate(160,280)">
+    <rect x="0" y="0" width="40" height="40" rx="1" fill="#ffe87a" opacity="0.7" transform="rotate(-5)"/>
+    <line x1="6" y1="10" x2="32" y2="10" stroke="#806020" stroke-width="0.4"/>
+    <line x1="6" y1="16" x2="28" y2="16" stroke="#806020" stroke-width="0.4"/>
+    <line x1="6" y1="22" x2="20" y2="22" stroke="#806020" stroke-width="0.4"/>
+  </g>
+  {/* PENCIL */}
+  <g transform="translate(530,310) rotate(25)">
+    <rect x="0" y="0" width="60" height="5" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <polygon points="60,0 68,2.5 60,5" fill="#f0e8d8" stroke="#806020" stroke-width="0.3"/>
+    <rect x="-2" y="0" width="4" height="5" rx="0.5" fill="#ff7a5c"/>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">STUDY MANUAL ON READING STAND</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Turn a course or video into a design you can defend and test</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">read · sketch · bookmark · practice</text>
+</svg>
+<figcaption>An open study manual on a reading stand: bookmarked sections mark key patterns, sticky notes capture design decisions, and the pencil stands ready for practice sketches.</figcaption>
+</figure>
+
+Start with a customer who wants a fleet dashboard to update within five seconds. You have 900 active screens and a database that can serve 220 reads per second. Use the resources below as optional study prompts. Each exercise works with the scenario alone.
+
+## Build the foundation
+
+Use **System Design Fundamentals** to review latency and throughput. Draw the path from a vehicle update to the browser. At five-second polling intervals, 900 screens generate 180 requests per second. If each request reads the database once, only 40 reads per second remain for other work. A change immediately after a poll can miss the five-second target once processing time is included.
+
+Use the **AlgoMaster Newsletter** for a weekly review. Pick one design claim, identify its workload assumptions and write down a test that could change your decision. For instance, compare average traffic with the burst when all screens reconnect together.
+
+## Practice a design review
+
+| Optional channel | Exercise |
+| --- | --- |
+| Tech Dummies Narendra L | Draw the request path and label the owner of each durable record. |
+| Gaurav Sen | Compare polling and a push connection under the same workload. |
+| codeKarle | Estimate the number of open connections and the traffic after a regional restart. |
+| ByteByteGo | Redraw the architecture from memory, then add the failure path missing from your first sketch. |
+| System Design Interview | Explain the trade-off to a reviewer who asks for a two-second target. |
+| sudoCODE | Write the update contract and a test for a duplicate event. |
+| Success in Tech | Record a short explanation of the cost and operational consequences for a customer. |
+
+## Run a mock interview
+
+Use **System Design Interviews** as a practice format. Spend five minutes clarifying the target and failure policy, ten on the data flow, ten on capacity and five on recovery. Ask the interviewer to disconnect one region halfway through.
+
+**Worked response.** Keep the database authoritative. Publish committed changes to a stream and send them to interested screens. Each screen stores its last applied sequence. On reconnect, replay missing changes or reload a snapshot if history has expired. Limit concurrent snapshot requests to protect the database.
+
+**Score the result.** Replay 900 reconnects. Record the time until 95 percent of screens display the latest state, peak database reads and missed updates. If recovery breaches the target, explain which assumption failed and revise the design.

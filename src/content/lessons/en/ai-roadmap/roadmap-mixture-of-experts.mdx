@@ -9,24 +9,16 @@ related: [model-selection-and-inference, model-runtime-and-adaptation, roadmap-t
 status: reviewed
 ---
 
-## Underlying mechanism
+For eight experts and top-two routing, 25% expert blocks activate per token. With selected outputs (2,0) and (0,4), normalized gate weights 0.75 and 0.25 yield (1.5,1). Shared layers and routing overhead also contribute compute. Measure expert-load variance, cross-device traffic, weight footprint and quality; sparse activation does not guarantee capacity-equivalent performance.
 
 MoE uses learned routing to activate a subset of expert feed-forward modules for each token. Total parameters affect weight storage, active parameters affect arithmetic, and distributed all-to-all dispatch adds communication. Experts are learned modules, not necessarily named domains.
-
-## Customer decision and evidence
-
-A router imbalance can saturate one device while others idle. Benchmark throughput, load distribution, model quality and memory under peak prompts; do not estimate self-hosting cost from activated parameter count alone.
-
-## Decision checkpoint
-
-Capacity artifact — Separate total weight memory from activated arithmetic, routing communication and expert skew. Benchmark varied batches, not just a single token; note hardware interconnect and replication choices.
-
-## Common questions and worked examples
 
 Sparse expert activation lowers per-token arithmetic relative to comparable total parameters but all experts commonly need storage; sharding/offload may shift memory and communication. 8×7B labels do not imply eight complete disjoint models: shared attention, router and expert feed-forward matrices produce different total and active counts. Experts need not specialize into named topics, and routers are usually layer-specific unless architecture shares them. If token allocation skews, capacity limits, queuing, load-balancing loss or routing policies matter; overloaded experts can reduce utilization.
 
 Inspect exact model config, distribution of tokens per expert and interconnect traffic. For hypothetical 8 equal experts with top-2, expert arithmetic per token is about a quarter of dense activation of all eight, excluding shared modules and dispatch.
 
-## Applied example verification
+A router imbalance can saturate one device while others idle. Benchmark throughput, load distribution, model quality and memory under peak prompts; do not estimate self-hosting cost from activated parameter count alone.
 
-- For eight experts and top-two routing, 25% expert blocks activate per token. With selected outputs (2,0) and (0,4), normalized gate weights 0.75 and 0.25 yield (1.5,1). Shared layers and routing overhead also contribute compute. Measure expert-load variance, cross-device traffic, weight footprint and quality; sparse activation does not guarantee capacity-equivalent performance.
+## Capacity artifact
+
+Separate total weight memory from activated arithmetic, routing communication and expert skew. Benchmark varied batches, not just a single token; note hardware interconnect and replication choices.

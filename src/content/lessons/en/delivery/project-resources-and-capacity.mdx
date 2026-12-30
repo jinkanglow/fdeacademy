@@ -9,6 +9,89 @@ related: [agile-team-design, team-topologies, project-schedule-and-critical-path
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="prc-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6a7a"/><stop offset="100%" stop-color="#345258"/></linearGradient>
+    <linearGradient id="prc-fill" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#62d2bd"/><stop offset="100%" stop-color="#3ddc84"/></linearGradient>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,400)">
+    <ellipse cx="0" cy="8" rx="290" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-270,0 L0,-55 L270,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-270,0 L-270,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M270,0 L270,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* CAPACITY METERS — three vertical tank gauges */}
+  <g transform="translate(180,180)">
+    {/* Tank body */}
+    <rect x="-20" y="-80" width="40" height="120" rx="8" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-16" y="-75" width="32" height="110" rx="6" fill="#1a2a2e"/>
+    {/* Fill — 75% */}
+    <rect x="-16" y="-45" width="32" height="80" rx="6" fill="#62d2bd" opacity="0.6"/>
+    {/* Tick marks */}
+    <line x1="18" y1="-70" x2="26" y2="-70" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="18" y1="-42" x2="26" y2="-42" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="18" y1="-14" x2="26" y2="-14" stroke="#4a7078" stroke-width="0.5"/>
+    <text x="30" y="-68" font-family="monospace" font-size="5" fill="#4a7078">100%</text>
+    <text x="30" y="-40" font-family="monospace" font-size="5" fill="#4a7078">50%</text>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">SKILLS</text>
+  </g>
+
+  <g transform="translate(360,180)">
+    <rect x="-20" y="-80" width="40" height="120" rx="8" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-16" y="-75" width="32" height="110" rx="6" fill="#1a2a2e"/>
+    {/* Fill — 90% */}
+    <rect x="-16" y="-66" width="32" height="91" rx="6" fill="#ff7a5c" opacity="0.5"/>
+    <line x1="18" y1="-70" x2="26" y2="-70" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="18" y1="-42" x2="26" y2="-42" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="18" y1="-14" x2="26" y2="-14" stroke="#4a7078" stroke-width="0.5"/>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff7a5c">ENVIRONMENTS</text>
+  </g>
+
+  <g transform="translate(540,180)">
+    <rect x="-20" y="-80" width="40" height="120" rx="8" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-16" y="-75" width="32" height="110" rx="6" fill="#1a2a2e"/>
+    {/* Fill — 55% */}
+    <rect x="-16" y="-38" width="32" height="73" rx="6" fill="#c8a84a" opacity="0.5"/>
+    <line x1="18" y1="-70" x2="26" y2="-70" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="18" y1="-42" x2="26" y2="-42" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="18" y1="-14" x2="26" y2="-14" stroke="#4a7078" stroke-width="0.5"/>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a">VENDOR CAP.</text>
+  </g>
+
+  {/* ALLOCATION BOARD — left side */}
+  <g transform="translate(80,220)">
+    <rect x="-40" y="-80" width="80" height="110" rx="3" fill="#1a2a2e" stroke="#243438" stroke-width="0.5"/>
+    {/* Grid header */}
+    <line x1="-35" y1="-60" x2="35" y2="-60" stroke="#345258" stroke-width="0.5"/>
+    <text x="0" y="-66" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">ALLOCATION</text>
+    {/* Rows */}
+    <rect x="-32" y="-54" width="22" height="8" rx="1" fill="#62d2bd" opacity="0.6"/>
+    <rect x="-32" y="-42" width="30" height="8" rx="1" fill="#62d2bd" opacity="0.4"/>
+    <rect x="-32" y="-30" width="15" height="8" rx="1" fill="#c8a84a" opacity="0.5"/>
+    <rect x="-32" y="-18" width="28" height="8" rx="1" fill="#ff7a5c" opacity="0.4"/>
+    <rect x="-32" y="-6" width="20" height="8" rx="1" fill="#62d2bd" opacity="0.5"/>
+    {/* Team labels */}
+    <text x="-5" y="-48" font-family="monospace" font-size="4" fill="#4a7078">T1</text>
+    <text x="2" y="-36" font-family="monospace" font-size="4" fill="#4a7078">T2</text>
+    <text x="-14" y="-24" font-family="monospace" font-size="4" fill="#4a7078">T3</text>
+    <text x="0" y="-12" font-family="monospace" font-size="4" fill="#4a7078">T4</text>
+    <text x="-8" y="0" font-family="monospace" font-size="4" fill="#4a7078">T5</text>
+    <text x="0" y="46" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">BOARD</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">RESOURCE CAPACITY STATION</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Skills · environments · vendor capacity → allocation → leveling</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">plan · allocate · level</text>
+</svg>
+<figcaption>A resource capacity station: three tank gauges show utilization of team skills, environments and vendor capacity. The allocation board maps teams to their resource assignments. Red indicates over-allocation requiring leveling.</figcaption>
+</figure>
+
 ## Resource availability is a constraint
 
 Resources include team skills and physical assets such as environments, hardware, vendor capacity and test data access. A resource management plan assigns responsibility, acquisition process, availability calendars and control. Estimate activity resources by actual skills, effort, equipment and dependency constraints. Resource loading quantifies simultaneous demand; leveling changes the schedule to respect availability. Smoothing adjusts work within existing float where feasible.
@@ -24,8 +107,6 @@ A RACI matrix can clarify Responsible (does work), Accountable (owns decision), 
 A team has three engineers nominally 40 h/week each. Existing operational duties consume 12 hours per person, collaboration/reviews 6, leaving 22 focused hours each or 66 total. A proposed iteration asks 86 focused hours. The gap is 20 hours. If a security specialist is available only four hours, plan their critical reviews first rather than treating all hours as interchangeable. Reduce scope, shift demand, negotiate capacity or replan. Validate assumptions against observed throughput and work-item aging.
 
 Cross-training increases redundancy but costs time now. Pair on high-concentration tasks; maintain a skills matrix and shared tests. Measure independently completed tasks and reduction in blocked work to assess transfer. Avoid 100% planned utilization under variable arrivals, because queues and context switching can rise sharply.
-
-## Judgment checkpoint
 
 When two projects need the same specialist, determine the dependency impact and business priority. Reserve explicit windows or split interfaces to reduce reliance. Escalate portfolio trade-offs to the owner of allocation. Protect well-being and sustainable pace, and investigate system constraints before attributing delay to individuals.
 

@@ -9,24 +9,16 @@ related: [model-deployment, model-selection-and-inference, roadmap-neural-proces
 status: reviewed
 ---
 
-## Underlying mechanism
+Compare remote service and device inference with fixed quality target. Include network latency, offline availability, RAM, battery, local data access, model update rollout and server cost. Quantization, pruning and distillation may enable local fit; test older hardware and delayed updates. Hybrid routing must enforce data scope.
 
 Cloud inference provides elastic resources and centralized updates but adds network and data processing boundaries. Device inference reduces network dependence and can keep inputs local, while memory, power, thermal and model-update constraints become prominent.
-
-## Customer decision and evidence
-
-A field technician needs offline classification and occasional complex cloud analysis. Route eligible cases locally, remote only under policy and connectivity. Test offline behavior, model updates, consent/data scope and cost across the whole system.
-
-## Decision checkpoint
-
-Decision record — Specify which inputs must remain local, acceptable offline failure modes, remote route authorization and version update strategy. Compare p95, total cost and security under the same workflow.
-
-## Common questions and worked examples
 
 Edge means computation near data source, may include device or local edge server; on-premises refers infrastructure controlled at organization site, not necessarily each client device. Device deployment may save per-call cloud fees but hardware/maintenance, energy/model update cost matter. Small local model can match cloud for narrow tasks, not broad guarantee.
 
 On-device learning/adaptation exists in some systems, most deployed inference uses fixed weights; privacy and resource constraints still apply. Example factory sensor classifier local offline then authorized complex analysis in cloud, with versioned model updates and fallback. Compare task quality, connectivity, energy, total cost and data boundary.
 
-## Applied example verification
+A field technician needs offline classification and occasional complex cloud analysis. Route eligible cases locally, remote only under policy and connectivity. Test offline behavior, model updates, consent/data scope and cost across the whole system.
 
-- Compare remote service and device inference with fixed quality target. Include network latency, offline availability, RAM, battery, local data access, model update rollout and server cost. Quantization, pruning and distillation may enable local fit; test older hardware and delayed updates. Hybrid routing must enforce data scope.
+## Decision record
+
+Specify which inputs must remain local, acceptable offline failure modes, remote route authorization and version update strategy. Compare p95, total cost and security under the same workflow.

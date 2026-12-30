@@ -9,7 +9,85 @@ related: [agile-uncertainty-and-lifecycle, agile-measurement, agile-contracts-an
 status: reviewed
 ---
 
-## Scenario and constraints
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="afc-leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a4535"/><stop offset="100%" stop-color="#3a2820"/></linearGradient>
+    <linearGradient id="afc-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="afc-lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8b2020"/><stop offset="100%" stop-color="#5a1515"/></linearGradient>
+  </defs>
+
+  {/* BRIEFCASE — open, showing diorama inside */}
+  <g transform="translate(360,280)">
+    <ellipse cx="0" cy="60" rx="220" ry="30" fill="#081012" opacity="0.4"/>
+    {/* Bottom half */}
+    <path d="M-180,0 L0,-60 L180,0 L0,60 Z" fill="url(#afc-leather)" stroke="#2a1a10" stroke-width="0.5"/>
+    <path d="M-180,0 L-180,30 L0,90 L0,60 Z" fill="#4a3828" stroke="#2a1a10" stroke-width="0.5"/>
+    <path d="M180,0 L180,30 L0,90 L0,60 Z" fill="#3a2820" stroke="#2a1a10" stroke-width="0.5"/>
+    {/* Interior lining */}
+    <path d="M-160,2 L0,-50 L160,2 L0,54 Z" fill="url(#afc-lining)" stroke="#5a1515" stroke-width="0.3"/>
+    {/* Lid (angled open) */}
+    <path d="M-180,0 L0,-60 L180,0 L180,-20 L0,-80 L-180,-20 Z" fill="#4a3828" stroke="#2a1a10" stroke-width="0.5" opacity="0.4"/>
+    {/* Brass latches */}
+    <rect x="-40" y="-4" width="12" height="6" rx="1" fill="url(#afc-brass)" stroke="#806020" stroke-width="0.3"/>
+    <rect x="28" y="-4" width="12" height="6" rx="1" fill="url(#afc-brass)" stroke="#806020" stroke-width="0.3"/>
+    {/* Handle */}
+    <path d="M-20,-62 Q0,-72 20,-62" fill="none" stroke="#4a3828" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  {/* DIORAMA INSIDE BRIEFCASE */}
+  {/* Miniature building */}
+  <g transform="translate(300,260)">
+    <path d="M-20,0 L0,-12 L20,0 L0,12 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.4"/>
+    <path d="M-20,0 L-20,20 L0,32 L0,12 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+    <path d="M20,0 L20,20 L0,32 L0,12 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.4"/>
+    <rect x="-15" y="4" width="6" height="6" fill="#62d2bd" opacity="0.3"/>
+    <rect x="-5" y="4" width="6" height="6" fill="#62d2bd" opacity="0.3"/>
+    <text x="0" y="45" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">SERVICE</text>
+  </g>
+
+  {/* Miniature people */}
+  <g transform="translate(380,268)">
+    <circle cx="-10" cy="-8" r="3" fill="#62d2bd" opacity="0.7"/>
+    <line x1="-10" y1="-5" x2="-10" y2="5" stroke="#62d2bd" stroke-width="1" opacity="0.7"/>
+    <circle cx="5" cy="-8" r="3" fill="#ffaa00" opacity="0.7"/>
+    <line x1="5" y1="-5" x2="5" y2="5" stroke="#ffaa00" stroke-width="1" opacity="0.7"/>
+    <circle cx="20" cy="-8" r="3" fill="#c8a84a" opacity="0.7"/>
+    <line x1="20" y1="-5" x2="20" y2="5" stroke="#c8a84a" stroke-width="1" opacity="0.7"/>
+    <text x="5" y="20" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">TEAM</text>
+  </g>
+
+  {/* Miniature timeline */}
+  <g transform="translate(440,255)">
+    <line x1="-20" y1="0" x2="40" y2="0" stroke="#4a7078" stroke-width="1"/>
+    <circle cx="-15" cy="0" r="2" fill="#3ddc84"/>
+    <circle cx="0" cy="0" r="2" fill="#3ddc84"/>
+    <circle cx="15" cy="0" r="2" fill="#ffaa00"/>
+    <circle cx="30" cy="0" r="2" fill="#ff7a5c" opacity="0.5"/>
+    <text x="10" y="16" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">WEEKS</text>
+  </g>
+
+  {/* DOCUMENT FOLDER — beside the briefcase */}
+  <g transform="translate(140,280)">
+    <rect x="-25" y="-35" width="50" height="65" rx="2" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.4"/>
+    <rect x="-22" y="-32" width="44" height="58" rx="1" fill="#f8f0e0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="-16" y1="-22" x2="16" y2="-22" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-16" y1="-14" x2="16" y2="-14" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-16" y1="-6" x2="16" y2="-6" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-16" y1="2" x2="10" y2="2" stroke="#8a8070" stroke-width="0.4"/>
+    <text x="0" y="45" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">CONSTRAINTS</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">FDE DELIVERY BRIEFCASE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Open briefcase revealing a miniature project diorama</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">scenario · constraints · judgment</text>
+</svg>
+<figcaption>An FDE delivery case as an open briefcase: inside, a miniature diorama depicts the service building, the team, and a week-by-week timeline. The constraint document sits beside it — the FDE must navigate all of these together.</figcaption>
+</figure>
+
+## Where does a service ticket spend its time?
 
 An enterprise service desk handles 2,000 tickets per week with median active handling time of 12 minutes. It requests AI-assisted triage and policy lookup within eight weeks. Two systems expose inconsistent category IDs; one security review window is fixed at week six. A sponsor can allocate one subject expert for four hours weekly. Incorrect routing can delay urgent tickets. The delivery goal is to reduce active handling time while preserving quality and escalation reliability. The sponsor owns outcome priorities, users validate workflow fit, engineering owns implementation, and security/operations own release readiness.
 

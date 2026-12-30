@@ -9,25 +9,15 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-retri
 status: reviewed
 ---
 
-## Underlying mechanism
-
-Embedding encoders map input to fixed-dimensional vectors, often trained with contrastive or ranking objectives using positives and negatives. Pooling, input length, domain and normalization affect matching. Similarity learned for one use may not transfer.
-
-## Customer decision and evidence
-
 Use queries, relevant passages and hard negatives from the customer. Compare Recall@k and latency across models, then version query and document encoders. On migration rebuild vectors and compare old/new retrieval before switching.
 
-## Decision checkpoint
-
-Negative sampling — Include old/new versions, same words different policy and semantically similar unauthorized documents. Assess exact relevance and filtered recall, not only generic embedding benchmark.
-
-## Common questions and worked examples
+Embedding encoders map input to fixed-dimensional vectors, often trained with contrastive or ranking objectives using positives and negatives. Pooling, input length, domain and normalization affect matching. Similarity learned for one use may not transfer.
 
 A fixed-size embedding model usually maps both short sentence and long paragraph to the same dimension through pooling, subject to tokenizer/input limits; longer content can lose detail or be truncated. Coordinates have no universal semantic interpretations, and different model spaces usually cannot be compared. Negation and exact rare IDs need hard negatives.
 
 Offline encode documents with correct document prefix/settings; at query time encode query with matching compatible model, normalize as specified, compare by intended metric. Test short/long passage retrieval with gold evidence and wrong dates, negations and duplicate titles. Check model migration and actual vector dimension; equal dimensions alone do not establish compatibility.
 
-### Reproducible calculation and test
+## Run the calculation
 
 An embedding space uses a stable fixed output dimension; reject mismatched encoder versions even if dimensions coincide.
 
@@ -39,8 +29,10 @@ def compatible(index, query):
 assert not compatible(index_metadata,query)
 ```
 
-## Applied example verification
-
 - A 384-dimensional float32 vector occupies 1536 bytes raw regardless of input length, subject to model truncation. Tokenize, contextualize and pool inputs using the model's prescribed query/document format. Test long passages where the decisive sentence is at the end and log truncation.
 
 - Train or evaluate positive question-answer pairs against hard negatives with similar words but different intent. Normalized cosine scores equal dot products; compare recall and rank metrics against random negatives and domain negatives. Keep duplicate documents out of different splits.
+
+## Negative sampling
+
+Include old/new versions, same words different policy and semantically similar unauthorized documents. Assess exact relevance and filtered recall, not only generic embedding benchmark.

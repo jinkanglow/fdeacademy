@@ -4,7 +4,7 @@ description: How to plan for scale in enterprise systems, horizontal vs vertical
 section: architecture
 order: 6
 difficulty: advanced
-estimatedMinutes: 12
+estimatedMinutes: 20
 related: [technology-selection, architecture-evaluation]
 status: reviewed
 ---
@@ -12,66 +12,66 @@ status: reviewed
 Capacity planning begins with the workload and the resource that limits throughput. Measure saturation, queue growth and tail latency together. Scaling a component that has spare capacity only moves cost into the system.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="sc-block" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="sc-block" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
     <linearGradient id="sc-crane" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
   </defs>
 
   {/* FOUNDATION PLATE */}
   <g transform="translate(300,400)">
-    <path d="M-220,0 L0,-55 L220,0 L0,55 Z" fill="#252830" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-220,0 L-220,10 L0,65 L0,55 Z" fill="#1e2228" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M220,0 L220,10 L0,65 L0,55 Z" fill="#181c22" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-220,0 L0,-55 L220,0 L0,55 Z" fill="#252830" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-220,0 L-220,10 L0,65 L0,55 Z" fill="#1e2228" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M220,0 L220,10 L0,65 L0,55 Z" fill="#181c22" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Corner bolts */}
-    <circle cx="-180" cy="-5" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="180" cy="-5" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="0" cy="-45" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="0" cy="45" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="-180" cy="-5" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="180" cy="-5" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="0" cy="-45" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="0" cy="45" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
   </g>
 
   {/* EXISTING BLOCK STRUCTURE — 3x2 grid of modular blocks */}
   {/* Row 1 (bottom) */}
   <g transform="translate(200,350)">
-    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#5a6b80" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#4a7078" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Stud bumps on top */}
-    <circle cx="-8" cy="-30" r="4" fill="#6a7d94" stroke="#4a5a6e" stroke-width="0.3"/>
-    <circle cx="8" cy="-30" r="4" fill="#6a7d94" stroke="#4a5a6e" stroke-width="0.3"/>
+    <circle cx="-8" cy="-30" r="4" fill="#5a8890" stroke="#3e6068" stroke-width="0.3"/>
+    <circle cx="8" cy="-30" r="4" fill="#5a8890" stroke="#3e6068" stroke-width="0.3"/>
   </g>
   <g transform="translate(260,320)">
-    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#5a6b80" stroke="#1e2430" stroke-width="0.5"/>
-    <circle cx="-8" cy="-30" r="4" fill="#6a7d94" stroke="#4a5a6e" stroke-width="0.3"/>
-    <circle cx="8" cy="-30" r="4" fill="#6a7d94" stroke="#4a5a6e" stroke-width="0.3"/>
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#4a7078" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="-8" cy="-30" r="4" fill="#5a8890" stroke="#3e6068" stroke-width="0.3"/>
+    <circle cx="8" cy="-30" r="4" fill="#5a8890" stroke="#3e6068" stroke-width="0.3"/>
   </g>
   <g transform="translate(320,350)">
-    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#5a6b80" stroke="#1e2430" stroke-width="0.5"/>
-    <circle cx="-8" cy="-30" r="4" fill="#6a7d94" stroke="#4a5a6e" stroke-width="0.3"/>
-    <circle cx="8" cy="-30" r="4" fill="#6a7d94" stroke="#4a5a6e" stroke-width="0.3"/>
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#4a7078" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="-8" cy="-30" r="4" fill="#5a8890" stroke="#3e6068" stroke-width="0.3"/>
+    <circle cx="8" cy="-30" r="4" fill="#5a8890" stroke="#3e6068" stroke-width="0.3"/>
   </g>
 
   {/* Row 2 (top blocks) */}
   <g transform="translate(230,290)">
-    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#4a7a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#3a6a4c" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#2a5a3c" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#5a9a7e" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#4a7a5c" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#3a6a4c" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#2a5a3c" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#5a9a7e" stroke="#1a2a2e" stroke-width="0.5"/>
     <circle cx="-8" cy="-30" r="4" fill="#6aba98" stroke="#4a8a6e" stroke-width="0.3"/>
     <circle cx="8" cy="-30" r="4" fill="#6aba98" stroke="#4a8a6e" stroke-width="0.3"/>
   </g>
   <g transform="translate(290,260)">
-    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#4a7a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#3a6a4c" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#2a5a3c" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#5a9a7e" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#4a7a5c" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#3a6a4c" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#2a5a3c" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#5a9a7e" stroke="#1a2a2e" stroke-width="0.5"/>
     <circle cx="-8" cy="-30" r="4" fill="#6aba98" stroke="#4a8a6e" stroke-width="0.3"/>
     <circle cx="8" cy="-30" r="4" fill="#6aba98" stroke="#4a8a6e" stroke-width="0.3"/>
   </g>
@@ -92,9 +92,9 @@ Capacity planning begins with the workload and the resource that limits throughp
     {/* Counter-jib */}
     <rect x="20" y="-35" width="60" height="6" rx="1" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
     {/* Counterweight */}
-    <rect x="55" y="-50" width="20" height="15" rx="1" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <rect x="55" y="-50" width="20" height="15" rx="1" fill="#345258" stroke="#243438" stroke-width="0.5"/>
     {/* Cable from jib to block */}
-    <line x1="-120" y1="-29" x2="-120" y2="30" stroke="#8a9ab0" stroke-width="0.8" stroke-dasharray="3,2"/>
+    <line x1="-120" y1="-29" x2="-120" y2="30" stroke="#7aa0a0" stroke-width="0.8" stroke-dasharray="3,2"/>
     {/* Hook */}
     <circle cx="-120" cy="30" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
     <path d="M-124,30 Q-128,40 -120,42 Q-112,40 -116,30" fill="none" stroke="#c8a84a" stroke-width="1"/>
@@ -102,36 +102,36 @@ Capacity planning begins with the workload and the resource that limits throughp
 
   {/* NEW BLOCK being lifted (lit accent — the part to watch) */}
   <g transform="translate(360,195)">
-    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#e8ecf0" stroke="#c0c8d0" stroke-width="0.6"/>
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#e0f0ee" stroke="#c0c8d0" stroke-width="0.6"/>
     <path d="M-30,0 L-30,-30 L0,-45 L0,-15 Z" fill="#d0d8e0" stroke="#c0c8d0" stroke-width="0.6"/>
     <path d="M30,0 L30,-30 L0,-45 L0,-15 Z" fill="#b8c0d0" stroke="#c0c8d0" stroke-width="0.6"/>
-    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#e8ecf0" stroke="#c0c8d0" stroke-width="0.6"/>
+    <path d="M-30,-30 L0,-45 L30,-30 L0,-15 Z" fill="#e0f0ee" stroke="#c0c8d0" stroke-width="0.6"/>
     <circle cx="-8" cy="-30" r="4" fill="#f0f4f8" stroke="#c0c8d0" stroke-width="0.3"/>
     <circle cx="8" cy="-30" r="4" fill="#f0f4f8" stroke="#c0c8d0" stroke-width="0.3"/>
-    <text x="0" y="-20" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a5a6e">NEW</text>
+    <text x="0" y="-20" text-anchor="middle" font-family="monospace" font-size="6" fill="#3e6068">NEW</text>
   </g>
 
   {/* LOAD METERS on columns */}
   <g transform="translate(165,330)">
-    <circle cx="0" cy="0" r="8" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
-    <circle cx="0" cy="0" r="6" fill="#0d1117"/>
-    <line x1="0" y1="0" x2="3" y2="-4" stroke="#4aff8b" stroke-width="0.6"/>
-    <circle cx="0" cy="0" r="1" fill="#4aff8b"/>
-    <text x="0" y="14" text-anchor="middle" font-family="monospace" font-size="5" fill="#3d4a5c">42%</text>
+    <circle cx="0" cy="0" r="8" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="6" fill="#0a1214"/>
+    <line x1="0" y1="0" x2="3" y2="-4" stroke="#3ddc84" stroke-width="0.6"/>
+    <circle cx="0" cy="0" r="1" fill="#3ddc84"/>
+    <text x="0" y="14" text-anchor="middle" font-family="monospace" font-size="5" fill="#345258">42%</text>
   </g>
   <g transform="translate(385,330)">
-    <circle cx="0" cy="0" r="8" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
-    <circle cx="0" cy="0" r="6" fill="#0d1117"/>
+    <circle cx="0" cy="0" r="8" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="6" fill="#0a1214"/>
     <line x1="0" y1="0" x2="4" y2="-2" stroke="#c8a84a" stroke-width="0.6"/>
     <circle cx="0" cy="0" r="1" fill="#c8a84a"/>
-    <text x="0" y="14" text-anchor="middle" font-family="monospace" font-size="5" fill="#3d4a5c">71%</text>
+    <text x="0" y="14" text-anchor="middle" font-family="monospace" font-size="5" fill="#345258">71%</text>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">MODULAR BUILDING BLOCKS</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Scale by adding blocks where load meters show saturation</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">6 blocks · crane · load gauges</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">MODULAR BUILDING BLOCKS</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Scale by adding blocks where load meters show saturation</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">6 blocks · crane · load gauges</text>
 </svg>
 <figcaption>Scalability as modular building blocks: a crane lifts a new block (lit white — the new capacity) into a structure of interlocking modules. Load gauges on each column show saturation — you scale where the gauge reads high, not everywhere. The foundation expands outward to support growth.</figcaption>
 </figure>
@@ -168,6 +168,42 @@ Caching reduces load by serving frequently accessed data from fast storage inste
 **Database query caching** lets the database engine reuse query plans and result sets. Useful but opaque, monitor hit rates to verify it helps.
 
 The hardest caching problem is invalidation. Stale data causes subtle bugs that are difficult to reproduce and diagnose. When in doubt, cache less aggressively and add caching only where measured performance requires it.
+
+### What happens when a popular entry expires?
+
+At shift change, 240 staff open the same branch directory before the first database read finishes. The directory is identical for everyone in that branch. If every cache miss starts a query, one expired entry can trigger 240 reads. This burst is called a cache stampede.
+
+Group concurrent requests by tenant and branch. The first request loads the directory while the others wait for its result. With six application instances and coordination inside each instance, expect up to six reads for that burst. A shared cache alone cannot prevent simultaneous misses.
+
+| Observation during a load test | Design decision |
+| --- | --- |
+| One branch generates most reads at expiry | Combine concurrent requests for the same key. |
+| Many branches expire together after a bulk import | Spread expiration times within the agreed freshness limit. |
+| The database times out during refresh | Limit wait time, release waiting callers and delay retries. |
+
+**Exercise.** Expire the directory and replay the burst across six instances. Compare database reads and 95th percentile response time before and after grouping requests. Repeat with a failed refresh. Check that a later request can load the directory and that two tenants with the same branch ID receive their own records.
+
+**Decision.** If six reads fit the database budget and the response time target holds, keep coordination local. If six reads still exceed capacity, test a shared lock with a bounded lifetime and measure the cost of waiting.
+
+### Decide who fills the cache
+
+With read-through caching, the cache loads a missing branch directory from its source. A cold request pays the lookup cost. With write-through caching, an update goes through the cache to persistent storage before success is reported. Reads can use the updated entry immediately when the write succeeds.
+
+Test a database commit followed by a failed cache update. Invalidate the old entry or bypass it until repair. Measure first-read latency and the time a corrected address remains stale. The two policies can coexist.
+
+### Choose what to evict under memory pressure
+
+A cache holds three equal-sized entries. A and B are frequently read, then a report scans C, D and E once each. Least recently used (LRU) evicts A and B as the scan progresses. Least frequently used (LFU) can retain them if their counts are higher. Old counts can also protect entries that nobody needs anymore.
+
+Expiration limits how long a value may be served. Eviction frees space. Test both policies with the scan followed by a shift change where D becomes popular. Compare missed reads, bytes evicted and database latency. If old favorites persist, test decaying frequency counts. If one-off scans dominate, consider bypassing the cache for those reads.
+
+### Limit cache disruption when adding a node
+
+A branch directory cache has three equally loaded nodes. With a uniform hash and routing by remainder, changing the divisor from three to four moves about 75 percent of keys. Those misses can overload the database during the rollout.
+
+Consistent hashing places keys and node positions on a ring. Route each basis for the next position clockwise. Adding a position transfers only the preceding interval to the new owner. Give each node several positions to distribute the intervals. With four equally weighted nodes, expect roughly a quarter of keys to move.
+
+**Exercise.** Replay a sample of production keys before and after adding a node. Measure the share of keys that move, the busiest node's request rate and the database read spike. A single popular key can dominate traffic even when key counts are balanced.
 
 ## Database scaling
 

@@ -9,28 +9,18 @@ related: [ml-decision-foundations, training-and-context-mechanics, roadmap-one-h
 status: reviewed
 ---
 
-## Underlying mechanism
-
-Training learns parameters, validation selects configurations, and test estimates final generalization. Temporal, entity or group splits preserve the boundary that deployment imposes. Repeated test-driven tuning invalidates held-out status.
-
-## Customer decision and evidence
-
 For a customer ticket classifier, split all tickets from one customer together when evaluating new customers. For future tickets, use chronological partitions. Compare duplicate detection, label prevalence and coverage before training.
 
-## Decision checkpoint
-
-Acceptance — Track dataset identities in a split manifest, detect document and entity overlap, and use the final test set once for release. If test data influences tuning, create a new independent test cohort.
-
-## Common questions and worked examples
+Training learns parameters, validation selects configurations, and test estimates final generalization. Temporal, entity or group splits preserve the boundary that deployment imposes. Repeated test-driven tuning invalidates held-out status.
 
 Overfitting is poor generalization despite fitting seen examples; it can occur without literal memorization. A validation set supports hyperparameters and model choice; test is for independent estimates after choices are frozen. Repeated reporting of a test score is acceptable for a fixed model, but using it to select changes compromises independence.
 
 Stratification preserves label proportions in random splits; with 2% positives, a 500-record test cohort expects about 10 positives, which gives high uncertainty. For future-demand prediction, use rolling time windows and embargo where features overlap the boundary; don't trade temporal validity for exact stratification. Inspect duplicate entities and fitted preprocessing as leakage routes.
-
-## Applied example verification
 
 - A predictive loss should be measured on unseen decisions. If a sale is unusual due to an unobserved urgent relocation, fitting that single low outcome can reduce training error yet distort later predictions. Compare regularization and features using held-out cases and report residual distributions, not just the training score.
 
 - Selection budget: for 12,000 records, 8,000 train, 2,000 validation and 2,000 test can work if each group covers the required population. Select architecture/threshold on validation and freeze before final test. A million-row corpus may support smaller percentage holdouts, but rare segments and temporal windows determine effective sample size. Repeated test-driven selection needs a new independent cohort.
 
 - Leakage controls: calculate mean/scale from train only, group repeated patient/account rows together and split forward in time for forecasting. If positive rate is 2%, stratified random splitting preserves approximate proportions, but chronological and entity constraints take priority when deployment requires them. Verify partition manifests and feature timestamps.
+
+Track dataset identities in a split manifest, detect document and entity overlap, and use the final test set once for release. If test data influences tuning, create a new independent test cohort.

@@ -25,9 +25,9 @@ Date: 2026-12-22
 - **FDE thinking**: Good — executive communication, team collaboration, knowledge management
 - **Bilingual**: All 24 lessons have genuine Chinese translations (verified content, not copies)
 
-### Content Gaps (against FDE knowledge guide's 6 domains, 75 L3 points)
+### Content Gaps (against my FDE Knowledge System framework's 6 domains, 75 L3 points)
 
-The existing 24 lessons cover the breadth well but several specific topics from the guide need deeper treatment:
+The existing 24 lessons cover the breadth well but several specific topics from my framework need deeper treatment:
 
 #### Missing or underrepresented topics:
 
@@ -42,7 +42,7 @@ The existing 24 lessons cover the breadth well but several specific topics from 
 
 #### Lessons needing content expansion:
 
-1. **learning-paths.mdx** (54 lines) — shortest lesson, could detail the 3 learning paths from the guide
+1. **learning-paths.mdx** (54 lines) — shortest lesson, could detail the 3 learning paths from my framework
 2. **stakeholder-mapping.mdx** (49 lines) — could include mapping techniques, power/interest grid
 3. **platform-tooling.mdx** (57 lines) — could cover more enterprise platform categories
 4. **architecture-evaluation.mdx** (57 lines) — could include evaluation frameworks (ATAM, etc.)
@@ -86,7 +86,7 @@ All pages build, all routes resolve, navigation works.
 | Finding | Type | Priority |
 |---------|------|----------|
 | 4 thin lessons need expansion | Incomplete implementation | P1 |
-| 4 topic gaps vs guide | Incomplete implementation | P2 |
+| 4 topic gaps against my framework | Incomplete implementation | P2 |
 | Broken `related` references | Content quality | P3 |
 | Track articles English-only | Incomplete implementation | P4 |
 | MDX component rendering unverified | Unverified assumption | P3 |

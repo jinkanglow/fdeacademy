@@ -9,24 +9,16 @@ related: [model-deployment, model-selection-and-inference, roadmap-llm-gateway, 
 status: reviewed
 ---
 
-## Underlying mechanism
+8B FP16 raw weights 16 GB, 70B 140 GB before KV/runtime. Sharding adds inter-device communication. Load test peak concurrency with admission limits, autoscale from queue and utilization, and measure cold-start delay; configure deadlines, scoped auth and output validation. Verify graceful drain and rollback.
 
 Deploy an inference endpoint using managed provider or compatible self-hosted runtime. Pin model, tokenizer, prompt, quantization and dependencies. Define quality, latency, cost, isolation and recovery requirements before capacity planning.
-
-## Customer decision and evidence
-
-Run shadow evaluation, realistic load test and canary with rollback thresholds. Monitor queue depth, memory, TTFT, completion and task accuracy. Test restart and dependency failure; scale based on verified goodput rather than GPU utilization alone.
-
-## Decision checkpoint
-
-Go-live evidence — Record load-test workload, quality baseline, canary rollback thresholds, versioned artifacts, owner and fallback. Release decision depends on verified customer outcomes and recovery rehearsal.
-
-## Common questions and worked examples
 
 Direct public inference endpoints can lack authentication, quota and data controls; use approved gateway/network policy according to customer architecture. Larger-than-GPU models can quantize, tensor/pipeline shard, offload or choose smaller/hosted model; communication and quality matter. CPU usage often weak scaling signal when GPU KV, queue and decode dominate; measure active sequences, memory, queue and SLA goodput.
 
 New replicas cold-start due to artifact download/load, kernel initialization and warming cache. Calculate weight+KV+workspace and reserve load/failure headroom. Simulate fresh replica, burst and failed shard; test approved fallback and release rollback.
 
-## Applied example verification
+Run shadow evaluation, realistic load test and canary with rollback thresholds. Monitor queue depth, memory, TTFT, completion and task accuracy. Test restart and dependency failure; scale based on verified goodput rather than GPU utilization alone.
 
-- 8B FP16 raw weights 16 GB, 70B 140 GB before KV/runtime. Sharding adds inter-device communication. Load test peak concurrency with admission limits, autoscale from queue and utilization, and measure cold-start delay; configure deadlines, scoped auth and output validation. Verify graceful drain and rollback.
+## Go-live evidence
+
+Record load-test workload, quality baseline, canary rollback thresholds, versioned artifacts, owner and fallback. Release decision depends on verified customer outcomes and recovery rehearsal.

@@ -1,0 +1,43 @@
+---
+import LocaleLayout from '../../layouts/LocaleLayout.astro'
+import {repositories, qualification} from '../../data/qualification'
+export const getStaticPaths = () => ['en','zh'].map(locale => ({params:{locale}}))
+const locale = Astro.params.locale as 'en'|'zh'
+const zh = locale === 'zh'
+const title = zh ? '工程验证记录' : 'Engineering evidence'
+const labels = zh ? ['执行','调查','升级','拒绝'] : ['Execute','Investigate','Escalate','Reject']
+const explanations = zh ? [
+  '证据充分，变更在授权范围内。先列出不变量，再做最小修改并独立验证。',
+  '缺少可从仓库补齐的证据。检查相关代码、配置或测试，预算耗尽时停止。',
+  '业务条件、授权或冲突尚未解决。保留状态并请负责人决定。',
+  '判断不适用、操作越界或违反不变量。记录原因，保持源码不变。'
+] : [
+  'Confirm the invariants, make the smallest authorized change and verify it independently.',
+  'Inspect missing code, configuration or tests. Stop when the inspection budget runs out.',
+  'Preserve state and request a decision on conflicting requirements or missing authority.',
+  'Leave the source untouched when guidance is irrelevant, outside scope or unsafe.'
+]
+const tasks = zh ? ['保留参数转换器的错误说明','重试次数耗尽后停止计算随机延迟','独立调用 map 时保持并发限制和结果顺序'] : ['Preserve custom converter error messages','Skip randomized delays after the retry budget runs out','Preserve concurrency and ordering for detached map calls']
+---
+<LocaleLayout {locale} {title} description={title} path="engineering-evidence">
+  <h1 class="text-4xl font-bold my-8">{title}</h1>
+  <p>{zh?'三个历史缺陷分别在固定提交上复现。独立测试在无网络的容器中运行。':'Three historical defects reproduced at pinned commits. Independent tests ran in offline containers.'}</p>
+  {repositories.map((repo,i)=>{
+    const record = i===2 ? qualification['qualification/m8.7.json'].additional : i===0 ? qualification['qualification/m8.7.json'] : qualification['qualification/m8.8.json']
+    return <article class="py-6 border-b">
+      <h2 class="text-xl font-semibold"><a href={repo.issue}>{repo.name}</a> · {repo.language}</h2>
+      <p class="my-3">{tasks[i]}</p>
+      <p>{zh?'起始版本':'Starting revision'} {record.checks.initial}/{record.checks.total} · {zh?'历史修复':'Historical fix'} {record.checks.reference}/{record.checks.total}</p>
+      <p class="my-3">{i===0 ? (zh?'仅运行类型、参数和选项测试及独立检查。隔离容器需要登录，未取得模型结果。':'The checks cover types, arguments and options plus independent cases. Container login blocked model trials.') : i===2 ? (zh?'21 项上游测试和一项独立并发检查。':'21 upstream tests and one independent concurrency check.') : (zh?'测试核对随机数调用次数、重试预算、回调和取消行为。':'Checks cover random draws, retry limits, callbacks and cancellation.')}</p>
+      <a href={repo.url+'/tree/'+repo.commit}>{zh?'起始提交':'Starting commit'} {repo.commit.slice(0,12)}</a> · <a href={'/agent/qualification/m8.'+(i===1?8:7)+'.json'}>JSON</a>
+    </article>
+  })}
+  <p class="my-4">{zh?'Click 和 p-limit 的本地修复器在基线、仅 Skill 和完整模式下都通过检查。p-retry 的四组对照使用同一修复算法。':'Local repairs for Click and p-limit passed in baseline, skill-only and full modes. The four p-retry arms used the same repair algorithm.'}</p>
+  <h2 class="text-2xl font-semibold mt-8">{zh?'决策依据':'Decision criteria'}</h2>
+  <p class="my-3">{zh?'核对代码行、配置、测试、业务要求和运行结果。高风险变更还需要明确的外部契约和人工批准。':'Check source lines, configuration, tests, business requirements and runtime behavior. High-risk edits also require an explicit contract and human approval.'}</p>
+  <dl class="grid gap-3 sm:grid-cols-[9rem_1fr]">
+  {labels.map((label,i)=><><dt class="font-semibold">{label}</dt><dd>{explanations[i]}</dd></>)}
+  </dl>
+  <p class="my-6">{zh?'公开修复可能出现在训练数据中。每个项目只有一项任务，无法估计注册表对模型成功率的影响。':'Public fixes may appear in training data. One task per project cannot establish the effect of the registry on model success.'}</p>
+  <a href={'/'+locale+'/judgments'}>{zh?'工程判断':'Engineering judgments'}</a> · <a href="/agent/decisions/policies.json">{zh?'决策策略':'Policy'}</a>
+</LocaleLayout>

@@ -9,26 +9,18 @@ related: [model-engineering, model-selection-and-inference, roadmap-what-is-gene
 status: reviewed
 ---
 
-## Underlying mechanism
-
-A decoder-only LLM maps tokens to embeddings, applies masked transformer blocks and projects the final representation into vocabulary logits. Repeated sampling extends the prefix. Training learns conditional likelihood, which differs from verified task correctness.
-
-## Customer decision and evidence
-
 For customer policy QA, inspect input tokens, fetched evidence and output claims. Missing evidence calls for retrieval repair; malformed output calls for schema control. More parameters do not solve an unauthorized context boundary.
 
-## Decision checkpoint
-
-Debug sequence — Capture truncated token input, source IDs, model version and final stop reason. Substitute known-good evidence to distinguish missing information from generation failure before changing weights.
-
-## Common questions and worked examples
+A decoder-only LLM maps tokens to embeddings, applies masked transformer blocks and projects the final representation into vocabulary logits. Repeated sampling extends the prefix. Training learns conditional likelihood, which differs from verified task correctness.
 
 The base neural model has no inherent live database lookup; retrieval or browsing is an application capability. A tokenizer segments text into subwords/bytes; many words span several tokens, and streaming may combine or split tokens into network chunks. Pretraining commonly uses shifted next-token targets derived from the text, which require no per-token manual label; supervised tuning/preferences can use human or synthetic annotations.
 
 A long chat may exceed a window, be summarized by the host or contain difficult-to-use evidence even when present. Test identical long questions with exact included input tokens, retrieved sources, truncation and position changed independently. The model does not see the rest of a future answer, which is why streaming and latency are sequential at generation time.
 
-## Applied example verification
-
 - For a toy vocabulary, tokenize a sentence into IDs, retrieve embedding rows, pass them through contextual layers and project to vocabulary logits. Train on shifted token targets with cross-entropy: assigning the true token probability 0.25 costs 1.386 nats. Generation appends sampled IDs and repeats; training can compute all masked positions concurrently.
 
 - With a 4096-token budget and 512 reserved output tokens, instructions and input together must fit 3584 tokens. Test omitted evidence by placing a synthetic invoice ID at the beginning, then trimming history. Require a source-backed lookup for unknown invoice details and measure fabricated IDs.
+
+## Debug sequence
+
+Capture truncated token input, source IDs, model version and final stop reason. Substitute known-good evidence to distinguish missing information from generation failure before changing weights.

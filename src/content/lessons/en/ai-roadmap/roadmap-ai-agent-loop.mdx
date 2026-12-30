@@ -9,27 +9,83 @@ related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-constr
 status: reviewed
 ---
 
-## Underlying mechanism
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="al-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <linearGradient id="al-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <filter id="al-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  {/* BASE */}
+  <g transform="translate(360,410)">
+    <ellipse cx="0" cy="10" rx="190" ry="28" fill="#081012" opacity="0.4"/>
+    <path d="M-120,0 L0,-38 L120,0 L0,38 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-120,0 L-120,10 L0,48 L0,38 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M120,0 L120,10 L0,48 L0,38 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+  {/* FLYWHEEL — the observe-think-act loop */}
+  <g transform="translate(360,220)">
+    {/* Outer rim */}
+    <circle cx="0" cy="0" r="100" fill="none" stroke="#4a7078" stroke-width="8"/>
+    <circle cx="0" cy="0" r="100" fill="none" stroke="#345258" stroke-width="5"/>
+    {/* Hub */}
+    <circle cx="0" cy="0" r="30" fill="url(#al-metal)" stroke="#4a7078" stroke-width="1"/>
+    <circle cx="0" cy="0" r="18" fill="#2e4448" stroke="#345258" stroke-width="0.5"/>
+    <text x="0" y="4" text-anchor="middle" fill="#62d2bd" font-size="8" font-family="monospace">STATE</text>
+    {/* Spokes */}
+    <line x1="0" y1="-30" x2="0" y2="-95" stroke="#345258" stroke-width="3"/>
+    <line x1="26" y1="15" x2="82" y2="47" stroke="#345258" stroke-width="3"/>
+    <line x1="-26" y1="15" x2="-82" y2="47" stroke="#345258" stroke-width="3"/>
+    {/* OBSERVE node (top) */}
+    <circle cx="0" cy="-100" r="20" fill="#243438" stroke="#62d2bd" stroke-width="1.5"/>
+    <text x="0" y="-97" text-anchor="middle" fill="#62d2bd" font-size="7" font-family="monospace">OBSERVE</text>
+    {/* THINK node (bottom-right) */}
+    <circle cx="87" cy="50" r="20" fill="#243438" stroke="#3ddc84" stroke-width="1.5"/>
+    <text x="87" y="53" text-anchor="middle" fill="#3ddc84" font-size="7" font-family="monospace">THINK</text>
+    {/* ACT node (bottom-left) */}
+    <circle cx="-87" cy="50" r="20" fill="#243438" stroke="#c8a84a" stroke-width="1.5"/>
+    <text x="-87" y="53" text-anchor="middle" fill="#c8a84a" font-size="7" font-family="monospace">ACT</text>
+    {/* Direction arrows on rim */}
+    <path d="M60,-78 L68,-72 L56,-72 Z" fill="#62d2bd" opacity="0.7"/>
+    <path d="M100,10 L102,22 L92,14 Z" fill="#3ddc84" opacity="0.7"/>
+    <path d="M-60,80 L-68,74 L-56,74 Z" fill="#c8a84a" opacity="0.7"/>
+  </g>
+  {/* INPUT HOPPER — observations feed in */}
+  <g transform="translate(180,100)">
+    <path d="M-30,-20 L30,-20 L20,10 L-20,10 Z" fill="#345258" stroke="#4a7078" stroke-width="0.5"/>
+    <path d="M-20,10 L20,10 L15,20 L-15,20 Z" fill="#2e4448" stroke="#345258" stroke-width="0.4"/>
+    <text x="0" y="-28" text-anchor="middle" fill="#4a7078" font-size="7" font-family="monospace">INPUT</text>
+  </g>
+  <line x1="195" y1="120" x2="340" y2="130" stroke="#4a7078" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
+  {/* OUTPUT CHUTE — actions come out */}
+  <g transform="translate(540,340)">
+    <path d="M-20,-10 L20,-10 L30,15 L-10,15 Z" fill="#345258" stroke="#4a7078" stroke-width="0.5"/>
+    <text x="10" y="30" text-anchor="middle" fill="#4a7078" font-size="7" font-family="monospace">OUTPUT</text>
+  </g>
+  <line x1="420" y1="300" x2="525" y2="335" stroke="#4a7078" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.5"/>
+  {/* GOVERNOR — iteration limiter */}
+  <g transform="translate(560,160)">
+    <rect x="-22" y="-25" width="44" height="50" rx="3" fill="url(#al-metal)" stroke="#1a2a2e" stroke-width="0.8"/>
+    <rect x="-16" y="-18" width="32" height="20" rx="1" fill="#142428" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="-5" text-anchor="middle" fill="#ff7a5c" font-size="8" font-family="monospace">25</text>
+    <text x="0" y="35" text-anchor="middle" fill="#ff7a5c" font-size="6" font-family="monospace">MAX ITER</text>
+  </g>
+  <line x1="538" y1="160" x2="465" y2="185" stroke="#ff7a5c" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+  {/* Title */}
+  <text x="360" y="45" text-anchor="middle" fill="#62d2bd" font-size="11" font-family="monospace" opacity="0.9">Agent Flywheel — Observe · Think · Act</text>
+</svg>
+<figcaption style="font-size:0.85rem;color:#4a7078;margin-top:0.5rem">A flywheel engine: observations feed the hopper, the loop spins through observe-think-act, a governor limits iterations</figcaption>
+</figure>
 
-A loop observes current state, asks the model for a next decision, validates and executes, then updates state. Define maximum steps, deadline, cost budget and success verifier. Without explicit limits, repeated failures can consume work.
+A purchasing agent asks two suppliers for quotes. The second replies first. Match each reply to its call ID and keep the goal, pending requests and remaining budget in state.
 
-## Customer decision and evidence
+## When does the loop stop?
 
-A search tool returns no result three times. Rather than loop indefinitely, change strategy within budget or abstain. Record observations, action IDs and stopping reason; test failure and restart paths.
+The application passes observations to the model, checks the proposed action, runs the tool and updates state. The model sees earlier results only if the application supplies them. Structured tool messages can carry the exchange without a written reasoning trace.
 
-## Decision checkpoint
+Set a deadline, a step limit and a cost budget. Define success separately. A shortlist is ready when the buyer’s required specifications and price limits have been checked.
 
-Loop trace — Log goal, step count, observation, selected action, token/time cost and terminal code. Detect repeated identical state/actions and break when no measurable progress; test budget exhaustion.
-
-## Common questions and worked examples
-
-LLM sees previous loop steps only if host includes/retrieves observations or state. A generic loop need not follow ReAct textual reasoning; implementations can use structured tool roles. Minimal loop code may be small, production reliability requires permissions, persistence, timeout, budget and failure handling.
-
-Frequent step-limit hits signal missing capability, unclear goal, loop repeats or insufficient budget; diagnose rather than blindly raise. Tool output accumulation consumes context; select compact observations and durable exact state. Example loop search→inspect→retrieve missing page→verify→finish; test repeated no-result, malformed tool call and restart, preserve action IDs and result provenance.
-
-### Reproducible calculation and test
-
-A repeated state without progress triggers a terminal condition rather than unlimited calls.
+## Trace the second empty result
 
 ```python
 observations = ["no-result", "no-result", "no-result"]
@@ -43,6 +99,6 @@ for result in observations:
 assert status == "repeated-no-progress"
 ```
 
-## Applied example verification
+The example stops after the second identical result. In production, compare the action and state as well. Two empty replies from different suppliers may represent progress.
 
-- Define states for goal, observations, pending call IDs and remaining budget. Search eligible products, compare, refine if missing constraints, and terminate on validated shortlist or bounded failure. Parallel independent lookups return out of order, so correlate results with IDs. Test loop cap, cancellation and repeated tool error.
+Record elapsed time, token cost, call IDs, sources and the reason for stopping. Replay a timeout, cancellation and restart. Check that an already completed call does not run twice.

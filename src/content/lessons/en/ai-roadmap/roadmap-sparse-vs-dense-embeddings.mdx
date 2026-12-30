@@ -9,22 +9,16 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-bm25,
 status: reviewed
 ---
 
-## Underlying mechanism
+Sparse retrieval captures SKU names; dense captures paraphrases. Use separate recall tests and fuse rankings before adding BM25 scores to cosine scores. Learned sparse models also require versioned indexing.
 
 Sparse vectors have few nonzero coordinates in a large feature space, often indexing lexical terms or learned term weights; dense vectors have compact learned coordinates. Sparse and dense scores have different distributions and retrieval tradeoffs.
-
-## Customer decision and evidence
-
-Sparse retrieval captures SKU names; dense captures paraphrases. Use separate recall tests and fuse rankings rather than blindly adding BM25 scores to cosine scores. Learned sparse models also require versioned indexing.
-
-## Decision checkpoint
-
-Decision gate — Choose both only if their unique relevant evidence justifies dual indexing cost. Plot union recall and downstream accuracy versus latency and operational complexity.
-
-## Common questions and worked examples
 
 BM25 is a lexical ranking function and can be formulated using sparse term features, though it is not a learned dense embedding. Vocabulary mismatch occurs when query and document use different words for same concept. SPLADE is learned sparse lexical expansion/weighting, potentially assigning weights to absent terms and using inverted indexing.
 
 Dense spaces from unrelated models are not interchangeable. Hybrid improves candidate diversity but reranking is optional if first-stage ordering meets task contract. Example query 'automobile cover' versus 'vehicle insurance': lexical may miss, learned sparse/dense may recover; test negatives with similar terms but different policy.
 
 Measure union recall, storage, query latency and downstream answer before adding reranker.
+
+## Decision gate
+
+Choose both only if their unique relevant evidence justifies dual indexing cost. Plot union recall and downstream accuracy versus latency and operational complexity.

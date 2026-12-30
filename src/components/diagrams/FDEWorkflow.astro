@@ -30,34 +30,41 @@ const steps = getWorkflowSteps(locale);
 </figure>
 
 <style>
-  .workflow-figure { margin: 2rem 0; }
-  .visual-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem; }
-  .visual-subtitle { color: var(--color-text-secondary, #666); margin-bottom: 1.5rem; font-size: 0.95rem; }
+  .workflow-figure { margin: clamp(2.5rem, 5vw, 4rem) 0; }
+  .visual-title { font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 700; letter-spacing: -.025em; margin-bottom: 0.35rem; }
+  .visual-subtitle { max-width: 68ch; color: var(--color-primary-700); margin-bottom: 1.5rem; font-size: 1rem; line-height: 1.7; }
   .workflow-steps {
     list-style: none; padding: 0; margin: 0;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .85rem;
   }
   .workflow-step {
-    background: var(--color-surface, #f7f7f8);
-    border: 1px solid var(--color-border, #e2e2e5);
-    border-radius: 8px; padding: 1rem;
+    background: var(--surface-raised);
+    border: 1px solid var(--color-gray-200);
+    border-radius: .65rem; padding: 1.15rem; min-height: 10rem;
     position: relative;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    animation: phase-in .4s ease both;
+    animation-delay: calc(var(--phase-order, 0) * 45ms);
   }
+  .workflow-step:nth-child(1) { --phase-order: 0; } .workflow-step:nth-child(2) { --phase-order: 1; } .workflow-step:nth-child(3) { --phase-order: 2; } .workflow-step:nth-child(4) { --phase-order: 3; } .workflow-step:nth-child(5) { --phase-order: 4; } .workflow-step:nth-child(6) { --phase-order: 5; }
+  .workflow-step:hover { transform: translateY(-2px); border-color: var(--color-accent-600); box-shadow: 0 8px 20px rgb(15 35 39 / .07); }
   .step-header { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.5rem; }
-  .step-num { font-size: 0.8rem; font-weight: 600; color: var(--color-accent, #2563eb); font-variant-numeric: tabular-nums; }
+  .step-num { font-size: 0.8rem; font-weight: 700; color: var(--color-accent-600); font-variant-numeric: tabular-nums; }
   .step-title { font-size: 1rem; }
-  .step-desc { font-size: 0.85rem; color: var(--color-text-secondary, #666); margin: 0; line-height: 1.5; }
+  .step-desc { font-size: .9rem; color: var(--color-primary-700); margin: 0; line-height: 1.65; }
   .step-arrow {
     position: absolute; right: -0.75rem; top: 50%; transform: translateY(-50%);
-    font-size: 1.25rem; color: var(--color-accent, #2563eb); z-index: 1;
+    font-size: 1.25rem; color: var(--color-accent-600); z-index: 1;
   }
   .workflow-loop {
     margin-top: 1rem; padding: 0.75rem 1rem;
-    background: var(--color-surface, #f7f7f8); border-radius: 6px;
-    font-size: 0.9rem; color: var(--color-text-secondary, #666);
+    background: var(--surface-raised); border: 1px solid var(--color-gray-200); border-radius: .5rem;
+    font-size: 0.9rem; color: var(--color-primary-700);
     text-align: center;
   }
   .workflow-loop span { margin-right: 0.5rem; font-size: 1.1rem; }
+  @keyframes phase-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .workflow-step { animation: none; transition: none; } }
   @media (max-width: 640px) {
     .workflow-steps { grid-template-columns: 1fr; }
     .step-arrow { display: none; }

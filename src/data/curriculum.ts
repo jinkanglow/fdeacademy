@@ -3,13 +3,14 @@ export type Locale = (typeof locales)[number];
 
 export const sections = [
   { id: 'introduction', en: 'Introduction to FDE', zh: '认识前线部署工程师' },
-  { id: 'workflow', en: 'How FDE Works', zh: 'FDE 如何开展工作' },
-  { id: 'business', en: 'Business Understanding', zh: '业务理解' },
-  { id: 'data-systems', en: 'Data & Systems', zh: '数据与系统' },
-  { id: 'architecture', en: 'Software Architecture', zh: '软件架构' },
-  { id: 'ai-engineering', en: 'AI Engineering', zh: 'AI 工程' },
-  { id: 'delivery', en: 'Delivery & Adoption', zh: '交付与采纳' },
-  { id: 'fde-thinking', en: 'Thinking Like an FDE', zh: 'FDE 思维方式' },
+  { id: 'workflow', en: 'FDE Workflow', zh: 'FDE 工作流程' },
+  { id: 'business', en: 'Business Insight', zh: '业务洞察力' },
+  { id: 'data-systems', en: 'Technical Engineering: Data & Systems', zh: '技术工程力：数据与系统' },
+  { id: 'architecture', en: 'Solution Architecture', zh: '解决方案力：软件架构' },
+  { id: 'ai-engineering', en: 'AI Augmentation', zh: 'AI 增强力：AI 工程' },
+  { id: 'ai-roadmap', en: 'AI Engineering Roadmap', zh: 'AI 工程知识点精读' },
+  { id: 'delivery', en: 'Delivery & Change', zh: '交付与变革力' },
+  { id: 'fde-thinking', en: 'Communication & Leadership', zh: '沟通与领导力' },
 ] as const;
 
 export function localize(locale: Locale, en: string, zh: string) {

@@ -9,24 +9,16 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-conversat
 status: reviewed
 ---
 
-## Underlying mechanism
+Transfer from triage to billing specialist with minimal typed summary, verified identity status, relevant order reference, user goal and active audio/session state. Validate permissions at destination. Limit hops and detect repeated routing pairs; fallback to human or explicit unresolved outcome. Measure context loss and repetition.
 
 A handoff changes the agent responsible for a call or subtask, potentially preserving media connection. Pass verified context, identity scope, pending operations and explicit acceptance. Multiple domain prompts can reduce overload but increase coordination complexity.
-
-## Customer decision and evidence
-
-A billing agent transfers to scheduling after confirming account. Recipient should reuse authorized verified identity but not inherit unrelated payment permissions. Test stale context, missed transfer and overlapping output; one owner controls active speech.
-
-## Decision checkpoint
-
-Ownership invariant — Only one active speaker at a time; one owner for pending transaction. Transfer states atomically or reconcile if failure; record handoff acceptance and fallback actor.
-
-## Common questions and worked examples
 
 Internal handoff may swap active assistant while keeping same media call; external telephony transfer differs. AI handoff can be faster than queueing human but depends on runtime/model initialization. Voice consistency can aid user experience; different voices optional, identity disclosure and consent policies matter.
 
 Speech-to-speech handoff possible when provider/runtime exposes session/context and active ownership controls; direct model state may be harder to migrate. Example billing→scheduling after account verified: persist scoped context, pending actions and playback, recipient acknowledges, one active speaker. Test transfer while tool pending, failure and version mismatch; ensure downstream permissions remain per domain.
 
-## Applied example verification
+A billing agent transfers to scheduling after confirming account. Recipient should reuse authorized verified identity but not inherit unrelated payment permissions. Test stale context, missed transfer and overlapping output; one owner controls active speech.
 
-- Transfer from triage to billing specialist with minimal typed summary, verified identity status, relevant order reference, user goal and active audio/session state. Validate permissions at destination. Limit hops and detect repeated routing pairs; fallback to human or explicit unresolved outcome. Measure context loss and repetition.
+## Ownership invariant
+
+Only one active speaker at a time; one owner for pending transaction. Transfer states atomically or reconcile if failure; record handoff acceptance and fallback actor.

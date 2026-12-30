@@ -9,6 +9,87 @@ related: [team-topologies, agile-team-design, architecture-pattern-selection]
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="do-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a8a9a"/><stop offset="100%" stop-color="#345258"/></linearGradient>
+    <linearGradient id="do-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-55 L280,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* CENTRAL GEAR — platform/org leadership */}
+  <g transform="translate(360,220)">
+    <circle cx="0" cy="0" r="45" fill="#345258" stroke="#1a2a2e" stroke-width="1"/>
+    <circle cx="0" cy="0" r="38" fill="#2e4448" stroke="#243438" stroke-width="0.5"/>
+    {/* Gear teeth */}
+    <rect x="-5" y="-50" width="10" height="12" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-5" y="38" width="10" height="12" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-50" y="-5" width="12" height="10" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="38" y="-5" width="12" height="10" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="27" y="-38" width="10" height="10" transform="rotate(45,32,-33)" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-37" y="-38" width="10" height="10" transform="rotate(-45,-32,-33)" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="27" y="28" width="10" height="10" transform="rotate(-45,32,33)" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-37" y="28" width="10" height="10" transform="rotate(45,-32,33)" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="0" cy="0" r="12" fill="#c8a84a" stroke="#806020" stroke-width="1"/>
+    <circle cx="0" cy="0" r="4" fill="#806020"/>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#f0e8d8">ORG</text>
+  </g>
+
+  {/* GEAR 2 — left team */}
+  <g transform="translate(200,170)">
+    <circle cx="0" cy="0" r="30" fill="#345258" stroke="#1a2a2e" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="24" fill="#2e4448"/>
+    <rect x="-4" y="-34" width="8" height="8" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-4" y="26" width="8" height="8" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-34" y="-4" width="8" height="8" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="26" y="-4" width="8" height="8" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="0" cy="0" r="8" fill="#62d2bd" stroke="#345258" stroke-width="0.5"/>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#1a2a2e">A</text>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">STREAM TEAM</text>
+  </g>
+
+  {/* GEAR 3 — right team */}
+  <g transform="translate(520,170)">
+    <circle cx="0" cy="0" r="30" fill="#345258" stroke="#1a2a2e" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="24" fill="#2e4448"/>
+    <rect x="-4" y="-34" width="8" height="8" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-4" y="26" width="8" height="8" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-34" y="-4" width="8" height="8" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="26" y="-4" width="8" height="8" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="0" cy="0" r="8" fill="#62d2bd" stroke="#345258" stroke-width="0.5"/>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#1a2a2e">B</text>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">STREAM TEAM</text>
+  </g>
+
+  {/* GEAR 4 — bottom platform team */}
+  <g transform="translate(360,330)">
+    <circle cx="0" cy="0" r="30" fill="#345258" stroke="#1a2a2e" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="24" fill="#2e4448"/>
+    <rect x="-4" y="-34" width="8" height="8" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-4" y="26" width="8" height="8" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-34" y="-4" width="8" height="8" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="26" y="-4" width="8" height="8" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="0" cy="0" r="8" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#1a2a2e">P</text>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a">PLATFORM</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">INTERLOCKING GEAR MECHANISM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Conway's law: communication shapes architecture</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">align · own · deliver</text>
+</svg>
+<figcaption>Organizational design as interlocking gears: stream-aligned teams (A, B) mesh with the central organization gear, while the platform team provides shared capabilities from below. Conway's law means these communication structures directly shape the system architecture.</figcaption>
+</figure>
+
 ## Communication structures shape systems
 
 Conway's law connects organizational communication patterns and designed systems. If every change crosses database, API, UI and operations teams with separate queues, the system may mirror those boundaries and require synchronized releases. A service-oriented team owns a customer outcome and enough capabilities to modify, test and run it. This does not imply every team must create its own infrastructure or that every system should be decomposed into microservices.
@@ -25,11 +106,7 @@ A customer AI service has ingestion, retrieval, inference and UI changes. Today 
 
 Fund persistent service stewardship where feasible rather than disbanding all engineering capacity after project acceptance. Specify SLOs, roadmap, support and escalation capabilities alongside feature investment. Generalizing specialists and pairing reduce single-person dependency while preserving specialist review.
 
-## Decision exercise
-
 Draw the dependency graph of one release. Mark every handoff that requires another team's synchronous decision. Choose one of boundary redesign, self-service capability or explicit service agreement. Compare time to decision, integrated release frequency, defects and operational burden before and after. A new team label is insufficient evidence of improved autonomy.
-
-## Case analysis and visual interpretation
 
 - **Chapter 7 · 01** — Etsy's organization/architecture case and the functional/market diagram show different optimization goals. Map one customer change across specialist queues; if a service team can own a stable interface, embed required skills and retain shared platform expertise. Evaluate local cost versus end-to-end cycle/reliability. Conway's law describes a relationship, not a requirement to make every system microservices.
 

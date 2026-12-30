@@ -9,19 +9,9 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-long-paus
 status: reviewed
 ---
 
-## Underlying mechanism
+Collect phone digits and spoken email as partial structured state. Normalize words to digits only in appropriate locale, validate length/pattern or permitted country format after turn; preserve revisions. A valid-looking prefix can remain incomplete, so use completeness plus explicit user confirmation before sensitive actions.
 
 Structured utterances have expected completion patterns such as number length, spelled sequences, email syntax or address fields. Use provisional transcript and field validation to defer commitment while preserving flexible speech.
-
-## Customer decision and evidence
-
-If a 10-digit account ID currently has six digits, avoid invoking lookup before completion/confirmation. Ask for missing digits after bounded waiting rather than guessing. Test corrections, country-specific lengths and optional fields.
-
-## Decision checkpoint
-
-Field fixture — Test short, overlong, corrected and international-format numbers. Enforce field-specific completeness independently of silence and ask for missing parts without discarding valid already-confirmed content.
-
-## Common questions and worked examples
 
 Context-aware endpoint uses task schema and interim ASR revisions to decide whether likely complete. Partial transcripts are provisional and can change prior words; tone/prosody may signal continuation but cannot prove number length. Incomplete phone number gets bounded wait then targeted request for remaining or clarification, not infinite silence.
 
@@ -29,6 +19,8 @@ Barge-in lets caller correct a misread confirmation. Example expected local form
 
 Test international variable lengths and interrupted corrections.
 
-## Applied example verification
+If a 10-digit account ID currently has six digits, avoid invoking lookup before completion/confirmation. Ask for missing digits after bounded waiting rather than guessing. Test corrections, country-specific lengths and optional fields.
 
-- Collect phone digits and spoken email as partial structured state. Normalize words to digits only in appropriate locale, validate length/pattern or permitted country format after turn; preserve revisions. A valid-looking prefix can remain incomplete, so use completeness plus explicit user confirmation before sensitive actions.
+## Field fixture
+
+Test short, overlong, corrected and international-format numbers. Enforce field-specific completeness independently of silence and ask for missing parts without discarding valid already-confirmed content.

@@ -12,109 +12,109 @@ status: reviewed
 Architecture is the set of structures and decisions that shape a system's qualities, evolution, and constraints. A diagram is a view of selected structures, not the architecture in full. Evaluate an architecture by asking whether its important decisions can satisfy stakeholder concerns across expected change and failure — not whether the design resembles a familiar pattern. Quality claims are hypotheses until their assumptions, mechanisms, and evidence are explicit.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="ae-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a9ab0"/><stop offset="100%" stop-color="#5a6b80"/></linearGradient>
+    <linearGradient id="ae-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7aa0a0"/><stop offset="100%" stop-color="#4a7078"/></linearGradient>
   </defs>
 
   {/* SHAKE TABLE BASE — heavy platform */}
   <g transform="translate(300,380)">
-    <path d="M-160,0 L0,-40 L160,0 L0,40 Z" fill="#354050" stroke="#1e2430" stroke-width="0.6"/>
-    <path d="M-160,0 L-160,12 L0,52 L0,40 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M160,0 L160,12 L0,52 L0,40 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-160,0 L0,-40 L160,0 L0,40 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.6"/>
+    <path d="M-160,0 L-160,12 L0,52 L0,40 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M160,0 L160,12 L0,52 L0,40 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Corner bolts */}
-    <circle cx="-130" cy="-5" r="2.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="130" cy="-5" r="2.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="0" cy="-33" r="2.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="0" cy="33" r="2.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="-130" cy="-5" r="2.5" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="130" cy="-5" r="2.5" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="0" cy="-33" r="2.5" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="0" cy="33" r="2.5" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
     {/* Rail grooves for shaking */}
-    <line x1="-120" y1="-5" x2="120" y2="-5" stroke="#2a3040" stroke-width="1.5"/>
-    <line x1="-110" y1="5" x2="110" y2="5" stroke="#2a3040" stroke-width="1.5"/>
+    <line x1="-120" y1="-5" x2="120" y2="-5" stroke="#243438" stroke-width="1.5"/>
+    <line x1="-110" y1="5" x2="110" y2="5" stroke="#243438" stroke-width="1.5"/>
   </g>
 
   {/* MODEL BUILDING on shake table */}
   <g transform="translate(280,280)">
     {/* Base */}
-    <path d="M-45,10 L0,-12 L45,10 L0,32 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-45,10 L0,-12 L45,10 L0,32 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Left wall */}
-    <path d="M-45,10 L-45,-80 L0,-102 L0,-12 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-45,10 L-45,-80 L0,-102 L0,-12 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Right wall */}
-    <path d="M45,10 L45,-80 L0,-102 L0,-12 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M45,10 L45,-80 L0,-102 L0,-12 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Roof */}
-    <path d="M-45,-80 L0,-102 L45,-80 L0,-58 Z" fill="#5a6b80" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-45,-80 L0,-102 L45,-80 L0,-58 Z" fill="#4a7078" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Floor lines */}
-    <line x1="-45" y1="-35" x2="0" y2="-57" stroke="#4a5a6e" stroke-width="0.3"/>
-    <line x1="45" y1="-35" x2="0" y2="-57" stroke="#354050" stroke-width="0.3"/>
+    <line x1="-45" y1="-35" x2="0" y2="-57" stroke="#3e6068" stroke-width="0.3"/>
+    <line x1="45" y1="-35" x2="0" y2="-57" stroke="#2e4448" stroke-width="0.3"/>
 
     {/* STRAIN GAUGES on walls */}
     {/* Gauge 1 — left wall top */}
     <g transform="translate(-30,-70)">
-      <rect x="-5" y="-3" width="10" height="6" rx="0.5" fill="#1e2430" stroke="#4aff8b" stroke-width="0.5"/>
-      <line x1="-3" y1="0" x2="3" y2="0" stroke="#4aff8b" stroke-width="0.4"/>
-      <line x1="0" y1="-2" x2="0" y2="2" stroke="#4aff8b" stroke-width="0.4"/>
+      <rect x="-5" y="-3" width="10" height="6" rx="0.5" fill="#1a2a2e" stroke="#3ddc84" stroke-width="0.5"/>
+      <line x1="-3" y1="0" x2="3" y2="0" stroke="#3ddc84" stroke-width="0.4"/>
+      <line x1="0" y1="-2" x2="0" y2="2" stroke="#3ddc84" stroke-width="0.4"/>
     </g>
     {/* Gauge 2 — left wall bottom */}
     <g transform="translate(-35,-30)">
-      <rect x="-5" y="-3" width="10" height="6" rx="0.5" fill="#1e2430" stroke="#c8a84a" stroke-width="0.5"/>
+      <rect x="-5" y="-3" width="10" height="6" rx="0.5" fill="#1a2a2e" stroke="#c8a84a" stroke-width="0.5"/>
       <line x1="-3" y1="0" x2="3" y2="0" stroke="#c8a84a" stroke-width="0.4"/>
       <line x1="0" y1="-2" x2="0" y2="2" stroke="#c8a84a" stroke-width="0.4"/>
     </g>
     {/* Gauge 3 — right wall */}
     <g transform="translate(30,-50)">
-      <rect x="-5" y="-3" width="10" height="6" rx="0.5" fill="#1e2430" stroke="#ff6b4a" stroke-width="0.5"/>
-      <line x1="-3" y1="0" x2="3" y2="0" stroke="#ff6b4a" stroke-width="0.4"/>
-      <line x1="0" y1="-2" x2="0" y2="2" stroke="#ff6b4a" stroke-width="0.4"/>
+      <rect x="-5" y="-3" width="10" height="6" rx="0.5" fill="#1a2a2e" stroke="#ff7a5c" stroke-width="0.5"/>
+      <line x1="-3" y1="0" x2="3" y2="0" stroke="#ff7a5c" stroke-width="0.4"/>
+      <line x1="0" y1="-2" x2="0" y2="2" stroke="#ff7a5c" stroke-width="0.4"/>
     </g>
 
     {/* Displacement sensor wires */}
-    <line x1="-48" y1="-60" x2="-65" y2="-55" stroke="#4aff8b" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <line x1="-48" y1="-60" x2="-65" y2="-55" stroke="#3ddc84" stroke-width="0.5" stroke-dasharray="2,2"/>
     <line x1="-48" y1="-20" x2="-65" y2="-15" stroke="#c8a84a" stroke-width="0.5" stroke-dasharray="2,2"/>
-    <line x1="48" y1="-40" x2="65" y2="-35" stroke="#ff6b4a" stroke-width="0.5" stroke-dasharray="2,2"/>
+    <line x1="48" y1="-40" x2="65" y2="-35" stroke="#ff7a5c" stroke-width="0.5" stroke-dasharray="2,2"/>
   </g>
 
   {/* LOAD CELLS — under platform */}
   <g transform="translate(200,395)">
-    <rect x="-8" y="-4" width="16" height="8" rx="1" fill="url(#ae-steel)" stroke="#4a5a6e" stroke-width="0.4"/>
-    <text x="0" y="12" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a5a6e">LOAD</text>
+    <rect x="-8" y="-4" width="16" height="8" rx="1" fill="url(#ae-steel)" stroke="#3e6068" stroke-width="0.4"/>
+    <text x="0" y="12" text-anchor="middle" font-family="monospace" font-size="5" fill="#3e6068">LOAD</text>
   </g>
   <g transform="translate(400,395)">
-    <rect x="-8" y="-4" width="16" height="8" rx="1" fill="url(#ae-steel)" stroke="#4a5a6e" stroke-width="0.4"/>
-    <text x="0" y="12" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a5a6e">LOAD</text>
+    <rect x="-8" y="-4" width="16" height="8" rx="1" fill="url(#ae-steel)" stroke="#3e6068" stroke-width="0.4"/>
+    <text x="0" y="12" text-anchor="middle" font-family="monospace" font-size="5" fill="#3e6068">LOAD</text>
   </g>
 
   {/* RECORDING DRUM CHART — right side */}
   <g transform="translate(560,240)">
     {/* Frame */}
-    <rect x="-55" y="-80" width="110" height="140" rx="3" fill="#1e2430" stroke="#3d4a5c" stroke-width="0.6"/>
+    <rect x="-55" y="-80" width="110" height="140" rx="3" fill="#1a2a2e" stroke="#345258" stroke-width="0.6"/>
     {/* Paper strip — chart area */}
     <rect x="-45" y="-70" width="90" height="110" rx="1" fill="#181c22"/>
     {/* Grid lines */}
-    <line x1="-45" y1="-45" x2="45" y2="-45" stroke="#2a3040" stroke-width="0.3"/>
-    <line x1="-45" y1="-20" x2="45" y2="-20" stroke="#2a3040" stroke-width="0.3"/>
-    <line x1="-45" y1="5" x2="45" y2="5" stroke="#2a3040" stroke-width="0.3"/>
-    <line x1="-45" y1="30" x2="45" y2="30" stroke="#2a3040" stroke-width="0.3"/>
-    <line x1="-20" y1="-70" x2="-20" y2="40" stroke="#2a3040" stroke-width="0.3"/>
-    <line x1="5" y1="-70" x2="5" y2="40" stroke="#2a3040" stroke-width="0.3"/>
-    <line x1="30" y1="-70" x2="30" y2="40" stroke="#2a3040" stroke-width="0.3"/>
+    <line x1="-45" y1="-45" x2="45" y2="-45" stroke="#243438" stroke-width="0.3"/>
+    <line x1="-45" y1="-20" x2="45" y2="-20" stroke="#243438" stroke-width="0.3"/>
+    <line x1="-45" y1="5" x2="45" y2="5" stroke="#243438" stroke-width="0.3"/>
+    <line x1="-45" y1="30" x2="45" y2="30" stroke="#243438" stroke-width="0.3"/>
+    <line x1="-20" y1="-70" x2="-20" y2="40" stroke="#243438" stroke-width="0.3"/>
+    <line x1="5" y1="-70" x2="5" y2="40" stroke="#243438" stroke-width="0.3"/>
+    <line x1="30" y1="-70" x2="30" y2="40" stroke="#243438" stroke-width="0.3"/>
     {/* Trace lines — sensor data */}
-    <path d="M-40,-50 L-30,-48 L-20,-55 L-10,-40 L0,-45 L10,-38 L20,-50 L30,-42 L40,-48" fill="none" stroke="#4aff8b" stroke-width="0.8"/>
+    <path d="M-40,-50 L-30,-48 L-20,-55 L-10,-40 L0,-45 L10,-38 L20,-50 L30,-42 L40,-48" fill="none" stroke="#3ddc84" stroke-width="0.8"/>
     <path d="M-40,-25 L-30,-20 L-20,-30 L-10,-22 L0,-28 L10,-18 L20,-25 L30,-20 L40,-24" fill="none" stroke="#c8a84a" stroke-width="0.8"/>
-    <path d="M-40,0 L-30,8 L-20,-5 L-10,10 L0,2 L10,12 L20,5 L30,15 L40,8" fill="none" stroke="#ff6b4a" stroke-width="0.8"/>
+    <path d="M-40,0 L-30,8 L-20,-5 L-10,10 L0,2 L10,12 L20,5 L30,15 L40,8" fill="none" stroke="#ff7a5c" stroke-width="0.8"/>
     {/* Axis labels */}
-    <text x="-50" y="-50" font-family="monospace" font-size="5" fill="#4aff8b" text-anchor="end">S1</text>
+    <text x="-50" y="-50" font-family="monospace" font-size="5" fill="#3ddc84" text-anchor="end">S1</text>
     <text x="-50" y="-25" font-family="monospace" font-size="5" fill="#c8a84a" text-anchor="end">S2</text>
-    <text x="-50" y="0" font-family="monospace" font-size="5" fill="#ff6b4a" text-anchor="end">S3</text>
+    <text x="-50" y="0" font-family="monospace" font-size="5" fill="#ff7a5c" text-anchor="end">S3</text>
     {/* Pen arm */}
-    <line x1="42" y1="8" x2="55" y2="5" stroke="#ff6b4a" stroke-width="1"/>
-    <circle cx="55" cy="5" r="2" fill="#ff6b4a"/>
-    <text x="0" y="78" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">RECORDING CHART</text>
+    <line x1="42" y1="8" x2="55" y2="5" stroke="#ff7a5c" stroke-width="1"/>
+    <circle cx="55" cy="5" r="2" fill="#ff7a5c"/>
+    <text x="0" y="78" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">RECORDING CHART</text>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">STRUCTURAL TESTING RIG</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Strain gauges measure quality attributes under load · chart records evidence</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">3 sensors · shake table · drum chart</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">STRUCTURAL TESTING RIG</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Strain gauges measure quality attributes under load · chart records evidence</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">3 sensors · shake table · drum chart</text>
 </svg>
 <figcaption>Architecture evaluation as a structural testing rig: a model building sits on a shake table that simulates change and failure. Strain gauges (green, yellow, red) measure quality attributes at critical points. Load cells under the platform measure total stress. The recording drum chart traces each sensor's readings — turning quality claims into observable evidence.</figcaption>
 </figure>
@@ -123,9 +123,9 @@ Architecture is the set of structures and decisions that shape a system's qualit
 
 A quality attribute is a property of system behavior or structure that matters to a stakeholder: response time, availability, modifiability, security, safety, testability, deployability, usability, integrability, energy use, and others. Avoid treating a standard list as complete or universally prioritized. Discover concerns from user outcomes, operating conditions, risk, regulation, team capacity, and likely change.
 
-Specify each critical concern as a scenario with six parts: source of stimulus, stimulus, operating environment, affected artifact, expected response, and response measure. For example: ?During the month-end peak (environment), an upstream billing provider (source) returns errors for 8% of requests for five minutes (stimulus); the invoice service (artifact) preserves accepted invoices, bounds retries, and exposes delayed work (response); duplicate invoices remain zero and 99% of accepted work completes within ten minutes (measure).? The numbers must come from an agreed service or business target, not from an architect?s guess.
+Specify each critical concern as a scenario with six parts: source of stimulus, stimulus, operating environment, affected artifact, expected response, and response measure. For example: “During the month-end peak (environment), an upstream billing provider (source) returns errors for 8% of requests for five minutes (stimulus); the invoice service (artifact) preserves accepted invoices, bounds retries, and exposes delayed work (response); duplicate invoices remain zero and 99% of accepted work completes within ten minutes (measure).” The numbers must come from an agreed service or business target, not from an architect’s guess.
 
-Separate a scenario from a solution. ?Use a queue? is a design option; ?a burst of 10,000 orders is accepted without loss and cleared within 15 minutes? is an observable concern. Record who owns the target, how it is measured, the baseline, and what happens when the target is missed. If stakeholders cannot distinguish acceptable from unacceptable outcomes, the architecture decision is premature.
+Separate a scenario from a solution. “Use a queue” is a design option; “a burst of 10,000 orders is accepted without loss and cleared within 15 minutes” is an observable concern. Record who owns the target, how it is measured, the baseline, and what happens when the target is missed. If stakeholders cannot distinguish acceptable from unacceptable outcomes, the architecture decision is premature.
 
 ## Find the decisions that control the outcome
 
@@ -148,19 +148,19 @@ A pattern packages tactics and responsibilities for a recurring context. It does
 
 - **Availability and resilience:** define failure classes, detection, degraded behavior, recovery time/data objectives, and dependency assumptions. Redundancy helps only when failure domains are sufficiently independent and failover is tested. A service may be technically reachable while returning unusable or unsafe results.
 - **Performance and scalability:** specify workload mix, concurrency, data size, latency distribution, throughput, and growth axis. Identify queues, contention, hot keys, and downstream limits; benchmark end-to-end paths. More instances do not fix serial bottlenecks or saturation in a shared dependency.
-- **Modifiability and deployability:** name likely changes, affected owners, lead time, rollout/rollback, compatibility, and migration states. A module boundary is useful when it localizes change in practice, not merely when code is placed in another repository.
+- **Modifiability and deployability:** name likely changes, affected owners, lead time, rollout/rollback, compatibility, and migration states. A module boundary is useful when it localizes change not merely when code is placed in another repository.
 - **Security and privacy:** model assets, identities, trust boundaries, abuse cases, data lifecycle, least privilege, and revocation. Encrypting data does not correct excessive access. Auditability requires defined events, access, integrity, retention, and review ownership; retention obligations depend on applicable context.
 - **Safety and usability:** state hazards or user tasks, foreseeable misuse and error, safe states, feedback, recovery, and evidence from representative users or hazard analysis. Safety cannot be inferred from uptime, and usability cannot be inferred from feature completeness.
 - **Testability and integrability:** specify how behavior can be observed and controlled, what contract is shared, how versions and partial failures behave, and how independent components are verified. A successful connection is not proof of semantic or operational interoperability.
 - **Energy efficiency and other qualities:** make resource use and external effects measurable where material, and add a new quality attribute by defining its stakeholder concern and scenarios rather than forcing it into an ill-fitting category.
 
-These concerns compete. State a Pareto set or explicit priority order rather than claiming a design is ?best? without a context. Show what each option enables, what it makes harder, and who bears the cost.
+These concerns compete. State a Pareto set or explicit priority order rather than claiming a design is “best” without a context. Show what each option enables, what it makes harder, and who bears the cost.
 
 ## Evaluate through structured review and evidence
 
-An ATAM-style review begins with business drivers and architecture context, builds a prioritized quality-attribute scenario tree, presents candidate structures, and analyzes how decisions affect scenarios. Use scenario walkthroughs, sensitivity/trade-off identification, risk themes, and stakeholder discussion to expose assumptions. The method?s value is the reasoning and communication; a short review is not equivalent to a complete formal ATAM exercise.
+An ATAM-style review begins with business drivers and architecture context, builds a prioritized quality-attribute scenario tree, presents candidate structures, and analyzes how decisions affect scenarios. Use scenario walkthroughs, sensitivity/trade-off identification, risk themes, and stakeholder discussion to expose assumptions. The method’s value is the reasoning and communication; a short review is not equivalent to a complete formal ATAM exercise.
 
-Choose evidence to fit uncertainty and consequence: load and fault-injection tests, threat modeling, safety analysis, prototypes, dependency experiments, deployment rehearsals, operational game days, cost models, and user studies. A fitness function can continuously check an architectural property?such as dependency direction, latency budget, schema compatibility, or a security invariant?but only if its scope and threshold correspond to an owned scenario. Automated checks can detect violations; they cannot prove that the chosen target is the right one.
+Choose evidence to fit uncertainty and consequence: load and fault-injection tests, threat modeling, safety analysis, prototypes, dependency experiments, deployment rehearsals, operational game days, cost models, and user studies. A fitness function can continuously check an architectural property such as dependency direction, latency budget, schema compatibility, or a security invariant, but only if its scope and threshold correspond to an owned scenario. Automated checks can detect violations; they cannot prove that the chosen target is the right one.
 
 Keep evidence and prediction separate. Record scenario, assumption, decision, alternatives, expected effect, evidence, residual risk, owner, and review trigger in an architecture decision record. Mark what is measured, simulated, inferred, or still unknown. When observed outcomes contradict a prediction, revisit the model and decision rather than relabeling the outcome as an exception by default.
 
@@ -170,22 +170,12 @@ Architecture is influenced by requirements, team structure, platform constraints
 
 Document views for stakeholder concerns, their correspondence, interfaces, behavior, allocation/deployment, rationale, and known gaps. No single diagram is sufficient; keep views consistent and identify the decisions they support. Review architecture at decision points, during implementation, before release, and after production evidence arrives. Governance should clarify decision rights and evidence, not turn review into ceremony.
 
-Architecture debt is not simply ?bad code.? It is a design or structural choice whose future change cost or constraint is understood or discoverable. Record the affected quality scenarios, recurring friction, interest-like cost, treatment options, and trigger to act. Accept debt deliberately only when the near-term value and expiry/review condition are explicit. Sunk cost in an existing architecture is not evidence that continued investment is best.
+Architecture debt is not simply “bad code.” It is a design or structural choice whose future change cost or constraint is understood or discoverable. Record the affected quality scenarios, recurring friction, interest-like cost, treatment options, and trigger to act. Accept debt deliberately only when the near-term value and expiry/review condition are explicit. Sunk cost in an existing architecture is not evidence that continued investment is best.
 
 ## Worked judgment: month-end claims service
 
-Suppose a claims platform must process month-end peaks, remain usable during a partner outage, support policy changes every quarter, and allow auditors to reconstruct decisions. Start with scenarios for peak latency and queue drain, accepted-work durability during dependency failure, policy-change lead time, and decision traceability. Find evidence for current traffic and outage behavior, then identify uncertainties such as burst shape and the partner?s retry contract.
+Suppose a claims platform must process month-end peaks, remain usable during a partner outage, support policy changes every quarter, and allow auditors to reconstruct decisions. Start with scenarios for peak latency and queue drain, accepted-work durability during dependency failure, policy-change lead time, and decision traceability. Find evidence for current traffic and outage behavior, then identify uncertainties such as burst shape and the partner’s retry contract.
 
 Compare a synchronous modular service, a queue-backed workflow, and independently deployed services only after defining the quality targets and operating capacity. A queue can absorb bursts and decouple an outage, but introduces delayed completion, duplicate delivery, ordering choices, and reconciliation. A service split can isolate deployments, but adds network failure, contract versioning, and on-call ownership. Retaining one deployable unit may be safer if change ownership and scale boundaries do not justify distribution. Any option must enforce idempotency, preserve the decision facts and policy version used, and expose backlog and recovery status.
 
-The decision record should state the chosen quality envelope, rejected options and why, expected queue behavior, recovery evidence, migration/rollback, operating owner, and conditions that would trigger reevaluation. The lesson is not ?always queue? or ?avoid microservices.? Architecture quality is conditional: the same structure can be sound under one workload, team, and failure contract and unsound under another.
-
-## Core judgments
-
-- Translate concerns into scenarios before selecting mechanisms; targets require stakeholder ownership and evidence.
-- Trace each quality outcome to architectural decisions and causal tactics, including interactions and failure modes.
-- Treat sensitivity, trade-offs, and shared risks as explicit decision material; do not average away unacceptable outcomes.
-- Patterns and fitness functions support reasoning and ongoing checks but do not guarantee context fit or correct targets.
-- Separate measured evidence, model-based prediction, assumptions, and residual risk; revise decisions when production disagrees.
-- Architecture is a lifecycle and organizational concern: boundaries, responsibilities, transition states, and operating capacity affect technical qualities.
-- ?Best architecture? has no meaning without workload, change, threat, cost, and responsibility context.
+The decision record should state the chosen quality envelope, rejected options and why, expected queue behavior, recovery evidence, migration/rollback, operating owner, and conditions that would trigger reevaluation.

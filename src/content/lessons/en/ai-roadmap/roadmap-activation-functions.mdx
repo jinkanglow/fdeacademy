@@ -9,24 +9,16 @@ related: [ml-decision-foundations, training-and-context-mechanics, roadmap-neura
 status: reviewed
 ---
 
-## Underlying mechanism
+Take x=(2,3), weights (.5,.25) and bias −.25. The weighted sum is 1.5. ReLU passes that value through. Sigmoid gives about .818. Now follow the gradient back through ten sigmoid units. Even at the maximum local slope of .25, their product is only about 9.54e-7 before accounting for the weight matrices.
 
 Nonlinear activation prevents affine layers collapsing into a single affine map. Sigmoid and tanh saturate at large magnitudes; ReLU is piecewise linear and can die in its negative region. Softmax normalizes a vector for exclusive classes.
 
-## Customer decision and evidence
+An affine composition without nonlinearities collapses to one affine map even with biases; for instance 2(3x+1)+4=6x+6. Sigmoid derivative is s(1-s)≤.25; repeated multiplication contributes vanishing gradients, while ReLU derivative 1 on positive inputs helps but does not guarantee stable gradients across arbitrary weights. Leaky ReLU keeps a small negative-side slope; GELU and gated variants such as SwiGLU are common alternatives in transformer feed-forward layers.
+
+For logits (2,1,0) representing three mutually exclusive classes, use softmax. A single score for a binary outcome can use sigmoid. Check calibration separately. For other targets, choose the output by its range. Use identity for unrestricted regression and a positive transform for nonnegative quantities. For sparse inactive neurons, compare gradient statistics and held-out loss before changing activation.
 
 Choose an output activation from label semantics: independent sigmoid for multilabel, softmax for exclusive classes. Hidden activations depend on architecture and optimization. Validate gradients and representative behavior rather than swapping activations blindly.
 
-## Decision checkpoint
+## Failure signature
 
-Failure signature — If many ReLU units remain zero for all validation inputs and gradients vanish there, inspect initialization and learning rate, then compare activation alternatives with equal training budget.
-
-## Common questions and worked examples
-
-An affine composition without nonlinearities collapses to one affine map even with biases; for instance 2(3x+1)+4=6x+6. Sigmoid derivative is s(1-s)≤.25; repeated multiplication contributes vanishing gradients, while ReLU derivative 1 on positive inputs helps but does not guarantee stable gradients across arbitrary weights. Leaky ReLU keeps a small negative-side slope; GELU and gated variants such as SwiGLU are common alternatives in transformer feed-forward layers.
-
-Output activation follows target domain: identity for unrestricted regression, positive transform for inherently nonnegative quantities, sigmoid for binary probability and softmax for categorical probability. For sparse inactive neurons, compare gradient statistics and held-out loss before changing activation.
-
-## Applied example verification
-
-- For x=(2,3), w=(.5,.25), bias=-.25, preactivation=1.5; ReLU leaves 1.5, sigmoid maps near .818. This nonlinear choice changes representation and gradient. Ten sigmoid local derivatives at maximum .25 multiply to about 9.54e-7 before weight matrices, explaining vanishing-gradient risk; ReLU negative paths can die, Leaky ReLU preserves slope. Affine-only composition collapses. For output logits (2,1,0) three exclusive classes use softmax, two-class score logistic; neither automatically calibrated. Use activation/gradient histograms and held-out outcomes.
+If many ReLU units remain zero for all validation inputs and gradients vanish there, inspect initialization and learning rate, then compare activation alternatives with equal training budget.

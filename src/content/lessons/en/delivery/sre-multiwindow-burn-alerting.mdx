@@ -9,6 +9,110 @@ related: [sre-slo-engineering, devops-telemetry-analysis-and-reliability, devops
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="smb-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,400)">
+    <ellipse cx="0" cy="8" rx="290" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-270,0 L0,-55 L270,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-270,0 L-270,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M270,0 L270,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* CLOCK 1: 5-minute window (fast burn) */}
+  <g transform="translate(160,200)">
+    <circle cx="0" cy="0" r="55" fill="#1a2a2e" stroke="#345258" stroke-width="2"/>
+    <circle cx="0" cy="0" r="50" fill="#081012" stroke="#243438" stroke-width="0.5"/>
+    {/* Hour marks */}
+    <line x1="0" y1="-44" x2="0" y2="-38" stroke="#4a7078" stroke-width="1"/>
+    <line x1="22" y1="-38" x2="19" y2="-33" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="38" y1="-22" x2="33" y2="-19" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="44" y1="0" x2="38" y2="0" stroke="#4a7078" stroke-width="1"/>
+    <line x1="-44" y1="0" x2="-38" y2="0" stroke="#4a7078" stroke-width="1"/>
+    <line x1="0" y1="44" x2="0" y2="38" stroke="#4a7078" stroke-width="1"/>
+    {/* Burn zone — red arc */}
+    <path d="M0,-42 A42,42 0 0,1 36,-21" fill="none" stroke="#ff7a5c" stroke-width="4" opacity="0.6"/>
+    {/* Hands */}
+    <line x1="0" y1="4" x2="0" y2="-32" stroke="#f0e8d8" stroke-width="1.5"/>
+    <line x1="0" y1="4" x2="28" y2="-14" stroke="#ff7a5c" stroke-width="2"/>
+    <circle cx="0" cy="0" r="4" fill="#c8a84a"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">5m</text>
+    <text x="0" y="72" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff7a5c">FAST BURN</text>
+  </g>
+
+  {/* CLOCK 2: 1-hour window */}
+  <g transform="translate(360,200)">
+    <circle cx="0" cy="0" r="55" fill="#1a2a2e" stroke="#345258" stroke-width="2"/>
+    <circle cx="0" cy="0" r="50" fill="#081012" stroke="#243438" stroke-width="0.5"/>
+    <line x1="0" y1="-44" x2="0" y2="-38" stroke="#4a7078" stroke-width="1"/>
+    <line x1="44" y1="0" x2="38" y2="0" stroke="#4a7078" stroke-width="1"/>
+    <line x1="-44" y1="0" x2="-38" y2="0" stroke="#4a7078" stroke-width="1"/>
+    <line x1="0" y1="44" x2="0" y2="38" stroke="#4a7078" stroke-width="1"/>
+    {/* Burn zone — yellow arc */}
+    <path d="M0,-42 A42,42 0 0,1 42,0" fill="none" stroke="#c8a84a" stroke-width="4" opacity="0.5"/>
+    <line x1="0" y1="4" x2="0" y2="-32" stroke="#f0e8d8" stroke-width="1.5"/>
+    <line x1="0" y1="4" x2="30" y2="4" stroke="#c8a84a" stroke-width="2"/>
+    <circle cx="0" cy="0" r="4" fill="#c8a84a"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">1h</text>
+    <text x="0" y="72" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a">MEDIUM BURN</text>
+  </g>
+
+  {/* CLOCK 3: 6-hour window (slow burn) */}
+  <g transform="translate(560,200)">
+    <circle cx="0" cy="0" r="55" fill="#1a2a2e" stroke="#345258" stroke-width="2"/>
+    <circle cx="0" cy="0" r="50" fill="#081012" stroke="#243438" stroke-width="0.5"/>
+    <line x1="0" y1="-44" x2="0" y2="-38" stroke="#4a7078" stroke-width="1"/>
+    <line x1="44" y1="0" x2="38" y2="0" stroke="#4a7078" stroke-width="1"/>
+    <line x1="-44" y1="0" x2="-38" y2="0" stroke="#4a7078" stroke-width="1"/>
+    <line x1="0" y1="44" x2="0" y2="38" stroke="#4a7078" stroke-width="1"/>
+    {/* Burn zone — green (healthy) */}
+    <path d="M0,-42 A42,42 0 0,1 21,36" fill="none" stroke="#62d2bd" stroke-width="4" opacity="0.4"/>
+    <line x1="0" y1="4" x2="0" y2="-32" stroke="#f0e8d8" stroke-width="1.5"/>
+    <line x1="0" y1="4" x2="14" y2="26" stroke="#62d2bd" stroke-width="2"/>
+    <circle cx="0" cy="0" r="4" fill="#c8a84a"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">6h</text>
+    <text x="0" y="72" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">SLOW BURN</text>
+  </g>
+
+  {/* ALARM BELLS — between clocks */}
+  <g transform="translate(260,130)">
+    <path d="M-8,-12 C-8,-22 8,-22 8,-12 L10,0 L-10,0 Z" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="0" cy="2" r="3" fill="#a08030"/>
+    <line x1="0" y1="-22" x2="0" y2="-28" stroke="#806020" stroke-width="1"/>
+    {/* Sound waves */}
+    <path d="M12,-10 C18,-16 18,-4 12,-10" fill="none" stroke="#ff7a5c" stroke-width="0.8" opacity="0.6"/>
+    <path d="M16,-12 C24,-20 24,-2 16,-12" fill="none" stroke="#ff7a5c" stroke-width="0.6" opacity="0.4"/>
+  </g>
+
+  <g transform="translate(460,130)">
+    <path d="M-8,-12 C-8,-22 8,-22 8,-12 L10,0 L-10,0 Z" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="0" cy="2" r="3" fill="#a08030"/>
+    <line x1="0" y1="-22" x2="0" y2="-28" stroke="#806020" stroke-width="1"/>
+  </g>
+
+  {/* ERROR BUDGET BAR — bottom center */}
+  <g transform="translate(360,330)">
+    <rect x="-140" y="-10" width="280" height="20" rx="4" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-136" y="-6" width="200" height="12" rx="3" fill="#62d2bd" opacity="0.4"/>
+    <rect x="64" y="-6" width="72" height="12" rx="3" fill="#ff7a5c" opacity="0.3"/>
+    <text x="-60" y="4" font-family="monospace" font-size="5" fill="#62d2bd">REMAINING BUDGET</text>
+    <text x="100" y="4" font-family="monospace" font-size="5" fill="#ff7a5c">BURNED</text>
+    <text x="0" y="26" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">ERROR BUDGET</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">MULTI-WINDOW BURN CLOCKS</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">5-min fast burn · 1-hour medium burn · 6-hour slow burn → error budget</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">detect · alert · protect budget</text>
+</svg>
+<figcaption>Multi-window burn clocks: three clock faces track error budget consumption at different time windows — 5-minute fast burn (red), 1-hour medium burn (yellow), and 6-hour slow burn (green). Alarm bells trigger when burn rate exceeds thresholds. The budget bar shows remaining vs. consumed error budget.</figcaption>
+</figure>
+
 ## Derive the alert threshold
 
 Let objective S, allowed error fraction e=1−S, observation window w, overall budget window T and observed error ratio r. Burn rate b=r/e. Under approximately uniform traffic, fraction of entire budget consumed in w is b×w/T. For a 30-day (720-hour) window and target 99.9%, 14.4× burn means 1.44% errors and consumes 2% of budget in one hour. A 6× burn consumes 5% in six hours. Actual varying traffic requires event-count based budget calculation rather than time approximation.
@@ -32,8 +136,6 @@ The columns give error percentage and approximate budget percentage. Implement r
 ## Low traffic and extreme targets
 
 With ten events, one failure is 10%, which appears to burn 100× a 99.9% budget. It may still represent important harm, but the estimate is sparse. Combine appropriately homogeneous services, use safe synthetic probes, increase sample window, or agree a different objective justified by user needs. Explicitly distinguish no traffic from missing telemetry. Extreme reliability targets may make a single severe event decisive, so use hard incident signals where appropriate.
-
-## Judgment checkpoint
 
 Test alert rules against historical incidents and simulated counter sequences including recovery, missing data, partial outage and low volume. Record detection time, precision, reset time and operator action. Page only when timely human intervention is required; tickets and dashboards serve slower investigation.
 

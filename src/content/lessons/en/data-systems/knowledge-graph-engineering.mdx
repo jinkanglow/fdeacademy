@@ -9,10 +9,10 @@ related: [data-engineering-fundamentals, data-quality-management, data-intensive
 status: reviewed
 ---
 
-A knowledge graph is a model of entities and their relationships that makes connected questions explicit and queryable. Its value does not come from drawing data as nodes and edges. It comes when important decisions depend on traversing relationships, joining evidence across systems, or reasoning about how facts connect. The engineering task is to make those connections useful while preserving identity, meaning, provenance, freshness, and permission.
+Two suppliers share a trading name. Which one owns the factory that produced this batch? A knowledge graph connects the batch, factory and legal entity through explicit relationships.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="kg-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
     <linearGradient id="kg-dark-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a08030"/><stop offset="50%" stop-color="#806020"/><stop offset="100%" stop-color="#604010"/></linearGradient>
@@ -21,7 +21,7 @@ A knowledge graph is a model of entities and their relationships that makes conn
 
   {/* BASE — polished wooden plinth */}
   <g transform="translate(360,400)">
-    <ellipse cx="0" cy="10" rx="200" ry="40" fill="#080c12" opacity="0.5"/>
+    <ellipse cx="0" cy="10" rx="200" ry="40" fill="#081012" opacity="0.5"/>
     <ellipse cx="0" cy="0" rx="180" ry="35" fill="#3a2820" stroke="#2a1810" stroke-width="0.5"/>
     <ellipse cx="0" cy="-5" rx="180" ry="35" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
     <ellipse cx="0" cy="-5" rx="160" ry="28" fill="none" stroke="#5a4838" stroke-width="0.3"/>
@@ -44,8 +44,8 @@ A knowledge graph is a model of entities and their relationships that makes conn
 
   {/* SUN GEAR — central entity hub */}
   <g transform="translate(360,230)" filter="url(#kg-glow)">
-    <circle cx="0" cy="0" r="30" fill="#1e2430" stroke="#c8a84a" stroke-width="1.5"/>
-    <circle cx="0" cy="0" r="24" fill="#0d1117" stroke="#a08030" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="30" fill="#1a2a2e" stroke="#c8a84a" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="24" fill="#0a1214" stroke="#a08030" stroke-width="0.5"/>
     {/* Gear teeth */}
     <g stroke="#c8a84a" stroke-width="1" fill="none">
       <line x1="0" y1="-30" x2="0" y2="-36"/>
@@ -57,53 +57,53 @@ A knowledge graph is a model of entities and their relationships that makes conn
       <line x1="-30" y1="0" x2="-36" y2="0"/>
       <line x1="-21" y1="-21" x2="-25" y2="-25"/>
     </g>
-    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="8" fill="#e8ecf0">HUB</text>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="8" fill="#e0f0ee">HUB</text>
   </g>
 
   {/* ORBITING PLANET GEARS — entity nodes */}
   {/* Planet 1: Person entity (top-left) */}
   <g transform="translate(200,160)">
-    <circle cx="0" cy="0" r="22" fill="#1e2430" stroke="#4a9eff" stroke-width="1"/>
-    <circle cx="0" cy="0" r="17" fill="#0d1117"/>
-    <g stroke="#4a9eff" stroke-width="0.6" fill="none">
+    <circle cx="0" cy="0" r="22" fill="#1a2a2e" stroke="#62d2bd" stroke-width="1"/>
+    <circle cx="0" cy="0" r="17" fill="#0a1214"/>
+    <g stroke="#62d2bd" stroke-width="0.6" fill="none">
       <line x1="0" y1="-22" x2="0" y2="-26"/><line x1="15" y1="-15" x2="18" y2="-18"/>
       <line x1="22" y1="0" x2="26" y2="0"/><line x1="15" y1="15" x2="18" y2="18"/>
       <line x1="0" y1="22" x2="0" y2="26"/><line x1="-15" y1="15" x2="-18" y2="18"/>
       <line x1="-22" y1="0" x2="-26" y2="0"/><line x1="-15" y1="-15" x2="-18" y2="-18"/>
     </g>
-    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">Person</text>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">Person</text>
   </g>
 
   {/* Planet 2: Organization entity (top-right) */}
   <g transform="translate(530,150)">
-    <circle cx="0" cy="0" r="22" fill="#1e2430" stroke="#4aff8b" stroke-width="1"/>
-    <circle cx="0" cy="0" r="17" fill="#0d1117"/>
-    <g stroke="#4aff8b" stroke-width="0.6" fill="none">
+    <circle cx="0" cy="0" r="22" fill="#1a2a2e" stroke="#3ddc84" stroke-width="1"/>
+    <circle cx="0" cy="0" r="17" fill="#0a1214"/>
+    <g stroke="#3ddc84" stroke-width="0.6" fill="none">
       <line x1="0" y1="-22" x2="0" y2="-26"/><line x1="15" y1="-15" x2="18" y2="-18"/>
       <line x1="22" y1="0" x2="26" y2="0"/><line x1="15" y1="15" x2="18" y2="18"/>
       <line x1="0" y1="22" x2="0" y2="26"/><line x1="-15" y1="15" x2="-18" y2="18"/>
       <line x1="-22" y1="0" x2="-26" y2="0"/><line x1="-15" y1="-15" x2="-18" y2="-18"/>
     </g>
-    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">Org</text>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="7" fill="#3ddc84">Org</text>
   </g>
 
   {/* Planet 3: Product entity (right) */}
   <g transform="translate(560,290)">
-    <circle cx="0" cy="0" r="20" fill="#1e2430" stroke="#ff6b4a" stroke-width="1"/>
-    <circle cx="0" cy="0" r="15" fill="#0d1117"/>
-    <g stroke="#ff6b4a" stroke-width="0.6" fill="none">
+    <circle cx="0" cy="0" r="20" fill="#1a2a2e" stroke="#ff7a5c" stroke-width="1"/>
+    <circle cx="0" cy="0" r="15" fill="#0a1214"/>
+    <g stroke="#ff7a5c" stroke-width="0.6" fill="none">
       <line x1="0" y1="-20" x2="0" y2="-24"/><line x1="14" y1="-14" x2="17" y2="-17"/>
       <line x1="20" y1="0" x2="24" y2="0"/><line x1="14" y1="14" x2="17" y2="17"/>
       <line x1="0" y1="20" x2="0" y2="24"/><line x1="-14" y1="14" x2="-17" y2="17"/>
       <line x1="-20" y1="0" x2="-24" y2="0"/><line x1="-14" y1="-14" x2="-17" y2="-17"/>
     </g>
-    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b4a">Product</text>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff7a5c">Product</text>
   </g>
 
   {/* Planet 4: Event entity (left) */}
   <g transform="translate(170,310)">
-    <circle cx="0" cy="0" r="20" fill="#1e2430" stroke="#c8a84a" stroke-width="1"/>
-    <circle cx="0" cy="0" r="15" fill="#0d1117"/>
+    <circle cx="0" cy="0" r="20" fill="#1a2a2e" stroke="#c8a84a" stroke-width="1"/>
+    <circle cx="0" cy="0" r="15" fill="#0a1214"/>
     <g stroke="#c8a84a" stroke-width="0.6" fill="none">
       <line x1="0" y1="-20" x2="0" y2="-24"/><line x1="14" y1="-14" x2="17" y2="-17"/>
       <line x1="20" y1="0" x2="24" y2="0"/><line x1="14" y1="14" x2="17" y2="17"/>
@@ -115,24 +115,24 @@ A knowledge graph is a model of entities and their relationships that makes conn
 
   {/* LINKAGE ARMS — relationships connecting entities to hub */}
   <g stroke-width="2" fill="none" opacity="0.5">
-    <path d="M222,160 C280,180 320,210 334,225" stroke="#4a9eff" stroke-linecap="round"/>
-    <path d="M508,155 C460,175 410,205 386,222" stroke="#4aff8b" stroke-linecap="round"/>
-    <path d="M540,286 C490,270 430,250 388,237" stroke="#ff6b4a" stroke-linecap="round"/>
+    <path d="M222,160 C280,180 320,210 334,225" stroke="#62d2bd" stroke-linecap="round"/>
+    <path d="M508,155 C460,175 410,205 386,222" stroke="#3ddc84" stroke-linecap="round"/>
+    <path d="M540,286 C490,270 430,250 388,237" stroke="#ff7a5c" stroke-linecap="round"/>
     <path d="M190,308 C240,290 300,260 335,240" stroke="#c8a84a" stroke-linecap="round"/>
   </g>
 
   {/* CROSS-LINKAGE — relationships between entities */}
   <g stroke-width="1" fill="none" opacity="0.3" stroke-dasharray="4,4">
-    <path d="M220,165 C350,120 480,120 530,155" stroke="#e8ecf0"/>
-    <path d="M530,172 C540,220 550,260 558,270" stroke="#e8ecf0"/>
-    <path d="M192,310 C250,320 350,330 540,296" stroke="#e8ecf0"/>
-    <path d="M178,290 C180,230 185,180 198,165" stroke="#e8ecf0"/>
+    <path d="M220,165 C350,120 480,120 530,155" stroke="#e0f0ee"/>
+    <path d="M530,172 C540,220 550,260 558,270" stroke="#e0f0ee"/>
+    <path d="M192,310 C250,320 350,330 540,296" stroke="#e0f0ee"/>
+    <path d="M178,290 C180,230 185,180 198,165" stroke="#e0f0ee"/>
   </g>
 
   {/* Relationship labels on arms */}
-  <text x="270" y="185" font-family="monospace" font-size="6" fill="#4a9eff" opacity="0.7" transform="rotate(-15,270,185)">works_at</text>
-  <text x="460" y="180" font-family="monospace" font-size="6" fill="#4aff8b" opacity="0.7" transform="rotate(15,460,180)">owns</text>
-  <text x="470" y="270" font-family="monospace" font-size="6" fill="#ff6b4a" opacity="0.7" transform="rotate(20,470,270)">produces</text>
+  <text x="270" y="185" font-family="monospace" font-size="6" fill="#62d2bd" opacity="0.7" transform="rotate(-15,270,185)">works_at</text>
+  <text x="460" y="180" font-family="monospace" font-size="6" fill="#3ddc84" opacity="0.7" transform="rotate(15,460,180)">owns</text>
+  <text x="470" y="270" font-family="monospace" font-size="6" fill="#ff7a5c" opacity="0.7" transform="rotate(20,470,270)">produces</text>
   <text x="260" y="280" font-family="monospace" font-size="6" fill="#c8a84a" opacity="0.7" transform="rotate(-15,260,280)">triggers</text>
 
   {/* Joint pins at connections */}
@@ -142,10 +142,10 @@ A knowledge graph is a model of entities and their relationships that makes conn
   <circle cx="335" cy="240" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 5</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">MECHANICAL ORRERY</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Entity gears orbit a central hub · Brass arms are relationships · Cross-links show traversals</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">4 entity types · 4 relationships · graph traversal</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 5</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">MECHANICAL ORRERY</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Entity gears orbit a central hub · Brass arms are relationships · Cross-links show traversals</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">4 entity types · 4 relationships · graph traversal</text>
 </svg>
 <figcaption>Knowledge graph as a mechanical orrery: entity types are brass gears orbiting a central hub. Linkage arms represent relationships (works_at, owns, produces, triggers). Cross-linkages show how graph traversal connects distant entities — the mechanical motion of one gear propagates through the linkages to others.</figcaption>
 </figure>

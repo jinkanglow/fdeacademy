@@ -1,0 +1,59 @@
+{
+  "review": "approved-aggregate",
+  "challenges": [
+    {
+      "id": "payment",
+      "judgment": "payment-idempotency",
+      "invariant": "One debit per key",
+      "zh": "同一请求键仅扣款一次"
+    },
+    {
+      "id": "inventory",
+      "judgment": "inventory-reservation",
+      "invariant": "No overselling",
+      "zh": "不得超卖"
+    },
+    {
+      "id": "jobs",
+      "judgment": "job-recovery",
+      "invariant": "Recover expired work",
+      "zh": "过期任务可恢复"
+    },
+    {
+      "id": "migration",
+      "judgment": "schema-evolution",
+      "invariant": "Preserve old and new clients",
+      "zh": "兼容新旧客户端"
+    },
+    {
+      "id": "consistency",
+      "judgment": "cache-consistency",
+      "invariant": "Reject stale fills",
+      "zh": "拒绝过期回填"
+    },
+    {
+      "id": "tools",
+      "judgment": "tool-authorization",
+      "invariant": "Deny unauthorized dispatch",
+      "zh": "拒绝未授权调用"
+    }
+  ],
+  "evidence": {
+    "payment-idempotency": {
+      "version": "1.0.0",
+      "benchmark": "M8.4",
+      "trials": 3,
+      "passed": 3,
+      "baselinePassed": 3,
+      "skillOnlyPassed": 3
+    },
+    "cache-capacity": {
+      "version": "1.0.0",
+      "benchmark": "M8.3",
+      "trials": 2,
+      "passed": 2,
+      "baselinePassed": 2,
+      "skillOnlyPassed": 2
+    }
+  }
+}

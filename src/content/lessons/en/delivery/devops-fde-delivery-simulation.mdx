@@ -9,7 +9,88 @@ related: [devops-three-ways-and-flow, devops-pipeline-governance-and-compliance,
 status: reviewed
 ---
 
-## Scenario
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="wr-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="wr-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <filter id="wr-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* WAR ROOM TABLE — large isometric surface */}
+  <g transform="translate(360,310)">
+    <ellipse cx="0" cy="30" rx="280" ry="45" fill="#081012" opacity="0.4"/>
+    <path d="M-260,-10 L0,-90 L260,-10 L0,70 Z" fill="#2a4a3a" stroke="#1e3a2e" stroke-width="0.5"/>
+    <path d="M-260,-10 L-260,8 L0,88 L0,70 Z" fill="#1e3a2e" stroke="#1e3a2e" stroke-width="0.5"/>
+    <path d="M260,-10 L260,8 L0,88 L0,70 Z" fill="#162e22" stroke="#1e3a2e" stroke-width="0.5"/>
+    {/* Table border */}
+    <path d="M-250,-8 L0,-82 L250,-8 L0,62 Z" fill="none" stroke="#345258" stroke-width="1"/>
+  </g>
+
+  {/* MINIATURE PIECES — deployment components */}
+  {/* Service A */}
+  <g transform="translate(220,250)">
+    <path d="M-12,0 L0,-6 L12,0 L0,6 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.3"/>
+    <path d="M-12,0 L-12,15 L0,21 L0,6 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.3"/>
+    <path d="M12,0 L12,15 L0,21 L0,6 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
+    <circle cx="0" cy="-3" r="3" fill="#3ddc84" filter="url(#wr-glow)"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="5" fill="#62d2bd">SVC-A</text>
+  </g>
+
+  {/* Service B */}
+  <g transform="translate(320,235)">
+    <path d="M-12,0 L0,-6 L12,0 L0,6 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.3"/>
+    <path d="M-12,0 L-12,15 L0,21 L0,6 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.3"/>
+    <path d="M12,0 L12,15 L0,21 L0,6 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
+    <circle cx="0" cy="-3" r="3" fill="#3ddc84" filter="url(#wr-glow)"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="5" fill="#62d2bd">SVC-B</text>
+  </g>
+
+  {/* Database */}
+  <g transform="translate(440,245)">
+    <ellipse cx="0" cy="0" rx="14" ry="6" fill="#345258" stroke="#1a2a2e" stroke-width="0.3"/>
+    <path d="M-14,0 L-14,12 L14,12 L14,0" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.3"/>
+    <ellipse cx="0" cy="12" rx="14" ry="6" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
+    <circle cx="0" cy="-3" r="3" fill="#ffaa00" filter="url(#wr-glow)"/>
+    <text x="0" y="28" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">DB</text>
+  </g>
+
+  {/* Identity platform */}
+  <g transform="translate(360,270)">
+    <rect x="-15" y="-8" width="30" height="16" rx="2" fill="#345258" stroke="#1a2a2e" stroke-width="0.3"/>
+    <circle cx="0" cy="-12" r="3" fill="#3ddc84" filter="url(#wr-glow)"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="5" fill="#62d2bd">ID-PLAT</text>
+  </g>
+
+  {/* Connection lines between pieces */}
+  <line x1="232" y1="248" x2="308" y2="237" stroke="#62d2bd" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <line x1="332" y1="237" x2="345" y2="262" stroke="#62d2bd" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <line x1="332" y1="240" x2="426" y2="243" stroke="#c8a84a" stroke-width="0.8" stroke-dasharray="3,2"/>
+
+  {/* MAP overlay — regions */}
+  <path d="M160,220 L200,200 L260,210 L240,235" fill="none" stroke="#4a7078" stroke-width="0.5" stroke-dasharray="2,2"/>
+  <path d="M400,210 L460,200 L520,220 L490,250" fill="none" stroke="#4a7078" stroke-width="0.5" stroke-dasharray="2,2"/>
+
+  {/* STATUS FLAGS */}
+  <g transform="translate(540,220)">
+    <rect x="-2" y="0" width="4" height="25" fill="#4a3028"/>
+    <rect x="2" y="0" width="16" height="10" fill="#3ddc84" opacity="0.8"/>
+    <text x="10" y="8" text-anchor="middle" font-family="monospace" font-size="4" fill="#1a2a2e">LIVE</text>
+  </g>
+  <g transform="translate(180,230)">
+    <rect x="-2" y="0" width="4" height="25" fill="#4a3028"/>
+    <rect x="2" y="0" width="16" height="10" fill="#ffaa00" opacity="0.8"/>
+    <text x="10" y="8" text-anchor="middle" font-family="monospace" font-size="4" fill="#1a2a2e">PLAN</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">WAR ROOM TABLE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Services · Data sources · Identity · Controls → daily safe delivery</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">plan · deploy · verify</text>
+</svg>
+<figcaption>FDE DevOps capstone as a war room table: miniature pieces represent services, databases, and the identity platform. Status flags show live vs planned state, connection lines map dependencies. The green felt surface is the operating model where flow, telemetry, learning, and security converge.</figcaption>
+</figure>
 
 A customer operates an AI knowledge service with weekly manual release, nine-day median change lead time, intermittent stale-policy answers, and overloaded operations. The product sponsor wants daily safe delivery, shorter support handling time and auditable controls. The service has two legacy data sources, a shared identity platform, and a required independent review for high-impact data changes.
 
@@ -35,8 +116,6 @@ At baseline, assume 20 releases in a quarter and 5 require remediation, change f
 ## Learning and transfer
 
 After an incident, review stale data provenance, alerts, fallback and recovery. Convert recurring fix into reusable freshness checks and contract tests, share sanitized template across teams and verify setup/quality improvement. Reserve capacity for reliability and debt reduction. Monitor adoption speed, utilization and actual proficiency alongside technical delivery metrics.
-
-## Decision exercise
 
 Build a two-month transformation plan with value-stream map, constraint experiment, pipeline gate design, release policy, SLO and failure drill, security evidence chain, sponsor decision and operational handoff. Define measurable thresholds and owners. A credible answer improves flow while preserving safety, quality, user outcomes and sustainable workload.
 

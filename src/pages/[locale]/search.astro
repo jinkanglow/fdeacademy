@@ -16,15 +16,24 @@ const locale = Astro.params.locale as Locale;
       var el = document.getElementById('search');
       if (!el) return;
       var locale = el.getAttribute('data-locale');
-      new PagefindUI({
-        element: '#search',
-        showSubResults: true,
-        resetStyles: false,
-        filters: { locale: [locale] },
+      function initializeSearch(attempt) {
+        if (typeof window.PagefindUI !== 'function') { if (attempt < 30) window.setTimeout(function() { initializeSearch(attempt + 1); }, 50); return; }
+        new window.PagefindUI({
+          element: '#search',
+          showSubResults: true,
+          resetStyles: false,
+          filters: { locale: [locale] },
         translations: locale === 'zh' ? { placeholder: '搜索课程和术语…', zero_results: '没有找到相关结果' } : undefined,
-      });
-      var input = document.querySelector('.pagefind-ui__search-input');
+        });
+        var input = document.querySelector('.pagefind-ui__search-input');
+        var query = new URLSearchParams(location.search).get('q');
+        if (input && query) {
+          input.value = query;
+          input.dispatchEvent(new Event('input', {bubbles:true}));
+        }
       if (input) input.setAttribute('aria-label', locale === 'zh' ? '搜索 FDE Academy' : 'Search FDE Academy');
+      }
+      initializeSearch(0);
     })();
   </script>
 </LocaleLayout>

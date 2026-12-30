@@ -17,7 +17,8 @@
     "test:e2e": "playwright test",
     "lint": "eslint .",
     "serve": "astro build && pagefind --site dist && astro preview",
-    "gate": "node scripts/evidence-gate.mjs"
+    "gate": "node scripts/evidence-gate.mjs",
+    "validate:judgments": "node agent/skills/fde-engineering/runtime.mjs validate"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",
@@ -38,6 +39,7 @@
     "@tailwindcss/postcss": "^4.0.0",
     "@typescript-eslint/eslint-plugin": "^8.0.0",
     "@typescript-eslint/parser": "^8.0.0",
+    "ajv": "6.15.0",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^1.0.0",
     "tailwindcss": "^4.0.0",

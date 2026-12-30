@@ -9,24 +9,16 @@ related: [model-deployment, model-selection-and-inference, roadmap-model-serving
 status: reviewed
 ---
 
-## Underlying mechanism
+Central gateway authenticates tenant, validates request, enforces model/data policy, routes and records billed tokens. Retry only safe operations and respect rate limits; cache keys include policy/model scope. Test failover quality parity, streaming cancellation, per-tenant budget and retry amplification under provider failure.
 
 An LLM gateway centralizes provider routing, authentication, quota, telemetry and potentially policy enforcement. It can improve integration consistency but becomes a dependency and possible bottleneck. Provider semantics and model-specific features still differ.
-
-## Customer decision and evidence
-
-Route requests based on authorized tenant/data region and model quality settings. Simulate provider outage, quota exhaustion and spillover. Ensure fallback destination is permitted; observe latency per route and trace requests without exposing secrets.
-
-## Decision checkpoint
-
-Routing policy test — Change tenant or data region and verify only permitted routes/fallbacks execute. Update rate limits and simulate circuit breaker, record request correlation across providers and do not fall back to prohibited model.
-
-## Common questions and worked examples
 
 Gateway can be a single point of failure, so design replicas, health, bounded failover and safe behavior when route unavailable. It adds network/processing latency, which may be offset by batching/cache or reduced integration; measure. App changes depend on API compatibility, provider-specific features/auth and routing headers.
 
 Exact cache reuses identical input under scope/version, semantic answer cache can falsely equate similar queries. Example authorize tenant, enforce quota, route permitted model, observe billing and response, handle rate limit and alternate only approved endpoint. Test gateway outage, budget exhaustion and cross-region failover; gateway should fail closed on policy uncertainty.
 
-## Applied example verification
+Route requests based on authorized tenant/data region and model quality settings. Simulate provider outage, quota exhaustion and spillover. Ensure fallback destination is permitted; observe latency per route and trace requests without exposing secrets.
 
-- Central gateway authenticates tenant, validates request, enforces model/data policy, routes and records billed tokens. Retry only safe operations and respect rate limits; cache keys include policy/model scope. Test failover quality parity, streaming cancellation, per-tenant budget and retry amplification under provider failure.
+## Routing policy test
+
+Change tenant or data region and verify only permitted routes/fallbacks execute. Update rate limits and simulate circuit breaker, record request correlation across providers and do not fall back to prohibited model.

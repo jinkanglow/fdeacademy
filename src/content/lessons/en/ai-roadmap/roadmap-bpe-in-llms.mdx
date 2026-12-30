@@ -9,25 +9,17 @@ related: [model-engineering, model-selection-and-inference, roadmap-tokenization
 status: reviewed
 ---
 
-## Underlying mechanism
+Take a corpus of ab, ab and ac. The pair ab occurs twice, ac once. Byte pair encoding (BPE) merges a and b first. With no further applicable merge, abc becomes two tokens, ab and c.
 
-Byte-pair encoding learns repeated adjacent pair merges from a corpus. The chosen merge order and vocabulary determine segmentation; many variants begin from bytes or character units. Common fragments become single tokens, while rare forms remain several.
+Count pairs again after each merge. Use a deterministic rule for ties. At encoding time, the learned merge ranks guide segmentation. Picking the longest substring can produce a different split.
 
-## Customer decision and evidence
+## What does a larger vocabulary cost?
 
-For a toy corpus repeating ab, the first merge may create ab, then repeated ab pairs can merge further. Changing the vocabulary invalidates token IDs expected by existing weights. Evaluate unusual IDs and mixed-language costs before changing tokenizer.
+A word vocabulary struggles with rare words. Character sequences run long. BPE joins common fragments, sometimes building a vocabulary of tens or hundreds of thousands of entries. Fewer tokens can mean larger embedding and output matrices.
 
-## Decision checkpoint
+A character vocabulary may need a fallback for unseen Unicode characters. Byte-level tokenizers can represent every input byte. Compare token counts for mixed languages and unusual IDs, then check normalization, special tokens and whether decoding recovers the original text.
 
-Migration test — Compare byte/character round-trip and normalized text under both tokenizers. If weights were trained with old IDs, do not pair them with the new vocabulary without compatible adaptation.
-
-## Common questions and worked examples
-
-Word-level vocabularies struggle with rare words, character-level sequences are long, and BPE merges frequent pieces to balance both. Vocabulary size varies across models and can be tens or hundreds of thousands; larger vocabulary trades embedding/output-head size for fewer tokens. Learned BPE applies merge ranks according to its implementation, not a generic greedy longest-substring rule.
-
-Toy counts: repeated xy and xz; if xy is most common, merge x+y→xy first, then learn later merges from the updated corpus. Byte-level coverage usually avoids unknown words, whereas character vocabularies with incomplete coverage may use unknown/fallback tokens. Validate byte-to-text roundtrip and special-token handling instead of assuming every BPE variant handles arbitrary Unicode identically.
-
-### Reproducible calculation and test
+## Reproducible calculation and test
 
 Count adjacent pair frequencies and perform a single merge in an illustrative character corpus; production byte-level tokenizers add additional rules.
 
@@ -40,6 +32,4 @@ merged = [["xy"] if w == ["x", "y"] else w for w in words]
 assert merged == [["xy"], ["xy"], ["x", "z"], ["xy"]]
 ```
 
-## Applied example verification
-
-- With corpus ab ab ac, pair ab occurs twice versus ac once. Merge ab first; encode abc as ab,c when no further applicable merge exists. Ties need deterministic ordering. Character vocabularies can miss unseen Unicode characters; bytes cover all encoded inputs. Compare vocabulary size against actual token count, multilingual coverage and output matrix size.
+Before switching tokenizers, check what each ID represents. The model learned its weights against the old IDs. A new vocabulary can send the same input to the wrong embedding row.

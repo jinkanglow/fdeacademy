@@ -52,8 +52,7 @@ const letters = [...new Set(entries.map(e => {
       .filter(Boolean);
 
     return <div id={entry.id}>
-      {showAnchor && <div id={`letter-${first}`} class="glossary-letter-anchor">{first}</div>}
-      <dt>{term}{other && <span class="locale-muted"> ({other})</span>}</dt>
+      <dt id={showAnchor ? `letter-${first}` : undefined} class={showAnchor ? 'glossary-letter-anchor' : undefined} data-letter={showAnchor ? first : undefined}>{term}{other && <span class="locale-muted"> ({other})</span>}</dt>
       <dd>{displayDef(entry)}</dd>
       {entry.data.aliases.length > 0 && <dd class="locale-muted">{localize(locale, 'Also called: ', '也称：')}{entry.data.aliases.join(', ')}</dd>}
       {relatedLessonEntries.length > 0 && <dd class="glossary-related"><span class="locale-muted">{localize(locale, 'Related: ', '相关：')}</span>{relatedLessonEntries.map((r: any, j: number) => <><a href={`/${locale}/learn/${r.id.split('/').slice(1).join('/')}`}>{r.data.title}</a>{j < relatedLessonEntries.length - 1 && ', '}</>)}</dd>}
@@ -65,7 +64,8 @@ const letters = [...new Set(entries.map(e => {
   .glossary-alpha-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1.5rem; }
   .glossary-alpha-nav a { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 0.375rem; border: 1px solid var(--color-gray-200); font-weight: 600; font-size: 0.85rem; color: var(--color-primary-700); text-decoration: none; }
   .glossary-alpha-nav a:hover { background: var(--color-accent-100); color: var(--color-accent-600); }
-  .glossary-letter-anchor { font-size: 1.25rem; font-weight: 700; color: var(--color-primary-900); margin-top: 2rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-gray-200); }
+  .glossary-letter-anchor { scroll-margin-top: 6rem; }
+  .glossary-letter-anchor::before { content: attr(data-letter); display: block; margin-top: 2rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-gray-200); font-size: 1.25rem; font-weight: 700; color: var(--color-primary-900); }
   .glossary-related a { color: var(--color-accent-600); text-decoration: none; }
   .glossary-related a:hover { text-decoration: underline; }
 </style>

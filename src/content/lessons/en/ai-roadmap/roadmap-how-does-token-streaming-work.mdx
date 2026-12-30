@@ -9,24 +9,16 @@ related: [model-engineering, model-selection-and-inference, roadmap-logprobs-in-
 status: reviewed
 ---
 
-## Underlying mechanism
+A 200-token completion at 40 tokens/s takes about five seconds of decoding after prefill. Stream framed deltas over SSE or another protocol; parse across network chunk boundaries and preserve UTF-8. Measure TTFT, inter-token latency, completion and disconnect cancellation. Buffer incomplete tool arguments until validated.
 
 Streaming returns incremental output via a protocol such as SSE. Transport chunks may contain partial tokens, text or event objects. The client assembles deltas, handles termination and cancels work when possible.
-
-## Customer decision and evidence
-
-If a tool argument arrives in fragments, accumulate and parse only once complete, then authorize. After disconnect, distinguish resumed stream from new generation. Measure TTFT, inter-token delay and final validated completion; streaming can improve experience without reducing total compute.
-
-## Decision checkpoint
-
-Failure test — Disconnect client mid-stream, observe cancellation/timeout and ensure incomplete output is not marked successful. On reconnect make request identity explicit and verify no duplicate tool operation.
-
-## Common questions and worked examples
 
 Streaming exposes incremental generation; same decoding settings can generally produce equivalent content to nonstreamed mode, though runtime scheduling and cancellation affect actual output. A chunk may be a partial token, multiple tokens, structured event or UTF-8 fragment. SSE uses event framing; [DONE] is API-specific, and EOF/error can occur without terminal marker.
 
 Browser EventSource can reconnect in supported cases but replay/resume depends on server IDs and contract; POST streaming via fetch is different. Stream text, structured deltas, tool calls or status events beyond chat. For a complete server-client test, parse events, buffer arguments, wait terminal reason, handle disconnect/cancel with stable request ID and verify no repeated committed tool effects.
 
-## Applied example verification
+If a tool argument arrives in fragments, accumulate and parse only once complete, then authorize. After disconnect, distinguish resumed stream from new generation. Measure TTFT, inter-token delay and final validated completion; streaming can improve experience without reducing total compute.
 
-- A 200-token completion at 40 tokens/s takes about five seconds of decoding after prefill. Stream framed deltas over SSE or another protocol; parse across network chunk boundaries and preserve UTF-8. Measure TTFT, inter-token latency, completion and disconnect cancellation. Buffer incomplete tool arguments until validated.
+## Failure test
+
+Disconnect client mid-stream, observe cancellation/timeout and ensure incomplete output is not marked successful. On reconnect make request identity explicit and verify no duplicate tool operation.

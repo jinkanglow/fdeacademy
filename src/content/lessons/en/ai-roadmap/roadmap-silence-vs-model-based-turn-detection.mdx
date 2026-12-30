@@ -9,19 +9,9 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-endpointi
 status: reviewed
 ---
 
-## Underlying mechanism
+Compare 500 ms and 1500 ms fixed silence with semantic turn probability plus VAD gating. With 30 ms frames, 500 ms requires at least 17 frames. Validate probability calibration on labeled endpoint boundaries and field-completeness cases; high confidence may reflect biased language. Track cost of model invocation and extra delay.
 
 Silence-based endpointing uses acoustic inactivity duration; model-based detection estimates completion from lexical, syntactic or prosodic cues. Combining signals can improve ambiguous pauses while increasing compute and complexity.
-
-## Customer decision and evidence
-
-For a sentence ending 'because...', a fixed timer may stop incorrectly. Compare detectors on labeled end-of-turn timestamps and user pauses. Keep maximum waiting deadline and fallback when transcript confidence is low.
-
-## Decision checkpoint
-
-Failure review — Separate actual acoustic end from semantic end using annotations. Require detector to handle unfinished conjunctions, numerals and quiet speech; compare added model compute and missed turns.
-
-## Common questions and worked examples
 
 Endpointing is one part of broader turn detection that includes start, interruption and speaker coordination; vocabulary may overlap. VAD detects speech-like audio not semantic end. Fixed threshold works differently for hesitant, fast, multilingual speakers and noise.
 
@@ -29,6 +19,8 @@ Model detectors may have specific supported languages and domain error differenc
 
 Compare annotated false endpoint/late endpoint and compute latency.
 
-## Applied example verification
+For a sentence ending 'because...', a fixed timer may stop incorrectly. Compare detectors on labeled end-of-turn timestamps and user pauses. Keep maximum waiting deadline and fallback when transcript confidence is low.
 
-- Compare 500 ms and 1500 ms fixed silence with semantic turn probability plus VAD gating. With 30 ms frames, 500 ms requires at least 17 frames. Validate probability calibration on labeled endpoint boundaries and field-completeness cases; high confidence may reflect biased language. Track cost of model invocation and extra delay.
+## Failure review
+
+Separate actual acoustic end from semantic end using annotations. Require detector to handle unfinished conjunctions, numerals and quiet speech; compare added model compute and missed turns.

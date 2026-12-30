@@ -9,24 +9,16 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-decod
 status: reviewed
 ---
 
-## Underlying mechanism
+Encode product photos using the prescribed resize/normalization and learned vision model; compare normalized vectors for image-to-image or aligned text-to-image search. For (1,0,0) and (0.8,0.6,0), cosine is 0.8. Test viewpoint, lighting, visually similar wrong products and model-version compatibility.
 
 Image encoders map pixels or patches into learned vectors. Objectives may favor category, instance identity or image-text alignment; cropping and normalization influence search. Visual proximity may ignore critical text details.
-
-## Customer decision and evidence
-
-For spare-part photos, distinguish similar shape from exact part. Evaluate near-identical different-serial-number negatives, multiple angles and lighting. Combine OCR or inventory metadata when precise identity matters.
-
-## Decision checkpoint
-
-Failure criterion — Visual search should surface relevant candidates, not certify identity. If the customer decision requires exact barcode, serial or amount, mandate verified structured field alongside similarity.
-
-## Common questions and worked examples
 
 Raw pixel distance is sensitive to viewpoint, scale, lighting and alignment, while learned image encoders can represent features relevant to training objective. Text-to-image search requires aligned vision/text space such as CLIP-style encoders. Pretrained models often suffice; train/adapt only after domain evaluation.
 
 Vector length is model-specific; image labels not required at indexing, though evaluation uses relevant pairs and some training objectives use labels. Example image embedding a=(1,2), b=(2,4), cosine=1 despite size differences, illustrating magnitude invariance rather than visual truth. Test adjacent part numbers, different viewpoints and text overlays; combine OCR/metadata for exact identification.
 
-## Applied example verification
+For spare-part photos, distinguish similar shape from exact part. Evaluate near-identical different-serial-number negatives, multiple angles and lighting. Combine OCR or inventory metadata when precise identity matters.
 
-- Encode product photos using the prescribed resize/normalization and learned vision model; compare normalized vectors for image-to-image or aligned text-to-image search. For (1,0,0) and (0.8,0.6,0), cosine is 0.8. Test viewpoint, lighting, visually similar wrong products and model-version compatibility.
+## Failure criterion
+
+Visual search should surface relevant candidates, not certify identity. If the customer decision requires exact barcode, serial or amount, mandate verified structured field alongside similarity.

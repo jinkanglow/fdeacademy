@@ -9,25 +9,15 @@ related: [model-engineering, model-selection-and-inference, roadmap-stop-tokens-
 status: reviewed
 ---
 
-## Underlying mechanism
+Two emitted tokens with probabilities 0.8 and 0.5 have total log probability ln(0.4), about -0.916. For classification score all candidate labels, including multi-token labels, and calibrate threshold on labeled data. High likelihood can coexist with fabricated facts; check factual claims against evidence and track selective risk versus coverage.
 
 Log probability converts multiplication of conditional probabilities into sums and is numerically stable. Sequence scores depend on length and tokenization. Token likelihood reflects model distribution, not calibrated factual confidence.
-
-## Customer decision and evidence
-
-Two tokens with probabilities .8 and .5 yield log joint ln(.4)≈-.916. Use logprobs for controlled classification experiments when available, calibrate on held-out data; do not accept high likelihood as evidence of a verified claim.
-
-## Decision checkpoint
-
-Decision rule — For variable-length answers, compare normalized or task-specific scoring with held-out calibration. A short sequence's log likelihood often exceeds a longer answer's even when both have similar token confidence.
-
-## Common questions and worked examples
 
 For discrete probabilities p≤1, ln(p)≤0; ln(1)=0 and ln(0) is negative infinity. Exponentiation recovers p: logprob -2 corresponds to e^-2≈.1353. Logits are raw unnormalized scores, logprobs are normalized log probability (often via log-softmax), and adding constants to logits leaves them unchanged.
 
 Sum logprobs for sequence probability, with length/tokenization effects; compare calibrated task hypotheses rather than raw scores across models. High probability means model expected a token, not that a fact is true. For confidence routing, fit thresholds on held-out labels, track calibration and ensure unavailable logprob APIs have another policy.
 
-### Reproducible calculation and test
+## Run the calculation
 
 Compute log sequence probability and compare length-normalized mean separately.
 
@@ -39,6 +29,8 @@ assert isclose(exp(log_joint), .4)
 assert isclose(log_joint/2, log(.4)/2)
 ```
 
-## Applied example verification
+Two tokens with probabilities .8 and .5 yield log joint ln(.4)≈-.916. Use logprobs for controlled classification experiments when available, calibrate on held-out data; do not accept high likelihood as evidence of a verified claim.
 
-- Two emitted tokens with probabilities 0.8 and 0.5 have total log probability ln(0.4), about -0.916. For classification score all candidate labels, including multi-token labels, and calibrate threshold on labeled data. High likelihood can coexist with fabricated facts; check factual claims against evidence and track selective risk versus coverage.
+## Decision rule
+
+For variable-length answers, compare normalized or task-specific scoring with held-out calibration. A short sequence's log likelihood often exceeds a longer answer's even when both have similar token confidence.

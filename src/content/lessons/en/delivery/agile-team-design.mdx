@@ -9,6 +9,107 @@ related: [agile-uncertainty-and-lifecycle, stakeholder-mapping, change-managemen
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="atd-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8e8f0"/><stop offset="100%" stop-color="#c8c8d8"/></linearGradient>
+    <linearGradient id="atd-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+
+  {/* BLUEPRINT TABLE */}
+  <g transform="translate(360,340)">
+    <ellipse cx="0" cy="30" rx="270" ry="38" fill="#081012" opacity="0.4"/>
+    <path d="M-250,-8 L0,-78 L250,-8 L0,62 Z" fill="#345278" stroke="#1a2a4e" stroke-width="0.5"/>
+    <path d="M-250,-8 L-250,8 L0,78 L0,62 Z" fill="#243458" stroke="#1a2a4e" stroke-width="0.5"/>
+    <path d="M250,-8 L250,8 L0,78 L0,62 Z" fill="#1a2a4e" stroke="#1a2a4e" stroke-width="0.5"/>
+    <rect x="-240" y="8" width="6" height="50" fill="#4a3828" stroke="#3a2820" stroke-width="0.3"/>
+    <rect x="234" y="8" width="6" height="50" fill="#3a2820" stroke="#3a2820" stroke-width="0.3"/>
+    {/* Blueprint grid */}
+    <path d="M-170,-2 L0,-45 L170,-2 L0,41 Z" fill="url(#atd-paper)" stroke="#8888aa" stroke-width="0.3" opacity="0.3"/>
+    <line x1="-120" y1="5" x2="0" y2="-28" stroke="#8888aa" stroke-width="0.2" opacity="0.3"/>
+    <line x1="0" y1="-28" x2="120" y2="5" stroke="#8888aa" stroke-width="0.2" opacity="0.3"/>
+    <line x1="-80" y1="18" x2="80" y2="-18" stroke="#8888aa" stroke-width="0.2" opacity="0.3"/>
+  </g>
+
+  {/* FIGURINES — team member tokens on the blueprint */}
+  {/* Product Owner */}
+  <g transform="translate(280,275)">
+    <circle cx="0" cy="-12" r="8" fill="#62d2bd"/>
+    <path d="M-6,-3 L0,10 L6,-3 Z" fill="#62d2bd" opacity="0.8"/>
+    <circle cx="0" cy="-12" r="5" fill="#f0e8d8"/>
+    <circle cx="-1.5" cy="-13" r="0.8" fill="#243438"/>
+    <circle cx="1.5" cy="-13" r="0.8" fill="#243438"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#62d2bd">PO</text>
+  </g>
+
+  {/* Developer 1 */}
+  <g transform="translate(340,260)">
+    <circle cx="0" cy="-12" r="8" fill="#c8a84a"/>
+    <path d="M-6,-3 L0,10 L6,-3 Z" fill="#c8a84a" opacity="0.8"/>
+    <circle cx="0" cy="-12" r="5" fill="#f0e8d8"/>
+    <circle cx="-1.5" cy="-13" r="0.8" fill="#243438"/>
+    <circle cx="1.5" cy="-13" r="0.8" fill="#243438"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">DEV</text>
+  </g>
+
+  {/* Developer 2 */}
+  <g transform="translate(390,268)">
+    <circle cx="0" cy="-12" r="8" fill="#c8a84a"/>
+    <path d="M-6,-3 L0,10 L6,-3 Z" fill="#c8a84a" opacity="0.8"/>
+    <circle cx="0" cy="-12" r="5" fill="#f0e8d8"/>
+    <circle cx="-1.5" cy="-13" r="0.8" fill="#243438"/>
+    <circle cx="1.5" cy="-13" r="0.8" fill="#243438"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">DEV</text>
+  </g>
+
+  {/* QA */}
+  <g transform="translate(440,278)">
+    <circle cx="0" cy="-12" r="8" fill="#ff7a5c"/>
+    <path d="M-6,-3 L0,10 L6,-3 Z" fill="#ff7a5c" opacity="0.8"/>
+    <circle cx="0" cy="-12" r="5" fill="#f0e8d8"/>
+    <circle cx="-1.5" cy="-13" r="0.8" fill="#243438"/>
+    <circle cx="1.5" cy="-13" r="0.8" fill="#243438"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff7a5c">QA</text>
+  </g>
+
+  {/* Designer */}
+  <g transform="translate(360,295)">
+    <circle cx="0" cy="-12" r="8" fill="#3ddc84"/>
+    <path d="M-6,-3 L0,10 L6,-3 Z" fill="#3ddc84" opacity="0.8"/>
+    <circle cx="0" cy="-12" r="5" fill="#f0e8d8"/>
+    <circle cx="-1.5" cy="-13" r="0.8" fill="#243438"/>
+    <circle cx="1.5" cy="-13" r="0.8" fill="#243438"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#3ddc84">UX</text>
+  </g>
+
+  {/* Connection lines between figurines (team mesh) */}
+  <line x1="280" y1="273" x2="340" y2="258" stroke="#4a7078" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>
+  <line x1="340" y1="258" x2="390" y2="266" stroke="#4a7078" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>
+  <line x1="390" y1="266" x2="440" y2="276" stroke="#4a7078" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>
+  <line x1="280" y1="273" x2="360" y2="293" stroke="#4a7078" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>
+  <line x1="360" y1="293" x2="440" y2="276" stroke="#4a7078" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>
+
+  {/* TEAM BOUNDARY — dashed perimeter */}
+  <ellipse cx="360" cy="275" rx="110" ry="40" fill="none" stroke="#62d2bd" stroke-width="1" stroke-dasharray="6,4" opacity="0.4"/>
+  <text x="360" y="330" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">TEAM BOUNDARY</text>
+
+  {/* PENCIL — arrangement tool */}
+  <g transform="translate(530,250)">
+    <rect x="-3" y="-50" width="6" height="45" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <path d="M-3,- 5 L0,5 L3,-5 Z" fill="#f0e8d8"/>
+    <rect x="-3" y="-50" width="6" height="6" rx="1" fill="#ff7a5c"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">DESIGN</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">BLUEPRINT TABLE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Team figurines arranged on a blueprint with boundary</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">cross-functional · autonomous · bounded</text>
+</svg>
+<figcaption>Team design as a blueprint table: colored figurines represent different roles (PO, Dev, QA, UX) arranged within a team boundary. The dashed connections show communication paths — fewer handoffs mean faster delivery.</figcaption>
+</figure>
+
 ## Why team structure changes delivery speed
 
 Work crosses organizational boundaries whenever required knowledge or authority is absent from the team. Each handoff creates a queue, translation loss and an opportunity for priorities to diverge. A cross-functional team owns enough capability to produce and verify a small outcome end to end. It can still depend on specialist reviewers and platform services; the dependency must be visible and have a response agreement.
@@ -25,17 +126,13 @@ Dedicated capacity matters. Four engineers allocated at 25% each nominally equal
 | Release authorization | Designated governance owner | Acceptance, security and operational readiness |
 | Removing cross-team impediments | Delivery leader/sponsor | Blocker owner, decision deadline and impact |
 
-Servant leadership is an operational responsibility: surface obstacles, arrange access and coaching, protect focus, facilitate conflict and develop capability. Empowerment requires access to information, explicit boundaries and accountability. A manager who asks the team to self-organize but retains every routine decision has created a queue for approvals.
+Servant leadership is an operational responsibility: surface obstacles, arrange access and coaching, protect focus, help conflict and develop capability. Empowerment requires access to information, explicit boundaries and accountability. A manager who asks the team to self-organize but retains every routine decision has created a queue for approvals.
 
 A generalizing specialist has deep expertise and enough adjacent understanding to collaborate, review and unblock peers. Cross-training and pairing reduce single-person dependencies; preserve expert review for specialist risks. Co-location or remote collaboration tools can shorten feedback, but decisions and constraints still need a durable shared record.
-
-## Applied scenario
 
 A customer needs a new search interface, but the FDE cannot access production data and a security engineer reviews every change weekly. The team establishes a sanitized fixture, a pre-approved sandbox boundary, a named access owner and a weekly integrated review. Product decisions are made by the customer workflow owner; engineers choose indexing and evaluation methods inside data policies. A blocker older than two business days is escalated with the exact decision required.
 
 Do not measure the manager's contribution in tasks assigned. Measure blocked time, decision latency, team continuity, quality and the team's ability to make appropriate choices without repeated escalation.
-
-## Judgment checkpoint
 
 If velocity falls after combining two teams, investigate dependency queues, skill bottlenecks, scope differences and onboarding before imposing a productivity target. A temporary slowdown may purchase future resilience. Make a specific change and observe whether blocked time and end-to-end delivery improve.
 

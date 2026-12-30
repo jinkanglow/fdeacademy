@@ -9,24 +9,16 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-d
 status: reviewed
 ---
 
-## Underlying mechanism
+For catalog search, filter inventory and price with relational predicates, then rank matching rows by embedding similarity. A query for a compatible replacement requires semantic or attribute matching, while a specific part number requires exact equality. Compare unified transactional index versus separate vector service on consistency, recall, update lag and operating cost.
 
 Relational databases maintain structured records, integrity constraints and query semantics. Vector indexes optimize approximate similarity. Databases may support both; selection depends on workload, transactional guarantees and operational boundaries.
-
-## Customer decision and evidence
-
-Order status and totals belong to authoritative relational queries; product similarity can use a derived vector index. Store source ID and version, reconcile updates, and assess whether existing relational vector extension meets volume and filtering needs.
-
-## Decision checkpoint
-
-Consistency test — Update a product quantity in its transactional record and query both relational and similarity paths. Use the record to validate quantity; index synchronization lag has an explicit service-level limit.
-
-## Common questions and worked examples
 
 Relational databases including PostgreSQL can hold both structured columns and vector indexes. One can maintain transactional inventory/price in relational store and similarity index as derived path; source ID/version reconnect them. Vector search may be exact or approximate according to index; supported metadata filters can constrain price/category but need freshness and suitable query planner.
 
 For products under 100 dollars with semantic description, apply authoritative filter before exposing candidates and reconcile stock/price at selection. Compare combined database and separate service using transactional consistency, update lag, filtered recall, operational cost and workload volume.
 
-## Applied example verification
+Order status and totals belong to authoritative relational queries; product similarity can use a derived vector index. Store source ID and version, reconcile updates, and assess whether existing relational vector extension meets volume and filtering needs.
 
-- For catalog search, filter inventory and price with relational predicates, then rank matching rows by embedding similarity. A query for a compatible replacement requires semantic or attribute matching, while a specific part number requires exact equality. Compare unified transactional index versus separate vector service on consistency, recall, update lag and operating cost.
+## Consistency test
+
+Update a product quantity in its transactional record and query both relational and similarity paths. Use the record to validate quantity; index synchronization lag has an explicit service-level limit.

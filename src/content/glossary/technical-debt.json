@@ -1,8 +1,12 @@
 {
   "term": "Technical Debt",
-  "definition": "The implied cost of future rework caused by choosing an expedient solution now instead of a better approach that would take longer.",
+  "definition": "Extra work a design choice creates for future changes. Copying a pricing rule into three services saves time today but makes every price change a coordinated release.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "技术债务",
-  "definition_zh": "为快速交付而采取的技术捷径所累积的隐性成本，需要后续投入时间和资源来偿还。"
+  "definition_zh": "一项设计选择给以后改动增加的成本。把定价规则复制到三个服务里，今天省了时间，以后每次调价都得协调三个服务一起发布。",
+  "relatedLessons": [
+    "technical-debt",
+    "architecture-evaluation"
+  ]
 }

@@ -4,11 +4,37 @@ import ProcessFlow from '../../components/diagrams/ProcessFlow.astro';
 import { localeHref, locales, localize, type Locale } from '../../data/curriculum';
 export function getStaticPaths() { return locales.map((locale) => ({ params: { locale } })); }
 const locale = Astro.params.locale as Locale;
+const phases = locale === 'en' ? [
+  { name: 'Discover', aim: 'Observe a recent case and test what problem sits behind the initial request.', artifact: 'Problem statement, stakeholders, and evidence to collect.', href: '/en/learn/workflow/discovery-process', lesson: 'Discovery process' },
+  { name: 'Understand', aim: 'Map the workflow, source systems, constraints, and decision owners that shape the case.', artifact: 'Current-state flow and a constraint list.', href: '/en/learn/business/business-process-modeling', lesson: 'Business process modeling' },
+  { name: 'Design', aim: 'Choose a small solution boundary and state what evidence will show it works.', artifact: 'Architecture sketch, acceptance checks, and an explicit first-release scope.', href: '/en/learn/workflow/requirements-to-solution', lesson: 'Requirements to solution' },
+  { name: 'Integrate', aim: 'Connect the solution to customer systems with their permissions, contracts, and failure behavior.', artifact: 'A working path with observable errors and a recovery owner.', href: '/en/learn/data-systems/system-integration-patterns', lesson: 'System integration patterns' },
+  { name: 'Validate', aim: 'Test real and exceptional cases with users and system owners before widening use.', artifact: 'Acceptance evidence, known limits, and a release decision.', href: '/en/learn/delivery/project-delivery', lesson: 'Project delivery' },
+  { name: 'Improve', aim: 'Compare post-launch outcomes with the baseline and change the product or workflow when evidence warrants it.', artifact: 'A reviewed measure, prioritized follow-up, and operational handoff.', href: '/en/learn/delivery/continuous-optimization', lesson: 'Continuous optimization' },
+] : [
+  { name: '发现', aim: '观察近期真实案例，核实最初诉求背后的问题。', artifact: '问题陈述、干系人和待收集的证据。', href: '/zh/learn/workflow/discovery-process', lesson: '发现流程' },
+  { name: '理解', aim: '梳理工作流、源系统、约束及决策负责人。', artifact: '现状流程图和约束清单。', href: '/zh/learn/business/business-process-modeling', lesson: '业务流程建模' },
+  { name: '设计', aim: '划定小而清晰的方案边界，并定义验证成功所需的证据。', artifact: '架构草图、验收检查和首个版本范围。', href: '/zh/learn/workflow/requirements-to-solution', lesson: '从需求到解决方案' },
+  { name: '集成', aim: '在客户的权限、接口契约和故障处理约束下连接现有系统。', artifact: '可运行的链路、可观察的错误和明确的恢复负责人。', href: '/zh/learn/data-systems/system-integration-patterns', lesson: '系统集成模式' },
+  { name: '验证', aim: '在扩大使用范围前，与用户和系统负责人验证真实及异常案例。', artifact: '验收证据、已知限制和发布决定。', href: '/zh/learn/delivery/project-delivery', lesson: '项目交付' },
+  { name: '改进', aim: '将上线后的结果与基线比较，并依据证据调整产品或流程。', artifact: '复核后的指标、后续优先事项和运维交接。', href: '/zh/learn/delivery/continuous-optimization', lesson: '持续优化' },
+];
 ---
 <LocaleLayout locale={locale} title={localize(locale, 'FDE Workflow', 'FDE 工作流程')} description={localize(locale, 'A practical overview of common FDE work stages.', '了解 FDE 工作中常见的阶段。')} path="workflow/">
   <p class="locale-eyebrow">{localize(locale, 'A working model', '工作参考模型')}</p>
   <h1>{localize(locale, 'A workflow that can loop back', '一个会反复迭代的工作流程')}</h1>
   <p class="locale-lead">{localize(locale, 'FDE projects often move through discovery, system understanding, design, integration, validation, and improvement. These stages help organize the work, but teams may revisit them as they learn.', 'FDE 项目通常会经历问题发现、系统理解、方案设计、集成、验证和改进。这些阶段有助于梳理工作，但团队会根据新信息反复调整。')}</p>
   <ProcessFlow label={localize(locale, 'A useful way to organize the work', '梳理工作的一种参考方式')} steps={locale === 'en' ? ['Discover', 'Understand', 'Design', 'Integrate', 'Validate', 'Improve'] : ['发现', '理解', '设计', '集成', '验证', '改进']} />
+  <p>{localize(locale, 'Each stage should leave evidence the next stage can use. A failed assumption or a changed workflow sends the team back to the relevant earlier stage; the sequence is a coordination aid, not a sign-off gate.', '每个阶段都应留下下一阶段可用的证据。假设被推翻或流程发生变化时，团队应回到相应的前置阶段；这个顺序用于协调工作，不是审批关卡。')}</p>
+  <ol class="workflow-stages">
+    {phases.map((phase) => <li><h2>{phase.name}</h2><p>{phase.aim}</p><p><strong>{localize(locale, 'Working output: ', '阶段产出：')}</strong>{phase.artifact}</p><a href={phase.href}>{phase.lesson} →</a></li>)}
+  </ol>
   <a href={localeHref(locale, 'learn')}>{localize(locale, 'Explore the learning chapters', '查看学习章节')}</a>
 </LocaleLayout>
+
+<style>
+  .workflow-stages { display: grid; gap: 1rem; margin: 2rem 0; padding: 0; list-style: none; }
+  .workflow-stages li { padding: 1rem 1.25rem; border: 1px solid var(--color-gray-200); border-radius: 0.75rem; }
+  .workflow-stages h2 { margin: 0; font-size: 1.15rem; }
+  .workflow-stages p { margin-block: 0.5rem; }
+</style>

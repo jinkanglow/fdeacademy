@@ -9,24 +9,16 @@ related: [model-engineering, model-selection-and-inference, roadmap-what-are-emb
 status: reviewed
 ---
 
-## Underlying mechanism
+One-hot product categories have equal distance between every distinct pair. A learned embedding can place related categories closer through contextual or contrastive training. Test positive and hard negative pairs including polysemous words; vector shape alone says nothing about semantic quality.
 
 A vector is an ordered numerical tuple; an embedding is a representation produced by a mapping. Raw numerical columns and learned semantic coordinates can both be vectors with different distance meanings. Dimensional compatibility does not imply semantic compatibility.
-
-## Customer decision and evidence
-
-Two embedding models output 768 dimensions, yet comparing their coordinates may be meaningless. Store model version, preprocessing and normalization; reindex or align explicitly during migration rather than mixing embeddings.
-
-## Decision checkpoint
-
-Index migration — Build parallel indexes, sample shadow queries, compare evidence recall against the same ground truth, then atomically switch version. Keep old version until rollback window closes.
-
-## Common questions and worked examples
 
 All embeddings in this context can be represented as vectors; an arbitrary vector of temperature or revenue fields is not necessarily a learned embedding. One-hot is a valid discrete vector representation and may be called a fixed embedding in a broad mathematical sense; it does not encode learned semantic proximity. 'Vector embedding' emphasizes numerical representation, not a distinct storage technology. Two equal-dimensional outputs from different encoders cannot generally be compared because coordinate systems and training objectives differ.
 
 Test a migration with parallel versioned indexes and same ground-truth queries. If mixed versions remain in metadata, reject or route query to matching encoder rather than compute meaningless similarities.
 
-## Applied example verification
+Two embedding models output 768 dimensions, yet comparing their coordinates may be meaningless. Store model version, preprocessing and normalization; reindex or align explicitly during migration rather than mixing embeddings.
 
-- One-hot product categories have equal distance between every distinct pair. A learned embedding can place related categories closer through contextual or contrastive training. Test positive and hard negative pairs including polysemous words; vector shape alone says nothing about semantic quality.
+## Index migration
+
+Build parallel indexes, sample shadow queries, compare evidence recall against the same ground truth, then atomically switch version. Keep old version until rollback window closes.

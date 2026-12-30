@@ -1,86 +1,56 @@
 ---
 title: "Domain Modeling"
-description: "How FDEs decompose a client's business into entities, relationships, and rules."
+description: "Build a shared model of business concepts and invariants before deciding how software stores them."
 track: "business"
 order: 1
-readingTime: 10
+readingTime: 9
 relatedArticles: [data-architecture/data-modeling]
 keywords: [domain model, entities, relationships, business rules]
-lastUpdated: 2026-12-21
+lastUpdated: 2026-12-23
 draft: false
 ---
 
-Domain modeling is the work of describing the important concepts in a business and how they relate. For a Forward Deployed Engineer, it creates a shared map between the customer’s operation and the software being built. The model helps answer a practical question: what must the system understand to support this work correctly?
+Locate the distinctions that affect work, particularly identity, lifecycle and invariants. Establish their meaning with domain owners before choosing storage or service boundaries. Related lessons: [Domain-Driven Design](/en/learn/architecture/domain-driven-design), [Business Rule Formalization](/en/learn/business/business-rule-formalization).
 
-## Begin with a real workflow
+<MermaidDiagram alt="Decision sequence: Observed records → Business identity → Invariants → Validated boundary">
+flowchart LR
+  A["Observed records"]
+  B["Business identity"]
+  C["Invariants"]
+  D["Validated boundary"]
+  A --> B --> C --> D
+</MermaidDiagram>
 
-Avoid starting from a database diagram or a list of screens. Ask someone to walk through a recent case from beginning to end. Notice the people involved, the records they create, the decisions they make, and the conditions that change the path. A workflow might include a request, a review, an approval, and a handoff. Each step provides evidence about the domain.
+## 1. Find the language in real cases
 
-Use the customer’s words while checking what those words mean. “Account,” “customer,” and “case” may refer to different things across teams. Ask for examples and counterexamples. What makes two records the same account? Can one account have several legal entities? When does a case become closed? Explicit answers prevent accidental assumptions from becoming permanent software behavior.
+Collect terms from operators, policies, forms, and system screens. Ask what a term means in a specific case, when it changes, and who can decide. Similar words may refer to different concepts; different words may refer to one concept. Preserve disagreements as questions instead of forcing a single glossary too early.
 
-## Identify entities and relationships
+Write down a term list with examples, owners, and unresolved meanings.
 
-An entity is a concept whose identity matters over time. Orders, sites, employees, claims, and contracts are common examples. Attributes describe an entity at a particular time; relationships connect it to other entities. An order may belong to an account and contain several line items. A site may be served by multiple contracts.
+## 2. Identify entities, events, and identity rules
 
-Not every noun deserves an entity. A color label may be a simple attribute; a certification may need its own record if it has an owner, validity period, and audit history. Ask whether the concept changes independently, has its own lifecycle, or is referenced by other work. These signals help determine whether it needs a distinct representation.
+Separate things with persistent identity from descriptions, measures, and events. Ask whether two records refer to the same business thing, how that is known, and whether its identity survives a system migration. Events record something that happened; commands request a change. Confusing them can make audit and replay unsafe.
 
-<figure>
-  <img src="/@assets/diagrams/business/placeholder.svg" alt="Business context is translated into a domain model of entities and relationships, which then informs software rules and behavior." />
-  <figcaption>Start from customer context, then make the concepts and behavior explicit.</figcaption>
-</figure>
+Write down a concept map with identity, lifecycle, and event notes.
 
-## Capture rules and lifecycle
+## 3. State invariants and boundaries
 
-Rules describe valid behavior. An order may be released only after its account is verified. A claim may be edited until review begins. A contract may cover a site during a date range. Write rules as conditions and outcomes, then test them with ordinary and exceptional examples.
+Write rules as conditions that must hold, then identify who enforces each rule and at what point. Find where a term or rule changes meaning across teams; that may signal a model boundary. Do not force one global model where groups need different definitions or authorities.
 
-Lifecycle states are useful when they represent meaningful differences in permissions or work. Keep the set small enough to understand. For each transition, identify who or what can trigger it, which conditions apply, and what event should be recorded. This keeps states from becoming labels that no one can explain.
+Write down explicit invariants and a first-pass boundary map.
 
-<Callout type="example" title="From request to rule">A team says, “We need a warning before dispatch.” Ask which dispatches are risky and what evidence is available. The resulting rule might be: “A dispatch cannot be released if required safety evidence is missing; an authorized supervisor may record an exception.”</Callout>
+## 4. Test the model against exceptions
 
-## Keep the model useful
+Walk through normal, rejected, corrected, duplicated, and late-arriving cases with domain users. If the model cannot explain who may change a value, what evidence supports it, or how an exception is resolved, revise it before turning it into schema or API design.
 
-Domain models are not one-time artifacts. Validate them in conversation, with prototypes, and against real records. If an exception appears often, decide whether the model missed a concept or whether the process itself is inconsistent. Keep decisions and terminology discoverable so engineering, operations, and business teams can refer to the same account of the work.
+Write down a validated domain sketch and open design questions.
 
-Use the model to guide software design without assuming every concept maps directly to a table. An API may present a task-oriented view, while storage uses normalized entities and events preserve change history. The right representation depends on access patterns, audit needs, integration boundaries, and operational constraints.
+## Find the boundary that owns an invariant
 
-<KeyTakeaways><ul><li>Model a real workflow before choosing screens or tables.</li><li>Distinguish entities, attributes, relationships, rules, and lifecycle transitions.</li><li>Test the model against examples and revise it as the team learns.</li></ul></KeyTakeaways>
+Begin with records and decisions that operators can identify. Collect several lifecycle stages, including corrections and cancellations, and compare the names different teams use for them. Agreement on the label provides weak evidence of agreement on identity or meaning. Establish which identifiers survive corrections, which values are versioned and which relationships are temporary.
 
-## A field method for building the first model
+Assign each invariant to the transactional boundary that can enforce it. When a rule spans two contexts, define the contract and coordination mechanism explicitly rather than sharing every table. Separate the authority to create a fact from the authority to interpret or act on it. An analytical classification should not overwrite a source business status.
 
-Set up a working session around one representative workflow and keep it short enough that participants can stay specific. Invite a person who performs the work, a process owner who can explain policy, and a system owner who knows the current records. Ask permission before recording or copying customer data. A whiteboard with synthetic examples is often enough for the first pass.
+A successful model survives changes in the source structure and in the business workflow. Test independent updates, delayed records, permissions, and historical queries. Record a mapping from source fields to business concepts along with the responsible owner. When a rule changes, identify affected decisions and migrations. The cost of a boundary becomes visible in those changes.
 
-Start with an event the group recognizes: an order was submitted, a claim arrived, or a service request was closed. Ask what had to be true immediately before it, what changed, and who noticed. Capture a few examples and a counterexample. If people use the same word differently, write each meaning down rather than forcing agreement too early. The disagreement may reveal separate concepts or responsibilities.
-
-For each candidate entity, record its identity, owner, lifecycle, and relationships. Ask whether it persists after the task ends, whether another team refers to it, and whether its history matters. For each rule, note who owns it and what evidence proves it was satisfied. Mark uncertainty with an explicit question and a person who can answer it. This makes the model a useful work plan instead of a polished picture that conceals unknowns.
-
-Keep a small glossary alongside the diagram. Define terms in the language the customer uses, then document technical distinctions where they matter. A common failure is to replace familiar language with an engineering synonym and assume agreement. A better approach is to preserve the user-facing term and state precisely how the system uses it. Review the definitions at the beginning of later sessions because vocabulary often shifts as edge cases become visible.
-
-## Validate with examples and counterexamples
-
-Imagine a fulfillment system with an order, an account, and a dispatch. A straightforward story says the order belongs to an account and dispatch occurs after approval. Now test less tidy cases. What if an order is split across two dispatches? What if a customer changes its legal entity after submission? Can an approver reverse a decision? Does a canceled dispatch remain visible for audit? Each answer may add a relationship, event, rule, or distinction.
-
-Do not add a new concept automatically whenever someone describes an exception. First ask how often it occurs, who handles it, and what consequence follows when the system models it incorrectly. A rare but regulated case may deserve explicit support; a one-time migration artifact may not. Capture the decision and revisit it when evidence changes. This keeps the model proportional to actual work.
-
-Use real records only under the customer’s approved access and data-handling rules. When possible, create a sanitized example that preserves shape and behavior without exposing personal or confidential data. Ask the domain expert to walk through the example using the proposed model. If they need an unexplained workaround, the model is not yet clear enough. If they can explain every transition and exception, implementation work can proceed with fewer hidden assumptions.
-
-## From model to implementation choices
-
-Once the group agrees on important concepts and behavior, map the model to technical responsibilities. Decide which system owns each fact, which service enforces each rule, and which events need to cross a boundary. A rule should usually be enforced near the authoritative change, not only in a user interface where another integration can bypass it. A history requirement may need an append-only event record or an audit log rather than a field that gets overwritten.
-
-Choose representations based on access and change patterns. A relational schema can express stable entities and constraints. An API may expose task-oriented operations such as “release order” instead of allowing callers to set a status field arbitrarily. Events can communicate that a meaningful change occurred while preserving a timeline. None of these choices is automatically correct; each should be tested against customer constraints, existing systems, and operational ownership.
-
-When a concept appears in several systems, document the mapping and its limits. Source identifiers may not be globally unique. A downstream record may combine several upstream concepts. A “current” value may be derived from events and can differ from the value stored by a source. Make these transformations visible so support teams can explain discrepancies rather than treating them as mysterious data bugs.
-
-## Review exercise
-
-Choose a workflow you know well and write a three-sentence story about its ordinary path. Underline nouns that may have stable identity and circle verbs that change state or ownership. For each noun, ask whether it needs a lifecycle, history, or independent reference. For each verb, identify the actor, preconditions, result, and event record. Then write two counterexamples that could invalidate your first model.
-
-Share the draft with someone who performs the work and ask them to narrate a recent case through it. Record where their story diverges. Separate a vocabulary disagreement from a missing rule and a missing relationship; these require different fixes. Finally, identify one implementation choice the model informs and one choice it does not settle. That distinction keeps a domain model valuable without turning it into a rigid technical blueprint.
-
-## Keep the model useful after launch
-
-Assign a clear owner for terminology and business rules. When a change request arrives, compare it with the model and identify the relationship, transition, or rule it affects. Update examples and acceptance checks along with implementation. A model that is never reviewed becomes an attractive source of outdated assumptions.
-
-Changes do not always require a new entity. A customer category may be an attribute on an account, a separate record with its own lifecycle, or a label used only in reporting. Ask whether it has distinct ownership, permissions, history, or behavior. If one report needs the distinction, a derived classification may be enough. Record the reason for the chosen representation so future engineers understand the boundary.
-
-Use support incidents and user workarounds as signals, then validate them with domain experts. A recurring workaround may reveal a missing state or rule; it may also reflect a local habit that should not be encoded. Distinguish these cases before changing the model. Ask what decision becomes impossible if two concepts remain combined and what complexity is introduced if they are separated. This paired question prevents both over-modeling and dangerous simplification.
+Explain the meaning and identity of main concepts, name an invariant and its owner, and show where definitions diverge. A neat diagram is not a good model if it hides authority or exceptions.

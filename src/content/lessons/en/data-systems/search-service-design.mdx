@@ -1,0 +1,114 @@
+---
+title: Design Search and Autocomplete
+description: Build a searchable catalogue and handle stale results, prefix traffic and access changes.
+section: data-systems
+order: 25
+difficulty: advanced
+estimatedMinutes: 12
+related: [data-intensive-systems, api-design-patterns, crawler-design]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="src-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="src-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  <ellipse cx="360" cy="420" rx="300" ry="35" fill="#081012" opacity="0.4"/>
+  {/* CARD CATALOG CABINET — large central piece */}
+  <g transform="translate(280,250)">
+    {/* Cabinet frame */}
+    <path d="M-80,-30 L0,-70 L80,-30 L0,10 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-80,-30 L-80,110 L0,150 L0,10 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M80,-30 L80,110 L0,150 L0,10 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-80,-30 L0,-70 L80,-30 L0,10 Z" fill="#6a5040" stroke="#3a2820" stroke-width="0.5"/>
+    {/* Drawer rows — left face */}
+    <path d="M-75,-20 L-5,-50 L-5,-35 L-75,-5 Z" fill="#5a4030" stroke="#4a3028" stroke-width="0.3"/>
+    <circle cx="-40" cy="-28" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <path d="M-75,5 L-5,-25 L-5,-10 L-75,20 Z" fill="#5a4030" stroke="#4a3028" stroke-width="0.3"/>
+    <circle cx="-40" cy="-3" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <path d="M-75,30 L-5,0 L-5,15 L-75,45 Z" fill="#5a4030" stroke="#4a3028" stroke-width="0.3"/>
+    <circle cx="-40" cy="22" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <path d="M-75,55 L-5,25 L-5,40 L-75,70 Z" fill="#5a4030" stroke="#4a3028" stroke-width="0.3"/>
+    <circle cx="-40" cy="47" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    {/* Open drawer with cards fanning */}
+    <path d="M-75,80 L-5,50 L-5,65 L-75,95 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.3"/>
+    <rect x="-60" y="58" width="14" height="18" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3" transform="rotate(-5,-53,67)"/>
+    <rect x="-48" y="55" width="14" height="18" rx="1" fill="#f8f0e0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <rect x="-36" y="53" width="14" height="18" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3" transform="rotate(3,-29,62)"/>
+    <line x1="-44" y1="60" x2="-36" y2="58" stroke="#8a8070" stroke-width="0.3"/>
+    <line x1="-44" y1="63" x2="-36" y2="61" stroke="#8a8070" stroke-width="0.3"/>
+    <text x="0" y="168" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.3">CATALOG INDEX</text>
+  </g>
+  {/* MAGNIFYING GLASS — right side */}
+  <g transform="translate(520,220)">
+    <circle cx="0" cy="0" r="30" fill="none" stroke="#c8a84a" stroke-width="3"/>
+    <circle cx="0" cy="0" r="27" fill="#62d2bd" opacity="0.08"/>
+    {/* Lens reflection */}
+    <path d="M-12,-18 C-6,-22 6,-22 12,-18" fill="none" stroke="#f0e8d8" stroke-width="1" opacity="0.3"/>
+    {/* Handle */}
+    <line x1="21" y1="21" x2="48" y2="48" stroke="#a08030" stroke-width="5" stroke-linecap="round"/>
+    <line x1="21" y1="21" x2="48" y2="48" stroke="#c8a84a" stroke-width="3" stroke-linecap="round"/>
+    {/* Search result highlight */}
+    <rect x="-12" y="-6" width="24" height="4" rx="1" fill="#62d2bd" opacity="0.4"/>
+    <rect x="-10" y="2" width="20" height="4" rx="1" fill="#62d2bd" opacity="0.3"/>
+    <rect x="-8" y="10" width="16" height="4" rx="1" fill="#62d2bd" opacity="0.2"/>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.3">SEARCH</text>
+  </g>
+  {/* SORTED INDEX CARDS — on a desk surface in front */}
+  <g transform="translate(480,350)">
+    <path d="M-50,0 L0,-20 L50,0 L0,20 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.4"/>
+    {/* Sorted cards */}
+    <rect x="-30" y="-14" width="12" height="16" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <rect x="-15" y="-16" width="12" height="16" rx="1" fill="#f8f0e0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <rect x="0" y="-14" width="12" height="16" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <rect x="15" y="-12" width="12" height="16" rx="1" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3"/>
+    {/* Rank numbers */}
+    <text x="-24" y="-4" font-family="monospace" font-size="5" fill="#62d2bd">1</text>
+    <text x="-9" y="-6" font-family="monospace" font-size="5" fill="#62d2bd">2</text>
+    <text x="6" y="-4" font-family="monospace" font-size="5" fill="#3ddc84">3</text>
+    <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">RANKED RESULTS</text>
+  </g>
+  {/* Flow arrows */}
+  <path d="M350,300 C400,280 440,260 480,250" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="480,250 474,247 475,254" fill="#62d2bd" opacity="0.6"/>
+  <path d="M520,260 C530,290 510,320 490,340" fill="none" stroke="#3ddc84" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+  <polygon points="490,340 494,334 487,335" fill="#3ddc84" opacity="0.5"/>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">CARD CATALOG AND LENS</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Index → Query → Score → Rank → Return</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">inverted · scored · paginated</text>
+</svg>
+<figcaption>Search as a card catalog: drawers hold indexed entries, the magnifying glass scores and matches queries, and sorted cards present ranked results to the caller.</figcaption>
+</figure>
+
+A supplier portal has two million products. Buyers want suggestions within 100 ms and search results within 400 ms. A discontinued product must disappear from purchase options immediately.
+
+## Build the index
+
+The catalogue owns product IDs, names, availability and permissions. Publish changes with a monotonically increasing product version. An indexer tokenizes names and writes postings from terms to product IDs. Ignore older versions and retain deletion markers until delayed updates can no longer arrive.
+
+For a query such as “steel valve”, intersect the two posting lists. Rank exact name matches above partial matches, then use a stable ID to break ties. Return a cursor containing the last score and ID for the current index snapshot. Check current permissions and availability before returning results.
+
+**Test.** Delete a product and replay its previous update. Compare the index with the catalogue and measure how long the stale entry remains visible. The checkout service must independently check availability.
+
+## Serve prefixes
+
+At peak, 1,000 buyers type four characters per second. A request per character would produce 4,000 requests per second. Wait briefly for a pause, cancel superseded requests and ignore replies for older prefixes.
+
+Precompute a small ranked list for popular prefixes. For rare prefixes, query a sorted term index. Separate suggestions by tenant and language. Exclude restricted names before ranking so the suggestions themselves reveal no private products.
+
+**Test.** Type “val” and then “valve”. Deliver the shorter query's reply last. Verify that the screen still shows the longer prefix. Measure latency and the fraction of accepted suggestions for common and rare prefixes separately.
+
+## Netflix’s search inside a video
+
+A trailer editor needs to find a visual moment even when nobody describes it in dialogue. Netflix’s engineering team split films into shots on CPUs, then used GPUs to compute a vector for each shot in advance. At search time a text encoder maps the editor’s description into the same space. The search service retrieves nearby shot vectors.
+
+**Try the workflow.** Index a sequence showing a door opening in silence. Search for the action using text and compare the results with transcript search. Check whether the returned start and end times let the editor use the shot. Measure indexing cost separately from query latency.
+
+[Netflix TechBlog](https://netflixtechblog.com/building-in-video-search-936766f0017c)
+
+## Recover from a failed rebuild
+
+Build a replacement index from a consistent snapshot and replay changes from its recorded position. Compare sampled queries, document counts and deletion handling before switching traffic. Keep the old index available until the new one passes the freshness target.

@@ -1,10 +1,14 @@
 {
   "term": "Service-Level Agreement",
-  "definition": "A commitment between a service provider and a client defining expected performance, availability, and response times.",
+  "definition": "A formal promise between provider and customer. An agreement might specify monthly availability, how to measure it and what happens if the service falls short.",
   "relatedArticles": [],
   "aliases": [
     "SLA"
   ],
   "term_zh": "服务级别协议",
-  "definition_zh": "服务提供者与客户之间关于服务质量、可用性和响应时间等指标的正式约定。"
+  "definition_zh": "服务提供方和客户之间的正式约定。例如规定每月可用率、计算方式和未达标时的处理办法。",
+  "relatedLessons": [
+    "observability-monitoring",
+    "platform-tooling"
+  ]
 }

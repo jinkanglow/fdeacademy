@@ -1,0 +1,43 @@
+# The Data Warehouse Toolkit — Coverage Record
+
+Date: 2026-12-23
+
+## Source and evidence
+
+The supplied EPUB is Ralph Kimball and Margy Ross's *The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling*, Third Edition (copyright 2013; Wiley, published 2014). Its contents list 21 chapters, including a dimensional-modeling primer, technique catalog, twelve industry case-study chapters, lifecycle and modeling process, ETL subsystems and development, and a big-data chapter. All 21 chapter outlines were mapped, and selected body sections on architecture alternatives, grain, fact behavior, conformed dimensions, late-arriving data, and ETL responsibilities were inspected. This is a chapter-level curriculum synthesis, not page-by-page review of every pattern or exercise.
+
+| Chapter | Source scope | Curriculum owner | Judgment and scope |
+|---:|---|---|---|
+| 1. DW/BI and Dimensional Modeling Primer | Capture vs analysis, DW/BI goals, dimensional modeling, architecture options, myths | `dimensional-modeling-for-analytics`; `data-engineering-fundamentals` | Choose architecture for useful, trusted decisions. Dimensional modeling can coexist with normalized/inmon, lakehouse, and other structures; no one topology is assumed universally superior. |
+| 2. Dimensional Modeling Techniques Overview | Fundamental concepts and fact/dimension techniques | `dimensional-modeling-for-analytics` | Treat the pattern list as a toolkit. Select from grain, history, query, and governance needs, not from pattern availability. |
+| 3. Retail Sales | Four-step design, detailed dimensions, factless facts, keys, schema extensibility | `dimensional-modeling-for-analytics` | Select a business event and state exact row grain before measures. Retail examples illustrate fundamentals, not a universal schema. |
+| 4. Inventory | Inventory models, fact types, value-chain integration, bus architecture, conformed dimensions/facts | `dimensional-modeling-for-analytics`; `systems-thinking` | Balance and flow facts answer different questions. Conformance requires shared meaning, compatible units, and governance. |
+| 5. Procurement | Bus matrix and slowly changing dimension techniques | `dimensional-modeling-for-analytics` | Choose type 1/2/3 or a hybrid from the historical question and restatement policy. Effective dates and late corrections need explicit behavior. |
+| 6. Order Management | Order/invoice facts, accumulating snapshot fulfillment pipeline | `dimensional-modeling-for-analytics`; `business-process-modeling` | Header, line, invoice, and milestone grains differ. Accumulating snapshots expose lifecycle state but can overwrite milestone history. |
+| 7. Accounting | General ledger, year-to-date, fiscal calendars, hierarchies, consolidated facts, OLAP | `dimensional-modeling-for-analytics`; `value-quantification` | Fiscal time, currency, sign, and aggregation semantics must be explicit. Consolidation is valid only when grain and measure definitions reconcile. |
+| 8. Customer Relationship Management | Customer dimensions, multivalued bridges, behavior, source integration, latency | `dimensional-modeling-for-analytics`; `knowledge-graph-engineering` | Identity resolution is an evidence and authority problem. Bridges can multiply measures; low latency has a business cost and does not guarantee correctness. |
+| 9. Human Resources Management | Employee changes, snapshots, hierarchy, skills, surveys | `dimensional-modeling-for-analytics`; `data-quality-management` | Sensitive workforce data needs purpose limitation and access controls. Snapshot and survey populations, response bias, and effective dates shape interpretation. |
+| 10. Financial Services | Heterogeneous product subtypes and account/customer/household relations | `dimensional-modeling-for-analytics`; `decision-intelligence-and-regtech` | Preserve product-specific measures without inventing false commonality. Account, customer, and household are distinct grains and identities. |
+| 11. Telecommunications | Design review, redesigning existing structures, geographic dimension | `dimensional-modeling-for-analytics`; `architecture-evaluation` | Review with explicit grain, key, time, measure, and conformance tests. A plausible diagram can still encode duplicate or unanswerable facts. |
+| 12. Transportation | Related grains, journey/network segments, time, localization | `dimensional-modeling-for-analytics`; `data-engineering-fundamentals` | Segment and journey facts need clear relationship and allocation rules. Normalize time zones and calendar interpretation without erasing local business time. |
+| 13. Education | Factless facts and accumulating pipeline snapshots | `dimensional-modeling-for-analytics`; `business-model-fundamentals` | Applications, enrollment, and outcomes have different grains and populations. Absence cannot be interpreted without complete observation scope. |
+| 14. Healthcare | Claims, clinical records, inventory, retroactive changes | `dimensional-modeling-for-analytics`; `regulatory-compliance`; `data-quality-management` | Patient, encounter, claim, and service facts differ. Corrections, sensitive data, provenance, and access are first-order constraints; the case is not clinical or legal guidance. |
+| 15. Electronic Commerce | Clickstream, process step, channel profitability | `dimensional-modeling-for-analytics`; `observability-monitoring` | Clickstream events are not automatically people or intent. Identity coverage, consent, bot filtering, sessionization, attribution, and late events affect conclusions. |
+| 16. Insurance | Policy/claim transactions and snapshots, accident events, common mistakes | `dimensional-modeling-for-analytics`; `decision-intelligence-and-regtech` | Coverage, premium, claim, and accident records represent different events. Effective periods and retroactive correction policy must be explicit. |
+| 17. Kimball DW/BI Lifecycle Overview | Requirements, architecture, modeling, ETL, deployment and operation | `dimensional-modeling-for-analytics`; `data-engineering-fundamentals`; `project-delivery` | Treat lifecycle as iterative coordination of business outcomes, data, architecture, delivery, and operation. A methodology is not a substitute for local ownership. |
+| 18. Dimensional Modeling Process and Tasks | Modeling responsibilities, tasks, and deliverables | `dimensional-modeling-for-analytics`; `requirements-to-solution` | Requirements, grain, facts, dimensions, review, and ETL contract are linked deliverables. Validate models with concrete questions and example rows. |
+| 19. ETL Subsystems and Techniques | Extraction, quality, conformance, delivery, management subsystems | `dimensional-modeling-for-analytics`; `data-engineering-fundamentals`; `data-quality-management` | ETL is a governed system, not a script. Preserve lineage, restartability, reconciliation, quality, access, and correction behavior. The specific catalog is not implemented exhaustively in the lesson. |
+| 20. ETL System Design and Development | Planning, historical and incremental load, real-time implications | `dimensional-modeling-for-analytics`; `data-engineering-fundamentals` | Historical backfill and incremental operation have different failure surfaces. Real-time latency should be justified by a decision; source, ordering, late-arrival, and recovery contracts still apply. |
+| 21. Big Data Analytics | Big-data architecture and governance overview | `data-intensive-systems`; `dimensional-modeling-for-analytics` | Hadoop/MapReduce references are source-era context. Evaluate current engines and guarantees independently; data size alone does not imply a big-data architecture. |
+
+## Judgment chain
+
+Name the decision and business process → declare row grain → select process-appropriate fact type → define dimensions and historical question → specify units, time, and aggregation → conform only genuinely shared semantics → design ETL correction and recovery → test representative queries and edge cases → publish definitions, lineage, and owners → revise as the business process changes.
+
+## Limits
+
+- This record does not claim exhaustive review or implementation of the book's 75-plus dimensional techniques.
+- The twelve industry cases are examples; their schemas must not be copied without validating current process, data, policy, and jurisdiction.
+- The source's technology context, including Hadoop/MapReduce material, is historical and is not current platform recommendation.
+- The curriculum does not assert one architecture (Kimball, Inmon, lakehouse, or hybrid) as universal.
+- Detailed accounting, clinical, insurance, employment, tax, and regulatory interpretations require domain-owner and qualified specialist review.

@@ -9,24 +9,16 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-optic
 status: reviewed
 ---
 
-## Underlying mechanism
+Chunk a manual by token windows with overlap, headings and child-parent links. A qualifying exception in an adjacent paragraph can invalidate an isolated rule. Compare answer-bearing span recall, complete exception recall, duplication and context cost; preserve heading path/source offsets. Child retrieval followed by authorized parent expansion balances specificity and surrounding evidence.
 
 Fixed windows, semantic boundaries and hierarchical chunks create different retrieval units. Smaller chunks improve focus but can lose qualifiers; larger chunks preserve context but consume budget. Overlap increases duplicated storage and retrieval.
 
-## Customer decision and evidence
-
-A policy exception spans adjacent paragraphs. Test questions requiring both conditions. Use parent expansion or section-aware chunks where needed; measure recall, duplicate rate and answer support while budgeting tokens.
-
-## Decision checkpoint
-
-Empirical sweep — Vary chunk size/overlap and document hierarchy under fixed context budget. Measure effective-date and exception retrieval, repeated tokens and answer completeness. Choose size by task, not universal number.
-
-## Common questions and worked examples
-
-Start with structure-aware paragraph/section chunks where document structure matters; fixed token windows with overlap are viable baseline. Full document may fit yet retrieval reduces distractors/latency; small stable docs can be directly supplied after testing. Chunks exceeding embedding input limit may be truncated/rejected, so align with tokenizer.
+Start with structure-aware paragraph/section chunks where document structure matters; fixed token windows with overlap are viable baseline. Full document may fit yet retrieval reduces distractors/latency; small stable docs can be directly supplied after testing. Chunks exceeding embedding input limit may be truncated/rejected, so match tokenizer.
 
 Changed size/boundaries need reindex/version because vector contents/IDs differ. Keep tables/code blocks intact when feasible or preserve rows, headers and dependency context with hierarchical references. Test policies spanning two adjacent paragraphs and identifiers within tables; sweep size and overlap under fixed output budget; measure evidence recall, duplication and claim support.
 
-## Applied example verification
+A policy exception spans adjacent paragraphs. Test questions requiring both conditions. Use parent expansion or section-aware chunks where needed; measure recall, duplicate rate and answer support while budgeting tokens.
 
-- Chunk a manual by token windows with overlap, headings and child-parent links. A qualifying exception in an adjacent paragraph can invalidate an isolated rule. Compare answer-bearing span recall, complete exception recall, duplication and context cost; preserve heading path/source offsets. Child retrieval followed by authorized parent expansion balances specificity and surrounding evidence.
+## Empirical sweep
+
+Vary chunk size/overlap and document hierarchy under fixed context budget. Measure effective-date and exception retrieval, repeated tokens and answer completeness. Choose size by task, not universal number.

@@ -1,9 +1,410 @@
 ---
 import { localeHref, sections, type Locale } from '../../data/curriculum';
+import { getCollection } from 'astro:content';
+import { roadmapStages } from '../../data/roadmapStages';
+
 interface Props { locale: Locale; activeSection?: string; }
 const { locale, activeSection } = Astro.props;
+
+const label = locale === 'en' ? 'Learning chapters' : '学习章节';
+const lessons = (await getCollection('lessons'))
+  .filter(entry => entry.id.startsWith(locale + '/'))
+  .sort((a, b) => a.data.order - b.data.order);
+const tree = sections.map(section => {
+  const entries = lessons.filter(entry => entry.data.section === section.id);
+  const groups = section.id === 'ai-roadmap'
+    ? roadmapStages.map(([en, zh], index) => ({
+        title: locale === 'en' ? en : zh,
+        entries: entries.filter(entry => Math.floor(entry.data.order / 100) === index + 1)
+      })).filter(group => group.entries.length)
+    : [{ title: '', entries }];
+  return { section, groups };
+});
+const path = Astro.url.pathname.replace(/\/$/, '');
+const lessonHref = (id: string) => localeHref(locale, 'learn/' + id.split('/').slice(1).join('/'));
 ---
-<nav class="chapter-sidebar" aria-label={locale === 'en' ? 'Learning chapters' : '学习章节'}>
-  <p class="sidebar-label">{locale === 'en' ? 'LEARNING PATH' : '学习路径'}</p>
-  <ol>{sections.map((section, index) => <li><a href={localeHref(locale, `learn/${section.id}`)} aria-current={activeSection === section.id ? 'page' : undefined}><span class="chapter-number">{String(index + 1).padStart(2, '0')}</span><span>{locale === 'en' ? section.en : section.zh}</span></a></li>)}</ol>
+<nav class="chapter-sidebar" aria-label={label}>
+  <details open class="navigator">
+    <summary>
+      <span class="icon" aria-hidden="true">☰</span>
+      <span>{label}</span>
+    </summary>
+        <div class="columns">
+      <ol>
+        <li>
+          <button type="button" class="rail-toggle" aria-pressed="false"
+                  aria-label={locale === 'en' ? 'Chapters' : '章节'}>
+            <span aria-hidden="true">‹</span>
+            <span class="chapter-name">{locale === 'en' ? 'Chapters' : '章节'}</span>
+          </button>
+        </li>
+        {sections.map((section, index) => (
+          <li>
+            <button type="button" aria-pressed={section.id === activeSection} aria-controls={'contents-' + section.id}>
+              <span class="chapter-index" aria-hidden="true">{index + 1}</span>
+              <span class="chapter-name">{locale === 'en' ? section.en : section.zh}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      {tree.map(({ section, groups }) => (
+        <div class="contents" id={"contents-" + section.id} hidden={section.id !== activeSection}>
+          <a class="overview" href={localeHref(locale, `learn/${section.id}`)}
+             aria-current={path === localeHref(locale, 'learn/' + section.id).replace(/\/$/, '') ? 'page' : undefined}>
+            {locale === 'en' ? 'Chapter overview' : '章节概览'}
+          </a>
+                  {groups.map((group, index) => {
+            const items = group.entries.map(entry => (
+              <a href={lessonHref(entry.id)}
+                 aria-current={path === lessonHref(entry.id).replace(/\/$/, '') ? 'page' : undefined}>
+                {entry.data.title}
+              </a>
+            ));
+            return group.title ? (
+              <details open={group.entries.some(entry => path === lessonHref(entry.id).replace(/\/$/, ''))}>
+                <summary>{group.title}</summary>
+                <a href={localeHref(locale, 'learn/' + section.id) + '#stage-' + (index + 1)}>
+                  {locale === 'en' ? 'Stage overview' : '阶段概览'}
+                </a>
+                {items}
+              </details>
+            ) : items;
+          })}
+        </div>
+      ))}
+    </div>
+  </details>
 </nav>
+
+<style>
+  .chapter-sidebar {
+    align-self: start;
+    padding: .55rem;
+    border-radius: 18px;
+    box-shadow: 0 4px 16px #143c3610;
+    max-height: calc(100dvh - 3rem);
+    overflow: hidden;
+  }
+  :global(.reading-layout:has(.navigator)) {
+    display: grid;
+    width: min(100% - 2rem, 90rem);
+    grid-template-columns: clamp(20rem, 31vw, 23rem) minmax(0, 1fr);
+    gap: clamp(.8rem, 2vw, 2rem);
+  }
+  :global(.reading-layout:has(.navigator:not([open]))) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  :global(.reading-layout:has(.navigator) .reading-aside) { display: none; }
+  .navigator:not([open]) > summary { padding: 0; }
+  .navigator:not([open]) > summary::after { display: none; }
+  .navigator:not([open]) > summary span:last-child {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 43% minmax(0, 1fr);
+    margin-top: .35rem;
+  }
+  .columns ol, .contents {
+    max-height: calc(100dvh - 8.5rem);
+    overflow-y: auto;
+    overflow-wrap: break-word;
+    scrollbar-width: thin;
+  }
+  .contents {
+    border-left: 1px solid var(--color-gray-200);
+    padding-left: .3rem;
+  }
+  li button {
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: .82rem;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: .65rem .5rem;
+  }
+  li button:hover, li button[aria-pressed="true"] {
+    background: var(--color-accent-100);
+    color: var(--color-accent-600);
+  }
+  li button[aria-pressed="true"] { font-weight: 700; }
+  @media (max-width: 800px) {
+    :global(.reading-layout:has(.navigator[open])) { grid-template-columns: minmax(0, 1fr); }
+    .chapter-sidebar { margin: 0; }
+    .columns ol, .contents { max-height: 45dvh; }
+  }
+   .contents details { margin-left: .55rem; border-left: 1px solid var(--color-gray-200); }
+   .contents summary { font-size: .82rem; padding: .65rem .5rem; }
+   .contents details summary { font-weight: 500; }
+  .chapter-sidebar .contents a { padding: .5rem .65rem; margin-left: .45rem; font-size: .79rem; }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .45rem;
+    cursor: pointer;
+    list-style: none;
+    font-size: .88rem;
+    font-weight: 650;
+    line-height: 1.4;
+    border-radius: 10px;
+    transition: background-color .2s;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, details[open] summary { background: var(--color-accent-100); }
+  .icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2rem;
+    height: 2rem;
+    border-radius: 9px;
+    background: var(--color-accent-100);
+    color: var(--color-accent-600);
+    font-size: 1rem;
+  }
+  summary::after {
+    content: "";
+    flex: 0 0 .42rem;
+    height: .42rem;
+    margin: 0 .4rem 0 auto;
+    border-right: 1.5px solid;
+    border-bottom: 1.5px solid;
+    transform: rotate(45deg);
+    transition: transform .2s;
+  }
+  details[open] summary::after { transform: rotate(225deg); }
+  .chapter-sidebar .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+    padding-top: .5rem;
+    border-top: 1px solid var(--color-gray-200);
+  }
+  .chapter-sidebar .columns > ol {
+    display: block;
+    padding: 0 .4rem 0 0;
+    margin: 0;
+    list-style: none;
+  }
+  .chapter-sidebar .columns > .contents[hidden] { display: none; }
+  .chapter-sidebar .columns > .contents:not([hidden]) {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    padding-left: .4rem;
+  }
+  .chapter-sidebar .navigator > summary {
+    background: transparent;
+    padding: .35rem .5rem;
+    letter-spacing: -.015em;
+  }
+  .chapter-sidebar .navigator > summary:hover { background: var(--color-accent-100); }
+  .chapter-sidebar .navigator:not([open]) > summary { padding: 0; }
+  .chapter-sidebar .columns button,
+  .chapter-sidebar .columns .contents a {
+    display: block;
+    margin: 0 0 .2rem;
+    padding: .7rem .75rem;
+    font-size: .9rem;
+    line-height: 1.4;
+    border-radius: .55rem;
+    transition: background-color .18s ease, color .18s ease;
+  }
+  .chapter-sidebar .columns button[aria-pressed="true"] {
+    box-shadow: inset 3px 0 var(--color-accent-600);
+  }
+  .chapter-sidebar .columns .contents .overview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--color-accent-600);
+    font-weight: 650;
+    background: var(--color-accent-100);
+    margin-bottom: .5rem;
+  }
+  .overview::after { content: "↗"; font-size: 1rem; }
+  .chapter-sidebar .columns :is(button, a, summary):focus-visible {
+    outline: 2px solid var(--color-accent-600);
+    outline-offset: -2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chapter-sidebar .columns :is(button, a) { transition: none; }
+  }
+  .chapter-sidebar ol {    display: block;
+    margin: 0;
+  }
+  .chapter-sidebar a { line-height: 1.45; }
+  @media (prefers-reduced-motion: reduce) {
+    summary, summary::after { transition: none; }
+  }
+  .chapter-sidebar .columns.compact {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+  }
+  .chapter-sidebar .columns .contents summary {
+    padding: .75rem .65rem;
+    font-size: .9rem;
+    font-weight: 550;
+    margin-bottom: .2rem;
+    background: transparent;
+  }
+  .chapter-sidebar .columns .contents summary:hover,
+  .chapter-sidebar .columns .contents details[open] > summary {
+    background: var(--color-accent-100);
+  }
+  .chapter-sidebar .columns .contents details {
+    margin-left: 0;
+    border: none;
+  }
+  .chapter-sidebar .columns > ol,
+  .chapter-sidebar .columns > .contents {
+    scrollbar-color: var(--color-gray-200) transparent;
+  }
+  .chapter-sidebar .columns > .contents:not([hidden]) { padding-left: .4rem; }
+  .chapter-sidebar .columns > ol { padding-right: .6rem; }
+  @media (min-width: 801px) {
+    :global(.reading-layout:has(.navigator[open] .columns.compact)) {
+      grid-template-columns: clamp(16rem, 24vw, 18rem) minmax(0, 1fr);
+    }
+  }
+  .chapter-sidebar {
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #143c3609;
+  }
+  .chapter-sidebar .columns .contents .overview:not([aria-current]) {
+    background: transparent;
+    border-bottom: 1px solid var(--color-gray-200);
+    border-radius: 0;
+    padding: .5rem .6rem .75rem;
+  }
+  .chapter-sidebar .columns .contents .overview:hover {
+    background: var(--color-accent-100);
+    border-radius: .5rem;
+  }
+  .chapter-sidebar .columns .contents a {
+    padding: .6rem .65rem;
+    line-height: 1.45;
+  }
+  .chapter-sidebar .columns .contents a[aria-current="page"] {
+    font-weight: 650;
+  }
+  .chapter-sidebar .columns.compact > ol {
+    padding-right: .45rem;
+  }
+  .chapter-sidebar .columns.compact button[aria-pressed="true"] {
+    box-shadow: none;
+  }
+  .chapter-sidebar .columns.compact .rail-toggle {
+    background: transparent;
+    border: 1px solid var(--color-gray-200);
+    margin-bottom: .45rem;
+  }
+  .chapter-sidebar .columns.compact .rail-toggle:hover {
+    background: var(--color-accent-100);
+  }
+  @media (min-width: 1400px) {
+    :global(main.locale-content-wide:has(> .reading-layout)) {
+      width: calc(100% - 2 * var(--page-gutter));
+      padding-top: 2rem;
+    }
+    :global(body:has(.reading-layout) .site-header-inner) {
+      width: calc(100% - 2 * var(--page-gutter));
+      max-width: none;
+    }
+    :global(.reading-layout:has(.navigator)) {
+      width: 100%;
+      gap: clamp(2rem, 3vw, 4rem);
+      padding-top: 0;
+    }
+    :global(.reading-layout:has(.reading-aside)) {
+      grid-template-columns: 23rem minmax(0, 1fr) clamp(12rem, 16vw, 21rem);
+    }
+    :global(.reading-layout:has(.reading-aside):has(.navigator[open] .columns.compact)) {
+      grid-template-columns: 18rem minmax(0, 1fr) clamp(12rem, 16vw, 21rem);
+    }
+    :global(.reading-layout:has(.reading-aside):has(.navigator:not([open]))) {
+      grid-template-columns: auto minmax(0, 1fr) clamp(12rem, 16vw, 21rem);
+    }
+    :global(.reading-layout:has(.navigator) .reading-aside) {
+      display: block;
+      border-left: 1px solid var(--color-gray-200);
+      padding-left: 1.5rem;
+    }
+    :global(.reading-layout .reading-main) {
+      max-width: none;
+      min-width: 0;
+    }
+    :global(.reading-layout .lesson-header h1),
+    :global(.reading-layout .lesson-header > p:last-child) {
+      max-width: none;
+    }
+    :global(.reading-layout .locale-article) {
+      max-width: none;
+      margin-block: 1.25rem;
+    }
+    :global(.reading-layout .locale-article > :is(p, ul, ol)) {
+      max-width: none;
+      line-height: 1.65;
+      margin-block: .85rem;
+      font-size: clamp(1rem, 1vw, 1.25rem);
+    }
+  }
+  .chapter-index { display: none; }
+  .compact .chapter-index { display: block; font-variant-numeric: tabular-nums; }
+  .compact .chapter-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .chapter-sidebar .columns.compact button {
+    text-align: center;
+    padding: .55rem 0;
+  }
+  .chapter-sidebar .columns .rail-toggle {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 650;
+    color: var(--color-accent-600);
+    background: transparent;
+    box-shadow: none;
+  }
+  .rail-toggle span:first-child { font-size: 1.3rem; line-height: 1; }
+  .compact .rail-toggle { justify-content: center; }
+  .compact .rail-toggle span:first-child { transform: rotate(180deg); }
+</style>
+<script>
+  for (const nav of document.querySelectorAll('.chapter-sidebar')) {
+    const columns = nav.querySelector('.columns')!;
+    const toggle = nav.querySelector<HTMLButtonElement>('.rail-toggle')!;
+    toggle.addEventListener('click', () => {
+      const compact = columns.classList.toggle('compact');
+      toggle.setAttribute('aria-pressed', String(compact));
+    });
+    const buttons = nav.querySelectorAll('button[aria-controls]');
+    const menu = nav.querySelector<HTMLDetailsElement>('.navigator')!;
+    if (window.matchMedia('(max-width: 800px)').matches) menu.open = false;
+    for (const button of buttons) {
+      button.setAttribute('title', button.querySelector('.chapter-name')!.textContent!.trim());
+      button.addEventListener('click', () => {
+        for (const item of buttons) {
+          const selected = item === button;
+          item.setAttribute('aria-pressed', String(selected));
+          document.getElementById(item.getAttribute('aria-controls')!)!.hidden = !selected;
+        }
+      });
+    }
+  }
+</script>

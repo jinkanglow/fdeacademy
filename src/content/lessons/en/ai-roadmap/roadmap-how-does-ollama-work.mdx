@@ -9,19 +9,9 @@ related: [model-runtime-and-adaptation, model-deployment, roadmap-how-does-llama
 status: reviewed
 ---
 
-## Underlying mechanism
+For two model configurations sharing identical weights, content-addressed layers can reuse weight blobs; prompts and parameters differ. Inspect actual model version/configuration, storage and runtime memory separately. Test local API access control, offline operation, model unload and cold start; operating locally still uses electricity and hardware.
 
 Ollama provides local model management and an inference API over supported runtimes. Model manifests, quantized artifacts, context configuration and GPU/CPU resources affect behavior. Local endpoints still require deployment access controls.
-
-## Customer decision and evidence
-
-For a demo, load a model under actual RAM/VRAM constraints and call the API from the real app. Test cold start, parallel requests and exposure of network interfaces. Verify licensing and data handling; local execution is not automatic production readiness.
-
-## Decision checkpoint
-
-Operational test — Pin local model tag and immutable artifact where available, test service restart and API timeouts. If model management convenience is not enough to meet service controls, add appropriate gateway/runtime supervision.
-
-## Common questions and worked examples
 
 Local Ollama software and individual model licenses/prices differ; local compute still costs. Download model/setup may need internet, while compatible preloaded local inference can work offline; cloud features differ. CPU-only is possible but may be slow.
 
@@ -29,6 +19,8 @@ Some OpenAI-compatible endpoints exist depending on version, but feature/paramet
 
 Test offline restart, memory, authorization and model artifact identity.
 
-## Applied example verification
+For a demo, load a model under actual RAM/VRAM constraints and call the API from the real app. Test cold start, parallel requests and exposure of network interfaces. Verify licensing and data handling; local execution is not automatic production readiness.
 
-- For two model configurations sharing identical weights, content-addressed layers can reuse weight blobs; prompts and parameters differ. Inspect actual model version/configuration, storage and runtime memory separately. Test local API access control, offline operation, model unload and cold start; operating locally still uses electricity and hardware.
+## Operational test
+
+Pin local model tag and immutable artifact where available, test service restart and API timeouts. If model management convenience is not enough to meet service controls, add appropriate gateway/runtime supervision.

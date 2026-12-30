@@ -9,19 +9,9 @@ related: [model-runtime-and-adaptation, model-deployment, roadmap-prefill-decode
 status: reviewed
 ---
 
-## Underlying mechanism
+For unsigned 8-bit range [0,255] mapping [-1,1], scale=2/255≈0.00784 and zero-point≈128; round and clip, then reconstruct by scale times (code-zero-point). INT4 raw 7B weights need 3.5 GB plus scales/metadata. Compare per-channel/group scales against global quantization on outliers; benchmark accuracy, speed and actual memory on target hardware.
 
 Quantization maps high-precision values into lower-bit representations using scales and possibly zero-points or codebooks. Weight, activation and KV quantization differ. Speed depends on supported kernels; outliers may create larger error.
-
-## Customer decision and evidence
-
-For uniform range 0–1 with 4 bits, 16 levels have spacing≈1/15. Reconstruction error is bounded by quantizer assumptions, but network output error can compound. Compare exact task quality, memory and throughput on target hardware.
-
-## Decision checkpoint
-
-Quantization test — Compare per-group/scale precision and representative calibration data on rare numerical or safety cases. Measure actual hardware speed, because dequantization and unsupported kernels can negate memory benefit.
-
-## Common questions and worked examples
 
 Quantization usually loses information, so dequantized values approximate originals. Bit width depends on model sensitivity, supported kernels, RAM and accuracy; 4/8-bit are common but no universal optimum. Beginners may use a trusted prequantized artifact with verified license/model/tokenizer or supported quantization tooling, then benchmark.
 
@@ -29,7 +19,7 @@ Distillation trains a student behavior, quantization changes numerical represent
 
 Compare original/quantized critical task and memory throughput on target, verify actual calibration and fallback kernels.
 
-### Reproducible calculation and test
+## Run the calculation
 
 Verify reconstruction error for a toy symmetric quantizer, not as a guarantee of network accuracy.
 
@@ -41,6 +31,8 @@ reconstruction = quantized * scale
 assert abs(value - reconstruction) <= scale / 2
 ```
 
-## Applied example verification
+For uniform range 0–1 with 4 bits, 16 levels have spacing≈1/15. Reconstruction error is bounded by quantizer assumptions, but network output error can compound. Compare exact task quality, memory and throughput on target hardware.
 
-- For unsigned 8-bit range [0,255] mapping [-1,1], scale=2/255≈0.00784 and zero-point≈128; round and clip, then reconstruct by scale times (code-zero-point). INT4 raw 7B weights need 3.5 GB plus scales/metadata. Compare per-channel/group scales against global quantization on outliers; benchmark accuracy, speed and actual memory on target hardware.
+## Quantization test
+
+Compare per-group/scale precision and representative calibration data on rare numerical or safety cases. Measure actual hardware speed, because dequantization and unsupported kernels can negate memory benefit.

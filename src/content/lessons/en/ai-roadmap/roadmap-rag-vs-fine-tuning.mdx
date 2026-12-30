@@ -9,19 +9,9 @@ related: [evaluation-security-and-adaptation, model-runtime-and-adaptation, road
 status: reviewed
 ---
 
-## Underlying mechanism
+Evaluate policy questions with changing facts and stable response-format requirements. RAG retrieves versioned clauses; fine-tuning learns response habits and domain behavior. Test retrieval-only, tuned-only and combined on unseen policy updates, grounding and format accuracy; maintain evidence and model version independently.
 
 Retrieval supplies current evidence at inference time, whereas fine-tuning changes learned behavior. Some systems need both. Diagnose whether failure is missing knowledge, stale source, format, capability or workflow rather than choosing a method by trend.
-
-## Customer decision and evidence
-
-A regulation changes weekly: versioned retrieval and citations support freshness. A model repeatedly misformats known facts: adapt behavior or constrain decoding. Evaluate same held-out questions, cost and source traceability.
-
-## Decision checkpoint
-
-Counterfactual — Provide verified current facts directly to the base model. If outcome succeeds prioritize evidence supply; if consistent behavior still fails, evaluate constraints or adaptation. Test updates and citation reliability.
-
-## Common questions and worked examples
 
 Fine-tuning doesn't guarantee no hallucinations. RAG costs data pipeline/index, retrieval and context tokens; tuning has data curation/training and deployment costs, so compare whole lifecycle. Document changes usually require index/update and cache invalidation without weight training.
 
@@ -29,6 +19,8 @@ Fine-tuning needs representative instruction/behavior examples; RAG needs clean 
 
 Use oracle evidence replay, compare prompted constrained and tuned candidate; choose measured failure mechanism and total cost.
 
-## Applied example verification
+A regulation changes weekly: versioned retrieval and citations support freshness. A model repeatedly misformats known facts: adapt behavior or constrain decoding. Evaluate same held-out questions, cost and source traceability.
 
-- Evaluate policy questions with changing facts and stable response-format requirements. RAG retrieves versioned clauses; fine-tuning learns response habits and domain behavior. Test retrieval-only, tuned-only and combined on unseen policy updates, grounding and format accuracy; maintain evidence and model version independently.
+## Counterfactual
+
+Provide verified current facts directly to the base model. If outcome succeeds prioritize evidence supply; if consistent behavior still fails, evaluate constraints or adaptation. Test updates and citation reliability.

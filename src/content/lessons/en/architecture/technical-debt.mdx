@@ -14,32 +14,32 @@ Technical debt is a property of an artifact or decision whose consequences make 
 The useful question is not “How much debt does this system have?” in the abstract. Ask: **which artifact creates which consequence, for whom, under what expected changes, and compared with what alternative?** Debt becomes decision-relevant when its recurring cost, risk exposure, or blocked option is material relative to the cost and risk of changing it.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="td-crack" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5a3030"/><stop offset="100%" stop-color="#3a1818"/></linearGradient>
   </defs>
 
   {/* GROUND */}
   <g transform="translate(360,420)">
-    <path d="M-280,0 L0,-50 L280,0 L0,50 Z" fill="#1a1e28" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-280,0 L0,-50 L280,0 L0,50 Z" fill="#1a1e28" stroke="#1a2a2e" stroke-width="0.5"/>
   </g>
 
   {/* BUILDING — main structure with visible damage */}
   <g transform="translate(300,300)">
     {/* Foundation — cracking */}
-    <path d="M-80,20 L0,-20 L80,20 L0,60 Z" fill="#354050" stroke="#1e2430" stroke-width="0.6"/>
-    <path d="M-80,20 L-80,30 L0,70 L0,60 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M80,20 L80,30 L0,70 L0,60 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-80,20 L0,-20 L80,20 L0,60 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.6"/>
+    <path d="M-80,20 L-80,30 L0,70 L0,60 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M80,20 L80,30 L0,70 L0,60 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Crack lines on foundation */}
     <path d="M-40,30 L-35,25 L-28,32 L-20,22" fill="none" stroke="#5a3030" stroke-width="0.8"/>
     <path d="M20,40 L25,35 L30,42 L38,34" fill="none" stroke="#5a3030" stroke-width="0.8"/>
 
     {/* Left wall */}
-    <path d="M-80,20 L-80,-120 L0,-160 L0,-20 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-80,20 L-80,-120 L0,-160 L0,-20 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Right wall */}
-    <path d="M80,20 L80,-120 L0,-160 L0,-20 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M80,20 L80,-120 L0,-160 L0,-20 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Roof */}
-    <path d="M-80,-120 L0,-160 L80,-120 L0,-80 Z" fill="#5a6b80" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-80,-120 L0,-160 L80,-120 L0,-80 Z" fill="#4a7078" stroke="#1a2a2e" stroke-width="0.5"/>
 
     {/* Wall cracks — left face */}
     <path d="M-60,-40 L-55,-50 L-48,-42 L-42,-55 L-35,-48" fill="none" stroke="#5a3030" stroke-width="1"/>
@@ -47,22 +47,22 @@ The useful question is not “How much debt does this system have?” in the abs
 
     {/* PATCH PLATES — bolted over cracks */}
     <g transform="translate(-52,-46)">
-      <rect x="-10" y="-8" width="20" height="16" rx="1" fill="#4a5a6e" stroke="#5a6b80" stroke-width="0.5" transform="skewY(27)"/>
-      <circle cx="-7" cy="-5" r="1.2" fill="#8a9ab0" stroke="#5a6b80" stroke-width="0.3"/>
-      <circle cx="7" cy="-5" r="1.2" fill="#8a9ab0" stroke="#5a6b80" stroke-width="0.3"/>
-      <circle cx="-7" cy="5" r="1.2" fill="#8a9ab0" stroke="#5a6b80" stroke-width="0.3"/>
-      <circle cx="7" cy="5" r="1.2" fill="#8a9ab0" stroke="#5a6b80" stroke-width="0.3"/>
+      <rect x="-10" y="-8" width="20" height="16" rx="1" fill="#3e6068" stroke="#4a7078" stroke-width="0.5" transform="skewY(27)"/>
+      <circle cx="-7" cy="-5" r="1.2" fill="#7aa0a0" stroke="#4a7078" stroke-width="0.3"/>
+      <circle cx="7" cy="-5" r="1.2" fill="#7aa0a0" stroke="#4a7078" stroke-width="0.3"/>
+      <circle cx="-7" cy="5" r="1.2" fill="#7aa0a0" stroke="#4a7078" stroke-width="0.3"/>
+      <circle cx="7" cy="5" r="1.2" fill="#7aa0a0" stroke="#4a7078" stroke-width="0.3"/>
     </g>
 
     {/* Windows */}
-    <rect x="-55" y="-110" width="16" height="14" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.3" transform="skewY(27)"/>
-    <rect x="-30" y="-110" width="16" height="14" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.3" transform="skewY(27)"/>
-    <rect x="-55" y="-88" width="16" height="14" fill="#1a3050" stroke="#4a5a6e" stroke-width="0.3" transform="skewY(27)"/>
+    <rect x="-55" y="-110" width="16" height="14" fill="#143840" stroke="#3e6068" stroke-width="0.3" transform="skewY(27)"/>
+    <rect x="-30" y="-110" width="16" height="14" fill="#143840" stroke="#3e6068" stroke-width="0.3" transform="skewY(27)"/>
+    <rect x="-55" y="-88" width="16" height="14" fill="#143840" stroke="#3e6068" stroke-width="0.3" transform="skewY(27)"/>
 
     {/* WARNING SIGNS */}
     <g transform="translate(-85,-50)">
       <path d="M0,-8 L7,4 L-7,4 Z" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
-      <text x="0" y="2" text-anchor="middle" font-family="monospace" font-size="6" fill="#0d1117" font-weight="bold">!</text>
+      <text x="0" y="2" text-anchor="middle" font-family="monospace" font-size="6" fill="#0a1214" font-weight="bold">!</text>
     </g>
   </g>
 
@@ -90,31 +90,31 @@ The useful question is not “How much debt does this system have?” in the abs
   {/* STRUCTURAL ASSESSMENT GAUGE — large gauge to the right */}
   <g transform="translate(560,250)">
     {/* Gauge housing */}
-    <circle cx="0" cy="0" r="40" fill="#1e2430" stroke="#4a5a6e" stroke-width="1"/>
-    <circle cx="0" cy="0" r="34" fill="#0d1117"/>
+    <circle cx="0" cy="0" r="40" fill="#1a2a2e" stroke="#3e6068" stroke-width="1"/>
+    <circle cx="0" cy="0" r="34" fill="#0a1214"/>
     {/* Zone arc — green/yellow/red */}
-    <path d="M-28,-18 A34,34 0 0,1 0,-34" fill="none" stroke="#4aff8b" stroke-width="4" opacity="0.4"/>
+    <path d="M-28,-18 A34,34 0 0,1 0,-34" fill="none" stroke="#3ddc84" stroke-width="4" opacity="0.4"/>
     <path d="M0,-34 A34,34 0 0,1 28,-18" fill="none" stroke="#c8a84a" stroke-width="4" opacity="0.4"/>
-    <path d="M28,-18 A34,34 0 0,1 34,0" fill="none" stroke="#ff6b4a" stroke-width="4" opacity="0.4"/>
+    <path d="M28,-18 A34,34 0 0,1 34,0" fill="none" stroke="#ff7a5c" stroke-width="4" opacity="0.4"/>
     {/* Labels */}
-    <text x="-20" y="-22" font-family="monospace" font-size="5" fill="#4aff8b">LOW</text>
+    <text x="-20" y="-22" font-family="monospace" font-size="5" fill="#3ddc84">LOW</text>
     <text x="5" y="-28" font-family="monospace" font-size="5" fill="#c8a84a">MED</text>
-    <text x="24" y="-14" font-family="monospace" font-size="5" fill="#ff6b4a">HIGH</text>
+    <text x="24" y="-14" font-family="monospace" font-size="5" fill="#ff7a5c">HIGH</text>
     {/* Needle — pointing to high */}
-    <line x1="0" y1="0" x2="24" y2="-16" stroke="#ff6b4a" stroke-width="1.5"/>
-    <circle cx="0" cy="0" r="4" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
-    <circle cx="0" cy="0" r="2" fill="#ff6b4a"/>
+    <line x1="0" y1="0" x2="24" y2="-16" stroke="#ff7a5c" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="4" fill="#2e4448" stroke="#3e6068" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="2" fill="#ff7a5c"/>
     {/* Mounting screws */}
-    <circle cx="-30" cy="30" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="30" cy="30" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">DEBT GAUGE</text>
+    <circle cx="-30" cy="30" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="30" cy="30" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078">DEBT GAUGE</text>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">BUILDING UNDER REPAIR</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Cracks in the foundation · patch plates over symptoms · scaffolding as temporary support</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff6b4a">debt gauge reading: HIGH</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">BUILDING UNDER REPAIR</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Cracks in the foundation · patch plates over symptoms · scaffolding as temporary support</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff7a5c">debt gauge reading: HIGH</text>
 </svg>
 <figcaption>Technical debt as a building under repair: foundation cracks represent structural issues, bolt-on patch plates cover symptoms without fixing root causes, scaffolding provides temporary support. The debt gauge reads the cumulative impact — green (manageable), yellow (attention needed), red (blocking). Warning signs mark areas where change is risky.</figcaption>
 </figure>
@@ -136,7 +136,7 @@ Distinguish **potential debt** from **realized debt**. A known compromise has po
 
 ## Look beyond source code
 
-Inspect the landscape where change actually gets stuck:
+Where does a small change stall?
 
 | Area | Evidence to seek | Possible consequence |
 |---|---|---|
@@ -198,8 +198,6 @@ When inheriting a client system, first preserve service and understand why a wor
 - decision authority, residual risk owner, next action, and reassessment trigger.
 
 Translate technical findings into choices: “This release currently requires about two engineer-days of manual regression per change; automating the highest-risk paths is estimated at four to seven days and should be tested on the next three releases.” This is more useful than calling the area “high debt.” Do not promise that remediation will save a fixed number of future sprints unless the frequency and savings have evidence.
-
-## Core judgments
 
 - Debt is contextual friction with consequences. A code smell or old component is a lead for investigation, not a business case.
 - The metaphor of principal and interest helps expose trade-offs, but software debt is not a fixed loan: use, context, and future change alter the cost.

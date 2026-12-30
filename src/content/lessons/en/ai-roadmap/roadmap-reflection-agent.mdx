@@ -9,24 +9,16 @@ related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-plan-a
 status: reviewed
 ---
 
-## Underlying mechanism
+Draft a policy answer, critique against retrieved clauses using a separate evidence checklist, revise and recheck. Compare self-critique to independent verifier; cap revisions and stop when measurable checks pass. Evaluate false acceptance and correction regressions.
 
 Reflection agents generate an output, evaluate or critique it and revise. Self-critique can expose some faults but may reinforce shared misconceptions; external feedback improves reliability. Stop on objective acceptance or budget.
-
-## Customer decision and evidence
-
-For generated code, run actual tests and static checks, not only model criticism. If repeated drafts still fail the same assertion, diagnose missing requirements or tools. Track improvement per iteration and regressions.
-
-## Decision checkpoint
-
-Stop rule — Critique must be tied to objective checks or a rubric calibrated to outcomes. Compare one vs repeated revision on known defects, enforce budget and retain best verified artifact rather than latest text.
-
-## Common questions and worked examples
 
 Critic may be same model, different model, human or external deterministic evaluator; tools helpful when objective checks available. Number of rounds depends on marginal improvement and budget, no universal count. Weak critic can revise correct output into wrong; retain best verified artifact.
 
 Skip reflection for simple or deterministic tasks with direct validators, or when deadline tight. Example code generator proposes patch, tests fail, critic observes exact assertion, revision passes; compare original and new diff for unrelated regression. Stop on acceptance and test adjacent cases, not a model claim that it looks better.
 
-## Applied example verification
+For generated code, run actual tests and static checks, not only model criticism. If repeated drafts still fail the same assertion, diagnose missing requirements or tools. Track improvement per iteration and regressions.
 
-- Draft a policy answer, critique against retrieved clauses using a separate evidence checklist, revise and recheck. Compare self-critique to independent verifier; cap revisions and stop when measurable checks pass. Evaluate false acceptance and correction regressions.
+## Stop rule
+
+Critique must be tied to objective checks or a rubric calibrated to outcomes. Compare one vs repeated revision on known defects, enforce budget and retain best verified artifact rather than latest text.

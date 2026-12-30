@@ -12,27 +12,27 @@ status: reviewed
 An enterprise architecture pattern (EAP) is a reusable explanation of a recurring enterprise problem, the forces that shape it, a candidate solution, and the consequences that follow. It is not a standard, product blueprint, or mandate to make every system look alike. Its purpose is to help different stakeholders recognize a problem, reason about cross-layer impact, and reuse proven decisions where context actually matches.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   {/* PLANNING TABLE */}
   <g transform="translate(340,350)">
-    <path d="M-260,0 L0,-65 L260,0 L0,65 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.6"/>
-    <path d="M-260,0 L-260,10 L0,75 L0,65 Z" fill="#1e2430" stroke="#1a1e28" stroke-width="0.5"/>
+    <path d="M-260,0 L0,-65 L260,0 L0,65 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.6"/>
+    <path d="M-260,0 L-260,10 L0,75 L0,65 Z" fill="#1a2a2e" stroke="#1a1e28" stroke-width="0.5"/>
     <path d="M260,0 L260,10 L0,75 L0,65 Z" fill="#1a1e28" stroke="#1a1e28" stroke-width="0.5"/>
-    <line x1="-220" y1="6" x2="-215" y2="65" stroke="#2a3040" stroke-width="4"/>
-    <line x1="220" y1="6" x2="215" y2="65" stroke="#2a3040" stroke-width="4"/>
+    <line x1="-220" y1="6" x2="-215" y2="65" stroke="#243438" stroke-width="4"/>
+    <line x1="220" y1="6" x2="215" y2="65" stroke="#243438" stroke-width="4"/>
   </g>
 
   {/* CITY SCALE MODEL on table */}
   {/* Zone 1 — Commercial (blue) */}
   <g transform="translate(220,275)">
-    <path d="M-40,8 L0,-12 L40,8 L0,28 Z" fill="#1a2a40" stroke="#2a4a7a" stroke-width="0.5"/>
+    <path d="M-40,8 L0,-12 L40,8 L0,28 Z" fill="#1a2a40" stroke="#1a5a5a" stroke-width="0.5"/>
     {/* Buildings */}
-    <path d="M-15,0 L-15,-35 L0,-42 L0,-7 Z" fill="#2a4a7a" stroke="#1e3060" stroke-width="0.4"/>
+    <path d="M-15,0 L-15,-35 L0,-42 L0,-7 Z" fill="#1a5a5a" stroke="#1e3060" stroke-width="0.4"/>
     <path d="M15,0 L15,-35 L0,-42 L0,-7 Z" fill="#1e3060" stroke="#1e3060" stroke-width="0.4"/>
     <path d="M-15,-35 L0,-42 L15,-35 L0,-28 Z" fill="#3a6a9a" stroke="#1e3060" stroke-width="0.4"/>
-    <path d="M10,5 L10,-20 L20,-25 L20,0 Z" fill="#2a4a7a" stroke="#1e3060" stroke-width="0.3"/>
+    <path d="M10,5 L10,-20 L20,-25 L20,0 Z" fill="#1a5a5a" stroke="#1e3060" stroke-width="0.3"/>
     <path d="M20,0 L20,-20 L25,-23 L25,-3 Z" fill="#1e3060" stroke="#1e3060" stroke-width="0.3"/>
-    <text x="0" y="36" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">COMMERCIAL</text>
+    <text x="0" y="36" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">COMMERCIAL</text>
   </g>
 
   {/* Zone 2 — Residential (green) */}
@@ -43,7 +43,7 @@ An enterprise architecture pattern (EAP) is a reusable explanation of a recurrin
     <path d="M10,0 L10,-15 L0,-20 L0,-5 Z" fill="#1e3020" stroke="#1e3020" stroke-width="0.3"/>
     <path d="M-10,-15 L0,-22 L10,-15 L0,-8 Z" fill="#3a7a4a" stroke="#1e3020" stroke-width="0.3"/>
     <path d="M12,4 L12,-8 L18,-11 L18,1 Z" fill="#2a5a3a" stroke="#1e3020" stroke-width="0.3"/>
-    <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">RESIDENTIAL</text>
+    <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#3ddc84">RESIDENTIAL</text>
   </g>
 
   {/* Zone 3 — Industrial (orange) */}
@@ -55,47 +55,47 @@ An enterprise architecture pattern (EAP) is a reusable explanation of a recurrin
     <path d="M-15,-20 L0,-27 L15,-20 L0,-13 Z" fill="#6a4a3a" stroke="#3a2a1e" stroke-width="0.3"/>
     {/* Smokestack */}
     <rect x="5" y="-38" width="4" height="15" fill="#4a3a2a" stroke="#3a2a1e" stroke-width="0.3"/>
-    <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b4a">INDUSTRIAL</text>
+    <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff7a5c">INDUSTRIAL</text>
   </g>
 
   {/* Infrastructure overlays — roads connecting zones */}
-  <line x1="255" y1="280" x2="365" y2="260" stroke="#4a5a6e" stroke-width="2" stroke-linecap="round"/>
-  <line x1="435" y1="265" x2="495" y2="285" stroke="#4a5a6e" stroke-width="2" stroke-linecap="round"/>
-  <line x1="300" y1="300" x2="490" y2="310" stroke="#4a5a6e" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="255" y1="280" x2="365" y2="260" stroke="#3e6068" stroke-width="2" stroke-linecap="round"/>
+  <line x1="435" y1="265" x2="495" y2="285" stroke="#3e6068" stroke-width="2" stroke-linecap="round"/>
+  <line x1="300" y1="300" x2="490" y2="310" stroke="#3e6068" stroke-width="1.5" stroke-dasharray="4,3"/>
 
   {/* ZONING FLAGS */}
   <g transform="translate(185,250)">
-    <line x1="0" y1="0" x2="0" y2="-20" stroke="#4a5a6e" stroke-width="0.8"/>
-    <path d="M0,-20 L10,-17 L0,-14" fill="#4a9eff" stroke="none"/>
+    <line x1="0" y1="0" x2="0" y2="-20" stroke="#3e6068" stroke-width="0.8"/>
+    <path d="M0,-20 L10,-17 L0,-14" fill="#62d2bd" stroke="none"/>
   </g>
   <g transform="translate(375,230)">
-    <line x1="0" y1="0" x2="0" y2="-20" stroke="#4a5a6e" stroke-width="0.8"/>
-    <path d="M0,-20 L10,-17 L0,-14" fill="#4aff8b" stroke="none"/>
+    <line x1="0" y1="0" x2="0" y2="-20" stroke="#3e6068" stroke-width="0.8"/>
+    <path d="M0,-20 L10,-17 L0,-14" fill="#3ddc84" stroke="none"/>
   </g>
   <g transform="translate(510,268)">
-    <line x1="0" y1="0" x2="0" y2="-20" stroke="#4a5a6e" stroke-width="0.8"/>
-    <path d="M0,-20 L10,-17 L0,-14" fill="#ff6b4a" stroke="none"/>
+    <line x1="0" y1="0" x2="0" y2="-20" stroke="#3e6068" stroke-width="0.8"/>
+    <path d="M0,-20 L10,-17 L0,-14" fill="#ff7a5c" stroke="none"/>
   </g>
 
   {/* APPROVAL STAMP STATION — beside table */}
   <g transform="translate(620,310)">
     {/* Stamp base */}
-    <path d="M-18,5 L0,-4 L18,5 L0,14 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M-18,5 L0,-4 L18,5 L0,14 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
     {/* Stamp handle */}
     <rect x="-6" y="-30" width="12" height="25" rx="2" fill="#5a4a35" stroke="#3a2a1e" stroke-width="0.4"/>
     {/* Rubber bottom */}
-    <rect x="-10" y="-8" width="20" height="6" rx="1" fill="#ff6b4a" stroke="#c04020" stroke-width="0.3" opacity="0.7"/>
+    <rect x="-10" y="-8" width="20" height="6" rx="1" fill="#ff7a5c" stroke="#c04020" stroke-width="0.3" opacity="0.7"/>
     {/* Ink pad */}
     <path d="M-20,20 L0,10 L20,20 L0,30 Z" fill="#1a1a30" stroke="#2a2a40" stroke-width="0.4"/>
     <path d="M-16,20 L0,12 L16,20 L0,28 Z" fill="#2a1a40" stroke="none"/>
-    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b4a">APPROVED</text>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff7a5c">APPROVED</text>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">CITY PLANNING MODEL</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Zoning enforces separation · roads define integration · flags mark governance</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">3 zones · infrastructure overlay · approval stamp</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">CITY PLANNING MODEL</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Zoning enforces separation · roads define integration · flags mark governance</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">3 zones · infrastructure overlay · approval stamp</text>
 </svg>
 <figcaption>Enterprise architecture governance as a city planning model: zones (commercial, residential, industrial) enforce separation of concerns. Roads between zones define integration contracts. Zoning flags mark governance policies. The approval stamp station ensures changes pass review before modifying the city plan.</figcaption>
 </figure>
@@ -174,8 +174,6 @@ Use architecture governance to make decisions and exceptions visible, not to for
 | As-is/target model | Describes a selected current or desired state | The migration sequence or unresolved risk unless shown |
 
 Use patterns to inform options, standards to constrain choices, reference architectures to accelerate a fit-tested design, decision records to preserve instance reasoning, and roadmaps to sequence change. Keep links between them so a future reviewer can trace why a project adopted or departed from a pattern.
-
-## Core judgments
 
 - Reuse reduces repeated reasoning only when the pattern preserves context, forces, consequences, and ownership. Copying a solution without its assumptions copies risk.
 - Enterprise scope is about cross-boundary decisions and dependencies, not necessarily one centrally owned mega-diagram or one technology stack.

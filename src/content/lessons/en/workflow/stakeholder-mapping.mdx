@@ -12,45 +12,45 @@ status: reviewed
 Map stakeholders by the decisions they control, the losses they bear and the work they perform. Dependencies on access, funding, policy approval or operational ownership identify who must agree before a release can proceed.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <radialGradient id="sm-screen"><stop offset="0%" stop-color="#0a2a0a"/><stop offset="100%" stop-color="#0d1117"/></radialGradient>
-    <linearGradient id="sm-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <radialGradient id="sm-screen"><stop offset="0%" stop-color="#0a2a0a"/><stop offset="100%" stop-color="#0a1214"/></radialGradient>
+    <linearGradient id="sm-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="100%" stop-color="#243438"/></linearGradient>
     <linearGradient id="sm-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
   </defs>
   {/* BASE PLATFORM */}
   <g transform="translate(360,400)">
-    <ellipse cx="0" cy="10" rx="260" ry="35" fill="#080c12" opacity="0.4"/>
-    <path d="M-240,0 L0,-60 L240,0 L0,60 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-240,0 L-240,10 L0,70 L0,60 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M240,0 L240,10 L0,70 L0,60 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
-    <circle cx="-200" cy="-10" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="200" cy="-10" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <ellipse cx="0" cy="10" rx="260" ry="35" fill="#081012" opacity="0.4"/>
+    <path d="M-240,0 L0,-60 L240,0 L0,60 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-240,0 L-240,10 L0,70 L0,60 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M240,0 L240,10 L0,70 L0,60 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="-200" cy="-10" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="200" cy="-10" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
   </g>
   {/* RADAR DISH — rotating on mount */}
   <g transform="translate(200,160)">
     {/* Support post */}
-    <rect x="-6" y="0" width="12" height="140" rx="2" fill="url(#sm-metal)" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-6" y="0" width="12" height="140" rx="2" fill="url(#sm-metal)" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Post base plate */}
-    <path d="M-25,140 L0,127 L25,140 L0,153 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-25,140 L0,127 L25,140 L0,153 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Dish mount (pivot) */}
     <circle cx="0" cy="0" r="10" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
     <circle cx="0" cy="0" r="5" fill="#a08030"/>
     {/* Dish — parabolic shape */}
-    <path d="M-60,-40 C-60,20 60,20 60,-40 L40,-30 C40,5 -40,5 -40,-30 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-60,-40 C-60,-10 60,-10 60,-40" fill="none" stroke="#5a6b80" stroke-width="0.3"/>
+    <path d="M-60,-40 C-60,20 60,20 60,-40 L40,-30 C40,5 -40,5 -40,-30 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-60,-40 C-60,-10 60,-10 60,-40" fill="none" stroke="#4a7078" stroke-width="0.3"/>
     {/* Feed horn */}
-    <line x1="0" y1="-20" x2="0" y2="-50" stroke="#5a6b80" stroke-width="1.5"/>
+    <line x1="0" y1="-20" x2="0" y2="-50" stroke="#4a7078" stroke-width="1.5"/>
     <circle cx="0" cy="-50" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
     {/* Rotation indicator */}
-    <path d="M-30,10 A35,35 0 0,1 30,10" fill="none" stroke="#4aff8b" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5"/>
+    <path d="M-30,10 A35,35 0 0,1 30,10" fill="none" stroke="#3ddc84" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5"/>
   </g>
   {/* RADAR DISPLAY SCREEN — large circular CRT */}
   <g transform="translate(480,220)">
     {/* Display housing */}
-    <rect x="-90" y="-90" width="180" height="180" rx="10" fill="#2a3040" stroke="#1e2430" stroke-width="1"/>
+    <rect x="-90" y="-90" width="180" height="180" rx="10" fill="#243438" stroke="#1a2a2e" stroke-width="1"/>
     {/* Screen bezel */}
-    <circle cx="0" cy="0" r="80" fill="#1a2030" stroke="#354050" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="80" fill="#142428" stroke="#2e4448" stroke-width="1.5"/>
     {/* Screen face */}
     <circle cx="0" cy="0" r="72" fill="url(#sm-screen)" stroke="#0a2a0a" stroke-width="0.5"/>
     {/* Range rings */}
@@ -61,47 +61,47 @@ Map stakeholders by the decisions they control, the losses they bear and the wor
     <line x1="0" y1="-68" x2="0" y2="68" stroke="#1a4a1a" stroke-width="0.3" opacity="0.4"/>
     <line x1="-68" y1="0" x2="68" y2="0" stroke="#1a4a1a" stroke-width="0.3" opacity="0.4"/>
     {/* Sweep line */}
-    <line x1="0" y1="0" x2="40" y2="-55" stroke="#4aff8b" stroke-width="1" opacity="0.6"/>
+    <line x1="0" y1="0" x2="40" y2="-55" stroke="#3ddc84" stroke-width="1" opacity="0.6"/>
     {/* Blips — stakeholders at different ranges */}
-    <circle cx="12" cy="-14" r="4" fill="#4aff8b" opacity="0.9"/>
-    <circle cx="-20" cy="-8" r="3.5" fill="#4aff8b" opacity="0.7"/>
-    <circle cx="30" cy="10" r="3" fill="#4aff8b" opacity="0.5"/>
-    <circle cx="-10" cy="30" r="2.5" fill="#4aff8b" opacity="0.4"/>
-    <circle cx="45" cy="-25" r="2" fill="#ff6b4a" opacity="0.6"/>
+    <circle cx="12" cy="-14" r="4" fill="#3ddc84" opacity="0.9"/>
+    <circle cx="-20" cy="-8" r="3.5" fill="#3ddc84" opacity="0.7"/>
+    <circle cx="30" cy="10" r="3" fill="#3ddc84" opacity="0.5"/>
+    <circle cx="-10" cy="30" r="2.5" fill="#3ddc84" opacity="0.4"/>
+    <circle cx="45" cy="-25" r="2" fill="#ff7a5c" opacity="0.6"/>
     <circle cx="-40" cy="20" r="2" fill="#c8a84a" opacity="0.5"/>
-    <circle cx="15" cy="50" r="1.5" fill="#4a9eff" opacity="0.4"/>
+    <circle cx="15" cy="50" r="1.5" fill="#62d2bd" opacity="0.4"/>
     {/* Center dot */}
-    <circle cx="0" cy="0" r="2" fill="#4aff8b" opacity="0.9"/>
+    <circle cx="0" cy="0" r="2" fill="#3ddc84" opacity="0.9"/>
     {/* Bezel screws */}
-    <circle cx="-78" cy="-78" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="78" cy="-78" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="-78" cy="78" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="78" cy="78" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="-78" cy="-78" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="78" cy="-78" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="-78" cy="78" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="78" cy="78" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
   </g>
   {/* CONTROL PANEL — below display */}
   <g transform="translate(480,340)">
     {/* Panel face */}
-    <rect x="-70" y="-10" width="140" height="30" rx="3" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-70" y="-10" width="140" height="30" rx="3" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Range knob */}
-    <circle cx="-40" cy="5" r="8" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="-40" y1="5" x2="-40" y2="-2" stroke="#e8ecf0" stroke-width="0.8"/>
-    <text x="-40" y="20" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">RANGE</text>
+    <circle cx="-40" cy="5" r="8" fill="#2e4448" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="-40" y1="5" x2="-40" y2="-2" stroke="#e0f0ee" stroke-width="0.8"/>
+    <text x="-40" y="20" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">RANGE</text>
     {/* Bearing knob */}
-    <circle cx="0" cy="5" r="8" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="0" y1="5" x2="4" y2="-1" stroke="#e8ecf0" stroke-width="0.8"/>
-    <text x="0" y="20" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">BEARING</text>
+    <circle cx="0" cy="5" r="8" fill="#2e4448" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="0" y1="5" x2="4" y2="-1" stroke="#e0f0ee" stroke-width="0.8"/>
+    <text x="0" y="20" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">BEARING</text>
     {/* Filter knob */}
-    <circle cx="40" cy="5" r="8" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="40" y1="5" x2="44" y2="0" stroke="#4aff8b" stroke-width="0.8"/>
-    <text x="40" y="20" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">FILTER</text>
+    <circle cx="40" cy="5" r="8" fill="#2e4448" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="40" y1="5" x2="44" y2="0" stroke="#3ddc84" stroke-width="0.8"/>
+    <text x="40" y="20" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">FILTER</text>
   </g>
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 5</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">STAKEHOLDER RADAR</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">The sweep detects stakeholders at varying ranges — closer blips have more influence</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4aff8b">7 blips · 3 ranges · continuous scan</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 5</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">STAKEHOLDER RADAR</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">The sweep detects stakeholders at varying ranges — closer blips have more influence</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#3ddc84">7 blips · 3 ranges · continuous scan</text>
 </svg>
-<figcaption>Stakeholder mapping as a radar station: a rotating dish scans the engagement landscape. Blips on the circular display represent stakeholders — closer to center means higher influence. Range rings separate high, medium, and low impact zones. Control knobs adjust range, bearing, and filtering.</figcaption>
+<figcaption>Stakeholder mapping as a radar station: a rotating dish scans the project team. Blips on the circular display represent stakeholders — closer to center means higher influence. Range rings separate high, medium, and low impact zones. Control knobs adjust range, bearing, and filtering.</figcaption>
 </figure>
 
 ## The stakeholder grid
@@ -148,7 +148,7 @@ Across engagements, certain archetypes recur:
 
 ## RACI for FDE contexts
 
-For key decisions and deliverables, clarify roles using a lightweight RACI model:
+For decisions and deliverables, clarify roles using a lightweight RACI model:
 
 - **Responsible**. Who does the work (often the FDE)
 - **Accountable**. Who makes the final call (usually the executive sponsor or domain owner)

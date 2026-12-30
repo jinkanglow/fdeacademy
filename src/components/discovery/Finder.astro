@@ -1,0 +1,292 @@
+---
+import skills from '../../data/aiSkills.json'
+import { agentTools } from '../../data/agentTools'
+import { candidates } from '../../data/agentCandidates'
+import { types, weights } from '../../../worker/ranking'
+const { zh } = Astro.props
+const t = (en:string,cn:string)=>zh?cn:en
+const roles = [...new Set(agentTools.map(tool=>tool.category))]
+const total = candidates.length + agentTools.length
+const labels = [t('All types','全部类型'),t('Agent skills','Agent 技能'),t('Tools','工具'),t('Frameworks','框架'),t('UI / UX','UI / UX')]
+const factors = t('Relevance · Capability · Maintenance · README · License · Activity','相关性 · 能力 · 维护 · README · 许可证 · 活跃度').split(' · ')
+---
+<div id="finder">
+  <div hidden={Astro.props.embedded}>
+  <form>
+    <div class="query">
+    <label class="task">{t('Engineering task or keywords','工程任务或关键词')}
+      <input name="q" type="search" maxlength="180" required placeholder={t('Find tools for browser testing','寻找浏览器自动化测试工具')}/>
+    </label>
+    <button type="submit">{t('Search GitHub','搜索 GitHub')} →</button>
+    </div>
+    <label>{t('Type','类型')}<select name="type">{Object.keys(types).map((type,i)=><option value={type}>{labels[i]}</option>)}</select></label>
+    <label>{t('Language','编程语言')}<input name="language" maxlength="30" pattern="[a-zA-Z0-9+#.\-]*" placeholder={t('Any','不限')}/></label>
+    <label>{t('Sort','排序')}<select name="sort"><option value="relevance">{t('Relevance','相关性')}</option><option value="updated">{t('Recently updated','最近更新')}</option></select></label>
+    <details class="method">
+      <summary>{t('How scores work','评分说明')}</summary>
+      <p>{factors.map((label,i)=>label+' '+Object.values(weights)[i]+'%').join(' ? ')}</p>
+      <p>{t('Missing evidence earns zero. Scores estimate task fit. Verify security separately.','缺失证据计零分。评分用于估计任务匹配度。')}</p>
+    </details>
+  </form>
+  <p role="status"></p>
+  <section id="comparison" hidden>
+    <h2>{t('Compare repositories','比较仓库')}</h2>
+    <div id="selected"></div>
+    <button id="clear">{t('Clear comparison','清空比较')}</button>
+  </section>
+  <section id="results" aria-label={t('Results','搜索结果')}></section>
+  <nav hidden aria-label={t('Pages','分页')}><button id="previous">{t('Previous','上一页')}</button><span id="page"></span><button id="next">{t('Next','下一页')}</button></nav>
+  <div hidden={Astro.props.embedded} class="catalog-tabs" role="group" aria-label={t('Discovery catalog','\u53d1\u73b0\u76ee\u5f55')}>
+    <button aria-pressed="true" aria-controls="enterprise-panel">{t('Enterprise agent candidates','\u4f01\u4e1a Agent \u5019\u9009\u9879\u76ee')} <span>{total}</span></button>
+    <button aria-pressed="false" aria-controls="skills-panel">{t('AI skills','AI \u6280\u80fd')} <span>{skills.length}</span></button>
+  </div>
+  </div>
+  <section id="enterprise-panel" hidden={Astro.props.embedded}>
+  <h2>{t('Enterprise agent candidates','企业 Agent 候选项目')} <span id="candidate-count">{total}</span></h2>
+  <p class="review">{t('Preliminary review · 28 Dec 2026 · Confirm maintenance and licensing for the target version.','初步核查 · 2026 年 12 月 28 日 · 请核对目标版本的维护情况和许可。')}</p>
+  <p class="pilot">{t('For a Python pilot, start with LangGraph, MCP, Langfuse and Promptfoo. Test least privilege, isolation, approval, audit logging and recovery before rollout.','Python 试点可从 LangGraph、MCP、Langfuse 和 Promptfoo 开始。上线前验证最小权限、隔离、审批、审计和恢复。')}</p>
+  <div class="candidate-controls">
+    <label>{t('Browse candidates','\u6d4f\u89c8\u5019\u9009\u9879\u76ee')}
+      <select id="candidate-role">
+        <option value="">{t('All categories','\u5168\u90e8\u7c7b\u522b')}</option>
+        {roles.map(role=><option value={role}>{role==='AI skills'?t(role,'AI \u6280\u80fd'):role}</option>)}
+      </select>
+    </label>
+    <label>{t('Filter by name or task','\u6309\u540d\u79f0\u6216\u4efb\u52a1\u7b5b\u9009')}
+      <input id="candidate-query" type="text" />
+    </label>
+  </div>
+  <div class="candidates">
+    {candidates.map((row,i)=><article data-role={['AI Agents','AI Agents','AI Agents','MCP','Observability','Observability'][i]}>
+      <span class="role">{[t('Orchestration','编排'),t('Framework','框架'),t('Durable execution','持久执行'),t('Tool integration','工具集成'),t('Observability','可观测性'),t('Evaluation','评估')][i]}</span>
+      <h3><a href={'https://github.com/'+row[1]} target="_blank" rel="noopener noreferrer">{row[0]} ↗</a></h3>
+      <small>{row[zh?3:2]}</small>
+      <p>{row[zh?5:4]}</p>
+    </article>)}
+    {agentTools.map((tool,i)=><article data-role={tool.category} hidden={i>=6}>
+      <span class="role">{tool.category==='AI skills'?t(tool.category,'AI \u6280\u80fd'):tool.category}</span>
+      <h3><a href={tool.url} target="_blank" rel="noopener noreferrer">{tool.name} ↗</a></h3>
+      <p>{tool.description[zh?1:0]}</p>
+      {tool.source==='library'?<>
+      <p>{tool.guide[zh?1:0]}</p>
+      <a href={(zh?'/zh/tools#':'/en/tools#')+tool.id}>{t('Usage guide','\u4f7f\u7528\u6307\u5357')}</a>
+      </>:<small>{t('GitHub description','GitHub \u9879\u76ee\u7b80\u4ecb')}</small>}
+    </article>)}
+  </div>
+  <p id="candidate-empty" hidden>{t('No matching candidates','\u6ca1\u6709\u5339\u914d\u7684\u9879\u76ee')}</p>
+  <button id="candidate-more">{t('Show more','\u52a0\u8f7d\u66f4\u591a')}</button>
+  </section>
+  <section id="skills-panel" hidden data-zh={String(zh)}>
+    <div id="skill-categories" role="group" aria-label={t('Skill categories','技能分类')}></div>
+    <p id="skill-count" role="status">{skills.length}</p>
+    <div class="candidates" id="skill-grid"></div>
+    <button id="skill-more">{t('Show more','\u52a0\u8f7d\u66f4\u591a')}</button>
+    <template id="skill-card">
+      <article>
+        <div class="skill-heading"><span class="skill-icon" aria-hidden="true"></span><span class="skill-category"></span></div>
+        <h3></h3>
+        <p></p>
+        <span class="role"></span>
+        <a target="_blank" rel="noopener noreferrer">SKILL.md &#8599;</a>
+      </article>
+    </template>
+  </section>
+  <template id="card">
+    <article>
+      <h3><a target="_blank" rel="noopener noreferrer"></a></h3>
+      <p class="description"></p>
+      <p class="fit"></p>
+      <p class="risk"></p>
+      <details open><summary>{t('GitHub evidence','GitHub 证据')}</summary><p class="metadata"></p></details>
+      <details><summary>{t('Score breakdown','评分明细')}</summary><p class="points"></p></details>
+      <div class="actions">
+        <label><input type="checkbox"/> {t('Compare','比较')}</label>
+        <button>{t('Export for review','导出待审核记录')}</button>
+      </div>
+    </article>
+  </template>
+</div>
+<script>
+  import {runFinder} from './finder'
+  runFinder()
+  const tabs = document.querySelectorAll<HTMLButtonElement>('#finder .catalog-tabs button')
+  tabs.forEach(tab=>tab.onclick=()=>{
+    tabs.forEach(item=>{
+      item.setAttribute('aria-pressed',String(item===tab))
+      document.getElementById(item.getAttribute('aria-controls')!)!.hidden = item!==tab
+    })
+  })
+  const role = document.querySelector<HTMLSelectElement>('#candidate-role')!
+  const query = document.querySelector<HTMLInputElement>('#candidate-query')!
+  const more = document.querySelector<HTMLButtonElement>('#candidate-more')!
+  const cards = document.querySelectorAll<HTMLElement>('#enterprise-panel .candidates article')
+  let limit = 12
+  function filterCandidates(){
+    let count = 0
+    const term = query.value.trim().toLowerCase()
+    for(const card of cards){
+      const match = (!role.value || role.value===card.dataset.role) && card.textContent!.toLowerCase().includes(term)
+      card.hidden = !match || ++count>limit
+    }
+    document.getElementById('candidate-count')!.textContent = String(count)
+    document.getElementById('candidate-empty')!.hidden = count!==0
+    more.hidden = count<=limit
+  }
+  role.onchange = query.oninput = ()=>{limit=12;filterCandidates()}
+  more.onclick = ()=>{limit+=12;filterCandidates()}
+  import skills from '../../data/aiSkills.json'
+  const skillMore = document.querySelector<HTMLButtonElement>('#skill-more')!
+  const grid = document.getElementById('skill-grid')!
+  const template = document.querySelector<HTMLTemplateElement>('#skill-card')!
+  const chinese = document.getElementById('skills-panel')!.dataset.zh === 'true'
+  const categories = [
+    {label:'Design', zh:'设计', icon:'design', color:'#8052c5', match:/design|brand|theme|figma|artwork|image|canvas|frontend|ui-ux|visual|animation|gif/, description:'Create and refine visual assets, interfaces and design systems.', detail:'创建和完善视觉资产、界面和设计系统。'},
+    {label:'Documents', zh:'文档', icon:'document', color:'#2766bd', match:/pdf|docx|pptx|xlsx|documen|writing|report|slides|spreadsheet|markdown|content|copywriting|presentation|doc-|^template$/, description:'Draft, edit and structure documents for your team.', detail:'为团队起草、编辑和组织文档。'},
+    {label:'Testing', zh:'测试', icon:'check', color:'#008371', match:/test|debug|review|audit|quality|security|pentest|validation|verification|qa-|troubleshoot/, description:'Check behavior, diagnose issues and verify changes.', detail:'检查行为、诊断问题并验证更改。'},
+    {label:'AI & agents', zh:'AI 与智能体', icon:'agent', color:'#bd527e', match:/agent|claude|gemini|llm|prompt|mcp|skill|rag-|model|embedding|machine-learning|openai/, description:'Build agent workflows and connect models to tools.', detail:'构建智能体工作流并将模型连接到工具。'},
+    {label:'Data', zh:'数据', icon:'data', color:'#087c9c', match:/data|sql|analytics|warehouse|vector|metrics|etl|dashboard|postgres|csv|excel/, description:'Organize, query and analyze data for reporting.', detail:'组织、查询和分析数据以生成报告。'},
+    {label:'Engineering', zh:'工程', icon:'code', color:'#4261b5', match:/api|code|git|dev|deploy|cloud|azure|aws|docker|kubernetes|python|java|rust|react|web|server|backend|program|architect|network|sdk|cli|typescript|javascript|build|infra|system|database|app|tool|config|integration|performance|monitor|observability|pipeline|framework|package|software|linux|mobile|ios|android|automation|plugin/, description:'Implement and maintain software, services and infrastructure.', detail:'实现和维护软件、服务和基础设施。'},
+    {label:'Business', zh:'商业', icon:'growth', color:'#a86118', match:/sales|market|business|product|customer|finance|legal|seo|growth|pricing|strategy|comms|management|leadership|campaign|social|email|startup|brand|competitive|revenue/, description:'Support business decisions, communication and customer work.', detail:'支持业务决策、沟通和客户工作。'},
+    {label:'Workflows', zh:'工作流', icon:'flow', color:'#577477', match:/.*/, description:'Follow a repeatable process for planning and completing tasks.', detail:'遵循可重复的流程来规划和完成任务。'}
+  ]
+  const summaries: Record<string,string[]> = {
+    'apple-design-skill':['Design Apple platform interfaces with native controls and familiar navigation.','使用原生控件和熟悉的导航设计 Apple 平台界面。'],
+    template:['Start a custom skill with a reusable SKILL.md structure.','使用可复用的 SKILL.md 结构创建自定义技能。'],
+    pdf:['Extract text and tables, merge PDFs and fill forms.','提取文本和表格、合并 PDF 并填写表单。'],
+    docx:['Create and revise Word documents with headings, tables and tracked changes.','创建和修订包含标题、表格和修订记录的 Word 文档。'],
+    pptx:['Build slide decks and refine layouts, themes and speaker notes.','构建幻灯片并完善布局、主题和演讲备注。'],
+    xlsx:['Create spreadsheets with formulas, formatted tables and charts.','创建包含公式、格式化表格和图表的电子表格。'],
+    'claude-api':['Connect applications to Claude using the API and client SDKs.','通过 API 和客户端 SDK 将应用连接到 Claude。'],
+    'mcp-builder':['Build MCP servers that expose external services as agent tools.','构建 MCP 服务器，将外部服务暴露为智能体工具。'],
+    'academy-guide':['Find learning resources and navigate the academy curriculum.','查找学习资源并浏览学院课程。'],
+    'canvas-design':['Compose posters and illustrations with typography and color.','使用排版和色彩创作海报和插图。'],
+    'skill-creator':['Write, test and refine reusable instructions for an agent.','编写、测试和完善智能体的可复用指令。'],
+    'theme-factory':['Apply coordinated fonts and colors to slides and documents.','为幻灯片和文档应用协调的字体和颜色。']
+  }
+  const catalog = skills.map(skill=>({
+    ...skill,
+    category:categories.find(category=>category.match.test(skill.name))!
+  }))
+  const group = document.getElementById('skill-categories')!
+  let active = ''
+  let skillLimit = 12
+  for (const category of [null,...categories]){
+    const button = document.createElement('button')
+    const label = category ? (chinese ? category.zh : category.label) : (chinese ? '全部' : 'All skills')
+    const count = category ? catalog.filter(skill=>skill.category===category).length : catalog.length
+    button.textContent = label+' '+count
+    button.setAttribute('aria-pressed',String(!category))
+    button.onclick = ()=>{
+      active = category?.label || ''
+      for (const item of group.children) item.setAttribute('aria-pressed',String(item===button))
+      skillLimit = 12
+      renderSkills()
+    }
+    group.append(button)
+  }
+  function renderSkills(){
+    const matches = catalog.filter(skill=>!active || skill.category.label===active)
+    document.getElementById('skill-count')!.textContent = chinese ? matches.length+' 个技能' : matches.length+(matches.length===1?' skill':' skills')
+    skillMore.hidden = skillLimit>=matches.length
+    grid.replaceChildren(...matches.slice(0,skillLimit).map(skill=>{
+      const card = template.content.firstElementChild!.cloneNode(true) as HTMLElement
+      card.querySelector('.role')!.textContent = skill.repo
+      const category = skill.category
+      card.querySelector<HTMLElement>('.skill-icon')!.dataset.icon = category.icon
+      card.querySelector('.skill-category')!.textContent = chinese ? category.zh : category.label
+      card.querySelector('p')!.textContent = summaries[skill.name]?.[chinese ? 1 : 0] || (chinese ? category.detail : category.description)
+      const title = skill.name.replaceAll('-',' ').replace(/\b(pdf|docx|pptx|xlsx|api|mcp|ui|ux|ai|sdk)\b/gi,word=>word.toUpperCase())
+      card.querySelector('h3')!.textContent = title
+      card.style.setProperty('--skill-color',category.color)
+      const link = card.querySelector('a')!
+      link.href = 'https://github.com/'+skill.repo+'/blob/HEAD/'+skill.path
+      link.setAttribute('aria-label',skill.name+' SKILL.md')
+      return card
+    }))
+  }
+  skillMore.onclick = ()=>{skillLimit+=12;renderSkills()}
+  renderSkills()
+</script>
+<style is:global>
+  #finder {overflow-wrap:anywhere}
+  #finder form {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:clamp(1rem,3vw,2rem);border-radius:20px;background:#12343c;color:#f6fffc;background-image:radial-gradient(#93f9dc26 1px,transparent 1px);background-size:20px 20px}
+  #finder label {font-size:.85rem;font-weight:600}
+  #finder .query,#finder .method {grid-column:1/-1}
+  #finder .query {display:flex;align-items:end;gap:.65rem}
+  #finder .task {flex:1;min-width:0;font-size:1.15rem;letter-spacing:-.02em}
+  #finder input:not([type=checkbox]),#finder select {display:block;margin-top:.4rem;width:100%;border:1px solid #567177;border-radius:10px;padding:.65rem .9rem;background:#20444b;color:white;font-size:.95rem;font-weight:400}
+  #finder input::placeholder {color:#bfd1d3}
+  #finder .task input {background:#fff;color:#132e36;border:0;padding:1rem;font-size:1rem;height:54px}
+  #finder .task input::placeholder {color:#597177}
+  #finder button {border-radius:10px;padding:.65rem 1rem;font-weight:650;cursor:pointer;background:var(--surface-input);border:1px solid var(--color-gray-300)}
+  #finder button[type=submit] {background:#91edcf;color:#103931;border:none;height:54px;white-space:nowrap}
+  #finder button[type=submit]:hover {background:#b3fce5}
+  #finder button:disabled {opacity:.6}
+  #finder :focus-visible {outline:3px solid #48c5b5;outline-offset:3px}
+  #finder .method {color:#ceebea;font-size:.85rem;margin:0}
+  #finder summary {cursor:pointer;font-weight:600}
+  #finder .catalog-tabs {display:flex;gap:.5rem;margin:2rem 0 1.5rem;flex-wrap:wrap}
+  #finder .catalog-tabs button[aria-pressed=true] {background:var(--color-primary-900);color:var(--surface-page)}
+  #finder .catalog-tabs span {margin-left:.4rem;font-size:.8rem}
+  #finder #skill-grid h3 {text-transform:capitalize}
+  #skill-categories {display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+  #finder #skill-categories button {font-size:.84rem;padding:.5rem .85rem;border-radius:2rem;background:var(--surface-raised)}
+  #finder #skill-categories button[aria-pressed=true] {background:#09665f;color:white;border-color:#09665f}
+  #finder #skill-categories button:hover {border-color:var(--color-accent-600)}
+  #finder #skill-grid article {display:flex;flex-direction:column;position:relative;transition:box-shadow .2s,border-color .2s}
+  #finder .skill-heading {display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;font-size:.83rem;font-weight:650}
+  #finder .skill-icon {display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--skill-color) 14%,var(--surface-raised));color:var(--skill-color);font-size:1.25rem}
+  #finder .skill-icon::before {
+    content:"";
+    width:20px;
+    height:20px;
+    background:currentColor;
+    clip-path:var(--icon-shape);
+  }
+  #finder [data-icon="design"] {--icon-shape:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+  #finder [data-icon="document"] {--icon-shape:polygon(10% 0,60% 0,60% 35%,90% 35%,90% 100%,10% 100%,10% 0,24% 48%,24% 60%,76% 60%,76% 48%,24% 48%,10% 0,24% 72%,24% 84%,62% 84%,62% 72%,24% 72%,10% 0)}
+  #finder [data-icon="check"] {--icon-shape:polygon(0 50%,12% 38%,38% 64%,88% 14%,100% 26%,38% 88%)}
+  #finder [data-icon="agent"] {--icon-shape:polygon(44% 0,56% 0,56% 20%,95% 20%,95% 90%,5% 90%,5% 20%,44% 20%,44% 0,24% 43%,24% 66%,38% 66%,38% 43%,24% 43%,44% 0,62% 43%,62% 66%,76% 66%,76% 43%,62% 43%,44% 0)}
+  #finder [data-icon="data"] {--icon-shape:polygon(0 60%,24% 60%,24% 100%,38% 100%,38% 30%,62% 30%,62% 100%,76% 100%,76% 0,100% 0,100% 100%,0 100%)}
+  #finder [data-icon="code"] {--icon-shape:polygon(30% 15%,40% 25%,15% 50%,40% 75%,30% 85%,0 50%,30% 15%,70% 15%,100% 50%,70% 85%,60% 75%,85% 50%,60% 25%,70% 15%)}
+  #finder [data-icon="growth"] {--icon-shape:polygon(10% 78%,70% 18%,35% 18%,35% 4%,96% 4%,96% 65%,82% 65%,82% 30%,22% 90%)}
+  #finder [data-icon="flow"] {--icon-shape:polygon(0 22%,72% 22%,72% 4%,100% 30%,72% 56%,72% 38%,0 38%,0 22%,100% 62%,100% 78%,28% 78%,28% 96%,0 70%,28% 44%,28% 62%,100% 62%)}
+  #finder #skill-grid h3 {margin:0;font-size:1.22rem;letter-spacing:-.025em}
+  #finder #skill-grid p {flex:1;font-size:.9rem;margin:.5rem 0 1.2rem}
+  #finder #skill-grid .role {border-top:1px solid var(--color-gray-200);padding-top:.85rem;margin-bottom:.4rem;color:var(--color-primary-700)}
+  #finder #skill-grid a::after {content:"";position:absolute;inset:0}
+  #finder #skill-grid article:hover {box-shadow:0 8px 22px #102e3714}
+  #finder #skill-grid a {display:inline-block;font-weight:600;color:var(--color-accent-600)}
+  #finder #skill-count {font-size:.85rem;color:var(--color-primary-700);font-variant-numeric:tabular-nums}
+  #finder #skill-more {margin:1rem auto;display:block}
+  #finder #skill-more[hidden] {display:none}
+  #finder .candidate-controls {display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem}
+  #finder .candidate-controls label {flex:1 1 14rem}
+  #finder .candidate-controls input,#finder .candidate-controls select {background:var(--surface-input);color:inherit;border-color:var(--color-gray-300)}
+  #finder #candidate-more {margin:1rem auto;display:block}
+  #finder #candidate-more[hidden] {display:none}
+  #finder #candidate-count {font-size:.9rem;color:var(--color-accent-600)}
+  #finder h2 {font-weight:700;letter-spacing:-.035em;font-size:1.55rem;margin:2.2rem 0 .25rem}
+  #finder h3 {font-size:1.1rem;font-weight:700;line-height:1.35;margin:0}
+  #finder h3 a {text-decoration:none;color:var(--color-primary-900)}
+  #finder h3 a:hover {color:var(--color-accent-600)}
+  #finder p {margin:.65rem 0;line-height:1.6}
+  #finder .review {font-size:.85rem;color:var(--color-primary-700)}
+  #finder .pilot {border-left:3px solid var(--color-accent-600);padding:.2rem 1rem;font-size:.95rem;margin:1.3rem 0 1.5rem}
+  #finder nav,#finder .actions {display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+  #finder [hidden] {display:none}
+  #finder #selected,#finder .candidates {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  #finder article {background:var(--surface-raised);border:1px solid var(--color-gray-200);padding:1.4rem;border-radius:16px;font-size:.92rem;box-shadow:0 3px 12px #102e3708}
+  #finder article:hover {border-color:var(--color-accent-600)}
+  #finder article p {color:var(--color-primary-700)}
+  #finder .role {display:block;font-size:.76rem;color:var(--color-accent-600);font-weight:650;margin-bottom:.75rem}
+  #finder small {display:block;font-size:.79rem;margin:.6rem 0;color:var(--color-primary-700)}
+  #finder #results article {margin-top:1rem}
+  #finder article details {border-top:1px solid var(--color-gray-200);padding:.7rem 0}
+  @media(max-width:850px){#finder .candidates,#finder #selected {grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:620px){
+    #finder form,#finder .candidates,#finder #selected {grid-template-columns:1fr}
+    #finder .query {flex-direction:column;align-items:stretch}
+  }
+  @media(prefers-reduced-motion:no-preference){#finder button,#finder article {transition:background .2s,border-color .2s}}
+</style>

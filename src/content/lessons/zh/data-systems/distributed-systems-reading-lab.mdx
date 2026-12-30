@@ -1,0 +1,44 @@
+---
+title: 分布式系统阅读实验
+description: 通过故障测试评估工程案例与经典论文。
+section: data-systems
+order: 32
+difficulty: intermediate
+estimatedMinutes: 9
+related: [solution-design, data-intensive-systems, database-internals-and-distributed-storage]
+status: reviewed
+---
+
+客户需要归档消息、搜索培训视频和接收付款。用下列阅读材料检验具体设计决策。练习是对相关思想的独立应用。每项练习记录负载、预期保证和反例。
+
+## 比较生产案例
+
+在对应设计课程中阅读六篇工程案例。区分已公开的架构和建议的测试，比较采用同一方案前需要哪些证据。
+
+| 案例 | 评审问题 |
+| --- | --- |
+| [Discord 与 Slack](/zh/learn/data-systems/messaging-service-design) | 比较 Slack 的事件分发和 [Discord 的存储瓶颈](/zh/learn/data-systems/distributed-storage-design)。读者突然增加时，哪些组件承受压力？ |
+| [Netflix](/zh/learn/data-systems/search-service-design) | 如何衡量编辑是否更快找到合适镜头？ |
+| [Canva](/zh/learn/data-systems/media-delivery-design) | 哪些证据表明新存储可以接收读取请求？ |
+| [Airbnb 与 Stripe](/zh/learn/data-systems/payment-and-wallet-design) | 哪条记录能判断重试是否安全，哪条记录能告诉客户下一步操作？ |
+
+## 经典论文
+
+| 论文 | 验证问题 |
+| --- | --- |
+| Paxos: The Part-Time Parliament | 五个接受者中，两个各含三个成员的集合能否完全不相交？追踪新提案如何保留已选定值。 |
+| MapReduce | 重试失败的映射任务，检查归约阶段是否只使用每个逻辑任务的一份有效输出。 |
+| The Google File System | 中断大文件追加，列出读取方需要检查的元数据和副本状态。 |
+| Dynamo | 允许断连副本接受购物车更新，合并并发添加并解释删除如何处理。 |
+| Kafka | 暂停消费者，保持生产者运行，计算偏移量何时超出保留窗口。 |
+| Spanner | 比较时钟不确定区间重叠的两个事务，解释等待如何建立外部顺序。 |
+| Bigtable | 用时间戳开头的行键模拟突发写入，与按设备分散的行键比较分片负载。 |
+| ZooKeeper | 断开监听配置节点的客户端，重连后重新读取状态，避免依赖通知次数。 |
+| The Log-Structured Merge-Tree | 压缩合并期间模拟突发写入，测量每接收一个字节实际写入存储的字节数。 |
+| Chubby | 暂停锁持有者直到会话过期，找出必须拒绝旧持有者的下游操作。 |
+
+## 评审示例
+
+消息归档每秒接收 2,000 个事件。消费者停止十五分钟后积压 180 万个事件。恢复后每秒处理 3,000 个，新增流量不变，清空积压需要三十分钟。检查恢复过程中最早未读事件是否仍可读取。十分钟的保留窗口会在消费者返回前就丢失数据。
+
+**交付物。** 写一页决策记录，列出故障时间线、预期结果、实测结果和保证失效时的修改方案。

@@ -9,6 +9,98 @@ related: [devops-reproducible-environments, devops-low-risk-release-patterns, sr
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="sce-panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3e6068"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <linearGradient id="sce-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,400)">
+    <ellipse cx="0" cy="8" rx="290" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-270,0 L0,-55 L270,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-270,0 L-270,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M270,0 L270,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* SWITCHBOARD PANEL — large central panel */}
+  <g transform="translate(360,210)">
+    {/* Panel frame */}
+    <rect x="-160" y="-100" width="320" height="200" rx="6" fill="url(#sce-panel)" stroke="#1a2a2e" stroke-width="1"/>
+    <rect x="-150" y="-90" width="300" height="180" rx="4" fill="#1a2a2e" stroke="#243438" stroke-width="0.5"/>
+
+    {/* Row 1: Toggle switches */}
+    <text x="-120" y="-68" font-family="monospace" font-size="6" fill="#4a7078">FEATURE FLAGS</text>
+    {/* Switch 1 — ON */}
+    <rect x="-120" y="-60" width="24" height="12" rx="6" fill="#62d2bd" opacity="0.6"/>
+    <circle cx="-102" cy="-54" r="5" fill="#62d2bd"/>
+    <text x="-108" y="-46" font-family="monospace" font-size="4" fill="#62d2bd">cache</text>
+    {/* Switch 2 — ON */}
+    <rect x="-80" y="-60" width="24" height="12" rx="6" fill="#62d2bd" opacity="0.6"/>
+    <circle cx="-62" cy="-54" r="5" fill="#62d2bd"/>
+    <text x="-68" y="-46" font-family="monospace" font-size="4" fill="#62d2bd">retry</text>
+    {/* Switch 3 — OFF */}
+    <rect x="-40" y="-60" width="24" height="12" rx="6" fill="#345258" opacity="0.6"/>
+    <circle cx="-34" cy="-54" r="5" fill="#4a7078"/>
+    <text x="-28" y="-46" font-family="monospace" font-size="4" fill="#ff7a5c">beta</text>
+    {/* Switch 4 — ON */}
+    <rect x="0" y="-60" width="24" height="12" rx="6" fill="#62d2bd" opacity="0.6"/>
+    <circle cx="18" cy="-54" r="5" fill="#62d2bd"/>
+    <text x="12" y="-46" font-family="monospace" font-size="4" fill="#62d2bd">log</text>
+
+    {/* Row 2: Rotary dials */}
+    <text x="-120" y="-24" font-family="monospace" font-size="6" fill="#4a7078">RATE LIMITS</text>
+    <circle cx="-100" cy="-6" r="16" fill="#243438" stroke="#345258" stroke-width="0.8"/>
+    <line x1="-100" y1="-6" x2="-92" y2="-16" stroke="#c8a84a" stroke-width="1.5"/>
+    <circle cx="-100" cy="-6" r="3" fill="#c8a84a"/>
+    <text x="-100" y="20" text-anchor="middle" font-family="monospace" font-size="4" fill="#4a7078">QPS</text>
+
+    <circle cx="-50" cy="-6" r="16" fill="#243438" stroke="#345258" stroke-width="0.8"/>
+    <line x1="-50" y1="-6" x2="-42" y2="-14" stroke="#c8a84a" stroke-width="1.5"/>
+    <circle cx="-50" cy="-6" r="3" fill="#c8a84a"/>
+    <text x="-50" y="20" text-anchor="middle" font-family="monospace" font-size="4" fill="#4a7078">BURST</text>
+
+    {/* Row 3: Indicator lights */}
+    <text x="-120" y="38" font-family="monospace" font-size="6" fill="#4a7078">VALIDATION</text>
+    <circle cx="-105" cy="52" r="6" fill="#62d2bd" opacity="0.8"/>
+    <text x="-105" y="66" text-anchor="middle" font-family="monospace" font-size="4" fill="#62d2bd">schema</text>
+    <circle cx="-75" cy="52" r="6" fill="#62d2bd" opacity="0.8"/>
+    <text x="-75" y="66" text-anchor="middle" font-family="monospace" font-size="4" fill="#62d2bd">range</text>
+    <circle cx="-45" cy="52" r="6" fill="#c8a84a" opacity="0.8"/>
+    <text x="-45" y="66" text-anchor="middle" font-family="monospace" font-size="4" fill="#c8a84a">deps</text>
+    <circle cx="-15" cy="52" r="6" fill="#62d2bd" opacity="0.8"/>
+    <text x="-15" y="66" text-anchor="middle" font-family="monospace" font-size="4" fill="#62d2bd">canary</text>
+
+    {/* ROLLOUT PROGRESS — right half */}
+    <text x="50" y="-68" font-family="monospace" font-size="6" fill="#4a7078">PROGRESSIVE ROLLOUT</text>
+    {/* Progress bars */}
+    <rect x="50" y="-58" width="80" height="8" rx="2" fill="#243438"/>
+    <rect x="50" y="-58" width="20" height="8" rx="2" fill="#62d2bd" opacity="0.6"/>
+    <text x="135" y="-52" font-family="monospace" font-size="4" fill="#4a7078">1%</text>
+
+    <rect x="50" y="-44" width="80" height="8" rx="2" fill="#243438"/>
+    <rect x="50" y="-44" width="40" height="8" rx="2" fill="#62d2bd" opacity="0.6"/>
+    <text x="135" y="-38" font-family="monospace" font-size="4" fill="#4a7078">10%</text>
+
+    <rect x="50" y="-30" width="80" height="8" rx="2" fill="#243438"/>
+    <rect x="50" y="-30" width="60" height="8" rx="2" fill="#c8a84a" opacity="0.5"/>
+    <text x="135" y="-24" font-family="monospace" font-size="4" fill="#4a7078">50%</text>
+
+    <rect x="50" y="-16" width="80" height="8" rx="2" fill="#243438"/>
+    <rect x="50" y="-16" width="80" height="8" rx="2" fill="#3ddc84" opacity="0.4"/>
+    <text x="135" y="-10" font-family="monospace" font-size="4" fill="#4a7078">100%</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">CONFIGURATION SWITCHBOARD</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Schema → validation → progressive rollout → monitoring</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">define · validate · roll out</text>
+</svg>
+<figcaption>A configuration switchboard: toggle switches control feature flags, rotary dials set rate limits, indicator lights show validation status (schema, range, dependencies, canary), and progress bars track the progressive rollout from 1% to 100%.</figcaption>
+</figure>
+
 ## Configuration is executable operational intent
 
 Configuration changes can alter service behavior without binary changes. A large untyped configuration is a hidden programming surface. Use structured schemas, explicit defaults, safe units, versioning, clear ownership and constrained expressiveness. Separate declared intent from generated implementation and secrets. Validate syntax, semantic constraints, references, cross-field relationships and authorization before applying.
@@ -20,8 +112,6 @@ For example, max concurrency and memory per request imply a resource bound: 100 
 Store revision and audit, compile/validate, compare desired and actual state, stage application, monitor outcomes and preserve known-good revision. Ensure propagation visibility and isolate scope (tenant, instance, region). A partial rollout may create inconsistent configuration across nodes; design compatibility and convergence, not assumed atomicity. When dependencies change, use versioned contracts and staged migration. Emergency override requires explicitly scoped authority, logging and reconciliation into source.
 
 Avoid excessive dynamic knobs; each combination multiplies possible states and test burden. Provide simple safe defaults and document when exceptions are justified. A human-readable change diff should show effective meaning and impact, not merely generated serialization.
-
-## Judgment checkpoint
 
 A global timeout knob seems safe to reduce. Model client retry interaction, peak latency distribution, downstream work and service deadlines. Apply to small representative cohort, observe success and retry amplification, then expand or restore. A configuration rollback can fail if the old version is no longer compatible with actual state.
 

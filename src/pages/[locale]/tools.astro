@@ -1,0 +1,197 @@
+---
+import daily from '../../data/daily-tools.json'
+import Finder from '../../components/discovery/Finder.astro'
+import skills from '../../data/aiSkills.json'
+import LocaleLayout from '../../layouts/LocaleLayout.astro'
+import { locales, type Locale } from '../../data/curriculum'
+import { tools, categories } from '../../data/tools'
+import { getCollection } from 'astro:content'
+export function getStaticPaths(){ return locales.map(locale => ({params:{locale}})) }
+const locale = Astro.params.locale as Locale
+const zh = locale === 'zh'
+const icons = ['\u2318','\u25c8','\u25eb','\u2713','\u21c4','\u2726','\u223f','\u21e7','\u25a4','\u25c7']
+const i = zh ? 1 : 0
+const lessons = await getCollection('lessons')
+const description = zh ? '面向 FDE 的工程工具、Agent Skills、UI/UX 资源与开源项目。' : 'Engineering tools, agent skills, UI resources and open-source projects for FDEs.'
+const libraryTools = tools.filter(tool => tool.id !== 'apple-design-skill')
+---
+<LocaleLayout locale={locale} title="FDE Toolkit" description={description} path="tools" wide>
+  <div class="toolkit">
+    <header class="banner">
+      <h1>FDE Toolkit</h1>
+      <p>{zh?'探索工程工具、Agent 技能和开源项目。':'Explore engineering tools, agent skills and open-source projects.'}</p>
+      <div class="stack" aria-hidden="true"><i></i><i></i><i></i></div>
+    </header>
+    <nav class="views" aria-label={zh?'工具库':'Toolkit views'}>
+      <button data-view="library" aria-pressed="true">{zh?'工具库':'Library'} <span>{libraryTools.length}</span></button>
+      <button data-view="skills" aria-pressed="false">{zh?'AI 技能':'AI skills'} <span>{skills.length}</span></button>
+      <button data-view="enterprise" aria-pressed="false">{zh?'企业 Agent':'Enterprise agents'} <span id="agent-total"></span></button>
+      <button data-view="daily" aria-pressed="false">{zh?'每日推荐':'Daily picks'} <span>{daily.results.length}</span></button>
+    </nav>
+    <div id="discovery" hidden><Finder zh={zh} embedded/></div>
+    <section id="library">
+    <div class="filters" role="group" aria-label={zh?'类别':'Category'}>
+      {['', ...categories].map(category => <button data-category={category} aria-pressed={!category}>{category || (zh?'全部':'All')}</button>)}
+    </div>
+    <p role="status" hidden>{zh?'没有匹配的工具':'No matching tools'}</p>
+    <h2 class="section-title">{zh?"精选使用指南":"Reviewed guides"}</h2>
+    <div class="grid">
+      {libraryTools.map(tool => {
+        const lesson = lessons.find(entry => entry.id === locale+'/'+tool.lesson)
+        if (!lesson) throw Error(tool.lesson)
+        return <article id={tool.id} data-type={tool.category}>
+          <div class="card-title"><span class="mark" data-category-id={categories.indexOf(tool.category)} aria-hidden="true">{icons[categories.indexOf(tool.category)]}</span><h2>{tool.name}</h2></div>
+          <p>{tool.description[i]}</p>
+          <div class="meta"><span>{tool.stage[i]}</span><strong>{tool.level}</strong></div>
+          <details>
+            <summary>{zh?'使用指南':'Usage guide'}</summary>
+            <p>{tool.category} · {tool.repo}</p>
+            <p>{tool.guide[i]}</p>
+            <a href={'/'+locale+'/learn/'+tool.lesson}>{lesson.data.title}</a>
+            <p>{zh?'核验日期':'Verified'} {tool.verified}</p>
+          </details>
+          <a class="repo" href={tool.url} target="_blank" rel="noopener noreferrer" aria-label={tool.name+' GitHub '+(zh?'新窗口':'new tab')}>GitHub ↗</a>
+        </article>
+      })}
+    </div>
+    <h2 class="section-title" id="daily">{zh?"GitHub 每日推荐":"Daily GitHub picks"} · {daily.results.length}</h2>
+    <p>{zh?"最近更新":"Last updated"} {daily.updated.slice(0,10)} UTC · {zh?"按主题匹配、近期推送、许可证和星标排序。项目简介来自 GitHub，待人工评估。":"Ranked by topic fit, recent pushes, license clarity and stars. GitHub descriptions, pending editorial review."}</p>
+    <div class="grid">
+      {daily.results.map(item=><article data-daily hidden data-type={item.category}>
+        <div class="card-title"><span class="mark" data-category-id={categories.indexOf(item.category)} aria-hidden="true">{icons[categories.indexOf(item.category)]}</span><h2>{item.name}</h2></div>
+        <p>{item.description}</p>
+        <div class="meta"><span>{item.category} · {item.language}</span><span>★ {item.stars.toLocaleString(locale)}</span></div>
+        <details>
+          <summary>{zh?"推荐依据":"Ranking evidence"} · {item.score}/100</summary>
+          <p>{item.matches.join(" · ")}</p>
+          <p>{zh?"最近推送":"Last push"} {item.pushed} · {item.license || (zh?"许可未知":"Unknown license")}</p>
+        </details>
+        <a class="repo" href={"https://github.com/"+item.name} target="_blank" rel="noopener noreferrer" aria-label={item.name+" GitHub"}>GitHub ↗</a>
+      </article>)}
+    </div>
+    <button id="more" hidden>{zh?'\u52a0\u8f7d\u66f4\u591a':'Show more'}</button>
+    </section>
+  </div>
+</LocaleLayout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-category]')
+  const headings = document.querySelectorAll<HTMLElement>(".section-title")
+  const cards = document.querySelectorAll<HTMLElement>('[data-type]')
+  const views = document.querySelectorAll<HTMLElement>('[data-view]')
+  const library = document.getElementById('library')!
+  const discovery = document.getElementById('discovery')!
+  const more = document.querySelector<HTMLButtonElement>('#more')!
+  let limit = 30
+  more.onclick = ()=>{
+    limit += 30
+    filter()
+  }
+  let dailyOnly = false
+  let selected = ''
+  function filter(){
+    let count = 0
+
+    for(const card of cards){
+      card.hidden = dailyOnly !== card.hasAttribute('data-daily') || (selected !== '' && card.dataset.type !== selected)
+      if(!card.hidden) {
+        count++
+        card.hidden = count > limit
+      }
+    }
+    more.hidden = count <= limit
+    headings.forEach(heading=>{
+      const grid = heading.id === "daily" ? heading.nextElementSibling!.nextElementSibling! : heading.nextElementSibling!
+      heading.hidden = !grid.querySelector("article:not([hidden])")
+      if(heading.id === "daily") (heading.nextElementSibling as HTMLElement).hidden = heading.hidden
+    })
+    document.querySelector<HTMLElement>('#library [role=status]')!.hidden = count > 0
+  }
+  buttons.forEach(button => button.onclick = () => {
+    limit = 30
+    selected = button.dataset.category!
+    buttons.forEach(item => item.setAttribute('aria-pressed',String(item===button)))
+    filter()
+  })
+  document.getElementById('agent-total')!.textContent = String(document.querySelectorAll('#enterprise-panel article').length)
+  views.forEach(view=>view.onclick = event=>{
+    if(event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    limit = 30
+    const showFinder = view.dataset.view === 'skills' || view.dataset.view === 'enterprise'
+    document.getElementById('enterprise-panel')!.hidden = view.dataset.view !== 'enterprise'
+    document.getElementById('skills-panel')!.hidden = view.dataset.view !== 'skills'
+    const nextDaily = view.dataset.view === "daily"
+    if (!showFinder && nextDaily !== dailyOnly) {
+      selected = ""
+      buttons.forEach(item=>item.setAttribute("aria-pressed",String(!item.dataset.category)))
+    }
+    if (!showFinder) dailyOnly = nextDaily
+    views.forEach(item=>item.setAttribute('aria-pressed',String(item===view)))
+    library.hidden = showFinder
+    discovery.hidden = !showFinder
+    filter()
+  })
+  filter()
+  const target = document.getElementById(location.hash.slice(1))
+  if(target?.matches('[data-type]')) {
+    limit = cards.length
+    filter()
+    target.querySelector('details')!.open = true
+    target.scrollIntoView()
+  }
+</script>
+<style>
+  .toolkit {max-width:1120px;margin:auto;color:var(--color-primary-900)}
+  .banner {position:relative;overflow:hidden;border-radius:22px;background:#102e37;color:#fff;padding:clamp(1.5rem,4vw,3.25rem);isolation:isolate}
+  .banner::before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#8bf9d533 1px,transparent 1.5px) 0 0/19px 19px;mask-image:linear-gradient(to right,transparent 25%,black)}
+  .banner h1 {color:white;font-size:clamp(2.3rem,5vw,3.6rem);letter-spacing:-.055em;line-height:1.1;margin:0 0 .7rem}
+  .banner p {color:#d4e6e7;margin:0;max-width:65%;font-size:1rem}
+  .stack {position:absolute;right:12%;top:50%;width:135px;height:135px;transform:translateY(-50%) rotateX(60deg) rotateZ(45deg);transform-style:preserve-3d}
+  .stack i {position:absolute;inset:0;border:2px solid #95f9db;border-radius:20px;background:#3ebda580;box-shadow:6px 6px 0 #258579,12px 12px 0 #16555b}
+  .stack i:nth-child(2) {transform:translateZ(32px);background:#55dbc9bb}
+  .stack i:last-child {transform:translateZ(64px);background:#90f5d9;box-shadow:6px 6px 0 #53c7b6,12px 12px 0 #299c91}
+  .stack i:last-child::after {content:"";position:absolute;inset:28%;border:9px solid #17474e;border-radius:12px}
+  .views,.filters,.meta,.card-title {display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  .views {margin:1.5rem 0;gap:.5rem;border-bottom:1px solid var(--color-gray-300);flex-wrap:nowrap}
+  .views button {border-bottom:3px solid transparent;border-radius:0;transition:color .18s,border-color .18s}
+  .views button[aria-pressed=true] {border-color:var(--color-accent-600);background:transparent;box-shadow:none}
+  @media(max-width:680px){.views {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.views button[data-view]{padding:.7rem .2rem;gap:.25rem;flex-direction:column;flex:1;white-space:nowrap}}
+  .views button,.views a {display:flex;align-items:center;gap:.55rem;padding:.65rem 1rem;border-radius:10px;color:inherit;font-size:.95rem;font-weight:650;text-decoration:none;cursor:pointer}
+  .views [aria-pressed=true],.views button:hover,.views a:hover {color:var(--color-accent-600)}
+  .views [aria-pressed=true] {background:var(--surface-raised);box-shadow:0 2px 6px #102e371a}
+  .views span,.section-title small {font-size:.75rem;padding:.1rem .5rem;border-radius:6px;background:var(--color-accent-100);color:var(--color-accent-600)}
+  .filters {margin:1rem 0;gap:.45rem}
+  .filters button {border-radius:9px;font-size:.84rem;font-weight:600;padding:.45rem .85rem;cursor:pointer;color:var(--color-primary-700);background:var(--surface-raised);border:1px solid var(--color-gray-200)}
+  .filters button:hover {border-color:var(--color-accent-600)}
+  .filters [aria-pressed=true] {background:var(--color-primary-900);color:var(--surface-page)}
+  #more {display:block;margin:1.5rem auto;padding:.7rem 2rem;background:var(--color-accent-100);color:var(--color-accent-600);border-radius:10px;font-weight:600;cursor:pointer}
+  #more[hidden] {display:none}
+  .section-title {display:flex;align-items:center;gap:.65rem;font-size:1.35rem;font-weight:700;letter-spacing:-.025em;margin:2rem 0 1rem}
+  .section-title+p {font-size:.88rem;color:var(--color-primary-700);margin-bottom:1.2rem}
+  .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:1rem;align-items:start}
+  article {display:flex;flex-direction:column;min-height:225px;font-size:.9rem;overflow-wrap:anywhere;scroll-margin-top:6rem;background:var(--surface-raised);border:1px solid var(--color-gray-200);border-radius:16px;padding:1.3rem;box-shadow:0 3px 10px #102e3706}
+  article[hidden] {display:none}
+  article:hover,article:focus-within {border-color:var(--color-accent-600);box-shadow:0 8px 22px #102e3710}
+  .card-title {flex-wrap:nowrap;gap:.85rem}
+  .mark {display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:#def5ee;color:#106852;font-size:1.35rem;font-weight:bold}
+  .mark[data-category-id="1"],.mark[data-category-id="5"] {background:#ece6ff;color:#6640ac}
+  .mark[data-category-id="2"],.mark[data-category-id="6"] {background:#e1efff;color:#245791}
+  .mark[data-category-id="3"],.mark[data-category-id="7"] {background:#fff0d9;color:#934b14}
+  .card-title h2 {font-size:1.06rem;font-weight:700;line-height:1.3;letter-spacing:-.02em;margin:0}
+  article p {margin:.85rem 0;color:var(--color-primary-700);line-height:1.6}
+  .meta {justify-content:space-between;font-size:.78rem;color:var(--color-primary-700);margin-top:auto;padding-bottom:1rem}
+  .meta strong {font-weight:600;color:var(--color-accent-600)}
+  details {border-top:1px solid var(--color-gray-200);padding-top:.9rem}
+  summary {width:fit-content;max-width:calc(100% - 5rem);cursor:pointer;font-size:.83rem;font-weight:600}
+  .repo {align-self:end;margin-top:-1.3rem;font-size:.83rem;font-weight:650;text-decoration:none;color:var(--color-accent-600)}
+  details[open] summary {max-width:100%}
+  details[open]+.repo {margin-top:.6rem}
+  @media(max-width:700px){
+    .stack {right:6%;scale:.55}
+    .banner p {max-width:75%}
+    .views {gap:.65rem;row-gap:0}
+    .views button,.views a {font-size:.84rem}
+  }
+  @media(max-width:480px){.stack {display:none}.banner p {max-width:none}.views a {width:100%}}
+  @media(prefers-reduced-motion:no-preference){article,button,a {transition:background .18s,border-color .18s,box-shadow .18s,color .18s}}
+</style>

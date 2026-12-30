@@ -9,6 +9,101 @@ related: [devops-telemetry-and-observability, secure-least-privilege-and-safe-pr
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="sia-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="sia-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="sia-lens" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#62d2bd" stop-opacity="0.3"/><stop offset="100%" stop-color="#62d2bd" stop-opacity="0"/></linearGradient>
+    <filter id="sia-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* DETECTIVE'S DESK */}
+  <g transform="translate(360,340)">
+    <ellipse cx="0" cy="30" rx="280" ry="40" fill="#081012" opacity="0.4"/>
+    <path d="M-260,-10 L0,-85 L260,-10 L0,65 Z" fill="url(#sia-wood)" stroke="#4a3028" stroke-width="0.5"/>
+    <path d="M-260,-10 L-260,8 L0,83 L0,65 Z" fill="#5a4030" stroke="#4a3028" stroke-width="0.5"/>
+    <path d="M260,-10 L260,8 L0,83 L0,65 Z" fill="#4a3028" stroke="#3a2018" stroke-width="0.5"/>
+    <rect x="-250" y="8" width="8" height="50" fill="#5a4030" stroke="#4a3028" stroke-width="0.4"/>
+    <rect x="242" y="8" width="8" height="50" fill="#4a3028" stroke="#3a2018" stroke-width="0.4"/>
+    {/* Green desk pad */}
+    <path d="M-170,-5 L0,-55 L170,-5 L0,45 Z" fill="#2a4a3a" stroke="#1e3a2e" stroke-width="0.3"/>
+  </g>
+
+  {/* MAGNIFYING GLASS — large, center */}
+  <g transform="translate(340,250)">
+    <circle cx="0" cy="0" r="30" fill="none" stroke="url(#sia-brass)" stroke-width="4"/>
+    <circle cx="0" cy="0" r="27" fill="url(#sia-lens)"/>
+    <line x1="21" y1="21" x2="45" y2="45" stroke="#a08030" stroke-width="5" stroke-linecap="round"/>
+    {/* Magnified text visible through lens */}
+    <line x1="-15" y1="-10" x2="15" y2="-10" stroke="#62d2bd" stroke-width="0.8" opacity="0.6"/>
+    <line x1="-15" y1="-3" x2="12" y2="-3" stroke="#62d2bd" stroke-width="0.8" opacity="0.5"/>
+    <line x1="-15" y1="4" x2="10" y2="4" stroke="#ff7a5c" stroke-width="0.8" opacity="0.6"/>
+    <line x1="-15" y1="11" x2="14" y2="11" stroke="#62d2bd" stroke-width="0.8" opacity="0.4"/>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">FORENSIC LENS</text>
+  </g>
+
+  {/* EVIDENCE FILES — stack on left */}
+  <g transform="translate(170,270)">
+    {/* Folder 1 */}
+    <rect x="-30" y="0" width="60" height="8" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <rect x="-28" y="-2" width="20" height="4" rx="1" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.2"/>
+    {/* Folder 2 */}
+    <rect x="-30" y="-10" width="60" height="8" rx="1" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <rect x="-28" y="-12" width="18" height="4" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.2"/>
+    {/* Folder 3 */}
+    <rect x="-30" y="-20" width="60" height="8" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <rect x="-28" y="-22" width="22" height="4" rx="1" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.2"/>
+    {/* Red tab on suspicious one */}
+    <rect x="22" y="-22" width="8" height="4" rx="1" fill="#ff7a5c" opacity="0.7"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">EVIDENCE</text>
+  </g>
+
+  {/* TIMELINE — right side of desk */}
+  <g transform="translate(530,220)">
+    {/* Timeline strip */}
+    <rect x="-8" y="-60" width="16" height="130" rx="2" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.3"/>
+    {/* Time markers */}
+    <circle cx="0" cy="-45" r="4" fill="#62d2bd" opacity="0.6"/>
+    <text x="18" y="-43" font-family="monospace" font-size="5" fill="#4a7078">00:00</text>
+    <circle cx="0" cy="-20" r="4" fill="#62d2bd" opacity="0.5"/>
+    <text x="18" y="-18" font-family="monospace" font-size="5" fill="#4a7078">01:23</text>
+    <circle cx="0" cy="5" r="5" fill="#ff7a5c" opacity="0.7" filter="url(#sia-glow)"/>
+    <text x="18" y="7" font-family="monospace" font-size="5" fill="#ff7a5c">03:47</text>
+    <circle cx="0" cy="30" r="4" fill="#ffaa00" opacity="0.6"/>
+    <text x="18" y="32" font-family="monospace" font-size="5" fill="#4a7078">04:12</text>
+    <circle cx="0" cy="55" r="4" fill="#62d2bd" opacity="0.4"/>
+    <text x="18" y="57" font-family="monospace" font-size="5" fill="#4a7078">06:00</text>
+    {/* Connecting line */}
+    <line x1="0" y1="-45" x2="0" y2="55" stroke="#3e6068" stroke-width="1" opacity="0.4"/>
+    <text x="0" y="85" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">TIMELINE</text>
+  </g>
+
+  {/* DESK LAMP */}
+  <g transform="translate(460,190)">
+    <ellipse cx="0" cy="0" rx="12" ry="6" fill="#345258" stroke="#1a2a2e" stroke-width="0.3"/>
+    <line x1="0" y1="-2" x2="-8" y2="-45" stroke="#4a7078" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-8" y1="-45" x2="10" y2="-55" stroke="#4a7078" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="-8" cy="-45" r="3" fill="#3e6068" stroke="#345258" stroke-width="0.3"/>
+    <path d="M5,-58 L18,-50 L15,-48 L2,-56 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
+    <circle cx="10" cy="-52" r="3" fill="#ffe87a" opacity="0.4" filter="url(#sia-glow)"/>
+  </g>
+
+  {/* Flow arrows */}
+  <path d="M200,268 L300,255" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="300,255 294,253 295,259" fill="#62d2bd" opacity="0.6"/>
+  <path d="M380,260 L510,240" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="510,240 504,238 505,244" fill="#62d2bd" opacity="0.6"/>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">DETECTIVE'S INVESTIGATION DESK</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Evidence files → Forensic lens → Timeline reconstruction</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">collect · examine · correlate</text>
+</svg>
+<figcaption>Security investigation as a detective's desk: evidence folders are stacked on the left (red tab marks a suspicious item), the magnifying glass examines log entries for anomalies, and the timeline on the right reconstructs the sequence of events. The red marker at 03:47 is the incident under investigation.</figcaption>
+</figure>
+
 ## Debugging and investigation have different trust assumptions
 
 Debugging seeks why a system behaves incorrectly; security investigation may need to determine unauthorized actions while system components, logs or operators could be compromised. Define evidence provenance, time synchronization, access scope and retention. Store important logs outside the system being investigated where appropriate, with integrity protections and independent access. A missing event may mean no event, sampling, failure or tampering. Avoid overclaiming certainty.
@@ -22,8 +117,6 @@ Expose read-only/range-scoped diagnostic APIs or proxies rather than broad direc
 ## Worked investigation
 
 A user reports access to another tenant's document. Contain exposure, identify affected request IDs, verify authorization decision logs, retrieval filters, model context assembly and deployment version. Compare records with expected ownership and test synthetic reproduction. If logs lack document IDs, add scoped trace metadata after containment. Avoid sharing sensitive documents in broad channels. Determine known impact and uncertainty; escalate to authorized security/privacy owners.
-
-## Judgment checkpoint
 
 When investigating potential compromise, decide which systems can be trusted and which evidence requires independent confirmation. Preserve facts and timeline before destructive cleanup when safe; urgent containment can take precedence where required. Verify recovery using known-good sources and report remaining uncertainty.
 

@@ -9,24 +9,16 @@ related: [evaluation-security-and-adaptation, model-runtime-and-adaptation, road
 status: reviewed
 ---
 
-## Underlying mechanism
+Learn virtual key/value prefixes while freezing base weights. With 12 layers, 10 virtual positions and 768 KV width, direct parameters 2×12×10×768=184320; GQA and reparameterization alter size. Compare task-specific prefixes, LoRA and discrete prompting on accuracy, per-task storage and inference context overhead.
 
 Prefix tuning freezes model weights and learns continuous conditioning vectors, often corresponding to key/value prefixes across layers. These differ from ordinary human-readable prompt tokens. Prefix length and placement affect capacity and inference support.
-
-## Customer decision and evidence
-
-For domain style adaptation, compare fixed prompt, prefix tuning and LoRA under the same held-out examples. Include runtime support and effective context/cache overhead. A compact trainable artifact still depends on exact base configuration.
-
-## Decision checkpoint
-
-Compatibility gate — Prefix artifacts require same base model, tokenizer/template conventions and runtime support. Check whether added learned prefix consumes positions/cache and whether quality holds when normal user prompts vary.
-
-## Common questions and worked examples
 
 Prefix tuning learns virtual continuous conditioning, whereas LoRA learns low-rank weight updates; choose by empirical task quality, adapter size and runtime support. Fewer trainable parameters may reduce optimizer memory but base forward/backward and prefix attention still cost; training speed not guaranteed. Number of virtual tokens is hyperparameter, not universal.
 
 Prefix projection can train additional MLP/embedding parameters and inflate counts, with inference representation potentially smaller depending on implementation. Example compare virtual prefix lengths 8,32,64 at fixed data and base; measure held-out accuracy, effective context/cache overhead, training time and deploy support. Use exact framework configuration and preserve base version.
 
-## Applied example verification
+For domain style adaptation, compare fixed prompt, prefix tuning and LoRA under the same held-out examples. Include runtime support and effective context/cache overhead. A compact trainable artifact still depends on exact base configuration.
 
-- Learn virtual key/value prefixes while freezing base weights. With 12 layers, 10 virtual positions and 768 KV width, direct parameters 2×12×10×768=184320; GQA and reparameterization alter size. Compare task-specific prefixes, LoRA and discrete prompting on accuracy, per-task storage and inference context overhead.
+## Compatibility gate
+
+Prefix artifacts require same base model, tokenizer/template conventions and runtime support. Check whether added learned prefix consumes positions/cache and whether quality holds when normal user prompts vary.

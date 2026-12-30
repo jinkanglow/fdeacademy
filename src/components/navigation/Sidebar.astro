@@ -8,7 +8,7 @@ interface Props {
 
 const { track, currentSlug } = Astro.props;
 
-const allArticles = await getCollection('tracks');
+const allArticles = await getCollection('tracks', ({ data }) => (data.locale ?? 'en') === 'en');
 const trackArticles = allArticles
   .filter((a) => a.data.track === track)
   .sort((a, b) => a.data.order - b.data.order);
@@ -24,7 +24,7 @@ const trackTitle = meta?.data.title ?? track;
   </a>
   <ul class="space-y-1 text-sm">
     {trackArticles.map((article) => {
-      const slug = article.slug.split('/')[1];
+      const slug = article.id.split('/')[1];
       const isCurrent = slug === currentSlug;
       return (
         <li>

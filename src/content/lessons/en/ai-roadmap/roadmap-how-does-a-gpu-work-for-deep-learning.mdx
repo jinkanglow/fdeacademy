@@ -9,24 +9,16 @@ related: [model-deployment, model-selection-and-inference, roadmap-llm-deploymen
 status: reviewed
 ---
 
-## Underlying mechanism
+A 2×3 matrix times 3×4 produces 2×4 with 24 multiply-accumulates. GPU executes parallel tiles via kernels; arithmetic intensity determines whether compute or bandwidth dominates. Compare CPU/GPU including transfers, warmup and synchronization; training also stores gradients, activations and optimizer state. Measure peak VRAM.
 
 GPUs execute many threads and exploit data-parallel operations such as tiled matrix multiplication. Arithmetic throughput, bandwidth, memory hierarchy and kernel utilization determine latency. Decode may be bandwidth-bound even when peak FLOPS are high.
-
-## Customer decision and evidence
-
-Compute weight-read traffic and measure bandwidth under small-batch decode; compare with long prefill where arithmetic dominates. Select accelerator by supported precision, memory capacity, workload goodput and cost, not advertised FLOPS alone.
-
-## Decision checkpoint
-
-Roofline intuition — Compare arithmetic intensity (operations per transferred byte) against hardware compute/bandwidth. Low-intensity decode may benefit from memory and batching more than higher nominal compute.
-
-## Common questions and worked examples
 
 CPU training possible, often slower for highly parallel dense workloads. FP16/BF16 reduce storage and accelerate supported operations; low precision can introduce numerical issues; mixed precision and loss scaling (especially FP16) help depending setup. Frameworks use optimized kernels so users often need not write CUDA.
 
 Model too large can shard/offload, quantize or use gradient checkpointing for training; communication/compute tradeoffs. Inference usually omits gradients/optimizer but may require significant KV/cache and concurrent capacity. Compare CPU/GPU exact workload with warmup, synchronized timing, memory and quality tolerance; differentiate training vs serving arithmetic intensity.
 
-## Applied example verification
+Compute weight-read traffic and measure bandwidth under small-batch decode; compare with long prefill where arithmetic dominates. Select accelerator by supported precision, memory capacity, workload goodput and cost, not advertised FLOPS alone.
 
-- A 2×3 matrix times 3×4 produces 2×4 with 24 multiply-accumulates. GPU executes parallel tiles via kernels; arithmetic intensity determines whether compute or bandwidth dominates. Compare CPU/GPU including transfers, warmup and synchronization; training also stores gradients, activations and optimizer state. Measure peak VRAM.
+## Roofline intuition
+
+Compare arithmetic intensity (operations per transferred byte) against hardware compute/bandwidth. Low-intensity decode may benefit from memory and batching more than higher nominal compute.

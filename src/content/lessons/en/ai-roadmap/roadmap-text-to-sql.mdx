@@ -9,25 +9,15 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-vecto
 status: reviewed
 ---
 
-## Underlying mechanism
-
-Text-to-SQL maps natural language to structured queries using schema, joins and business definitions. SQL syntax and successful execution do not prove metric semantics. Validate allowed operations, authorization, scan size and execution deadline.
-
-## Customer decision and evidence
-
 A sales query joins orders to line items; COUNT(*) counts items, while COUNT(DISTINCT order_id) counts orders. Test fixtures with multiple items and canceled orders, reconcile against approved reports and keep read-only scoped credentials.
 
-## Decision checkpoint
-
-Release gate — Execute candidate SQL on a constrained fixture with known expected outputs and test unauthorized columns/rows, ambiguous metric definitions and expensive scans. Ask clarification when business grain is unresolved.
-
-## Common questions and worked examples
+Text-to-SQL maps natural language to structured queries using schema, joins and business definitions. SQL syntax and successful execution do not prove metric semantics. Validate allowed operations, authorization, scan size and execution deadline.
 
 Model needs schema and relevant semantic definitions/metadata, not entire data; execution retrieves authorized rows or aggregates. Zero/few-shot and schema retrieval often suffice, fine-tune only after measured behavior gap. Generated SQL may be destructive or expensive; enforce database read-only identity, approved statements, row/column restrictions, scan/timeout and validation independent of model.
 
 Spider and BIRD are text-to-SQL benchmarks with different tasks/databases, not substitutes for customer metric semantics. Toy orders and items: one order appears three item rows, COUNT(*) yields three; COUNT(DISTINCT order_id) yields one, if completed filter matches policy. Use gold queries, fixture and production-authorized read paths with business owner definitions.
 
-### Reproducible calculation and test
+## Run the calculation
 
 Demonstrate row-grain error without requiring a database server.
 
@@ -42,12 +32,13 @@ assert (row_count,order_count) == (4,2)
 db.close()
 ```
 
-
-## Applied example verification
-
 - For orders linked to customer IDs, aggregate order totals by customer city with an explicit join. Include schema, keys, grain, allowed columns and business metric definitions. Test one-to-many fanout and NULL city handling; compare result sets with trusted SQL across data fixtures rather than string equality.
 
 - Counting customers who ordered requires distinct customer IDs; duplicate orders inflate COUNT rows. Specify timezone and calendar boundaries for relative dates. Parse and validate queries against an allowlisted schema, execute read-only with limits and scoped credentials, and distinguish syntax recovery from semantic correctness. Test destructive commands, unauthorized tables and costly queries.
+
+## Release gate
+
+Execute candidate SQL on a constrained fixture with known expected outputs and test unauthorized columns/rows, ambiguous metric definitions and expensive scans. Ask clarification when business grain is unresolved.
 
 ## References
 

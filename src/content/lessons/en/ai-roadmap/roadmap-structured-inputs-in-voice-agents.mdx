@@ -9,25 +9,15 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-function-
 status: reviewed
 ---
 
-## Underlying mechanism
+Maintain original utterance, normalized candidate, locale, confidence and confirmation status for each field. Resolve relative dates explicitly; use country-aware phone validation and spell-back confusing names/email. Schema validity cannot establish correct identity; confirm sensitive identifiers and exact tool arguments.
 
 Spoken values such as dates, phone numbers and addresses need recognition, normalization, ambiguity resolution and validation. Preserve raw phrase and canonical value with confirmation state; locale, timezone and format matter.
-
-## Customer decision and evidence
-
-'Next Friday at two' is ambiguous without reference date, timezone and AM/PM. Resolve with trusted context or ask clarification; validate business hours. Do not let a guessed field silently trigger a transaction.
-
-## Decision checkpoint
-
-Normalization test — Use relative dates, time zones, homophones and spoken punctuations. Assert canonical values round-trip with spoken confirmation and reject impossible dates, times and account formats.
-
-## Common questions and worked examples
 
 Inverse text normalization (ITN) maps spoken forms to standard text/numeric values; text normalization converts written forms into speakable form for TTS. Only consequential/uncertain fields need explicit confirmation. Resolve tomorrow/next Friday using verified reference date, user timezone and locale; ambiguity still clarify.
 
 DTMF can improve exact digit entry and reduce ASR errors for sensitive values, but approved secure collection, masking/recording settings and payment rules matter; never assume digits inherently safe. Example 'one oh five' may be 105, 1:05 or ID: use field schema and verify. Test relative dates, timezones, corrections, leading zeros and keypad events.
 
-### Reproducible calculation and test
+## Run the calculation
 
 Normalize a fixed-width digit string while preserving leading zeros; reject incomplete fields.
 
@@ -40,6 +30,8 @@ def normalize_id(spoken_digits):
 assert normalize_id(["00", "12", "34", "56"]) == "00123456"
 ```
 
-## Applied example verification
+'Next Friday at two' is ambiguous without reference date, timezone and AM/PM. Resolve with trusted context or ask clarification; validate business hours. Do not let a guessed field silently trigger a transaction.
 
-- Maintain original utterance, normalized candidate, locale, confidence and confirmation status for each field. Resolve relative dates explicitly; use country-aware phone validation and spell-back confusing names/email. Schema validity cannot establish correct identity; confirm sensitive identifiers and exact tool arguments.
+## Normalization test
+
+Use relative dates, time zones, homophones and spoken punctuations. Assert canonical values round-trip with spoken confirmation and reject impossible dates, times and account formats.

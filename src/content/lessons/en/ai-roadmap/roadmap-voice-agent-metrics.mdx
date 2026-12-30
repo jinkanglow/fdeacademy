@@ -9,25 +9,15 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-simulated
 status: reviewed
 ---
 
-## Underlying mechanism
+For 1000 eligible calls with 600 completed, 200 transferred and 200 unresolved, completion 60% and transfer 20%. At total cost 90 dollars, cost/completed=0.15 dollars. Include eligible denominator, user cohort, p50/p95/p99 latency, cutoff and interruption errors, WER and critical fields. Segment by channel and version to avoid aggregate masking.
 
 Track call arrival/connect rates, WER, critical-field correctness, first audio/useful response, p95, false endpoints, interruptions, resolution, transfers, repeat contacts and cost. High containment can hide unsuccessful calls or repeat contact.
-
-## Customer decision and evidence
-
-Compare two releases by verified resolution and repeat contact, not containment alone. Segment by language, use case and acoustic conditions. Set launch gates on safety and p95 and assign owners for alerts.
-
-## Decision checkpoint
-
-Decision dashboard — Partition denominator by connected/eligible calls, task type and release. Resolution includes verified downstream result and repeat contact. Use p95 latency and failure counts to trigger owner response.
-
-## Common questions and worked examples
 
 Response target depends on task/interaction, measure from actual end of speech to useful audible response. Containment counts no human escalation, whereas task completion requires verified requested result; unresolved hangups can falsely inflate containment. Short average handle time may mean premature failure, so compare resolution and repeat contact.
 
 Cost/completed task includes failures and transfers in cost numerator, divides verified resolutions, unlike per-call pricing. Example 100 calls cost 50, 80 self-contained, only 55 verified resolved: containment80%, resolution55%, cost/resolution≈.91. Track latency P95, exact fields, risk and cost by call class.
 
-### Reproducible calculation and test
+## Run the calculation
 
 A high containment rate can coexist with low task completion. Denominators must be explicit.
 
@@ -37,6 +27,8 @@ assert no_transfer/connected == .8
 assert verified/connected == .55
 ```
 
-## Applied example verification
+Compare two releases by verified resolution and repeat contact, not containment alone. Segment by language, use case and acoustic conditions. Set launch gates on safety and p95 and assign owners for alerts.
 
-- For 1000 eligible calls with 600 completed, 200 transferred and 200 unresolved, completion 60% and transfer 20%. At total cost 90 dollars, cost/completed=0.15 dollars. Include eligible denominator, user cohort, p50/p95/p99 latency, cutoff and interruption errors, WER and critical fields. Segment by channel and version to avoid aggregate masking.
+## Decision dashboard
+
+Partition denominator by connected/eligible calls, task type and release. Resolution includes verified downstream result and repeat contact. Use p95 latency and failure counts to trigger owner response.

@@ -6,21 +6,21 @@ order: 1
 difficulty: intermediate
 estimatedMinutes: 22
 related: [stakeholder-mapping, requirements-to-solution]
-status: demonstration
+status: reviewed
 ---
 
-调研要确认问题是否值得投入工程资源。承诺开发前检查真实工作、历史尝试、损失证据与变更权限。战略重点缺乏实际运营责任人也意味着没有上线方向。
+“订单总是超时。”请对方打开最近一笔。看完订单记录再聊仪表盘。
 
 ## 为什么发现如此重要
 
-客户可能在问题尚未弄清前就先描述方案。“我们需要一个仪表盘”是一个提议；底层问题可能是决策延迟、责任不清或数据不可靠。“我们需要一个 AI 助手”同样只是一个假设。应从请求回溯到可观察的工作及其后果，再决定采用什么技术。
-
-跳过发现可能造成昂贵返工，但发现本身也有成本。围绕风险最大的假设设定时间范围，寻找足以改变决策的证据。如果访谈重复同一偏差样本，或没有检验重要的不确定性，访谈更多人也不会自动让结论更可靠。
+调度经理看到的是发货晚了，经办人看到的是订单还在等授信审批。分别问他们最早什么时候能动手处理。
 
 ## 发现框架的五个维度
 
+沿着同一笔订单做下面五项核查。笔记里记下订单号，让同事能重走一遍交接过程。
+
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="slc-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#3a2818"/></linearGradient>
     <linearGradient id="slc-water" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2a6a9a" stop-opacity="0.6"/><stop offset="100%" stop-color="#1a3a5a" stop-opacity="0.3"/></linearGradient>
@@ -32,7 +32,7 @@ status: demonstration
     <path d="M-260,-28 L-80,-88 L260,28 L80,88 Z" fill="url(#slc-water)" opacity="0.4"/>
     {[-160,-60,40,140].map((x, i) => {
       const labels = ['干系人', '问题', '证据', '优先级'];
-      const colors = ['#4a9eff', '#4aff8b', '#ffe87a', '#c8a84a'];
+      const colors = ['#62d2bd', '#3ddc84', '#ffe87a', '#c8a84a'];
       const ox = x * 0.7;
       const oy = x * 0.35;
       return (
@@ -48,88 +48,68 @@ status: demonstration
     <circle cx="78" cy="82" r="3" fill="#ffe87a" stroke="#c8a84a" stroke-width="0.4"/>
     <circle cx="95" cy="74" r="2.5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
   </g>
-  <path d="M60,160 Q80,180 100,190" fill="none" stroke="#4a9eff" stroke-width="2" stroke-dasharray="4,3" opacity="0.5"/>
-  <text x="40" y="155" font-family="monospace" font-size="7" fill="#4a9eff">提问</text>
+  <path d="M60,160 Q80,180 100,190" fill="none" stroke="#62d2bd" stroke-width="2" stroke-dasharray="4,3" opacity="0.5"/>
+  <text x="40" y="155" font-family="monospace" font-size="7" fill="#62d2bd">提问</text>
   <text x="520" y="400" font-family="monospace" font-size="7" fill="#c8a84a">已验证洞察</text>
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 2</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">发现淘金槽</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">提问像水一样流过四道挡板——每个阶段捕获并验证不同类型的洞察</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">干系人 · 问题 · 证据 · 优先级</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">图 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">发现淘金槽</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">提问像水一样流过四道挡板——每个阶段捕获并验证不同类型的洞察</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">干系人 · 问题 · 证据 · 优先级</text>
 </svg>
 <figcaption>发现过程如淘金者的淘金槽：提问像水一样流入，通过四道挡板——干系人识别、问题界定、证据收集和优先级排序。金块（已验证洞察）在每个阶段沉积并在出口汇聚。</figcaption>
 </figure>
 
-### 1. 干系人识别
+<div className="discovery-framework">
 
-找出所有与问题相关的人：每天经历这个问题的人、管理团队的人，以及会批准或阻止方案的人。对每个干系人，了解他们的角色、痛点、成功指标和影响力。
+### 干系人识别
 
-不要仅依赖邀请你参与项目的人来描述所有干系人。那个每天花两小时手工对账的采购专员可能不在会议室里，但他们的工作流可能正是问题的核心。
+谁能解除冻结？即使项目负责人没邀请这位同事，也要找到他。
 
-### 2. 流程观察
+### 流程观察
 
-观察人们做实际工作的过程。不是演示，不是理想路径的讲解——而是真实的工作，包括异常处理、变通手段和从未出现在流程文档中的手动步骤。
+看经办人处理一笔冻结订单。系统页面缺了什么信息，得靠哪张表格补上？
 
-问："给我看看上次这个情况发生时你们怎么处理的。"一个具体的近期案例比任何笼统描述都更有价值。记录人们在哪里切换系统、在哪里等待、在哪里做判断决策、在哪里出错。
+### 数据全景评估
 
-### 3. 数据全景评估
+对比授信系统的放行时间和调度收到通知的时间。先核对时区，再判断中间有没有延误。
 
-映射持有相关数据的系统：数据从哪里产生、如何流转、经历了什么转换、最终到达哪里。识别数据质量问题、访问限制和集成节点。这个评估决定了什么在技术上可行，什么需要基础设施层面的工作。
+### 约束识别
 
-### 4. 约束识别
+问清超过哪条额度线要加签。拿到规则，再找一笔刚好低于额度的订单做对照。
 
-每个客户环境都有限制可行方案的约束条件：
+### 成功标准定义
 
-- **技术约束** — 无法修改的遗留系统、安全策略、网络限制、合规要求
-- **组织约束** — 预算、时间线、可用人员、变革容忍度、采购流程
-- **政治约束** — 相互竞争的优先级、部门领地意识、曾经失败的项目导致的干系人怀疑
+约定截止时间和适用订单范围。统计逾期比例时，把截止后仍在等待的订单也算进去。
 
-明确记录约束条件。一个忽视约束的方案，无论技术质量多高都会失败。
-
-### 5. 成功标准定义
-
-在提出任何方案之前，与客户就"成功是什么样子"达成一致。定义可衡量的结果：节省的时间、减少的错误、加速的决策、获取的收入。避免模糊的成功标准如"提升效率"——它们使日后无法证明价值。
+</div>
 
 ## 在投入开发前验证优先级
 
-问题可解决，并不代表它必然值得投入或能够部署。确认它对应哪项当前业务优先事项、谁能赞助这项变更、谁负责相关流程，以及谁可能阻止数据访问或上线。请赞助人把项目与近期的具体目标联系起来，并说明自己能批准哪些资源或决策。如果项目没有明确负责人，或尚无可信路径通过安全、法务、运营和采购评审，应先将其记录为交付风险，而不是因为技术可行就直接决定开发。
-
-用过去发生的行为作为证据。请一线人员逐步讲述最近一次案例；在权限允许时，现场观察真实案例。比较正式流程与实际工作中的变通方式、队列等待、异常处理和工具使用。把客户提出的方案与问题陈述分开：“增加 AI 助手”是一个提议；反复返工或未达到服务目标才是需要调查的证据。
-
-最终决定可以是开发、缩小验证范围、不使用 AI 的流程改进，或不继续推进。发现阶段的成功标准是：团队能说明所选问题为何重要、有哪些证据支持，以及还有什么未解决条件可能阻碍交付。
+调出一周的逾期订单。只有一笔在等授信审批的话，先比较这笔损失和错过揽收的损失，再安排开发。
 
 ## 设计能够产生证据的问题
 
-准备一份精简的学习议程，而不是推销材料。列出少数会改变决策的不确定因素：问题发生频率、当前处理方式、成本或后果、流程负责人、过去尝试过什么，以及变更受阻的原因。按决策影响和不确定程度排序，不要试图在一次会谈中验证所有功能想法。
-
-询问最近一次具体事件，让对方按过程回忆：“最近一次发生这种情况是什么时候？是什么触发的？接下来你做了什么？涉及哪些系统或人员？每一步花了多久？出错时发生了什么？”沿着时间线追问；在获得许可时查看相关材料或观察实际工作。具体回忆仍可能不准确，但通常比对想象中的未来做预测更有信息量。
-
-避免引导对方表示礼貌、赞同或猜测的问题，例如“你会用这个吗？”“你喜欢我们的想法吗？”和“你愿意为它付费吗？”赞美和笼统的热情是弱信号，因为表达它们几乎不需要付出。改为中性询问当前行为、替代办法、后果、决策权，以及过去投入的资金或精力。先介绍方案再让对方确认，会锚定答案，并掩盖其他解释。
-
-让对话保持平衡。询问什么情况下问题并不重要、它何时没有发生、哪些变通办法可以接受，以及什么证据与最初说法矛盾。沉默和开放式问题往往比连续的诱导式是非题更能揭示信息。坦诚说明你正在了解情况，并未承诺功能或交付日期。不要施压要求参与者泄露受限数据，也不要要求他们赞同项目发起人的判断。
+“上次不得不给调度打电话时，出了什么事？”接着看经办人发的消息，以及哪条回复让工作能继续。
 
 ## 谨慎解读承诺与推进信号
 
-区分**兴趣、证据和承诺**。“听起来有用”是兴趣。对方讲述近期案例、展示可观察流程或记录，属于证据。与流程负责人安排后续、授权数据访问、投入试点人员时间或批准预算，属于承诺。承诺因占用稀缺资源而是更强信号，但仍不能证明产品与市场契合，也不能保证采用。
-
-请求能检验最大风险假设的最小下一步：获准观察流程、提供脱敏样本、引荐真正的操作者或审批人，或开展由明确负责人和成功度量支持的限时试点。如果对方无法承诺，弄清阻碍它的是哪项决策、权限、风险或竞争优先事项。不要把“现在不行”一概当成问题不存在；这可能揭示时机或治理限制。同样，也不要把每次拒绝都解释成采购流程问题。记录行为实际支持什么结论，以及还有哪些未知。
+经理约好了授信团队的时间，这项承诺可以核实。确认谁带审批记录，什么时候到。
 
 ## 记录证据，不把个案当总体事实
 
-每次会谈后尽快记录参与者的角色和背景、所回忆案例的情境与时间、观察事实和转述事实的区别、频率与影响估计、当前变通办法、过去尝试、决策权、承诺、矛盾信息和未解问题。把直接引语与自己的解释分开。还要记录参与者如何被招募、哪些受影响岗位缺席；只访谈容易接触且热情的支持者，可能系统性夸大需求。
-
-跨案例和群体比较证据。不要把一个戏剧性故事变成普遍程度估算。频率、数量、成本和错误率应尽量通过记录或运营指标核实，并注明分母和时间窗口。寻找反例、用其他方式解决问题的用户，以及已放弃该流程的人。一次访谈可以揭示问题机制，却很少足以证明这种机制有多普遍。
-
-每轮发现结束时维护一份决策记录：当前问题假设、支持和反驳证据、置信程度、未解决假设、成本最低且信息量最大的下一项测试、负责人，以及停止/重审条件。只有当问题和受影响流程已有足够证据、责任人有权采取行动，并且数据访问、安全、运营与成功度量都有可信路径时，才推进开发。否则应缩小测试、解决阻碍、继续发现或停止。这样，“暂不开发”是有依据的结论，而不是迟迟不做决定。
+把经办人的说法和时间戳分开记。两者对不上，就查系统记的是做决定的时间，还是后来发通知的时间。
 
 ## 发现阶段的产出
 
+给调度团队一份简短的案件时间线和同类延误的数量。没查清的问题写明由谁回答。
+
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="dft-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
   </defs>
   <g transform="translate(360,350)">
-    <ellipse cx="0" cy="20" rx="280" ry="30" fill="#080c12" opacity="0.4"/>
+    <ellipse cx="0" cy="20" rx="280" ry="30" fill="#081012" opacity="0.4"/>
     <path d="M-260,-10 L0,-75 L260,-10 L0,55 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
     <path d="M-260,-10 L-260,10 L0,75 L0,55 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
     <path d="M260,-10 L260,10 L0,75 L0,55 Z" fill="#3a2820" stroke="#2a1810" stroke-width="0.5"/>
@@ -141,12 +121,12 @@ status: demonstration
     <path d="M-120,10 L20,-35 L160,10 L20,55 Z" fill="#d8d0c0" stroke="#b0a890" stroke-width="0.4"/>
     <path d="M-110,0 L30,-45 L150,0 L10,45 Z" fill="#e0d8c8" stroke="#b0a890" stroke-width="0.4"/>
     <path d="M-100,-10 L40,-55 L140,-10 L0,35 Z" fill="#e8e0d0" stroke="#c0b8a0" stroke-width="0.4"/>
-    <circle cx="20" cy="-15" r="3" fill="#4a9eff" opacity="0.5"/>
+    <circle cx="20" cy="-15" r="3" fill="#62d2bd" opacity="0.5"/>
     <circle cx="60" cy="-25" r="3" fill="#ffe87a" opacity="0.5"/>
   </g>
   <g transform="translate(180,250)">
-    <rect x="-80" y="-2" width="160" height="4" rx="1" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
-    <rect x="-80" y="-12" width="8" height="24" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <rect x="-80" y="-2" width="160" height="4" rx="1" fill="#4a7078" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-80" y="-12" width="8" height="24" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
   </g>
   <g transform="translate(500,220)">
     <path d="M-50,0 Q-50,-40 0,-50 Q50,-40 50,0 Z" fill="none" stroke="url(#dft-brass)" stroke-width="2.5"/>
@@ -157,37 +137,21 @@ status: demonstration
   <g transform="translate(560,310)">
     <ellipse cx="0" cy="0" rx="14" ry="7" fill="#2a2a2a" stroke="#1a1a1a" stroke-width="0.4"/>
     <ellipse cx="0" cy="-3" rx="14" ry="7" fill="#3a3a3a" stroke="#2a2a2a" stroke-width="0.4"/>
-    <ellipse cx="0" cy="-3" rx="8" ry="4" fill="#1a2a4a" stroke="#2a3040" stroke-width="0.3"/>
+    <ellipse cx="0" cy="-3" rx="8" ry="4" fill="#1a2a4a" stroke="#243438" stroke-width="0.3"/>
     <line x1="5" y1="-10" x2="30" y2="-60" stroke="#c0b8a0" stroke-width="1.5" stroke-linecap="round"/>
     <path d="M30,-60 L35,-70 L28,-62 Z" fill="#c0b8a0" stroke="#a0988a" stroke-width="0.3"/>
   </g>
-  <text x="150" y="345" font-family="monospace" font-size="6" fill="#5a6b80">干系人地图</text>
-  <text x="170" y="330" font-family="monospace" font-size="6" fill="#5a6b80">流程地图</text>
-  <text x="190" y="315" font-family="monospace" font-size="6" fill="#4a9eff">优先级矩阵</text>
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 3</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">制图师的桌面</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">发现产出分层地图——干系人、流程和优先级——用精密仪器绘制</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">绘图 · 测量 · 记录 · 决策</text>
+  <text x="150" y="345" font-family="monospace" font-size="6" fill="#4a7078">干系人地图</text>
+  <text x="170" y="330" font-family="monospace" font-size="6" fill="#4a7078">流程地图</text>
+  <text x="190" y="315" font-family="monospace" font-size="6" fill="#62d2bd">优先级矩阵</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">图 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">制图师的桌面</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">发现产出分层地图——干系人、流程和优先级——用精密仪器绘制</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">绘图 · 测量 · 记录 · 决策</text>
 </svg>
 <figcaption>发现产出如制图师的绘图桌：黄铜量角器和丁字尺旁是层叠的地图——干系人地图、流程地图和优先级矩阵。墨水瓶和羽毛笔代表让发现成果持久的文档工作。</figcaption>
 </figure>
 
-一个完整的发现阶段应产出：
-
-- 标注角色、需求和影响力的干系人地图
-- 标注痛点的当前状态流程图
-- 显示系统、数据流和质量问题的数据全景图
-- 记录技术、组织和政治限制的约束清单
-- 带有基线度量值的商定成功标准
-
-这些产出将成为方案设计的基础，也是交付时证明价值的依据。
-
 ## 常见的发现错误
 
-**接受第一个描述。** 最初的问题陈述是起点，不是答案。持续追问"为什么"，直到触及运营层面的影响。
-
-**只和管理层交谈。** 管理层描述的是他们想解决的问题。一线员工描述的是实际存在的问题。两者都要交谈。
-
-**跳过数据评估。** 许多看似可行的方案，当你发现所需数据不存在、不可靠或被锁在没有 API 的系统中时，就变得不可能了。
-
-**在发现阶段就提出方案。** 抵制一边学习一边设计的冲动。过早的方案会锚定对话方向，阻碍你看到问题的全貌。
+提议做仪表盘之前，先问经办人早点收到提醒能做什么。只有授信团队能解冻，就先把提醒发给他们试试。

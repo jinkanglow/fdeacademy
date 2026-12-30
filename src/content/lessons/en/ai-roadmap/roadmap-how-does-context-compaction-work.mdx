@@ -9,25 +9,15 @@ related: [training-and-context-mechanics, agent-execution-and-harness, roadmap-p
 status: reviewed
 ---
 
-## Underlying mechanism
+With an 8000-token window and 1500 reserved output/tool budget, trigger compaction before the remaining 6500 input budget is exhausted. Compress 3000 old tokens to 300, retain immutable goals, decisions, file references and unresolved items, and preserve access to source records. Test exact constraints before and after repeated compactions and measure summary drift.
 
 Compaction replaces long histories with summaries or selectively retained items. Compression can drop negation, approvals and unresolved commitments. Durable transaction state must be reconstructable independent of a summary.
-
-## Customer decision and evidence
-
-If user confirms Tuesday then corrects to Thursday, preserve latest confirmed version and invalidate the first. Test compacted vs full conversation on pending actions and permissions. Use exact stored facts for decisions and summarize low-impact discussion.
-
-## Decision checkpoint
-
-Recovery test — Force compaction immediately before tool submission and after a user correction. Assert exact current version, confirmation status and unresolved task survive rehydration.
-
-## Common questions and worked examples
 
 A sliding window drops older entries; compaction selectively summarizes or preserves useful information, so it is lossy unless exact facts are kept separately. Trigger based on token pressure, task milestones or measured degradation, not a universal interval. Do not summarize away confirmed IDs, consent, pending effects, policy conditions or exact source text needed for a decision.
 
 Compaction may reduce subsequent input tokens but requires its own compute and can introduce rework. Example after 20 turns, preserve structured latest appointment date and approval version, retain last relevant turns, summarize resolved small talk and rehydrate source evidence on demand. Force compaction during correction and after tool submission; assert state and outcome consistency.
 
-### Reproducible calculation and test
+## Run the calculation
 
 Store approved fields outside lossy text summaries and invalidate confirmation on changes.
 
@@ -41,6 +31,8 @@ assert state["date"] == "Thursday"
 assert not state["confirmed"]
 ```
 
-## Applied example verification
+If user confirms Tuesday then corrects to Thursday, preserve latest confirmed version and invalidate the first. Test compacted vs full conversation on pending actions and permissions. Use exact stored facts for decisions and summarize low-impact discussion.
 
-- With an 8000-token window and 1500 reserved output/tool budget, trigger compaction before the remaining 6500 input budget is exhausted. Compress 3000 old tokens to 300, retain immutable goals, decisions, file references and unresolved items, and preserve access to source records. Test exact constraints before and after repeated compactions and measure summary drift.
+## Recovery test
+
+Force compaction immediately before tool submission and after a user correction. Assert exact current version, confirmation status and unresolved task survive rehydration.

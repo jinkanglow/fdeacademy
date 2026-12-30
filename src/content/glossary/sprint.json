@@ -1,8 +1,11 @@
 {
   "term": "Sprint",
-  "definition": "A fixed-length iteration in agile development during which a team commits to completing a defined set of work.",
+  "definition": "A fixed period in which a team works toward a shared goal. In a two-week sprint, the goal might be to let customers track a shipment from dispatch to delivery.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "迭代冲刺",
-  "definition_zh": "敏捷开发中固定时间周期（通常1-4周）的工作单元，团队在此期间完成一组预定目标。"
+  "definition_zh": "团队围绕共同目标工作的固定周期。例如用两周让客户能从发货到签收全程查询物流。",
+  "relatedLessons": [
+    "project-delivery"
+  ]
 }

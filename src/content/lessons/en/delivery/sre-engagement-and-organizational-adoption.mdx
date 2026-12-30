@@ -9,6 +9,76 @@ related: [devops-organization-and-operating-model, change-leadership-and-mobiliz
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="seo-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,400)">
+    <ellipse cx="0" cy="8" rx="290" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-270,0 L0,-55 L270,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-270,0 L-270,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M270,0 L270,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* PODIUM — center */}
+  <g transform="translate(360,280)">
+    {/* Podium body */}
+    <path d="M-35,-60 L0,-78 L35,-60 L0,-42 Z" fill="#6a5040" stroke="#4a3028" stroke-width="0.5"/>
+    <path d="M-35,-60 L-35,10 L0,28 L0,-42 Z" fill="#5a4030" stroke="#4a3028" stroke-width="0.5"/>
+    <path d="M35,-60 L35,10 L0,28 L0,-42 Z" fill="#4a3028" stroke="#4a3028" stroke-width="0.5"/>
+    {/* Emblem */}
+    <circle cx="0" cy="-15" r="10" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <text x="0" y="-12" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd" font-weight="bold">SRE</text>
+    {/* Microphone */}
+    <line x1="0" y1="-78" x2="0" y2="-100" stroke="#4a7078" stroke-width="1.5"/>
+    <circle cx="0" cy="-104" r="5" fill="#345258" stroke="#4a7078" stroke-width="0.5"/>
+  </g>
+
+  {/* ADOPTION CURVE BANNER — behind podium */}
+  <g transform="translate(360,140)">
+    <rect x="-180" y="-40" width="360" height="70" rx="4" fill="#1a2a2e" stroke="#243438" stroke-width="0.5"/>
+    {/* S-curve */}
+    <path d="M-160,20 C-140,18 -100,16 -60,10 C-20,4 20,-15 60,-25 C100,-30 140,-32 160,-32" fill="none" stroke="#62d2bd" stroke-width="2"/>
+    {/* Phase labels */}
+    <text x="-120" y="-24" font-family="monospace" font-size="5" fill="#ff7a5c">INNOVATORS</text>
+    <text x="-40" y="-24" font-family="monospace" font-size="5" fill="#c8a84a">EARLY</text>
+    <text x="30" y="-24" font-family="monospace" font-size="5" fill="#62d2bd">MAJORITY</text>
+    <text x="120" y="-24" font-family="monospace" font-size="5" fill="#3ddc84">LATE</text>
+    {/* Chasm marker */}
+    <line x1="-20" y1="-18" x2="-20" y2="24" stroke="#ff7a5c" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="-20" y="32" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff7a5c">CHASM</text>
+  </g>
+
+  {/* AUDIENCE SEATS */}
+  <g transform="translate(180,330)">
+    <rect x="-15" y="-8" width="30" height="14" rx="3" fill="#345258" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="1" text-anchor="middle" font-family="monospace" font-size="5" fill="#62d2bd">DEV</text>
+  </g>
+  <g transform="translate(260,350)">
+    <rect x="-15" y="-8" width="30" height="14" rx="3" fill="#345258" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="1" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">PM</text>
+  </g>
+  <g transform="translate(460,350)">
+    <rect x="-15" y="-8" width="30" height="14" rx="3" fill="#345258" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="1" text-anchor="middle" font-family="monospace" font-size="5" fill="#62d2bd">OPS</text>
+  </g>
+  <g transform="translate(540,330)">
+    <rect x="-15" y="-8" width="30" height="14" rx="3" fill="#345258" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="1" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">EXEC</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">SRE TOWN HALL</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Engage → cross the chasm → majority adoption → partnership</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">engage · partner · sustain</text>
+</svg>
+<figcaption>An SRE town hall: the podium represents the SRE team presenting its value proposition. The adoption curve banner shows the journey from innovators through the chasm to majority adoption. Dev, PM, Ops and Executive seats represent the stakeholder audience.</figcaption>
+</figure>
+
 ## SRE is a service relationship
 
 Reliability responsibilities must match authority, skills and resources. A development team can practice SRE without a dedicated SRE role. A specialist team can consult, co-design, embed temporarily or assume operational responsibility after readiness. Select engagement by service criticality, complexity, maturity, workload and business value. Define shared SLOs, boundaries, technical debt actions, engagement exit criteria and service ownership. Avoid treating SRE as a ticket queue for all unwanted work.
@@ -24,8 +94,6 @@ A platform's reliability depends on customer integration. Share SLI definitions,
 Start with practices and mandate; hire or develop engineers with software and operations skills. Establish sustainable workload, peer learning, training, parity across geographic locations and clear handoff. Split teams by coherent service ownership or complexity; avoid creating permanent overnight-only groups with unequal opportunities. Shared missions and exchange programs spread knowledge. Reassess funding and capacity as engagement expands.
 
 Use change frameworks from existing curriculum: Lewin prepares/change/stabilizes conditions; 7-S examines organizational alignment; Kotter mobilizes leaders; ADKAR diagnoses individual barriers; PDCA tests iterative improvements. These lenses address different units of change and are complementary. Observe actual adoption and reliability outcomes.
-
-## Judgment exercise
 
 A customer asks SRE to own an unstable service. Draft an engagement contract with SLOs, current toil, readiness gates, engineering responsibilities, improvement milestones and exit criteria. Include customer dependency tests, escalation and service reviews. Decide whether to consult, embed or accept operational ownership based on evidence, rather than an arbitrary organizational label.
 

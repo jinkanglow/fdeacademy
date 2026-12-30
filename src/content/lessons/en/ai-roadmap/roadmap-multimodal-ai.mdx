@@ -9,24 +9,14 @@ related: [model-selection-and-inference, model-runtime-and-adaptation, roadmap-m
 status: reviewed
 ---
 
-## Underlying mechanism
+Build a visual inspection benchmark with image-only, text-only and paired inputs. Compare image-to-text extraction, text-to-image generation, audio transcription and shared-space retrieval using distinct rubrics. Include missing, contradictory and degraded modalities; for item counts compare ground-truth annotations and record abstention.
 
 Modalities have distinct representations and error mechanisms. A multimodal model encodes text, images, audio or video and fuses representations or conditions generation. Cross-modal alignment enables useful tasks but exact extraction may require specialized parsing.
-
-## Customer decision and evidence
-
-For a scanned invoice, compare VLM extraction with OCR plus table parsing; evaluate amounts, currency and row associations rather than caption quality. Preserve page/image provenance and route uncertain fields to human verification.
-
-## Decision checkpoint
-
-Acceptance — Check modality-specific error rates plus cross-modal consistency. A correct caption with wrong invoice row association fails the business contract; choose a specialized parser or human review when needed.
-
-## Common questions and worked examples
 
 A text classifier outputting a text label is still text modality; multimodality involves distinct modalities such as image, audio, video, text or sensor data. A speech recognizer such as Whisper maps audio to text and can be viewed as cross-modal in that sense; terminology varies when a model specializes in recognition rather than general multimodal interaction. Learned alignment may use paired data, contrastive objectives or joint instruction training.
 
 Extra modalities can improve evidence or introduce noise, cost and attack surface. For video maintenance tasks, compare single image, sensor readings and combined model against exact failure labels; preserve time alignment and test missing/corrupt modalities.
 
-## Applied example verification
+For a scanned invoice, compare VLM extraction with OCR plus table parsing; evaluate amounts, currency and row associations rather than caption quality. Preserve page/image provenance and route uncertain fields to human verification.
 
-- Build a visual inspection benchmark with image-only, text-only and paired inputs. Compare image-to-text extraction, text-to-image generation, audio transcription and shared-space retrieval using distinct rubrics. Include missing, contradictory and degraded modalities; for item counts compare ground-truth annotations and record abstention.
+Check modality-specific error rates plus cross-modal consistency. A correct caption with wrong invoice row association fails the business contract; choose a specialized parser or human review when needed.

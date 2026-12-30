@@ -9,24 +9,16 @@ related: [model-selection-and-inference, model-runtime-and-adaptation, roadmap-m
 status: reviewed
 ---
 
-## Underlying mechanism
+For a batch of three paired images and captions, normalize projected vectors and form a 3x3 cosine matrix. Symmetric contrastive loss rewards diagonal matches against row and column negatives; duplicate captions may become false negatives. Classify held-out images via text prototypes and test prompt sensitivity, domain shifts and unknown categories.
 
 CLIP-style training aligns matching image and text embeddings through contrastive losses and distinguishes nonmatching pairs. At inference compare image vector to text prompt vectors. Zero-shot categories depend on prompts and pretraining distribution.
-
-## Customer decision and evidence
-
-For visually similar valves, use negative pairs with different specifications. CLIP retrieval can find lookalikes but does not verify a serial number. Measure ranking and category precision under domain shift; combine OCR or structured metadata.
-
-## Decision checkpoint
-
-Evaluation design — For zero-shot categories, vary prompt descriptions, inspect label confusion and evaluate domain-specific hard negatives. A top-ranked class depends on candidate label set, not universal recognition confidence.
-
-## Common questions and worked examples
 
 CLIP encodes image and text, aligns embeddings and can rank or zero-shot classify candidate text descriptions; baseline CLIP is not an image generator or captioning decoder. Natural prompt templates resemble training captions and can shift scores; compare several templates and aggregate only if validated. Text overlaid on an image can dominate representation, a typographic attack; use images with contradictory labels as hard negatives.
 
 Report zero-shot accuracy for exact variant and dataset rather than one transferable ImageNet number. For a simple contrastive batch of N pairs, compute N×N similarities and reward corresponding diagonals relative to mismatched pairs; duplicate semantic positives complicate negatives.
 
-## Applied example verification
+For visually similar valves, use negative pairs with different specifications. CLIP retrieval can find lookalikes but does not verify a serial number. Measure ranking and category precision under domain shift; combine OCR or structured metadata.
 
-- For a batch of three paired images and captions, normalize projected vectors and form a 3x3 cosine matrix. Symmetric contrastive loss rewards diagonal matches against row and column negatives; duplicate captions may become false negatives. Classify held-out images via text prototypes and test prompt sensitivity, domain shifts and unknown categories.
+## Evaluation design
+
+For zero-shot categories, vary prompt descriptions, inspect label confusion and evaluate domain-specific hard negatives. A top-ranked class depends on candidate label set, not universal recognition confidence.

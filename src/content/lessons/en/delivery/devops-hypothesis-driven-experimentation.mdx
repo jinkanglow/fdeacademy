@@ -9,6 +9,74 @@ related: [devops-low-risk-release-patterns, value-quantification, change-adoptio
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="hd-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#62d2bd" stop-opacity="0.3"/><stop offset="100%" stop-color="#62d2bd" stop-opacity="0.05"/></linearGradient>
+    <linearGradient id="hd-flame" x1="0.5" y1="1" x2="0.5" y2="0"><stop offset="0%" stop-color="#ff7a5c"/><stop offset="40%" stop-color="#ffaa00"/><stop offset="100%" stop-color="#ffe87a"/></linearGradient>
+    <linearGradient id="hd-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <filter id="hd-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* LAB BENCH */}
+  <g transform="translate(360,340)">
+    <ellipse cx="0" cy="30" rx="260" ry="40" fill="#081012" opacity="0.4"/>
+    <path d="M-240,-10 L0,-85 L240,-10 L0,65 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-240,-10 L-240,8 L0,83 L0,65 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M240,-10 L240,8 L0,83 L0,65 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-230" y="8" width="6" height="50" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
+    <rect x="224" y="8" width="6" height="50" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+  </g>
+
+  {/* BEAKER 1 — control group */}
+  <g transform="translate(220,260)">
+    <path d="M-18,0 L-22,50 L22,50 L18,0 Z" fill="url(#hd-glass)" stroke="#4a7078" stroke-width="0.5"/>
+    <rect x="-15" y="20" width="30" height="28" fill="#62d2bd" opacity="0.3"/>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">CONTROL</text>
+  </g>
+
+  {/* BEAKER 2 — treatment group */}
+  <g transform="translate(320,245)">
+    <path d="M-18,0 L-22,50 L22,50 L18,0 Z" fill="url(#hd-glass)" stroke="#4a7078" stroke-width="0.5"/>
+    <rect x="-15" y="15" width="30" height="33" fill="#3ddc84" opacity="0.4"/>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="6" fill="#3ddc84">TREATMENT</text>
+  </g>
+
+  {/* BUNSEN BURNER — center */}
+  <g transform="translate(430,290)">
+    <rect x="-8" y="0" width="16" height="40" rx="2" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <ellipse cx="0" cy="0" rx="12" ry="4" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.3"/>
+    {/* Flame */}
+    <ellipse cx="0" cy="-15" rx="6" ry="18" fill="url(#hd-flame)" opacity="0.7" filter="url(#hd-glow)"/>
+    <ellipse cx="0" cy="-18" rx="3" ry="12" fill="#ffe87a" opacity="0.5"/>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff7a5c">HYPOTHESIS</text>
+  </g>
+
+  {/* LAB NOTEBOOK — right side */}
+  <g transform="translate(540,280)">
+    <path d="M-30,-5 L0,-18 L30,-5 L0,8 Z" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <path d="M-30,-5 L-30,5 L0,18 L0,8 Z" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <path d="M30,-5 L30,5 L0,18 L0,8 Z" fill="#d8d0c0" stroke="#c0b8a8" stroke-width="0.3"/>
+    {/* Lines */}
+    <line x1="-22" y1="0" x2="-5" y2="-6" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-22" y1="4" x2="-5" y2="-2" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="5" y1="-10" x2="22" y2="-4" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="5" y1="-6" x2="22" y2="0" stroke="#8a8070" stroke-width="0.4"/>
+    {/* Checkmarks */}
+    <text x="24" y="-3" font-family="monospace" font-size="5" fill="#3ddc84">✓</text>
+    <text x="24" y="1" font-family="monospace" font-size="5" fill="#ff7a5c">✗</text>
+    <text x="0" y="34" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">LAB NOTEBOOK</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">LABORATORY BENCH</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Hypothesis → Control vs Treatment → Measure → Decide</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">hypothesize · experiment · measure</text>
+</svg>
+<figcaption>Hypothesis-driven development as a laboratory bench: beakers hold the control and treatment groups, the Bunsen burner applies the hypothesis under test, and the lab notebook records outcomes with pass/fail criteria. Every feature is an experiment with a falsifiable prediction.</figcaption>
+</figure>
+
 ## A feature is a hypothesis
 
 A request expresses a belief that a change improves an outcome. Before building the full feature, define target population, specific behavior, expected effect, evaluation horizon, success threshold, constraints and stop conditions. Build the smallest reversible intervention that can test the belief. Feature flags can support controlled exposure; they do not automatically provide a valid experiment.
@@ -21,11 +89,7 @@ Control has 1000 eligible cases and 600 successful completions (60%); treatment 
 
 If treatment saves active time but increases incorrect high-priority routing beyond tolerance, stop or redesign. For high-risk situations use offline evaluation, shadow testing or staged supervised pilots when live randomized exposure is inappropriate.
 
-## Judgment checkpoint
-
 For an FDE customer pilot, distinguish technical capability, usability, actual use and outcome. A positive experiment supports a bounded causal claim under its assignment and measurement conditions; scaling to other cohorts needs evidence. A failed hypothesis can be productive learning if it prevents wasted investment. Record the decision to expand, change or stop and retire unused flags.
-
-## Case analysis and visual interpretation
 
 - **Chapter 17 · 01** — Intuit's experimentation history links smaller feedback cycles to learning. Define falsifiable hypothesis, control/treatment allocation, primary outcome, quality guardrails and review horizon. A/B test tooling should separate deploy from exposure and account for user clustering/interference. Compare incremental decision cost and effect size; a correlation is not a causal result.
 

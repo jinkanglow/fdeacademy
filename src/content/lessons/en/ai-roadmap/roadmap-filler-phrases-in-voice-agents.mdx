@@ -9,24 +9,16 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-speculati
 status: reviewed
 ---
 
-## Underlying mechanism
+Race a timer against first substantive response; play a brief truthful acknowledgement only if delay exceeds threshold, record it as heard, cancel on barge-in and suppress repeats. Compare no filler versus timed filler on perceived wait, real TTFA and annoyance; never use filler as evidence of completed tool work.
 
 A short acknowledgement can occupy waiting time while inference or tools run. It improves perceived responsiveness only when truthful and not overused. Generated filler must not imply successful completion or reveal unverified content.
-
-## Customer decision and evidence
-
-Say 'I'm checking availability' after a lookup starts, then report result or timeout. Measure actual first useful response, customer interruptions and repeated contact. Avoid repetitive filler that masks a broken latency budget.
-
-## Decision checkpoint
-
-A/B — Compare no filler, single acknowledgement and repeated progress on abandonment, interruption and resolution. Do not mask indefinite outages; after deadline use transparent failure or escalation.
-
-## Common questions and worked examples
 
 Filler/preamble is a short acknowledgement utterance before or during longer work; it changes perceived response timing, not tool/model execution speed. Repeating identical phrases sounds mechanical and can hide stalled work. Long tool waits need truthful progress, bounded timeout and approved alternative/handoff.
 
 Never promise an action or result not confirmed. Example lookup starts, say 'I'm checking the available slots', after meaningful delay update or report failure; avoid saying 'I booked it' before authoritative commit. Compare no filler/single acknowledgement/progress update on user silence, abandonment and verified completion, rather than credit filler as task success.
 
-## Applied example verification
+Say 'I'm checking availability' after a lookup starts, then report result or timeout. Measure actual first useful response, customer interruptions and repeated contact. Avoid repetitive filler that masks a broken latency budget.
 
-- Race a timer against first substantive response; play a brief truthful acknowledgement only if delay exceeds threshold, record it as heard, cancel on barge-in and suppress repeats. Compare no filler versus timed filler on perceived wait, real TTFA and annoyance; never use filler as evidence of completed tool work.
+## A/B
+
+Compare no filler, single acknowledgement and repeated progress on abandonment, interruption and resolution. Do not mask indefinite outages; after deadline use transparent failure or escalation.

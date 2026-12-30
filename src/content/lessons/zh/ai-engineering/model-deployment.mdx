@@ -9,75 +9,75 @@ related: [model-engineering, rag-architecture]
 status: reviewed
 ---
 
-模型上线意味着在实际需求下承担延迟、容量和成本约束。分别测量提示词处理和逐词生成，根据峰值并发、队列限制与恢复行为确定发布容量。
+离线测试通过的模型，早高峰也可能超时。先约定响应时限、峰值负载和降级方式，再选部署环境。
 
 ## 批量推理 vs 实时推理
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="mdp1-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7a90"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="mdp1-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a8488"/><stop offset="100%" stop-color="#345258"/></linearGradient>
     <linearGradient id="mdp1-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#3a2820"/></linearGradient>
     <linearGradient id="mdp1-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0e8d8"/><stop offset="100%" stop-color="#d8d0c0"/></linearGradient>
   </defs>
   {/* 工作台 */}
   <g transform="translate(360,410)">
-    <ellipse cx="0" cy="12" rx="300" ry="32" fill="#080c12" opacity="0.4"/>
+    <ellipse cx="0" cy="12" rx="300" ry="32" fill="#081012" opacity="0.4"/>
     <path d="M-280,0 L0,-70 L280,0 L0,70 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
     <path d="M-280,0 L-280,12 L0,82 L0,70 Z" fill="#2a1a0a"/>
     <path d="M280,0 L280,12 L0,82 L0,70 Z" fill="#1a0a00"/>
   </g>
   {/* 左：印刷机（批量） */}
   <g transform="translate(180,240)">
-    <path d="M-70,-30 L0,-65 L70,-30 L0,5 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-70,-30 L-70,60 L0,95 L0,5 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M70,-30 L70,60 L0,95 L0,5 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
-    <ellipse cx="-20" cy="-15" rx="30" ry="8" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.4"/>
-    <ellipse cx="-20" cy="5" rx="30" ry="8" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.4"/>
+    <path d="M-70,-30 L0,-65 L70,-30 L0,5 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-70,-30 L-70,60 L0,95 L0,5 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M70,-30 L70,60 L0,95 L0,5 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <ellipse cx="-20" cy="-15" rx="30" ry="8" fill="#4a7078" stroke="#345258" stroke-width="0.4"/>
+    <ellipse cx="-20" cy="5" rx="30" ry="8" fill="#3e6068" stroke="#345258" stroke-width="0.4"/>
     {[0,3,6,9,12].map((y, i) => (
       <rect key={`p${i}`} x="-25" y={40 - y} width="50" height="2.5" rx="0.5" fill="#f0e8d8" opacity={0.9 - i * 0.1} stroke="#c0b8a8" stroke-width="0.2"/>
     ))}
-    <circle cx="55" cy="-10" r="12" fill="none" stroke="#6a7a90" stroke-width="2"/>
-    <circle cx="55" cy="-10" r="3" fill="#5a6b80"/>
-    <line x1="55" y1="-10" x2="55" y2="-22" stroke="#6a7a90" stroke-width="1.5"/>
-    <text x="0" y="115" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a9eff">批量</text>
-    <text x="0" y="126" text-anchor="middle" font-family="monospace" font-size="6" fill="#3d4a5c">一次性处理全部</text>
+    <circle cx="55" cy="-10" r="12" fill="none" stroke="#5a8488" stroke-width="2"/>
+    <circle cx="55" cy="-10" r="3" fill="#4a7078"/>
+    <line x1="55" y1="-10" x2="55" y2="-22" stroke="#5a8488" stroke-width="1.5"/>
+    <text x="0" y="115" text-anchor="middle" font-family="monospace" font-size="8" fill="#62d2bd">批量</text>
+    <text x="0" y="126" text-anchor="middle" font-family="monospace" font-size="6" fill="#345258">一次性处理全部</text>
   </g>
   {/* 右：电报机（实时） */}
   <g transform="translate(540,240)">
     <path d="M-50,-5 L0,-30 L50,-5 L0,20 Z" fill="url(#mdp1-wood)" stroke="#3a2820" stroke-width="0.4"/>
     <path d="M-50,-5 L-50,5 L0,30 L0,20 Z" fill="#3a2820"/>
     <path d="M50,-5 L50,5 L0,30 L0,20 Z" fill="#2a1810"/>
-    <rect x="-3" y="-70" width="6" height="65" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.4"/>
+    <rect x="-3" y="-70" width="6" height="65" fill="#4a7078" stroke="#345258" stroke-width="0.4"/>
     <line x1="-30" y1="-15" x2="30" y2="-15" stroke="#c8a84a" stroke-width="2.5" stroke-linecap="round"/>
     <circle cx="-30" cy="-15" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
-    <rect x="-8" y="-55" width="16" height="20" rx="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
-    <line x1="-6" y1="-50" x2="6" y2="-50" stroke="#6a7a90" stroke-width="0.5"/>
-    <line x1="-6" y1="-45" x2="6" y2="-45" stroke="#6a7a90" stroke-width="0.5"/>
-    <line x1="-6" y1="-40" x2="6" y2="-40" stroke="#6a7a90" stroke-width="0.5"/>
+    <rect x="-8" y="-55" width="16" height="20" rx="2" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <line x1="-6" y1="-50" x2="6" y2="-50" stroke="#5a8488" stroke-width="0.5"/>
+    <line x1="-6" y1="-45" x2="6" y2="-45" stroke="#5a8488" stroke-width="0.5"/>
+    <line x1="-6" y1="-40" x2="6" y2="-40" stroke="#5a8488" stroke-width="0.5"/>
     <path d="M8,-45 Q40,-50 50,-70" fill="none" stroke="#ffe87a" stroke-width="1" stroke-dasharray="3,2"/>
     <rect x="-35" y="0" width="70" height="3" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.2"/>
-    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="8" fill="#4aff8b">实时</text>
-    <text x="0" y="61" text-anchor="middle" font-family="monospace" font-size="6" fill="#3d4a5c">逐个处理</text>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="8" fill="#3ddc84">实时</text>
+    <text x="0" y="61" text-anchor="middle" font-family="monospace" font-size="6" fill="#345258">逐个处理</text>
   </g>
   {/* 中间：分拣柜 */}
   <g transform="translate(360,330)">
-    <path d="M-35,-20 L0,-38 L35,-20 L0,-2 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
-    <path d="M-35,-20 L-35,20 L0,38 L0,-2 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <path d="M35,-20 L35,20 L0,38 L0,-2 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M-35,-20 L0,-38 L35,-20 L0,-2 Z" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <path d="M-35,-20 L-35,20 L0,38 L0,-2 Z" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <path d="M35,-20 L35,20 L0,38 L0,-2 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
     {[-12,-2,8].map((y, i) => (
-      <path key={`s${i}`} d={`M-28,${y} L0,${y - 12} L28,${y} L0,${y + 12} Z`} fill="#1e2430" stroke="#2a3040" stroke-width="0.3"/>
+      <path key={`s${i}`} d={`M-28,${y} L0,${y - 12} L28,${y} L0,${y + 12} Z`} fill="#1a2a2e" stroke="#243438" stroke-width="0.3"/>
     ))}
-    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">服务层</text>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">服务层</text>
   </g>
-  <path d="M240,320 Q300,340 330,335" fill="none" stroke="#4a9eff" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
-  <polygon points="330,335 324,330 325,338" fill="#4a9eff" opacity="0.6"/>
-  <path d="M490,320 Q430,340 395,335" fill="none" stroke="#4aff8b" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
-  <polygon points="395,335 401,330 400,338" fill="#4aff8b" opacity="0.6"/>
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 2</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">印刷车间</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">两种推理模式，同一服务层——按延迟和时效需求选择</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">批量 · 实时 · 异步</text>
+  <path d="M240,320 Q300,340 330,335" fill="none" stroke="#62d2bd" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="330,335 324,330 325,338" fill="#62d2bd" opacity="0.6"/>
+  <path d="M490,320 Q430,340 395,335" fill="none" stroke="#3ddc84" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="395,335 401,330 400,338" fill="#3ddc84" opacity="0.6"/>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">图 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">印刷车间</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">两种推理模式，同一服务层——按延迟和时效需求选择</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">批量 · 实时 · 异步</text>
 </svg>
 <figcaption>批量推理与实时推理如同印刷车间：印刷机（左）一次处理整叠纸张，电报机（右）逐条处理消息。两者都将结果送入同一分拣柜（服务层）供消费者使用。</figcaption>
 </figure>
@@ -86,13 +86,13 @@ status: reviewed
 
 **批量推理**按计划处理数据集——每夜、每小时或由数据到达触发。结果存储在数据库或缓存中提供服务。适用于预测不需要反映最新数据、输入集预先已知、延迟不关键的场景。
 
-示例：所有账户的每日欺诈风险评分、每周产品推荐、每夜报表生成。
+示例如，所有账户的每日欺诈风险评分、每周产品推荐、每夜报表生成。
 
 优势：基础设施更简单、更易调试（可以检查整个批次）、大量数据成本效率高、无冷启动延迟。
 
 **在线推理**在请求到达时计算预测。延迟预算取决于用户工作流；交互式生成和同步事务判断有非常不同的要求。不要把某个通用毫秒范围当成普遍目标。
 
-示例：聊天机器人响应、交易提交时的欺诈检查、动态定价。
+示例如，聊天机器人响应、交易提交时的欺诈检查、动态定价。
 
 权衡是基础设施复杂性。在线服务需要容量规划、负载均衡、健康检查、过载处理和延迟监控。批处理只需在处理窗口提供计算能力，并需向消费者呈现结果时效。第三种方式是异步请求/响应：先返回任务 ID，完成后通知用户或供其轮询。它适用于用户无需等待阻塞的长耗时生成，但需要持久任务状态、过期和取消处理，以及重复请求语义。
 
@@ -118,41 +118,41 @@ status: reviewed
 ## 模型发布策略
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="mdp2-rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7a90"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="mdp2-rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a8488"/><stop offset="100%" stop-color="#345258"/></linearGradient>
   </defs>
   {/* 碎石路基 */}
   <g transform="translate(360,350)">
-    <path d="M-320,0 L0,-80 L320,0 L0,80 Z" fill="#1a1a1a" stroke="#0d1117" stroke-width="0.5"/>
+    <path d="M-320,0 L0,-80 L320,0 L0,80 Z" fill="#1a1a1a" stroke="#0a1214" stroke-width="0.5"/>
   </g>
   {/* 主线 */}
-  <line x1="30" y1="300" x2="250" y2="260" stroke="#6a7a90" stroke-width="3"/>
-  <line x1="30" y1="306" x2="250" y2="266" stroke="#5a6b80" stroke-width="3"/>
+  <line x1="30" y1="300" x2="250" y2="260" stroke="#5a8488" stroke-width="3"/>
+  <line x1="30" y1="306" x2="250" y2="266" stroke="#4a7078" stroke-width="3"/>
   {[60,100,140,180,220].map((x, i) => (
     <line key={`m${i}`} x1={x} y1={298 - (x - 30) * 0.182} x2={x + 4} y2={304 - (x - 30) * 0.182 + 6} stroke="#3a2820" stroke-width="2" stroke-linecap="round"/>
   ))}
   <circle cx="260" cy="258" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
   {/* 侧线1：金丝雀 */}
-  <line x1="260" y1="256" x2="500" y2="190" stroke="#4aff8b" stroke-width="2.5"/>
+  <line x1="260" y1="256" x2="500" y2="190" stroke="#3ddc84" stroke-width="2.5"/>
   <line x1="260" y1="262" x2="500" y2="196" stroke="#3a9a5b" stroke-width="2.5"/>
   {[300,350,400,450].map((x, i) => (
     <line key={`c${i}`} x1={x} y1={256 - (x - 260) * 0.275} x2={x + 3} y2={262 - (x - 260) * 0.275 + 5} stroke="#3a2820" stroke-width="1.5"/>
   ))}
-  <circle cx="510" cy="190" r="8" fill="#4aff8b" opacity="0.3"/>
-  <circle cx="510" cy="190" r="4" fill="#4aff8b" opacity="0.7"/>
-  <text x="530" y="186" font-family="monospace" font-size="8" fill="#4aff8b">金丝雀</text>
-  <text x="530" y="198" font-family="monospace" font-size="6" fill="#3d4a5c">1-5% 流量</text>
+  <circle cx="510" cy="190" r="8" fill="#3ddc84" opacity="0.3"/>
+  <circle cx="510" cy="190" r="4" fill="#3ddc84" opacity="0.7"/>
+  <text x="530" y="186" font-family="monospace" font-size="8" fill="#3ddc84">金丝雀</text>
+  <text x="530" y="198" font-family="monospace" font-size="6" fill="#345258">1-5% 流量</text>
   {/* 侧线2：蓝绿 */}
-  <line x1="260" y1="258" x2="520" y2="258" stroke="#4a9eff" stroke-width="2.5"/>
-  <line x1="260" y1="264" x2="520" y2="264" stroke="#2a5e9e" stroke-width="2.5"/>
+  <line x1="260" y1="258" x2="520" y2="258" stroke="#62d2bd" stroke-width="2.5"/>
+  <line x1="260" y1="264" x2="520" y2="264" stroke="#1a7a7a" stroke-width="2.5"/>
   {[300,350,400,450].map((x, i) => (
     <line key={`b${i}`} x1={x} y1="256" x2={x + 3} y2="267" stroke="#3a2820" stroke-width="1.5"/>
   ))}
-  <circle cx="530" cy="258" r="8" fill="#4a9eff" opacity="0.3"/>
-  <circle cx="530" cy="258" r="4" fill="#4a9eff" opacity="0.7"/>
-  <text x="550" y="254" font-family="monospace" font-size="8" fill="#4a9eff">蓝绿部署</text>
-  <text x="550" y="266" font-family="monospace" font-size="6" fill="#3d4a5c">全量切换</text>
+  <circle cx="530" cy="258" r="8" fill="#62d2bd" opacity="0.3"/>
+  <circle cx="530" cy="258" r="4" fill="#62d2bd" opacity="0.7"/>
+  <text x="550" y="254" font-family="monospace" font-size="8" fill="#62d2bd">蓝绿部署</text>
+  <text x="550" y="266" font-family="monospace" font-size="6" fill="#345258">全量切换</text>
   {/* 侧线3：影子 */}
   <line x1="260" y1="260" x2="490" y2="330" stroke="#8a6aaa" stroke-width="2.5"/>
   <line x1="260" y1="266" x2="490" y2="336" stroke="#6a4a8a" stroke-width="2.5"/>
@@ -162,27 +162,27 @@ status: reviewed
   <circle cx="500" cy="330" r="8" fill="#8a6aaa" opacity="0.3"/>
   <circle cx="500" cy="330" r="4" fill="#8a6aaa" opacity="0.7"/>
   <text x="520" y="326" font-family="monospace" font-size="8" fill="#8a6aaa">影子部署</text>
-  <text x="520" y="338" font-family="monospace" font-size="6" fill="#3d4a5c">仅观察</text>
+  <text x="520" y="338" font-family="monospace" font-size="6" fill="#345258">仅观察</text>
   {/* 道岔杆 */}
   <g transform="translate(220,310)">
-    <rect x="-3" y="-30" width="6" height="30" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.4"/>
+    <rect x="-3" y="-30" width="6" height="30" fill="#4a7078" stroke="#345258" stroke-width="0.4"/>
     <circle cx="0" cy="-33" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
-    <rect x="-8" y="0" width="16" height="6" rx="1" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-8" y="0" width="16" height="6" rx="1" fill="#345258" stroke="#243438" stroke-width="0.3"/>
     <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#c8a84a">道岔</text>
   </g>
   {/* 列车 */}
   <g transform="translate(120,290)">
-    <path d="M-15,-8 L0,-14 L15,-8 L0,-2 Z" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.4"/>
-    <path d="M-15,-8 L-15,0 L0,6 L0,-2 Z" fill="#3d4a5c"/>
-    <path d="M15,-8 L15,0 L0,6 L0,-2 Z" fill="#2a3040"/>
-    <rect x="-10" y="-20" width="8" height="12" rx="1" fill="#4a5a6e"/>
-    <circle cx="-8" cy="2" r="2.5" fill="#2a3040" stroke="#1e2430" stroke-width="0.3"/>
-    <circle cx="6" cy="2" r="2.5" fill="#2a3040" stroke="#1e2430" stroke-width="0.3"/>
+    <path d="M-15,-8 L0,-14 L15,-8 L0,-2 Z" fill="#4a7078" stroke="#345258" stroke-width="0.4"/>
+    <path d="M-15,-8 L-15,0 L0,6 L0,-2 Z" fill="#345258"/>
+    <path d="M15,-8 L15,0 L0,6 L0,-2 Z" fill="#243438"/>
+    <rect x="-10" y="-20" width="8" height="12" rx="1" fill="#3e6068"/>
+    <circle cx="-8" cy="2" r="2.5" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
+    <circle cx="6" cy="2" r="2.5" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
   </g>
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 3</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">铁路编组站</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">一条主线，三条侧线——道岔控制流量去向</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">金丝雀 · 蓝绿 · 影子</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">图 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">铁路编组站</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">一条主线，三条侧线——道岔控制流量去向</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">金丝雀 · 蓝绿 · 影子</text>
 </svg>
 <figcaption>模型发布策略如同铁路编组站：流量从一条主线进入，道岔杆将其分流到三条侧线——金丝雀（小比例流量）、蓝绿部署（全量切换）或影子部署（仅观察）。信号灯显示哪条侧线处于活跃状态。</figcaption>
 </figure>
@@ -210,7 +210,7 @@ status: reviewed
 
 对 LLM 服务，要区分首 token 延迟与完整响应延迟，并同时测量排队和模型执行时间。Prefill 阶段处理输入上下文，对提示长度敏感；decode 阶段逐个生成 token，对输出长度和内存带宽敏感。KV cache 保存注意力键/值，避免重复计算已有 token，但其占用会随上下文、活动序列、层数和模型维度增长。内存压力下，即使计算资源看似充足，并发能力也可能下降或请求被拒绝。连续批处理能提高加速器利用率，却可能改变尾延迟；准入控制和有界队列可防止过载演变为无界延迟。在真实上下文长度与并发分布下衡量 p50/p95/p99、队列深度、每秒 token 数和每个已完成任务的成本。
 
-优化会改变权衡。量化可降低权重内存并提高吞吐，但必须验证质量和硬件内核支持。蒸馏训练较小模型去近似较大模型，需要按任务评估。推测解码在草稿 token 经常被接受时可以降低生成延迟，收益取决于模型和负载。前缀缓存只会在符合条件的相同前缀上复用计算，并不能让不同上下文变得等价。每种优化都要在目标服务栈进行质量、隔离和负载测试。
+优化会改变权衡。量化可降低权重内存并提高吞吐，但必要验证质量和硬件内核支持。蒸馏训练较小模型去近似较大模型，需要按任务评估。推测解码在草稿 token 经常被接受时可以降低生成延迟，收益取决于模型和负载。前缀缓存只会在符合条件的相同前缀上复用计算，并不能让不同上下文变得等价。每种优化都要在目标服务栈进行质量、隔离和负载测试。
 
 有效吞吐量（goodput）统计满足时限与质量门槛的已完成请求。批处理增加队列延迟时，token 吞吐量可能上升，而有效吞吐量下降。按峰值需求下的有效吞吐量规划容量。
 

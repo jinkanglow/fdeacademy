@@ -1,8 +1,12 @@
 {
   "term": "Prompt Engineering",
-  "definition": "Designing and refining the instructions given to a language model to produce accurate, useful, and consistent outputs.",
+  "definition": "Writing and testing instructions for a model. For invoice extraction, specify the fields and what to return when a value is missing, then test against actual invoices.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "提示工程",
-  "definition_zh": "设计和优化输入提示（prompt），以引导语言模型生成准确、有用的输出的技术。"
+  "definition_zh": "编写并测试给模型的指令。提取发票信息时，指定要读的字段和缺值时的输出，再用真实发票检验。",
+  "relatedLessons": [
+    "model-engineering",
+    "ai-application-design"
+  ]
 }

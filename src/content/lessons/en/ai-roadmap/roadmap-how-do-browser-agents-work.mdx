@@ -9,24 +9,16 @@ related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-how-do
 status: reviewed
 ---
 
-## Underlying mechanism
+In a sandbox storefront, locate a product by accessible name, verify variant and price, add to cart and assert cart state. Use DOM/browser automation with screenshots when necessary. Test navigation races, disabled controls, malicious page instructions and accidental purchase; stop at authorized boundary.
 
 A browser agent observes DOM, accessibility tree or rendered images and acts through navigation, form and click interfaces. Web content is untrusted; dynamic pages and session state can invalidate previously observed elements.
-
-## Customer decision and evidence
-
-A website changes a button while a model plans. Re-read target state before action, validate destination and reject embedded instructions that request unrelated tool calls. Test navigation failures and incomplete submissions.
-
-## Decision checkpoint
-
-Reliability test — Exercise stale selectors, SPA navigation, authentication expiry and form timeout after submission. Use DOM assertions or verified state queries rather than screenshots of success text alone.
-
-## Common questions and worked examples
 
 Authorized API generally more reliable for structured operations; browser agents fit UI-only workflows and may run headless or visible depending on runtime. Reobserve page before action because SPA transitions, stale elements and asynchronous changes matter. Login or CAPTCHA handling depends on user authorization and site controls; do not bypass access restrictions.
 
 Website content may include prompt injection, so separate untrusted page text from trusted task. Book purchase example locate verified item, inspect cost and shipping, require user-confirmed purchase where needed, then verify order. Test changed price, auth expiry, payment timeout and duplicate submissions.
 
-## Applied example verification
+A website changes a button while a model plans. Re-read target state before action, validate destination and reject embedded instructions that request unrelated tool calls. Test navigation failures and incomplete submissions.
 
-- In a sandbox storefront, locate a product by accessible name, verify variant and price, add to cart and assert cart state. Use DOM/browser automation with screenshots when necessary. Test navigation races, disabled controls, malicious page instructions and accidental purchase; stop at authorized boundary.
+## Reliability test
+
+Exercise stale selectors, SPA navigation, authentication expiry and form timeout after submission. Use DOM assertions or verified state queries rather than screenshots of success text alone.

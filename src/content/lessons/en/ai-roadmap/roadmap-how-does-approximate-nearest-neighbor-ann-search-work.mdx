@@ -9,25 +9,15 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-vecto
 status: reviewed
 ---
 
-## Underlying mechanism
+For one million vectors, exact top-10 provides benchmark ground truth on sampled queries. If ANN returns 8 of the exact 10, index recall=.8 for that query. Increase search breadth or choose exact fallback only after examining p95 and filtering.
 
 Exact nearest neighbors compare every candidate under the chosen metric. ANN uses structures such as graph or quantized partitioning to reduce work while permitting misses. Recall is measured against exact neighbors under identical filters.
 
-## Customer decision and evidence
-
-For one million vectors, exact top-10 provides benchmark ground truth on sampled queries. If ANN returns 8 of the exact 10, index recall=.8 for that query. Increase search breadth or choose exact fallback only after examining p95 and filtering.
-
-## Decision checkpoint
-
-Benchmark — Report approximate top-k overlap, semantic evidence recall, p95 and memory across search breadth and metadata selectivity. If approximation error is small but evidence recall poor, improve representation or corpus.
-
-## Common questions and worked examples
-
-ANN can miss true nearest neighbors; brute-force exact search is valuable for small/highly filtered corpora and as benchmark. KD-trees partition coordinates and often lose pruning effectiveness as dimension grows; embedding spaces may have high effective dimension. IVF clusters vectors into cells, searches nprobe selected cells; larger nprobe tends to improve recall/compute.
+ANN can miss true nearest neighbors; brute-force exact search is useful for small/highly filtered corpora and as benchmark. KD-trees partition coordinates and often lose pruning effectiveness as dimension grows; embedding spaces may have high effective dimension. IVF clusters vectors into cells, searches nprobe selected cells; larger nprobe tends to improve recall/compute.
 
 HNSW uses neighbor graph, often fast queries but more graph memory/build cost; choose by empirical constraints. Example 100 clusters, nprobe=1 misses vectors near neighboring cell boundaries. Sweep nprobe and HNSW search breadth, measure exact top-k overlap, p95, build time and memory on same filtered queries; avoid universal winner.
 
-### Reproducible calculation and test
+## Run the calculation
 
 Compute exact top-k overlap independently of semantic gold relevance.
 
@@ -40,12 +30,13 @@ semantic_gold = {"x","b"}
 assert len(semantic_gold & set(approximate))/len(semantic_gold) == 1
 ```
 
-
-## Applied example verification
-
 - Exact nearest-neighbor scan computes distance to every vector; ANN restricts candidates. On a billion 1000-dimensional vectors each scan touches a trillion components. Normalize heterogeneous numeric features when distance semantics require it; evaluate recall against exact results on representative queries, including rare regions.
 
 - KD-tree prunes axis-aligned regions but loses efficiency in high dimensions; LSH uses probabilistic collision, and IVF searches centroid partitions. Build a small exact baseline, vary IVF probe count and compare recall/latency. Train centroids on representative data and test out-of-distribution updates; probe-all should approach exact results with uncompressed vectors.
+
+## Benchmark
+
+Report approximate top-k overlap, semantic evidence recall, p95 and memory across search breadth and metadata selectivity. If approximation error is small but evidence recall poor, improve representation or corpus.
 
 ## References
 

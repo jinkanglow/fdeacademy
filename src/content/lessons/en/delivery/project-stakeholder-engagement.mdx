@@ -9,6 +9,111 @@ related: [stakeholder-mapping, project-communications-and-information, change-le
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="pse-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="pse-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,400)">
+    <ellipse cx="0" cy="8" rx="290" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-270,0 L0,-55 L270,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-270,0 L-270,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M270,0 L270,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* ROUND TABLE — center */}
+  <g transform="translate(360,300)">
+    {/* Table shadow */}
+    <ellipse cx="0" cy="20" rx="120" ry="40" fill="#081012" opacity="0.3"/>
+    {/* Table surface */}
+    <ellipse cx="0" cy="-5" rx="110" ry="36" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <ellipse cx="0" cy="-8" rx="110" ry="36" fill="#6a5040" stroke="#3a2820" stroke-width="0.5"/>
+    {/* Center pedestal */}
+    <rect x="-8" y="8" width="16" height="40" fill="#4a3028" stroke="#3a2820" stroke-width="0.3"/>
+    <ellipse cx="0" cy="48" rx="30" ry="10" fill="#4a3028" stroke="#3a2820" stroke-width="0.3"/>
+  </g>
+
+  {/* STAKEHOLDER SEATS — chairs around table */}
+  {/* Sponsor — top (high power, high interest) */}
+  <g transform="translate(360,205)">
+    <rect x="-12" y="-8" width="24" height="16" rx="3" fill="#c8a84a" opacity="0.7" stroke="#806020" stroke-width="0.4"/>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#806020">S</text>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">SPONSOR</text>
+  </g>
+  {/* Users — right */}
+  <g transform="translate(490,275)">
+    <rect x="-12" y="-8" width="24" height="16" rx="3" fill="#62d2bd" opacity="0.7" stroke="#345258" stroke-width="0.4"/>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#345258">U</text>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="5" fill="#62d2bd">USERS</text>
+  </g>
+  {/* Support — bottom right */}
+  <g transform="translate(440,340)">
+    <rect x="-12" y="-8" width="24" height="16" rx="3" fill="#3ddc84" opacity="0.6" stroke="#2a9a5a" stroke-width="0.4"/>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#2a9a5a">Op</text>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="5" fill="#3ddc84">OPS</text>
+  </g>
+  {/* Vendors — bottom left */}
+  <g transform="translate(280,340)">
+    <rect x="-12" y="-8" width="24" height="16" rx="3" fill="#4a7078" opacity="0.7" stroke="#243438" stroke-width="0.4"/>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#243438">V</text>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">VENDOR</text>
+  </g>
+  {/* Assurance — left */}
+  <g transform="translate(230,275)">
+    <rect x="-12" y="-8" width="24" height="16" rx="3" fill="#ff7a5c" opacity="0.6" stroke="#c0503a" stroke-width="0.4"/>
+    <text x="0" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#c0503a">A</text>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff7a5c">ASSURE</text>
+  </g>
+
+  {/* ENGAGEMENT THERMOMETER — right side */}
+  <g transform="translate(610,220)">
+    <rect x="-10" y="-80" width="20" height="110" rx="10" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-7" y="-75" width="14" height="100" rx="7" fill="#1a2a2e"/>
+    {/* Fill — engagement level */}
+    <rect x="-7" y="-30" width="14" height="50" rx="7" fill="#62d2bd" opacity="0.6"/>
+    <circle cx="0" cy="30" r="12" fill="#62d2bd" opacity="0.5"/>
+    {/* Scale labels */}
+    <text x="16" y="-68" font-family="monospace" font-size="4" fill="#62d2bd">LEADING</text>
+    <text x="16" y="-45" font-family="monospace" font-size="4" fill="#3ddc84">SUPPORT</text>
+    <text x="16" y="-22" font-family="monospace" font-size="4" fill="#c8a84a">NEUTRAL</text>
+    <text x="16" y="0" font-family="monospace" font-size="4" fill="#ff7a5c">RESIST</text>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">ENGAGEMENT</text>
+  </g>
+
+  {/* POWER/INTEREST GRID — top left */}
+  <g transform="translate(110,200)">
+    <rect x="-45" y="-55" width="90" height="80" rx="2" fill="#1a2a2e" stroke="#243438" stroke-width="0.5"/>
+    {/* Axes */}
+    <line x1="-38" y1="18" x2="38" y2="18" stroke="#345258" stroke-width="0.5"/>
+    <line x1="-38" y1="-48" x2="-38" y2="18" stroke="#345258" stroke-width="0.5"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="4" fill="#4a7078">INTEREST →</text>
+    <text x="-42" y="-15" text-anchor="middle" font-family="monospace" font-size="4" fill="#4a7078" transform="rotate(-90,-42,-15)">POWER →</text>
+    {/* Quadrant labels */}
+    <text x="-15" y="-32" font-family="monospace" font-size="4" fill="#4a7078">KEEP</text>
+    <text x="-15" y="-26" font-family="monospace" font-size="4" fill="#4a7078">SATISFIED</text>
+    <text x="18" y="-32" font-family="monospace" font-size="4" fill="#c8a84a">MANAGE</text>
+    <text x="18" y="-26" font-family="monospace" font-size="4" fill="#c8a84a">CLOSELY</text>
+    <text x="-15" y="2" font-family="monospace" font-size="4" fill="#4a7078">MONITOR</text>
+    <text x="18" y="2" font-family="monospace" font-size="4" fill="#62d2bd">KEEP</text>
+    <text x="18" y="8" font-family="monospace" font-size="4" fill="#62d2bd">INFORMED</text>
+    {/* Grid line */}
+    <line x1="0" y1="-48" x2="0" y2="18" stroke="#243438" stroke-width="0.3" stroke-dasharray="2,2"/>
+    <line x1="-38" y1="-15" x2="38" y2="-15" stroke="#243438" stroke-width="0.3" stroke-dasharray="2,2"/>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">POWER MAP</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">STAKEHOLDER ROUND TABLE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Identify → map power/interest → engage → monitor shifts</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">identify · engage · adapt</text>
+</svg>
+<figcaption>A stakeholder round table: each seat represents a stakeholder group — sponsor, users, operations, vendors and assurance. The power/interest grid maps engagement strategy, and the thermometer tracks overall engagement from resistance to leading support.</figcaption>
+</figure>
+
 ## Stakeholders change over time
 
 A stakeholder may affect a project, be affected by it or perceive an impact. Identify beyond formal sponsor and users: frontline supervisors, support, downstream teams, data owners, assurance, vendors and affected customers. Authority, legitimacy, urgency, influence, impact and access matter. A power/interest map is a conversation aid, not a permanent classification or basis to disregard low-power groups.
@@ -30,8 +135,6 @@ For each stakeholder, record role, legitimate interests, decision authority, exp
 ## Conflict and negotiation
 
 Different stakeholders optimize different goals. Surface common desired outcome and distinguish constraints from preferences. Develop options showing impact and who bears cost; use agreed evidence and authority. If decisions cannot be reconciled within team scope, escalate with alternatives, deadline and consequences. Do not conceal dissent or manufacture consensus. Record decision rationale and review trigger.
-
-## Judgment checkpoint
 
 A single executive's approval does not establish readiness. Map dependencies from decision authorities to actual behavior and operational obligations. Use Kotter's coalition mechanism for organizational coordination and ADKAR diagnosis for role/task adoption. Evaluate participation through actual decisions, feedback and sustained results.
 

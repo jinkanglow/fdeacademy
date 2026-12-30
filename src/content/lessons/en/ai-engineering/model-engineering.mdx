@@ -12,111 +12,111 @@ status: reviewed
 Model selection is an economic and engineering decision. Measure task failures before choosing prompting, retrieval or fine-tuning, because each intervention fixes a different part of the system. Keep a stable evaluation set to detect regressions when changing the model, data or surrounding application.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="me-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7d94"/><stop offset="40%" stop-color="#4a5a6e"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="me-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a8890"/><stop offset="40%" stop-color="#3e6068"/><stop offset="100%" stop-color="#345258"/></linearGradient>
     <linearGradient id="me-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
   </defs>
 
   {/* LATHE BED — heavy base */}
   <g transform="translate(360,340)">
-    <path d="M-280,0 L0,-70 L280,0 L0,70 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-280,0 L-280,18 L0,88 L0,70 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M280,0 L280,18 L0,88 L0,70 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-280,0 L0,-70 L280,0 L0,70 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,18 L0,88 L0,70 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,18 L0,88 L0,70 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Feet */}
-    <rect x="-260" y="18" width="20" height="10" rx="2" fill="#2a3040" stroke="#1e2430" stroke-width="0.3"/>
-    <rect x="240" y="18" width="20" height="10" rx="2" fill="#1e2430" stroke="#1e2430" stroke-width="0.3"/>
+    <rect x="-260" y="18" width="20" height="10" rx="2" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
+    <rect x="240" y="18" width="20" height="10" rx="2" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.3"/>
     {/* Way rails (guide tracks) */}
-    <line x1="-240" y1="-5" x2="240" y2="-5" stroke="#5a6b80" stroke-width="2"/>
-    <line x1="-240" y1="5" x2="240" y2="5" stroke="#4a5a6e" stroke-width="2"/>
+    <line x1="-240" y1="-5" x2="240" y2="-5" stroke="#4a7078" stroke-width="2"/>
+    <line x1="-240" y1="5" x2="240" y2="5" stroke="#3e6068" stroke-width="2"/>
     {/* Ruler ticks on bed */}
     <g opacity="0.4">
-      <line x1="-200" y1="-8" x2="-200" y2="-3" stroke="#5a6b80" stroke-width="0.4"/>
-      <line x1="-160" y1="-8" x2="-160" y2="-3" stroke="#5a6b80" stroke-width="0.4"/>
-      <line x1="-120" y1="-8" x2="-120" y2="-3" stroke="#5a6b80" stroke-width="0.4"/>
-      <line x1="-80" y1="-8" x2="-80" y2="-3" stroke="#5a6b80" stroke-width="0.5"/>
-      <line x1="-40" y1="-8" x2="-40" y2="-3" stroke="#5a6b80" stroke-width="0.4"/>
-      <line x1="0" y1="-8" x2="0" y2="-3" stroke="#5a6b80" stroke-width="0.4"/>
-      <line x1="40" y1="-8" x2="40" y2="-3" stroke="#5a6b80" stroke-width="0.4"/>
-      <line x1="80" y1="-8" x2="80" y2="-3" stroke="#5a6b80" stroke-width="0.5"/>
-      <line x1="120" y1="-8" x2="120" y2="-3" stroke="#5a6b80" stroke-width="0.4"/>
+      <line x1="-200" y1="-8" x2="-200" y2="-3" stroke="#4a7078" stroke-width="0.4"/>
+      <line x1="-160" y1="-8" x2="-160" y2="-3" stroke="#4a7078" stroke-width="0.4"/>
+      <line x1="-120" y1="-8" x2="-120" y2="-3" stroke="#4a7078" stroke-width="0.4"/>
+      <line x1="-80" y1="-8" x2="-80" y2="-3" stroke="#4a7078" stroke-width="0.5"/>
+      <line x1="-40" y1="-8" x2="-40" y2="-3" stroke="#4a7078" stroke-width="0.4"/>
+      <line x1="0" y1="-8" x2="0" y2="-3" stroke="#4a7078" stroke-width="0.4"/>
+      <line x1="40" y1="-8" x2="40" y2="-3" stroke="#4a7078" stroke-width="0.4"/>
+      <line x1="80" y1="-8" x2="80" y2="-3" stroke="#4a7078" stroke-width="0.5"/>
+      <line x1="120" y1="-8" x2="120" y2="-3" stroke="#4a7078" stroke-width="0.4"/>
     </g>
   </g>
 
   {/* HEADSTOCK — left, with chuck */}
   <g transform="translate(140,250)">
     {/* Housing */}
-    <path d="M-40,-50 L0,-68 L40,-50 L40,30 L0,48 L-40,30 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M40,-50 L40,30 L0,48 L0,-68 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-40,-50 L0,-68 L40,-50 L40,30 L0,48 L-40,30 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M40,-50 L40,30 L0,48 L0,-68 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Chuck face */}
-    <ellipse cx="40" cy="-10" rx="30" ry="35" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.5"/>
-    <ellipse cx="40" cy="-10" rx="22" ry="26" fill="#354050" stroke="#2a3040" stroke-width="0.4"/>
+    <ellipse cx="40" cy="-10" rx="30" ry="35" fill="#3e6068" stroke="#345258" stroke-width="0.5"/>
+    <ellipse cx="40" cy="-10" rx="22" ry="26" fill="#2e4448" stroke="#243438" stroke-width="0.4"/>
     {/* Chuck jaws (3) */}
-    <line x1="40" y1="-36" x2="40" y2="-26" stroke="#6a7d94" stroke-width="2"/>
-    <line x1="20" y1="4" x2="28" y2="-2" stroke="#6a7d94" stroke-width="2"/>
-    <line x1="60" y1="4" x2="52" y2="-2" stroke="#6a7d94" stroke-width="2"/>
+    <line x1="40" y1="-36" x2="40" y2="-26" stroke="#5a8890" stroke-width="2"/>
+    <line x1="20" y1="4" x2="28" y2="-2" stroke="#5a8890" stroke-width="2"/>
+    <line x1="60" y1="4" x2="52" y2="-2" stroke="#5a8890" stroke-width="2"/>
     {/* Center dot */}
-    <circle cx="40" cy="-10" r="4" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.4"/>
+    <circle cx="40" cy="-10" r="4" fill="#243438" stroke="#3e6068" stroke-width="0.4"/>
     {/* RAW WORKPIECE held in chuck */}
     <rect x="55" y="-22" width="120" height="24" rx="3" fill="#8a7060" stroke="#6a5040" stroke-width="0.5" opacity="0.8"/>
     <text x="115" y="-7" text-anchor="middle" font-family="monospace" font-size="6" fill="#c0a888">RAW MODEL</text>
-    <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">HEADSTOCK</text>
+    <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">HEADSTOCK</text>
   </g>
 
   {/* TOOL POST / CARRIAGE — center, with cutting tool */}
   <g transform="translate(360,270)">
     {/* Carriage block */}
-    <path d="M-25,-20 L0,-32 L25,-20 L25,10 L0,22 L-25,10 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M25,-20 L25,10 L0,22 L0,-32 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <path d="M-25,-20 L0,-32 L25,-20 L25,10 L0,22 L-25,10 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <path d="M25,-20 L25,10 L0,22 L0,-32 Z" fill="#345258" stroke="#243438" stroke-width="0.4"/>
     {/* Cutting tool */}
     <rect x="10" y="-45" width="6" height="20" rx="1" fill="#c8a84a" stroke="#a08030" stroke-width="0.3"/>
-    <path d="M10,-45 L16,-45 L16,-50 L10,-48 Z" fill="#e8ecf0" stroke="#b0bcc8" stroke-width="0.3"/>
+    <path d="M10,-45 L16,-45 L16,-50 L10,-48 Z" fill="#e0f0ee" stroke="#b0bcc8" stroke-width="0.3"/>
     {/* Feed screw handwheel */}
-    <circle cx="-15" cy="20" r="10" fill="#354050" stroke="#4a5a6e" stroke-width="0.5"/>
-    <circle cx="-15" cy="20" r="3" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.3"/>
+    <circle cx="-15" cy="20" r="10" fill="#2e4448" stroke="#3e6068" stroke-width="0.5"/>
+    <circle cx="-15" cy="20" r="3" fill="#3e6068" stroke="#345258" stroke-width="0.3"/>
     {/* Spokes */}
-    <line x1="-15" y1="12" x2="-15" y2="28" stroke="#5a6b80" stroke-width="0.5"/>
-    <line x1="-23" y1="20" x2="-7" y2="20" stroke="#5a6b80" stroke-width="0.5"/>
-    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">TOOL POST</text>
+    <line x1="-15" y1="12" x2="-15" y2="28" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="-23" y1="20" x2="-7" y2="20" stroke="#4a7078" stroke-width="0.5"/>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">TOOL POST</text>
   </g>
 
   {/* DIAL INDICATOR — mounted on tool post */}
   <g transform="translate(410,220)">
-    <circle cx="0" cy="0" r="18" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
-    <circle cx="0" cy="0" r="15" fill="#0d1117"/>
+    <circle cx="0" cy="0" r="18" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="15" fill="#0a1214"/>
     {/* Scale */}
-    <circle cx="0" cy="0" r="12" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="0" cy="0" r="12" fill="none" stroke="#243438" stroke-width="0.3"/>
     {/* Needle */}
-    <line x1="0" y1="2" x2="5" y2="-10" stroke="#4aff8b" stroke-width="0.8"/>
-    <circle cx="0" cy="0" r="2" fill="#4aff8b"/>
+    <line x1="0" y1="2" x2="5" y2="-10" stroke="#3ddc84" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="2" fill="#3ddc84"/>
     {/* Mount stem */}
-    <rect x="-2" y="18" width="4" height="15" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.3"/>
-    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">EVAL</text>
+    <rect x="-2" y="18" width="4" height="15" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">EVAL</text>
   </g>
 
   {/* TAILSTOCK — right */}
   <g transform="translate(560,280)">
-    <path d="M-30,-30 L0,-42 L30,-30 L30,15 L0,27 L-30,15 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M30,-30 L30,15 L0,27 L0,-42 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M-30,-30 L0,-42 L30,-30 L30,15 L0,27 L-30,15 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M30,-30 L30,15 L0,27 L0,-42 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
     {/* Center point */}
-    <line x1="-30" y1="-8" x2="-50" y2="-8" stroke="#5a6b80" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-30" y1="-8" x2="-50" y2="-8" stroke="#4a7078" stroke-width="2" stroke-linecap="round"/>
     {/* Locking lever */}
     <rect x="20" y="-25" width="4" height="18" rx="1" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
-    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">TAILSTOCK</text>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">TAILSTOCK</text>
   </g>
 
   {/* FINISHED PART — shiny, emerging from right */}
   <g transform="translate(580,170)">
-    <rect x="-15" y="-8" width="60" height="16" rx="8" fill="#6a7d94" stroke="#8a9ab0" stroke-width="0.5"/>
-    <ellipse cx="45" cy="0" rx="8" ry="8" fill="#8a9ab0" stroke="#6a7d94" stroke-width="0.4"/>
-    <text x="20" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">TUNED MODEL</text>
+    <rect x="-15" y="-8" width="60" height="16" rx="8" fill="#5a8890" stroke="#7aa0a0" stroke-width="0.5"/>
+    <ellipse cx="45" cy="0" rx="8" ry="8" fill="#7aa0a0" stroke="#5a8890" stroke-width="0.4"/>
+    <text x="20" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#3ddc84">TUNED MODEL</text>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">PRECISION LATHE</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Raw model → Chuck → Cutting tool (prompt/fine-tune) → Dial (eval) → Tuned model</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">select · adapt · evaluate · ship</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">PRECISION LATHE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Raw model → Chuck → Cutting tool (prompt/fine-tune) → Dial (eval) → Tuned model</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">select · adapt · evaluate · ship</text>
 </svg>
 <figcaption>Model engineering as a precision lathe: the raw model is clamped in the headstock chuck. The cutting tool (prompting, retrieval, or fine-tuning) shapes it on the tool post, guided by feed screws. A dial indicator continuously measures evaluation metrics, and the finished model emerges from the tailstock.</figcaption>
 </figure>
@@ -147,7 +147,7 @@ Understanding the computational path helps localize failures instead of treating
 | Output and loss | The output head produces logits over vocabulary tokens; cross-entropy compares next-token probabilities with the observed target | Low token loss means better prediction of the sampled continuation, not necessarily factuality, instruction compliance, or business utility. |
 | Decode | A selection rule chooses a token and appends it to context, then the process repeats | Errors compound over generated steps. Bound output length and validate the final task result, not just the first token distribution. |
 
-Byte-pair encoding (BPE) repeatedly merges frequent adjacent token units into a vocabulary. It trades sequence length against vocabulary size and learned segmentation; the resulting pieces are not guaranteed to align with words or meaning. A special token is an ID with a learned or protocol-level role, not merely visible punctuation. Treat tokenization, chat templates, and stop markers as part of the model interface contract.
+Byte-pair encoding (BPE) repeatedly merges frequent adjacent token units into a vocabulary. It trades sequence length against vocabulary size and learned segmentation; the resulting pieces are not guaranteed to match words or meaning. A special token is an ID with a learned or protocol-level role, not merely visible punctuation. Treat tokenization, chat templates, and stop markers as part of the model interface contract.
 
 In scaled dot-product attention, projected queries compare with keys (often using a dimension-based scale), and the resulting weights combine values. Multi-head attention learns several projection subspaces in parallel. In a decoder-only GPT, causal masking makes each position predict from its prefix; during training, the input and target are shifted so token *t* is trained to predict token *t+1*. This simple objective is powerful because broad text contains many patterns, but it also explains the limit: the direct target is continuation likelihood, while truth and usefulness are indirect and require data, post-training, tools, and evaluation.
 
@@ -244,9 +244,7 @@ Before release, establish an agreed task-quality threshold and operational guard
 
 After launch, distinguish model or task quality from service health and business outcomes. Store privacy-reviewed traces with model, prompt, context, and tool versions plus validation, escalation, latency, and cost signals. Limit raw content by purpose and retention. Review representative failures, identify the component that caused them, and add confirmed cases to the regression set before changing the system.
 
-User feedback is valuable but selective: people more often report striking failures or successes, and reviewer corrections can encode workload, policy, or demographic bias. Treat feedback as a signal to investigate, not ground truth by default. Sample outcomes independently, track who is missing from feedback, and validate any feedback used for training. Optimizing a proxy such as clicks, regeneration, or acceptance can create a degenerate loop if it rewards agreement or engagement instead of correct task outcomes.
-
-## Key takeaways
+User feedback is useful but selective: people more often report striking failures or successes, and reviewer corrections can encode workload, policy, or demographic bias. Treat feedback as a signal to investigate, not ground truth by default. Sample outcomes independently, track who is missing from feedback, and validate any feedback used for training. Optimizing a proxy such as clicks, regeneration, or acceptance can create a degenerate loop if it rewards agreement or engagement instead of correct task outcomes.
 
 - A foundation model generates likely continuations; fluency is not evidence, and context capacity is not equal attention.
 - Define task behavior, evidence, failure costs, and workflow outcomes before selecting a model.

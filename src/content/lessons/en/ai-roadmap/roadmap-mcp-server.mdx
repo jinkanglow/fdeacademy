@@ -9,28 +9,19 @@ related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-mcp-vs
 status: reviewed
 ---
 
-## Underlying mechanism
+Implement an inventory MCP fixture exposing a query tool, catalog resource and reusable search prompt. Host/client/server negotiate supported features and list tools; call returns correlated structured data or error. Use schema validation, credential scope and explicit write permissions. Test unsupported versions, malformed requests, malicious returned text and resource access.
 
 An MCP server advertises capabilities and processes protocol requests, translating calls into scoped business operations. Validate input, authorization, limits and output; treat dependencies and tool response content as untrusted.
-
-## Customer decision and evidence
-
-Implement a read-only ticket lookup first. Simulate wrong tenant, timeout, missing ticket and malformed arguments. Define errors and pagination, isolate credentials and version the schema before enabling write tools.
-
-## Decision checkpoint
-
-Server contract — Enforce per-tool authorization, bounded arguments, typed error taxonomy and rate limits. Test that metadata discovery does not disclose restricted resources and that writes are idempotent.
-
-## Common questions and worked examples
 
 A server need not contain any AI; it implements capabilities and responds to client requests. Model selects proposed tool from descriptions supplied by host; runtime authorizes and calls. stdio commonly supports local subprocess transport, Streamable HTTP supports HTTP-based server sessions; exact version features and auth must follow spec. Compatible servers can serve multiple hosts subject to transport/capability support.
 
 Start read-only resource, test initialize/discovery, valid invocation, invalid arguments, wrong tenant and failure response. Keep server credentials separate from model input and tool descriptions; define version and rate limits for clients.
 
+Implement a read-only ticket lookup first. Simulate wrong tenant, timeout, missing ticket and malformed arguments. Define errors and pagination, isolate credentials and version the schema before enabling write tools.
 
-## Applied example verification
+## Server contract
 
-- Implement an inventory MCP fixture exposing a query tool, catalog resource and reusable search prompt. Host/client/server negotiate supported features and list tools; call returns correlated structured data or error. Use schema validation, credential scope and explicit write permissions. Test unsupported versions, malformed requests, malicious returned text and resource access.
+Enforce per-tool authorization, bounded arguments, typed error taxonomy and rate limits. Test that metadata discovery does not disclose restricted resources and that writes are idempotent.
 
 ## References
 

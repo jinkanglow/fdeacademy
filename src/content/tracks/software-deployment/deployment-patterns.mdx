@@ -1,96 +1,56 @@
 ---
 title: "Deployment Patterns"
-description: "Release software through customer environments with controlled risk and a practical rollback path."
+description: "Choose a rollout strategy that fits the customer's topology, state changes, risk, and rollback capability."
 track: "software-deployment"
 order: 4
-readingTime: 10
+readingTime: 9
 relatedArticles: [enterprise-delivery/shipping-outcomes]
 keywords: [deployment, release, rollback]
-lastUpdated: 2026-12-21
+lastUpdated: 2026-12-23
 draft: false
 ---
 
-Deployment is the process of placing a change into an environment where people depend on it. Enterprise environments differ in network access, identity, approvals, data residency, and maintenance windows. A release plan must account for those conditions from the start.
+Select a release mechanism by the recoverability of the application, data and external side effects. Test the customer's network, identity and approval constraints before moving traffic. Related lessons: [Production Readiness](/en/tracks/software-deployment/production-readiness).
 
-## Make the artifact repeatable
-
-Build a versioned artifact from a known source revision. Separate configuration and secrets from the artifact, and validate required values before startup. Document supported runtime versions and dependencies. Automate repeatable steps where possible so that the procedure does not depend on one person’s memory.
-
-Choose a release strategy that matches risk. A direct replacement can be simple for a small internal tool with a maintenance window. A staged rollout limits exposure when a service has many users. A blue-green or canary approach can reduce downtime but requires routing, monitoring, and rollback discipline. Do not introduce machinery the operating team cannot support.
-
-## Treat data changes carefully
-
-Database changes can outlive application releases. Prefer compatible migrations that allow old and new code to coexist during a rollout. Back up or otherwise protect important data before risky changes. Define how to detect a failed migration and how to restore service without silently corrupting records.
-
-Before release, verify permissions, network routes, health checks, monitoring, and owner availability. During rollout, watch user-facing signals and a small set of technical indicators. A rollback should be tested and should account for data written by the new version.
-
-<Callout type="info">A deployment checklist is most useful when each item has clear evidence: a passing health check, a confirmed backup, a named approver, or a tested rollback command.</Callout>
-
-<MermaidDiagram alt="A release proceeds through build, validation, staged rollout, monitoring, and either completion or rollback." caption="Define the decision signals before starting the rollout.">
+<MermaidDiagram alt="Decision sequence: Release artifact → Compatibility check → Controlled traffic → Rollback or commit">
 flowchart LR
-  A[Build] --> B[Validate]
-  B --> C[Roll out]
-  C --> D[Monitor]
-  D -->|healthy| E[Complete]
-  D -->|unhealthy| F[Rollback]
+  A["Release artifact"]
+  B["Compatibility check"]
+  C["Controlled traffic"]
+  D["Rollback or commit"]
+  A --> B --> C --> D
 </MermaidDiagram>
 
-<KeyTakeaways><ul><li>Build and configure releases reproducibly, with secrets managed separately.</li><li>Select rollout complexity based on risk and the team’s ability to operate it.</li><li>Plan for schema compatibility, user impact, monitoring, and rollback together.</li></ul></KeyTakeaways>
+## 1. Package a reproducible release
 
-## Plan a release around its blast radius
+Identify the artifact, configuration, secrets, dependencies, schema version, and environment-specific settings. Keep secrets outside the artifact and verify provenance. Make the exact version and configuration that will run visible to operators. Test the install and health checks in an environment that matches production constraints.
 
-Assess what can be affected by the change: users, data, integrations, and dependent teams. A small code diff can have a wide blast radius if it changes a shared schema or authentication behavior. A larger change may be safe when it is isolated, reversible, and released to a small group. Identify the highest-risk behavior and define the signal that would stop the rollout.
+Write down release manifest, configuration ownership, and verified deployment procedure.
 
-Write a release plan that names version, environment, owner, prerequisites, validation, communication, and recovery. Confirm required approvals and maintenance windows. Check that the artifact is the one tested and that configuration differences are understood. Record how to identify the deployed version so operators can relate incidents to changes.
+## 2. Choose a rollout pattern
 
-Choose progressive delivery when it meaningfully reduces risk. A canary release can expose a change to a subset of traffic, but only if traffic can be routed, metrics can detect regressions, and operators can stop or revert quickly. Feature flags separate deployment from activation, but flags add state and need owners and cleanup dates. Do not introduce a sophisticated rollout pattern if the team cannot monitor or operate it.
+Use a rolling release for compatible changes with health-based progression. Use canary or limited cohort when early signals can identify harm before broad exposure. Use blue-green when infrastructure supports parallel environments and switching traffic. Choose a maintenance window when state or dependencies require coordinated interruption. Each pattern needs observable stop criteria and someone authorized to act.
 
-## Handle schema and dependency evolution
+Write down rollout choice, cohort or window, health checks, and stop threshold.
 
-Deployments often involve several versions of software running at once. Use compatible changes where possible: add new fields before relying on them, support old and new formats during transition, then remove obsolete fields after consumers migrate. Coordinate changes with upstream and downstream owners. A deployment window alone does not solve an incompatibility when another team releases independently.
+## 3. Plan state and compatibility changes
 
-For event and API contracts, version changes intentionally. Additive fields can still break strict consumers. Enum expansion can break code that assumes a closed set. Large payload changes can exceed limits. Test representative consumer behavior and communicate the change early. Maintain a rollback option that does not require reverting a shared dependency to an unsupported state.
+Application rollback may not reverse a database migration, event, or external side effect. Prefer expand/migrate/contract for independently deployed consumers. Define forward repair, reconciliation, backup restore, or compensating action where rollback is not safe. Test the actual recovery path, not only the deploy command.
 
-Data migrations require special treatment. Back up data, test migration duration at realistic volume, and define how to resume after partial failure. Prefer reversible or forward-fixable migrations. If a schema change cannot be reversed, ensure old application versions are not redeployed against it. Reconcile data after the release to confirm that the expected population and totals remain valid.
+Write down state migration sequence and recovery decision tree.
 
-## Validate and observe the rollout
+## 4. Confirm release and rollback ownership
 
-Run pre-release checks that match the risk: unit and integration tests, security scans, configuration validation, and a smoke test in the target environment. During rollout, watch user-facing indicators and technical health. Useful signals might include completion rate, error rate, latency, queue depth, or permission denial. Establish thresholds and a person responsible for the go, pause, or rollback decision.
+Monitor technical health and user task outcomes during rollout. Pause when a threshold fails; state who can roll back, what data might be affected, and how users are informed. After release, confirm the running version, configuration, and support handoff. Keep the previous artifact available until the observation window closes.
 
-After rollout, verify the real workflow with a representative user or test account. Check that new data is processed and that support can find the version and diagnose failures. Keep an observation period appropriate to the system’s traffic cycle; a batch process may not reveal a problem until its next scheduled run. Do not mark a release complete merely because the deployment command exited successfully.
+Write down release evidence, incident contacts, and rollback record.
 
-## Coordinate release communication
+## Match rollout to recoverability
 
-Tell affected users what changes, when, and whether they need to act. Give support teams a summary of expected behavior and known limitations. For a risky release, coordinate a contact who can make a timely decision. Keep communication factual and avoid claiming that downtime is impossible. If the release is delayed or rolled back, share the new status and next step.
+A release changes application code together with data contracts, configuration and credentials. Determine which old and new versions can coexist during rollout. Backward-compatible schema changes allow staged migration; a destructive data change can make binary rollback ineffective. Plan data conversion and recovery separately from traffic switching.
 
-Maintain a release record with artifact version, configuration reference, approvals, validation results, and outcome. Keep it concise and protected. The record helps answer what changed during an incident and supports audit without requiring engineers to reconstruct deployment from chat history.
+Select the rollout pattern by blast radius and reversibility. A canary exposes a bounded portion of traffic to the new version and needs representative monitoring. Blue-green deployment maintains two environments and can switch traffic back quickly, but shared data and external effects may still persist. Shadow traffic tests behavior without allowing new writes, and requires care with sensitive data and duplicate processing.
 
-## Practice exercise
+Measure both technical health and business outcomes before increasing exposure. Set thresholds and observation periods based on expected volume, latency and error cost. Identify the person who can stop rollout, restore the prior configuration or authorize a forward fix. After recovery, verify affected records and actions, not just service reachability. Keep release evidence and version identifiers for the next incident.
 
-Choose a change that touches a database field and an external integration. Write a rollout sequence with compatible stages, owners, validation signals, and rollback or forward-fix steps. Simulate the first stage failing after half the records have been updated. Determine how the team can identify affected records and resume safely.
-
-Ask the operations owner to explain the stop condition and recovery without developer help. If the explanation depends on undocumented knowledge, update the runbook and repeat the exercise. A release pattern is ready when the team can execute and recover it reliably, not merely describe it on a diagram.
-
-## Make release practices fit customer constraints
-
-Some customers require approvals, signed artifacts, private registries, or offline installation. Discover these constraints before choosing a build and release process. Confirm who can sign and verify artifacts, how dependencies are mirrored, and how security updates reach a restricted environment. A release pipeline that depends on public network access may not be usable in the target setting.
-
-Keep environment configuration explicit and reviewable. Separate values that differ by environment from the artifact itself, validate them before activation, and protect secrets. Make it possible to compare configuration versions without exposing credentials. When a release fails, operators should identify whether the issue is the artifact, configuration, permissions, or environment.
-
-Record release outcomes and use them to improve the process. Track deployment duration, rollback frequency, failed checks, and user impact. Review friction with the customer�s operators rather than bypassing their controls. Small automation improvements can reduce manual error while preserving the approvals and evidence the environment requires.
-
-## Treat release decisions as shared operations
-
-The team deploying software may not own the customer environment. Agree in advance who approves a release, who performs each step, and who can halt or roll back. Confirm the person with operational authority is available during a high-risk change. A deployment plan should fit the customer�s support hours and change process rather than assuming the engineering team can make every decision alone.
-
-For each release, communicate what changed, how to identify the version, expected user impact, and where to report a problem. Keep a short record of approvals and validation. If the release is paused or reverted, state what users should do and whether any data needs reconciliation. Clear communication reduces confusion while technical recovery is underway.
-
-Review release outcomes with operators. Ask which steps were manual, where evidence was hard to find, and whether rollback behaved as planned. Automate repeatable and safe steps first, while preserving approvals required by policy. Small improvements to the release process can reduce error without removing customer controls.
-
-Make deployment artifacts verifiable. Record their source revision, build process, and integrity information. Ensure the customer can confirm that the artifact they received matches the one tested. This is especially important when releases cross controlled environments or are transferred by hand.
-
-Keep a clear separation between deployment and activation when a capability can be safely released but should remain off until customer approval. State who can enable it, what checks must pass, and how to disable it. This reduces risk only when the flag and its state are monitored and eventually cleaned up.
-
-A release checklist should be short enough to use and specific enough to prevent known mistakes. Remove obsolete items and add evidence for lessons learned from incidents. Assign an owner to maintain the checklist alongside the deployment process.
-
-Check the release in all supported environments after deployment. Differences in configuration, network access, or identity can expose issues that do not appear in the first environment. Record which environments were validated and any remaining differences so operators understand where the release has and has not been proven.
+Justify the pattern from risk and topology, explain how state changes recover, and name who can stop or reverse the release. “We can redeploy” is not a rollback plan if data or external effects have already changed.

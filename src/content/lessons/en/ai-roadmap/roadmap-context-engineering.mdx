@@ -9,24 +9,85 @@ related: [training-and-context-mechanics, agent-execution-and-harness, roadmap-h
 status: reviewed
 ---
 
-## Underlying mechanism
+For a repair assistant, assemble current goal, active asset identity, approved manual passages, relevant tool schemas and recent state. Label origin and freshness, and distinguish data from instructions. Compare prompt-only versus context changes using identical questions and measure evidence recall, answer accuracy and token budget.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="ce-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a4a38"/><stop offset="100%" stop-color="#3a2a1a"/></linearGradient>
+    <linearGradient id="ce-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="ce-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <filter id="ce-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  {/* BASE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="10" rx="220" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-160,0 L0,-50 L160,0 L0,50 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-160,0 L-160,10 L0,60 L0,50 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M160,0 L160,10 L0,60 L0,50 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+  {/* CARD CATALOG CABINET — left face */}
+  <g transform="translate(260,200)">
+    <path d="M-80,-120 L-80,160 L40,200 L40,-80 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
+    <path d="M-80,-120 L40,-160 L160,-120 L40,-80 Z" fill="#5a4a38" stroke="#2a1a0a" stroke-width="0.5"/>
+    <path d="M160,-120 L160,160 L40,200 L40,-80 Z" fill="#4a3a28" stroke="#2a1a0a" stroke-width="0.5"/>
+    {/* Drawers on left face */}
+    <rect x="-70" y="-100" width="100" height="22" rx="1" fill="#4a3a28" stroke="#5a4a38" stroke-width="0.4"/>
+    <circle cx="-20" cy="-89" r="2" fill="url(#ce-brass)"/>
+    <text x="-65" y="-85" fill="#c8a84a" font-size="6" font-family="monospace">INSTRUCTIONS</text>
+    <rect x="-70" y="-70" width="100" height="22" rx="1" fill="#4a3a28" stroke="#5a4a38" stroke-width="0.4"/>
+    <circle cx="-20" cy="-59" r="2" fill="url(#ce-brass)"/>
+    <text x="-65" y="-55" fill="#c8a84a" font-size="6" font-family="monospace">EXAMPLES</text>
+    <rect x="-70" y="-40" width="100" height="22" rx="1" fill="#4a3a28" stroke="#5a4a38" stroke-width="0.4"/>
+    <circle cx="-20" cy="-29" r="2" fill="url(#ce-brass)"/>
+    <text x="-65" y="-25" fill="#c8a84a" font-size="6" font-family="monospace">EVIDENCE</text>
+    <rect x="-70" y="-10" width="100" height="22" rx="1" fill="#4a3a28" stroke="#5a4a38" stroke-width="0.4"/>
+    <circle cx="-20" cy="1" r="2" fill="url(#ce-brass)"/>
+    <text x="-65" y="5" fill="#c8a84a" font-size="6" font-family="monospace">USER STATE</text>
+    <rect x="-70" y="20" width="100" height="22" rx="1" fill="#4a3a28" stroke="#5a4a38" stroke-width="0.4"/>
+    <circle cx="-20" cy="31" r="2" fill="url(#ce-brass)"/>
+    <text x="-65" y="35" fill="#c8a84a" font-size="6" font-family="monospace">TOOL RESULTS</text>
+    {/* Lock on evidence drawer */}
+    <rect x="20" y="-38" width="6" height="8" rx="1" fill="#806020" stroke="#c8a84a" stroke-width="0.3"/>
+    <circle cx="23" cy="-36" r="1.5" fill="none" stroke="#c8a84a" stroke-width="0.4"/>
+  </g>
+  {/* PNEUMATIC TUBE — from cabinet to reading desk */}
+  <path d="M340,170 C380,140 420,140 460,170" fill="none" stroke="#4a7078" stroke-width="6" opacity="0.6"/>
+  <path d="M340,170 C380,140 420,140 460,170" fill="none" stroke="#62d2bd" stroke-width="2" opacity="0.3"/>
+  {/* Capsule in tube */}
+  <rect x="390" y="145" width="20" height="10" rx="5" fill="#62d2bd" opacity="0.7" filter="url(#ce-glow)"/>
+  {/* READING DESK (the model) */}
+  <g transform="translate(500,220)">
+    <path d="M-50,-30 L0,-50 L50,-30 L0,-10 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-50,-30 L-50,0 L0,20 L0,-10 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M50,-30 L50,0 L0,20 L0,-10 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Cards on desk */}
+    <rect x="-20" y="-38" width="15" height="10" rx="1" fill="#f0e8d0" stroke="#c8a84a" stroke-width="0.3" transform="rotate(-5 -12 -33)"/>
+    <rect x="-5" y="-40" width="15" height="10" rx="1" fill="#f0e8d0" stroke="#c8a84a" stroke-width="0.3"/>
+    <text x="0" y="-20" text-anchor="middle" fill="#62d2bd" font-size="7" font-family="monospace">MODEL</text>
+  </g>
+  {/* TOKEN COUNTER GAUGE on top of cabinet */}
+  <g transform="translate(300,65)">
+    <rect x="-25" y="-15" width="50" height="30" rx="3" fill="url(#ce-metal)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-20" y="-10" width="40" height="12" rx="1" fill="#142428" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="0" text-anchor="middle" fill="#3ddc84" font-size="7" font-family="monospace">12,288</text>
+    <text x="0" y="22" text-anchor="middle" fill="#4a7078" font-size="6" font-family="monospace">TOKENS</text>
+  </g>
+  {/* Labels */}
+  <text x="360" y="30" text-anchor="middle" fill="#62d2bd" font-size="11" font-family="monospace" opacity="0.9">Context Assembly Cabinet</text>
+  <text x="200" y="395" text-anchor="middle" fill="#4a7078" font-size="7" font-family="monospace">authorized drawers → selected cards → inference</text>
+</svg>
+<figcaption style="font-size:0.85rem;color:#4a7078;margin-top:0.5rem">Context as a card catalog — each drawer holds a section, a lock guards authorization, a tube delivers selected cards to the model</figcaption>
+</figure>
 
 Context engineering assembles relevant instructions, examples, evidence, user state and tool results for inference. It is constrained by tokens, data authorization, freshness and position effects. The context is a constructed view of durable state.
-
-## Customer decision and evidence
-
-A customer-specific answer needs the correct tenant, current policy and question. Retrieve only authorized chunks and include provenance, compact history and reserve output. Measure evidence recall, costs and invalid source use.
-
-## Decision checkpoint
-
-Context manifest — Record ordered input sections, source version, auth scope, token counts and truncation reason. Reconstruct a failed request without leaking unrelated customer data.
-
-## Common questions and worked examples
 
 Larger context can include more distractors, cost and position sensitivity; better evidence can let weaker models outperform stronger ones on particular tasks. Standard calls do not inherently retain earlier requests; the application must reconstruct history or durable state. Important instructions should reside in trusted roles and prioritized positions tested on actual model, without relying on textual placement for enforcement.
 
 Requesting JSON is insufficient: use supported structured decoding and validate semantic fields. Example budget 12k: 1k trusted instructions, 1k current task, 2k state, 2k output leaves 6k for authorized evidence; prioritize gold facts and retain version IDs. Measure correct source inclusion and task outcome, not context volume.
 
-## Applied example verification
+A customer-specific answer needs the correct tenant, current policy and question. Retrieve only authorized chunks and include provenance, compact history and reserve output. Measure evidence recall, costs and invalid source use.
 
-- For a repair assistant, assemble current goal, active asset identity, approved manual passages, relevant tool schemas and recent state. Label origin and freshness, and distinguish data from instructions. Compare prompt-only versus context changes using identical questions and measure evidence recall, answer accuracy and token budget.
+## Context manifest
+
+Record ordered input sections, source version, auth scope, token counts and truncation reason. Reconstruct a failed request without leaking unrelated customer data.

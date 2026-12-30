@@ -9,24 +9,16 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-voice-age
 status: reviewed
 ---
 
-## Underlying mechanism
+For wrong-order complaint, correlate recording, ASR interim/final revisions, extracted ID, confirmation, tool args, backend response and heard output by call/turn IDs. Find earliest mismatch and reproduce with sanitized audio and state fixture; fix that layer and run regression across similar numbers. Use timestamp spans to diagnose slow stage; redact sensitive traces.
 
 Debugging correlates audio recording and time-aligned transcript revisions with endpoint, model, tool, TTS and playback spans. Locate the first incorrect observation or transition, rather than relying on final transcript alone. Recordings need scoped access and retention.
-
-## Customer decision and evidence
-
-A caller says one date but booking has another. Align spoken audio, ASR revision, normalized field, confirmation and tool parameters. Fix earliest causal layer, then replay a minimized regression scenario and test adjacent cases.
-
-## Decision checkpoint
-
-Regression artifact — Save a consented/minimized replay input, expected field values, actual trace and earliest causal transition. Verify fix with adjacent scenarios rather than deleting the failing recording evidence.
-
-## Common questions and worked examples
 
 Listen to authorized recording and inspect trace together; starting with user symptom/first incorrect audio helps locate timestamp, trace explains internal cause. Two channels separate caller and agent overlap/echo. Text logs alone omit acoustic errors, clipped speech and perceived latency.
 
 Without synchronized clocks, use shared event markers or aligned audio reference before subtracting times. Example spoken Thursday but booking Tuesday: inspect waveform, ASR interim/final, canonical state, confirmation, tool args and authoritative record, fix first wrong stage. Instrument spans with correlation IDs and redacted metadata, replay minimized consented scenario and adjacent negatives.
 
-## Applied example verification
+A caller says one date but booking has another. Align spoken audio, ASR revision, normalized field, confirmation and tool parameters. Fix earliest causal layer, then replay a minimized regression scenario and test adjacent cases.
 
-- For wrong-order complaint, correlate recording, ASR interim/final revisions, extracted ID, confirmation, tool args, backend response and heard output by call/turn IDs. Find earliest mismatch and reproduce with sanitized audio and state fixture; fix that layer and run regression across similar numbers. Use timestamp spans to diagnose slow stage; redact sensitive traces.
+## Regression artifact
+
+Save a consented/minimized replay input, expected field values, actual trace and earliest causal transition. Verify fix with adjacent scenarios rather than deleting the failing recording evidence.

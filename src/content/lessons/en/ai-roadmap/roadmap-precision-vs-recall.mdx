@@ -1,6 +1,6 @@
 ---
 title: "Precision vs Recall"
-description: "Precision=TP/(TP+FP); recall=TP/(TP+FN)."
+description: "How many alerts were right, and how many cases did the team catch?"
 section: ai-roadmap
 order: 109
 difficulty: beginner
@@ -9,24 +9,25 @@ related: [ml-decision-foundations, training-and-context-mechanics, roadmap-confu
 status: reviewed
 ---
 
-## Underlying mechanism
+Twenty transactions in a batch are fraudulent. At threshold A, analysts review 10 alerts and find 8 cases. At B, they review 30 and find 16.
 
-Precision=TP/(TP+FP); recall=TP/(TP+FN). Both depend on threshold and population; precision changes strongly with prevalence. A calibrated probability enables expected-cost reasoning only under valid calibration and specified costs.
+| Threshold | False alarms | Precision | Recall |
+| --- | --- | --- | --- |
+| A | 2 | 8/10 = 80% | 8/20 = 40% |
+| B | 14 | 16/30 ≈ 53.3% | 16/20 = 80% |
 
-## Customer decision and evidence
+Catching eight more cases takes twenty more reviews. Can the team finish them today?
 
-At 80% recall, investigate how many alerts analysts can process. Select a threshold minimizing missed loss plus review cost subject to capacity. Compare precision-recall curves on deployment-like samples, not accuracy on balanced test data.
+## Which denominator answers your question?
 
-## Decision checkpoint
+Precision measures how often an alert is right, P = TP/(TP+FP). Recall measures how much fraud you catch, R = TP/(TP+FN). When fraud is rare, false alarms can overwhelm the true cases. Plot precision against recall on a sample that reflects deployment.
 
-Threshold check — With calibrated fraud probability p, investigation costing 20 and avoided loss 500 under full prevention, review when p×500 exceeds 20 (p&gt;.04), then apply analyst capacity and additional false-alarm consequences.
+Lowering a fixed model’s threshold usually buys recall at the expense of precision. A better ranking can improve both. With perfect separation both reach 1.
 
-## Common questions and worked examples
+F1 = 2PR/(P+R) gives the rates equal weight when defined and ignores true negatives. F-beta lets you weight recall differently. For screening, consider the harm of false alarms, follow-up capacity and clinical validation.
 
-A fixed scoring model's threshold usually trades precision against recall, but a stronger model may improve both; perfect separation can give both 1. F1 is 2PR/(P+R) when defined, ignores TN and balances rates symmetrically. F-beta weights recall differently; choose based on failure costs rather than metric habit.
+## What does a review save?
 
-In a screening workflow, high recall is often valuable but follow-up resources, false-positive harms and clinical validation determine thresholds (no generic rule). In RAG, precision can be fraction of retrieved relevant chunks, recall fraction of all labeled relevant chunks; claim-level context metrics may use different definitions, so state the denominator and gold evidence. For 4 relevant items retrieved out of 10 candidates and 8 gold, P=.4,R=.5,F1≈.444.
+Suppose a review costs 20 and prevents the full loss of 500. With a calibrated probability p, the expected saving exceeds the cost when p×500&gt;20, or p&gt;.04. Account for extra harm from false alarms and the daily review limit before setting the threshold.
 
-## Applied example verification
-
-- At threshold A suppose 8 true and 2 false flags among 20 real positives: precision .8, recall .4. Threshold B flags 16 true and 14 false, precision .533, recall .8. Choose using explicit cost and investigation capacity; compare PR curves because a stronger scorer may improve both. For retrieval of 3 out of 5 gold passages among 8 results, recall .6 and precision .375, subject to evidence labeling.
+In retrieval, four relevant passages among ten results give P=.4. If the reference set contains eight passages, R=.5 and F1≈.444. Find three of five reference passages in eight results and you get recall .6 and precision .375. For claim-level scoring, specify which evidence supports each claim.

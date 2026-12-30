@@ -1,12 +1,115 @@
 ---
-import LocaleLayout from '../../layouts/LocaleLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import { locales, localize, type Locale } from '../../data/curriculum';
 export function getStaticPaths() { return locales.map((locale) => ({ params: { locale } })); }
 const locale = Astro.params.locale as Locale;
+
+const principles = locale === 'en'
+  ? [
+      { n: '01', title: 'Start with the real problem', desc: 'The most important engineering decisions happen before any code is written. Understanding the operating reality — not just the stated requirement — shapes everything that follows.' },
+      { n: '02', title: 'Connect technical decisions to business outcomes', desc: 'A solution that works technically but fails operationally is not a solution. Every technical choice carries consequences for the people and processes it touches.' },
+      { n: '03', title: 'Own the outcome, not just the delivery', desc: 'Shipping is not the finish line. Successful engineering means the solution works in practice, the customer can operate it, and someone is accountable after handoff.' },
+    ]
+  : [
+      { n: '01', title: '从真实问题出发', desc: '最重要的工程决策发生在写代码之前。理解运营现实——而非仅仅是表面需求——决定了之后的一切。' },
+      { n: '02', title: '将技术决策与业务成果联系起来', desc: '技术上可行但运营上失败的方案不是真正的解决方案。每个技术选择都会影响到相关的人和流程。' },
+      { n: '03', title: '对结果负责，而非仅对交付负责', desc: '上线不是终点。成功的工程意味着方案在实践中有效，客户能够独立运维，并且有人在交接后持续负责。' },
+    ];
 ---
-<LocaleLayout locale={locale} title={localize(locale, 'About FDE Academy', '关于 FDE Academy')} description={localize(locale, 'About this bilingual, reading-first guide to forward deployed engineering.', '了解这个以阅读为主的双语前线部署工程指南。')} path="about/">
-  <p class="locale-eyebrow">FDE Academy</p>
-  <h1>{localize(locale, 'A guide to work at the customer and engineering boundary', '了解客户现场与工程实践之间的工作')}</h1>
-  <p class="locale-lead">{localize(locale, 'This site introduces the practices and connected disciplines involved in forward deployed engineering. It is a learning resource, not a universal job specification.', '本网站介绍前线部署工程涉及的实践与相关领域。这是一份学习资料，并非适用于所有组织的统一岗位说明。')}</p>
-  <p>{localize(locale, 'The site is built as static pages, with lessons authored as content and no user accounts or backend services.', '网站采用静态页面构建，课程以内容文件编写，不提供用户账户或后端服务。')}</p>
-</LocaleLayout>
+<BaseLayout locale={locale} title={localize(locale, 'About FDE Academy', '关于 FDE Academy')} description={localize(locale, 'Why FDE Academy exists and the principles behind it.', '了解 FDE Academy 存在的原因及其背后的原则。')} wide>
+  <div class="about-page">
+
+    <!-- HERO -->
+    <section class="about-hero" aria-labelledby="about-title">
+      <p class="home-kicker"><span></span>{localize(locale, 'ABOUT THE ACADEMY', '关于学院')}</p>
+      <h1 id="about-title">{localize(locale, 'Why this academy exists.', '这个学院为何存在。')}</h1>
+      <p class="about-lead">{localize(locale, 'FDE Academy is an independent knowledge-sharing platform dedicated to the practice of Forward Deployed Engineering — the work at the intersection of customer needs, software engineering, data, and real-world systems.', 'FDE Academy 是一个独立的知识共享平台，致力于前线部署工程的实践——在客户需求、软件工程、数据与真实系统交汇处的工作。')}</p>
+    </section>
+
+    <!-- THE DISCIPLINE -->
+    <section class="about-section" aria-labelledby="about-discipline-title">
+      <div class="about-section-label">{localize(locale, '01 · THE DISCIPLINE', '01 · 学科')}</div>
+      <h2 id="about-discipline-title">{localize(locale, 'What forward deployed engineering is', '什么是前线部署工程')}</h2>
+      <div class="about-prose">
+        <p>{localize(locale, 'Forward deployed engineering goes beyond building and delivering software. It involves understanding how an organisation actually operates, identifying the problems that matter, navigating technical and organisational constraints, and translating those discoveries into solutions that work in practice.', '前线部署工程不仅仅是构建和交付软件。它涉及理解组织的实际运作方式、识别真正重要的问题、应对技术和组织约束，并将这些发现转化为在实践中有效的解决方案。')}</p>
+        <p>{localize(locale, 'It is a discipline that sits across problem discovery, system design, engineering execution, and operational ownership. The academy exists to make the knowledge behind that discipline accessible and practical.', '这是一门横跨问题发现、系统设计、工程执行和运维负责的学科。学院的存在是为了让这门学科背后的知识变得易于获取和实用。')}</p>
+      </div>
+    </section>
+
+    <!-- PURPOSE -->
+    <section class="about-section" aria-labelledby="about-purpose-title">
+      <div class="about-section-label">{localize(locale, '02 · PURPOSE', '02 · 目的')}</div>
+      <h2 id="about-purpose-title">{localize(locale, 'From principles to better judgment', '从原则到更好的判断力')}</h2>
+      <div class="about-prose">
+        <p>{localize(locale, 'The lessons combine engineering principles, technical mechanisms, decision frameworks, and field-oriented perspectives. The goal is to help readers develop better judgment, connect technical decisions to business outcomes, and understand what successful engineering looks like beyond implementation.', '课程结合工程原则、技术机制、决策框架和面向现场的视角。目标是帮助读者培养更好的判断力，将技术决策与业务成果联系起来，并理解成功的工程在实现之外的意义。')}</p>
+        <p>{localize(locale, 'FDE Academy is a learning resource, not a universal job specification. Its frameworks are intended to encourage exploration, discussion, and continuous learning. Different organisations and customer environments may require different approaches.', 'FDE Academy 是学习资源，而非通用岗位说明。其框架旨在鼓励探索、讨论和持续学习。不同的组织和客户环境可能需要不同的方法。')}</p>
+      </div>
+    </section>
+
+    <!-- GUIDING PRINCIPLES -->
+    <section class="about-section" aria-labelledby="about-principles-title">
+      <div class="about-section-label">{localize(locale, '03 · GUIDING PRINCIPLES', '03 · 指导原则')}</div>
+      <h2 id="about-principles-title">{localize(locale, 'What the academy is built on', '学院的建立基础')}</h2>
+      <ol class="about-principles">
+        {principles.map((p) => (
+          <li>
+            <span class="principle-n">{p.n}</span>
+            <div>
+              <h3>{p.title}</h3>
+              <p>{p.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- PLATFORM -->
+    <section class="about-section about-section-last" aria-labelledby="about-platform-title">
+      <div class="about-section-label">{localize(locale, '04 · PLATFORM', '04 · 平台')}</div>
+      <h2 id="about-platform-title">{localize(locale, 'Open knowledge, practical learning', '开放知识，实践学习')}</h2>
+      <div class="about-prose">
+        <p>{localize(locale, 'FDE Academy is published as a lightweight, static learning resource. It does not require user accounts or backend services. Its focus is simple: make useful knowledge accessible, structured, and easy to explore.', 'FDE Academy 以轻量级静态学习资源的形式发布。它不需要用户账户或后端服务。其重点很简单：让有用的知识易于访问、结构化且便于探索。')}</p>
+      </div>
+      <div class="about-cta">
+        <a class="home-primary" href={`/${locale}/start`}>{localize(locale, 'Start learning', '开始学习')} <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>
+
+<style>
+  .about-page { max-width: 54rem; margin-inline: auto; padding-block: clamp(3rem, 7vw, 6rem); padding-inline: var(--page-gutter, clamp(1rem, 3vw, 2rem)); }
+
+  /* Hero */
+  .about-hero { padding-bottom: clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--color-gray-200); margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .about-hero .home-kicker { margin-bottom: 1.5rem; }
+  .about-hero h1 { max-width: 20ch; margin: 0 0 1.5rem; font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 750; letter-spacing: -.06em; line-height: 1.06; text-wrap: balance; }
+  .about-lead { max-width: 55ch; margin: 0; color: var(--color-primary-700); font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.75; }
+
+  /* Sections */
+  .about-section { padding-bottom: clamp(2.5rem, 5vw, 4rem); border-bottom: 1px solid var(--color-gray-200); margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .about-section-last { border-bottom: 0; padding-bottom: 0; }
+  .about-section-label { color: var(--color-accent-600); font-size: .72rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1rem; }
+  .about-section h2 { max-width: 24ch; margin: 0 0 1.2rem; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 720; letter-spacing: -.04em; line-height: 1.15; }
+  .about-prose { max-width: 60ch; }
+  .about-prose p { margin: 0 0 1.2rem; color: var(--color-primary-700); font-size: clamp(1rem, 1.3vw, 1.075rem); line-height: 1.8; }
+  .about-prose p:last-child { margin-bottom: 0; }
+
+  /* Guiding principles */
+  .about-principles { margin: 0; padding: 0; list-style: none; }
+  .about-principles li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding-block: 1.5rem; border-bottom: 1px solid var(--color-gray-200); }
+  .about-principles li:first-child { padding-top: 0; }
+  .about-principles li:last-child { padding-bottom: 0; border-bottom: 0; }
+  .principle-n { padding-top: .1rem; color: var(--color-accent-600); font-size: .8rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .about-principles h3 { margin: 0 0 .5rem; font-size: 1.15rem; font-weight: 700; letter-spacing: -.025em; color: var(--color-primary-900); }
+  .about-principles p { margin: 0; color: var(--color-primary-700); font-size: clamp(.92rem, 1.2vw, 1rem); line-height: 1.75; max-width: 55ch; }
+
+  /* CTA */
+  .about-cta { margin-top: 2rem; }
+  .about-cta .home-primary { min-height: 3.2rem; padding-inline: 1.4rem; border-radius: .8rem; }
+
+  @media (max-width: 680px) {
+    .about-hero h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+  }
+</style>

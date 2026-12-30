@@ -1,92 +1,156 @@
-﻿---
+---
 interface Props { locale?: string }
 const { locale = 'en' } = Astro.props;
 const other = locale === 'zh' ? 'en' : 'zh';
 const prefix = `/${locale}`;
+const rawPath = Astro.url.pathname.replace(/^\/(?:en|zh)(?=\/|$)/, '');
+const trackArticlePattern = /^\/tracks\/[^/]+\/[^/]+/;
+const localizedPath = trackArticlePattern.test(rawPath) ? '' : rawPath;
 const labels = locale === 'zh'
-  ? { learn: '学习', tracks: '赛道', glossary: '术语', about: '关于', search: '搜索', searchDialog: '搜索 FDE Academy', close: '关闭', open: '打开菜单', closem: '关闭菜单', placeholder: '搜索文章和术语', esc: '按 Escape 关闭' }
-  : { learn: 'Learn', tracks: 'Tracks', glossary: 'Glossary', about: 'About', search: 'Search', searchDialog: 'Search FDE Academy', close: 'Close', open: 'Open menu', closem: 'Close menu', placeholder: 'Search articles and terms', esc: 'Press Escape to close.' };
+  ? { tools: '工具', learn: '学习', tracks: '赛道', glossary: '术语', about: '关于', search: '搜索', searchDialog: '搜索 FDE Academy', close: '关闭', open: '打开菜单', closem: '关闭菜单', placeholder: '搜索文章和术语', esc: '按 Escape 关闭' }
+  : { tools: 'Tools', learn: 'Learn', tracks: 'Tracks', glossary: 'Glossary', about: 'About', search: 'Search', searchDialog: 'Search FDE Academy', close: 'Close', open: 'Open menu', closem: 'Close menu', placeholder: 'Search articles and terms', esc: 'Press Escape to close.' };
+const searchInputLabel = locale === 'zh' ? labels.search : 'Search terms';
 ---
-<header class="sticky top-0 z-50 h-16 border-b border-[var(--color-gray-200)] bg-[var(--surface-raised)]">
-  <div class="mx-auto flex h-full max-w-7xl items-center justify-between px-4">
-    <a href={prefix} class="text-xl font-bold text-[var(--color-primary-900)]">FDE Academy</a>
-    <nav aria-label="Main navigation" class="hidden items-center gap-6 md:flex">
-      <a href={`${prefix}/learn`} class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150">{labels.learn}</a>
-      <a href={`${prefix}/tracks`} class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150">{labels.tracks}</a>
-      <a href={`${prefix}/glossary`} class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150">{labels.glossary}</a>
-      <a href={`${prefix}/about`} class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150">{labels.about}</a>
-      <a href={`${prefix}/search`} class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150" aria-label={labels.search}>
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-      </a>
-      <span class="text-[var(--color-gray-300)]" aria-hidden="true">|</span>
-      <a href={`/${other}/`} class="text-[var(--text-sm)] font-medium text-[var(--color-primary-700)] hover:text-[var(--color-accent-600)] transition-colors duration-150" lang={other}>{other === 'en' ? 'English' : '中文'}</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href={prefix} class="site-brand">
+      <span class="site-brand-mark" aria-hidden="true">F</span>
+      <span class="site-brand-text">FDE Academy</span>
+    </a>
+    <nav aria-label="Main navigation" class="site-nav">
+      <div class="site-nav-pills">
+        <a href={`${prefix}/learn`} class="site-nav-link">{labels.learn}</a>
+        <a href={`${prefix}/tracks`} class="site-nav-link">{labels.tracks}</a>
+        <a href={`${prefix}/glossary`} class="site-nav-link">{labels.glossary}</a>
+        <a href={`${prefix}/tools`} class="site-nav-link">{labels.tools}</a><a href={`${prefix}/use-with-agent`} class="site-nav-link">{locale==="zh"?"智能体":"Agent"}</a>
+        <a href={`${prefix}/about`} class="site-nav-link">{labels.about}</a>
+      </div>
+      <div class="site-nav-actions">
+        <a href="https://buymeacoffee.com/jinlowmedium" target="_blank" rel="noopener noreferrer" class="site-support-btn" aria-label="Support me">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <span>{locale === 'zh' ? '支持我' : 'Support me'}</span>
+        </a>
+        <button type="button" class="site-nav-icon" aria-label={labels.search} data-open-search>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <kbd class="site-kbd" aria-hidden="true">⌘K</kbd>
+        </button>
+        <a href={`/${other}${localizedPath || ''}`} class="site-nav-icon site-lang-switch" lang={other} aria-label={other === 'en' ? 'EN English' : '切换到中文'}>{other === 'en' ? 'EN' : '中'}</a>
+        <button class="site-nav-icon site-theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
     </nav>
-    <button type="button" class="md:hidden p-2" aria-label={labels.open} id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+    <button type="button" class="site-mobile-toggle" aria-label={labels.open} id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu">
+      <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+      <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
     </button>
   </div>
-  <div id="mobile-menu" class="fixed inset-0 top-16 z-40 bg-[var(--surface-raised)] md:hidden" style="display: none;" aria-hidden="true">
-    <nav aria-label="Mobile navigation" class="flex flex-col gap-4 p-6">
-      <a href={`${prefix}/learn`} class="text-lg font-medium text-[var(--color-primary-900)] hover:text-[var(--color-accent-600)]">{labels.learn}</a>
-      <a href={`${prefix}/tracks`} class="text-lg font-medium text-[var(--color-primary-900)] hover:text-[var(--color-accent-600)]">{labels.tracks}</a>
-      <a href={`${prefix}/glossary`} class="text-lg font-medium text-[var(--color-primary-900)] hover:text-[var(--color-accent-600)]">{labels.glossary}</a>
-      <a href={`${prefix}/about`} class="text-lg font-medium text-[var(--color-primary-900)] hover:text-[var(--color-accent-600)]">{labels.about}</a>
-      <a href={`${prefix}/search`} class="text-lg font-medium text-[var(--color-primary-900)] hover:text-[var(--color-accent-600)]">{labels.search}</a>
-      <div class="flex gap-4 pt-2 border-t border-[var(--color-gray-200)]">
-        <a href={`/${other}/`} class="text-base font-medium text-[var(--color-primary-900)] hover:text-[var(--color-accent-600)]" lang={other}>{other === 'en' ? 'English' : '中文'}</a>
+  <div id="mobile-menu" class="site-mobile-menu" style="display: none;" aria-hidden="true">
+    <nav aria-label="Mobile navigation" class="site-mobile-nav">
+      <a href={`${prefix}/learn`} class="site-mobile-link">{labels.learn}</a>
+      <a href={`${prefix}/tracks`} class="site-mobile-link">{labels.tracks}</a>
+      <a href={`${prefix}/glossary`} class="site-mobile-link">{labels.glossary}</a>
+      <a href={`${prefix}/tools`} class="site-mobile-link">{labels.tools}</a><a href={`${prefix}/use-with-agent`} class="site-mobile-link">{locale==="zh"?"智能体":"Agent"}</a>
+      <a href={`${prefix}/about`} class="site-mobile-link">{labels.about}</a>
+      <a href={`${prefix}/search`} class="site-mobile-link">{labels.search}</a>
+      <a href="https://buymeacoffee.com/jinlowmedium" target="_blank" rel="noopener noreferrer" class="site-mobile-link site-mobile-support">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:.5rem;flex:none"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+        {locale === 'zh' ? '支持我' : 'Support me'}
+      </a>
+      <div class="site-mobile-bottom">
+        <a href={`/${other}${localizedPath || ''}`} class="site-mobile-link" lang={other}>{other === 'en' ? 'English' : '中文'}</a>
+        <button class="site-nav-icon site-theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
       </div>
     </nav>
   </div>
 </header>
-<div id="search-overlay" class="fixed inset-0 z-[100] hidden items-start justify-center bg-slate-950/50 p-4 pt-[15vh]" aria-hidden="true">
-  <section role="dialog" aria-modal="true" aria-labelledby="search-dialog-title" class="w-full max-w-xl rounded-xl border border-[var(--color-gray-200)] bg-[var(--surface-raised)] p-5 shadow-2xl">
-    <div class="flex items-center justify-between"><h2 id="search-dialog-title" class="text-lg font-semibold">{labels.searchDialog}</h2><button id="search-overlay-close" type="button" class="min-h-11 rounded px-3 py-2 focus-visible:outline-2" aria-label={labels.close}>{labels.close}</button></div>
-    <form class="mt-4 flex gap-2" action={`${prefix}/search`}><label class="sr-only" for="overlay-search">{labels.search}</label><input id="overlay-search" name="q" type="search" class="min-w-0 flex-1 rounded border border-[var(--color-gray-300)] bg-[var(--surface-input)] px-3 py-2 text-[var(--color-primary-900)] placeholder:text-[var(--color-gray-500)]" placeholder={labels.placeholder} /><button class="rounded bg-[var(--color-accent-600)] px-4 py-2 font-medium text-[var(--color-on-accent)]">{labels.search}</button></form>
-    <p class="mt-3 text-sm text-[var(--color-gray-500)]">{labels.esc}</p>
+<div id="search-overlay" class="search-overlay" aria-hidden="true" inert>
+  <section role="dialog" aria-modal="true" aria-labelledby="search-dialog-title" class="search-dialog">
+    <div class="search-dialog-head">
+      <h2 id="search-dialog-title">{labels.searchDialog}</h2>
+      <button id="search-overlay-close" type="button" aria-label={labels.close}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <form class="search-dialog-form" action={`${prefix}/search`}>
+      <label class="sr-only" for="overlay-search">{searchInputLabel}</label>
+      <svg class="search-dialog-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+      <input id="overlay-search" name="q" type="search" placeholder={labels.placeholder} />
+      <button type="submit">{labels.search}</button>
+    </form>
+    <p class="search-dialog-hint">{labels.esc}</p>
   </section>
 </div>
 
 <script is:inline>
-  const btn = document.getElementById('mobile-menu-button');
-  const menu = document.getElementById('mobile-menu');
+  var btn = document.getElementById('mobile-menu-button');
+  var menu = document.getElementById('mobile-menu');
+  var header = document.querySelector('.site-header');
   if (btn && menu) {
-    function open() {
+    function openMobile() {
       menu.style.display = '';
       menu.setAttribute('aria-hidden', 'false');
       btn.setAttribute('aria-expanded', 'true');
+      btn.querySelector('.hamburger-icon').style.display = 'none';
+      btn.querySelector('.close-icon').style.display = 'block';
+      menu.querySelector('a')?.focus();
     }
-    function close() {
+    function closeMobile() {
       menu.style.display = 'none';
       menu.setAttribute('aria-hidden', 'true');
       btn.setAttribute('aria-expanded', 'false');
+      btn.querySelector('.hamburger-icon').style.display = 'block';
+      btn.querySelector('.close-icon').style.display = 'none';
     }
     btn.addEventListener('click', function() {
-      var isOpen = btn.getAttribute('aria-expanded') === 'true';
-      if (isOpen) close(); else open();
+      btn.getAttribute('aria-expanded') === 'true' ? closeMobile() : openMobile();
     });
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { close(); btn.focus(); }
+      if (btn.getAttribute('aria-expanded') !== 'true') return;
+      if (e.key === 'Escape') { closeMobile(); btn.focus(); return; }
+      if (e.key === 'Tab') {
+        var focusable = Array.from(menu.querySelectorAll('a[href], button:not([disabled])'));
+        var first = focusable[0]; var last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
-    menu.querySelectorAll('a').forEach(function(link) { link.addEventListener('click', close); });
+    menu.querySelectorAll('a').forEach(function(link) { link.addEventListener('click', closeMobile); });
   }
 
+  // Header scroll state
+  window.addEventListener('scroll', function() {
+    if (!header) return;
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive: true });
+
+  // Search overlay
   var overlay = document.getElementById('search-overlay');
   var searchInput = document.getElementById('overlay-search');
   var closeSearch = document.getElementById('search-overlay-close');
-  function openSearch() { overlay.classList.remove('hidden'); overlay.classList.add('flex'); overlay.setAttribute('aria-hidden', 'false'); searchInput.focus(); }
-  function closeSearchDialog() { overlay.classList.add('hidden'); overlay.classList.remove('flex'); overlay.setAttribute('aria-hidden', 'true'); }
-  function trapSearchFocus(event) {
-    if (event.key !== 'Tab') return;
-    var focusable = Array.from(overlay.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])'));
-    var first = focusable[0]; var last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-  }
+  var searchReturnFocus;
+  function openSearch() { searchReturnFocus = document.activeElement; overlay.inert = false; overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false'); searchInput.focus(); }
+  function closeSearchDialog() { overlay.inert = true; overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); if (searchReturnFocus && searchReturnFocus.focus) searchReturnFocus.focus(); }
+  document.querySelectorAll('[data-open-search]').forEach(function(el) { el.addEventListener('click', openSearch); });
   document.addEventListener('keydown', function(event) {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); openSearch(); }
-    if (event.key === 'Escape') closeSearchDialog();
-    if (!overlay.classList.contains('hidden')) trapSearchFocus(event);
+    if (event.key === 'Escape' && overlay.classList.contains('open')) closeSearchDialog();
+    if (overlay.classList.contains('open') && event.key === 'Tab') {
+      var focusable = Array.from(overlay.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])'));
+      var first = focusable[0]; var last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
   });
   closeSearch.addEventListener('click', closeSearchDialog);
   overlay.addEventListener('click', function(event) { if (event.target === overlay) closeSearchDialog(); });
+
+  // Theme toggle
+  function syncThemeButtons() { document.querySelectorAll('[data-theme-toggle]').forEach(function(button) { button.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark')); }); }
+  syncThemeButtons();
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(button) { button.addEventListener('click', function() { var theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; syncThemeButtons(); try { localStorage.setItem('fde-theme', theme); } catch (_) {} }); });
 </script>

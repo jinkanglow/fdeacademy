@@ -10,117 +10,117 @@ status: reviewed
 ---
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="ws-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
-    <linearGradient id="ws-pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="ws-pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
   </defs>
   {/* BASE PLATE */}
   <g transform="translate(360,420)">
-    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#080c12" opacity="0.4"/>
-    <path d="M-280,0 L0,-60 L280,0 L0,60 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-280,0 L-280,8 L0,68 L0,60 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M280,0 L280,8 L0,68 L0,60 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-60 L280,0 L0,60 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,68 L0,60 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,68 L0,60 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
   </g>
   {/* ANEMOMETER (top left, wind speed = request rate) */}
   <g transform="translate(140,120)">
     {/* Post */}
-    <rect x="-3" y="0" width="6" height="100" fill="url(#ws-pipe)" stroke="#1e2430" stroke-width="0.4"/>
+    <rect x="-3" y="0" width="6" height="100" fill="url(#ws-pipe)" stroke="#1a2a2e" stroke-width="0.4"/>
     {/* Hub */}
-    <circle cx="0" cy="-5" r="6" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
+    <circle cx="0" cy="-5" r="6" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
     {/* Cups on arms */}
-    <line x1="0" y1="-5" x2="-30" y2="-20" stroke="#5a6b80" stroke-width="1"/>
-    <line x1="0" y1="-5" x2="25" y2="-25" stroke="#5a6b80" stroke-width="1"/>
-    <line x1="0" y1="-5" x2="5" y2="20" stroke="#5a6b80" stroke-width="1"/>
-    <ellipse cx="-33" cy="-20" rx="7" ry="5" fill="#354050" stroke="#4a5a6e" stroke-width="0.4"/>
-    <ellipse cx="28" cy="-25" rx="7" ry="5" fill="#354050" stroke="#4a5a6e" stroke-width="0.4"/>
-    <ellipse cx="8" cy="22" rx="7" ry="5" fill="#354050" stroke="#4a5a6e" stroke-width="0.4"/>
+    <line x1="0" y1="-5" x2="-30" y2="-20" stroke="#4a7078" stroke-width="1"/>
+    <line x1="0" y1="-5" x2="25" y2="-25" stroke="#4a7078" stroke-width="1"/>
+    <line x1="0" y1="-5" x2="5" y2="20" stroke="#4a7078" stroke-width="1"/>
+    <ellipse cx="-33" cy="-20" rx="7" ry="5" fill="#2e4448" stroke="#3e6068" stroke-width="0.4"/>
+    <ellipse cx="28" cy="-25" rx="7" ry="5" fill="#2e4448" stroke="#3e6068" stroke-width="0.4"/>
+    <ellipse cx="8" cy="22" rx="7" ry="5" fill="#2e4448" stroke="#3e6068" stroke-width="0.4"/>
     {/* Base flange */}
     <ellipse cx="0" cy="100" rx="12" ry="4" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
-    <text x="0" y="118" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">REQUEST RATE</text>
-    <text x="0" y="128" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">2.4k rps</text>
+    <text x="0" y="118" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">REQUEST RATE</text>
+    <text x="0" y="128" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">2.4k rps</text>
   </g>
   {/* BAROMETER (center, pressure = system load) */}
   <g transform="translate(320,140)">
-    <circle cx="0" cy="0" r="45" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.8"/>
-    <circle cx="0" cy="0" r="39" fill="#0d1117" stroke="#2a3040" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="45" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="39" fill="#0a1214" stroke="#243438" stroke-width="0.5"/>
     {/* Dial markings */}
-    <text x="-30" y="4" font-family="monospace" font-size="5" fill="#ff4444">LOW</text>
-    <text x="0" y="-28" font-family="monospace" font-size="5" fill="#5a6b80" text-anchor="middle">NOMINAL</text>
-    <text x="26" y="4" font-family="monospace" font-size="5" fill="#ff4444">HIGH</text>
+    <text x="-30" y="4" font-family="monospace" font-size="5" fill="#ff5a4a">LOW</text>
+    <text x="0" y="-28" font-family="monospace" font-size="5" fill="#4a7078" text-anchor="middle">NOMINAL</text>
+    <text x="26" y="4" font-family="monospace" font-size="5" fill="#ff5a4a">HIGH</text>
     {/* Ticks */}
-    <line x1="-33" y1="-15" x2="-27" y2="-12" stroke="#3d4a5c" stroke-width="0.5"/>
-    <line x1="-20" y1="-30" x2="-16" y2="-25" stroke="#3d4a5c" stroke-width="0.5"/>
-    <line x1="0" y1="-35" x2="0" y2="-29" stroke="#5a6b80" stroke-width="0.8"/>
-    <line x1="20" y1="-30" x2="16" y2="-25" stroke="#3d4a5c" stroke-width="0.5"/>
-    <line x1="33" y1="-15" x2="27" y2="-12" stroke="#3d4a5c" stroke-width="0.5"/>
+    <line x1="-33" y1="-15" x2="-27" y2="-12" stroke="#345258" stroke-width="0.5"/>
+    <line x1="-20" y1="-30" x2="-16" y2="-25" stroke="#345258" stroke-width="0.5"/>
+    <line x1="0" y1="-35" x2="0" y2="-29" stroke="#4a7078" stroke-width="0.8"/>
+    <line x1="20" y1="-30" x2="16" y2="-25" stroke="#345258" stroke-width="0.5"/>
+    <line x1="33" y1="-15" x2="27" y2="-12" stroke="#345258" stroke-width="0.5"/>
     {/* Needle */}
-    <line x1="0" y1="5" x2="5" y2="-28" stroke="#e8ecf0" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="0" y1="5" x2="5" y2="-28" stroke="#e0f0ee" stroke-width="1.2" stroke-linecap="round"/>
     <circle cx="0" cy="0" r="4" fill="url(#ws-brass)" stroke="#806020" stroke-width="0.4"/>
     {/* Label */}
-    <text x="0" y="25" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">SYSTEM LOAD</text>
+    <text x="0" y="25" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">SYSTEM LOAD</text>
     {/* Mount post */}
-    <rect x="-4" y="45" width="8" height="80" fill="url(#ws-pipe)" stroke="#1e2430" stroke-width="0.4"/>
+    <rect x="-4" y="45" width="8" height="80" fill="url(#ws-pipe)" stroke="#1a2a2e" stroke-width="0.4"/>
     <ellipse cx="0" cy="125" rx="10" ry="4" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
   </g>
   {/* THERMOMETER (right, temperature = latency) */}
   <g transform="translate(500,110)">
     {/* Tube */}
-    <rect x="-5" y="-50" width="10" height="130" rx="5" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
+    <rect x="-5" y="-50" width="10" height="130" rx="5" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.5"/>
     {/* Mercury column */}
-    <rect x="-3" y="10" width="6" height="68" rx="3" fill="#ff6b4a" opacity="0.7"/>
+    <rect x="-3" y="10" width="6" height="68" rx="3" fill="#ff7a5c" opacity="0.7"/>
     {/* Bulb */}
-    <circle cx="0" cy="82" r="8" fill="#ff6b4a" opacity="0.6"/>
-    <circle cx="0" cy="82" r="5" fill="#ff4444" opacity="0.8"/>
+    <circle cx="0" cy="82" r="8" fill="#ff7a5c" opacity="0.6"/>
+    <circle cx="0" cy="82" r="5" fill="#ff5a4a" opacity="0.8"/>
     {/* Scale ticks */}
-    <line x1="8" y1="-40" x2="14" y2="-40" stroke="#5a6b80" stroke-width="0.5"/>
-    <line x1="8" y1="-20" x2="12" y2="-20" stroke="#3d4a5c" stroke-width="0.4"/>
-    <line x1="8" y1="0" x2="14" y2="0" stroke="#5a6b80" stroke-width="0.5"/>
-    <line x1="8" y1="20" x2="12" y2="20" stroke="#3d4a5c" stroke-width="0.4"/>
-    <line x1="8" y1="40" x2="14" y2="40" stroke="#5a6b80" stroke-width="0.5"/>
-    <line x1="8" y1="60" x2="12" y2="60" stroke="#3d4a5c" stroke-width="0.4"/>
-    <text x="20" y="-38" font-family="monospace" font-size="4" fill="#3d4a5c">50ms</text>
-    <text x="20" y="2" font-family="monospace" font-size="4" fill="#3d4a5c">200ms</text>
-    <text x="20" y="42" font-family="monospace" font-size="4" fill="#3d4a5c">500ms</text>
+    <line x1="8" y1="-40" x2="14" y2="-40" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="8" y1="-20" x2="12" y2="-20" stroke="#345258" stroke-width="0.4"/>
+    <line x1="8" y1="0" x2="14" y2="0" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="8" y1="20" x2="12" y2="20" stroke="#345258" stroke-width="0.4"/>
+    <line x1="8" y1="40" x2="14" y2="40" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="8" y1="60" x2="12" y2="60" stroke="#345258" stroke-width="0.4"/>
+    <text x="20" y="-38" font-family="monospace" font-size="4" fill="#345258">50ms</text>
+    <text x="20" y="2" font-family="monospace" font-size="4" fill="#345258">200ms</text>
+    <text x="20" y="42" font-family="monospace" font-size="4" fill="#345258">500ms</text>
     {/* Post */}
-    <rect x="-3" y="90" width="6" height="40" fill="url(#ws-pipe)" stroke="#1e2430" stroke-width="0.3"/>
+    <rect x="-3" y="90" width="6" height="40" fill="url(#ws-pipe)" stroke="#1a2a2e" stroke-width="0.3"/>
     <ellipse cx="0" cy="130" rx="8" ry="3" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
-    <text x="0" y="145" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">LATENCY p99</text>
-    <text x="0" y="155" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b4a">342ms</text>
+    <text x="0" y="145" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">LATENCY p99</text>
+    <text x="0" y="155" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff7a5c">342ms</text>
   </g>
   {/* RAIN GAUGE (far right, volume = error rate) */}
   <g transform="translate(620,160)">
     {/* Cylinder */}
-    <rect x="-12" y="-40" width="24" height="70" rx="2" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
-    <rect x="-10" y="0" width="20" height="28" rx="1" fill="#4a9eff" opacity="0.25"/>
+    <rect x="-12" y="-40" width="24" height="70" rx="2" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.5"/>
+    <rect x="-10" y="0" width="20" height="28" rx="1" fill="#62d2bd" opacity="0.25"/>
     {/* Funnel top */}
-    <path d="M-18,-45 L0,-50 L18,-45 L12,-40 L-12,-40 Z" fill="#354050" stroke="#4a5a6e" stroke-width="0.3"/>
+    <path d="M-18,-45 L0,-50 L18,-45 L12,-40 L-12,-40 Z" fill="#2e4448" stroke="#3e6068" stroke-width="0.3"/>
     {/* Scale marks */}
-    <line x1="14" y1="-30" x2="18" y2="-30" stroke="#3d4a5c" stroke-width="0.3"/>
-    <line x1="14" y1="-10" x2="18" y2="-10" stroke="#3d4a5c" stroke-width="0.3"/>
-    <line x1="14" y1="10" x2="18" y2="10" stroke="#5a6b80" stroke-width="0.5"/>
+    <line x1="14" y1="-30" x2="18" y2="-30" stroke="#345258" stroke-width="0.3"/>
+    <line x1="14" y1="-10" x2="18" y2="-10" stroke="#345258" stroke-width="0.3"/>
+    <line x1="14" y1="10" x2="18" y2="10" stroke="#4a7078" stroke-width="0.5"/>
     {/* Post */}
-    <rect x="-3" y="30" width="6" height="50" fill="url(#ws-pipe)" stroke="#1e2430" stroke-width="0.3"/>
-    <text x="0" y="94" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">ERROR RATE</text>
-    <text x="0" y="104" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">0.18%</text>
+    <rect x="-3" y="30" width="6" height="50" fill="url(#ws-pipe)" stroke="#1a2a2e" stroke-width="0.3"/>
+    <text x="0" y="94" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">ERROR RATE</text>
+    <text x="0" y="104" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">0.18%</text>
   </g>
   {/* STRIP CHART RECORDER (bottom center) */}
   <g transform="translate(360,330)">
-    <rect x="-80" y="-25" width="160" height="50" rx="3" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
-    <rect x="-72" y="-18" width="144" height="36" rx="2" fill="#0d1117" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-80" y="-25" width="160" height="50" rx="3" fill="#243438" stroke="#3e6068" stroke-width="0.5"/>
+    <rect x="-72" y="-18" width="144" height="36" rx="2" fill="#0a1214" stroke="#243438" stroke-width="0.3"/>
     {/* Chart lines */}
-    <polyline points="-65,-5 -50,-8 -35,0 -20,-12 -5,-6 10,-10 25,-2 40,-14 55,-8 65,-5" fill="none" stroke="#4a9eff" stroke-width="0.8"/>
-    <polyline points="-65,5 -50,2 -35,8 -20,0 -5,6 10,2 25,10 40,-2 55,4 65,8" fill="none" stroke="#4aff8b" stroke-width="0.6"/>
-    <polyline points="-65,12 -50,10 -35,14 -20,8 -5,12 10,15 25,10 40,12 55,14 65,10" fill="none" stroke="#ff6b4a" stroke-width="0.5"/>
+    <polyline points="-65,-5 -50,-8 -35,0 -20,-12 -5,-6 10,-10 25,-2 40,-14 55,-8 65,-5" fill="none" stroke="#62d2bd" stroke-width="0.8"/>
+    <polyline points="-65,5 -50,2 -35,8 -20,0 -5,6 10,2 25,10 40,-2 55,4 65,8" fill="none" stroke="#3ddc84" stroke-width="0.6"/>
+    <polyline points="-65,12 -50,10 -35,14 -20,8 -5,12 10,15 25,10 40,12 55,14 65,10" fill="none" stroke="#ff7a5c" stroke-width="0.5"/>
     {/* Paper roll */}
-    <ellipse cx="80" cy="0" rx="5" ry="18" fill="#354050" stroke="#4a5a6e" stroke-width="0.3"/>
-    <text x="0" y="38" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">STRIP CHART RECORDER</text>
+    <ellipse cx="80" cy="0" rx="5" ry="18" fill="#2e4448" stroke="#3e6068" stroke-width="0.3"/>
+    <text x="0" y="38" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">STRIP CHART RECORDER</text>
   </g>
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">WEATHER STATION</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Each instrument reads a production signal: rate, load, latency, errors</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">anemometer · barometer · thermometer · rain gauge · recorder</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">WEATHER STATION</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Each instrument reads a production signal: rate, load, latency, errors</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">anemometer · barometer · thermometer · rain gauge · recorder</text>
 </svg>
 <figcaption>Production telemetry as a weather station: the anemometer measures request rate, the barometer reads system load, the thermometer tracks latency, and the rain gauge collects error rate. The strip chart recorder plots all signals over time for correlation.</figcaption>
 </figure>
@@ -137,11 +137,7 @@ A customer support assistant has rising response duration. Traces show median mo
 
 Instrument user-facing completion, fallback, escalation, critical field accuracy and cost. Service owners should be able to inspect telemetry self-service without exposing customer data. Create dashboards that answer decisions: which cohort is impacted, what changed, what action can restore service and which business outcome is failing.
 
-## Judgment checkpoint
-
 A dashboard has 100 charts but on-call cannot tell if a release harmed users. Identify missing signals, add meaningful SLI boundaries and correlate release tags. Remove noisy alerts only after providing reliable detection of actual undesired outcomes. Test alert routing with controlled failure and verify operator action.
-
-## Case analysis and visual interpretation
 
 - **Chapter 14 · 01** — Etsy telemetry history and monitoring framework figures illustrate shortened diagnostic loops. Instrument version, request IDs, dependencies and user outcomes; route detailed logs and efficient metrics to controlled self-service storage. Compare detection/restoration time on matched incidents; historical performer groups may differ in architecture and demand, so avoid causal claims from charts alone.
 

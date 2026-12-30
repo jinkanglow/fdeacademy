@@ -9,24 +9,16 @@ related: [evaluation-security-and-adaptation, model-runtime-and-adaptation, road
 status: reviewed
 ---
 
-## Underlying mechanism
+Train reward model on chosen/rejected pairs with logistic loss on score difference. Scores 1.5 and 0.5 give preference probability sigmoid(1)≈0.731. Optimize policy with reward and reference KL regularization; reward 4 minus beta 0.2 times KL 5 gives 3. Compare human evaluation and reward score for reward hacking.
 
 RLHF commonly combines supervised tuning, preference comparisons, a learned reward model and policy optimization constrained relative to a reference. Human preference is an imperfect proxy; annotator disagreement and reward exploitation shape failure.
-
-## Customer decision and evidence
-
-If raters reward confident detailed answers, optimization may favor verbosity over factuality. Calibrate labels, evaluate independent task outcomes and critical safety slices, and track reward score vs actual utility. Do not equate preference reward with truth.
-
-## Decision checkpoint
-
-Reward audit — Compare rater agreement, subgroup preferences and objective correctness; monitor reward rise versus independent outcomes and detect low-diversity/high-reward behavior. Preference labels should encode customer policy, not reviewer style alone.
-
-## Common questions and worked examples
 
 Preference comparison can be easier than writing optimal response and captures relative quality, but rater agreement and rubric matter. Common PPO RLHF includes policy/actor, reference policy, reward model and critic/value estimator; components may share weights or implementations. PPO is one RL method; alternatives and preference objectives exist.
 
 Stages/rollouts iterate, not single pass. Overrefusal may result from reward annotation tradeoffs or distribution mismatch; test benign boundary requests alongside harmful ones. Example chosen answer factual concise vs confident wrong, ensure raters score correctness not verbosity, inspect reward exploitation and compare independent outcomes before deployment.
 
-## Applied example verification
+If raters reward confident detailed answers, optimization may favor verbosity over factuality. Calibrate labels, evaluate independent task outcomes and critical safety slices, and track reward score vs actual utility. Do not equate preference reward with truth.
 
-- Train reward model on chosen/rejected pairs with logistic loss on score difference. Scores 1.5 and 0.5 give preference probability sigmoid(1)≈0.731. Optimize policy with reward and reference KL regularization; reward 4 minus beta 0.2 times KL 5 gives 3. Compare human evaluation and reward score for reward hacking.
+## Reward audit
+
+Compare rater agreement, subgroup preferences and objective correctness; monitor reward rise versus independent outcomes and detect low-diversity/high-reward behavior. Preference labels should encode customer policy, not reviewer style alone.

@@ -9,19 +9,9 @@ related: [training-and-context-mechanics, agent-execution-and-harness, roadmap-h
 status: reviewed
 ---
 
-## Underlying mechanism
+Search arithmetic expression states containing remaining operands and operations. Generate legal transitions, use exact arithmetic to reject invalid branches, deduplicate equivalent states, then keep top b candidates per depth. With branching 4, depth 3, exhaustive leaves 64; beam width 2 expands at most 4+8+8 candidates before pruning. Check whether pruning discards a valid solution.
 
 Tree search expands alternate partial solutions, scores them and prunes low-value branches. Breadth, depth and evaluator quality determine compute and solution quality. A weak scorer can eliminate the correct path.
-
-## Customer decision and evidence
-
-A scheduling problem has three feasible next assignments per step; exhaustive depth 5 has up to 243 leaves. Prune with hard constraints and compare a deterministic constraint solver. Limit search under customer deadlines and evaluate actual feasibility.
-
-## Decision checkpoint
-
-Evaluation — Compare search with heuristic, hard-constraint solver and direct generation. Score valid solution rate, computation budget and repeated failure; never let an unverified evaluator approve irreversible actions.
-
-## Common questions and worked examples
 
 Tree of Thoughts (Yao et al., 2023) is an inference strategy exploring candidate intermediate states with evaluation and search, usually requiring no model retraining. Branching/depth add cost compared with a single chain. A faulty evaluator can prune a good path; revisit or use domain constraints and external validators.
 
@@ -29,7 +19,7 @@ Reasoning-oriented models may reduce need for explicit search on some tasks, but
 
 A valid search state can be represented as a multiset of remaining rational values plus expression history. Expand legal pairs, reject division by zero, canonicalize equivalent states and verify each input is used once. The example below reaches the exact goal rather than relying on a language-model score.
 
-### Reproducible calculation and test
+## Run the calculation
 
 A valid state-search solution must consume every input exactly once; verify arithmetic outside the evaluator.
 
@@ -40,6 +30,8 @@ assert result == 24
 # Input multiset: 6, 1, 3, 4; each used once.
 ```
 
-## Applied example verification
+A scheduling problem has three feasible next assignments per step; exhaustive depth 5 has up to 243 leaves. Prune with hard constraints and compare a deterministic constraint solver. Limit search under customer deadlines and evaluate actual feasibility.
 
-- Search arithmetic expression states containing remaining operands and operations. Generate legal transitions, use exact arithmetic to reject invalid branches, deduplicate equivalent states, then keep top b candidates per depth. With branching 4, depth 3, exhaustive leaves 64; beam width 2 expands at most 4+8+8 candidates before pruning. Check whether pruning discards a valid solution.
+## Evaluation
+
+Compare search with heuristic, hard-constraint solver and direct generation. Score valid solution rate, computation budget and repeated failure; never let an unverified evaluator approve irreversible actions.

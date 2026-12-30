@@ -1,8 +1,12 @@
 {
   "term": "Production Readiness",
-  "definition": "The set of requirements a system must meet before serving real users, including reliability, monitoring, security, and operational procedures.",
+  "definition": "Evidence that a service can handle real use. Check access controls, test peak traffic and ask the on-call team to detect and recover from a failure.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "生产就绪",
-  "definition_zh": "确保软件系统满足安全性、可靠性、可维护性等要求，可以在生产环境中稳定运行的状态。"
+  "definition_zh": "系统具备服务真实用户的条件。检查访问控制，测试峰值流量，再让值班团队演示如何发现故障并恢复服务。",
+  "relatedLessons": [
+    "platform-tooling",
+    "model-deployment"
+  ]
 }

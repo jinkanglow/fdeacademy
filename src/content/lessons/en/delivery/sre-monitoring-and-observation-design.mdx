@@ -9,6 +9,85 @@ related: [devops-telemetry-and-observability, sre-multiwindow-burn-alerting, obs
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="smo-lens" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#62d2bd" stop-opacity="0.2"/><stop offset="100%" stop-color="#62d2bd" stop-opacity="0.05"/></linearGradient>
+    <linearGradient id="smo-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,400)">
+    <ellipse cx="0" cy="8" rx="290" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-270,0 L0,-55 L270,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-270,0 L-270,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M270,0 L270,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* TELESCOPE — center */}
+  <g transform="translate(300,240)">
+    {/* Tripod */}
+    <line x1="0" y1="40" x2="-45" y2="130" stroke="#6a5040" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="40" x2="45" y2="130" stroke="#6a5040" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="40" x2="0" y2="135" stroke="#6a5040" stroke-width="3" stroke-linecap="round"/>
+    {/* Mount */}
+    <circle cx="0" cy="38" r="10" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    {/* Tube */}
+    <rect x="-60" y="-12" width="120" height="22" rx="5" fill="#243438" stroke="#345258" stroke-width="0.8"/>
+    {/* Lens end */}
+    <circle cx="62" cy="-1" r="14" fill="url(#smo-lens)" stroke="#4a7078" stroke-width="1"/>
+    <circle cx="62" cy="-1" r="10" fill="#62d2bd" opacity="0.1"/>
+    {/* Eyepiece */}
+    <rect x="-68" y="-8" width="12" height="14" rx="3" fill="#1a2a2e" stroke="#345258" stroke-width="0.3"/>
+    {/* Finder scope */}
+    <rect x="10" y="-22" width="30" height="8" rx="2" fill="#2e4448" stroke="#345258" stroke-width="0.3"/>
+  </g>
+
+  {/* MONITORING DASHBOARD — right side */}
+  <g transform="translate(540,200)">
+    <rect x="-80" y="-80" width="160" height="120" rx="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.8"/>
+    {/* Screen inner */}
+    <rect x="-72" y="-72" width="144" height="104" rx="2" fill="#081012"/>
+    {/* Metric lines */}
+    <polyline points="-60,-50 -40,-45 -20,-55 0,-40 20,-52 40,-35 60,-48" fill="none" stroke="#62d2bd" stroke-width="1.5"/>
+    <polyline points="-60,-30 -40,-25 -20,-32 0,-20 20,-28 40,-18 60,-25" fill="none" stroke="#c8a84a" stroke-width="1.5" opacity="0.7"/>
+    <polyline points="-60,-10 -40,-8 -20,-12 0,-5 20,-10 40,-3 60,-8" fill="none" stroke="#ff7a5c" stroke-width="1" opacity="0.5"/>
+    {/* Legend */}
+    <text x="-60" y="8" font-family="monospace" font-size="4" fill="#62d2bd">latency</text>
+    <text x="-15" y="8" font-family="monospace" font-size="4" fill="#c8a84a">errors</text>
+    <text x="25" y="8" font-family="monospace" font-size="4" fill="#ff7a5c">saturation</text>
+    {/* Alert indicator */}
+    <circle cx="58" cy="-60" r="4" fill="#62d2bd" opacity="0.8"/>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">DASHBOARD</text>
+  </g>
+
+  {/* LOG SCROLL — left side */}
+  <g transform="translate(120,250)">
+    <rect x="-30" y="-40" width="60" height="80" rx="2" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    {/* Log lines */}
+    <text x="-22" y="-28" font-family="monospace" font-size="4" fill="#345258">INFO  200 OK</text>
+    <text x="-22" y="-20" font-family="monospace" font-size="4" fill="#345258">INFO  200 OK</text>
+    <text x="-22" y="-12" font-family="monospace" font-size="4" fill="#ff7a5c">ERR  503</text>
+    <text x="-22" y="-4" font-family="monospace" font-size="4" fill="#345258">INFO  200 OK</text>
+    <text x="-22" y="4" font-family="monospace" font-size="4" fill="#c8a84a">WARN  429</text>
+    <text x="-22" y="12" font-family="monospace" font-size="4" fill="#345258">INFO  200 OK</text>
+    <text x="-22" y="20" font-family="monospace" font-size="4" fill="#345258">INFO  200 OK</text>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">LOGS</text>
+  </g>
+
+  {/* Signal flow */}
+  <path d="M155,260 C200,250 240,245 260,242" fill="none" stroke="#62d2bd" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+  <path d="M370,240 C410,230 440,220 455,215" fill="none" stroke="#62d2bd" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">OBSERVATORY STATION</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Logs → metrics → traces → alerts → actionable signals</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">collect · correlate · alert</text>
+</svg>
+<figcaption>An observatory station: the telescope focuses on system behavior, the log scroll captures raw events (with errors highlighted in red), and the dashboard visualizes latency, error rate and saturation metrics with an alert indicator for actionable signals.</figcaption>
+</figure>
+
 ## Measurement costs and information value
 
 Use metrics for frequent aggregate queries and alerts, logs for detailed event context, traces for causal paths across distributed calls. Monitoring speed includes collection delay, query time and alert evaluation. A control loop cannot respond faster than evidence arrives. If error logs arrive five minutes late, a one-minute alert window cannot reliably detect current impact. Instrument request result counters directly when timely aggregation matters; keep detailed events for investigation.
@@ -20,8 +99,6 @@ Create purposeful measurement groups: intended changes (version and config), dep
 Two instances serve 100 and 900 requests; errors 10 and 9. Instance error ratios 10% and 1%; mean 5.5% is misleading. Correct aggregate 19/1000=1.9%. Compare cohorts independently to find hotspot. High cardinality labels such as request ID create cost; preserve them in traces/logs with restricted access, not ordinary metrics.
 
 Manage monitoring config as code with reviewed rules, ownership and automated tests. Alert testing includes synthetic sequences, deployment changes, missing samples and routing. Prefer loose coupling between collection, analysis and notification to isolate failures, but monitor the monitoring pipeline itself. Use a secondary independent external probe for critical availability when justified.
-
-## Judgment checkpoint
 
 An incident has no metric spike but users report failure. Inspect eligibility and sampling at user boundary, verify logging delay, reproduce journey and add missing outcome instrumentation. Do not infer user reliability from infrastructure dashboards alone. Balance fast detection with privacy, retention and cost.
 

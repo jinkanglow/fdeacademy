@@ -9,22 +9,16 @@ related: [ml-decision-foundations, training-and-context-mechanics, roadmap-machi
 status: reviewed
 ---
 
-## Underlying mechanism
-
-Supervised objectives use target labels; unsupervised objectives use structure such as similarity or reconstruction. A cluster is a geometric pattern under a chosen representation, not an automatically meaningful business segment. Semi-supervised methods combine limited labels with unlabeled samples.
-
-## Customer decision and evidence
-
 If a customer wants fraud groups, distinguish training a detector on investigated fraud from clustering transactions to generate investigation hypotheses. Measure cluster stability and analyst utility; use outcome labels to validate any automatic decision.
 
-## Decision checkpoint
-
-Validation — Split a labeled cohort, compare a supervised classifier with cluster-derived features, and inspect stability when clustering seeds or scaling change. Do not name a cluster until a domain owner validates meaning.
-
-## Common questions and worked examples
+Supervised objectives use target labels; unsupervised objectives use structure such as similarity or reconstruction. A cluster is a geometric pattern under a chosen representation, not an automatically meaningful business segment. Semi-supervised methods combine limited labels with unlabeled samples.
 
 K-means is an unlabeled clustering algorithm minimizing distances to assigned centers, typically squared Euclidean distances. Scaling and choice of k alter results. Classification predicts classes, regression numerical outcomes; ordinal tasks may need ordered models.
 
 Generative modeling can be unsupervised, self-supervised or conditioned on labels, depending on objective. A VAE trains reconstruction plus latent regularization, so its latent space is not automatically a valid customer segmentation. For 2000 fitness users with no outcomes, cluster feature representations and inspect stability under seeds/scaling, then validate usefulness with behavioral outcomes.
 
 If retention labels become available, compare a supervised churn model; unsupervised exploration and supervised predictions may coexist.
+
+## Validation
+
+Split a labeled cohort, compare a supervised classifier with cluster-derived features, and inspect stability when clustering seeds or scaling change. Do not name a cluster until a domain owner validates meaning.

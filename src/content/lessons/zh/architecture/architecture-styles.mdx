@@ -4,7 +4,7 @@ description: 将业务约束转化为可测量的架构特征、模块边界、�
 section: architecture
 order: 8
 difficulty: advanced
-estimatedMinutes: 22
+estimatedMinutes: 24
 related: [solution-design, architecture-evaluation, domain-driven-design, scalability-planning]
 status: reviewed
 ---
@@ -52,63 +52,63 @@ status: reviewed
 
 ## 把每种风格看成一组约束
 
-<figure style=”margin:2rem 0;text-align:center”>
-<svg xmlns=”http://www.w3.org/2000/svg” viewBox=”0 0 720 480” style=”max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e”>
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id=”ash-shelf” x1=”0” y1=”0” x2=”0” y2=”1”><stop offset=”0%” stop-color=”#5a4535”/><stop offset=”100%” stop-color=”#3a2818”/></linearGradient>
+    <linearGradient id="ash-shelf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a4535"/><stop offset="100%" stop-color="#3a2818"/></linearGradient>
   </defs>
-  <g transform=”translate(360,380)”>
-    <path d=”M-300,-10 L0,-80 L300,-10 L0,60 Z” fill=”url(#ash-shelf)” stroke=”#2a1808” stroke-width=”0.5”/>
-    <path d=”M-300,-10 L-300,5 L0,75 L0,60 Z” fill=”#3a2818” stroke=”#2a1808” stroke-width=”0.5”/>
-    <path d=”M300,-10 L300,5 L0,75 L0,60 Z” fill=”#2a1808” stroke=”#1a0808” stroke-width=”0.5”/>
+  <g transform="translate(360,380)">
+    <path d="M-300,-10 L0,-80 L300,-10 L0,60 Z" fill="url(#ash-shelf)" stroke="#2a1808" stroke-width="0.5"/>
+    <path d="M-300,-10 L-300,5 L0,75 L0,60 Z" fill="#3a2818" stroke="#2a1808" stroke-width="0.5"/>
+    <path d="M300,-10 L300,5 L0,75 L0,60 Z" fill="#2a1808" stroke="#1a0808" stroke-width="0.5"/>
   </g>
-  <g transform=”translate(140,280)”>
-    <path d=”M-40,-20 L0,-40 L40,-20 L0,0 Z” fill=”#6a6a6a” stroke=”#4a4a4a” stroke-width=”0.5”/>
-    <path d=”M-40,-20 L-40,40 L0,60 L0,0 Z” fill=”#4a4a4a” stroke=”#3a3a3a” stroke-width=”0.5”/>
-    <path d=”M40,-20 L40,40 L0,60 L0,0 Z” fill=”#3a3a3a” stroke=”#2a2a2a” stroke-width=”0.5”/>
-    <text x=”0” y=”-50” text-anchor=”middle” font-family=”monospace” font-size=”7” fill=”#8a9ab0”>单体</text>
-    <text x=”0” y=”78” text-anchor=”middle” font-family=”monospace” font-size=”6” fill=”#5a6b80”>一个部署单元</text>
+  <g transform="translate(140,280)">
+    <path d="M-40,-20 L0,-40 L40,-20 L0,0 Z" fill="#6a6a6a" stroke="#4a4a4a" stroke-width="0.5"/>
+    <path d="M-40,-20 L-40,40 L0,60 L0,0 Z" fill="#4a4a4a" stroke="#3a3a3a" stroke-width="0.5"/>
+    <path d="M40,-20 L40,40 L0,60 L0,0 Z" fill="#3a3a3a" stroke="#2a2a2a" stroke-width="0.5"/>
+    <text x="0" y="-50" text-anchor="middle" font-family="monospace" font-size="7" fill="#7aa0a0">单体</text>
+    <text x="0" y="78" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">一个部署单元</text>
   </g>
-  <g transform=”translate(310,260)”>
-    <line x1=”-35” y1=”-15” x2=”-35” y2=”45” stroke=”#5a6b80” stroke-width=”0.8”/>
-    <line x1=”35” y1=”-15” x2=”35” y2=”45” stroke=”#5a6b80” stroke-width=”0.8”/>
-    <line x1=”-35” y1=”0” x2=”35” y2=”0” stroke=”#5a6b80” stroke-width=”0.5”/>
-    <line x1=”-35” y1=”20” x2=”35” y2=”20” stroke=”#5a6b80” stroke-width=”0.5”/>
+  <g transform="translate(310,260)">
+    <line x1="-35" y1="-15" x2="-35" y2="45" stroke="#4a7078" stroke-width="0.8"/>
+    <line x1="35" y1="-15" x2="35" y2="45" stroke="#4a7078" stroke-width="0.8"/>
+    <line x1="-35" y1="0" x2="35" y2="0" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="-35" y1="20" x2="35" y2="20" stroke="#4a7078" stroke-width="0.5"/>
     {[[-25,-12],[0,-12],[25,-12],[-25,5],[0,5],[25,5],[-25,25],[0,25],[25,25]].map(([bx,by], i) => (
-      <rect key={`b${i}`} x={bx-8} y={by-6} width=”16” height=”12” rx=”1” fill={i%3===0?'#4a9eff':i%3===1?'#4aff8b':'#ffe87a'} opacity=”0.6” stroke=”#2a3040” stroke-width=”0.3”/>
+      <rect key={`b${i}`} x={bx-8} y={by-6} width="16" height="12" rx="1" fill={i%3===0?'#62d2bd':i%3===1?'#3ddc84':'#ffe87a'} opacity="0.6" stroke="#243438" stroke-width="0.3"/>
     ))}
-    <text x=”0” y=”-25” text-anchor=”middle” font-family=”monospace” font-size=”7” fill=”#4a9eff”>微服务</text>
-    <text x=”0” y=”58” text-anchor=”middle” font-family=”monospace” font-size=”6” fill=”#5a6b80”>多个小单元</text>
+    <text x="0" y="-25" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">微服务</text>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">多个小单元</text>
   </g>
-  <g transform=”translate(470,280)”>
+  <g transform="translate(470,280)">
     {[-24,-12,0,12,24].map((x, i) => (
       <g key={`d${i}`} transform={`rotate(${-10+i*5},${x},0)`}>
-        <rect x={x-4} y=”-30” width=”8” height=”40” rx=”1” fill=”#c8a84a” opacity={0.5+i*0.1} stroke=”#806020” stroke-width=”0.3”/>
-        <circle cx={x} cy=”-18” r=”1.5” fill=”#806020”/>
-        <circle cx={x} cy=”-8” r=”1.5” fill=”#806020”/>
+        <rect x={x-4} y="-30" width="8" height="40" rx="1" fill="#c8a84a" opacity={0.5+i*0.1} stroke="#806020" stroke-width="0.3"/>
+        <circle cx={x} cy="-18" r="1.5" fill="#806020"/>
+        <circle cx={x} cy="-8" r="1.5" fill="#806020"/>
       </g>
     ))}
-    <text x=”0” y=”-42” text-anchor=”middle” font-family=”monospace” font-size=”7” fill=”#c8a84a”>事件驱动</text>
-    <text x=”0” y=”30” text-anchor=”middle” font-family=”monospace” font-size=”6” fill=”#5a6b80”>事件级联</text>
+    <text x="0" y="-42" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a">事件驱动</text>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">事件级联</text>
   </g>
-  <g transform=”translate(610,270)”>
+  <g transform="translate(610,270)">
     {[0,1,2,3].map((i) => {
       const labels = ['UI','逻辑','数据','基础'];
-      const colors = ['#c0a0ff','#4a9eff','#4aff8b','#5a6b80'];
+      const colors = ['#c0a0ff','#62d2bd','#3ddc84','#4a7078'];
       return (
         <g key={`l${i}`}>
-          <path d={`M-30,${i*16-24} L0,${i*16-34} L30,${i*16-24} L0,${i*16-14} Z`} fill={colors[i]} opacity=”0.5” stroke=”#2a3040” stroke-width=”0.4”/>
-          <text x=”0” y={i*16-20} text-anchor=”middle” font-family=”monospace” font-size=”5” fill=”#e8e8e8”>{labels[i]}</text>
+          <path d={`M-30,${i*16-24} L0,${i*16-34} L30,${i*16-24} L0,${i*16-14} Z`} fill={colors[i]} opacity="0.5" stroke="#243438" stroke-width="0.4"/>
+          <text x="0" y={i*16-20} text-anchor="middle" font-family="monospace" font-size="5" fill="#e8e8e8">{labels[i]}</text>
         </g>
       );
     })}
-    <text x=”0” y=”-46” text-anchor=”middle” font-family=”monospace” font-size=”7” fill=”#c0a0ff”>分层</text>
-    <text x=”0” y=”52” text-anchor=”middle” font-family=”monospace” font-size=”6” fill=”#5a6b80”>分离的层次</text>
+    <text x="0" y="-46" text-anchor="middle" font-family="monospace" font-size="7" fill="#c0a0ff">分层</text>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">分离的层次</text>
   </g>
-  <text x=”20” y=”28” font-family=”monospace” font-size=”10” fill=”#4a5a6e” letter-spacing=”1”>图 2</text>
-  <text x=”700” y=”28” text-anchor=”end” font-family=”monospace” font-size=”10” fill=”#5a6b80” letter-spacing=”0.5”>架构积木</text>
-  <text x=”20” y=”468” font-family=”monospace” font-size=”8” fill=”#3d4a5c”>每种风格以不同方式塑造系统——石块、砖框、多米诺骨牌、堆叠盘</text>
-  <text x=”700” y=”468” text-anchor=”end” font-family=”monospace” font-size=”8” fill=”#4a9eff”>单体 · 微服务 · 事件驱动 · 分层</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">图 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">架构积木</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">每种风格以不同方式塑造系统——石块、砖框、多米诺骨牌、堆叠盘</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">单体 · 微服务 · 事件驱动 · 分层</text>
 </svg>
 <figcaption>架构风格如展架上的积木：单体是一块厚重石块，微服务是铁架上的小砖块，事件驱动是骨牌链，分层是堆叠盘。每种形态对可构建的东西施加不同约束。</figcaption>
 </figure>
@@ -168,47 +168,47 @@ status: reviewed
 ## 实用决策顺序
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="saf-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7a8a"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="saf-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7a8a"/><stop offset="100%" stop-color="#345258"/></linearGradient>
     <linearGradient id="saf-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
   </defs>
   <g transform="translate(360,260)">
-    <ellipse cx="0" cy="120" rx="160" ry="20" fill="#080c12" opacity="0.4"/>
-    <path d="M-120,-100 L0,-160 L120,-100 L120,80 L0,140 L-120,80 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.8"/>
-    <path d="M120,-100 L180,-80 L180,100 L120,80 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-120,-100 L0,-160 L120,-100 L60,-80 L-60,-80 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-90,-80 L0,-125 L90,-80 L90,55 L0,100 L-90,55 Z" fill="#354050" stroke="#2a3040" stroke-width="0.5"/>
+    <ellipse cx="0" cy="120" rx="160" ry="20" fill="#081012" opacity="0.4"/>
+    <path d="M-120,-100 L0,-160 L120,-100 L120,80 L0,140 L-120,80 Z" fill="#345258" stroke="#243438" stroke-width="0.8"/>
+    <path d="M120,-100 L180,-80 L180,100 L120,80 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-120,-100 L0,-160 L120,-100 L60,-80 L-60,-80 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-90,-80 L0,-125 L90,-80 L90,55 L0,100 L-90,55 Z" fill="#2e4448" stroke="#243438" stroke-width="0.5"/>
     <g transform="translate(-40,-30)">
-      <circle cx="0" cy="0" r="22" fill="#2a3040" stroke="url(#saf-gold)" stroke-width="1.5"/>
-      <circle cx="0" cy="0" r="18" fill="#1a2030" stroke="#3d4a5c" stroke-width="0.3"/>
-      <line x1="0" y1="2" x2="-6" y2="-10" stroke="#4a9eff" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="22" fill="#243438" stroke="url(#saf-gold)" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="18" fill="#142428" stroke="#345258" stroke-width="0.3"/>
+      <line x1="0" y1="2" x2="-6" y2="-10" stroke="#62d2bd" stroke-width="1.2" stroke-linecap="round"/>
       <circle cx="0" cy="0" r="2.5" fill="#c8a84a"/>
-      <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">耦合度</text>
+      <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">耦合度</text>
     </g>
     <g transform="translate(40,-30)">
-      <circle cx="0" cy="0" r="22" fill="#2a3040" stroke="url(#saf-gold)" stroke-width="1.5"/>
-      <circle cx="0" cy="0" r="18" fill="#1a2030" stroke="#3d4a5c" stroke-width="0.3"/>
-      <line x1="0" y1="2" x2="10" y2="-8" stroke="#4aff8b" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="22" fill="#243438" stroke="url(#saf-gold)" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="18" fill="#142428" stroke="#345258" stroke-width="0.3"/>
+      <line x1="0" y1="2" x2="10" y2="-8" stroke="#3ddc84" stroke-width="1.2" stroke-linecap="round"/>
       <circle cx="0" cy="0" r="2.5" fill="#c8a84a"/>
-      <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">可扩展性</text>
+      <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#3ddc84">可扩展性</text>
     </g>
     <g transform="translate(0,35)">
-      <circle cx="0" cy="0" r="22" fill="#2a3040" stroke="url(#saf-gold)" stroke-width="1.5"/>
-      <circle cx="0" cy="0" r="18" fill="#1a2030" stroke="#3d4a5c" stroke-width="0.3"/>
+      <circle cx="0" cy="0" r="22" fill="#243438" stroke="url(#saf-gold)" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="18" fill="#142428" stroke="#345258" stroke-width="0.3"/>
       <line x1="0" y1="2" x2="2" y2="-12" stroke="#ffe87a" stroke-width="1.2" stroke-linecap="round"/>
       <circle cx="0" cy="0" r="2.5" fill="#c8a84a"/>
       <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#ffe87a">自治度</text>
     </g>
-    <circle cx="75" cy="-10" r="8" fill="#4a5a6e" stroke="url(#saf-gold)" stroke-width="1"/>
-    <circle cx="75" cy="-10" r="4" fill="#2a3040"/>
+    <circle cx="75" cy="-10" r="8" fill="#3e6068" stroke="url(#saf-gold)" stroke-width="1"/>
+    <circle cx="75" cy="-10" r="4" fill="#243438"/>
     <rect x="-15" y="-110" width="30" height="18" rx="2" fill="#e8e0d0" opacity="0.15" stroke="#c0b8a0" stroke-width="0.3" opacity="0.2"/>
     <text x="0" y="-100" text-anchor="middle" font-family="monospace" font-size="4" fill="#c0b8a0" opacity="0.3">ADR</text>
   </g>
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 3</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">架构决策保险柜</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">三个拨盘对齐——耦合度、可扩展性、自治度——才能打开架构决策记录</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">耦合度 · 可扩展性 · 自治度 → ADR</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">图 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">架构决策保险柜</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">三个拨盘对齐——耦合度、可扩展性、自治度——才能打开架构决策记录</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">耦合度 · 可扩展性 · 自治度 → ADR</text>
 </svg>
 <figcaption>架构决策如密码保险柜：三个拨盘——耦合度、可扩展性和团队自治度——必须对齐后门才会打开。柜内是架构决策记录。每个拨盘制约其他拨盘；转动一个会改变其余能到达的位置。</figcaption>
 </figure>
@@ -227,7 +227,11 @@ status: reviewed
 
 使用允许和拒绝访问的身份测试现有身份提供方，检验审计完整性，并追踪丰富流程超时后的恢复。衡量保存延迟、实际类别变更的工作量。只有责任归属、负载测量或故障隔离收益能够覆盖网络、兼容性和运维成本时，才将能力拆为独立服务。
 
-## 核心要点
+## 在对等节点之间分发大文件
+
+工厂向 100 台工作站分发已签名的软件镜像。客户端与服务器架构下，每台工作站从源站下载。对等架构下，工作站也可以互相提供已验证的分块。发布方负责授权和可信清单，分享前验证每个分块。
+
+分发期间断开一半节点，比较两种方式的源站流量和完成时间。如果网络阻止节点互连，保留源站下载路径。
 
 - 架构服务于业务结果和质量约束；风格名称不会自动带来这些结果。
 - 把模糊特征转成包含负载、环境、响应和可测后果的场景。

@@ -1,0 +1,112 @@
+---
+title: Design a Distributed Web Crawler
+description: Schedule authorized fetches fairly and recover interrupted work.
+section: data-systems
+order: 23
+difficulty: intermediate
+estimatedMinutes: 8
+related: [api-design-patterns, data-intensive-systems, systems-performance-engineering]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="crw-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  <ellipse cx="360" cy="420" rx="300" ry="35" fill="#081012" opacity="0.4"/>
+  {/* WEB OF THREADS — central network */}
+  <g transform="translate(360,240)">
+    {/* Radial threads */}
+    <line x1="0" y1="0" x2="-140" y2="-80" stroke="#3e6068" stroke-width="1" opacity="0.4"/>
+    <line x1="0" y1="0" x2="-80" y2="-120" stroke="#3e6068" stroke-width="1" opacity="0.4"/>
+    <line x1="0" y1="0" x2="40" y2="-130" stroke="#3e6068" stroke-width="1" opacity="0.4"/>
+    <line x1="0" y1="0" x2="140" y2="-70" stroke="#3e6068" stroke-width="1" opacity="0.4"/>
+    <line x1="0" y1="0" x2="160" y2="30" stroke="#3e6068" stroke-width="1" opacity="0.4"/>
+    <line x1="0" y1="0" x2="60" y2="100" stroke="#3e6068" stroke-width="1" opacity="0.4"/>
+    <line x1="0" y1="0" x2="-80" y2="90" stroke="#3e6068" stroke-width="1" opacity="0.4"/>
+    <line x1="0" y1="0" x2="-160" y2="20" stroke="#3e6068" stroke-width="1" opacity="0.4"/>
+    {/* Concentric rings */}
+    <circle cx="0" cy="0" r="50" fill="none" stroke="#345258" stroke-width="0.5" opacity="0.3"/>
+    <circle cx="0" cy="0" r="100" fill="none" stroke="#345258" stroke-width="0.5" opacity="0.3"/>
+    <circle cx="0" cy="0" r="150" fill="none" stroke="#345258" stroke-width="0.4" opacity="0.2"/>
+    {/* Cross-connecting threads */}
+    <line x1="-140" y1="-80" x2="-80" y2="-120" stroke="#4a7078" stroke-width="0.5" opacity="0.3"/>
+    <line x1="-80" y1="-120" x2="40" y2="-130" stroke="#4a7078" stroke-width="0.5" opacity="0.3"/>
+    <line x1="40" y1="-130" x2="140" y2="-70" stroke="#4a7078" stroke-width="0.5" opacity="0.3"/>
+    <line x1="140" y1="-70" x2="160" y2="30" stroke="#4a7078" stroke-width="0.5" opacity="0.3"/>
+    <line x1="160" y1="30" x2="60" y2="100" stroke="#4a7078" stroke-width="0.5" opacity="0.3"/>
+    <line x1="60" y1="100" x2="-80" y2="90" stroke="#4a7078" stroke-width="0.5" opacity="0.3"/>
+    <line x1="-80" y1="90" x2="-160" y2="20" stroke="#4a7078" stroke-width="0.5" opacity="0.3"/>
+    <line x1="-160" y1="20" x2="-140" y2="-80" stroke="#4a7078" stroke-width="0.5" opacity="0.3"/>
+    {/* Nodes (pages) */}
+    <circle cx="-140" cy="-80" r="6" fill="#2e4448" stroke="#62d2bd" stroke-width="1"/>
+    <circle cx="-80" cy="-120" r="6" fill="#2e4448" stroke="#62d2bd" stroke-width="1"/>
+    <circle cx="40" cy="-130" r="6" fill="#2e4448" stroke="#3ddc84" stroke-width="1"/>
+    <circle cx="140" cy="-70" r="6" fill="#2e4448" stroke="#62d2bd" stroke-width="1"/>
+    <circle cx="160" cy="30" r="6" fill="#2e4448" stroke="#4a7078" stroke-width="1"/>
+    <circle cx="60" cy="100" r="6" fill="#2e4448" stroke="#4a7078" stroke-width="1"/>
+    <circle cx="-80" cy="90" r="6" fill="#2e4448" stroke="#4a7078" stroke-width="1"/>
+    <circle cx="-160" cy="20" r="6" fill="#2e4448" stroke="#62d2bd" stroke-width="1"/>
+    {/* Visited markers */}
+    <circle cx="-140" cy="-80" r="2.5" fill="#62d2bd"/>
+    <circle cx="-80" cy="-120" r="2.5" fill="#62d2bd"/>
+    <circle cx="40" cy="-130" r="2.5" fill="#3ddc84"/>
+    <circle cx="140" cy="-70" r="2.5" fill="#62d2bd"/>
+    {/* SPIDER — on the web */}
+    <g transform="translate(-40,-60)">
+      <ellipse cx="0" cy="0" rx="8" ry="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+      <ellipse cx="6" cy="-2" rx="5" ry="3" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+      {/* Legs */}
+      <line x1="-5" y1="-3" x2="-14" y2="-10" stroke="#806020" stroke-width="0.8"/>
+      <line x1="-3" y1="-4" x2="-10" y2="-14" stroke="#806020" stroke-width="0.8"/>
+      <line x1="-5" y1="3" x2="-14" y2="8" stroke="#806020" stroke-width="0.8"/>
+      <line x1="-3" y1="4" x2="-10" y2="12" stroke="#806020" stroke-width="0.8"/>
+      <line x1="3" y1="-4" x2="10" y2="-12" stroke="#806020" stroke-width="0.8"/>
+      <line x1="5" y1="-3" x2="12" y2="-8" stroke="#806020" stroke-width="0.8"/>
+      <line x1="3" y1="3" x2="10" y2="10" stroke="#806020" stroke-width="0.8"/>
+      <line x1="5" y1="3" x2="12" y2="6" stroke="#806020" stroke-width="0.8"/>
+    </g>
+    {/* Trail behind spider */}
+    <path d="M-140,-80 C-110,-80 -60,-70 -40,-60" fill="none" stroke="#c8a84a" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+  </g>
+  {/* COLLECTION JAR — bottom right */}
+  <g transform="translate(560,340)">
+    <ellipse cx="0" cy="30" rx="30" ry="10" fill="#081012" opacity="0.3"/>
+    <path d="M-25,-20 L-30,25 L30,25 L25,-20 Z" fill="#345258" opacity="0.4" stroke="#4a7078" stroke-width="0.5"/>
+    <ellipse cx="0" cy="-20" rx="25" ry="8" fill="#3e6068" stroke="#4a7078" stroke-width="0.5"/>
+    <ellipse cx="0" cy="-22" rx="22" ry="6" fill="#2e4448"/>
+    {/* Collected items */}
+    <rect x="-12" y="0" width="8" height="6" rx="1" fill="#62d2bd" opacity="0.6"/>
+    <rect x="-2" y="5" width="8" height="6" rx="1" fill="#3ddc84" opacity="0.5"/>
+    <rect x="6" y="-2" width="8" height="6" rx="1" fill="#62d2bd" opacity="0.7"/>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.3">STORE</text>
+  </g>
+  {/* Arrow from web to jar */}
+  <path d="M460,310 C490,320 520,330 540,335" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+  <polygon points="540,335 534,331 535,338" fill="#62d2bd" opacity="0.5"/>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">SPIDER ON A WEB</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Seed → Fetch → Parse → Extract → Queue → Store</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">polite · distributed · resumable</text>
+</svg>
+<figcaption>A web crawler as a spider traversing its web: the spider follows threads (links) between nodes (pages), marking visited ones green. Fetched content flows into the collection jar (store) for indexing.</figcaption>
+</figure>
+
+Schedule authorized fetches fairly and recover interrupted work.
+
+## Schedule by host
+
+A company indexes its own documentation across 200 hosts. Maintain a durable queue per host and a next eligible time. Respect crawl rules and host limits. A busy host should not delay every other host.
+
+At one request per host every two seconds, 200 available hosts allow at most 100 requests per second. Store the next eligible time with the host queue. A rate-limit response moves that time forward according to the retry delay.
+
+**Test.** Give one host ten times as many pages. Measure its request spacing and the wait for smaller hosts.
+
+## Recover the frontier
+
+Normalize URLs conservatively and retain query parameters that change content. Claim a URL with a deadline. Store the result and discovered links durably before marking it complete. Use a unique URL basis for suppress repeated discoveries.
+
+Each fetch records status, content digest and discovery time. Send changed pages to the indexer using a stable document ID. A repeated fetch with the same digest can skip reindexing. Track the oldest pending URL and the number of permanently failed pages.
+
+**Test.** Stop a worker after saving a page but before completion. Verify that retries preserve new links and do not create duplicate index entries.

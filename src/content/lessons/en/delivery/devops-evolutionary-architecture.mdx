@@ -9,6 +9,88 @@ related: [architecture-styles, domain-driven-design, devops-low-risk-release-pat
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="ea-brick" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a4535"/><stop offset="100%" stop-color="#3a2820"/></linearGradient>
+    <linearGradient id="ea-scaffold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="ea-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#62d2bd" stop-opacity="0.2"/><stop offset="100%" stop-color="#62d2bd" stop-opacity="0.05"/></linearGradient>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-55 L280,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* BUILDING — existing structure (left half) */}
+  <g transform="translate(250,200)">
+    {/* Walls */}
+    <path d="M-80,0 L0,-40 L80,0 L0,40 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-80,0 L-80,160 L0,200 L0,40 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M80,0 L80,160 L0,200 L0,40 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    {/* Roof */}
+    <path d="M-80,0 L0,-40 L80,0 L0,40 Z" fill="#6a5545" stroke="#3a2820" stroke-width="0.5"/>
+    {/* Windows — old */}
+    <rect x="-60" y="30" width="20" height="25" fill="#1a2a2e" stroke="#4a3828" stroke-width="0.3"/>
+    <rect x="-60" y="70" width="20" height="25" fill="#1a2a2e" stroke="#4a3828" stroke-width="0.3"/>
+    <rect x="-60" y="110" width="20" height="25" fill="#1a2a2e" stroke="#4a3828" stroke-width="0.3"/>
+    {/* Door */}
+    <rect x="-25" y="130" width="18" height="30" rx="1" fill="#3a2820" stroke="#2a1810" stroke-width="0.3"/>
+    <circle cx="-12" cy="148" r="1.5" fill="#c8a84a"/>
+  </g>
+
+  {/* NEW SECTION — right half, under construction with glass facade */}
+  <g transform="translate(450,200)">
+    <path d="M-60,0 L0,-30 L60,0 L0,30 Z" fill="url(#ea-glass)" stroke="#62d2bd" stroke-width="0.5"/>
+    <path d="M-60,0 L-60,160 L0,190 L0,30 Z" fill="url(#ea-glass)" stroke="#62d2bd" stroke-width="0.5" stroke-dasharray="4,2"/>
+    <path d="M60,0 L60,160 L0,190 L0,30 Z" fill="url(#ea-glass)" stroke="#62d2bd" stroke-width="0.5" stroke-dasharray="4,2"/>
+    {/* Grid lines — modern facade */}
+    <line x1="-40" y1="50" x2="0" y2="70" stroke="#62d2bd" stroke-width="0.3" opacity="0.5"/>
+    <line x1="-40" y1="90" x2="0" y2="110" stroke="#62d2bd" stroke-width="0.3" opacity="0.5"/>
+    <line x1="-40" y1="130" x2="0" y2="150" stroke="#62d2bd" stroke-width="0.3" opacity="0.5"/>
+  </g>
+
+  {/* SCAFFOLDING — right side */}
+  <g transform="translate(530,160)">
+    {/* Vertical poles */}
+    <line x1="0" y1="0" x2="0" y2="220" stroke="#c8a84a" stroke-width="2"/>
+    <line x1="40" y1="-10" x2="40" y2="210" stroke="#c8a84a" stroke-width="2"/>
+    {/* Horizontal bars */}
+    <line x1="0" y1="0" x2="40" y2="-10" stroke="#a08030" stroke-width="1.5"/>
+    <line x1="0" y1="55" x2="40" y2="45" stroke="#a08030" stroke-width="1.5"/>
+    <line x1="0" y1="110" x2="40" y2="100" stroke="#a08030" stroke-width="1.5"/>
+    <line x1="0" y1="165" x2="40" y2="155" stroke="#a08030" stroke-width="1.5"/>
+    {/* Platforms */}
+    <rect x="-2" y="52" width="44" height="4" fill="#806020" opacity="0.6"/>
+    <rect x="-2" y="107" width="44" height="4" fill="#806020" opacity="0.6"/>
+    <rect x="-2" y="162" width="44" height="4" fill="#806020" opacity="0.6"/>
+    {/* Cross braces */}
+    <line x1="0" y1="0" x2="40" y2="45" stroke="#806020" stroke-width="0.5"/>
+    <line x1="40" y1="-10" x2="0" y2="55" stroke="#806020" stroke-width="0.5"/>
+  </g>
+
+  {/* BLUEPRINTS — rolled on ground */}
+  <g transform="translate(150,370)">
+    <ellipse cx="0" cy="0" rx="8" ry="20" fill="#243a60" stroke="#1a2a40" stroke-width="0.3"/>
+    <rect x="5" y="-15" width="40" height="30" fill="#2a4a70" stroke="#1a2a40" stroke-width="0.3"/>
+    <line x1="10" y1="-8" x2="40" y2="-8" stroke="#62d2bd" stroke-width="0.4" opacity="0.6"/>
+    <line x1="10" y1="-2" x2="40" y2="-2" stroke="#62d2bd" stroke-width="0.4" opacity="0.6"/>
+    <line x1="10" y1="4" x2="30" y2="4" stroke="#62d2bd" stroke-width="0.4" opacity="0.6"/>
+    <text x="20" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">BLUEPRINT</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">BUILDING UNDER RENOVATION</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Old structure stands while new sections are added independently</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">decouple · evolve · verify</text>
+</svg>
+<figcaption>Evolutionary architecture as a building under renovation: the brick structure (legacy system) stays operational while a new glass-façade section is built alongside. Scaffolding supports incremental change; blueprints define the fitness functions that guide safe evolution.</figcaption>
+</figure>
+
 ## Architecture determines feasible batch size
 
 Deployability depends on whether a change can be validated and exposed independently. Tight temporal coupling requires simultaneous coordination; data coupling creates shared schema and consistency constraints; operational coupling creates shared failure and capacity. A modular monolith can support independent development with one deployment. Microservices can enable independent release and scaling, but add network latency, distributed state, observability and ownership costs.
@@ -25,11 +107,7 @@ One AI application has three modules: ingestion (batch updates), query (online l
 
 Use contract tests, dependency map and release simulation. Determine whether one module can change without simultaneously deploying consumers. Measure coordination time, incident blast radius, latency, operational cost and reversibility.
 
-## Judgment checkpoint
-
 When proposing microservices, identify the actual constraint that independent release removes. If approval queues or a shared database remain the bottleneck, new network services may add complexity without improving flow. Architecture should make desired delivery behavior possible and safe.
-
-## Case analysis and visual interpretation
 
 - **Chapter 13 · 01** — Architecture archetype comparison concerns coordination, latency, deployment and scale; no universal optimal granularity. Model modular monolith vs separated services with actual dependency contract, state coupling, resource and communication costs. Google Cloud Datastore figure illustrates service composition; test whether components genuinely can change independently.
 
@@ -42,8 +120,6 @@ When proposing microservices, identify the actual constraint that independent re
 - **Figure 13.2** — Plot codebase size and commit throughput together; a slowdown can indicate coupling but also workload, staffing or measurement changes.
 
 - **Figure 13.3** — Compare modernization-period trends with control context and integration success. More commits or lines alone do not establish value.
-
-## Distinct case transfer decisions
 
 - Amazon: independently scalable services are worthwhile when a shared application prevents isolated evolution. Choose bounded capability interface and data ownership; measure cross-service calls, latency, changes requiring coordinated deploy and operating overhead. Service orientation is an economic decision, not an automatic upgrade.
 

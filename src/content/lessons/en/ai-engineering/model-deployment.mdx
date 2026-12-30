@@ -9,75 +9,75 @@ related: [model-engineering, rag-architecture]
 status: reviewed
 ---
 
-Serving a model means committing to a latency, capacity and cost envelope under actual demand. Separate prompt processing from token generation when measuring bottlenecks, and size the release against peak concurrency, queue limits and recovery behavior.
+A model can pass an offline test and still time out during the morning rush. Agree on the serving deadline, peak load and fallback before choosing where to run it.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="md-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
-    <linearGradient id="md-rocket" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8ecf0"/><stop offset="60%" stop-color="#b0bcc8"/><stop offset="100%" stop-color="#8a9ab0"/></linearGradient>
-    <linearGradient id="md-flame" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#ff6b4a"/><stop offset="50%" stop-color="#ffa040"/><stop offset="100%" stop-color="#ffe87a" stop-opacity="0"/></linearGradient>
+    <linearGradient id="md-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <linearGradient id="md-rocket" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f0ee"/><stop offset="60%" stop-color="#b0bcc8"/><stop offset="100%" stop-color="#7aa0a0"/></linearGradient>
+    <linearGradient id="md-flame" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#ff7a5c"/><stop offset="50%" stop-color="#ffaa50"/><stop offset="100%" stop-color="#ffe87a" stop-opacity="0"/></linearGradient>
     <filter id="md-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
 
   {/* LAUNCH PAD BASE */}
   <g transform="translate(300,400)">
-    <ellipse cx="0" cy="10" rx="200" ry="35" fill="#080c12" opacity="0.5"/>
-    <path d="M-180,0 L0,-55 L180,0 L0,55 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-180,0 L-180,10 L0,65 L0,55 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M180,0 L180,10 L0,65 L0,55 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <ellipse cx="0" cy="10" rx="200" ry="35" fill="#081012" opacity="0.5"/>
+    <path d="M-180,0 L0,-55 L180,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-180,0 L-180,10 L0,65 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M180,0 L180,10 L0,65 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Pad markings */}
-    <path d="M-120,0 L0,-37 L120,0 L0,37 Z" fill="none" stroke="#4a5a6e" stroke-width="0.5" stroke-dasharray="6,4"/>
+    <path d="M-120,0 L0,-37 L120,0 L0,37 Z" fill="none" stroke="#3e6068" stroke-width="0.5" stroke-dasharray="6,4"/>
     {/* Corner bolts */}
-    <circle cx="-150" cy="-5" r="2.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="150" cy="-5" r="2.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="0" cy="-45" r="2.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="0" cy="45" r="2.5" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="-150" cy="-5" r="2.5" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="150" cy="-5" r="2.5" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="0" cy="-45" r="2.5" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="0" cy="45" r="2.5" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
   </g>
 
   {/* SERVICE TOWER — right side */}
   <g transform="translate(430,160)">
     {/* Tower frame */}
-    <rect x="0" y="-120" width="14" height="280" fill="url(#md-metal)" stroke="#1e2430" stroke-width="0.5"/>
-    <rect x="20" y="-120" width="14" height="280" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="0" y="-120" width="14" height="280" fill="url(#md-metal)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="20" y="-120" width="14" height="280" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Cross braces */}
-    <line x1="2" y1="-80" x2="32" y2="-60" stroke="#4a5a6e" stroke-width="1"/>
-    <line x1="2" y1="-40" x2="32" y2="-20" stroke="#4a5a6e" stroke-width="1"/>
-    <line x1="2" y1="0" x2="32" y2="20" stroke="#4a5a6e" stroke-width="1"/>
-    <line x1="2" y1="40" x2="32" y2="60" stroke="#4a5a6e" stroke-width="1"/>
-    <line x1="2" y1="80" x2="32" y2="100" stroke="#4a5a6e" stroke-width="1"/>
+    <line x1="2" y1="-80" x2="32" y2="-60" stroke="#3e6068" stroke-width="1"/>
+    <line x1="2" y1="-40" x2="32" y2="-20" stroke="#3e6068" stroke-width="1"/>
+    <line x1="2" y1="0" x2="32" y2="20" stroke="#3e6068" stroke-width="1"/>
+    <line x1="2" y1="40" x2="32" y2="60" stroke="#3e6068" stroke-width="1"/>
+    <line x1="2" y1="80" x2="32" y2="100" stroke="#3e6068" stroke-width="1"/>
     {/* Platform levels */}
-    <rect x="-25" y="-80" width="70" height="4" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <rect x="-25" y="-20" width="70" height="4" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <rect x="-25" y="40" width="70" height="4" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-25" y="-80" width="70" height="4" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-25" y="-20" width="70" height="4" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-25" y="40" width="70" height="4" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
     {/* Umbilical arm swinging away */}
     <line x1="-25" y1="-18" x2="-60" y2="-10" stroke="#c8a84a" stroke-width="3" stroke-linecap="round"/>
     <circle cx="-25" cy="-18" r="3" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
     {/* Fuel line */}
-    <path d="M-60,-10 C-70,0 -65,20 -55,30" fill="none" stroke="#ff6b4a" stroke-width="2" stroke-dasharray="3,2" opacity="0.6"/>
+    <path d="M-60,-10 C-70,0 -65,20 -55,30" fill="none" stroke="#ff7a5c" stroke-width="2" stroke-dasharray="3,2" opacity="0.6"/>
   </g>
 
   {/* ROCKET — center */}
   <g transform="translate(300,180)">
     {/* Rocket body */}
-    <rect x="-18" y="-150" width="36" height="200" rx="4" fill="url(#md-rocket)" stroke="#8a9ab0" stroke-width="0.5"/>
+    <rect x="-18" y="-150" width="36" height="200" rx="4" fill="url(#md-rocket)" stroke="#7aa0a0" stroke-width="0.5"/>
     {/* Nose cone */}
-    <path d="M-18,-150 L0,-200 L18,-150 Z" fill="#e8ecf0" stroke="#b0bcc8" stroke-width="0.5"/>
+    <path d="M-18,-150 L0,-200 L18,-150 Z" fill="#e0f0ee" stroke="#b0bcc8" stroke-width="0.5"/>
     {/* Payload window */}
-    <circle cx="0" cy="-120" r="8" fill="#0d1117" stroke="#8a9ab0" stroke-width="0.5"/>
-    <circle cx="0" cy="-120" r="5" fill="#4a9eff" opacity="0.3"/>
+    <circle cx="0" cy="-120" r="8" fill="#0a1214" stroke="#7aa0a0" stroke-width="0.5"/>
+    <circle cx="0" cy="-120" r="5" fill="#62d2bd" opacity="0.3"/>
     {/* Body stripes */}
-    <rect x="-18" y="-80" width="36" height="4" fill="#2a3040" opacity="0.3"/>
-    <rect x="-18" y="-40" width="36" height="4" fill="#2a3040" opacity="0.3"/>
+    <rect x="-18" y="-80" width="36" height="4" fill="#243438" opacity="0.3"/>
+    <rect x="-18" y="-40" width="36" height="4" fill="#243438" opacity="0.3"/>
     {/* Label on body */}
-    <text x="0" y="-55" text-anchor="middle" font-family="monospace" font-size="7" fill="#3d4a5c" letter-spacing="1">MODEL</text>
-    <text x="0" y="-45" text-anchor="middle" font-family="monospace" font-size="5" fill="#3d4a5c">v2.1</text>
+    <text x="0" y="-55" text-anchor="middle" font-family="monospace" font-size="7" fill="#345258" letter-spacing="1">MODEL</text>
+    <text x="0" y="-45" text-anchor="middle" font-family="monospace" font-size="5" fill="#345258">v2.1</text>
     {/* Engine nozzle */}
-    <path d="M-14,50 L-22,80 L22,80 L14,50 Z" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.5"/>
-    <ellipse cx="0" cy="80" rx="22" ry="6" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-14,50 L-22,80 L22,80 L14,50 Z" fill="#4a7078" stroke="#345258" stroke-width="0.5"/>
+    <ellipse cx="0" cy="80" rx="22" ry="6" fill="#345258" stroke="#243438" stroke-width="0.5"/>
     {/* Fins */}
-    <path d="M-18,20 L-40,70 L-18,55 Z" fill="#8a9ab0" stroke="#6a7d94" stroke-width="0.4"/>
-    <path d="M18,20 L40,70 L18,55 Z" fill="#6a7d94" stroke="#5a6b80" stroke-width="0.4"/>
+    <path d="M-18,20 L-40,70 L-18,55 Z" fill="#7aa0a0" stroke="#5a8890" stroke-width="0.4"/>
+    <path d="M18,20 L40,70 L18,55 Z" fill="#5a8890" stroke="#4a7078" stroke-width="0.4"/>
     {/* Exhaust flame */}
     <path d="M-15,82 L0,140 L15,82 Z" fill="url(#md-flame)" opacity="0.5" filter="url(#md-glow)"/>
   </g>
@@ -85,31 +85,31 @@ Serving a model means committing to a latency, capacity and cost envelope under 
   {/* SIGNAL LIGHTS — left of pad */}
   <g transform="translate(140,280)">
     {/* Signal post */}
-    <rect x="-4" y="-80" width="8" height="100" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
+    <rect x="-4" y="-80" width="8" height="100" fill="#345258" stroke="#243438" stroke-width="0.4"/>
     {/* Green light (canary OK) */}
-    <circle cx="0" cy="-70" r="8" fill="#1a2a1e" stroke="#3d4a5c" stroke-width="0.5"/>
-    <circle cx="0" cy="-70" r="5" fill="#4aff8b" opacity="0.8" filter="url(#md-glow)"/>
+    <circle cx="0" cy="-70" r="8" fill="#1a2a1e" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="-70" r="5" fill="#3ddc84" opacity="0.8" filter="url(#md-glow)"/>
     {/* Yellow light */}
-    <circle cx="0" cy="-50" r="8" fill="#2a2a1a" stroke="#3d4a5c" stroke-width="0.5"/>
-    <circle cx="0" cy="-50" r="5" fill="#ffa040" opacity="0.4"/>
+    <circle cx="0" cy="-50" r="8" fill="#2a2a1a" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="-50" r="5" fill="#ffaa50" opacity="0.4"/>
     {/* Red light (rollback) */}
-    <circle cx="0" cy="-30" r="8" fill="#2a1a1a" stroke="#3d4a5c" stroke-width="0.5"/>
-    <circle cx="0" cy="-30" r="5" fill="#ff6b4a" opacity="0.3"/>
-    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">CANARY</text>
+    <circle cx="0" cy="-30" r="8" fill="#2a1a1a" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="-30" r="5" fill="#ff7a5c" opacity="0.3"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">CANARY</text>
   </g>
 
   {/* COUNTDOWN DISPLAY */}
   <g transform="translate(540,320)">
-    <rect x="-40" y="-15" width="80" height="30" rx="3" fill="#0d1117" stroke="#2a3040" stroke-width="0.5"/>
-    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="14" fill="#4aff8b" filter="url(#md-glow)">T-00:30</text>
-    <text x="0" y="28" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">DEPLOY COUNTDOWN</text>
+    <rect x="-40" y="-15" width="80" height="30" rx="3" fill="#0a1214" stroke="#243438" stroke-width="0.5"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="14" fill="#3ddc84" filter="url(#md-glow)">T-00:30</text>
+    <text x="0" y="28" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">DEPLOY COUNTDOWN</text>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">LAUNCH GANTRY</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Service tower retracts · Signal lights gate release · Countdown to production</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">canary · blue-green · rolling</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">LAUNCH GANTRY</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Service tower retracts · Signal lights gate release · Countdown to production</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">canary · blue-green · rolling</text>
 </svg>
 <figcaption>Model deployment as a rocket launch: the service tower provides umbilical connections during preparation, signal lights gate the release (green for canary success, red for rollback), and the countdown display tracks time to production. The rocket carries the versioned model payload.</figcaption>
 </figure>
@@ -117,15 +117,15 @@ Serving a model means committing to a latency, capacity and cost envelope under 
 ## Batch vs real-time inference
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="mdp1-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7a90"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="mdp1-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a8488"/><stop offset="100%" stop-color="#345258"/></linearGradient>
     <linearGradient id="mdp1-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#3a2820"/></linearGradient>
     <linearGradient id="mdp1-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f0e8d8"/><stop offset="100%" stop-color="#d8d0c0"/></linearGradient>
   </defs>
   {/* WORKBENCH */}
   <g transform="translate(360,410)">
-    <ellipse cx="0" cy="12" rx="300" ry="32" fill="#080c12" opacity="0.4"/>
+    <ellipse cx="0" cy="12" rx="300" ry="32" fill="#081012" opacity="0.4"/>
     <path d="M-280,0 L0,-70 L280,0 L0,70 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
     <path d="M-280,0 L-280,12 L0,82 L0,70 Z" fill="#2a1a0a"/>
     <path d="M280,0 L280,12 L0,82 L0,70 Z" fill="#1a0a00"/>
@@ -133,22 +133,22 @@ Serving a model means committing to a latency, capacity and cost envelope under 
   {/* LEFT: PRINTING PRESS (Batch) */}
   <g transform="translate(180,240)">
     {/* Press frame */}
-    <path d="M-70,-30 L0,-65 L70,-30 L0,5 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-70,-30 L-70,60 L0,95 L0,5 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M70,-30 L70,60 L0,95 L0,5 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-70,-30 L0,-65 L70,-30 L0,5 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-70,-30 L-70,60 L0,95 L0,5 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M70,-30 L70,60 L0,95 L0,5 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Rollers */}
-    <ellipse cx="-20" cy="-15" rx="30" ry="8" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.4"/>
-    <ellipse cx="-20" cy="5" rx="30" ry="8" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.4"/>
+    <ellipse cx="-20" cy="-15" rx="30" ry="8" fill="#4a7078" stroke="#345258" stroke-width="0.4"/>
+    <ellipse cx="-20" cy="5" rx="30" ry="8" fill="#3e6068" stroke="#345258" stroke-width="0.4"/>
     {/* Paper stack output */}
     {[0,3,6,9,12].map((y, i) => (
       <rect key={`p${i}`} x="-25" y={40 - y} width="50" height="2.5" rx="0.5" fill="#f0e8d8" opacity={0.9 - i * 0.1} stroke="#c0b8a8" stroke-width="0.2"/>
     ))}
     {/* Crank wheel */}
-    <circle cx="55" cy="-10" r="12" fill="none" stroke="#6a7a90" stroke-width="2"/>
-    <circle cx="55" cy="-10" r="3" fill="#5a6b80"/>
-    <line x1="55" y1="-10" x2="55" y2="-22" stroke="#6a7a90" stroke-width="1.5"/>
-    <text x="0" y="115" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a9eff">BATCH</text>
-    <text x="0" y="126" text-anchor="middle" font-family="monospace" font-size="6" fill="#3d4a5c">process all at once</text>
+    <circle cx="55" cy="-10" r="12" fill="none" stroke="#5a8488" stroke-width="2"/>
+    <circle cx="55" cy="-10" r="3" fill="#4a7078"/>
+    <line x1="55" y1="-10" x2="55" y2="-22" stroke="#5a8488" stroke-width="1.5"/>
+    <text x="0" y="115" text-anchor="middle" font-family="monospace" font-size="8" fill="#62d2bd">BATCH</text>
+    <text x="0" y="126" text-anchor="middle" font-family="monospace" font-size="6" fill="#345258">process all at once</text>
   </g>
   {/* RIGHT: TELEGRAPH (Real-time) */}
   <g transform="translate(540,240)">
@@ -157,43 +157,43 @@ Serving a model means committing to a latency, capacity and cost envelope under 
     <path d="M-50,-5 L-50,5 L0,30 L0,20 Z" fill="#3a2820"/>
     <path d="M50,-5 L50,5 L0,30 L0,20 Z" fill="#2a1810"/>
     {/* Upright */}
-    <rect x="-3" y="-70" width="6" height="65" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.4"/>
+    <rect x="-3" y="-70" width="6" height="65" fill="#4a7078" stroke="#345258" stroke-width="0.4"/>
     {/* Arm / key lever */}
     <line x1="-30" y1="-15" x2="30" y2="-15" stroke="#c8a84a" stroke-width="2.5" stroke-linecap="round"/>
     <circle cx="-30" cy="-15" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
     {/* Coil solenoid */}
-    <rect x="-8" y="-55" width="16" height="20" rx="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
-    <line x1="-6" y1="-50" x2="6" y2="-50" stroke="#6a7a90" stroke-width="0.5"/>
-    <line x1="-6" y1="-45" x2="6" y2="-45" stroke="#6a7a90" stroke-width="0.5"/>
-    <line x1="-6" y1="-40" x2="6" y2="-40" stroke="#6a7a90" stroke-width="0.5"/>
+    <rect x="-8" y="-55" width="16" height="20" rx="2" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <line x1="-6" y1="-50" x2="6" y2="-50" stroke="#5a8488" stroke-width="0.5"/>
+    <line x1="-6" y1="-45" x2="6" y2="-45" stroke="#5a8488" stroke-width="0.5"/>
+    <line x1="-6" y1="-40" x2="6" y2="-40" stroke="#5a8488" stroke-width="0.5"/>
     {/* Wire out */}
     <path d="M8,-45 Q40,-50 50,-70" fill="none" stroke="#ffe87a" stroke-width="1" stroke-dasharray="3,2"/>
     {/* Tape strip */}
     <rect x="-35" y="0" width="70" height="3" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.2"/>
-    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="8" fill="#4aff8b">REAL-TIME</text>
-    <text x="0" y="61" text-anchor="middle" font-family="monospace" font-size="6" fill="#3d4a5c">one at a time</text>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="8" fill="#3ddc84">REAL-TIME</text>
+    <text x="0" y="61" text-anchor="middle" font-family="monospace" font-size="6" fill="#345258">one at a time</text>
   </g>
   {/* CENTER: SORTING CABINET (output store) */}
   <g transform="translate(360,330)">
-    <path d="M-35,-20 L0,-38 L35,-20 L0,-2 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
-    <path d="M-35,-20 L-35,20 L0,38 L0,-2 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <path d="M35,-20 L35,20 L0,38 L0,-2 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M-35,-20 L0,-38 L35,-20 L0,-2 Z" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <path d="M-35,-20 L-35,20 L0,38 L0,-2 Z" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <path d="M35,-20 L35,20 L0,38 L0,-2 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
     {/* Slots */}
     {[-12,-2,8].map((y, i) => (
-      <path key={`s${i}`} d={`M-28,${y} L0,${y - 12} L28,${y} L0,${y + 12} Z`} fill="#1e2430" stroke="#2a3040" stroke-width="0.3"/>
+      <path key={`s${i}`} d={`M-28,${y} L0,${y - 12} L28,${y} L0,${y + 12} Z`} fill="#1a2a2e" stroke="#243438" stroke-width="0.3"/>
     ))}
-    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">SERVING LAYER</text>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">SERVING LAYER</text>
   </g>
   {/* Flow arrows */}
-  <path d="M240,320 Q300,340 330,335" fill="none" stroke="#4a9eff" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
-  <polygon points="330,335 324,330 325,338" fill="#4a9eff" opacity="0.6"/>
-  <path d="M490,320 Q430,340 395,335" fill="none" stroke="#4aff8b" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
-  <polygon points="395,335 401,330 400,338" fill="#4aff8b" opacity="0.6"/>
+  <path d="M240,320 Q300,340 330,335" fill="none" stroke="#62d2bd" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="330,335 324,330 325,338" fill="#62d2bd" opacity="0.6"/>
+  <path d="M490,320 Q430,340 395,335" fill="none" stroke="#3ddc84" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="395,335 401,330 400,338" fill="#3ddc84" opacity="0.6"/>
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THE PRINT SHOP</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Two inference modes, one serving layer — choose by latency and freshness needs</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">batch · real-time · async</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">THE PRINT SHOP</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Two inference modes, one serving layer — choose by latency and freshness needs</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">batch · real-time · async</text>
 </svg>
 <figcaption>Batch vs real-time inference as a print shop: the printing press (left) processes an entire stack at once, while the telegraph (right) handles one message at a time. Both feed into the same sorting cabinet (serving layer) where results are stored for consumers.</figcaption>
 </figure>
@@ -242,18 +242,18 @@ Container orchestration (Kubernetes) manages scaling, restarts, and resource all
 ## Release strategies for models
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="mdp2-rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a7a90"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
+    <linearGradient id="mdp2-rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a8488"/><stop offset="100%" stop-color="#345258"/></linearGradient>
     <linearGradient id="mdp2-gravel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a2a2a"/><stop offset="100%" stop-color="#1a1a1a"/></linearGradient>
   </defs>
   {/* GRAVEL BED */}
   <g transform="translate(360,350)">
-    <path d="M-320,0 L0,-80 L320,0 L0,80 Z" fill="#1a1a1a" stroke="#0d1117" stroke-width="0.5"/>
+    <path d="M-320,0 L0,-80 L320,0 L0,80 Z" fill="#1a1a1a" stroke="#0a1214" stroke-width="0.5"/>
   </g>
   {/* MAIN LINE — single track entering from left */}
-  <line x1="30" y1="300" x2="250" y2="260" stroke="#6a7a90" stroke-width="3"/>
-  <line x1="30" y1="306" x2="250" y2="266" stroke="#5a6b80" stroke-width="3"/>
+  <line x1="30" y1="300" x2="250" y2="260" stroke="#5a8488" stroke-width="3"/>
+  <line x1="30" y1="306" x2="250" y2="266" stroke="#4a7078" stroke-width="3"/>
   {/* Sleepers on main */}
   {[60,100,140,180,220].map((x, i) => (
     <line key={`m${i}`} x1={x} y1={298 - (x - 30) * 0.182} x2={x + 4} y2={304 - (x - 30) * 0.182 + 6} stroke="#3a2820" stroke-width="2" stroke-linecap="round"/>
@@ -261,25 +261,25 @@ Container orchestration (Kubernetes) manages scaling, restarts, and resource all
   {/* SWITCH POINT */}
   <circle cx="260" cy="258" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
   {/* SIDING 1: CANARY — top branch */}
-  <line x1="260" y1="256" x2="500" y2="190" stroke="#4aff8b" stroke-width="2.5"/>
+  <line x1="260" y1="256" x2="500" y2="190" stroke="#3ddc84" stroke-width="2.5"/>
   <line x1="260" y1="262" x2="500" y2="196" stroke="#3a9a5b" stroke-width="2.5"/>
   {[300,350,400,450].map((x, i) => (
     <line key={`c${i}`} x1={x} y1={256 - (x - 260) * 0.275} x2={x + 3} y2={262 - (x - 260) * 0.275 + 5} stroke="#3a2820" stroke-width="1.5"/>
   ))}
-  <circle cx="510" cy="190" r="8" fill="#4aff8b" opacity="0.3"/>
-  <circle cx="510" cy="190" r="4" fill="#4aff8b" opacity="0.7"/>
-  <text x="530" y="186" font-family="monospace" font-size="8" fill="#4aff8b">CANARY</text>
-  <text x="530" y="198" font-family="monospace" font-size="6" fill="#3d4a5c">1-5% traffic</text>
+  <circle cx="510" cy="190" r="8" fill="#3ddc84" opacity="0.3"/>
+  <circle cx="510" cy="190" r="4" fill="#3ddc84" opacity="0.7"/>
+  <text x="530" y="186" font-family="monospace" font-size="8" fill="#3ddc84">CANARY</text>
+  <text x="530" y="198" font-family="monospace" font-size="6" fill="#345258">1-5% traffic</text>
   {/* SIDING 2: BLUE-GREEN — middle branch */}
-  <line x1="260" y1="258" x2="520" y2="258" stroke="#4a9eff" stroke-width="2.5"/>
-  <line x1="260" y1="264" x2="520" y2="264" stroke="#2a5e9e" stroke-width="2.5"/>
+  <line x1="260" y1="258" x2="520" y2="258" stroke="#62d2bd" stroke-width="2.5"/>
+  <line x1="260" y1="264" x2="520" y2="264" stroke="#1a7a7a" stroke-width="2.5"/>
   {[300,350,400,450].map((x, i) => (
     <line key={`b${i}`} x1={x} y1="256" x2={x + 3} y2="267" stroke="#3a2820" stroke-width="1.5"/>
   ))}
-  <circle cx="530" cy="258" r="8" fill="#4a9eff" opacity="0.3"/>
-  <circle cx="530" cy="258" r="4" fill="#4a9eff" opacity="0.7"/>
-  <text x="550" y="254" font-family="monospace" font-size="8" fill="#4a9eff">BLUE-GREEN</text>
-  <text x="550" y="266" font-family="monospace" font-size="6" fill="#3d4a5c">full switch</text>
+  <circle cx="530" cy="258" r="8" fill="#62d2bd" opacity="0.3"/>
+  <circle cx="530" cy="258" r="4" fill="#62d2bd" opacity="0.7"/>
+  <text x="550" y="254" font-family="monospace" font-size="8" fill="#62d2bd">BLUE-GREEN</text>
+  <text x="550" y="266" font-family="monospace" font-size="6" fill="#345258">full switch</text>
   {/* SIDING 3: SHADOW — bottom branch */}
   <line x1="260" y1="260" x2="490" y2="330" stroke="#8a6aaa" stroke-width="2.5"/>
   <line x1="260" y1="266" x2="490" y2="336" stroke="#6a4a8a" stroke-width="2.5"/>
@@ -289,28 +289,28 @@ Container orchestration (Kubernetes) manages scaling, restarts, and resource all
   <circle cx="500" cy="330" r="8" fill="#8a6aaa" opacity="0.3"/>
   <circle cx="500" cy="330" r="4" fill="#8a6aaa" opacity="0.7"/>
   <text x="520" y="326" font-family="monospace" font-size="8" fill="#8a6aaa">SHADOW</text>
-  <text x="520" y="338" font-family="monospace" font-size="6" fill="#3d4a5c">observe only</text>
+  <text x="520" y="338" font-family="monospace" font-size="6" fill="#345258">observe only</text>
   {/* SWITCH LEVER */}
   <g transform="translate(220,310)">
-    <rect x="-3" y="-30" width="6" height="30" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.4"/>
+    <rect x="-3" y="-30" width="6" height="30" fill="#4a7078" stroke="#345258" stroke-width="0.4"/>
     <circle cx="0" cy="-33" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
-    <rect x="-8" y="0" width="16" height="6" rx="1" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-8" y="0" width="16" height="6" rx="1" fill="#345258" stroke="#243438" stroke-width="0.3"/>
     <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#c8a84a">SWITCH</text>
   </g>
   {/* TRAIN on main line */}
   <g transform="translate(120,290)">
-    <path d="M-15,-8 L0,-14 L15,-8 L0,-2 Z" fill="#5a6b80" stroke="#3d4a5c" stroke-width="0.4"/>
-    <path d="M-15,-8 L-15,0 L0,6 L0,-2 Z" fill="#3d4a5c"/>
-    <path d="M15,-8 L15,0 L0,6 L0,-2 Z" fill="#2a3040"/>
-    <rect x="-10" y="-20" width="8" height="12" rx="1" fill="#4a5a6e"/>
-    <circle cx="-8" cy="2" r="2.5" fill="#2a3040" stroke="#1e2430" stroke-width="0.3"/>
-    <circle cx="6" cy="2" r="2.5" fill="#2a3040" stroke="#1e2430" stroke-width="0.3"/>
+    <path d="M-15,-8 L0,-14 L15,-8 L0,-2 Z" fill="#4a7078" stroke="#345258" stroke-width="0.4"/>
+    <path d="M-15,-8 L-15,0 L0,6 L0,-2 Z" fill="#345258"/>
+    <path d="M15,-8 L15,0 L0,6 L0,-2 Z" fill="#243438"/>
+    <rect x="-10" y="-20" width="8" height="12" rx="1" fill="#3e6068"/>
+    <circle cx="-8" cy="2" r="2.5" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
+    <circle cx="6" cy="2" r="2.5" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
   </g>
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">RAILWAY SWITCH YARD</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">One main line, three sidings — the switch controls where traffic goes</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">canary · blue-green · shadow</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">RAILWAY SWITCH YARD</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">One main line, three sidings — the switch controls where traffic goes</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">canary · blue-green · shadow</text>
 </svg>
 <figcaption>Model release strategies as a railway switch yard: traffic arrives on a single main line, and a switch lever diverts it to one of three sidings — canary (small percentage), blue-green (full switch), or shadow (observe-only). Signal lights show which siding is active.</figcaption>
 </figure>

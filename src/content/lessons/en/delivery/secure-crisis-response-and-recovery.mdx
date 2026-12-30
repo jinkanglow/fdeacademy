@@ -9,6 +9,115 @@ related: [secure-recovery-and-disaster-planning, secure-investigation-and-audita
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="scr-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a5868"/><stop offset="100%" stop-color="#2a3848"/></linearGradient>
+    <linearGradient id="scr-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="scr-alarm" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#ff7a5c"/><stop offset="100%" stop-color="#cc4030"/></linearGradient>
+    <filter id="scr-glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-56 L280,0 L0,56 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,64 L0,56 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,64 L0,56 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* COMMAND TABLE */}
+  <g transform="translate(360,310)">
+    <path d="M-180,-10 L0,-55 L180,-10 L0,35 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-180,-10 L-180,5 L0,50 L0,35 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M180,-10 L180,5 L0,50 L0,35 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* KLAXON — alarm bell */}
+  <g transform="translate(180,140)">
+    {/* Mount plate */}
+    <rect x="-15" y="0" width="30" height="6" rx="1" fill="#4a5868" stroke="#2a3848" stroke-width="0.3"/>
+    {/* Bell housing */}
+    <path d="M-20,0 L-8,-50 L8,-50 L20,0 Z" fill="url(#scr-alarm)" stroke="#cc4030" stroke-width="0.5"/>
+    {/* Bell mouth */}
+    <ellipse cx="0" cy="2" rx="22" ry="8" fill="#ff7a5c" stroke="#cc4030" stroke-width="0.5"/>
+    {/* Alarm glow */}
+    <ellipse cx="0" cy="-25" rx="30" ry="30" fill="#ff7a5c" opacity="0.15" filter="url(#scr-glow)"/>
+    {/* Sound waves */}
+    <path d="M25,-20 C35,-30 35,-10 25,-20" fill="none" stroke="#ff7a5c" stroke-width="1" opacity="0.5"/>
+    <path d="M32,-25 C45,-35 45,-5 32,-15" fill="none" stroke="#ff7a5c" stroke-width="1" opacity="0.3"/>
+    <path d="M-25,-20 C-35,-30 -35,-10 -25,-20" fill="none" stroke="#ff7a5c" stroke-width="1" opacity="0.5"/>
+    <text x="0" y="25" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff7a5c">ALERT</text>
+  </g>
+
+  {/* ACTION BOARD */}
+  <g transform="translate(360,140)">
+    {/* Board frame */}
+    <rect x="-70" y="-80" width="140" height="100" rx="3" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Board surface */}
+    <rect x="-65" y="-75" width="130" height="90" rx="2" fill="#1a2a2e"/>
+    {/* Status rows */}
+    <rect x="-58" y="-68" width="50" height="8" rx="1" fill="#ff7a5c" opacity="0.7"/>
+    <text x="-33" y="-62" text-anchor="middle" font-family="monospace" font-size="5" fill="#f0e8d8">CONTAIN</text>
+    <rect x="-58" y="-55" width="45" height="8" rx="1" fill="#ffaa00" opacity="0.6"/>
+    <text x="-36" y="-49" text-anchor="middle" font-family="monospace" font-size="5" fill="#f0e8d8">EVIDENCE</text>
+    <rect x="-58" y="-42" width="55" height="8" rx="1" fill="#62d2bd" opacity="0.6"/>
+    <text x="-31" y="-36" text-anchor="middle" font-family="monospace" font-size="5" fill="#f0e8d8">COMMS</text>
+    <rect x="-58" y="-29" width="40" height="8" rx="1" fill="#62d2bd" opacity="0.4"/>
+    <text x="-38" y="-23" text-anchor="middle" font-family="monospace" font-size="5" fill="#f0e8d8">RECOVER</text>
+    {/* Timeline on right side */}
+    <line x1="10" y1="-68" x2="10" y2="-10" stroke="#4a7078" stroke-width="1"/>
+    <circle cx="10" cy="-60" r="3" fill="#ff7a5c" opacity="0.8"/>
+    <circle cx="10" cy="-45" r="3" fill="#ffaa00" opacity="0.7"/>
+    <circle cx="10" cy="-30" r="3" fill="#62d2bd" opacity="0.6"/>
+    <circle cx="10" cy="-15" r="3" fill="#3ddc84" opacity="0.6"/>
+    <text x="25" y="-58" font-family="monospace" font-size="5" fill="#4a7078">T+0</text>
+    <text x="25" y="-43" font-family="monospace" font-size="5" fill="#4a7078">T+1h</text>
+    <text x="25" y="-28" font-family="monospace" font-size="5" fill="#4a7078">T+4h</text>
+    <text x="25" y="-13" font-family="monospace" font-size="5" fill="#4a7078">T+24h</text>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">ACTION BOARD</text>
+  </g>
+
+  {/* RADIO — communications */}
+  <g transform="translate(540,170)">
+    {/* Radio body */}
+    <rect x="-18" y="-30" width="36" height="55" rx="3" fill="url(#scr-metal)" stroke="#2a3848" stroke-width="0.5"/>
+    {/* Screen */}
+    <rect x="-12" y="-24" width="24" height="14" rx="1" fill="#1a2a2e"/>
+    <rect x="-10" y="-22" width="20" height="10" rx="1" fill="#62d2bd" opacity="0.2"/>
+    <line x1="-8" y1="-18" x2="8" y2="-18" stroke="#62d2bd" stroke-width="0.5" opacity="0.6"/>
+    <line x1="-8" y1="-14" x2="4" y2="-14" stroke="#62d2bd" stroke-width="0.5" opacity="0.4"/>
+    {/* Knobs */}
+    <circle cx="-8" cy="4" r="4" fill="url(#scr-brass)" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="8" cy="4" r="4" fill="url(#scr-brass)" stroke="#806020" stroke-width="0.3"/>
+    {/* Antenna */}
+    <line x1="10" y1="-30" x2="14" y2="-60" stroke="#4a7078" stroke-width="1.5"/>
+    <circle cx="14" cy="-62" r="2" fill="#62d2bd" opacity="0.6" filter="url(#scr-glow)"/>
+    {/* Speaker grille */}
+    <line x1="-10" y1="14" x2="10" y2="14" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="-10" y1="17" x2="10" y2="17" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="-10" y1="20" x2="10" y2="20" stroke="#3e6068" stroke-width="0.5"/>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">COMMS</text>
+  </g>
+
+  {/* MAP on table */}
+  <g transform="translate(340,290)">
+    <rect x="-50" y="-15" width="100" height="30" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3" transform="skewX(-10)"/>
+    <line x1="-40" y1="-8" x2="40" y2="-8" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-40" y1="-2" x2="35" y2="-2" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-40" y1="4" x2="30" y2="4" stroke="#8a8070" stroke-width="0.4"/>
+    <circle cx="10" cy="-2" r="4" fill="none" stroke="#ff7a5c" stroke-width="0.8" opacity="0.6"/>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">EMERGENCY COMMAND POST</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Alert → Contain → Preserve evidence → Communicate → Recover</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">contain · communicate · recover</text>
+</svg>
+<figcaption>Security crisis response as an emergency command post: the klaxon sounds the alert, the action board tracks containment and recovery phases on a timeline, and the radio coordinates communication across teams. The map on the command table marks the blast radius.</figcaption>
+</figure>
+
 ## A crisis changes coordination requirements
 
 A severe incident can exceed normal team authority and require security, operations, executive, legal/privacy, communications and customer-facing coordination. Use a defined escalation process, incident commander, technical and communication leads and protected incident records. Establish immediate objectives: safety, containment, preserve essential function, maintain evidence and understand scope. Avoid broad uncoordinated changes that destroy evidence or interrupt unaffected services.
@@ -20,8 +129,6 @@ Communication must be timely, factual, scoped and authorized. Distinguish observ
 Suspicious production credential use indicates possible compromise. Declare and scope incident; isolate affected identities/workloads and prevent further exposure; collect independent logs and identify affected artifacts/data. Plan recovery from known-good source, rotate affected trust material in dependency order, validate clean environment and business correctness, route limited traffic, monitor and expand only after agreed conditions. A naive simultaneous key revocation can break recovery access; coordinate stages and preserve emergency authority.
 
 Recovery is a program, not a single restore command. Define preconditions, owners, dependency order, RTO/RPO estimates, backup integrity, new credentials, controls, confirmation and fallback. Verify no unresolved attacker persistence within assessed scope, acknowledging uncertainty. After recovery, monitor, close temporary elevated access, reconcile configurations, conduct review and track improvements and customer communication.
-
-## Judgment checkpoint
 
 A sponsor requests immediate full reopen before scope is known. Present risk-bounded options: essential safe function in clean environment, staged reopen with verified controls, delay sensitive operations pending evidence. Record authorized decision, residual risk and next evidence. Recovery speed must respect confidentiality and integrity as well as availability.
 

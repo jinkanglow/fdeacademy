@@ -6,13 +6,13 @@ order: 1
 difficulty: intermediate
 estimatedMinutes: 22
 related: [stakeholder-mapping, requirements-to-solution]
-status: demonstration
+status: reviewed
 ---
 
-Discovery establishes whether a problem deserves engineering effort. Inspect actual work, prior attempts, evidence of loss and the authority to make a change before promising a build. A strategic priority with no operational owner still lacks a path to production.
+“Orders keep missing the deadline.” Ask to see the last one. Leave the proposed dashboard out of the conversation until you've seen the order history.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="dp-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a4030"/><stop offset="100%" stop-color="#3a2a1a"/></linearGradient>
     <linearGradient id="dp-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
@@ -21,7 +21,7 @@ Discovery establishes whether a problem deserves engineering effort. Inspect act
   {/* TABLE — large wooden map table, isometric */}
   <g transform="translate(360,340)">
     {/* Table shadow */}
-    <ellipse cx="0" cy="30" rx="260" ry="50" fill="#080c12" opacity="0.4"/>
+    <ellipse cx="0" cy="30" rx="260" ry="50" fill="#081012" opacity="0.4"/>
     {/* Table top */}
     <path d="M-240,0 L0,-60 L240,0 L0,60 Z" fill="url(#dp-wood)" stroke="#2a1a0a" stroke-width="0.8"/>
     <path d="M-240,0 L-240,12 L0,72 L0,60 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
@@ -46,29 +46,29 @@ Discovery establishes whether a problem deserves engineering effort. Inspect act
     <line x1="40" y1="-50" x2="20" y2="5" stroke="#8a7a60" stroke-width="0.3" opacity="0.3"/>
     <line x1="120" y1="-45" x2="100" y2="10" stroke="#8a7a60" stroke-width="0.3" opacity="0.3"/>
     {/* Discovery pins — red, blue, green */}
-    <circle cx="-60" cy="-30" r="3" fill="#ff4444" stroke="#cc2222" stroke-width="0.5"/>
+    <circle cx="-60" cy="-30" r="3" fill="#ff5a4a" stroke="#cc2222" stroke-width="0.5"/>
     <line x1="-60" y1="-30" x2="-60" y2="-25" stroke="#cc2222" stroke-width="0.8"/>
-    <circle cx="30" cy="-38" r="3" fill="#4a9eff" stroke="#2a7ae0" stroke-width="0.5"/>
+    <circle cx="30" cy="-38" r="3" fill="#62d2bd" stroke="#2a7ae0" stroke-width="0.5"/>
     <line x1="30" y1="-38" x2="30" y2="-33" stroke="#2a7ae0" stroke-width="0.8"/>
-    <circle cx="100" cy="-28" r="3" fill="#4aff8b" stroke="#2ab060" stroke-width="0.5"/>
+    <circle cx="100" cy="-28" r="3" fill="#3ddc84" stroke="#2ab060" stroke-width="0.5"/>
     <line x1="100" y1="-28" x2="100" y2="-23" stroke="#2ab060" stroke-width="0.8"/>
     <circle cx="-20" cy="-15" r="3" fill="#c8a84a" stroke="#a08030" stroke-width="0.5"/>
     <line x1="-20" y1="-15" x2="-20" y2="-10" stroke="#a08030" stroke-width="0.8"/>
     {/* Routes between pins */}
-    <path d="M-60,-30 Q-15,-35 30,-38 Q65,-33 100,-28" fill="none" stroke="#ff6b4a" stroke-width="0.6" stroke-dasharray="3,2" opacity="0.6"/>
+    <path d="M-60,-30 Q-15,-35 30,-38 Q65,-33 100,-28" fill="none" stroke="#ff7a5c" stroke-width="0.6" stroke-dasharray="3,2" opacity="0.6"/>
   </g>
   {/* COMPASS — brass, sitting on table corner */}
   <g transform="translate(500,280)">
     <circle cx="0" cy="0" r="22" fill="url(#dp-brass)" stroke="#806020" stroke-width="0.8"/>
-    <circle cx="0" cy="0" r="18" fill="#0d1117" stroke="#5a4020" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="18" fill="#0a1214" stroke="#5a4020" stroke-width="0.5"/>
     {/* Compass rose */}
-    <line x1="0" y1="-14" x2="0" y2="14" stroke="#5a6b80" stroke-width="0.4"/>
-    <line x1="-14" y1="0" x2="14" y2="0" stroke="#5a6b80" stroke-width="0.4"/>
+    <line x1="0" y1="-14" x2="0" y2="14" stroke="#4a7078" stroke-width="0.4"/>
+    <line x1="-14" y1="0" x2="14" y2="0" stroke="#4a7078" stroke-width="0.4"/>
     {/* Needle */}
-    <path d="M0,-12 L2,0 L0,2 L-2,0 Z" fill="#ff4444" stroke="#cc2222" stroke-width="0.3"/>
-    <path d="M0,12 L2,0 L0,-2 L-2,0 Z" fill="#e8ecf0" stroke="#b0b8c0" stroke-width="0.3"/>
+    <path d="M0,-12 L2,0 L0,2 L-2,0 Z" fill="#ff5a4a" stroke="#cc2222" stroke-width="0.3"/>
+    <path d="M0,12 L2,0 L0,-2 L-2,0 Z" fill="#e0f0ee" stroke="#b0b8c0" stroke-width="0.3"/>
     <circle cx="0" cy="0" r="2" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
-    <text x="0" y="-20" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">N</text>
+    <text x="0" y="-20" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">N</text>
   </g>
   {/* FIELD NOTEBOOK — small brown book */}
   <g transform="translate(220,275)">
@@ -80,51 +80,51 @@ Discovery establishes whether a problem deserves engineering effort. Inspect act
     <line x1="-14" y1="2" x2="2" y2="-6" stroke="#d0c4a8" stroke-width="0.4"/>
     {/* Pencil */}
     <line x1="25" y1="-8" x2="40" y2="-15" stroke="#c8a84a" stroke-width="2" stroke-linecap="round"/>
-    <line x1="25" y1="-8" x2="22" y2="-6" stroke="#2a3040" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="25" y1="-8" x2="22" y2="-6" stroke="#243438" stroke-width="1.5" stroke-linecap="round"/>
   </g>
   {/* BINOCULARS — on table right side */}
   <g transform="translate(540,320)">
     {/* Two barrels */}
-    <rect x="-12" y="-20" width="10" height="25" rx="5" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <rect x="2" y="-20" width="10" height="25" rx="5" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-12" y="-20" width="10" height="25" rx="5" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <rect x="2" y="-20" width="10" height="25" rx="5" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Bridge */}
-    <rect x="-4" y="-12" width="8" height="6" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-4" y="-12" width="8" height="6" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
     {/* Lenses */}
-    <ellipse cx="-7" cy="-20" rx="5" ry="3" fill="#1a2030" stroke="#4a9eff" stroke-width="0.4" opacity="0.6"/>
-    <ellipse cx="7" cy="-20" rx="5" ry="3" fill="#1a2030" stroke="#4a9eff" stroke-width="0.4" opacity="0.6"/>
+    <ellipse cx="-7" cy="-20" rx="5" ry="3" fill="#142428" stroke="#62d2bd" stroke-width="0.4" opacity="0.6"/>
+    <ellipse cx="7" cy="-20" rx="5" ry="3" fill="#142428" stroke="#62d2bd" stroke-width="0.4" opacity="0.6"/>
   </g>
   {/* LANTERN — oil lamp, top left */}
   <g transform="translate(165,250)">
     {/* Base */}
     <ellipse cx="0" cy="10" rx="12" ry="5" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
     {/* Glass body */}
-    <rect x="-8" y="-15" width="16" height="25" rx="2" fill="#1a2030" stroke="#4a5a6e" stroke-width="0.4" opacity="0.6"/>
+    <rect x="-8" y="-15" width="16" height="25" rx="2" fill="#142428" stroke="#3e6068" stroke-width="0.4" opacity="0.6"/>
     {/* Flame */}
-    <ellipse cx="0" cy="-5" rx="3" ry="6" fill="#ff6b4a" opacity="0.6"/>
-    <ellipse cx="0" cy="-6" rx="1.5" ry="3" fill="#ffa040" opacity="0.8"/>
+    <ellipse cx="0" cy="-5" rx="3" ry="6" fill="#ff7a5c" opacity="0.6"/>
+    <ellipse cx="0" cy="-6" rx="1.5" ry="3" fill="#ffaa50" opacity="0.8"/>
     {/* Cap */}
     <ellipse cx="0" cy="-15" rx="10" ry="4" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
     <rect x="-2" y="-22" width="4" height="7" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
   </g>
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">EXPLORER'S MAP TABLE</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Discovery tools: map, compass, notebook, binoculars, lantern — each reveals a different layer</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">4 pins · 5 tools · uncharted territory</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">EXPLORER'S MAP TABLE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Discovery tools: map, compass, notebook, binoculars, lantern — each reveals a different layer</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">4 pins · 5 tools · uncharted territory</text>
 </svg>
 <figcaption>Discovery as an explorer's map table: pins mark discovered problems, a compass sets direction, binoculars scan for distant risks, the notebook captures evidence, and a lantern illuminates what's hidden. Routes between pins trace the path from observation to insight.</figcaption>
 </figure>
 
 ## Why discovery matters
 
-Customers may describe a solution before the problem is understood. "We need a dashboard" is a proposal; the underlying issue may be delayed decisions, missing authority, or unreliable data. "We need an AI assistant" is likewise a hypothesis. Work backward from the request to observable work and consequences before selecting a technology.
-
-Skipping discovery can create expensive rework, but discovery also has a cost. Timebox it around the riskiest assumptions, and seek evidence that can change a decision. More interviews are not automatically better if they repeat the same biased sample or do not test a consequential uncertainty.
+The dispatch manager may see a late shipment while the clerk sees an order waiting for credit approval. Ask each person when they first could have acted.
 
 ## The discovery framework
 
+Follow one order through the five checks below. Keep its ID in your notes so a colleague can retrace the handoffs.
+
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="slc-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#3a2818"/></linearGradient>
     <linearGradient id="slc-water" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2a6a9a" stop-opacity="0.6"/><stop offset="100%" stop-color="#1a3a5a" stop-opacity="0.3"/></linearGradient>
@@ -140,7 +140,7 @@ Skipping discovery can create expensive rework, but discovery also has a cost. T
     {/* RIFFLES — wooden cross bars */}
     {[-160,-60,40,140].map((x, i) => {
       const labels = ['STAKEHOLDERS', 'PROBLEMS', 'EVIDENCE', 'PRIORITIES'];
-      const colors = ['#4a9eff', '#4aff8b', '#ffe87a', '#c8a84a'];
+      const colors = ['#62d2bd', '#3ddc84', '#ffe87a', '#c8a84a'];
       const ox = x * 0.7;
       const oy = x * 0.35;
       return (
@@ -158,94 +158,72 @@ Skipping discovery can create expensive rework, but discovery also has a cost. T
     <circle cx="95" cy="74" r="2.5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
   </g>
   {/* Water inlet */}
-  <path d="M60,160 Q80,180 100,190" fill="none" stroke="#4a9eff" stroke-width="2" stroke-dasharray="4,3" opacity="0.5"/>
-  <text x="40" y="155" font-family="monospace" font-size="7" fill="#4a9eff">QUESTIONS</text>
+  <path d="M60,160 Q80,180 100,190" fill="none" stroke="#62d2bd" stroke-width="2" stroke-dasharray="4,3" opacity="0.5"/>
+  <text x="40" y="155" font-family="monospace" font-size="7" fill="#62d2bd">QUESTIONS</text>
   {/* Output label */}
   <text x="520" y="400" font-family="monospace" font-size="7" fill="#c8a84a">VALIDATED INSIGHTS</text>
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THE DISCOVERY SLUICE</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Questions flow through four riffles — each stage catches and validates a different kind of insight</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">stakeholders · problems · evidence · priorities</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">THE DISCOVERY SLUICE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Questions flow through four riffles — each stage catches and validates a different kind of insight</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">stakeholders · problems · evidence · priorities</text>
 </svg>
 <figcaption>Discovery as a prospector's sluice box: questions flow in as water, passing through four riffles — stakeholder mapping, problem framing, evidence gathering, and priority scoring. Gold nuggets (validated insights) collect at each stage and accumulate at the output.</figcaption>
 </figure>
 
-A structured discovery process covers five dimensions:
+<div className="discovery-framework">
 
-### 1. Stakeholder mapping
+### Stakeholder mapping
 
-Identify everyone who touches the problem: the people who experience it daily, the people who manage the team, and the people who will approve or block a solution. For each stakeholder, understand their role, their operating problems, their success metrics, and their influence on the decision.
+Who can release the hold? Find that person even if the sponsor left them off the meeting invite.
 
-Do not rely on the person who invited you to describe all stakeholders. The procurement officer who loses two hours a day to manual reconciliation may not be in the room, but their workflow might be the core of the problem.
+### Process observation
 
-### 2. Process observation
+Watch the clerk work through a held order. Note any spreadsheet they open to find information the screen leaves out.
 
-Watch people do the actual work. Not a demo, not a walkthrough of the happy path, the real work, including the exceptions, workarounds, and manual steps that never appear in process documentation.
+### Data systems assessment
 
-Ask: "Show me the last time this happened." A specific recent example reveals more than any general description. Note where people switch between systems, where they wait, where they make judgment calls, and where errors occur.
+Compare the release time in the credit system with the time dispatch received it. Check time zones before calling the gap a delay.
 
-### 3. Data systems assessment
+### Constraint identification
 
-Map the systems that hold relevant data: where it originates, how it flows, what transformations occur, and where it ends up. Identify data quality issues, access constraints, and integration points. This assessment determines what is technically feasible and what will require infrastructure work.
+Ask whether a second approver must sign off above a limit. Get the rule and a case just below the limit for comparison.
 
-### 4. Constraint identification
+### Success criteria definition
 
-Every customer environment has constraints that limit what solutions are viable:
+Agree on a deadline and the orders it covers. Count late shipments among eligible orders, including those still waiting after cutoff.
 
-- **Technical constraints**. Legacy systems that cannot be modified, security policies, network restrictions, compliance requirements.
-- **Organizational constraints**. Budget, timeline, available personnel, change tolerance, procurement processes.
-- **Political constraints**. Competing priorities, territorial concerns, previous failed projects that make stakeholders skeptical.
-
-Document constraints explicitly. A solution that ignores constraints will fail regardless of its technical quality.
-
-### 5. Success criteria definition
-
-Before proposing any solution, agree with the customer on what success looks like. Define measurable outcomes: time saved, errors reduced, decisions accelerated, revenue captured. Avoid vague success criteria like "improved efficiency", they make it impossible to demonstrate value later.
+</div>
 
 ## Test priority before committing to a build
 
-A solvable problem is not automatically a fundable or deployable problem. Check which current business priority it supports, who can sponsor the change, who owns the affected process, and who can block access or rollout. Ask the sponsor to connect the work to a concrete near-term objective and name what resources or decisions they can authorize. If the work has no accountable owner or a credible path through security, legal, operations, and procurement, record that as a delivery risk before treating technical feasibility as a go decision.
-
-Use past behavior as evidence. Ask the operator to walk through the most recent case, then observe a real case if access permits. Compare the official process with workarounds, queue waits, exception handling, and tools used in practice. Keep the customer's stated solution separate from the problem statement: “add an AI assistant” is a proposal; repeated rework or a missed service target is evidence to investigate.
-
-The result can be a build, a narrower validation, a workflow change without AI, or a decision not to proceed. Discovery is successful when the team can explain why the selected problem matters, what evidence supports it, and what unresolved condition could still stop delivery.
+Pull a week's late orders. If only one waited for credit approval, compare its cost with the losses from missed pickups before assigning a developer.
 
 ## Design questions that produce evidence
 
-Prepare a short learning agenda, not a pitch deck. List the few uncertainties that could change the decision: how often the problem occurs, what people do today, its cost or consequence, who owns the workflow, what has already been tried, and what prevents a change. Prioritize questions by decision impact and uncertainty; do not try to validate every feature idea in one meeting.
-
-Ask about a recent, specific instance and let the person reconstruct it: “Tell me about the last time this happened. What triggered it? What did you do next? Which systems or people were involved? How long did each step take? What happened when it failed?” Follow the timeline and ask for artifacts or observation where permission allows. Concrete recall is still imperfect evidence, but it is more informative than a forecast about an imaginary future.
-
-Avoid questions that invite politeness, agreement, or speculation: “Would you use this?”, “Do you like our idea?”, and “Would you pay for it?” Compliments and general enthusiasm are weak signals because they cost the speaker little. Replace them with neutral questions about current behavior, alternatives, consequences, decision authority, and evidence of prior spend or effort. Do not describe a proposed solution first and then ask the person to confirm it; that anchors the answer and hides other explanations.
-
-Keep the conversation balanced. Ask what would make the problem less important, when it did not occur, what workaround is acceptable, and what evidence contradicts the initial story. Silence and open prompts often reveal more than a leading sequence of yes/no questions. Be transparent that you are learning and that no feature or delivery date is promised. Do not pressure participants to disclose restricted data or to agree with the project sponsor.
+“Can you show me the last time you had to call dispatch?” Follow up with the message the clerk sent and the response that let work resume.
 
 ## Read commitments and advancement carefully
 
-Separate **interest**, **evidence**, and **commitment**. “That sounds useful” is interest. A described recent case, observable workflow, or record is evidence. A scheduled follow-up with the process owner, authorized data access, staff time for a pilot, or an approved budget is a commitment. Commitments are stronger because they require scarce resources, but they still do not prove product-market fit or guaranteed adoption.
-
-Ask for the smallest next step that tests the riskiest assumption: permission to observe a workflow, a redacted sample, an introduction to the actual operator or approver, or a time-boxed pilot with a named owner and success measure. If the person cannot commit, learn what decision, authority, risk, or competing priority blocks it. Do not treat “not now” as rejection of the problem; it may reveal timing or governance constraints. Equally, do not explain away every refusal as a procurement obstacle. Record what the behavior supports and what remains unknown.
+A manager who books time with the credit team has made a commitment you can check. Confirm who will bring the approval history and when.
 
 ## Record evidence without turning anecdotes into facts
 
-Immediately after each conversation, record the participant's role and context, the situation and date of recalled examples, observed versus reported facts, frequency and impact estimates, current workaround, prior attempts, decision rights, commitments, contradictions, and open questions. Separate a direct quote from your interpretation. Note how the participant was recruited and which affected roles were absent; a convenient sample of enthusiastic champions can systematically overstate demand.
-
-Compare evidence across cases and segments. Do not turn one dramatic story into a prevalence estimate. For frequency, volume, cost, and error rates, seek records or operational measures and state the denominator and time window. Look for disconfirming cases, users who solved the problem another way, and people who abandoned the workflow. A single interview can reveal a mechanism; it rarely establishes how common that mechanism is.
-
-End each discovery cycle with a decision log: current problem hypothesis, supporting and contradicting evidence, confidence, assumptions that remain, the next cheapest informative test, owner, and a stop/revisit condition. Advance to a build only when the problem and affected workflow are sufficiently evidenced, a responsible owner can act, and access, security, operations, and success measurement have a credible path. Otherwise, narrow the test, address the blocker, continue discovery, or stop. This makes “no build yet” a reasoned result rather than a failure to be decisive.
+Write down what the clerk said separately from what the timestamps show. If the two conflict, check whether the system logs the decision or the later notification.
 
 ## Discovery outputs
 
+Give dispatch a short case timeline and the count of similar delays. Attach the unresolved question to the person who can answer it.
+
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="dft-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#3a2818"/></linearGradient>
     <linearGradient id="dft-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
   </defs>
   {/* DRAFTING TABLE */}
   <g transform="translate(360,350)">
-    <ellipse cx="0" cy="20" rx="280" ry="30" fill="#080c12" opacity="0.4"/>
+    <ellipse cx="0" cy="20" rx="280" ry="30" fill="#081012" opacity="0.4"/>
     <path d="M-260,-10 L0,-75 L260,-10 L0,55 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
     <path d="M-260,-10 L-260,10 L0,75 L0,55 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
     <path d="M260,-10 L260,10 L0,75 L0,55 Z" fill="#3a2820" stroke="#2a1810" stroke-width="0.5"/>
@@ -264,15 +242,15 @@ End each discovery cycle with a decision log: current problem hypothesis, suppor
     <line x1="-50" y1="15" x2="90" y2="-10" stroke="#8a9070" stroke-width="0.4" opacity="0.4"/>
     {/* Map 1 — top: priority matrix */}
     <path d="M-100,-10 L40,-55 L140,-10 L0,35 Z" fill="#e8e0d0" stroke="#c0b8a0" stroke-width="0.4"/>
-    <line x1="-50" y1="-5" x2="90" y2="-30" stroke="#4a9eff" stroke-width="0.5" opacity="0.4"/>
-    <line x1="-40" y1="5" x2="80" y2="-20" stroke="#4a9eff" stroke-width="0.5" opacity="0.3"/>
-    <circle cx="20" cy="-15" r="3" fill="#4a9eff" opacity="0.5"/>
+    <line x1="-50" y1="-5" x2="90" y2="-30" stroke="#62d2bd" stroke-width="0.5" opacity="0.4"/>
+    <line x1="-40" y1="5" x2="80" y2="-20" stroke="#62d2bd" stroke-width="0.5" opacity="0.3"/>
+    <circle cx="20" cy="-15" r="3" fill="#62d2bd" opacity="0.5"/>
     <circle cx="60" cy="-25" r="3" fill="#ffe87a" opacity="0.5"/>
   </g>
   {/* T-SQUARE */}
   <g transform="translate(180,250)">
-    <rect x="-80" y="-2" width="160" height="4" rx="1" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
-    <rect x="-80" y="-12" width="8" height="24" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <rect x="-80" y="-2" width="160" height="4" rx="1" fill="#4a7078" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-80" y="-12" width="8" height="24" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
   </g>
   {/* BRASS PROTRACTOR */}
   <g transform="translate(500,220)">
@@ -289,40 +267,24 @@ End each discovery cycle with a decision log: current problem hypothesis, suppor
   <g transform="translate(560,310)">
     <ellipse cx="0" cy="0" rx="14" ry="7" fill="#2a2a2a" stroke="#1a1a1a" stroke-width="0.4"/>
     <ellipse cx="0" cy="-3" rx="14" ry="7" fill="#3a3a3a" stroke="#2a2a2a" stroke-width="0.4"/>
-    <ellipse cx="0" cy="-3" rx="8" ry="4" fill="#1a2a4a" stroke="#2a3040" stroke-width="0.3"/>
+    <ellipse cx="0" cy="-3" rx="8" ry="4" fill="#1a2a4a" stroke="#243438" stroke-width="0.3"/>
     {/* Quill */}
     <line x1="5" y1="-10" x2="30" y2="-60" stroke="#c0b8a0" stroke-width="1.5" stroke-linecap="round"/>
     <path d="M30,-60 L35,-70 L28,-62 Z" fill="#c0b8a0" stroke="#a0988a" stroke-width="0.3"/>
   </g>
   {/* Labels for maps */}
-  <text x="150" y="345" font-family="monospace" font-size="6" fill="#5a6b80">STAKEHOLDER MAP</text>
-  <text x="170" y="330" font-family="monospace" font-size="6" fill="#5a6b80">PROCESS MAP</text>
-  <text x="190" y="315" font-family="monospace" font-size="6" fill="#4a9eff">PRIORITY MATRIX</text>
+  <text x="150" y="345" font-family="monospace" font-size="6" fill="#4a7078">STAKEHOLDER MAP</text>
+  <text x="170" y="330" font-family="monospace" font-size="6" fill="#4a7078">PROCESS MAP</text>
+  <text x="190" y="315" font-family="monospace" font-size="6" fill="#62d2bd">PRIORITY MATRIX</text>
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">THE CARTOGRAPHER'S TABLE</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Discovery produces layered maps — stakeholder, process, and priority — drafted with precision instruments</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">map · measure · document · decide</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">THE CARTOGRAPHER'S TABLE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Discovery produces layered maps — stakeholder, process, and priority — drafted with precision instruments</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">map · measure · document · decide</text>
 </svg>
 <figcaption>Discovery outputs as a cartographer's drafting table: a brass protractor and T-square sit alongside layered maps — stakeholder map, process map, and priority matrix. An ink well and quill represent the documentation that makes discovery durable.</figcaption>
 </figure>
 
-A completed discovery phase produces:
-
-- A stakeholder map with roles, needs, and influence
-- A process map showing current-state workflows with operating problems annotated
-- A data systems diagram showing systems, flows, and quality issues
-- A constraints register documenting technical, organizational, and political limits
-- Agreed success criteria with baseline measurements
-
-These outputs become the foundation for solution design and the basis for demonstrating value at delivery.
-
 ## Common discovery mistakes
 
-**Accepting the first description.** The initial problem statement is a starting point, not the answer. Keep asking "why" until you reach the operational impact.
-
-**Talking only to management.** Managers describe the problem they want solved. Front-line workers describe the problem that actually exists. Talk to both.
-
-**Skipping data assessment.** Many promising solutions become impossible when you discover the required data does not exist, is unreliable, or is locked in a system with no API.
-
-**Proposing solutions during discovery.** Resist the urge to design while you are still learning. Premature solutions anchor the conversation and prevent you from seeing the full problem.
+Before proposing a dashboard, ask what the clerk could have done with an earlier warning. If only the credit team can release the hold, try the alert there first.

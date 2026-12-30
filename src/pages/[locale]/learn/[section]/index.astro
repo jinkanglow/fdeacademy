@@ -6,5 +6,121 @@ import { locales, sections, localize, type Locale } from '../../../../data/curri
 export function getStaticPaths(){ return locales.flatMap(locale=>sections.map(section=>({params:{locale,section:section.id}}))); }
 const locale = Astro.params.locale as Locale; const section = sections.find(s=>s.id===Astro.params.section)!;
 const lessons = (await getCollection('lessons')).filter(entry=>entry.data.section===section.id && entry.id.startsWith(`${locale}/`)).sort((a,b)=>a.data.order-b.data.order);
+import { roadmapStages } from '../../../../data/roadmapStages';
+const isRoadmap = section.id === 'ai-roadmap';
+const groups = section.id === 'ai-roadmap'
+  ? roadmapStages.map(([en, zh], index) => ({
+      title: localize(locale, en, zh),
+      entries: lessons.filter(entry => Math.floor(entry.data.order / 100) === index + 1),
+    })).filter(group => group.entries.length)
+  : [{ title: '', entries: lessons }];
 ---
-<BaseLayout locale={locale} title={locale==='en'?section.en:section.zh} description={localize(locale,'FDE Academy learning chapter.','FDE Academy 学习章节。')} path={`learn/${section.id}`} wide><div class="reading-layout"><ChapterSidebar locale={locale} activeSection={section.id}/><section class="reading-main"><p class="eyebrow">{localize(locale,'LEARNING CHAPTER','学习章节')}</p><h1>{locale==='en'?section.en:section.zh}</h1><p class="lead">{localize(locale,'Explore the concepts in this chapter in reading order.','按照阅读顺序了解本章概念。')}</p>{lessons.length ? <ol class="lesson-cards">{lessons.map((entry,i)=><li><a href={`/${locale}/learn/${section.id}/${entry.id.split('/').slice(2).join('/')}`}><span class="chapter-number">{String(i+1).padStart(2,'0')}</span><span><strong>{entry.data.title}</strong>{entry.data.status === 'demonstration' && <em class="demo-tag">{localize(locale,'Demo','示例')}</em>}<small>{entry.data.description}</small></span><span aria-hidden="true">→</span></a></li>)}</ol> : <div class="empty-state"><h2>{localize(locale,'This chapter is being prepared','本章正在准备中')}</h2><p>{localize(locale,'The chapter is part of the curriculum; editorial lessons will be published after review.','该章节已列入学习目录，内容将在审校后发布。')}</p></div>}<p class="back-link"><a href={`/${locale}/learn`}>{localize(locale,'← All chapters','← 全部章节')}</a></p></section></div></BaseLayout>
+<BaseLayout locale={locale} title={locale==='en'?section.en:section.zh} description={localize(locale,'FDE Academy learning chapter.','FDE Academy 学习章节。')} path={`learn/${section.id}`} wide>
+  <div class:list={["reading-layout", { "roadmap-layout": isRoadmap }]}>
+    <ChapterSidebar locale={locale} activeSection={section.id}/>
+    <section class:list={["reading-main", { "roadmap-panel": isRoadmap }]}>
+      <header class:list={{ "roadmap-hero": isRoadmap }}>
+      <p class="eyebrow">{localize(locale,'LEARNING CHAPTER','学习章节')}</p>
+      <h1>{locale==='en'?section.en:section.zh}</h1>
+      <p class="lead">{isRoadmap ? localize(locale,'Build your AI engineering foundations, advance through production systems, and apply your judgment in the delivery exercise.','从 AI 工程基础到生产系统，逐步学习并在交付练习中应用工程判断。') : localize(locale,'Explore the concepts in this chapter in reading order.','按照阅读顺序了解本章概念。')}</p>
+      {isRoadmap && <div class="roadmap-summary">
+        <span><strong>{groups.length}</strong> {localize(locale,'stages','学习阶段')}</span>
+        <span><strong>{lessons.length}</strong> {localize(locale,'lessons','课程')}</span>
+        <a href="#stage-1" class="roadmap-start">{localize(locale,'Start learning','开始学习')} <span aria-hidden="true">↓</span></a>
+      </div>}
+      </header>
+      {section.id === 'ai-engineering' && <p><a href={`/${locale}/learn/ai-roadmap`}>{localize(locale,'Read the topic-by-topic AI engineering roadmap →','逐项学习 AI 工程路线图 →')}</a></p>}
+      {isRoadmap && <nav aria-label={localize(locale,'Roadmap stages','路线图阶段')} class="roadmap-stage-nav" id="roadmap-stages">
+        <div class="roadmap-nav-heading"><h2>{localize(locale,'Learning path','学习路径')}</h2><span>{localize(locale,'Choose a stage','选择学习阶段')}</span></div>
+        <ol>{groups.map((group, index) => <li><a href={`#stage-${index+1}`}>
+          <span class="stage-index">{String(index+1).padStart(2,'0')}</span>
+          <span class="stage-label"><strong>{group.title}</strong><small>{group.entries.length} {localize(locale,'lessons','课程')}</small></span>
+          <span class="stage-arrow" aria-hidden="true">↗</span>
+        </a></li>)}</ol>
+        <div class="roadmap-resource-links">
+          <a href={`/${locale}/learn/introduction/what-is-fde`}>{localize(locale,'FDE role','FDE 角色')} ↗</a>
+          <a href={`/${locale}/learn/ai-engineering/ai-application-design`}>{localize(locale,'AI toolbox','AI 工具箱')} ↗</a>
+          <a href={`/${locale}/learn/ai-engineering/fde-case-exercise`}>{localize(locale,'Delivery exercise','交付练习')} ↗</a>
+        </div>
+      </nav>}
+      {lessons.length ? groups.map((group, index) => <>
+        {group.title && <div class="roadmap-section-heading" id={`stage-${index+1}`}>
+          <span class="section-stage-number">{String(index+1).padStart(2,'0')}</span>
+          <div><h2>{group.title}</h2><small>{group.entries.length} {localize(locale,'lessons','课程')}</small></div>
+          <a href="#roadmap-stages" class="stage-back" aria-label={localize(locale,'Back to learning path','返回学习路径')}>↑</a>
+        </div>}
+        <ol class="lesson-cards">
+          {group.entries.map((entry,i)=><li><a href={`/${locale}/learn/${section.id}/${entry.id.split('/').slice(2).join('/')}`}><span class="chapter-number">{String(i+1).padStart(2,'0')}</span><span><strong>{entry.data.title}</strong><small>{entry.data.description}</small>{isRoadmap && <span class="lesson-duration">{entry.data.estimatedMinutes} {localize(locale,"min","分钟")}</span>}</span><span class="lesson-arrow" aria-hidden="true">→</span></a></li>)}
+        </ol>
+      </>) : <div class="empty-state"><h2>{localize(locale,'This chapter is being prepared','本章正在准备中')}</h2><p>{localize(locale,'The chapter is part of the curriculum; editorial lessons will be published after review.','该章节已列入学习目录，内容将在审校后发布。')}</p></div>}
+      <p class="back-link"><a href={`/${locale}/learn`}>{localize(locale,'← All chapters','← 全部章节')}</a></p>
+    </section>
+  </div>
+</BaseLayout>
+<style>
+  
+  .roadmap-panel { --roadmap-accent: var(--color-accent-600); max-width: none; }
+  .roadmap-hero { position: relative; overflow: hidden; isolation: isolate; border: 1px solid var(--color-gray-200); border-radius: 1.5rem; padding: clamp(1.5rem, 4vw, 3rem); background: linear-gradient(125deg, var(--surface-raised) 35%, var(--color-accent-100)); margin-bottom: 2rem; }
+  .roadmap-hero::after { content: ''; position: absolute; z-index: -1; width: 24rem; height: 24rem; right: -9rem; top: -11rem; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--roadmap-accent) 30%, transparent); box-shadow: 0 0 0 2.5rem color-mix(in srgb, var(--roadmap-accent) 5%, transparent), 0 0 0 5rem color-mix(in srgb, var(--roadmap-accent) 4%, transparent); animation: roadmap-orbit 12s ease-in-out infinite alternate; pointer-events: none; }
+  .roadmap-hero .eyebrow { color: var(--roadmap-accent); margin-bottom: .9rem; }
+  .roadmap-hero h1 { font-size: clamp(2rem, 4.5vw, 3.7rem); font-weight: 760; line-height: 1.08; letter-spacing: -.045em; max-width: 18ch; margin: 0 0 1rem; }
+  .roadmap-hero .lead { max-width: 50ch; color: var(--color-primary-700); margin: 0; font-size: 1.05rem; }
+  .roadmap-summary { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; margin-top: 1.8rem; padding-top: 1.35rem; border-top: 1px solid var(--color-gray-200); }
+  .roadmap-summary > span { color: var(--color-primary-700); font-size: .85rem; display: flex; align-items: baseline; gap: .45rem; }
+  .roadmap-summary strong { font-size: 1.6rem; color: var(--color-primary-900); font-weight: 750; font-variant-numeric: tabular-nums; }
+  .roadmap-start { margin-left: auto; display: inline-flex; gap: .8rem; align-items: center; background: var(--roadmap-accent); color: var(--color-on-accent) !important; padding: .65rem 1rem; border-radius: .65rem; font-size: .88rem; font-weight: 750; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+  .roadmap-start:hover { transform: translateY(-2px); box-shadow: 0 6px 20px color-mix(in srgb, var(--roadmap-accent) 25%, transparent); }
+  .roadmap-stage-nav { scroll-margin-top: 2rem; margin-bottom: 2.5rem; }
+  .roadmap-nav-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; margin-bottom: .9rem; }
+  .roadmap-nav-heading h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.025em; }
+  .roadmap-nav-heading > span { color: var(--color-gray-500); font-size: .8rem; }
+  .roadmap-stage-nav ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .65rem; padding: 0; list-style: none; }
+  .roadmap-stage-nav li { min-width: 0; }
+  .roadmap-stage-nav a { text-decoration: none; }
+  .roadmap-stage-nav li a { height: 100%; display: flex; align-items: center; gap: .75rem; padding: .85rem; border: 1px solid var(--color-gray-200); border-radius: .8rem; background: var(--surface-raised); color: var(--color-primary-900); transition: transform .22s ease, border-color .22s, background .22s; }
+  .roadmap-stage-nav li a:hover, .roadmap-stage-nav li a[aria-current="location"] { border-color: var(--roadmap-accent); background: var(--color-accent-100); transform: translateY(-2px); }
+  .stage-index, .section-stage-number { display: grid; place-items: center; flex: none; width: 2.3rem; height: 2.3rem; border-radius: .55rem; background: var(--color-accent-100); color: var(--roadmap-accent); font-size: .8rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .stage-label { display: flex; flex: 1; min-width: 0; flex-direction: column; line-height: 1.4; }
+  .stage-label strong { font-size: .88rem; font-weight: 650; overflow-wrap: anywhere; }
+  .stage-label small { color: var(--color-gray-500); font-size: .73rem; margin-top: .25rem; }
+  .stage-arrow { color: var(--color-gray-500); font-size: 1rem; transition: transform .2s; }
+  .roadmap-stage-nav li a:hover .stage-arrow { transform: translate(2px,-2px); color: var(--roadmap-accent); }
+  .roadmap-resource-links { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; padding-top: 1rem; }
+  .roadmap-resource-links a { color: var(--roadmap-accent); font-size: .82rem; font-weight: 600; }
+  .roadmap-section-heading { display: flex; align-items: center; gap: .9rem; border-bottom: 1px solid var(--color-gray-200); padding: 1rem 0; margin-top: 2.5rem; scroll-margin-top: 5rem; }
+  .section-stage-number { width: 3rem; height: 3rem; font-size: 1.1rem; }
+  .roadmap-section-heading h2 { font-size: clamp(1.3rem,2.5vw,1.7rem); font-weight: 730; letter-spacing: -.025em; margin: 0; }
+  .roadmap-section-heading small { color: var(--color-gray-500); font-size: .8rem; }
+  .stage-back { margin-left: auto; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; flex: none; border: 1px solid var(--color-gray-200); border-radius: .6rem; color: var(--roadmap-accent); text-decoration: none; }
+  .roadmap-panel .lesson-cards { margin: .8rem 0 2rem; }
+  .roadmap-panel .lesson-cards li { margin: .55rem 0; }
+  .roadmap-panel .lesson-cards a { position: relative; gap: .9rem; padding: 1rem 1.1rem; border-radius: .85rem; box-shadow: none; transition: transform .2s ease, border-color .2s, background .2s, box-shadow .2s; }
+  .roadmap-panel .lesson-cards a:hover { transform: translateX(3px); border-color: var(--roadmap-accent); box-shadow: 0 5px 18px color-mix(in srgb, var(--roadmap-accent) 9%, transparent); }
+  .roadmap-panel .lesson-cards .chapter-number { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .55rem; border: 1px solid var(--color-gray-200); color: var(--roadmap-accent); background: var(--color-accent-100); }
+  .roadmap-panel .lesson-cards strong { font-size: 1rem; line-height: 1.45; font-weight: 680; overflow-wrap: anywhere; }
+  .roadmap-panel .lesson-cards small { font-size: .86rem; line-height: 1.55; color: var(--color-gray-500); }
+  .lesson-duration { align-self: flex-start; color: var(--color-gray-500); font-size: .72rem; margin-top: .45rem; font-variant-numeric: tabular-nums; }
+  .roadmap-panel .lesson-arrow { flex: none; display: grid; place-items: center; border-radius: 50%; width: 2rem; height: 2rem; color: var(--roadmap-accent); background: var(--color-accent-100); transition: transform .2s, background .2s; }
+  .roadmap-panel .lesson-cards a:hover .lesson-arrow { transform: translateX(3px); background: var(--roadmap-accent); color: var(--color-on-accent); }
+  @keyframes roadmap-orbit { to { transform: translate(-1.5rem, 1rem) scale(1.1); } }
+   
+  @media (max-width: 760px) {  .roadmap-hero { border-radius: 1rem; } .roadmap-summary { gap: .8rem; } .roadmap-start { margin-left: 0; } .roadmap-panel .lesson-cards a { padding: .85rem; gap: .65rem; } .roadmap-panel .lesson-cards .chapter-number { width: 1.8rem; height: 1.8rem; } .roadmap-panel .lesson-arrow { width: 1.65rem; height: 1.65rem; } }
+  @media (prefers-reduced-motion: no-preference) { .roadmap-hero, .roadmap-stage-nav { animation: roadmap-enter .55s ease-out both; } .roadmap-stage-nav { animation-delay: .08s; } @keyframes roadmap-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } } }
+  @media (prefers-reduced-motion: reduce) { .roadmap-hero::after { animation: none; } .roadmap-panel a, .roadmap-panel .lesson-arrow, .stage-arrow { transition: none !important; transform: none !important; } }
+</style>
+<script>
+  const panel = document.querySelector('.roadmap-panel');
+  if (panel && 'IntersectionObserver' in window) {
+    const links = Array.from(panel.querySelectorAll<HTMLAnchorElement>('.roadmap-stage-nav li a'));
+    const headings = Array.from(panel.querySelectorAll<HTMLElement>('.roadmap-section-heading'));
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.find(entry => entry.isIntersecting);
+      if (!visible) return;
+      for (const link of links) {
+        if (link.hash === '#' + visible.target.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }, { rootMargin: '-8% 0px -65% 0px' });
+    headings.forEach(heading => observer.observe(heading));
+  }
+</script>

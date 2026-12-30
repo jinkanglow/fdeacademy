@@ -22,32 +22,32 @@ status: reviewed
 ## 区分存量、流量与反馈
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="st1-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a9eff" stop-opacity="0.3"/><stop offset="100%" stop-color="#4a9eff" stop-opacity="0.6"/></linearGradient>
+    <linearGradient id="st1-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#62d2bd" stop-opacity="0.3"/><stop offset="100%" stop-color="#62d2bd" stop-opacity="0.6"/></linearGradient>
     <linearGradient id="st1-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
-    <linearGradient id="st1-tank" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="st1-tank" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="100%" stop-color="#243438"/></linearGradient>
   </defs>
   {/* TANK — isometric box */}
   <g transform="translate(360,260)">
     {/* Back faces */}
-    <path d="M-100,-120 L0,-170 L100,-120 L100,60 L0,110 L-100,60 Z" fill="none" stroke="#4a5a6e" stroke-width="0.5"/>
+    <path d="M-100,-120 L0,-170 L100,-120 L100,60 L0,110 L-100,60 Z" fill="none" stroke="#3e6068" stroke-width="0.5"/>
     {/* Left face */}
-    <path d="M-100,-120 L0,-70 L0,110 L-100,60 Z" fill="url(#st1-tank)" stroke="#2a3040" stroke-width="0.5" opacity="0.9"/>
+    <path d="M-100,-120 L0,-70 L0,110 L-100,60 Z" fill="url(#st1-tank)" stroke="#243438" stroke-width="0.5" opacity="0.9"/>
     {/* Right face */}
-    <path d="M100,-120 L0,-70 L0,110 L100,60 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5" opacity="0.9"/>
+    <path d="M100,-120 L0,-70 L0,110 L100,60 Z" fill="#345258" stroke="#243438" stroke-width="0.5" opacity="0.9"/>
     {/* Top rim */}
-    <path d="M-100,-120 L0,-170 L100,-120 L0,-70 Z" fill="#8a9ab0" stroke="#4a5a6e" stroke-width="0.5"/>
+    <path d="M-100,-120 L0,-170 L100,-120 L0,-70 Z" fill="#7aa0a0" stroke="#3e6068" stroke-width="0.5"/>
     {/* Water surface */}
-    <path d="M-95,-50 L0,-95 L95,-50 L0,-5 Z" fill="#4a9eff" opacity="0.15"/>
+    <path d="M-95,-50 L0,-95 L95,-50 L0,-5 Z" fill="#62d2bd" opacity="0.15"/>
     {/* Water left face */}
     <path d="M-95,-50 L0,-5 L0,110 L-95,60 Z" fill="url(#st1-water)"/>
     {/* Water right face */}
-    <path d="M95,-50 L0,-5 L0,110 L95,60 Z" fill="#4a9eff" opacity="0.4"/>
+    <path d="M95,-50 L0,-5 L0,110 L95,60 Z" fill="#62d2bd" opacity="0.4"/>
     {/* Level markings on left face */}
-    <line x1="-90" y1="-30" x2="-70" y2="-20" stroke="#5a6b80" stroke-width="0.3"/>
-    <line x1="-90" y1="0" x2="-70" y2="10" stroke="#5a6b80" stroke-width="0.3"/>
-    <line x1="-90" y1="30" x2="-70" y2="40" stroke="#5a6b80" stroke-width="0.3"/>
+    <line x1="-90" y1="-30" x2="-70" y2="-20" stroke="#4a7078" stroke-width="0.3"/>
+    <line x1="-90" y1="0" x2="-70" y2="10" stroke="#4a7078" stroke-width="0.3"/>
+    <line x1="-90" y1="30" x2="-70" y2="40" stroke="#4a7078" stroke-width="0.3"/>
     {/* Float gauge — brass rod with float */}
     <line x1="0" y1="-170" x2="0" y2="-5" stroke="#c8a84a" stroke-width="1.5"/>
     <ellipse cx="0" cy="-5" rx="8" ry="4" fill="url(#st1-brass)" stroke="#806020" stroke-width="0.5"/>
@@ -56,42 +56,42 @@ status: reviewed
   {/* INFLOW pipe — top left */}
   <g transform="translate(160,140)">
     {/* Pipe body */}
-    <path d="M-60,0 L40,0 L50,-5 L-50,-5 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-60,0 L-60,8 L40,8 L40,0 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-60,0 L40,0 L50,-5 L-50,-5 Z" fill="#4a7078" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-60,0 L-60,8 L40,8 L40,0 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
     {/* Valve wheel */}
     <circle cx="-10" cy="-15" r="10" fill="none" stroke="url(#st1-brass)" stroke-width="2"/>
     <line x1="-10" y1="-25" x2="-10" y2="-5" stroke="#c8a84a" stroke-width="1"/>
     <line x1="-20" y1="-15" x2="0" y2="-15" stroke="#c8a84a" stroke-width="1"/>
     {/* Flow arrow */}
-    <path d="M50,2 L65,-3 L50,-8" fill="none" stroke="#4a9eff" stroke-width="1.5"/>
-    <text x="-10" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">流入</text>
-    <text x="-10" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">新到案例</text>
+    <path d="M50,2 L65,-3 L50,-8" fill="none" stroke="#62d2bd" stroke-width="1.5"/>
+    <text x="-10" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#3ddc84">流入</text>
+    <text x="-10" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">新到案例</text>
   </g>
   {/* OUTFLOW pipe — bottom right */}
   <g transform="translate(530,340)">
     {/* Pipe body */}
-    <path d="M-40,0 L60,0 L70,-5 L-30,-5 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-40,0 L-40,8 L60,8 L60,0 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <path d="M-40,0 L60,0 L70,-5 L-30,-5 Z" fill="#4a7078" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-40,0 L-40,8 L60,8 L60,0 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
     {/* Valve wheel */}
     <circle cx="10" cy="-15" r="10" fill="none" stroke="url(#st1-brass)" stroke-width="2"/>
     <line x1="10" y1="-25" x2="10" y2="-5" stroke="#c8a84a" stroke-width="1"/>
     <line x1="0" y1="-15" x2="20" y2="-15" stroke="#c8a84a" stroke-width="1"/>
     {/* Flow arrow */}
-    <path d="M60,2 L75,-3 L60,-8" fill="none" stroke="#ff6b6b" stroke-width="1.5"/>
-    <text x="10" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff6b6b">流出</text>
-    <text x="10" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">已解决案例</text>
+    <path d="M60,2 L75,-3 L60,-8" fill="none" stroke="#ff7a6a" stroke-width="1.5"/>
+    <text x="10" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff7a6a">流出</text>
+    <text x="10" y="32" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">已解决案例</text>
   </g>
   {/* FEEDBACK loop — dashed red pipe from outflow back to inflow */}
-  <path d="M530,355 Q620,355 620,250 Q620,120 360,110 Q160,105 160,145" fill="none" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
-  <text x="640" y="240" font-family="monospace" font-size="6" fill="#ff6b6b" transform="rotate(-90,640,240)">反馈回路</text>
+  <path d="M530,355 Q620,355 620,250 Q620,120 360,110 Q160,105 160,145" fill="none" stroke="#ff7a6a" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+  <text x="640" y="240" font-family="monospace" font-size="6" fill="#ff7a6a" transform="rotate(-90,640,240)">反馈回路</text>
   {/* Labels */}
-  <text x="360" y="400" text-anchor="middle" font-family="monospace" font-size="9" fill="#4a9eff">存量 = 未结案例</text>
-  <text x="360" y="415" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">变化 = 流入 − 流出</text>
+  <text x="360" y="400" text-anchor="middle" font-family="monospace" font-size="9" fill="#62d2bd">存量 = 未结案例</text>
+  <text x="360" y="415" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">变化 = 流入 − 流出</text>
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 2</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">存量—流量水箱</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">水箱中的水位是存量 · 管道是流量 · 阀门是政策 · 液位计是指标</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff6b6b">改变目标不会让水位瞬变——必须改变流量</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">图 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">存量—流量水箱</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">水箱中的水位是存量 · 管道是流量 · 阀门是政策 · 液位计是指标</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff7a6a">改变目标不会让水位瞬变——必须改变流量</text>
 </svg>
 <figcaption>存量—流量水箱：水位是存量（累积量），管道是流量，阀门是政策杠杆，液位计是指标。反馈回路（红色虚线管道）将流出信息传回流入控制。</figcaption>
 </figure>
@@ -121,7 +121,7 @@ status: reviewed
 ## 识别反复出现的系统陷阱
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="st2z-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#3a2820"/></linearGradient>
   </defs>
@@ -134,67 +134,67 @@ status: reviewed
   </g>
   {/* TRAP 1 — SET: 治标导致恶化 */}
   <g transform="translate(150,310)">
-    <path d="M-35,-8 L0,-22 L35,-8 L0,6 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.4"/>
-    <path d="M-35,-8 L-35,2 L0,16 L0,6 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <path d="M35,-8 L35,2 L0,16 L0,6 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M-35,-8 L0,-22 L35,-8 L0,6 Z" fill="#4a7078" stroke="#243438" stroke-width="0.4"/>
+    <path d="M-35,-8 L-35,2 L0,16 L0,6 Z" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <path d="M35,-8 L35,2 L0,16 L0,6 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
     <path d="M-20,-5 Q0,-40 20,-5" fill="none" stroke="#c8a84a" stroke-width="2"/>
     <rect x="-3" y="-10" width="6" height="6" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
-    <circle cx="0" cy="-45" r="3" fill="#ff6b6b" opacity="0.8"/>
-    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b6b">治标</text>
-    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b6b">导致恶化</text>
-    <text x="25" y="-20" font-family="monospace" font-size="5" fill="#5a6b80">待触发</text>
+    <circle cx="0" cy="-45" r="3" fill="#ff7a6a" opacity="0.8"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff7a6a">治标</text>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff7a6a">导致恶化</text>
+    <text x="25" y="-20" font-family="monospace" font-size="5" fill="#4a7078">待触发</text>
   </g>
   {/* TRAP 2 — SPRUNG: 转移负担 */}
   <g transform="translate(360,290)">
-    <path d="M-35,-8 L0,-22 L35,-8 L0,6 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.4"/>
-    <path d="M-35,-8 L-35,2 L0,16 L0,6 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <path d="M35,-8 L35,2 L0,16 L0,6 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M-35,-8 L0,-22 L35,-8 L0,6 Z" fill="#4a7078" stroke="#243438" stroke-width="0.4"/>
+    <path d="M-35,-8 L-35,2 L0,16 L0,6 Z" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <path d="M35,-8 L35,2 L0,16 L0,6 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
     <line x1="-20" y1="-10" x2="20" y2="-10" stroke="#c8a84a" stroke-width="2"/>
     <rect x="-3" y="-14" width="6" height="4" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
     <circle cx="0" cy="-20" r="3" fill="#ffe87a" opacity="0.8"/>
     <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#ffe87a">转移</text>
     <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="6" fill="#ffe87a">负担</text>
-    <text x="25" y="-15" font-family="monospace" font-size="5" fill="#5a6b80">已触发</text>
+    <text x="25" y="-15" font-family="monospace" font-size="5" fill="#4a7078">已触发</text>
   </g>
   {/* TRAP 3 — SET: 增长极限 */}
   <g transform="translate(540,320)">
-    <path d="M-35,-8 L0,-22 L35,-8 L0,6 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.4"/>
-    <path d="M-35,-8 L-35,2 L0,16 L0,6 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <path d="M35,-8 L35,2 L0,16 L0,6 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M-35,-8 L0,-22 L35,-8 L0,6 Z" fill="#4a7078" stroke="#243438" stroke-width="0.4"/>
+    <path d="M-35,-8 L-35,2 L0,16 L0,6 Z" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <path d="M35,-8 L35,2 L0,16 L0,6 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
     <path d="M-20,-5 Q0,-38 20,-5" fill="none" stroke="#c8a84a" stroke-width="2"/>
     <rect x="-3" y="-10" width="6" height="6" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
-    <circle cx="0" cy="-43" r="3" fill="#ff6b6b" opacity="0.8"/>
-    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">增长</text>
-    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">极限</text>
-    <text x="25" y="-20" font-family="monospace" font-size="5" fill="#5a6b80">待触发</text>
+    <circle cx="0" cy="-43" r="3" fill="#ff7a6a" opacity="0.8"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">增长</text>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">极限</text>
+    <text x="25" y="-20" font-family="monospace" font-size="5" fill="#4a7078">待触发</text>
   </g>
   {/* TRAP 4 — SPRUNG: 公地悲剧 */}
   <g transform="translate(260,340)">
-    <path d="M-30,-6 L0,-18 L30,-6 L0,6 Z" fill="#5a6b80" stroke="#2a3040" stroke-width="0.4"/>
-    <path d="M-30,-6 L-30,2 L0,14 L0,6 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <path d="M30,-6 L30,2 L0,14 L0,6 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M-30,-6 L0,-18 L30,-6 L0,6 Z" fill="#4a7078" stroke="#243438" stroke-width="0.4"/>
+    <path d="M-30,-6 L-30,2 L0,14 L0,6 Z" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <path d="M30,-6 L30,2 L0,14 L0,6 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
     <line x1="-18" y1="-8" x2="18" y2="-8" stroke="#c8a84a" stroke-width="2"/>
     <rect x="-3" y="-12" width="6" height="4" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
     <circle cx="0" cy="-18" r="3" fill="#ffe87a" opacity="0.8"/>
-    <text x="0" y="26" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">公地</text>
-    <text x="0" y="36" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">悲剧</text>
-    <text x="22" y="-12" font-family="monospace" font-size="5" fill="#5a6b80">已触发</text>
+    <text x="0" y="26" text-anchor="middle" font-family="monospace" font-size="6" fill="#3ddc84">公地</text>
+    <text x="0" y="36" text-anchor="middle" font-family="monospace" font-size="6" fill="#3ddc84">悲剧</text>
+    <text x="22" y="-12" font-family="monospace" font-size="5" fill="#4a7078">已触发</text>
   </g>
   {/* Legend */}
-  <circle cx="50" cy="210" r="4" fill="#ff6b6b" opacity="0.8"/>
-  <text x="62" y="213" font-family="monospace" font-size="7" fill="#5a6b80">待触发 — 潜伏，等待激活</text>
+  <circle cx="50" cy="210" r="4" fill="#ff7a6a" opacity="0.8"/>
+  <text x="62" y="213" font-family="monospace" font-size="7" fill="#4a7078">待触发 — 潜伏，等待激活</text>
   <circle cx="50" cy="230" r="4" fill="#ffe87a" opacity="0.8"/>
-  <text x="62" y="233" font-family="monospace" font-size="7" fill="#5a6b80">已触发 — 陷阱已激活</text>
+  <text x="62" y="233" font-family="monospace" font-size="7" fill="#4a7078">已触发 — 陷阱已激活</text>
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 3</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">系统陷阱展板</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">每个陷阱是一种反复出现的原型 — 有的待触发，有的已触发</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff6b6b">识别模式 · 找到杠杆点</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">图 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">系统陷阱展板</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">每个陷阱是一种反复出现的原型 — 有的待触发，有的已触发</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#ff7a6a">识别模式 · 找到杠杆点</text>
 </svg>
 <figcaption>系统陷阱展板：每个捕鼠夹代表一种反复出现的系统原型。有些待触发（潜伏中），有些已经触发（活跃中）。识别模式是找到杠杆点的第一步。</figcaption>
 </figure>
 
-常见系统原型是诊断提示，不应被强行套用到每个案例：
+常见系统原型是诊断提示，不应被强行套用到每个案例如，
 
 - **治标导致恶化：**快速措施缓解症状，却产生延迟副作用，最终使原问题更严重。要同时跟踪即时缓解和下游影响。
 - **转移负担：**症状性措施降低了建设根本能力的压力，于是对临时措施的依赖不断加深。检查短期支持是否配有可信的能力建设路径。

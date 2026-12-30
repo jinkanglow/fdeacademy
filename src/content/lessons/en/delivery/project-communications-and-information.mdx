@@ -9,6 +9,73 @@ related: [executive-communication, stakeholder-mapping, change-program-and-compe
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="pci-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <linearGradient id="pci-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <filter id="pci-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  {/* BASE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="200" ry="28" fill="#081012" opacity="0.4"/>
+    <path d="M-140,0 L0,-42 L140,0 L0,42 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-140,0 L-140,8 L0,50 L0,42 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M140,0 L140,8 L0,50 L0,42 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+  {/* CENTRAL SORTING DESK */}
+  <g transform="translate(360,280)">
+    <path d="M-70,-20 L0,-45 L70,-20 L0,5 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-70,-20 L-70,5 L0,30 L0,5 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M70,-20 L70,5 L0,30 L0,5 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Log book */}
+    <rect x="-20" y="-30" width="25" height="16" rx="1" fill="#3a2a1a" stroke="#5a4a38" stroke-width="0.4"/>
+    <line x1="-15" y1="-25" x2="0" y2="-25" stroke="#c8a84a" stroke-width="0.3"/>
+    <line x1="-15" y1="-21" x2="0" y2="-21" stroke="#c8a84a" stroke-width="0.3"/>
+    <text x="0" y="42" text-anchor="middle" fill="#4a7078" font-size="7" font-family="monospace">COMMS PLAN</text>
+  </g>
+  {/* TUBE 1 — Executive (top-left) */}
+  <g transform="translate(180,130)">
+    <ellipse cx="0" cy="0" rx="30" ry="15" fill="#243438" stroke="#4a7078" stroke-width="1"/>
+    <ellipse cx="0" cy="-3" rx="22" ry="10" fill="#142428" stroke="#345258" stroke-width="0.5"/>
+    <text x="0" y="30" text-anchor="middle" fill="#62d2bd" font-size="7" font-family="monospace">EXECUTIVE</text>
+  </g>
+  <path d="M210,140 C260,180 300,230 330,265" fill="none" stroke="#4a7078" stroke-width="4" opacity="0.5"/>
+  <path d="M210,140 C260,180 300,230 330,265" fill="none" stroke="#62d2bd" stroke-width="1.5" opacity="0.3"/>
+  {/* Capsule */}
+  <rect x="260" y="195" width="16" height="8" rx="4" fill="#62d2bd" opacity="0.6" filter="url(#pci-glow)"/>
+  {/* TUBE 2 — Engineer (top-right) */}
+  <g transform="translate(540,130)">
+    <ellipse cx="0" cy="0" rx="30" ry="15" fill="#243438" stroke="#4a7078" stroke-width="1"/>
+    <ellipse cx="0" cy="-3" rx="22" ry="10" fill="#142428" stroke="#345258" stroke-width="0.5"/>
+    <text x="0" y="30" text-anchor="middle" fill="#62d2bd" font-size="7" font-family="monospace">ENGINEER</text>
+  </g>
+  <path d="M510,140 C460,180 420,230 390,265" fill="none" stroke="#4a7078" stroke-width="4" opacity="0.5"/>
+  <path d="M510,140 C460,180 420,230 390,265" fill="none" stroke="#62d2bd" stroke-width="1.5" opacity="0.3"/>
+  <rect x="440" y="195" width="16" height="8" rx="4" fill="#3ddc84" opacity="0.6" filter="url(#pci-glow)"/>
+  {/* TUBE 3 — End User (center-top) */}
+  <g transform="translate(360,80)">
+    <ellipse cx="0" cy="0" rx="30" ry="15" fill="#243438" stroke="#4a7078" stroke-width="1"/>
+    <ellipse cx="0" cy="-3" rx="22" ry="10" fill="#142428" stroke="#345258" stroke-width="0.5"/>
+    <text x="0" y="30" text-anchor="middle" fill="#62d2bd" font-size="7" font-family="monospace">END USER</text>
+  </g>
+  <path d="M360,95 C360,140 360,200 360,255" fill="none" stroke="#4a7078" stroke-width="4" opacity="0.5"/>
+  <path d="M360,95 C360,140 360,200 360,255" fill="none" stroke="#62d2bd" stroke-width="1.5" opacity="0.3"/>
+  <rect x="352" y="170" width="16" height="8" rx="4" fill="#c8a84a" opacity="0.6" filter="url(#pci-glow)"/>
+  {/* PRESSURE GAUGE */}
+  <g transform="translate(500,320)">
+    <circle cx="0" cy="0" r="22" fill="url(#pci-metal)" stroke="#1a2a2e" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="16" fill="#142428" stroke="#243438" stroke-width="0.3"/>
+    <line x1="0" y1="0" x2="8" y2="-12" stroke="#ff7a5c" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="2" fill="#ff7a5c"/>
+    <text x="0" y="32" text-anchor="middle" fill="#4a7078" font-size="6" font-family="monospace">CHANNELS</text>
+  </g>
+  {/* Title */}
+  <text x="360" y="30" text-anchor="middle" fill="#62d2bd" font-size="11" font-family="monospace" opacity="0.9">Pneumatic Dispatch Station</text>
+</svg>
+<figcaption style="font-size:0.85rem;color:#4a7078;margin-top:0.5rem">Each audience gets its own tube — the sorting desk tailors the message, the pressure gauge monitors channel capacity</figcaption>
+</figure>
+
 ## Communication is successful when it changes understanding or action
 
 Sender encodes a message, channel transports it, recipient interprets it through context and incentives, feedback reveals interpretation. Delivery of an email alone proves transmission. A change announcement that explains business rationale but omits consequences for roles may create uncertainty. Appropriate communication combines timely business direction from leadership and personal implications from the relevant manager, with accessible paths for questions.
@@ -26,8 +93,6 @@ Potential pairwise communication channels among n people are n(n−1)/2. With ei
 A launch slips because test credentials are pending. An executive update should state impact on desired outcome/date, decision required, options and deadline. An engineer needs the missing permission, environment, exact error, authorized request and dependency owner. End users need changed training dates and workflow availability. Tailor content to each audience while maintaining consistent facts.
 
 Check comprehension by having recipient confirm what action they own. Capture objections and follow up; record unresolved items. A weekly traffic-light status can hide operational uncertainty if no definition or forecast accompanies it.
-
-## Judgment checkpoint
 
 If stakeholders complain they were surprised despite frequent updates, inspect message relevance, preferred sender, recipient authority, two-way feedback and decisions. Measure decision latency, unresolved questions and repeat misunderstanding rather than message volume.
 

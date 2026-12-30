@@ -1,9 +1,128 @@
 ---
-
+interface Props { locale?: string }
+const { locale = 'en' } = Astro.props;
+const prefix = `/${locale}`;
+const labels = locale === 'zh'
+  ? { learn: '学习', curriculum: '课程', tracks: '赛道', glossary: '术语', resources: '资源', about: '关于', search: '搜索', tagline: '一本前线部署工程实战指南。', built: '面向直接与客户协作的工程师。' }
+  : { learn: 'Learn', curriculum: 'Curriculum', tracks: 'Tracks', glossary: 'Glossary', resources: 'Resources', about: 'About', search: 'Search', tagline: 'A field guide to Forward Deployed Engineering.', built: 'Built for engineers who work directly with customers.' };
 ---
 
-<footer class="border-t border-[var(--color-gray-200)] py-8 text-center text-[var(--text-sm)] text-[var(--color-gray-500)]">
-  <div class="mx-auto max-w-7xl px-4">
-    <p>&copy; {new Date().getFullYear()} FDE Academy. Built with Astro.</p>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-brand">
+      <span class="site-brand-mark" aria-hidden="true">F</span>
+      <span class="site-footer-name">FDE Academy</span>
+      <p class="site-footer-tagline">{labels.tagline}</p>
+    </div>
+    <nav class="site-footer-nav" aria-label="Footer navigation">
+      <div class="site-footer-col">
+        <h2>{labels.learn}</h2>
+        <a href={`${prefix}/learn`}>{labels.curriculum}</a>
+        <a href={`${prefix}/tracks`}>{labels.tracks}</a>
+        <a href={`${prefix}/glossary`}>{labels.glossary}</a>
+      </div>
+      <div class="site-footer-col">
+        <h2>{labels.resources}</h2>
+        <a href={`${prefix}/about`}>{labels.about}</a>
+        <a href={`${prefix}/search`}>{labels.search}</a>
+      </div>
+    </nav>
+  </div>
+  <div class="site-footer-bottom">
+    <p>&copy; {new Date().getFullYear()} FDE Academy</p>
+    <p>{labels.built}</p>
+    <button type="button">Back to top <span aria-hidden="true">↑</span></button>
   </div>
 </footer>
+<style>
+  .site-footer {
+    background: var(--surface-page);
+    color: var(--color-primary-700);
+  }
+  .site-footer-inner, .site-footer-bottom {
+    width: min(92%, 72rem);
+    padding-inline: 0;
+  }
+  .site-footer-brand {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1rem .8rem;
+    max-width: 26rem;
+  }
+  .site-footer-brand .site-brand-mark {
+    margin: 0;
+    width: 2.65rem;
+    background: var(--color-accent-600);
+    color: var(--color-on-accent);
+    font-size: 1.25rem;
+    box-shadow: none;
+  }
+  .site-footer-name {
+    color: var(--color-primary-900);
+    font-size: 1.45rem;
+    letter-spacing: -.035em;
+    margin: 0;
+  }
+  .site-footer-tagline {
+    grid-column: 1 / -1;
+    color: var(--color-gray-500);
+    font-size: 1rem;
+  }
+  .site-footer-nav {
+    gap: clamp(3rem, 10vw, 9rem);
+  }
+  .site-footer-col h2 {
+    color: var(--color-accent-600);
+    letter-spacing: .14em;
+  }
+  .site-footer-col a {
+    color: var(--color-primary-700);
+    font-size: .95rem;
+    transition: color .2s ease, transform .2s ease;
+  }
+  .site-footer-col a:hover {
+    color: var(--color-accent-600);
+    transform: translateX(4px);
+  }
+  .site-footer-bottom {
+    color: var(--color-gray-500);
+    border-color: var(--color-gray-200);
+    padding-block: 1.15rem;
+  }
+  button {
+    border: 1px solid var(--color-gray-200);
+    border-radius: 2rem;
+    color: var(--color-primary-900);
+    background: transparent;
+    padding: .6rem 1rem;
+    cursor: pointer;
+    transition: background .2s ease;
+  }
+  button:hover {
+    background: var(--color-gray-200);
+  }
+  @media (max-width: 760px) {
+    .site-footer-inner, .site-footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 1.5rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-footer-col a, button {
+      transition: none;
+      transform: none !important;
+    }
+  }
+</style>
+
+<script>
+  document.querySelector('.site-footer button')?.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  });
+</script>

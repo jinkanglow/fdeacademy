@@ -9,26 +9,16 @@ related: [model-engineering, model-selection-and-inference, roadmap-chatgpt, roa
 status: reviewed
 ---
 
-## Underlying mechanism
-
-The chain rule factors sequence probability as the product of conditional next-token probabilities. Causal masking prevents future targets being available in training. At inference, sampled tokens become future conditioning input.
-
-## Customer decision and evidence
-
 If three conditional probabilities are 0.8, 0.5 and 0.25, joint probability is 0.1. A wrong early identifier changes the prefix and can compound. Validate complete structured output and use deterministic checks for IDs.
 
-## Decision checkpoint
-
-Verification — If output is a sequence of actions, validate each prefix against permitted next steps and final success state. High probability of each word is unrelated to probability of authorized task completion.
-
-## Common questions and worked examples
+The chain rule factors sequence probability as the product of conditional next-token probabilities. Causal masking prevents future targets being available in training. At inference, sampled tokens become future conditioning input.
 
 Sequence termination may be model EOS, application stop sequence, maximum tokens, cancellation or deadline. A decode loop appends a selected token, updates attention state, then predicts the next; extra output tokens typically lengthen decode even when prefill is constant. Greedy selects argmax, sampling selects from distributions and beam keeps alternatives.
 
 Suppose sequence A→X has conditional probabilities .7,.3 giving .21, while B→Y .3,.9 gives .27; greedy chooses A despite better B path. A wrong token can alter subsequent probabilities but later generation may recover. Use typed intermediate state and deterministic validators around generated IDs and tool arguments so one error cannot silently commit a business action.
 
-## Applied example verification
-
 - For token IDs A B C, joint probability is P(A)P(B given A)P(C given A,B). If these are 0.5,0.4,0.2 then joint probability is 0.04. Mask future positions during training; perturb C and verify logits predicting B remain invariant. This detects leakage from bidirectional training.
 
 - For 128 decoding steps, rebuilding prior keys and values computes 8256 token positions versus 128 incremental positions after prefill. Attention still reads prior key/value rows, so total latency will not scale with this ratio. Benchmark prefill, decode and cache memory independently.
+
+If output is a sequence of actions, validate each prefix against permitted next steps and final success state. High probability of each word is unrelated to probability of authorized task completion.

@@ -9,28 +9,20 @@ related: [model-selection-and-inference, model-runtime-and-adaptation, roadmap-o
 status: reviewed
 ---
 
-## Underlying mechanism
+Measure a small classifier or generative model on common ticket intents, then route difficult cases to a stronger model where allowed. Compare the complete routed policy against a larger-model baseline using error costs and escalation rates.
 
 Small model is a relative size category rather than a fixed parameter boundary. Distillation, curated training and narrow scope can make smaller models competitive on defined tasks. Capacity limits may appear on long, unfamiliar or multi-step tasks.
 
-## Customer decision and evidence
-
-Measure a small classifier or generative model on common ticket intents, then route difficult cases to a stronger model where allowed. Compare the complete routed policy against a larger-model baseline using error costs and escalation rates.
-
-## Decision checkpoint
-
-Routing gate — Establish failure thresholds for rare or high-impact tasks. If the small model's fallback frequency erases savings or cannot detect its own errors, use stronger model or deterministic review for that slice.
-
-## Common questions and worked examples
-
-Smaller models can outperform a larger general model on a narrow specialized task or better-supported language; parameter count alone is weak evidence. Some fit phones or laptops when quantized, but RAM, thermal and startup constraints matter. Context support depends on architecture/runtime, not size alone, and long stated context does not imply robust quality.
+Smaller models can outperform a larger general model on a narrow specialized task or better-supported language; parameter count alone is weak evidence. Some fit phones or laptops when quantized, but RAM, thermal and startup constraints matter. Context support depends on architecture/runtime, not size alone, and long stated context does not imply reliable quality.
 
 The capability gap may shrink for some tasks but future trends are uncertain. Prompt sensitivity is empirical: small models may require simpler structured requests/examples. Compare a small domain-tuned model, rules and larger model in matched evaluation; route out-of-scope cases or abstain instead of assuming a phone-sized model handles every workflow.
-
-## Applied example verification
 
 - A 1B model at FP16 needs roughly 2 GB raw weight storage; 4-bit raw weights roughly 0.5 GB before metadata, runtime and KV cache. Compare devices using actual tokenizer and identical workload, measuring first-token delay, sustained speed, battery and memory peaks. Parameter count alone does not imply capacity or throughput.
 
 - Use a held-out support dataset for summarization, intent classification and JSON extraction. Score field accuracy, macro-F1 and faithfulness separately; grammar constraints guarantee syntax only. For domain fine-tuning, group splits by customer and time to reveal memorization and adaptation drift.
 
 - For 10 million requests/day averaging 200 input tokens, input volume is 2 billion tokens/day. Multiply input and output volumes by their respective rates; include local hardware, redundancy and operator costs. If 90% stays local and 10% escalates, measure total cost including both passes plus error and fallback rates.
+
+## Routing gate
+
+Establish failure thresholds for rare or high-impact tasks. If the small model's fallback frequency erases savings or cannot detect its own errors, use stronger model or deterministic review for that slice.

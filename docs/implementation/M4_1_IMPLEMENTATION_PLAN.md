@@ -39,7 +39,7 @@
 ## Phase 3: 75 Knowledge Point Coverage (in progress)
 
 ### Content Audit
-- [x] Map all 75 L3 knowledge points from FDE knowledge guide
+- [x] Map all 75 L3 knowledge points from my FDE Knowledge System framework
 - [x] Classify each as covered/brief/missing
 - [x] Identify 20 missing L3 points needing new lessons
 - [x] Deliver M4_1_CONTENT_AUDIT.md

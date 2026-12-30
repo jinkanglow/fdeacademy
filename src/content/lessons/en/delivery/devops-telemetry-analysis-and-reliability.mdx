@@ -9,9 +9,83 @@ related: [devops-telemetry-and-observability, scalability-planning, project-risk
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="ta-paper" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f0e8d8"/><stop offset="100%" stop-color="#e8e0d0"/></linearGradient>
+    <linearGradient id="ta-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <filter id="ta-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-55 L280,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* SEISMOGRAPH — large recording instrument */}
+  <g transform="translate(360,220)">
+    {/* Machine body */}
+    <path d="M-100,0 L0,-50 L100,0 L0,50 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-100,0 L-100,140 L0,190 L0,50 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M100,0 L100,140 L0,190 L0,50 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+
+    {/* Paper roll — left spool */}
+    <ellipse cx="-60" cy="10" rx="10" ry="25" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <circle cx="-60" cy="10" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+
+    {/* Paper roll — right spool */}
+    <ellipse cx="60" cy="10" rx="10" ry="25" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <circle cx="60" cy="10" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+
+    {/* Paper strip */}
+    <rect x="-48" y="-5" width="96" height="30" fill="#f8f0e0" stroke="#c0b8a8" stroke-width="0.2"/>
+
+    {/* Seismic trace — main signal */}
+    <path d="M-45,8 L-35,5 L-25,12 L-15,3 L-5,15 L5,2 L15,18 L25,0 L35,14 L45,6" fill="none" stroke="#62d2bd" stroke-width="1.5"/>
+    {/* Anomaly spike */}
+    <path d="M15,18 L18,-10 L21,22" fill="none" stroke="#ff7a5c" stroke-width="1.5"/>
+
+    {/* Needle arm */}
+    <line x1="0" y1="-30" x2="0" y2="8" stroke="#4a7078" stroke-width="2"/>
+    <circle cx="0" cy="-33" r="5" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    {/* Pen tip */}
+    <circle cx="0" cy="10" r="2" fill="#ff7a5c"/>
+
+    {/* SLO threshold line */}
+    <line x1="-48" y1="20" x2="48" y2="20" stroke="#ffaa00" stroke-width="0.5" stroke-dasharray="3,2"/>
+    <text x="52" y="22" font-family="monospace" font-size="5" fill="#ffaa00">SLO</text>
+
+    {/* Gauge panel */}
+    <g transform="translate(-60,80)">
+      <circle cx="0" cy="0" r="16" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+      <path d="M0,0 L8,-10" stroke="#3ddc84" stroke-width="1" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="2" fill="#c8a84a"/>
+      <text x="0" y="25" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">ERROR BUDGET</text>
+    </g>
+
+    <g transform="translate(60,80)">
+      <circle cx="0" cy="0" r="16" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+      <path d="M0,0 L10,-5" stroke="#ffaa00" stroke-width="1" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="2" fill="#c8a84a"/>
+      <text x="0" y="25" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">BURN RATE</text>
+    </g>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">SEISMOGRAPH RECORDER</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Distributions, percentiles, SLOs → release, investigate or restore</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">measure · compare · decide</text>
+</svg>
+<figcaption>Telemetry analysis as a seismograph: the needle traces latency distributions onto a paper roll, spikes mark anomalies, and the dashed SLO threshold separates normal from concerning. Side gauges track error budget remaining and burn rate — the evidence behind release and rollback decisions.</figcaption>
+</figure>
+
 ## Metrics require a statistical model
 
-Mean and standard deviation can summarize approximately stable symmetric measurements, but network latency and traffic are often skewed, seasonal and correlated. A threshold of mean plus three standard deviations does not have a reliable universal false-alert probability. Use percentiles, robust baselines, time-of-day and workload segmentation; compare against service objectives and investigate changes in distributions. An anomaly may be harmless or important; known unacceptable outcomes should alert directly.
+Mean and standard deviation can summarize approximately stable symmetric measurements, but network latency and traffic are often skewed, seasonal and correlated. A threshold of mean plus three standard deviations does not have a reliable universal false-alert probability. Use percentiles, reliable baselines, time-of-day and workload segmentation; compare against service objectives and investigate changes in distributions. An anomaly may be harmless or important; known unacceptable outcomes should alert directly.
 
 Define an SLI with good events divided by eligible events. An SLO is an objective over a window. An error budget is the allowed fraction of bad events. For an illustrative availability SLO of 99.9% over 1,000,000 eligible requests, budget is 1,000 failed requests. If 700 are consumed in the first quarter of the window, only 300 remain. Error-budget policy can defer risky changes and direct capacity to reliability, but does not imply every failure is acceptable or that a severe security incident can be averaged away.
 
@@ -21,11 +95,7 @@ A service has p50 latency 120 ms and p95 900 ms after release, previously 120 an
 
 Track burn rate as bad-event fraction divided by allowed fraction. At 1% bad events against 0.1% allowable, burn is 10× for that measurement interval. Use sufficient sample sizes and multiple windows to avoid false positives and catch rapid exhaustion. Define alert action, owner, severity and escalation.
 
-## Judgment checkpoint
-
 When anomaly detection flags an unusual CPU spike but customer SLIs remain healthy, assess capacity headroom and downstream risks before paging. A customer-impact alert requires a clear response. Validate alert precision and missed incident rate using historical events and controlled experiments, not just number of alerts.
-
-## Case analysis and visual interpretation
 
 - **Chapter 15 · 01** — Netflix node comparison and Gaussian/non-Gaussian figures illustrate baseline assumptions. For comparable nodes, an outlier may identify unhealthy instance; segment by hardware/traffic first. Normal independent sample ±3 standard deviations covers about 99.73% theoretically, but skew, seasonality and correlation invalidate that rule. Alert directly on user harm and validate false-positive and missed-event rates.
 

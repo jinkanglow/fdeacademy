@@ -1,0 +1,20 @@
+export const candidates = [
+ ['LangGraph','langchain-ai/langgraph','MIT (Python core)','MIT（Python 核心）',
+ 'Persist agent state and pause for approval. Design the state schema, sandbox and permissions.',
+ '持久化状态并暂停等待审批。需自行设计状态模型、沙箱和权限。'],
+ ['Microsoft Agent Framework','microsoft/agent-framework','Check SDK package','核对具体 SDK',
+ 'Compare for .NET and Azure deployments. Verify SDK maturity, hosting requirements and upgrade compatibility.',
+ '适合评估 .NET 和 Azure 部署。核对 SDK 成熟度、托管需求和升级兼容性。'],
+ ['Temporal Python SDK','temporalio/sdk-python','MIT','MIT',
+ 'Resume long-running workflows across services. Budget for operations and make retried writes idempotent.',
+ '恢复跨服务的长流程。评估运维成本，确保重试写入幂等。'],
+ ['MCP Python SDK','modelcontextprotocol/python-sdk','MIT','MIT',
+ 'Expose internal APIs as tools. Enforce authorization, tenant isolation and approval at the service boundary.',
+ '将内部 API 封装为工具。在服务边界落实授权、租户隔离和审批。'],
+ ['Langfuse','langfuse/langfuse','MIT core + commercial features','MIT 核心及商业功能',
+ 'Trace agent calls and evaluate outputs. Redact sensitive fields before logging and set retention limits.',
+ '追踪调用并评估输出。记录前脱敏并设定保留期限。'],
+ ['Promptfoo','promptfoo/promptfoo','MIT CLI + commercial features','MIT CLI 及商业功能',
+ 'Run regression and security tests in CI. Verify runtime controls independently.',
+ '在 CI 中执行回归和安全测试，独立验证运行时控制。']
+]

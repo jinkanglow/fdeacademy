@@ -9,6 +9,82 @@ related: [enterprise-security, devops-reproducible-environments, devops-peer-rev
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="cs-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a8a9a"/><stop offset="100%" stop-color="#345258"/></linearGradient>
+    <linearGradient id="cs-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <filter id="cs-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-55 L280,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* CHAIN LINKS with padlocks — supply chain stages */}
+  {/* Link 1: Source */}
+  <g transform="translate(120,250)">
+    <ellipse cx="0" cy="0" rx="35" ry="18" fill="none" stroke="#4a7078" stroke-width="6"/>
+    <ellipse cx="0" cy="0" rx="35" ry="18" fill="none" stroke="#3e6068" stroke-width="4"/>
+    {/* Padlock */}
+    <rect x="-10" y="-30" width="20" height="16" rx="2" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <path d="M-5,-35 C-5,-42 5,-42 5,-35" fill="none" stroke="#a08030" stroke-width="2"/>
+    <circle cx="0" cy="-24" r="2" fill="#806020"/>
+    <circle cx="0" cy="25" r="3" fill="#3ddc84" filter="url(#cs-glow)"/>
+    <text x="0" y="45" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">SOURCE</text>
+  </g>
+
+  {/* Link 2: Build */}
+  <g transform="translate(270,230)">
+    <ellipse cx="0" cy="0" rx="35" ry="18" fill="none" stroke="#4a7078" stroke-width="6"/>
+    <ellipse cx="0" cy="0" rx="35" ry="18" fill="none" stroke="#3e6068" stroke-width="4"/>
+    <rect x="-10" y="-30" width="20" height="16" rx="2" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <path d="M-5,-35 C-5,-42 5,-42 5,-35" fill="none" stroke="#a08030" stroke-width="2"/>
+    <circle cx="0" cy="-24" r="2" fill="#806020"/>
+    <circle cx="0" cy="25" r="3" fill="#3ddc84" filter="url(#cs-glow)"/>
+    <text x="0" y="45" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">BUILD</text>
+  </g>
+
+  {/* Link 3: Deploy */}
+  <g transform="translate(420,230)">
+    <ellipse cx="0" cy="0" rx="35" ry="18" fill="none" stroke="#4a7078" stroke-width="6"/>
+    <ellipse cx="0" cy="0" rx="35" ry="18" fill="none" stroke="#3e6068" stroke-width="4"/>
+    <rect x="-10" y="-30" width="20" height="16" rx="2" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <path d="M-5,-35 C-5,-42 5,-42 5,-35" fill="none" stroke="#a08030" stroke-width="2"/>
+    <circle cx="0" cy="-24" r="2" fill="#806020"/>
+    <circle cx="0" cy="25" r="3" fill="#ffaa00" filter="url(#cs-glow)"/>
+    <text x="0" y="45" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a">DEPLOY</text>
+  </g>
+
+  {/* Link 4: Runtime */}
+  <g transform="translate(570,250)">
+    <ellipse cx="0" cy="0" rx="35" ry="18" fill="none" stroke="#4a7078" stroke-width="6"/>
+    <ellipse cx="0" cy="0" rx="35" ry="18" fill="none" stroke="#3e6068" stroke-width="4"/>
+    <rect x="-10" y="-30" width="20" height="16" rx="2" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <path d="M-5,-35 C-5,-42 5,-42 5,-35" fill="none" stroke="#a08030" stroke-width="2"/>
+    <circle cx="0" cy="-24" r="2" fill="#806020"/>
+    <circle cx="0" cy="25" r="3" fill="#3ddc84" filter="url(#cs-glow)"/>
+    <text x="0" y="45" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">RUNTIME</text>
+  </g>
+
+  {/* Chain connectors */}
+  <line x1="155" y1="248" x2="235" y2="232" stroke="#4a7078" stroke-width="3"/>
+  <line x1="305" y1="230" x2="385" y2="230" stroke="#4a7078" stroke-width="3"/>
+  <line x1="455" y1="232" x2="535" y2="248" stroke="#4a7078" stroke-width="3"/>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">SUPPLY CHAIN OF TRUST</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Source → Build → Deploy → Runtime — each link locked</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">verify · sign · attest</text>
+</svg>
+<figcaption>Software supply chain as a chain with padlocks: each link represents a stage (source, build, deploy, runtime) secured by its own lock. Status lights show integrity — green for verified, amber for pending attestation. The chain is only as strong as its weakest link.</figcaption>
+</figure>
+
 ## Security is a continuous engineering property
 
 Threats enter through code, dependencies, build infrastructure, configuration, runtime identity, data handling and external integrations. Design threat boundaries with security specialists early, define security acceptance and test at each relevant pipeline stage. Shift-left checks find defects earlier; production telemetry and response remain necessary because environment and attacker behavior change.
@@ -25,17 +101,11 @@ Threats enter through code, dependencies, build infrastructure, configuration, r
 
 Scan findings need severity, exploitability, exposure and remediation ownership. A scanner passing cannot establish absence of vulnerabilities. Provenance identifies where artifact came from; a signature does not alone establish that its contents are safe. Verify dependency licenses and customer data permissions.
 
-## Worked scenario
-
 A CI runner builds an external pull request with production credentials. Untrusted build commands could access protected resources. Run untrusted jobs in isolated environments without privileged secrets; review and integrate through controlled branch, build trusted artifact with scoped identity, verify provenance and promote only with policy. Rotate/revoke exposed credentials through authorized response, investigate access logs and test that untrusted job cannot reach sensitive endpoints.
 
 For AI systems include model/dataset/configuration provenance, prompt/tool injection tests, authorized retrieval and model access, redacted logs and output validation. A model/prompt/index update is a versioned security-relevant change. Define release gates based on exposure and risk, and monitor unsafe behavior in production.
 
-## Judgment checkpoint
-
 When a vulnerability is found, evaluate actual exploit path and impact, prioritize mitigation/remediation, verify patch and monitor residual risk. Avoid automatic severity-only decisions and never bypass required controls to achieve deployment frequency. Record approved exceptions with owner, expiration and compensating measures.
-
-## Case analysis and visual interpretation
 
 - **Chapter 22 · 01** — Twitter static analysis example illustrates shifting feedback to developer workflow; integrate security reviewers in design/demo and postmortem, shared safe libraries and pipeline checks. Scanner trend figure measures findings under its detection scope, not actual total vulnerability. Prioritize exploitable findings and independent validation; test authorization and runtime behavior.
 
@@ -54,8 +124,6 @@ When a vulnerability is found, evaluate actual exploit path and impact, prioriti
 - **Figure 22.4** — A popularity-versus-release-frequency scatter has clusters and exceptions. Assess maintenance and security evidence; popularity alone does not establish safety.
 
 - **Figure 22.5** — Potential injection telemetry is a detection signal; confirm actual request/authorization outcome, avoid logging sensitive payloads and measure detection/response.
-
-## Distinct case transfer decisions
 
 - Etsy: correlate abnormal process termination, application/database errors and suspicious-input indicators with actual authorization outcomes. Heuristic patterns produce false positives and must not become sole injection defenses. Validate parameterized access, telemetry redaction and exact incident response on synthetic fixtures.
 

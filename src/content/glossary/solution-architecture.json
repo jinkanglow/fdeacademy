@@ -1,8 +1,12 @@
 {
   "term": "Solution Architecture",
-  "definition": "The design of a complete technical solution that addresses specific business requirements, including components, integrations, and deployment strategy.",
+  "definition": "How the parts of a solution work together to meet a business need. For order tracking, show where shipment updates originate, how they reach the customer and where each component runs.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "解决方案架构",
-  "definition_zh": "针对特定业务问题设计的技术方案，定义系统组件、集成方式和技术选型。"
+  "definition_zh": "为满足业务需求而安排各组件的协作方式。设计订单跟踪时，要说清发货消息从哪来、怎么送到客户手上，以及各组件部署在哪里。",
+  "relatedLessons": [
+    "solution-design",
+    "architecture-evaluation"
+  ]
 }

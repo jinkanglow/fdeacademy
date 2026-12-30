@@ -9,6 +9,92 @@ related: [project-delivery, risk-management, enterprise-security]
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="acg-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="acg-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="acg-wax" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#c0392b"/><stop offset="100%" stop-color="#8b1a1a"/></linearGradient>
+    <filter id="acg-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* BASE — notary desk */}
+  <g transform="translate(360,340)">
+    <ellipse cx="0" cy="30" rx="260" ry="40" fill="#081012" opacity="0.4"/>
+    <path d="M-240,-10 L0,-85 L240,-10 L0,65 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-240,-10 L-240,8 L0,83 L0,65 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M240,-10 L240,8 L0,83 L0,65 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    <rect x="-230" y="8" width="8" height="50" fill="#4a3828" stroke="#3a2820" stroke-width="0.4"/>
+    <rect x="222" y="8" width="8" height="50" fill="#3a2820" stroke="#3a2820" stroke-width="0.4"/>
+    <rect x="-10" y="66" width="8" height="50" fill="#3a2820" stroke="#3a2820" stroke-width="0.4"/>
+    <path d="M-160,-5 L0,-55 L160,-5 L0,45 Z" fill="#2a4a3a" stroke="#1e3a2e" stroke-width="0.3"/>
+  </g>
+
+  {/* CONTRACT SCROLL — large rolled parchment */}
+  <g transform="translate(300,270)">
+    <path d="M-60,10 L-60,-50 C-60,-58 -50,-60 -45,-55 L-45,5 Z" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.4"/>
+    <rect x="-45" y="-55" width="120" height="65" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <path d="M75,-55 L75,10 C75,18 85,20 90,15 L90,-50 Z" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.4"/>
+    <ellipse cx="-52" cy="-22" rx="8" ry="32" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <ellipse cx="82" cy="-22" rx="8" ry="32" fill="#ddd5c5" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="-35" y1="-42" x2="65" y2="-42" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-35" y1="-34" x2="65" y2="-34" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-35" y1="-26" x2="65" y2="-26" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-35" y1="-18" x2="45" y2="-18" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-35" y1="-10" x2="65" y2="-10" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-35" y1="-2" x2="30" y2="-2" stroke="#8a8070" stroke-width="0.4"/>
+  </g>
+
+  {/* WAX SEAL */}
+  <g transform="translate(420,300)">
+    <ellipse cx="0" cy="0" rx="18" ry="12" fill="url(#acg-wax)" stroke="#6b1010" stroke-width="0.5"/>
+    <ellipse cx="0" cy="-2" rx="12" ry="8" fill="#d44" stroke="#8b1a1a" stroke-width="0.3"/>
+    <text x="0" y="2" text-anchor="middle" font-family="serif" font-size="8" fill="#f0e8d8" font-weight="bold">§</text>
+    <line x1="-20" y1="5" x2="-40" y2="20" stroke="#c8a84a" stroke-width="1"/>
+    <line x1="20" y1="5" x2="40" y2="20" stroke="#c8a84a" stroke-width="1"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">SEAL</text>
+  </g>
+
+  {/* GOVERNANCE LEDGER — thick bound book, left of desk */}
+  <g transform="translate(160,260)">
+    <path d="M-30,-5 L0,-20 L40,-5 L10,10 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,-5 L-30,15 L10,30 L10,10 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M40,-5 L40,15 L10,30 L10,10 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-28,-3 L2,-18 L38,-3 L8,12 Z" fill="#2e4448" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-2" y="-16" width="30" height="2" rx="0.5" fill="#c8a84a" stroke="#806020" stroke-width="0.2"/>
+    <text x="5" y="45" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">GOVERNANCE</text>
+  </g>
+
+  {/* QUILL PEN */}
+  <g transform="translate(480,240)">
+    <line x1="0" y1="0" x2="-15" y2="-60" stroke="#e8e0d0" stroke-width="1.5"/>
+    <path d="M-15,-60 L-20,-70 L-10,-65 Z" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <path d="M-15,-60 L-18,-55 L-12,-55 Z" fill="#f0e8d8"/>
+    <ellipse cx="2" cy="5" rx="8" ry="4" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
+    <circle cx="2" cy="3" r="3" fill="#1a2a2e" opacity="0.6"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">INK</text>
+  </g>
+
+  {/* BALANCE WEIGHTS — representing risk allocation */}
+  <g transform="translate(540,290)">
+    <line x1="0" y1="-40" x2="0" y2="0" stroke="#4a7078" stroke-width="2"/>
+    <line x1="-30" y1="-40" x2="30" y2="-40" stroke="#c8a84a" stroke-width="2"/>
+    <circle cx="0" cy="-40" r="3" fill="url(#acg-brass)"/>
+    <path d="M-35,-38 L-25,-38 L-28,-25 L-32,-25 Z" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <path d="M25,-38 L35,-38 L32,-25 L28,-25 Z" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <text x="-30" y="-14" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">COST</text>
+    <text x="30" y="-14" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">RISK</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">NOTARY'S CONTRACT DESK</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Contract scroll, governance ledger and wax seal</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">scope · risk · accountability</text>
+</svg>
+<figcaption>Agile contracts as a notary's desk: the parchment scroll holds the contract terms, the wax seal binds commitments, the governance ledger tracks decisions, and the balance weights allocate cost against risk between parties.</figcaption>
+</figure>
+
 ## Contract the uncertainty
 
 A contract allocates cost, delivery, uncertainty and acceptance risk. Fixed scope and price can work when requirements and interfaces are well understood. Under significant uncertainty it may incentivize conservative assumptions or disputes over change. Time-and-materials provides flexibility but needs spending limits, transparency and evidence of outcomes. A fixed price for bounded increments, a discovery stage followed by a separate implementation decision, or an option to stop after each accepted milestone can share risk.
@@ -28,13 +114,9 @@ Separate experimentation authorization from production release authorization. Go
 
 Business budgeting often follows annual or milestone cycles. Seek bounded funding for discovery, review the evidence and approve further investment when it is justified. Financial reporting should account for actual spend and accepted work; forecasts reveal exposure rather than hiding scope changes.
 
-## Applied scenario
-
 An FDE team quotes eight weeks for connecting an unknown legacy API. A four-day paid discovery examines representative payloads, authorization and error handling. If an essential endpoint is absent, renegotiate scope or use an approved alternate integration. The remaining work is priced around two usable increments with stated assumptions; customer provides test access and reviewer availability.
 
 Record who owns source, configuration, data, monitoring, documentation, support and exit deliverables. A successful demonstration cannot substitute for operational acceptance or rights clearance.
-
-## Judgment checkpoint
 
 When a milestone slips because a customer dependency was unavailable, inspect the agreed responsibilities and actual critical path. Present recovery options with changed cost, scope and evidence. A hybrid plan must have one agreed acceptance process rather than conflicting gates.
 

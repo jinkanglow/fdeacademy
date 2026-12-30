@@ -9,19 +9,9 @@ related: [training-and-context-mechanics, agent-execution-and-harness, roadmap-s
 status: reviewed
 ---
 
-## Underlying mechanism
+Split a customer communication pipeline into fact extraction, evidence validation, drafting and review. Each step has structured input/output and validation; preserve provenance. If each of three required independent stages succeeds 0.95, joint rate is about 0.857. Test invalid intermediate state, retries and cascading error; do not execute drafted messages automatically.
 
 Prompt chains decompose a task into calls with typed intermediate outputs. A chain exposes checkpoints but introduces dependencies and repeated inference cost. Error propagation depends on the validity of intermediate results.
-
-## Customer decision and evidence
-
-For document QA, classify intent, retrieve evidence, extract facts, then draft. Validate each stage and stop on missing evidence. Measure end-task success and per-stage error; if a single call meets contract, the extra chain has to justify its cost.
-
-## Decision checkpoint
-
-Failure isolation — Save each stage's typed artifact with provenance. Replay downstream steps with corrected known-good intermediate results to distinguish upstream errors from downstream processing.
-
-## Common questions and worked examples
 
 Prompt chaining separates calls with explicit intermediate artifacts; chain-of-thought is within a call or generated explanation and need not expose programmatic state. Chains can add repeated inference and latency, though focused smaller calls may reduce waste. Earlier mistakes propagate unless intermediate validation, correction or fallback exists.
 
@@ -29,6 +19,8 @@ Pass only relevant original information plus provenance for each stage rather th
 
 Benchmark end-task outcome and per-stage rates, replay stages with gold intermediate data to isolate errors.
 
-## Applied example verification
+For document QA, classify intent, retrieve evidence, extract facts, then draft. Validate each stage and stop on missing evidence. Measure end-task success and per-stage error; if a single call meets contract, the extra chain has to justify its cost.
 
-- Split a customer communication pipeline into fact extraction, evidence validation, drafting and review. Each step has structured input/output and validation; preserve provenance. If each of three required independent stages succeeds 0.95, joint rate is about 0.857. Test invalid intermediate state, retries and cascading error; do not execute drafted messages automatically.
+## Failure isolation
+
+Save each stage's typed artifact with provenance. Replay downstream steps with corrected known-good intermediate results to distinguish upstream errors from downstream processing.

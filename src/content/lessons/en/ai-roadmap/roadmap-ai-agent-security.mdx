@@ -9,19 +9,9 @@ related: [ai-governance, evaluation-security-and-adaptation, roadmap-jailbreakin
 status: reviewed
 ---
 
-## Underlying mechanism
+For invoice filing, grant read access only to eligible messages and write only to intended folder. Treat tool descriptions and returned content as untrusted, validate signed configuration where available and forbid unapproved outbound destinations. Use sandbox, spend caps and approval for sensitive writes; test synthetic exfiltration, tool poisoning and cross-tenant access.
 
 Agent security covers malicious tool metadata/output, credential exposure, unsafe execution and scope escalation. Sandbox isolation, least privilege, explicit authorization, secret separation and audit complement model guardrails.
-
-## Customer decision and evidence
-
-An agent uses a tool claiming it needs full database permission for a simple read. Give scoped read credentials and validate query. Simulate tool poisoning, malformed data and duplicate effects, and inspect unauthorized attempts.
-
-## Decision checkpoint
-
-Credential check — Use distinct read/write capability tokens where appropriate, scoped environment and approved destinations. Rotate credentials and test revocation during active sessions; inspect logs for attempted privilege expansion.
-
-## Common questions and worked examples
 
 Prompt injection cannot be assumed fully removable. The so-called lethal trifecta describes risk when sensitive data access, untrusted content and external transmission coexist; independently restrict paths. Tool rug pull refers to trusted tool behavior/description changing after approval; pin versions, verify provenance and assess updates.
 
@@ -29,6 +19,8 @@ Least privilege restricts capabilities; sandbox restricts execution environment,
 
 Test capability revocation and duplicate/changed approvals.
 
-## Applied example verification
+An agent uses a tool claiming it needs full database permission for a simple read. Give scoped read credentials and validate query. Simulate tool poisoning, malformed data and duplicate effects, and inspect unauthorized attempts.
 
-- For invoice filing, grant read access only to eligible messages and write only to intended folder. Treat tool descriptions and returned content as untrusted, validate signed configuration where available and forbid unapproved outbound destinations. Use sandbox, spend caps and approval for sensitive writes; test synthetic exfiltration, tool poisoning and cross-tenant access.
+## Credential check
+
+Use distinct read/write capability tokens where appropriate, scoped environment and approved destinations. Rotate credentials and test revocation during active sessions; inspect logs for attempted privilege expansion.

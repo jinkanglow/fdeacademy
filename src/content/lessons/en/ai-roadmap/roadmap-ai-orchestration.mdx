@@ -9,24 +9,16 @@ related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-mcp-vs
 status: reviewed
 ---
 
-## Underlying mechanism
+Model a report DAG with source retrieval in parallel, normalization sequentially, conditional missing-data branch and capped verification loop. Independent steps of 2,3,5 seconds take about 5 seconds parallel versus 10 serial, excluding overhead. Test partial failures, checkpoint resume, bounded loops, join completeness and per-stage tracing.
 
 Orchestration coordinates model calls, tools, branching, retries, approvals and state persistence. Control logic may be deterministic or model-guided. Keep policy gates enforceable and trace execution independently from generated text.
-
-## Customer decision and evidence
-
-A customer onboarding pipeline branches on identity verification and approval. Store checkpoints and reconcile external provisioning after timeout. Test failures at every transition and compare graph overhead with a simple workflow.
-
-## Decision checkpoint
-
-Operational budget — Track queueing, step duration, tokens, retry count, approval wait and terminal status. Find critical path; parallelize independent reads only when rate limits, data scope and merge semantics hold.
-
-## Common questions and worked examples
 
 Orchestration can combine fixed workflows, agents and human gates; frameworks optional. Prompt chaining is one narrow orchestration pattern, broader orchestration covers branching, scheduling, state, retries, caching and budgets. Cost reduction comes from choosing model intensity, parallel only independent steps, cache reuse and early stop, while extra control can cost.
 
 Not all transitions should run automatically; high-impact steps need policy/approval. For loan-support assistant deterministic data check, model extraction, authorized review then write. Trace step costs and critical path, compare fixed versus dynamic routing and test partial failure/compensation.
 
-## Applied example verification
+A customer onboarding pipeline branches on identity verification and approval. Store checkpoints and reconcile external provisioning after timeout. Test failures at every transition and compare graph overhead with a simple workflow.
 
-- Model a report DAG with source retrieval in parallel, normalization sequentially, conditional missing-data branch and capped verification loop. Independent steps of 2,3,5 seconds take about 5 seconds parallel versus 10 serial, excluding overhead. Test partial failures, checkpoint resume, bounded loops, join completeness and per-stage tracing.
+## Operational budget
+
+Track queueing, step duration, tokens, retry count, approval wait and terminal status. Find critical path; parallelize independent reads only when rate limits, data scope and merge semantics hold.

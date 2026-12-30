@@ -9,6 +9,67 @@ related: [knowledge-management, technical-debt, devops-incident-learning-and-res
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="ol-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="ol-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-55 L280,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* BOOKSHELF — large wooden bookcase */}
+  <g transform="translate(360,180)">
+    {/* Frame */}
+    <path d="M-180,0 L0,-60 L180,0 L0,60 Z" fill="#6a5040" stroke="#4a3028" stroke-width="0.5"/>
+    <path d="M-180,0 L-180,200 L0,260 L0,60 Z" fill="#5a4030" stroke="#4a3028" stroke-width="0.5"/>
+    <path d="M180,0 L180,200 L0,260 L0,60 Z" fill="#4a3028" stroke="#4a3028" stroke-width="0.5"/>
+
+    {/* Shelf 1 — well-organized books (learned patterns) */}
+    <line x1="-150" y1="30" x2="130" y2="-25" stroke="#4a3028" stroke-width="1"/>
+    <rect x="-130" y="10" width="12" height="22" fill="#345258" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-115" y="8" width="10" height="24" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-102" y="12" width="12" height="20" fill="#62d2bd" opacity="0.7" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-87" y="6" width="10" height="26" fill="#345258" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-74" y="10" width="12" height="22" fill="#3ddc84" opacity="0.6" stroke="#243438" stroke-width="0.3"/>
+
+    {/* Shelf 2 — leaning books (tech debt) */}
+    <line x1="-150" y1="80" x2="130" y2="25" stroke="#4a3028" stroke-width="1"/>
+    <rect x="-130" y="58" width="12" height="24" fill="#ff7a5c" opacity="0.6" stroke="#243438" stroke-width="0.3" transform="rotate(-8,-124,70)"/>
+    <rect x="-115" y="56" width="10" height="26" fill="#cc4433" opacity="0.5" stroke="#243438" stroke-width="0.3" transform="rotate(-12,-110,69)"/>
+    <rect x="-100" y="60" width="12" height="22" fill="#ff7a5c" opacity="0.5" stroke="#243438" stroke-width="0.3" transform="rotate(-15,-94,71)"/>
+    <rect x="-80" y="62" width="10" height="20" fill="#345258" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-67" y="60" width="12" height="22" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+
+    {/* Shelf 3 — new volumes being added */}
+    <line x1="-150" y1="130" x2="130" y2="75" stroke="#4a3028" stroke-width="1"/>
+    <rect x="-130" y="108" width="12" height="24" fill="#345258" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-115" y="106" width="10" height="26" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    {/* New book being placed */}
+    <rect x="-95" y="100" width="12" height="24" fill="#3ddc84" stroke="#243438" stroke-width="0.5"/>
+    <text x="-89" y="116" font-family="monospace" font-size="4" fill="#1a2a2e">NEW</text>
+
+    {/* Labels */}
+    <text x="-160" y="25" font-family="monospace" font-size="6" fill="#62d2bd">LEARNED</text>
+    <text x="-160" y="75" font-family="monospace" font-size="6" fill="#ff7a5c">DEBT</text>
+    <text x="-160" y="125" font-family="monospace" font-size="6" fill="#3ddc84">GROWING</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">KNOWLEDGE BOOKSHELF</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Learn → Document → Share → Reserve improvement capacity</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">learn · share · sustain</text>
+</svg>
+<figcaption>Organizational learning as a bookshelf: upright books are well-documented patterns (learned), leaning volumes represent technical debt accumulating, and new books being added show active knowledge transfer. Reserve shelf space for improvement — a full shelf with no room to grow compounds debt.</figcaption>
+</figure>
+
 ## Local learning has limited value until it transfers
 
 A team discovers a safe pattern for a database migration. Sharing a meeting recording is useful but many teams may repeat the mistake if the pattern is hard to find or apply. Convert the learning into a documented decision, reusable library/template, automated test or shared platform service. Store it in a discoverable versioned location with owner, supported contexts, constraints, maintenance and adoption feedback. Chat-based automation can capture operational knowledge, but privileged commands need scoped authorization and audit.
@@ -23,13 +84,9 @@ Reserve improvement capacity in regular planning. Prioritize experiments and deb
 
 ## Applied transfer
 
-An FDE creates a robust evaluation harness for one customer. Extract general test structure, synthetic fixtures and policy interfaces after rights/data review. Keep customer-specific rules and records scoped. Another team adopts the harness with its own thresholds and compares setup time, defect detection and maintenance. Incorporate feedback and assign ownership. One successful transfer is evidence of reuse; broad adoption needs context fit.
-
-## Judgment checkpoint
+An FDE creates a reliable evaluation harness for one customer. Extract general test structure, synthetic fixtures and policy interfaces after rights/data review. Keep customer-specific rules and records scoped. Another team adopts the harness with its own thresholds and compares setup time, defect detection and maintenance. Incorporate feedback and assign ownership. One successful transfer is evidence of reuse; broad adoption needs context fit.
 
 If a debt backlog grows despite improvement days, examine whether debt work addresses the actual constraint and whether new debt is continually created by incentives or deadlines. Establish preventive engineering practices and measurable repayment outcomes.
-
-## Case analysis and visual interpretation
 
 - **Chapter 20 · 01** — Hubot chat automation shows operational knowledge can be encoded in discoverable commands. Use narrow typed actions with identity, policy, audit, idempotency and clear output; incident discussion can link evidence and decisions. Automate safe routine paths, preserve escalation and access scope. Measure reduced repeated work and successful self-service.
 
@@ -42,8 +99,6 @@ If a debt backlog grows despite improvement days, examine whether debt work addr
 - **Chapter 21 · 02** — Learning-loop figure and internal conferences highlight teaching, retrieval practice and practical application. Pair, demonstrate, document rationale, let another team apply under its conditions and collect feedback. Conference exposure alone does not change work. Track adopted patterns, reductions in repeated failures and maintenance.
 
 - **Figure 21.1** — The learning loop connects alignment, sensing, response, experiment, distillation and sharing. Verify applying the learned pattern changes outcomes.
-
-## Distinct case transfer decisions
 
 - Etsy: one team introducing a new database creates hidden system-wide support obligations. Cost data backup, restore, telemetry, patching, hiring, failover and migration in the comparison. Reject or accept based on total lifecycle burden and demonstrated benefit, and document why supported alternatives are insufficient.
 

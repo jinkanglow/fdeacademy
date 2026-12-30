@@ -9,19 +9,9 @@ related: [evaluation-security-and-adaptation, model-monitoring, roadmap-ai-agent
 status: reviewed
 ---
 
-## Underlying mechanism
+Propagate trace ID through planning, retrieval, model calls and side effects; record span timing, version, tool outcome and redacted metadata. Diagnose wrong booking by comparing input constraints, selected candidate and confirmed state. Track p95, retry rates and terminal success with evaluation fixtures; restrict sensitive trace access.
 
 Observability links a request trace to model, retrieval, tool and workflow spans, with timestamps, versions, errors and metrics. Correlation IDs connect external effects; sampling and redaction influence diagnostic coverage.
-
-## Customer decision and evidence
-
-When a customer reports duplicate booking, locate action ID and spans showing timeout/retry and downstream state. Aggregate p95 and failure classes, keep sensitive content scoped, and turn verified failures into regression cases.
-
-## Decision checkpoint
-
-Instrumentation gate — Propagate correlation ID from client through model/tool spans to business transaction. Redact secrets, record versions and timestamps, and test failed spans even under sampled logging.
-
-## Common questions and worked examples
 
 Framework instrumentation can capture model/tool spans automatically but custom business outcomes and correlation often require explicit code. Logs detail events, metrics aggregate rates/latency, traces connect causal spans; complementary. Session groups multiple related runs/turns, subject to tenant scope.
 
@@ -29,6 +19,8 @@ Add instrumentation during prototype to diagnose failures and validate evaluatio
 
 Test sampled failures, trace propagation and redaction; no raw secrets in logs.
 
-## Applied example verification
+When a customer reports duplicate booking, locate action ID and spans showing timeout/retry and downstream state. Aggregate p95 and failure classes, keep sensitive content scoped, and turn verified failures into regression cases.
 
-- Propagate trace ID through planning, retrieval, model calls and side effects; record span timing, version, tool outcome and redacted metadata. Diagnose wrong booking by comparing input constraints, selected candidate and confirmed state. Track p95, retry rates and terminal success with evaluation fixtures; restrict sensitive trace access.
+## Instrumentation gate
+
+Propagate correlation ID from client through model/tool spans to business transaction. Redact secrets, record versions and timestamps, and test failed spans even under sampled logging.

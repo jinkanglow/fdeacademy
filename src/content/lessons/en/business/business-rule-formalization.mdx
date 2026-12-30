@@ -12,128 +12,128 @@ status: reviewed
 Business rules determine the permissible decisions and actions at a given time. Extract them from policy, code, spreadsheets and actual work, then tie each decision to required facts, authority, exceptions and the policy version that governs it.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="br-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="br-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
     <linearGradient id="br-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
   </defs>
 
   {/* PANEL BACKBOARD */}
   <g transform="translate(360,240)">
-    <rect x="-300" y="-180" width="600" height="320" rx="4" fill="#1e2430" stroke="#3d4a5c" stroke-width="1"/>
+    <rect x="-300" y="-180" width="600" height="320" rx="4" fill="#1a2a2e" stroke="#345258" stroke-width="1"/>
     {/* Panel screws */}
-    <circle cx="-280" cy="-160" r="3" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <circle cx="280" cy="-160" r="3" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <circle cx="-280" cy="120" r="3" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <circle cx="280" cy="120" r="3" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <circle cx="-280" cy="-160" r="3" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <circle cx="280" cy="-160" r="3" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <circle cx="-280" cy="120" r="3" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <circle cx="280" cy="120" r="3" fill="#345258" stroke="#243438" stroke-width="0.5"/>
   </g>
 
   {/* AND GATE (physical lever mechanism) */}
   <g transform="translate(200,180)">
-    <text x="0" y="-55" text-anchor="middle" font-family="monospace" font-size="9" fill="#4a9eff">AND</text>
+    <text x="0" y="-55" text-anchor="middle" font-family="monospace" font-size="9" fill="#62d2bd">AND</text>
     {/* Gate housing */}
-    <rect x="-45" y="-45" width="90" height="70" rx="3" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
+    <rect x="-45" y="-45" width="90" height="70" rx="3" fill="#243438" stroke="#3e6068" stroke-width="0.5"/>
     {/* Input levers (two must be ON) */}
     <g transform="translate(-25,-20)">
       <rect x="-4" y="-20" width="8" height="30" rx="2" fill="url(#br-brass)" stroke="#806020" stroke-width="0.4"/>
       <circle cx="0" cy="-20" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
-      <rect x="-10" y="10" width="20" height="4" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
-      <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#4aff8b">ON</text>
+      <rect x="-10" y="10" width="20" height="4" rx="1" fill="#2e4448" stroke="#243438" stroke-width="0.3"/>
+      <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#3ddc84">ON</text>
     </g>
     <g transform="translate(25,-20)">
       <rect x="-4" y="-20" width="8" height="30" rx="2" fill="url(#br-brass)" stroke="#806020" stroke-width="0.4"/>
       <circle cx="0" cy="-20" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
-      <rect x="-10" y="10" width="20" height="4" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
-      <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#4aff8b">ON</text>
+      <rect x="-10" y="10" width="20" height="4" rx="1" fill="#2e4448" stroke="#243438" stroke-width="0.3"/>
+      <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#3ddc84">ON</text>
     </g>
     {/* Output indicator (lit because both ON) */}
-    <circle cx="0" cy="40" r="8" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
-    <circle cx="0" cy="40" r="5" fill="#4aff8b" opacity="0.9"/>
+    <circle cx="0" cy="40" r="8" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.5"/>
+    <circle cx="0" cy="40" r="5" fill="#3ddc84" opacity="0.9"/>
     {/* Input terminals */}
-    <circle cx="-25" cy="-50" r="3" fill="#2a3040" stroke="#4a9eff" stroke-width="0.5"/>
-    <circle cx="25" cy="-50" r="3" fill="#2a3040" stroke="#4a9eff" stroke-width="0.5"/>
+    <circle cx="-25" cy="-50" r="3" fill="#243438" stroke="#62d2bd" stroke-width="0.5"/>
+    <circle cx="25" cy="-50" r="3" fill="#243438" stroke="#62d2bd" stroke-width="0.5"/>
     {/* Wires in */}
-    <line x1="-25" y1="-65" x2="-25" y2="-53" stroke="#4a9eff" stroke-width="1" opacity="0.5"/>
-    <line x1="25" y1="-65" x2="25" y2="-53" stroke="#4a9eff" stroke-width="1" opacity="0.5"/>
+    <line x1="-25" y1="-65" x2="-25" y2="-53" stroke="#62d2bd" stroke-width="1" opacity="0.5"/>
+    <line x1="25" y1="-65" x2="25" y2="-53" stroke="#62d2bd" stroke-width="1" opacity="0.5"/>
     {/* Label */}
-    <text x="-25" y="-70" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">A</text>
-    <text x="25" y="-70" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">B</text>
+    <text x="-25" y="-70" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">A</text>
+    <text x="25" y="-70" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">B</text>
   </g>
 
   {/* OR GATE */}
   <g transform="translate(400,180)">
     <text x="0" y="-55" text-anchor="middle" font-family="monospace" font-size="9" fill="#c8a84a">OR</text>
-    <rect x="-45" y="-45" width="90" height="70" rx="3" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
+    <rect x="-45" y="-45" width="90" height="70" rx="3" fill="#243438" stroke="#3e6068" stroke-width="0.5"/>
     {/* Input levers */}
     <g transform="translate(-25,-20)">
       <rect x="-4" y="-20" width="8" height="30" rx="2" fill="url(#br-brass)" stroke="#806020" stroke-width="0.4"/>
       <circle cx="0" cy="-20" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
-      <rect x="-10" y="10" width="20" height="4" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
-      <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#4aff8b">ON</text>
+      <rect x="-10" y="10" width="20" height="4" rx="1" fill="#2e4448" stroke="#243438" stroke-width="0.3"/>
+      <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#3ddc84">ON</text>
     </g>
     <g transform="translate(25,-20)">
       <rect x="-4" y="-10" width="8" height="30" rx="2" fill="url(#br-brass)" stroke="#806020" stroke-width="0.4"/>
       <circle cx="0" cy="-10" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
-      <rect x="-10" y="10" width="20" height="4" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
-      <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">OFF</text>
+      <rect x="-10" y="10" width="20" height="4" rx="1" fill="#2e4448" stroke="#243438" stroke-width="0.3"/>
+      <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">OFF</text>
     </g>
     {/* Output (lit because at least one ON) */}
-    <circle cx="0" cy="40" r="8" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
+    <circle cx="0" cy="40" r="8" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.5"/>
     <circle cx="0" cy="40" r="5" fill="#c8a84a" opacity="0.8"/>
-    <circle cx="-25" cy="-50" r="3" fill="#2a3040" stroke="#4a9eff" stroke-width="0.5"/>
-    <circle cx="25" cy="-50" r="3" fill="#2a3040" stroke="#4a9eff" stroke-width="0.5"/>
-    <line x1="-25" y1="-65" x2="-25" y2="-53" stroke="#4a9eff" stroke-width="1" opacity="0.5"/>
-    <line x1="25" y1="-65" x2="25" y2="-53" stroke="#4a9eff" stroke-width="1" opacity="0.5"/>
-    <text x="-25" y="-70" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">C</text>
-    <text x="25" y="-70" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">D</text>
+    <circle cx="-25" cy="-50" r="3" fill="#243438" stroke="#62d2bd" stroke-width="0.5"/>
+    <circle cx="25" cy="-50" r="3" fill="#243438" stroke="#62d2bd" stroke-width="0.5"/>
+    <line x1="-25" y1="-65" x2="-25" y2="-53" stroke="#62d2bd" stroke-width="1" opacity="0.5"/>
+    <line x1="25" y1="-65" x2="25" y2="-53" stroke="#62d2bd" stroke-width="1" opacity="0.5"/>
+    <text x="-25" y="-70" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">C</text>
+    <text x="25" y="-70" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">D</text>
   </g>
 
   {/* NOT GATE */}
   <g transform="translate(580,180)">
-    <text x="0" y="-55" text-anchor="middle" font-family="monospace" font-size="9" fill="#ff6b4a">NOT</text>
-    <rect x="-35" y="-45" width="70" height="70" rx="3" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
+    <text x="0" y="-55" text-anchor="middle" font-family="monospace" font-size="9" fill="#ff7a5c">NOT</text>
+    <rect x="-35" y="-45" width="70" height="70" rx="3" fill="#243438" stroke="#3e6068" stroke-width="0.5"/>
     {/* Single input lever (ON → inverted to OFF output) */}
     <g transform="translate(0,-20)">
       <rect x="-4" y="-20" width="8" height="30" rx="2" fill="url(#br-brass)" stroke="#806020" stroke-width="0.4"/>
       <circle cx="0" cy="-20" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
-      <rect x="-10" y="10" width="20" height="4" rx="1" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
-      <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#4aff8b">ON</text>
+      <rect x="-10" y="10" width="20" height="4" rx="1" fill="#2e4448" stroke="#243438" stroke-width="0.3"/>
+      <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="5" fill="#3ddc84">ON</text>
     </g>
     {/* Output (OFF because inverted) */}
-    <circle cx="0" cy="40" r="8" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
-    <circle cx="0" cy="40" r="5" fill="#ff6b4a" opacity="0.4"/>
+    <circle cx="0" cy="40" r="8" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.5"/>
+    <circle cx="0" cy="40" r="5" fill="#ff7a5c" opacity="0.4"/>
     {/* Inversion symbol (small circle) */}
-    <circle cx="0" cy="30" r="3" fill="none" stroke="#ff6b4a" stroke-width="0.5"/>
-    <circle cx="0" cy="-50" r="3" fill="#2a3040" stroke="#4a9eff" stroke-width="0.5"/>
-    <line x1="0" y1="-65" x2="0" y2="-53" stroke="#4a9eff" stroke-width="1" opacity="0.5"/>
-    <text x="0" y="-70" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">E</text>
+    <circle cx="0" cy="30" r="3" fill="none" stroke="#ff7a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="-50" r="3" fill="#243438" stroke="#62d2bd" stroke-width="0.5"/>
+    <line x1="0" y1="-65" x2="0" y2="-53" stroke="#62d2bd" stroke-width="1" opacity="0.5"/>
+    <text x="0" y="-70" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">E</text>
   </g>
 
   {/* OUTPUT WIRING connecting gates to final output terminal */}
   <g opacity="0.5">
-    <path d="M200,228 C200,290 300,290 300,310" fill="none" stroke="#4aff8b" stroke-width="1.5"/>
+    <path d="M200,228 C200,290 300,290 300,310" fill="none" stroke="#3ddc84" stroke-width="1.5"/>
     <path d="M400,228 C400,280 350,290 350,310" fill="none" stroke="#c8a84a" stroke-width="1.5"/>
-    <path d="M580,228 C580,290 400,300 400,310" fill="none" stroke="#ff6b4a" stroke-width="1.5"/>
+    <path d="M580,228 C580,290 400,300 400,310" fill="none" stroke="#ff7a5c" stroke-width="1.5"/>
   </g>
 
   {/* FINAL OUTPUT PANEL */}
   <g transform="translate(340,340)">
-    <rect x="-80" y="-15" width="160" height="30" rx="2" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
-    <text x="-60" y="5" font-family="monospace" font-size="7" fill="#5a6b80">DECISION:</text>
-    <circle cx="20" cy="0" r="6" fill="#1e2430" stroke="#4aff8b" stroke-width="0.5"/>
-    <circle cx="20" cy="0" r="4" fill="#4aff8b" opacity="0.8"/>
-    <text x="34" y="3" font-family="monospace" font-size="7" fill="#4aff8b">APPROVE</text>
+    <rect x="-80" y="-15" width="160" height="30" rx="2" fill="#243438" stroke="#3e6068" stroke-width="0.5"/>
+    <text x="-60" y="5" font-family="monospace" font-size="7" fill="#4a7078">DECISION:</text>
+    <circle cx="20" cy="0" r="6" fill="#1a2a2e" stroke="#3ddc84" stroke-width="0.5"/>
+    <circle cx="20" cy="0" r="4" fill="#3ddc84" opacity="0.8"/>
+    <text x="34" y="3" font-family="monospace" font-size="7" fill="#3ddc84">APPROVE</text>
   </g>
 
   {/* INPUT LABELS along top */}
-  <text x="100" y="88" font-family="monospace" font-size="7" fill="#4a5a6e">INPUT FACTS</text>
-  <line x1="100" y1="92" x2="640" y2="92" stroke="#2a3040" stroke-width="0.5"/>
+  <text x="100" y="88" font-family="monospace" font-size="7" fill="#3e6068">INPUT FACTS</text>
+  <line x1="100" y1="92" x2="640" y2="92" stroke="#243438" stroke-width="0.5"/>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 9</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">LOGIC GATE PANEL</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Input facts drive physical levers through AND, OR, NOT gates to a final decision output</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">AND gate · OR gate · NOT gate · decision terminal</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 9</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">LOGIC GATE PANEL</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Input facts drive physical levers through AND, OR, NOT gates to a final decision output</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">AND gate · OR gate · NOT gate · decision terminal</text>
 </svg>
 <figcaption>Business rules as a logic gate panel: input facts (A through E) drive brass lever switches through AND, OR, and NOT gates — each a physical mechanism. When both levers are ON in an AND gate the output lights green; a single ON in the OR gate suffices; the NOT gate inverts its input. All outputs wire to the final decision terminal.</figcaption>
 </figure>
@@ -152,7 +152,7 @@ A rule answers a decision question over facts. A process describes when and by w
 
 For example, “an order above the approved threshold requires an authorized approver” is policy. “Submit → review → approve/reject → notify” is process. “Order has a stable identifier and an approval state” is domain structure. “Every `ApprovedOrder` is an `Order`” is a class relationship. Do not encode a time-dependent approval policy as a permanent subclass relationship: it can make inference misleading when the threshold or effective date changes.
 
-State a rule in terms of named facts, not UI labels or raw column names. Include units, time basis, missing-value behavior, and evidence provenance. If “clean payment history” is a premise, define its measurable criteria and time window with the policy owner. A system cannot make an ambiguous concept objective merely by storing it in a field.
+State a rule for named facts, not UI labels or raw column names. Include units, time basis, missing-value behavior, and evidence provenance. If “clean payment history” is a premise, define its measurable criteria and time window with the policy owner. A system cannot make an ambiguous concept objective merely by storing it in a field.
 
 ## Represent rules so people can inspect their behavior
 
@@ -189,8 +189,6 @@ Inference is only as trustworthy as identifiers, source mappings, and axioms. De
 An exception to approval depends on eligibility, delegated authority, and the policy effective at the decision time. Inspect actual approved and rejected records, contract obligations and documented delegation. Determine whether an exception removes a queue, changes the approver level, or waives a control. These have different audit consequences.
 
 Represent customer segmentation as a sourced, time-bounded fact, the approval rule as versioned policy, and routing as workflow. Return the rule version and facts used. Route unknown or stale segmentation to review. Test effective-date boundaries and preserve overrides as independent events. Automation transfers discretion into data definitions, authority boundaries and exception routes.
-
-## Key takeaways
 
 - Extract rules from real decisions and exceptions; distinguish policy from observed practice and workaround.
 - Keep business rules, process flow, domain models, and semantic ontologies connected but conceptually distinct.

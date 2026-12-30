@@ -1,8 +1,11 @@
 {
   "term": "Data Pipeline",
-  "definition": "A sequence of processing steps that moves data from source systems through transformation stages to a destination where it can be analyzed or used.",
+  "definition": "A sequence of steps that carries data from a source to a consumer. A sales pipeline might read transactions, remove duplicates and refresh a daily report.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "数据管道",
-  "definition_zh": "从数据源到目标系统的自动化数据流转过程，包括数据的提取、转换和加载。"
+  "definition_zh": "把数据从源头送到使用者手中的一连串步骤。例如读取交易、去重，再更新销售日报。",
+  "relatedLessons": [
+    "data-engineering-fundamentals"
+  ]
 }

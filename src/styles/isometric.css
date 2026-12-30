@@ -1,0 +1,113 @@
+/* Isometric diagram styles — anatomy-inspired physical object metaphors */
+
+.iso-figure {
+  margin: 2rem 0;
+  text-align: center;
+}
+.iso-figure figcaption {
+  font-size: 0.85rem;
+  color: var(--color-gray-500);
+  margin-top: 0.75rem;
+  line-height: 1.5;
+}
+.iso-card {
+  display: inline-block;
+  background: var(--surface-raised);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  overflow: hidden;
+  max-width: 100%;
+}
+.iso-card svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ── Inline SVG diagrams (class="iso-diagram" on <svg> in MDX) ── */
+.iso-diagram {
+  display: block;
+  background: var(--surface-page);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.75rem;
+  transition: filter 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+/* Light mode: invert the dark-rendered SVG, then correct the hue shift */
+:root[data-theme="light"] .iso-diagram {
+  background: var(--surface-page);
+  border-color: var(--color-gray-200);
+  filter: invert(0.92) hue-rotate(180deg) saturate(1.2) contrast(1.05);
+}
+
+/* ── Dark theme (default) ── high-contrast teal-tinted palette ── */
+.iso-lo    { fill: #1c2a2e; }
+.iso-mid   { fill: #2b4248; }
+.iso-hi    { fill: #4a7078; }
+.iso-lit   { fill: #e8f4f2; }
+.iso-faint { fill: #131e22; }
+.iso-accent { fill: #62d2bd; }
+.iso-warm   { fill: #ff7a5c; }
+.iso-green  { fill: #3ddc84; }
+
+.iso-stroke       { stroke: #0a1214; stroke-width: 0.5; fill: none; }
+.iso-stroke-light { stroke: #1c2a2e; stroke-width: 0.3; fill: none; }
+
+.iso-top-lo  { fill: #263a3f; }
+.iso-top-mid { fill: #3a5860; }
+.iso-top-hi  { fill: #5a8890; }
+
+.iso-right-lo  { fill: #121e22; }
+.iso-right-mid { fill: #1e3238; }
+.iso-right-hi  { fill: #385860; }
+
+.iso-left-lo  { fill: #1c2a2e; }
+.iso-left-mid { fill: #2b4248; }
+.iso-left-hi  { fill: #4a7078; }
+
+/* Monospace labels */
+.iso-card text,
+.iso-diagram text {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+}
+
+/* ── Light theme overrides for class-based SVGs ── */
+:root[data-theme="light"] .iso-lo    { fill: #c2d4d0; }
+:root[data-theme="light"] .iso-mid   { fill: #96b4ae; }
+:root[data-theme="light"] .iso-hi    { fill: #5e8a82; }
+:root[data-theme="light"] .iso-lit   { fill: #12242a; }
+:root[data-theme="light"] .iso-faint { fill: #dce8e5; }
+:root[data-theme="light"] .iso-accent { fill: #006b62; }
+:root[data-theme="light"] .iso-warm   { fill: #c43d20; }
+:root[data-theme="light"] .iso-green  { fill: #1a8a52; }
+
+:root[data-theme="light"] .iso-stroke       { stroke: #a0b4b0; stroke-width: 0.5; fill: none; }
+:root[data-theme="light"] .iso-stroke-light { stroke: #c2d4d0; stroke-width: 0.3; fill: none; }
+
+:root[data-theme="light"] .iso-top-lo  { fill: #d0e0dc; }
+:root[data-theme="light"] .iso-top-mid { fill: #a8c4be; }
+:root[data-theme="light"] .iso-top-hi  { fill: #6e9a92; }
+
+:root[data-theme="light"] .iso-right-lo  { fill: #aec2be; }
+:root[data-theme="light"] .iso-right-mid { fill: #88a8a2; }
+:root[data-theme="light"] .iso-right-hi  { fill: #507a72; }
+
+:root[data-theme="light"] .iso-left-lo  { fill: #c2d4d0; }
+:root[data-theme="light"] .iso-left-mid { fill: #96b4ae; }
+:root[data-theme="light"] .iso-left-hi  { fill: #5e8a82; }
+
+:root[data-theme="light"] .iso-card text {
+  fill: var(--color-gray-700, #344c51);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-card svg *,
+  .iso-diagram * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .iso-diagram {
+    transition: none !important;
+  }
+}

@@ -9,19 +9,9 @@ related: [evaluation-security-and-adaptation, model-monitoring, roadmap-llm-as-a
 status: reviewed
 ---
 
-## Underlying mechanism
+If two passages are required and top five contains one, recall@5=0.5 and precision@5=0.2. Test generation with oracle passages to isolate retrieval errors, then with actual retrieval for end-to-end grounded correctness. Compare chunk sizes, hybrid and reranking using paired cases, citation support and latency.
 
 Retrieval metrics measure whether relevant authorized evidence appears and how it ranks; generation metrics measure claim support, completeness and relevance. Distinguish index recall against exact neighbors from semantic evidence recall.
-
-## Customer decision and evidence
-
-Label essential passages for questions. If Recall@20 is poor, inspect ingestion/index/ranking; if evidence recall high but answer faithfulness low, inspect context assembly and response validation. Include denied, stale and conflicting sources.
-
-## Decision checkpoint
-
-Counterfactual — Replay generation with oracle evidence from gold passages; if it succeeds repair retrieval, otherwise study context placement or reasoning. Label unavailable/unauthorized questions separately.
-
-## Common questions and worked examples
 
 Test set size depends on query diversity, failure threshold, statistical uncertainty and labeling budget; no fixed count. Without gold chunks, weak labels, retrieval judgments or answer-supported metrics help but cannot measure true recall reliably. Faithfulness checks claims against provided evidence, answer correctness against trusted actual answer/requirements; a sourced outdated answer may be faithful but wrong.
 
@@ -29,6 +19,8 @@ Oracle evidence replay isolates retrieval vs generation. For ten candidate chunk
 
 Include source version, permission, noise and conflicting facts; measure retrieval and generation separately.
 
-## Applied example verification
+Label essential passages for questions. If Recall@20 is poor, inspect ingestion/index/ranking; if evidence recall high but answer faithfulness low, inspect context assembly and response validation. Include denied, stale and conflicting sources.
 
-- If two passages are required and top five contains one, recall@5=0.5 and precision@5=0.2. Test generation with oracle passages to isolate retrieval errors, then with actual retrieval for end-to-end grounded correctness. Compare chunk sizes, hybrid and reranking using paired cases, citation support and latency.
+## Counterfactual
+
+Replay generation with oracle evidence from gold passages; if it succeeds repair retrieval, otherwise study context placement or reasoning. Label unavailable/unauthorized questions separately.

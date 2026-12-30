@@ -9,24 +9,16 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-call-endi
 status: reviewed
 ---
 
-## Underlying mechanism
+Build locale-specific lexicon for product names and domain terms using supported alias or phoneme notation. Use grapheme matching with word boundaries and capitalization policy; verify dictionary syntax and provider compatibility. Compare blind listening scores against default TTS and test ambiguous homographs, names, stress and fallback. Version lexicon and restrict sensitive entries.
 
 Pronunciation dictionaries guide supported speech engines using aliases or phonetic representations for brand names, acronyms and specialized terms. Scope and syntax depend on language and engine. Incorrect substitutions can alter meaning.
-
-## Customer decision and evidence
-
-Add a dictionary for product names and test sentences before rollout, including multilingual names and homographs. Compare intelligibility and exact identifiers with baseline; version entries and validate text remains correct.
-
-## Decision checkpoint
-
-Release test — Evaluate difficult names in full phrases versus isolated terms and check homographs. Version language/voice-specific dictionary entries and verify rollback after a regression.
-
-## Common questions and worked examples
 
 Dictionary maps terms to aliases or phonemes; SSML is markup controlling speech and can reference lexicons depending on provider. PLS (Pronunciation Lexicon Specification) is W3C XML-format lexicon standard; provider support differs. Pronunciation metadata can alter spoken form without changing canonical displayed text.
 
 If engine lacks dictionary, use approved phonetic alias or preprocessor separately from canonical state, validate speech and never corrupt IDs. Example brand spelling kept in transcript, speech-only pronunciation override applied by language/voice. Test homographs, abbreviations and multilingual terms in full phrases, rollback bad dictionary entries.
 
-## Applied example verification
+Add a dictionary for product names and test sentences before rollout, including multilingual names and homographs. Compare intelligibility and exact identifiers with baseline; version entries and validate text remains correct.
 
-- Build locale-specific lexicon for product names and domain terms using supported alias or phoneme notation. Use grapheme matching with word boundaries and capitalization policy; verify dictionary syntax and provider compatibility. Compare blind listening scores against default TTS and test ambiguous homographs, names, stress and fallback. Version lexicon and restrict sensitive entries.
+## Release test
+
+Evaluate difficult names in full phrases versus isolated terms and check homographs. Version language/voice-specific dictionary entries and verify rollback after a regression.

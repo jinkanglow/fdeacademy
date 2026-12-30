@@ -25,7 +25,7 @@ Date: 2026-12-22 (final)
 
 ## 75 L3 Knowledge Point Coverage: ALL COVERED
 
-All 75 third-level knowledge points from the FDE knowledge guide are now represented in dedicated lessons or substantive sections within lessons. See M4_1_CONTENT_AUDIT.md for the full point-by-point mapping.
+All 75 third-level knowledge points from my FDE Knowledge System framework are now represented in dedicated lessons or substantive sections within lessons. See M4_1_CONTENT_AUDIT.md for the full point-by-point mapping.
 
 | Domain | L3 Points | Covered |
 |--------|-----------|---------|

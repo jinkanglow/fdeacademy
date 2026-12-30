@@ -1,8 +1,12 @@
 {
   "term": "Domain Modeling",
-  "definition": "Representing the concepts, relationships, and rules of a business domain in a structured form that software can work with.",
+  "definition": "Describing business concepts and rules in terms the software can enforce. A refund may cover part of an order, but total refunds cannot exceed the amount paid.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "领域建模",
-  "definition_zh": "通过分析业务领域的概念、规则和流程，创建反映真实业务逻辑的软件模型。"
+  "definition_zh": "把业务概念和规则写成软件能执行的模型。订单可以部分退款，累计退款额不能超过实付金额。",
+  "relatedLessons": [
+    "domain-driven-design",
+    "business-process-modeling"
+  ]
 }

@@ -1,0 +1,117 @@
+---
+title: Distributed Systems Reading Lab
+description: Evaluate engineering case studies and classic papers through failure tests.
+section: data-systems
+order: 32
+difficulty: intermediate
+estimatedMinutes: 9
+related: [solution-design, data-intensive-systems, database-internals-and-distributed-storage]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="dsrl-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="dsrl-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  {/* BASE — reading room floor */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="32" fill="#081012" opacity="0.35"/>
+    <path d="M-280,0 L0,-58 L280,0 L0,58 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,66 L0,58 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,66 L0,58 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+  {/* DESK 1 — left */}
+  <g transform="translate(180,300)">
+    <path d="M-70,-8 L0,-40 L70,-8 L0,24 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-70,-8 L-70,4 L0,36 L0,24 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M70,-8 L70,4 L0,36 L0,24 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    {/* Papers on desk */}
+    <path d="M-30,-14 L0,-28 L30,-14 L0,0 Z" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <path d="M-25,-10 L0,-22 L20,-12 L0,0 Z" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3" transform="rotate(8,0,-10)"/>
+    <line x1="-18" y1="-16" x2="10" y2="-24" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-18" y1="-12" x2="10" y2="-20" stroke="#8a8070" stroke-width="0.4"/>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">NODE A</text>
+  </g>
+  {/* DESK 2 — center */}
+  <g transform="translate(360,250)">
+    <path d="M-70,-8 L0,-40 L70,-8 L0,24 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-70,-8 L-70,4 L0,36 L0,24 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M70,-8 L70,4 L0,36 L0,24 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    {/* Papers */}
+    <path d="M-30,-14 L0,-28 L30,-14 L0,0 Z" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="-18" y1="-16" x2="10" y2="-24" stroke="#62d2bd" stroke-width="0.6"/>
+    <line x1="-18" y1="-12" x2="10" y2="-20" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-18" y1="-8" x2="5" y2="-14" stroke="#8a8070" stroke-width="0.4"/>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">NODE B</text>
+  </g>
+  {/* DESK 3 — right */}
+  <g transform="translate(540,300)">
+    <path d="M-70,-8 L0,-40 L70,-8 L0,24 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-70,-8 L-70,4 L0,36 L0,24 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M70,-8 L70,4 L0,36 L0,24 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    {/* Papers */}
+    <path d="M-30,-14 L0,-28 L30,-14 L0,0 Z" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <path d="M-20,-8 L0,-18 L25,-6 L0,4 Z" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="-14" y1="-16" x2="14" y2="-26" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-14" y1="-12" x2="14" y2="-22" stroke="#8a8070" stroke-width="0.4"/>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">NODE C</text>
+  </g>
+  {/* CONNECTING WIRES between desks — dashed lines showing distribution */}
+  <path d="M230,285 C280,260 310,255 320,250" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="320,250 314,248 316,254" fill="#62d2bd" opacity="0.6"/>
+  <path d="M400,255 C430,260 480,275 490,285" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="490,285 484,280 488,288" fill="#62d2bd" opacity="0.6"/>
+  <path d="M230,310 C330,340 440,340 490,310" fill="none" stroke="#c8a84a" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
+  {/* READING LAMP — center, above */}
+  <g transform="translate(360,160)">
+    <ellipse cx="0" cy="0" rx="14" ry="7" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <line x1="0" y1="-2" x2="-8" y2="-50" stroke="#4a7078" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="-8" y1="-50" x2="12" y2="-65" stroke="#4a7078" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="-8" cy="-50" r="3" fill="#3e6068" stroke="#345258" stroke-width="0.4"/>
+    <path d="M0,-68 L24,-58 L20,-55 L-4,-65 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
+    <circle cx="10" cy="-60" r="3" fill="#ffe87a" opacity="0.5"/>
+  </g>
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">DISTRIBUTED READING ROOM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Papers distributed across connected desks — each node holds partial state</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">partition · replicate · reconcile</text>
+</svg>
+<figcaption>A reading room with three connected desks: papers are distributed across nodes, dashed lines show replication paths, and the reading lamp illuminates the coordination challenge of keeping distributed state consistent.</figcaption>
+</figure>
+
+A customer wants to archive messages, search training videos and accept payments. Use the following readings to challenge specific design decisions. The exercises are original applications of the ideas. Record the workload, the proposed guarantee and a counterexample for each.
+
+## Compare the production cases
+
+Read the six engineering accounts in their design lessons. For each, separate the reported architecture from the proposed test. Compare the evidence you would need before adopting the same approach.
+
+| Case | Review question |
+| --- | --- |
+| [Discord and Slack](/en/learn/data-systems/messaging-service-design) | Compare Slack’s event distribution with [Discord’s storage bottleneck](/en/learn/data-systems/distributed-storage-design). Which component handles a sudden increase in readers? |
+| [Netflix](/en/learn/data-systems/search-service-design) | How would you measure whether an editor finds the right shot sooner? |
+| [Canva](/en/learn/data-systems/media-delivery-design) | What would convince you that the new store is ready for reads? |
+| [Airbnb and Stripe](/en/learn/data-systems/payment-and-wallet-design) | Which record answers whether a retry is safe, and which tells the customer what to do next? |
+
+## Classic papers
+
+| Paper | Question to test |
+| --- | --- |
+| Paxos: The Part-Time Parliament | With five acceptors, can two groups of three avoid sharing an acceptor? Trace how a later proposal preserves a chosen value. |
+| MapReduce | Retry a failed map task. Check that the reducer consumes one accepted output for each logical task. |
+| The Google File System | Interrupt a large append. Identify which metadata and replica checks a reader needs before trusting the result. |
+| Dynamo | Allow two disconnected replicas to accept cart updates. Reconcile concurrent additions and explain what happens to a deletion. |
+| Kafka | Pause a consumer while producers continue. Calculate when its offset falls outside the retention window. |
+| Spanner | Compare two transactions with overlapping clock uncertainty intervals. Explain why waiting can establish external ordering. |
+| Bigtable | Use timestamp-first row keys for a write burst. Compare tablet load with keys that distribute writes across devices. |
+| ZooKeeper | Disconnect a client watching a configuration node. Re-read the current state after reconnect instead of counting notifications. |
+| The Log-Structured Merge-Tree | Run a write burst during compaction. Measure bytes written to storage per byte accepted. |
+| Chubby | Pause a lock holder until its session expires. Check which downstream operation must reject the old holder. |
+
+## Worked review
+
+A message archive receives 2,000 events per second. A consumer stops for 15 minutes. It returns to 1.8 million queued events. At 3,000 events per second with incoming traffic unchanged, recovery takes 30 minutes. Test whether the oldest unread event remains available throughout recovery. A 10-minute retention window already loses data before the consumer returns.
+
+**Deliverable.** Write a one-page decision record with the failure timeline, expected result, measured result and the change you would make if the guarantee fails.

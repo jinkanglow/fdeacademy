@@ -9,19 +9,9 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-pronuncia
 status: reviewed
 ---
 
-## Underlying mechanism
+Apply phrase bias to a candidate domain term rather than forcing its transcription. For hypothetical log scores -3 and -2, a +1.5 bias makes first -1.5 and it can win. Sweep bias on positive utterances and negatives with similar sounds, measure entity recall and false insertions. Scope vocabulary to current turn and version.
 
 Keyword or phrase boosting biases supported recognizers toward domain vocabulary during decoding or adaptation. Higher weights can recover unusual terms but substitute them for common acoustically similar words. Provider controls vary.
-
-## Customer decision and evidence
-
-Boost rare product names and measure field exact match on positive and negative samples, including similar common words. Tune boost strength by domain and language; avoid interpreting improved keyword recall as overall accuracy.
-
-## Decision checkpoint
-
-Trade-off experiment — Sweep boost strength and compare target-word recall, false substitutions and critical-field error. Use context-specific vocabulary and reset when domain changes to avoid systematic bias.
-
-## Common questions and worked examples
 
 Keyword boosting is a form of contextual biasing, commonly supported at inference without retraining, but methods differ. Post-ASR substitution cannot reliably identify misrecognized sounds and may produce false replacements; use domain list and context/confidence. Number of keywords and boost values depend provider limits and score distribution.
 
@@ -29,6 +19,8 @@ Too many irrelevant terms can harm accuracy. If boosting insufficient, use domai
 
 Version vocabulary per customer/domain.
 
-## Applied example verification
+Boost rare product names and measure field exact match on positive and negative samples, including similar common words. Tune boost strength by domain and language; avoid interpreting improved keyword recall as overall accuracy.
 
-- Apply phrase bias to a candidate domain term rather than forcing its transcription. For hypothetical log scores -3 and -2, a +1.5 bias makes first -1.5 and it can win. Sweep bias on positive utterances and negatives with similar sounds, measure entity recall and false insertions. Scope vocabulary to current turn and version.
+## Trade-off experiment
+
+Sweep boost strength and compare target-word recall, false substitutions and critical-field error. Use context-specific vocabulary and reset when domain changes to avoid systematic bias.

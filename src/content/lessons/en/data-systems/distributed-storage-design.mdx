@@ -1,0 +1,135 @@
+---
+title: Design Distributed Storage and Coordination
+description: Choose ownership, replication and recovery rules for a shared storage service.
+section: data-systems
+order: 27
+difficulty: advanced
+estimatedMinutes: 13
+related: [api-design-patterns, data-intensive-systems, systems-performance-engineering]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="dst-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  <ellipse cx="360" cy="420" rx="300" ry="35" fill="#081012" opacity="0.4"/>
+  {/* BASE PLATE */}
+  <g transform="translate(360,400)">
+    <path d="M-280,0 L0,-55 L280,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+  {/* SHELF UNIT 1 — left */}
+  <g transform="translate(160,220)">
+    {/* Frame */}
+    <path d="M-50,-40 L0,-65 L50,-40 L0,-15 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-50,-40 L-50,80 L0,105 L0,-15 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M50,-40 L50,80 L0,105 L0,-15 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Shelves */}
+    <path d="M-45,-25 L0,-45 L45,-25 L0,-5 Z" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <path d="M-45,15 L0,-5 L45,15 L0,35 Z" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <path d="M-45,55 L0,35 L45,55 L0,75 Z" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    {/* Crates on shelves */}
+    <rect x="-30" y="-44" width="16" height="12" rx="1" fill="#62d2bd" opacity="0.7" stroke="#243438" stroke-width="0.3"/>
+    <text x="-22" y="-36" font-family="monospace" font-size="5" fill="#0a1a1e">01</text>
+    <rect x="-8" y="-48" width="16" height="12" rx="1" fill="#62d2bd" opacity="0.6" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="-40" font-family="monospace" font-size="5" fill="#0a1a1e">02</text>
+    <rect x="-28" y="-4" width="16" height="12" rx="1" fill="#3ddc84" opacity="0.6" stroke="#243438" stroke-width="0.3"/>
+    <text x="-20" y="4" font-family="monospace" font-size="5" fill="#0a1a1e">03</text>
+    <rect x="-6" y="-8" width="16" height="12" rx="1" fill="#c8a84a" opacity="0.5" stroke="#243438" stroke-width="0.3"/>
+    <text x="2" y="0" font-family="monospace" font-size="5" fill="#0a1a1e">04</text>
+    <text x="0" y="120" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">NODE A</text>
+  </g>
+  {/* SHELF UNIT 2 — center */}
+  <g transform="translate(360,200)">
+    <path d="M-50,-40 L0,-65 L50,-40 L0,-15 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-50,-40 L-50,80 L0,105 L0,-15 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M50,-40 L50,80 L0,105 L0,-15 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-45,-25 L0,-45 L45,-25 L0,-5 Z" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <path d="M-45,15 L0,-5 L45,15 L0,35 Z" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <path d="M-45,55 L0,35 L45,55 L0,75 Z" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    {/* Replicated crates (same numbers) */}
+    <rect x="-30" y="-44" width="16" height="12" rx="1" fill="#62d2bd" opacity="0.7" stroke="#243438" stroke-width="0.3"/>
+    <text x="-22" y="-36" font-family="monospace" font-size="5" fill="#0a1a1e">01</text>
+    <rect x="-8" y="-48" width="16" height="12" rx="1" fill="#3ddc84" opacity="0.6" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="-40" font-family="monospace" font-size="5" fill="#0a1a1e">05</text>
+    <rect x="-28" y="-4" width="16" height="12" rx="1" fill="#c8a84a" opacity="0.5" stroke="#243438" stroke-width="0.3"/>
+    <text x="-20" y="4" font-family="monospace" font-size="5" fill="#0a1a1e">04</text>
+    <rect x="-6" y="-8" width="16" height="12" rx="1" fill="#62d2bd" opacity="0.6" stroke="#243438" stroke-width="0.3"/>
+    <text x="2" y="0" font-family="monospace" font-size="5" fill="#0a1a1e">06</text>
+    <text x="0" y="120" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">NODE B ★</text>
+  </g>
+  {/* SHELF UNIT 3 — right */}
+  <g transform="translate(560,220)">
+    <path d="M-50,-40 L0,-65 L50,-40 L0,-15 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-50,-40 L-50,80 L0,105 L0,-15 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M50,-40 L50,80 L0,105 L0,-15 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-45,-25 L0,-45 L45,-25 L0,-5 Z" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <path d="M-45,15 L0,-5 L45,15 L0,35 Z" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <path d="M-45,55 L0,35 L45,55 L0,75 Z" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-30" y="-44" width="16" height="12" rx="1" fill="#62d2bd" opacity="0.6" stroke="#243438" stroke-width="0.3"/>
+    <text x="-22" y="-36" font-family="monospace" font-size="5" fill="#0a1a1e">02</text>
+    <rect x="-8" y="-48" width="16" height="12" rx="1" fill="#3ddc84" opacity="0.6" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="-40" font-family="monospace" font-size="5" fill="#0a1a1e">03</text>
+    <rect x="-28" y="-4" width="16" height="12" rx="1" fill="#62d2bd" opacity="0.7" stroke="#243438" stroke-width="0.3"/>
+    <text x="-20" y="4" font-family="monospace" font-size="5" fill="#0a1a1e">05</text>
+    <rect x="-6" y="-8" width="16" height="12" rx="1" fill="#c8a84a" opacity="0.5" stroke="#243438" stroke-width="0.3"/>
+    <text x="2" y="0" font-family="monospace" font-size="5" fill="#0a1a1e">06</text>
+    <text x="0" y="120" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">NODE C</text>
+  </g>
+  {/* Replication arrows between units */}
+  <path d="M210,230 L310,215" fill="none" stroke="#62d2bd" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <polygon points="310,215 304,213 305,219" fill="#62d2bd" opacity="0.5"/>
+  <path d="M410,215 L510,230" fill="none" stroke="#62d2bd" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <polygon points="510,230 504,227 505,233" fill="#62d2bd" opacity="0.5"/>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">WAREHOUSE SHELVING</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Partition → Replicate → Coordinate → Recover</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">partitioned · replicated · consistent</text>
+</svg>
+<figcaption>Distributed storage as a warehouse: numbered crates are spread across three shelving units (nodes). Shared crate numbers show replicas, and arrows trace replication between nodes. Node B (starred) is the current leader.</figcaption>
+</figure>
+
+Choose ownership, replication and recovery rules for a shared storage service.
+
+## Key-value store
+
+A settings service stores 10 million keys. Clients need to read their own updates.
+
+Partition by key and replicate each partition across three zones. Send writes to the current leader. Acknowledge after a majority commits the version. Return that version to the caller and route subsequent reads to a replica that has applied it.
+
+**Test.** Isolate the leader after acknowledgement. Elect a replacement from the committed history. Verify the returned version remains readable. With only one replica reachable, reject writes and report the loss of quorum.
+
+### Discord’s busy message partitions
+
+Discord stored messages together by channel and time window. A popular channel could overload a single partition and slow unrelated requests across the cluster. The team put a service between the API and ScyllaDB. It routed requests by channel ID so that concurrent reads for the same data could share a database query.
+
+**Reproduce the pressure.** Send 100 simultaneous requests for the same message page, then 100 for different pages in the channel. Count database reads and compare tail latency for a quieter channel. Routing brings the requests together, but only equivalent reads can share a result.
+
+[Discord](https://discord.com/blog/how-discord-stores-trillions-of-messages)
+
+## Distributed cache
+
+A catalogue serves 8,000 reads per second. Its database can sustain 1,000.
+
+Route each product basis for a cache owner. On a miss, combine simultaneous loads and cache the result with a version and expiry. Invalidate after catalogue commits. Reject an older refresh if a newer invalidation has already arrived.
+
+**Test.** A 90 percent hit rate leaves 800 database reads per second. Remove a cache node and measure misses. If reads exceed 1,000, limit concurrent fills and serve allowed stale values while warming the replacement.
+
+## Object storage
+
+A research team uploads 2 GB files and needs to resume interrupted transfers.
+
+Create an upload ID and accept numbered parts with checksums. Store replicas in independent zones. Commit an ordered manifest only after verifying all parts and the expected file version. Readers resolve the manifest before fetching byte ranges.
+
+**Test.** Interrupt the last part and retry it. Check that readers see only complete versions. Remove one replica, verify the digest on read and repair from a healthy copy. Reclaim abandoned parts after the upload deadline.
+
+## Distributed lock service
+
+Two importers need exclusive access to a shared export pointer.
+
+Replicate lock grants through a consensus group. Store owner, session expiry and a monotonically increasing grant number per resource. Queue contenders and notify the next waiter on release. Require the destination to reject older grant numbers.
+
+**Test.** Disconnect the holder, expire its session and grant the lock to another importer. Resume the first importer and check that its write fails. Retry a lost release using the original session ID so it cannot release the new grant.

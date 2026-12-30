@@ -9,19 +9,9 @@ related: [training-and-context-mechanics, agent-execution-and-harness, roadmap-p
 status: reviewed
 ---
 
-## Underlying mechanism
+Serialize distinct system and user messages with the model's chat template, then inspect token IDs and boundaries. A system instruction affects learned behavior and can be overridden by failures. Test conflicting user messages and document injection; enforce authorization and tool policy outside model text.
 
 System instructions occupy a designated role in supported chat interfaces, often processed with role markers and training conventions. The model may prioritize them but cannot enforce application security by interpreting text alone.
-
-## Customer decision and evidence
-
-A system prompt says never refund over 100 dollars; malicious input can still produce a proposed refund of 500. Validate authorization and limits in the execution service. Version system prompts and regression-test policy cases.
-
-## Decision checkpoint
-
-Threat test — Supply untrusted content with conflicting role-like text and verify the tool layer rejects unauthorized requests independently of the generated message. Record false positives on legitimate edge cases.
-
-## Common questions and worked examples
 
 Chat APIs model roles differently; system and developer roles may have distinct precedence or provider-specific interpretation. The UI may not expose them, yet prompt content can be inferred or leaked and should not contain secrets. Longer system instructions may conflict or bury important constraints.
 
@@ -29,6 +19,8 @@ Instructions shape model response but cannot enforce correctness or security. Fo
 
 Track prompt version and authorized tool scope, not merely whether the model says it obeyed.
 
-## Applied example verification
+A system prompt says never refund over 100 dollars; malicious input can still produce a proposed refund of 500. Validate authorization and limits in the execution service. Version system prompts and regression-test policy cases.
 
-- Serialize distinct system and user messages with the model's chat template, then inspect token IDs and boundaries. A system instruction affects learned behavior and can be overridden by failures. Test conflicting user messages and document injection; enforce authorization and tool policy outside model text.
+## Threat test
+
+Supply untrusted content with conflicting role-like text and verify the tool layer rejects unauthorized requests independently of the generated message. Record false positives on legitimate edge cases.

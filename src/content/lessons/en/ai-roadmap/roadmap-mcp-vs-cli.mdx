@@ -9,24 +9,16 @@ related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-mcp-se
 status: reviewed
 ---
 
-## Underlying mechanism
+Compare reading work items via CLI with a typed MCP list tool. CLI must handle argument escaping, process exit, stdout JSON and authentication; MCP uses discovered schema and structured results. Benchmark setup, reliability and error recovery; restrict allowed commands or tool calls and validate untrusted output.
 
 A CLI exposes commands, flags, stdin/stdout and exit behavior; MCP exposes model-facing structured capabilities through a protocol. CLI can reuse mature operational tooling, while MCP discovery and structured interfaces help interoperable hosts.
-
-## Customer decision and evidence
-
-For repository diagnostics, a typed CLI invocation can be adequate. For remote multi-user access, an MCP server may centralize identity controls. Avoid shell interpolation of untrusted values; check exit code and structured results.
-
-## Decision checkpoint
-
-Failure test — Send an input containing whitespace, newline and shell metacharacters. Pass arguments without shell evaluation and verify correct exit/error handling and scope. Protocol wrapper must not broaden privileges.
-
-## Common questions and worked examples
 
 MCP does not replace CLI; CLI commands usable only when host exposes an authorized shell or runner. A browser chat app doesn't automatically have local command access. Tool schemas/descriptions can consume context, but CLI help output and command discovery also cost tokens; differences are workload-dependent.
 
 Model may learn flags from help/docs/examples, never guess risky shell commands. Compare typed CLI subprocess and MCP call for a repo search: pass arguments as array, inspect exit code, structured output, timeout and scope; verify shell-injection resistance. Choose interface based on portability, integration, remote authorization and operational complexity.
 
-## Applied example verification
+For repository diagnostics, a typed CLI invocation can be adequate. For remote multi-user access, an MCP server may centralize identity controls. Avoid shell interpolation of untrusted values; check exit code and structured results.
 
-- Compare reading work items via CLI with a typed MCP list tool. CLI must handle argument escaping, process exit, stdout JSON and authentication; MCP uses discovered schema and structured results. Benchmark setup, reliability and error recovery; restrict allowed commands or tool calls and validate untrusted output.
+## Failure test
+
+Send an input containing whitespace, newline and shell metacharacters. Pass arguments without shell evaluation and verify correct exit/error handling and scope. Protocol wrapper must not broaden privileges.

@@ -9,7 +9,112 @@ related: [secure-resilience-and-blast-radius, sre-oncall-incident-command, proje
 status: reviewed
 ---
 
-## Recovery requires a trustworthy starting point
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="srd-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a5868"/><stop offset="100%" stop-color="#2a3848"/></linearGradient>
+    <linearGradient id="srd-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="srd-leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a4a30"/><stop offset="100%" stop-color="#4a2a18"/></linearGradient>
+  </defs>
+
+  {/* BASE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-56 L280,0 L0,56 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,64 L0,56 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,64 L0,56 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* EMERGENCY TRUNK — center */}
+  <g transform="translate(360,260)">
+    {/* Trunk body */}
+    <path d="M-80,0 L0,-40 L80,0 L0,40 Z" fill="#6a4a30" stroke="#4a2a18" stroke-width="0.5"/>
+    <path d="M-80,0 L-80,60 L0,100 L0,40 Z" fill="url(#srd-leather)" stroke="#4a2a18" stroke-width="0.5"/>
+    <path d="M80,0 L80,60 L0,100 L0,40 Z" fill="#4a2a18" stroke="#3a1a08" stroke-width="0.5"/>
+    {/* Trunk lid — open */}
+    <path d="M-80,0 L0,-40 L80,0 L0,40 Z" fill="#7a5a40" stroke="#4a2a18" stroke-width="0.5" transform="translate(0,-5) rotate(-40,0,-40) translate(0,-20)"/>
+    {/* Lid interior */}
+    <path d="M-75,-50 L0,-85 L75,-50 L0,-15 Z" fill="#5a3a20" stroke="#4a2a18" stroke-width="0.3"/>
+    {/* Metal corners */}
+    <circle cx="-75" cy="0" r="3" fill="url(#srd-brass)" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="75" cy="0" r="3" fill="url(#srd-brass)" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="0" cy="40" r="3" fill="url(#srd-brass)" stroke="#806020" stroke-width="0.3"/>
+    {/* Clasp */}
+    <rect x="-8" y="35" width="16" height="6" rx="1" fill="url(#srd-brass)" stroke="#806020" stroke-width="0.3"/>
+    {/* Straps */}
+    <line x1="-60" y1="-5" x2="-60" y2="55" stroke="#a08030" stroke-width="2"/>
+    <line x1="60" y1="-5" x2="60" y2="55" stroke="#a08030" stroke-width="2"/>
+  </g>
+
+  {/* BACKUP TAPES — inside trunk */}
+  <g transform="translate(320,240)">
+    {/* Tape reel 1 */}
+    <rect x="-12" y="-15" width="24" height="20" rx="2" fill="url(#srd-metal)" stroke="#2a3848" stroke-width="0.3"/>
+    <circle cx="-4" cy="-5" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.3"/>
+    <circle cx="8" cy="-5" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.3"/>
+    <circle cx="-4" cy="-5" r="1.5" fill="#345258"/>
+    <circle cx="8" cy="-5" r="1.5" fill="#345258"/>
+    {/* Tape reel 2 */}
+    <rect x="-12" y="-32" width="24" height="20" rx="2" fill="url(#srd-metal)" stroke="#2a3848" stroke-width="0.3" opacity="0.8"/>
+    <circle cx="-4" cy="-22" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.3"/>
+    <circle cx="8" cy="-22" r="4" fill="#1a2a2e" stroke="#345258" stroke-width="0.3"/>
+    <text x="2" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">BACKUPS</text>
+  </g>
+
+  {/* RECOVERY MANUAL — inside trunk */}
+  <g transform="translate(400,235)">
+    <rect x="-15" y="-20" width="30" height="40" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="-10" y1="-14" x2="10" y2="-14" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-10" y1="-8" x2="8" y2="-8" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-10" y1="-2" x2="10" y2="-2" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-10" y1="4" x2="6" y2="4" stroke="#8a8070" stroke-width="0.4"/>
+    <text x="0" y="-15" text-anchor="middle" font-family="monospace" font-size="4" fill="#cc4030">RECOVERY</text>
+    <rect x="-15" y="-20" width="30" height="4" fill="#cc4030" opacity="0.6"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">RUNBOOK</text>
+  </g>
+
+  {/* SEALED KEY ENVELOPE */}
+  <g transform="translate(200,290)">
+    <path d="M-20,-10 L0,-18 L20,-10 L20,10 L0,18 L-20,10 Z" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <path d="M-20,-10 L0,0 L20,-10" fill="none" stroke="#c0b8a8" stroke-width="0.3"/>
+    <circle cx="0" cy="2" r="4" fill="#cc4030" stroke="#8a2020" stroke-width="0.3"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">SEALED KEYS</text>
+  </g>
+
+  {/* CLOCK — RTO/RPO */}
+  <g transform="translate(540,220)">
+    <circle cx="0" cy="0" r="25" fill="#2e4448" stroke="#1a2a2e" stroke-width="1"/>
+    <circle cx="0" cy="0" r="21" fill="#1a2a2e"/>
+    {/* Hour marks */}
+    <line x1="0" y1="-18" x2="0" y2="-15" stroke="#4a7078" stroke-width="0.8"/>
+    <line x1="15" y1="-9" x2="13" y2="-7" stroke="#4a7078" stroke-width="0.8"/>
+    <line x1="18" y1="0" x2="15" y2="0" stroke="#4a7078" stroke-width="0.8"/>
+    <line x1="15" y1="9" x2="13" y2="7" stroke="#4a7078" stroke-width="0.8"/>
+    <line x1="0" y1="18" x2="0" y2="15" stroke="#4a7078" stroke-width="0.8"/>
+    <line x1="-15" y1="9" x2="-13" y2="7" stroke="#4a7078" stroke-width="0.8"/>
+    <line x1="-18" y1="0" x2="-15" y2="0" stroke="#4a7078" stroke-width="0.8"/>
+    <line x1="-15" y1="-9" x2="-13" y2="-7" stroke="#4a7078" stroke-width="0.8"/>
+    {/* Hands */}
+    <line x1="0" y1="2" x2="0" y2="-14" stroke="#f0e8d8" stroke-width="1.2"/>
+    <line x1="0" y1="2" x2="10" y2="-4" stroke="#ff7a5c" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="2" fill="url(#srd-brass)"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">RTO / RPO</text>
+  </g>
+
+  {/* Flow arrows */}
+  <path d="M230,290 L300,270" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="300,270 294,268 295,274" fill="#62d2bd" opacity="0.6"/>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">EMERGENCY RECOVERY TRUNK</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Sealed keys + Backup tapes + Recovery runbook → Trusted restore within RTO</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">backup · verify · restore</text>
+</svg>
+<figcaption>Disaster recovery as an emergency trunk: backup tapes and a recovery runbook are stored inside a brass-cornered leather trunk, sealed credential envelopes sit alongside, and a clock tracks RTO/RPO constraints. The trunk's clasps ensure nothing is substituted — recovery must start from a trustworthy point.</figcaption>
+</figure>
+
+## Can you trust the backup?
 
 Availability recovery restores service; security recovery must also restore trust in code, credentials, configuration, data and control systems. A compromised backup or orchestration system can reintroduce an attacker. Establish recovery objectives: RTO is target time to restore agreed service, RPO target tolerated data loss measured in time. Validate against business impact and dependencies. Restore tests must prove usable and authorized data, not merely completed copying.
 

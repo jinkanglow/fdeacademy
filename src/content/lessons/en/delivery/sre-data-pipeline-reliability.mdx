@@ -9,11 +9,101 @@ related: [data-engineering-fundamentals, data-quality-management, sre-slo-engine
 status: reviewed
 ---
 
-## The output matters more than job status
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="sdp-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6a7a"/><stop offset="100%" stop-color="#345258"/></linearGradient>
+    <linearGradient id="sdp-water" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#62d2bd" stop-opacity="0.4"/><stop offset="50%" stop-color="#3ddc84" stop-opacity="0.3"/><stop offset="100%" stop-color="#62d2bd" stop-opacity="0.4"/></linearGradient>
+  </defs>
+
+  {/* AQUEDUCT STRUCTURE */}
+  {/* Pillars */}
+  <g>
+    <rect x="100" y="180" width="20" height="180" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="230" y="200" width="20" height="160" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="370" y="200" width="20" height="160" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="510" y="180" width="20" height="180" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Arches */}
+    <path d="M120,260 C175,220 185,220 230,260" fill="none" stroke="#4a7078" stroke-width="2"/>
+    <path d="M250,260 C310,220 320,220 370,260" fill="none" stroke="#4a7078" stroke-width="2"/>
+    <path d="M390,260 C450,220 460,220 510,260" fill="none" stroke="#4a7078" stroke-width="2"/>
+  </g>
+
+  {/* CHANNEL — water trough on top */}
+  <g>
+    <rect x="80" y="168" width="470" height="20" rx="2" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    {/* Water surface */}
+    <rect x="85" y="172" width="460" height="12" rx="1" fill="url(#sdp-water)"/>
+    {/* Flow ripples */}
+    <path d="M100,178 C120,174 140,182 160,178 C180,174 200,182 220,178 C240,174 260,182 280,178 C300,174 320,182 340,178 C360,174 380,182 400,178 C420,174 440,182 460,178 C480,174 500,182 520,178" fill="none" stroke="#62d2bd" stroke-width="0.5" opacity="0.5"/>
+  </g>
+
+  {/* FLOW METERS — mounted on aqueduct */}
+  <g transform="translate(175,145)">
+    <circle cx="0" cy="0" r="16" fill="#1a2a2e" stroke="#345258" stroke-width="1"/>
+    <line x1="0" y1="2" x2="8" y2="-10" stroke="#62d2bd" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="3" fill="#c8a84a"/>
+    <text x="0" y="28" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">FLOW</text>
+  </g>
+
+  <g transform="translate(450,145)">
+    <circle cx="0" cy="0" r="16" fill="#1a2a2e" stroke="#345258" stroke-width="1"/>
+    <line x1="0" y1="2" x2="10" y2="-8" stroke="#62d2bd" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="3" fill="#c8a84a"/>
+    <text x="0" y="28" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">FRESH</text>
+  </g>
+
+  {/* QUALITY CHECKPOINTS — gates on the channel */}
+  <g transform="translate(305,155)">
+    <rect x="-15" y="-10" width="30" height="22" rx="2" fill="#243438" stroke="#62d2bd" stroke-width="1"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">QC</text>
+    <text x="0" y="26" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">VALIDATE</text>
+  </g>
+
+  {/* INPUT RESERVOIR — left */}
+  <g transform="translate(60,140)">
+    <ellipse cx="0" cy="30" rx="35" ry="12" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <rect x="-35" y="0" width="70" height="30" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <ellipse cx="0" cy="0" rx="35" ry="12" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <ellipse cx="0" cy="4" rx="30" ry="9" fill="#62d2bd" opacity="0.2"/>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">SOURCE</text>
+  </g>
+
+  {/* OUTPUT BASIN — right */}
+  <g transform="translate(580,140)">
+    <ellipse cx="0" cy="30" rx="35" ry="12" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <rect x="-35" y="0" width="70" height="30" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <ellipse cx="0" cy="0" rx="35" ry="12" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <ellipse cx="0" cy="4" rx="30" ry="9" fill="#3ddc84" opacity="0.2"/>
+    <text x="0" y="52" text-anchor="middle" font-family="monospace" font-size="7" fill="#3ddc84">SINK</text>
+  </g>
+
+  {/* RECOVERY BUCKET — below */}
+  <g transform="translate(360,380)">
+    <path d="M-30,-10 L-25,20 L25,20 L30,-10 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <ellipse cx="0" cy="-10" rx="30" ry="8" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <text x="0" y="34" text-anchor="middle" font-family="monospace" font-size="7" fill="#ff7a5c">DEAD LETTER</text>
+  </g>
+
+  {/* Drip arrow to recovery */}
+  <path d="M310,192 L340,360" fill="none" stroke="#ff7a5c" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+  <polygon points="340,360 336,354 342,354" fill="#ff7a5c" opacity="0.5"/>
+
+  {/* Flow arrow */}
+  <polygon points="555,178 565,174 565,182" fill="#62d2bd" opacity="0.6"/>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">DATA AQUEDUCT</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Source → flow meter → quality gate → freshness meter → sink (failed → dead letter)</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">ingest · validate · deliver</text>
+</svg>
+<figcaption>A data aqueduct: water flows from the source reservoir through quality checkpoints. Flow and freshness meters monitor throughput and latency. Failed records drain to a dead-letter recovery bucket below for reprocessing.</figcaption>
+</figure>
+
+## A green job can still deliver stale data
 
 A green pipeline job can produce incomplete or stale data. Define freshness from source event or expected availability to usable output, coverage as processed eligible inputs divided by expected inputs, correctness as validated output behavior. Include watermark, source lag, schema validation, lineage and reconciliation. Batch jobs use deadlines and expected partitions; streaming use event-time processing, late arrivals and backpressure. Check exact semantics of source/platform guarantees.
-
-## Worked scenario
 
 A daily feed expects 100,000 unique records by 06:00. At the deadline, 98,000 unique records have been processed, 1,000 duplicate deliveries rejected and 2,000 expected records remain unprocessed. Processed coverage is 98%; duplicate deliveries are extra traffic and do not count toward the unique-record denominator. Reconcile the missing IDs. If 97,500 processed outputs pass correctness checks, verified correct coverage is 97.5%. Freshness is separately measured by event-to-output age.
 

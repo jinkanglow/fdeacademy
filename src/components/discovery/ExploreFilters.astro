@@ -112,27 +112,31 @@ const difficultyLabels: Record<string, Record<string, string>> = {
 </script>
 
 <style>
-  .explore-controls { margin-block: 2rem; }
+  .explore-controls { margin-block: 2rem 1.5rem; padding: 1.15rem 1.25rem; border: 1px solid var(--color-gray-200); border-radius: .8rem; background: var(--surface-raised); }
   .explore-filter-group { border: none; padding: 0; margin-bottom: 1rem; }
   .explore-filter-group legend { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem; }
   .explore-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .explore-chip { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+  .explore-chip { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.5rem; padding: .25rem .65rem; border: 1px solid transparent; border-radius: .4rem; cursor: pointer; transition: background-color .16s ease, border-color .16s ease, color .16s ease; }
+  .explore-chip:has(input:checked) { border-color: var(--color-gray-200); background: var(--color-gray-50); }
   .explore-chip input { accent-color: var(--color-accent-600); }
   .explore-chip span { font-size: 0.85rem; }
-  .explore-diff-btn { padding: 0.35rem 0.75rem; border: 1px solid var(--color-gray-200); border-radius: 2rem; background: white; font-size: 0.82rem; cursor: pointer; transition: all 0.15s; }
-  .explore-diff-btn[aria-pressed="true"] { background: var(--color-accent-600); color: white; border-color: var(--color-accent-600); }
+  .explore-diff-btn { min-height: 2.5rem; padding: 0.35rem 0.8rem; border: 1px solid var(--color-gray-200); border-radius: .4rem; background: var(--surface-raised); color: var(--color-primary-700); font-size: 0.82rem; cursor: pointer; transition: background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s ease; }
+  .explore-diff-btn[aria-pressed="true"] { background: var(--color-accent-100); color: var(--color-accent-600); border-color: var(--color-accent-600); }
   .explore-diff-btn:hover { border-color: var(--color-accent-600); }
   .explore-count { font-size: 0.85rem; color: var(--color-gray-500); margin-top: 0.5rem; }
-  .explore-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
-  .explore-card { display: flex; flex-direction: column; gap: 0.3rem; padding: 1rem; border: 1px solid var(--color-gray-200); border-radius: 0.5rem; background: white; text-decoration: none; color: inherit; transition: border-color 0.15s; }
-  .explore-card:hover { border-color: var(--color-accent-600); }
+  .explore-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+  .explore-card { position: relative; display: flex; min-height: 8.25rem; flex-direction: column; gap: 0.4rem; padding: 1.1rem 1.15rem; border: 1px solid var(--color-gray-200); border-radius: .65rem; background: var(--surface-raised); text-decoration: none; color: inherit; transition: border-color .18s ease, background-color .18s ease, transform .18s ease, box-shadow .18s ease; animation: explore-card-in .32s ease both; }
+  .explore-card:hover { border-color: var(--color-accent-600); transform: translateY(-2px); box-shadow: 0 8px 22px rgb(15 35 39 / .08); }
+  .explore-card:focus-visible, .explore-diff-btn:focus-visible, .explore-chip:focus-within { outline: 2px solid var(--color-accent-600); outline-offset: 3px; }
   .explore-card.hidden { display: none; }
   .explore-card-section { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-primary-500); }
-  .explore-card-title { font-size: 0.92rem; color: var(--color-primary-900); }
-  .explore-card-meta { display: flex; gap: 0.75rem; font-size: 0.75rem; color: var(--color-gray-500); margin-top: 0.25rem; }
+  .explore-card-title { font-size: 0.96rem; line-height: 1.45; color: var(--color-primary-900); }
+  .explore-card-meta { display: flex; gap: 0.75rem; font-size: 0.78rem; color: var(--color-gray-500); margin-top: auto; padding-top: .45rem; }
   .explore-card-diff[data-diff="beginner"] { color: var(--color-success); }
   .explore-card-diff[data-diff="intermediate"] { color: var(--color-warning); }
   .explore-card-diff[data-diff="advanced"] { color: var(--color-error); }
   .explore-empty { grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--color-gray-500); }
   .explore-empty.hidden { display: none; }
+  @keyframes explore-card-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .explore-card, .explore-diff-btn, .explore-chip { animation: none; transition: none; } }
 </style>

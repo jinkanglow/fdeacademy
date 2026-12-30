@@ -9,19 +9,9 @@ related: [ml-decision-foundations, training-and-context-mechanics, roadmap-train
 status: reviewed
 ---
 
-## Underlying mechanism
+Compare a straight-line, quadratic and highly flexible predictor on the same noisy sample at several dataset sizes. Straight line misses curvature; a high-degree model may fit noise and extrapolate unstably. Large train/validation gap suggests estimation or leakage issues; high errors in both may indicate capacity, missing predictors or optimization. Adjust regularization/feature set on validation and recheck across seeds rather than assume more complexity helps.
 
 Under squared loss the expected prediction error can be decomposed into squared bias, variance and irreducible noise under standard assumptions. More flexible models can reduce approximation bias while increasing sensitivity to sampled data.
-
-## Customer decision and evidence
-
-If training and validation errors are high, investigate missing features and underfitting. Low training error and unstable validation across splits indicate variance or leakage. Compare learning curves before changing architecture.
-
-## Decision checkpoint
-
-Diagnostic — Increase sample size while holding architecture fixed. If the validation gap shrinks, more representative data may help; if both curves converge at unacceptable error, inspect features, objective or capacity.
-
-## Common questions and worked examples
 
 For noisy quadratic data, a linear fit misses curvature regardless of sample count, while a very high degree polynomial can follow noise and extrapolate wildly. Fit several degrees at multiple training sizes; plot training and validation curves with uncertainty. High bias and variance can coexist, especially with poor representation and unstable estimation.
 
@@ -29,7 +19,7 @@ More data can improve estimation but may not remove approximation bias; less reg
 
 Irreducible noise is defined relative to available predictors; acquiring a missing predictor can lower the effective noise floor.
 
-### Reproducible calculation and test
+## Run the calculation
 
 The sample mean estimates a constant predictor. More training examples reduce estimator variance, but cannot express a curved relationship.
 
@@ -43,6 +33,8 @@ assert mse > 0
 assert mean((y-x*x)**2 for x,y in zip(xs,ys)) == 0
 ```
 
-## Applied example verification
+If training and validation errors are high, investigate missing features and underfitting. Low training error and unstable validation across splits indicate variance or leakage. Compare learning curves before changing architecture.
 
-- Compare a straight-line, quadratic and highly flexible predictor on the same noisy sample at several dataset sizes. Straight line misses curvature; a high-degree model may fit noise and extrapolate unstably. Large train/validation gap suggests estimation or leakage issues; high errors in both may indicate capacity, missing predictors or optimization. Adjust regularization/feature set on validation and recheck across seeds rather than assume more complexity helps.
+## Diagnostic
+
+Increase sample size while holding architecture fixed. If the validation gap shrinks, more representative data may help; if both curves converge at unacceptable error, inspect features, objective or capacity.

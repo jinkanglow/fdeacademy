@@ -1,8 +1,11 @@
 {
   "term": "Rapid Prototyping",
-  "definition": "Building a working but incomplete version of a solution quickly to validate assumptions and gather feedback before full implementation.",
+  "definition": "Building just enough of a solution to test an assumption. A working approval screen can show whether reviewers need more evidence before you build the full workflow.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "快速原型",
-  "definition_zh": "快速构建系统或功能的初步版本，用于验证想法、收集反馈和降低开发风险。"
+  "definition_zh": "先做出足够验证假设的版本。一个能操作的审批页面就能帮你判断审核员是否需要更多证据，再决定如何开发完整流程。",
+  "relatedLessons": [
+    "requirements-to-solution"
+  ]
 }

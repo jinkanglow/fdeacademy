@@ -1,10 +1,13 @@
 {
   "term": "Forward Deployed Engineer",
-  "definition": "An engineer who works on-site or close to a customer's operational environment, connecting technical implementation with real business requirements.",
+  "definition": "An engineer who works with customers where the job happens. An FDE follows a problem through the workflow, builds a fix and helps the customer operate it.",
   "relatedArticles": [],
   "aliases": [
     "FDE"
   ],
   "term_zh": "前线部署工程师",
-  "definition_zh": "在客户运营环境现场或其附近工作的工程师，将技术实施与真实业务需求连接起来。"
+  "definition_zh": "在客户工作现场或紧贴现场工作的工程师。前线部署工程师跟着实际流程找问题，做出改动，再帮助客户接手运行。",
+  "relatedLessons": [
+    "what-is-fde"
+  ]
 }

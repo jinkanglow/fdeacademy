@@ -9,28 +9,19 @@ related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-what-i
 status: reviewed
 ---
 
-## Underlying mechanism
+An MCP server may wrap a warehouse REST API or local storage. Host connects via client, negotiates capability, discovers tools and calls under scoped credentials. Compare direct API latency and maintainability with adapter path; preserve upstream errors, pagination and authorization. Protocol discovery does not establish trust.
 
 An API defines a service contract, while MCP offers a standardized model-facing way to discover and invoke capabilities. An MCP server often wraps existing APIs. Each additional adapter requires versioning, validation and fault handling.
-
-## Customer decision and evidence
-
-For a single stable customer endpoint, direct typed API may be simpler. For a catalog used by multiple hosts, a shared MCP adapter can reduce duplicated integration work. Compare maintenance, auth propagation and latency.
-
-## Decision checkpoint
-
-Architectural decision — Compare direct and adapter paths for schema evolution, auth context, timeout/retry, traceability and duplicated maintenance. Use a shared adapter only when usage breadth proves benefit.
-
-## Common questions and worked examples
 
 MCP, introduced by Anthropic, complements existing APIs and can also expose local files or computation without network API. MCP message exchange is based on JSON-RPC in its protocol versions; transports and auth differ. LLM proposes, host/client performs invocation.
 
 Direct API can be preferable for fixed stable service; MCP provides standardized tool discovery across multiple hosts. Example support ticket API wrapped by MCP: validate tenant and ID in both adapter and authoritative backend, propagate errors and version fields. Compare direct and wrapped request latency/dependency ownership and test auth mapping, not assume protocol replaces service contract.
 
+For a single stable customer endpoint, direct typed API may be simpler. For a catalog used by multiple hosts, a shared MCP adapter can reduce duplicated integration work. Compare maintenance, auth propagation and latency.
 
-## Applied example verification
+## Architectural decision
 
-- An MCP server may wrap a warehouse REST API or local storage. Host connects via client, negotiates capability, discovers tools and calls under scoped credentials. Compare direct API latency and maintainability with adapter path; preserve upstream errors, pagination and authorization. Protocol discovery does not establish trust.
+Compare direct and adapter paths for schema evolution, auth context, timeout/retry, traceability and duplicated maintenance. Use a shared adapter only when usage breadth proves benefit.
 
 ## References
 

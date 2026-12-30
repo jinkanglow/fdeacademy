@@ -9,6 +9,92 @@ related: [project-delivery, agile-flow-and-kanban, agile-engineering-quality]
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="adp-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="adp-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="adp-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a8a9a"/><stop offset="100%" stop-color="#345258"/></linearGradient>
+  </defs>
+
+  {/* WORKBENCH */}
+  <g transform="translate(360,330)">
+    <ellipse cx="0" cy="30" rx="280" ry="42" fill="#081012" opacity="0.4"/>
+    <path d="M-260,-10 L0,-90 L260,-10 L0,70 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-260,-10 L-260,8 L0,88 L0,70 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M260,-10 L260,8 L0,88 L0,70 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    <rect x="-248" y="8" width="8" height="55" fill="#4a3828" stroke="#3a2820" stroke-width="0.4"/>
+    <rect x="240" y="8" width="8" height="55" fill="#3a2820" stroke="#3a2820" stroke-width="0.4"/>
+  </g>
+
+  {/* SPRINT BOARD — wooden board with columns */}
+  <g transform="translate(200,180)">
+    <rect x="-80" y="-80" width="160" height="120" rx="3" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <rect x="-75" y="-75" width="150" height="110" rx="2" fill="#345258" stroke="#243438" stroke-width="0.3"/>
+    <line x1="-25" y1="-75" x2="-25" y2="35" stroke="#4a7078" stroke-width="0.5"/>
+    <line x1="25" y1="-75" x2="25" y2="35" stroke="#4a7078" stroke-width="0.5"/>
+    <text x="-50" y="-62" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">TODO</text>
+    <text x="0" y="-62" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">DOING</text>
+    <text x="50" y="-62" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">DONE</text>
+    {/* Cards */}
+    <rect x="-65" y="-52" width="30" height="18" rx="2" fill="#62d2bd" opacity="0.8"/>
+    <rect x="-65" y="-30" width="30" height="18" rx="2" fill="#62d2bd" opacity="0.6"/>
+    <rect x="-65" y="-8" width="30" height="18" rx="2" fill="#62d2bd" opacity="0.5"/>
+    <rect x="-15" y="-52" width="30" height="18" rx="2" fill="#ffaa00" opacity="0.7"/>
+    <rect x="-15" y="-30" width="30" height="18" rx="2" fill="#ffaa00" opacity="0.6"/>
+    <rect x="35" y="-52" width="30" height="18" rx="2" fill="#3ddc84" opacity="0.8"/>
+    <rect x="35" y="-30" width="30" height="18" rx="2" fill="#3ddc84" opacity="0.7"/>
+    <rect x="35" y="-8" width="30" height="18" rx="2" fill="#3ddc84" opacity="0.6"/>
+    <rect x="35" y="14" width="30" height="18" rx="2" fill="#3ddc84" opacity="0.5"/>
+    <text x="0" y="55" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">SPRINT BOARD</text>
+  </g>
+
+  {/* TOOL RACK — claw hammer, wrench, ruler */}
+  <g transform="translate(460,210)">
+    <rect x="-40" y="-60" width="80" height="8" rx="1" fill="#4a3828" stroke="#3a2820" stroke-width="0.4"/>
+    {/* Hammer */}
+    <line x1="-25" y1="-52" x2="-25" y2="-10" stroke="#6a5040" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-33" y="-18" width="16" height="10" rx="1" fill="url(#adp-iron)" stroke="#243438" stroke-width="0.3"/>
+    {/* Wrench */}
+    <line x1="0" y1="-52" x2="0" y2="-10" stroke="#7a8a9a" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="0" cy="-8" r="6" fill="none" stroke="#7a8a9a" stroke-width="2"/>
+    {/* Ruler */}
+    <rect x="18" y="-52" width="8" height="50" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <line x1="19" y1="-45" x2="23" y2="-45" stroke="#806020" stroke-width="0.3"/>
+    <line x1="19" y1="-35" x2="23" y2="-35" stroke="#806020" stroke-width="0.3"/>
+    <line x1="19" y1="-25" x2="23" y2="-25" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">TOOLS</text>
+  </g>
+
+  {/* ITERATION CARDS — stack of index cards */}
+  <g transform="translate(380,280)">
+    <rect x="-25" y="-5" width="50" height="30" rx="2" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3" transform="rotate(-3)"/>
+    <rect x="-25" y="-8" width="50" height="30" rx="2" fill="#f8f0e0" stroke="#c0b8a8" stroke-width="0.3" transform="rotate(1)"/>
+    <rect x="-25" y="-11" width="50" height="30" rx="2" fill="#fff8f0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="-18" y1="-2" x2="18" y2="-2" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-18" y1="4" x2="18" y2="4" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-18" y1="10" x2="10" y2="10" stroke="#8a8070" stroke-width="0.4"/>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">STORIES</text>
+  </g>
+
+  {/* TIMER — hourglass for timebox */}
+  <g transform="translate(540,260)">
+    <path d="M-10,-35 L10,-35 L10,-30 L3,-10 L10,10 L10,15 L-10,15 L-10,10 L-3,-10 L-10,-30 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-6,-28 L6,-28 L2,-12 L-2,-12 Z" fill="#c8a84a" opacity="0.5"/>
+    <path d="M-2,-8 L2,-8 L6,10 L-6,10 Z" fill="#c8a84a" opacity="0.3"/>
+    <circle cx="0" cy="-10" r="1.5" fill="#c8a84a"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">TIMEBOX</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">CRAFTSMAN'S WORKSHOP</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Sprint board, story cards, tools and timebox</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">plan · build · review · adapt</text>
+</svg>
+<figcaption>Agile delivery as a craftsman's workshop: the sprint board organizes work across columns, story cards capture requirements, the tool rack represents engineering practices, and the hourglass enforces the iteration timebox.</figcaption>
+</figure>
+
 ## Charter and product backlog
 
 A charter provides a shared outcome, bounded authority, funding, success criteria, decision owner and working agreements. The backlog is an ordered and evolving representation of work. It includes user outcomes, experiments, defects, debt and enabling dependencies. A user story is a conversation starter with an acceptance test; a story format is optional.
@@ -27,11 +113,7 @@ If the team completed 5, 7, 6 and 8 comparable items in recent iterations, 6–7
 
 A sprint goal can stay stable while task details change as the team learns. A release may include multiple increments or happen during an iteration when operational constraints permit. Definition of Done covers shared quality thresholds; individual acceptance criteria cover specific expected behavior.
 
-## Worked scenario
-
 A two-week iteration aims to enable agents to find the current refund policy. Implement ingestion of one approved document set, retrieval with source IDs, UI and representative evaluation. At review the customer identifies a jurisdiction exception. Record the gap, restrict the unsupported route and prioritize the exception. At retrospective, identify why a geography constraint was missed and add a discovery prompt and fixture. Review the effect in the following iteration.
-
-## Judgment checkpoint
 
 If daily meetings become individual status reporting, there may be little coordination benefit. Try a shared work-item view focused on blocked work and goal risk. Preserve team inspection and track whether blockers are resolved sooner.
 

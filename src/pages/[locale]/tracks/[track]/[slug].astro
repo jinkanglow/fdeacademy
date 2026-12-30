@@ -1,5 +1,8 @@
 ---
+
+import AgentPageActions from '../../../../components/AgentPageActions.astro'
 import { getCollection, render } from 'astro:content';
+import '../../../../styles/tracks.css';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import Callout from '../../../../components/content/Callout.astro';
 import KeyTakeaways from '../../../../components/content/KeyTakeaways.astro';
@@ -7,7 +10,7 @@ import ComparisonTable from '../../../../components/content/ComparisonTable.astr
 import Term from '../../../../components/content/Term.astro';
 import Diagram from '../../../../components/diagrams/Diagram.astro';
 import MermaidDiagram from '../../../../components/diagrams/MermaidDiagram.astro';
-import { locales, localize, type Locale } from '../../../../data/curriculum';
+import { localize, type Locale } from '../../../../data/curriculum';
 
 export async function getStaticPaths() {
   const articles = await getCollection('tracks', ({ data }) => !data.draft);
@@ -19,28 +22,45 @@ export async function getStaticPaths() {
 
 const locale = Astro.params.locale as Locale;
 const { article } = Astro.props;
-const { Content } = await render(article);
+const { Content, headings } = await render(article);
 
 const allArticles = await getCollection('tracks', ({ data }) => !data.draft && (data.locale ?? 'en') === locale);
 const trackArticles = allArticles.filter((a) => a.data.track === article.data.track).sort((a, b) => a.data.order - b.data.order);
 const idx = trackArticles.findIndex((a) => a.id === article.id);
 const prev = idx > 0 ? trackArticles[idx - 1] : undefined;
 const next = idx < trackArticles.length - 1 ? trackArticles[idx + 1] : undefined;
+const metas = await getCollection('trackMeta');
+const meta = metas.find((m) => m.id === article.data.track);
+const zhTitles: Record<string, string> = { business: '业务理解', 'data-architecture': '数据架构', 'software-deployment': '软件部署', 'ai-engineering': 'AI 工程', 'enterprise-delivery': '企业交付' };
+const trackTitle = locale === 'zh' ? zhTitles[article.data.track] : meta?.data.title ?? article.data.track;
+
 ---
 
 <BaseLayout locale={locale} title={article.data.title} description={article.data.description} type="article" path={`tracks/${article.data.track}/${Astro.params.slug}`}>
-  <div class="mx-auto max-w-4xl px-4 py-8">
-    <nav class="breadcrumbs mb-6" aria-label={localize(locale, 'Breadcrumb', '面包屑导航')}>
+  <div class="track-shell track-reader">
+    <nav class="track-breadcrumb" aria-label={localize(locale, 'Breadcrumb', '面包屑导航')}>
       <a href={`/${locale}/tracks`}>{localize(locale, 'Tracks', '赛道')}</a>
       <span aria-hidden="true">/</span>
-      <a href={`/${locale}/tracks/${article.data.track}`}>{article.data.track}</a>
+      <a href={`/${locale}/tracks/${article.data.track}`}>{trackTitle}</a>
     </nav>
-    <header class="mb-8">
-      <p class="text-sm text-gray-500 mb-2">{article.data.readingTime} {localize(locale, 'min read', '分钟阅读')}</p>
+    <div class="track-reader-grid">
+    <aside class="track-reading-sidebar chapter-sidebar">
+      <a class="track-sidebar-back" href={`/${locale}/learn`}><span aria-hidden="true">←</span>{localize(locale, 'All learning chapters', '全部学习章节')}</a>
+      <div class="track-sidebar-heading"><span class="track-eyebrow">{localize(locale, 'LEARNING TRACK', '学习路径')}</span><strong>{trackTitle}</strong><span>{trackArticles.length} {localize(locale, 'articles in this track', '篇路径文章')}</span></div>
+      <details class="track-contents" open>
+        <summary>{localize(locale, 'In this track', '本赛道内容')}</summary>
+        <nav aria-label={localize(locale, 'Track articles', '赛道文章')}><ol>{trackArticles.map((item, index) => <li><a href={`/${locale}/tracks/${item.data.track}/${item.id.split('/').at(-1)}`} aria-current={item.id === article.id ? 'page' : undefined}><span>{String(index + 1).padStart(2, '0')}</span>{item.data.title}</a></li>)}</ol></nav>
+      </details>
+      {headings.some(h => h.depth === 2) && <details class="track-contents track-on-page" open><summary>{localize(locale, 'On this page', '本页目录')}</summary><nav aria-label={localize(locale, 'On this page', '本页目录')}><ol>{headings.filter(h => h.depth === 2).map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav></details>}
+    </aside>
+    <div class="track-reading-main reading-main">
+    <header class="track-article-header lesson-header">
+      <p class="track-eyebrow">{localize(locale, 'ARTICLE', '文章')} {String(idx + 1).padStart(2, '0')} / {String(trackArticles.length).padStart(2, '0')}<span class="track-meta-divider" aria-hidden="true">·</span><span>{article.data.readingTime} {localize(locale, 'MIN READ', '分钟阅读')}</span></p>
       <h1 class="text-3xl font-bold">{article.data.title}</h1>
-      <p class="text-lg text-gray-600 mt-2">{article.data.description}</p>
+      <p class="track-lead">{article.data.description}</p>
     </header>
-    <article class="article-prose">
+    <details class="track-agent-tools"><summary>{localize(locale, 'Read with your coding agent', '与编程智能体一起阅读')}</summary><AgentPageActions {locale} title={article.data.title} source={article.id.split("/").slice(1).join("/")}/></details>
+    <article class="locale-article">
       <Content components={{ Callout, KeyTakeaways, ComparisonTable, Term, Diagram, MermaidDiagram }} />
     </article>
     <nav class="lesson-pagination" aria-label={localize(locale, 'Article navigation', '文章导航')}>
@@ -51,5 +71,14 @@ const next = idx < trackArticles.length - 1 ? trackArticles[idx + 1] : undefined
         {next && <a href={`/${locale}/tracks/${next.data.track}/${next.id.split('/').at(-1)}`}><small>{localize(locale, 'Next →', '下一篇 →')}</small><span>{next.data.title}</span></a>}
       </div>
     </nav>
+    <a class="track-back-link" href={`/${locale}/tracks/${article.data.track}`}>{localize(locale, 'Back to track overview', '返回赛道概览')} <span aria-hidden="true">↑</span></a>
+    </div></div>
   </div>
 </BaseLayout>
+
+<script>
+  const compact = window.matchMedia('(max-width: 1023px)');
+  const updateContents = () => document.querySelectorAll<HTMLDetailsElement>('.track-reading-sidebar details').forEach(detail => { detail.open = !compact.matches; });
+  updateContents();
+  compact.addEventListener('change', updateContents);
+</script>

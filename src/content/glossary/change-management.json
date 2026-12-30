@@ -1,8 +1,11 @@
 {
   "term": "Change Management",
-  "definition": "The structured approach to transitioning individuals, teams, and organizations from a current state to a desired future state.",
+  "definition": "Helping people switch to a new way of working. If staff still use the old spreadsheet, find out which task the new system leaves unfinished.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "变更管理",
-  "definition_zh": "在组织中引入新系统、流程或工具时，管理人员、流程和技术变化的结构化方法。"
+  "definition_zh": "帮助员工改用新流程。员工还在用旧表格时，先查新系统漏掉了哪一步。",
+  "relatedLessons": [
+    "change-management"
+  ]
 }

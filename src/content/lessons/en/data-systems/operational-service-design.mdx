@@ -1,0 +1,112 @@
+---
+title: Design Identity, Telemetry and Deployment Services
+description: Verify access, observe failures and control a production rollout.
+section: data-systems
+order: 30
+difficulty: advanced
+estimatedMinutes: 9
+related: [api-design-patterns, data-intensive-systems, systems-performance-engineering]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="os-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a8a9a"/><stop offset="100%" stop-color="#345258"/></linearGradient>
+    <linearGradient id="os-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <filter id="os-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* BASE PLATE — factory floor */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-55 L280,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* WORKSTATION 1 — Auth (left) */}
+  <g transform="translate(150,260)">
+    <path d="M-45,0 L0,-22 L45,0 L0,22 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-45,0 L-45,80 L0,102 L0,22 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M45,0 L45,80 L0,102 L0,22 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Keyhole */}
+    <circle cx="0" cy="10" r="6" fill="#1a2a2e" stroke="#c8a84a" stroke-width="1"/>
+    <rect x="-2" y="14" width="4" height="8" fill="#1a2a2e"/>
+    <circle cx="0" cy="-15" r="3" fill="#3ddc84" filter="url(#os-glow)"/>
+    <text x="0" y="118" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">AUTH</text>
+  </g>
+
+  {/* WORKSTATION 2 — Telemetry (center) */}
+  <g transform="translate(360,230)">
+    <path d="M-45,0 L0,-22 L45,0 L0,22 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-45,0 L-45,80 L0,102 L0,22 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M45,0 L45,80 L0,102 L0,22 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Gauge */}
+    <circle cx="0" cy="10" r="14" fill="#1a2a2e" stroke="#345258" stroke-width="0.5"/>
+    <path d="M0,10 L8,0" stroke="#ff7a5c" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="10" r="2" fill="#c8a84a"/>
+    <circle cx="0" cy="-15" r="3" fill="#3ddc84" filter="url(#os-glow)"/>
+    <text x="0" y="118" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">TELEMETRY</text>
+  </g>
+
+  {/* WORKSTATION 3 — Deploy (right) */}
+  <g transform="translate(560,260)">
+    <path d="M-45,0 L0,-22 L45,0 L0,22 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-45,0 L-45,80 L0,102 L0,22 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M45,0 L45,80 L0,102 L0,22 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Lever */}
+    <rect x="-3" y="-5" width="6" height="30" rx="1" fill="#4a7078" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="0" cy="-8" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    <circle cx="0" cy="-15" r="3" fill="#ffaa00" filter="url(#os-glow)"/>
+    <text x="0" y="118" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a">DEPLOY</text>
+  </g>
+
+  {/* OPERATIONS BOARD — overhead */}
+  <g transform="translate(360,120)">
+    <path d="M-140,0 L0,-35 L140,0 L0,35 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    <text x="-60" y="0" font-family="monospace" font-size="6" fill="#62d2bd">AUTH ✓</text>
+    <text x="0" y="-8" font-family="monospace" font-size="6" fill="#62d2bd">TELEM ✓</text>
+    <text x="60" y="0" font-family="monospace" font-size="6" fill="#ffaa00">DEPLOY ◐</text>
+  </g>
+
+  {/* Flow arrows */}
+  <path d="M195,260 C260,240 300,235 315,232" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="315,232 309,228 310,236" fill="#62d2bd" opacity="0.6"/>
+  <path d="M405,250 C460,255 510,258 515,260" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="515,260 509,256 510,264" fill="#62d2bd" opacity="0.6"/>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">FACTORY FLOOR</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Auth → Telemetry → Deploy → Verify</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">verify · observe · control</text>
+</svg>
+<figcaption>Operational service design as a factory floor: three workstations handle authentication (keyhole lock), telemetry (pressure gauge) and deployment (control lever). The overhead operations board shows real-time status of each station in the production pipeline.</figcaption>
+</figure>
+
+Verify access, observe failures and control a production rollout.
+
+## Authentication
+
+A contractor needs access to a customer portal until the end of a project.
+
+Use the customer identity provider and an established OpenID Connect library. Validate the returned identity against the configured issuer and audience. Map the subject to a tenant membership and issue a short-lived session. Check permissions for each resource.
+
+**Test.** Remove the contractor during an active session. Revoke the session and test access from a second device. Measure the time until both requests are denied.
+
+## Metrics and logs
+
+A fleet emits 5,000 records per second at 500 bytes each, about 216 GB per day before compression.
+
+Buffer batches at collectors and attach service, time and trace identifiers. Keep raw logs in time partitions and aggregate metrics by bounded dimensions. Restrict sensitive fields and set retention per tenant.
+
+**Test.** Stop one collector and replay its buffer. Compare source counts with stored records, measure ingestion delay and verify that high-cardinality IDs stay out of metric labels.
+
+## Code deployment
+
+A release changes the checkout API and adds a database column.
+
+Build one immutable artifact and record its digest and approvals. Apply a backward-compatible schema expansion. Deploy to a small cohort and compare failures and latency with the previous version. Increase traffic only after the observation window passes.
+
+**Test.** Inject a regression in the test cohort. Stop promotion and route traffic to the previous version. Verify that old code can read new writes before removing the old column in a later release.

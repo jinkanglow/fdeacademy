@@ -32,7 +32,7 @@ const { locale, lessons } = Astro.props;
 <style>
   .related-nav { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--color-gray-200); }
   .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; margin-top: 1rem; }
-  .related-card { display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem; border: 1px solid var(--color-gray-200); border-radius: 0.5rem; background: white; text-decoration: none; color: inherit; transition: border-color 0.15s; }
+  .related-card { display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem; border: 1px solid var(--color-gray-200); border-radius: 0.5rem; background: var(--surface-raised); text-decoration: none; color: inherit; transition: border-color 0.15s; }
   .related-card:hover { border-color: var(--color-accent-600); }
   .related-section { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-primary-500); }
   .related-title { font-size: 0.95rem; color: var(--color-primary-900); }

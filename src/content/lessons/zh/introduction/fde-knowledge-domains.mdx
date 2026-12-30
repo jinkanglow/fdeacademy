@@ -6,76 +6,78 @@ order: 2
 difficulty: beginner
 estimatedMinutes: 12
 related: [what-is-fde, learning-paths]
-status: demonstration
+status: reviewed
 ---
 
-我将 FDE 能力分为六大领域、十九个主题。客户流程决策决定数据与工程需求，架构决定哪些变更仍可负担，交付与沟通决定技术能力能否进入日常业务。
+仓库经理问订单为什么发得晚。第一个有用的问题可能来自财务。计时从客户付款开始，还是从仓库接单开始？
 
 ## 六个领域与十九个主题
 
+这张图把十九个主题归入六个领域。沿着发货问题逐行看，起算时间会影响采集哪些事件、怎样关联记录，以及你能向经理承诺什么。
+
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="hex-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a8a9a"/><stop offset="100%" stop-color="#3d4a5c"/></linearGradient>
-    <linearGradient id="hex-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a2a3a" stop-opacity="0.8"/><stop offset="100%" stop-color="#0d1117" stop-opacity="0.9"/></linearGradient>
+    <linearGradient id="hex-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a8a9a"/><stop offset="100%" stop-color="#345258"/></linearGradient>
+    <linearGradient id="hex-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a2a3a" stop-opacity="0.8"/><stop offset="100%" stop-color="#0a1214" stop-opacity="0.9"/></linearGradient>
   </defs>
   <g transform="translate(360,260)">
-    <ellipse cx="0" cy="140" rx="280" ry="30" fill="#080c12" opacity="0.4"/>
+    <ellipse cx="0" cy="140" rx="280" ry="30" fill="#081012" opacity="0.4"/>
     <path d="M-260,120 L0,50 L260,120 L260,140 L0,210 L-260,140 Z" fill="#2a2a2a" stroke="#1a1a1a" stroke-width="0.5"/>
     <path d="M-260,120 L0,50 L260,120 L0,190 Z" fill="#3a3a3a" stroke="#2a2a2a" stroke-width="0.5"/>
   </g>
   <g transform="translate(220,140)">
-    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
-    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
-    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
-    <line x1="0" y1="4" x2="-15" y2="-26" stroke="#ff6b6b" stroke-width="1.5" stroke-linecap="round"/>
-    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
-    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b6b">业务</text>
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#243438" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#243438" stroke-width="0.3"/>
+    <line x1="0" y1="4" x2="-15" y2="-26" stroke="#ff7a6a" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#4a7078"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff7a6a">业务</text>
   </g>
   <g transform="translate(500,140)">
-    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
-    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
-    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
-    <line x1="0" y1="4" x2="10" y2="-28" stroke="#4a9eff" stroke-width="1.5" stroke-linecap="round"/>
-    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
-    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">架构</text>
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#243438" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#243438" stroke-width="0.3"/>
+    <line x1="0" y1="4" x2="10" y2="-28" stroke="#62d2bd" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#4a7078"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">架构</text>
   </g>
   <g transform="translate(140,270)">
-    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
-    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
-    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
-    <line x1="0" y1="4" x2="26" y2="-15" stroke="#4aff8b" stroke-width="1.5" stroke-linecap="round"/>
-    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
-    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">数据</text>
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#243438" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#243438" stroke-width="0.3"/>
+    <line x1="0" y1="4" x2="26" y2="-15" stroke="#3ddc84" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="3" fill="#4a7078"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#3ddc84">数据</text>
   </g>
   <g transform="translate(360,270)">
-    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
-    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
-    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#243438" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#243438" stroke-width="0.3"/>
     <line x1="0" y1="4" x2="-26" y2="-15" stroke="#ffe87a" stroke-width="1.5" stroke-linecap="round"/>
-    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
+    <circle cx="0" cy="0" r="3" fill="#4a7078"/>
     <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#ffe87a">AI</text>
   </g>
   <g transform="translate(580,270)">
-    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
-    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
-    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#243438" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#243438" stroke-width="0.3"/>
     <line x1="0" y1="4" x2="28" y2="-10" stroke="#c8a84a" stroke-width="1.5" stroke-linecap="round"/>
-    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
+    <circle cx="0" cy="0" r="3" fill="#4a7078"/>
     <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#c8a84a">交付</text>
   </g>
   <g transform="translate(360,400)">
-    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#2a3040" stroke-width="1"/>
-    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#3d4a5c" stroke-width="0.5"/>
-    <circle cx="0" cy="0" r="40" fill="none" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="0" cy="0" r="52" fill="url(#hex-chrome)" stroke="#243438" stroke-width="1"/>
+    <circle cx="0" cy="0" r="44" fill="url(#hex-glass)" stroke="#345258" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#243438" stroke-width="0.3"/>
     <line x1="0" y1="4" x2="0" y2="-30" stroke="#c0a0ff" stroke-width="1.5" stroke-linecap="round"/>
-    <circle cx="0" cy="0" r="3" fill="#5a6b80"/>
+    <circle cx="0" cy="0" r="3" fill="#4a7078"/>
     <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="6" fill="#c0a0ff">沟通</text>
   </g>
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 2</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">领域仪表盘</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">每个仪表读取项目对该能力的需求——指针随项目变化</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">6 领域 · 19 主题 · 1 仪表盘</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">图 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">领域仪表盘</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">每个仪表读取项目对该能力的需求——指针随项目变化</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">6 领域 · 19 主题 · 1 仪表盘</text>
 </svg>
 <figcaption>六大 FDE 知识领域组成仪表盘：每个仪表读取项目对该能力的需求。指针位置随项目变化——没有两个项目的读数相同。</figcaption>
 </figure>
@@ -89,17 +91,17 @@ status: demonstration
 | **交付与变革力** | 敏捷交付管理；用户采纳与变革推动；一线问题解决 | [项目交付](/zh/learn/delivery/project-delivery)、[变革管理](/zh/learn/delivery/change-management)、[反馈系统](/zh/learn/delivery/feedback-systems)、[生产可观测性](/zh/learn/data-systems/observability-monitoring) |
 | **沟通与领导力** | 跨层级沟通；写作与文档能力；演讲与汇报；现场决策与应变 | [高管沟通](/zh/learn/fde-thinking/executive-communication)、[书面沟通](/zh/learn/fde-thinking/written-communication)、[技术叙事](/zh/learn/fde-thinking/technical-storytelling)、[冲突解决](/zh/learn/fde-thinking/conflict-resolution) |
 
-我把这些领域看作彼此连接的能力，而不是一张待勾选的清单。例如，原型只有在数据可信、操作符合客户权限、工作流负责人能够持续运营时才有价值。平台专属说明会链接到当前官方文档；实际行为仍取决于客户环境的配置和授权模型。
-
 ## 如何使用本页
 
+挑一笔延迟发货的订单，标出第一个说不清的环节。两个系统的交接记录对不上，就先学数据工程。两个团队对责任归属有分歧，就带着订单记录去做需求发现。
+
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="cmp-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="100%" stop-color="#806020"/></linearGradient>
   </defs>
   <g transform="translate(360,380)">
-    <ellipse cx="0" cy="12" rx="280" ry="30" fill="#080c12" opacity="0.4"/>
+    <ellipse cx="0" cy="12" rx="280" ry="30" fill="#081012" opacity="0.4"/>
     <path d="M-260,0 L0,-65 L260,0 L0,65 Z" fill="#3a2a1a" stroke="#2a1a0a" stroke-width="0.5"/>
     <path d="M-260,0 L-260,10 L0,75 L0,65 Z" fill="#2a1a0a" stroke="#1a0a00" stroke-width="0.5"/>
     <path d="M260,0 L260,10 L0,75 L0,65 Z" fill="#1a0a00" stroke="#1a0a00" stroke-width="0.5"/>
@@ -111,25 +113,25 @@ status: demonstration
     <ellipse cx="-40" cy="-5" rx="30" ry="10" fill="none" stroke="#8a9070" stroke-width="0.5" opacity="0.4"/>
     <ellipse cx="60" cy="5" rx="50" ry="16" fill="none" stroke="#8a9070" stroke-width="0.5" opacity="0.5"/>
     <ellipse cx="60" cy="5" rx="35" ry="11" fill="none" stroke="#8a9070" stroke-width="0.5" opacity="0.4"/>
-    <circle cx="-80" cy="10" r="3" fill="#4a9eff" opacity="0.7"/>
-    <circle cx="-10" cy="-15" r="3" fill="#4aff8b" opacity="0.7"/>
+    <circle cx="-80" cy="10" r="3" fill="#62d2bd" opacity="0.7"/>
+    <circle cx="-10" cy="-15" r="3" fill="#3ddc84" opacity="0.7"/>
     <circle cx="80" cy="-5" r="3" fill="#ffe87a" opacity="0.7"/>
     <circle cx="40" cy="15" r="3" fill="#c8a84a" opacity="0.7"/>
-    <path d="M-80,10 Q-45,-5 -10,-15" fill="none" stroke="#4a9eff" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
-    <path d="M-10,-15 Q35,-10 80,-5" fill="none" stroke="#4aff8b" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+    <path d="M-80,10 Q-45,-5 -10,-15" fill="none" stroke="#62d2bd" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+    <path d="M-10,-15 Q35,-10 80,-5" fill="none" stroke="#3ddc84" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
     <path d="M80,-5 Q60,8 40,15" fill="none" stroke="#ffe87a" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
   </g>
   <g transform="translate(360,200)">
-    <circle cx="0" cy="0" r="80" fill="#2a3040" stroke="url(#cmp-brass)" stroke-width="3"/>
-    <circle cx="0" cy="0" r="74" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="80" fill="#243438" stroke="url(#cmp-brass)" stroke-width="3"/>
+    <circle cx="0" cy="0" r="74" fill="#0a1214" stroke="#345258" stroke-width="0.5"/>
     {[0,90,180,270].map((a, i) => (
       <line key={`cd${i}`} x1={Math.sin(a*Math.PI/180)*60} y1={-Math.cos(a*Math.PI/180)*60} x2={Math.sin(a*Math.PI/180)*70} y2={-Math.cos(a*Math.PI/180)*70} stroke="#c8a84a" stroke-width="2"/>
     ))}
     {[45,135,225,315].map((a, i) => (
-      <line key={`mn${i}`} x1={Math.sin(a*Math.PI/180)*62} y1={-Math.cos(a*Math.PI/180)*62} x2={Math.sin(a*Math.PI/180)*70} y2={-Math.cos(a*Math.PI/180)*70} stroke="#5a6b80" stroke-width="1"/>
+      <line key={`mn${i}`} x1={Math.sin(a*Math.PI/180)*62} y1={-Math.cos(a*Math.PI/180)*62} x2={Math.sin(a*Math.PI/180)*70} y2={-Math.cos(a*Math.PI/180)*70} stroke="#4a7078" stroke-width="1"/>
     ))}
-    <text x="0" y="-48" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a9eff" font-weight="bold">基础</text>
-    <text x="52" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">数据</text>
+    <text x="0" y="-48" text-anchor="middle" font-family="monospace" font-size="8" fill="#62d2bd" font-weight="bold">基础</text>
+    <text x="52" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#3ddc84">数据</text>
     <text x="0" y="56" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffe87a">交付</text>
     <text x="-52" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#c0a0ff">AI</text>
     <path d="M0,-42 L4,10 L0,6 L-4,10 Z" fill="#d04040" stroke="#901818" stroke-width="0.3"/>
@@ -137,14 +139,13 @@ status: demonstration
     <circle cx="0" cy="0" r="6" fill="url(#cmp-brass)" stroke="#806020" stroke-width="0.5"/>
     <circle cx="0" cy="0" r="3" fill="#c8a84a"/>
   </g>
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 3</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">课程罗盘</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">按目标定向——罗盘在课程地图上指出四个学习方向</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">基础 · 数据 · AI · 交付</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">图 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">课程罗盘</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">按目标定向——罗盘在课程地图上指出四个学习方向</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">基础 · 数据 · AI · 交付</text>
 </svg>
 <figcaption>课程罗盘：黄铜罗盘在等高线课程地图上指出四个学习方向——基础（北）、数据（东）、交付（南）、AI（西）。地图上的路径标记是不同学习路线上的路标。</figcaption>
 </figure>
 
-我建议先读[什么是 FDE？](/zh/learn/introduction/what-is-fde)了解岗位边界，再从[学习路径](/zh/learn/introduction/learning-paths)中选择路线。你可以用上表找到支撑各项能力的课程。我有时会把一个主题拆到多篇课里，因为真实工作会跨越业务、数据和交付边界。
-
-我也会用依赖、约束、组合、扩展、演进、类比和对比等关系来思考课程结构。这些关系能解释为什么某个概念应先于或伴随另一个概念。网站会在有助于学习时链接课程；这些链接是导航辅助，不代表每条关系都已编码成正式知识图谱。
+- [什么是 FDE？](/zh/learn/introduction/what-is-fde)
+- [学习路径](/zh/learn/introduction/learning-paths)

@@ -9,6 +9,89 @@ related: [devops-low-risk-release-patterns, sre-slo-engineering, devops-hypothes
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="sca-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#62d2bd" stop-opacity="0.15"/><stop offset="100%" stop-color="#62d2bd" stop-opacity="0.05"/></linearGradient>
+    <linearGradient id="sca-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,400)">
+    <ellipse cx="0" cy="8" rx="290" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-270,0 L0,-55 L270,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-270,0 L-270,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M270,0 L270,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* GLASS CAGE — bell jar */}
+  <g transform="translate(300,220)">
+    {/* Jar base */}
+    <ellipse cx="0" cy="80" rx="60" ry="18" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    {/* Jar dome */}
+    <path d="M-55,78 C-55,-10 55,-10 55,78" fill="url(#sca-glass)" stroke="#62d2bd" stroke-width="0.8" opacity="0.6"/>
+    {/* Canary bird — simple stylized */}
+    <ellipse cx="0" cy="40" rx="16" ry="12" fill="#c8a84a" stroke="#a08030" stroke-width="0.5"/>
+    <circle cx="8" cy="34" r="8" fill="#c8a84a" stroke="#a08030" stroke-width="0.5"/>
+    <circle cx="11" cy="32" r="2" fill="#1a2a2e"/>
+    <path d="M16,34 L24,32 L16,36 Z" fill="#a08030"/>
+    {/* Tail */}
+    <path d="M-14,42 L-28,35 L-14,38 Z" fill="#a08030" opacity="0.8"/>
+    {/* Perch */}
+    <line x1="-30" y1="58" x2="30" y2="58" stroke="#6a5040" stroke-width="3" stroke-linecap="round"/>
+    <text x="0" y="110" text-anchor="middle" font-family="monospace" font-size="8" fill="#c8a84a">CANARY</text>
+  </g>
+
+  {/* AIR QUALITY GAUGES — right side */}
+  {/* Gauge 1: Latency */}
+  <g transform="translate(520,170)">
+    <circle cx="0" cy="0" r="35" fill="#1a2a2e" stroke="#345258" stroke-width="1.5"/>
+    <path d="M-28,-12 A30,30 0 0,1 0,-30" fill="none" stroke="#62d2bd" stroke-width="3" opacity="0.5"/>
+    <path d="M0,-30 A30,30 0 0,1 28,-12" fill="none" stroke="#c8a84a" stroke-width="3" opacity="0.5"/>
+    <line x1="0" y1="3" x2="12" y2="-22" stroke="#62d2bd" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="14" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">p99</text>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">LATENCY</text>
+  </g>
+
+  {/* Gauge 2: Error rate */}
+  <g transform="translate(520,290)">
+    <circle cx="0" cy="0" r="35" fill="#1a2a2e" stroke="#345258" stroke-width="1.5"/>
+    <path d="M-28,-12 A30,30 0 0,1 0,-30" fill="none" stroke="#62d2bd" stroke-width="3" opacity="0.5"/>
+    <path d="M0,-30 A30,30 0 0,1 28,-12" fill="none" stroke="#ff7a5c" stroke-width="3" opacity="0.5"/>
+    <line x1="0" y1="3" x2="-15" y2="-20" stroke="#62d2bd" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="4" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="14" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">err%</text>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">ERROR RATE</text>
+  </g>
+
+  {/* STOP/GO TRAFFIC LIGHT — left side */}
+  <g transform="translate(130,230)">
+    <rect x="-18" y="-50" width="36" height="80" rx="6" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Red — stop */}
+    <circle cx="0" cy="-32" r="10" fill="#ff7a5c" opacity="0.3" stroke="#c0503a" stroke-width="0.5"/>
+    {/* Yellow — caution */}
+    <circle cx="0" cy="-8" r="10" fill="#c8a84a" opacity="0.3" stroke="#806020" stroke-width="0.5"/>
+    {/* Green — go (lit) */}
+    <circle cx="0" cy="16" r="10" fill="#62d2bd" opacity="0.8" stroke="#345258" stroke-width="0.5"/>
+    {/* Post */}
+    <rect x="-4" y="30" width="8" height="50" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
+    <text x="0" y="96" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">DECISION</text>
+  </g>
+
+  {/* Flow arrows */}
+  <path d="M350,300 C400,310 460,300 490,295" fill="none" stroke="#62d2bd" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.5"/>
+  <polygon points="490,295 484,291 485,298" fill="#62d2bd" opacity="0.5"/>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">CANARY IN THE GLASS CAGE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Candidate version → limited traffic → compare metrics → stop or promote</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">deploy · observe · decide</text>
+</svg>
+<figcaption>A canary in a glass cage: the bird represents the candidate version under observation. Air quality gauges monitor latency and error rate. The traffic light renders the stop-or-promote decision based on comparison metrics.</figcaption>
+</figure>
+
 ## Canary evaluation is risk containment
 
 A canary runs a candidate version for limited traffic while a baseline version provides comparison. Decide deployment unit, traffic assignment, duration, sample needs and comparison metrics. Control for region, instance type, request mix, cache warmth and dependency state. A canary sharing a dependency may interfere with the control; interpret data accordingly.
@@ -20,8 +103,6 @@ Good signals include user-facing error/latency/correctness, resource saturation,
 A baseline 10,000 comparable requests has 50 errors (0.5%); canary 1,000 has 15 (1.5%). The observed difference is 1 percentage point. If predefined max candidate error is 1% after adequate samples, pause expansion. For low volume, extend observation or use representative replay/synthetic probes; rare failures require separate test scenarios. Do not assume a short zero-error canary proves reliability.
 
 A canary exposing 5% traffic reduces potential immediate impact relative to full release, but shared schema migration, global configuration or external writes may affect all traffic. Bound blast radius in architecture. Use automated decision policy that can pause, revert or route to human review; verify recovery and data compatibility.
-
-## Judgment checkpoint
 
 When rollout is delayed by a noisy metric, inspect representativeness and underlying capability. Balance false stop against escaped regression. Use repeated evidence across stages and define who can override with rationale. Remove experimental flags and clean temporary resources after decision.
 

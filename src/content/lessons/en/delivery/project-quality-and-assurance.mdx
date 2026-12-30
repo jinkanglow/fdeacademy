@@ -9,9 +9,91 @@ related: [agile-engineering-quality, enterprise-security, project-scope-and-requ
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="pqa-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6a7a"/><stop offset="100%" stop-color="#345258"/></linearGradient>
+    <linearGradient id="pqa-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="pqa-gauge" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a2a2e"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+  </defs>
+
+  {/* INSPECTION TABLE */}
+  <g transform="translate(360,340)">
+    <ellipse cx="0" cy="25" rx="260" ry="38" fill="#081012" opacity="0.4"/>
+    <path d="M-240,-5 L0,-72 L240,-5 L0,62 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-240,-5 L-240,12 L0,79 L0,62 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M240,-5 L240,12 L0,79 L0,62 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-230" y="12" width="8" height="45" fill="#345258" stroke="#1a2a2e" stroke-width="0.3"/>
+    <rect x="222" y="12" width="8" height="45" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
+  </g>
+
+  {/* QUALITY GAUGE — large dial center */}
+  <g transform="translate(360,220)">
+    <circle cx="0" cy="0" r="55" fill="url(#pqa-gauge)" stroke="#345258" stroke-width="2"/>
+    <circle cx="0" cy="0" r="48" fill="none" stroke="#243438" stroke-width="0.5"/>
+    {/* Dial markings */}
+    <line x1="-38" y1="-20" x2="-44" y2="-24" stroke="#4a7078" stroke-width="1"/>
+    <line x1="-20" y1="-38" x2="-24" y2="-44" stroke="#4a7078" stroke-width="1"/>
+    <line x1="0" y1="-42" x2="0" y2="-48" stroke="#4a7078" stroke-width="1"/>
+    <line x1="20" y1="-38" x2="24" y2="-44" stroke="#4a7078" stroke-width="1"/>
+    <line x1="38" y1="-20" x2="44" y2="-24" stroke="#4a7078" stroke-width="1"/>
+    {/* Color zones */}
+    <path d="M-42,-18 A46,46 0 0,1 -18,-42" fill="none" stroke="#ff7a5c" stroke-width="4" opacity="0.5"/>
+    <path d="M-18,-42 A46,46 0 0,1 18,-42" fill="none" stroke="#c8a84a" stroke-width="4" opacity="0.5"/>
+    <path d="M18,-42 A46,46 0 0,1 42,-18" fill="none" stroke="#62d2bd" stroke-width="4" opacity="0.5"/>
+    {/* Needle */}
+    <line x1="0" y1="5" x2="28" y2="-32" stroke="#ff7a5c" stroke-width="2"/>
+    <circle cx="0" cy="0" r="6" fill="#c8a84a" stroke="#806020" stroke-width="0.5"/>
+    {/* Labels */}
+    <text x="-42" y="-4" font-family="monospace" font-size="5" fill="#ff7a5c">FAIL</text>
+    <text x="0" y="-52" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">WARN</text>
+    <text x="38" y="-4" font-family="monospace" font-size="5" fill="#62d2bd">PASS</text>
+    <text x="0" y="75" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078">QUALITY INDEX</text>
+  </g>
+
+  {/* PASS STAMP — green, right side */}
+  <g transform="translate(540,270)">
+    <rect x="-24" y="-14" width="48" height="28" rx="4" fill="none" stroke="#62d2bd" stroke-width="2"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="12" fill="#62d2bd" font-weight="bold">PASS</text>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">ACCEPTANCE</text>
+  </g>
+
+  {/* FAIL STAMP — red, left side */}
+  <g transform="translate(180,270)">
+    <rect x="-24" y="-14" width="48" height="28" rx="4" fill="none" stroke="#ff7a5c" stroke-width="2" opacity="0.7"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="12" fill="#ff7a5c" font-weight="bold" opacity="0.7">FAIL</text>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">REJECTION</text>
+  </g>
+
+  {/* MAGNIFYING GLASS — inspection tool */}
+  <g transform="translate(460,290)">
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#c8a84a" stroke-width="2"/>
+    <circle cx="0" cy="0" r="12" fill="#62d2bd" opacity="0.08"/>
+    <line x1="10" y1="10" x2="22" y2="22" stroke="#a08030" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  {/* DEFECT SPECIMENS on table */}
+  <g transform="translate(300,310)">
+    <rect x="-10" y="-5" width="20" height="12" rx="2" fill="#2e4448" stroke="#ff7a5c" stroke-width="0.8" stroke-dasharray="2,1"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="5" fill="#ff7a5c">defect</text>
+  </g>
+  <g transform="translate(410,305)">
+    <rect x="-10" y="-5" width="20" height="12" rx="2" fill="#2e4448" stroke="#62d2bd" stroke-width="0.8"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="5" fill="#62d2bd">clean</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">QUALITY INSPECTION STATION</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Prevention → appraisal → inspection → acceptance or rejection</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">plan · assure · control</text>
+</svg>
+<figcaption>A quality inspection station: the central gauge measures the quality index across fail, warning and pass zones. The magnifying glass inspects specimens on the table, with pass and fail stamps ready for the acceptance decision.</figcaption>
+</figure>
+
 ## Quality as a system
 
-Quality is the degree to which characteristics satisfy requirements. Grade concerns different categories or feature levels; a low-feature solution can meet its promised quality. Prevention designs defects out; appraisal checks outcomes; internal failures are detected before release and external failures occur after delivery. Cost of quality includes conformance and nonconformance costs. More testing is valuable when it detects consequential defects efficiently, but quality also depends on correct requirements and design.
+Quality is the degree to which characteristics satisfy requirements. Grade concerns different categories or feature levels; a low-feature solution can meet its promised quality. Prevention designs defects out; appraisal checks outcomes; internal failures are detected before release and external failures occur after delivery. Cost of quality includes conformance and nonconformance costs. More testing is useful when it detects consequential defects efficiently, but quality also depends on correct requirements and design.
 
 The three sixth-edition processes are plan quality management (standards, thresholds, method and ownership), manage quality (improve processes and assure practices support objectives), and control quality (inspect/test results, identify defects and verify corrections). Validated deliverables then undergo formal scope acceptance by authorized stakeholders.
 
@@ -24,8 +106,6 @@ For a model evaluation dataset, 96 of 100 ordinary cases pass but 6 of 10 urgent
 ## Quality economics worked example
 
 A regression suite costs 12 engineer-hours to create and 0.5 hours per release to maintain. Ten releases total 17 hours. If evidence suggests the suite avoids two defects per release, each averaging two engineering-hours of internal correction, gross avoided work is 40 hours, leaving 23 hours estimated net engineering savings before external impact. Treat these as hypotheses until observed. For severe safety or privacy defects, direct financial savings are insufficient as a sole criterion.
-
-## Judgment checkpoint
 
 For AI deployment define evaluation coverage, data/version lineage, human review, access controls, latency/cost and operational recovery. Test actual integrated workflow and rare failures. When acceptance fails, report failure category and decide whether to fix, restrict, obtain an authorized change or defer release. Do not weaken thresholds just to meet a date.
 

@@ -9,24 +9,16 @@ related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-llm-vs
 status: reviewed
 ---
 
-## Underlying mechanism
+A customer asks, “Can I get a refund?” A chatbot can quote the policy. If the customer says “Go ahead,” the application needs to check the order, confirm identity and determine who can approve the amount.
 
-Chatbot describes a conversational interface; it can be rule-based, model-based or backed by tools. Agent denotes runtime action-selection behavior. A chatbot can expose an agent, and agents can operate without chat.
+## What happens after the reply?
 
-## Customer decision and evidence
+A chatbot is the interface. Behind it, rules, a model or a fixed workflow can answer the question. An agent chooses its next action based on what the last tool returned. It can also run without a chat window.
 
-For FAQs, retrieval plus answer may suffice. For complaint resolution requiring multiple systems, an agent may select actions. Design the workflow first and evaluate actual completion, rather than treating chat appearance as capability.
+For a policy question, one retrieval and one model call may suffice. A complaint that spans several systems may require the agent to look up a shipment, inspect the payment and request approval. Each call adds cost and another opportunity for failure.
 
-## Decision checkpoint
+## Test the refund limit
 
-Selection test — Compare chat-only, rule-based workflow and autonomous loop on actual case completion and operating cost. Choose by required external state changes, not how human the dialogue sounds.
+Try an amount exactly at the configured limit, then one just above it. Check that the second request waits for approval. Repeat the first request after a timeout and verify that the ledger shows one refund. An invalid account should stop the workflow.
 
-## Common questions and worked examples
-
-Chatbots can use tools; agent behavior emerges from control and task execution, not UI. The model proposes typed actions and runtime calls tools. A chat-only RAG response may use one retrieval and one inference, while dynamic task loop might use several calls; cost depends on architecture.
-
-For FAQ bot, answer with policy sources; for refund, validate identity, amount and approval, then check downstream outcome. Stop after verified success, bounded failure or escalation. Compare task coverage and failure recovery before adopting autonomous loop for simple conversation.
-
-## Applied example verification
-
-- A refund chatbot explains policy; an action-enabled assistant reads order and eligibility, verifies user identity, checks a configured amount cap and requires approval above it. Test boundary amounts, replay and invalid accounts; success requires ledger confirmation.
+Run the same cases through a chatbot, a fixed workflow and an agent. Compare completed cases, recovery after failures and operating cost. Count a refund only when the ledger confirms it.

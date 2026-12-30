@@ -9,24 +9,16 @@ related: [evaluation-security-and-adaptation, model-runtime-and-adaptation, road
 status: reviewed
 ---
 
-## Underlying mechanism
+Seed generation with real labeled tasks, diversify scenario attributes and difficulty, deduplicate and verify factual/arithmetical outputs using independent checks. Preference pairs need justified ranking; correct final math alone may conceal flawed steps. Keep real holdout and mix representative real data. Track rare-category retention across generations to detect collapse, plus licensing/provenance and cost.
 
 Synthetic data uses generated scenarios, labels or augmentations to supplement real data. It can improve rare-case coverage but replicate teacher errors, reduce diversity or leak evaluation prompts. Track generation pipeline and rights.
-
-## Customer decision and evidence
-
-Generate varied invoice layouts and controlled amounts, then validate fields deterministically. Keep independently authored real-like test cases; deduplicate and inspect subgroup distributions. Compare training with and without synthetic data.
-
-## Decision checkpoint
-
-Data audit — Record generator version, seed, task constraints, validation outcome and deduplication. Exclude examples near test cases. Check a sample with domain reviewers before any large training run.
-
-## Common questions and worked examples
 
 Teacher generates labels/examples and student learns; student can exceed teacher on target metrics with better architecture, verified data or objective, not guaranteed. Self-Instruct uses seed instructions to generate and filter further instruction examples; iterative difficulty can broaden coverage but propagate artifacts. Remove held-out questions/near duplicates to prevent contamination.
 
 Data generation terms, copyright, privacy and license constrain which model outputs can train another; verify source rights. Example synthetic invoice generation varies schema/noise/amount, checks exact totals with code and domain review, then separates independent real-like test. Track provenance and compare real-only vs mixed training by slice.
 
-## Applied example verification
+Generate varied invoice layouts and controlled amounts, then validate fields deterministically. Keep independently authored real-like test cases; deduplicate and inspect subgroup distributions. Compare training with and without synthetic data.
 
-- Seed generation with real labeled tasks, diversify scenario attributes and difficulty, deduplicate and verify factual/arithmetical outputs using independent checks. Preference pairs need justified ranking; correct final math alone may conceal flawed steps. Keep real holdout and mix representative real data. Track rare-category retention across generations to detect collapse, plus licensing/provenance and cost.
+## Data audit
+
+Record generator version, seed, task constraints, validation outcome and deduplication. Exclude examples near test cases. Check a sample with domain reviewers before any large training run.

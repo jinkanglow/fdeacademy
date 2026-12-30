@@ -9,24 +9,16 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-graph
 status: reviewed
 ---
 
-## Underlying mechanism
+Construct a hierarchical table of contents with stable page ranges, section summaries and cross-references. Navigate candidate sections then fetch full clauses plus referenced exceptions. Compare against vector retrieval on long structured policies for complete evidence and navigation cost. Incorrect headings or summaries can hide relevant clauses.
 
 Vectorless approaches use lexical indexes, metadata, document hierarchy or model-guided navigation. They retain explicit paths and can perform well where headings, identifiers and structure dominate. Navigation or LLM reasoning has its own latency and recall risks.
-
-## Customer decision and evidence
-
-For a long manual with stable sections, navigate a table of contents then search within headings. Test cross-section and paraphrased queries against hybrid baseline, preserve page citations and bound navigation steps.
-
-## Decision checkpoint
-
-Selection matrix — Compare hierarchical lookup, exact metadata, lexical and vector retrieval under the same query classes. Navigation is attractive when auditable document structure matters, but benchmark broad semantic questions and corpus growth.
-
-## Common questions and worked examples
 
 Vectorless methods may still use LLMs for navigation or answer generation while relying on lexical, metadata, hierarchical or other indexes. Documents without explicit contents can be parsed into inferred hierarchy, but verify segmentation and source authority; simple keyword matching is only one variant. If authorized small corpus fits, direct context may suffice, though relevance/cost still need testing.
 
 Reasoning-based navigation lets a model choose sections, introducing step/evaluator uncertainty. For a 200-page manual, navigate chapter tree then verify cited page, compare with dense/lexical baseline on cross-chapter questions. Bound navigation steps and handle missing headings or conflicting versions explicitly.
 
-## Applied example verification
+For a long manual with stable sections, navigate a table of contents then search within headings. Test cross-section and paraphrased queries against hybrid baseline, preserve page citations and bound navigation steps.
 
-- Construct a hierarchical table of contents with stable page ranges, section summaries and cross-references. Navigate candidate sections then fetch full clauses plus referenced exceptions. Compare against vector retrieval on long structured policies for complete evidence and navigation cost. Incorrect headings or summaries can hide relevant clauses.
+## Selection matrix
+
+Compare hierarchical lookup, exact metadata, lexical and vector retrieval under the same query classes. Navigation is attractive when auditable document structure matters, but benchmark broad semantic questions and corpus growth.

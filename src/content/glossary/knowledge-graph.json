@@ -1,8 +1,12 @@
 {
   "term": "Knowledge Graph",
-  "definition": "A structured representation of entities and their relationships that enables machines and people to navigate connected information.",
+  "definition": "A graph linking entities through named relationships. An RDF triple might say that a particular factory made a batch. Identifiers distinguish the entities. An ontology can define the relationship, but someone still has to verify the facts.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "知识图谱",
-  "definition_zh": "以图结构表示实体及其关系的知识库，用于组织和查询复杂的关联信息。"
+  "definition_zh": "用有名称的关系连接实体。RDF 三元组能表示某家工厂生产了某个批次，标识符区分实体。本体可以定义关系，事实仍要核实。",
+  "relatedLessons": [
+    "rag-architecture",
+    "domain-driven-design"
+  ]
 }

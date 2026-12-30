@@ -9,19 +9,9 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-outbound-
 status: reviewed
 ---
 
-## Underlying mechanism
+On caller request or explicit escalation rule, compose minimal verified handoff with case ID, intent, verification result, attempted steps and unresolved issue. Warm transfer waits for acceptance; cold transfer needs fallback on busy/no answer. Pass opaque case reference via approved metadata channel, authorize retrieval at destination and avoid sensitive SIP headers. Verify continuity and no lost calls.
 
 A call transfer connects a caller with another agent or human. Cold transfer sends directly; warm transfer can brief recipient first. Transfer initiation and accepted handoff are different states. Context should contain only authorized verified facts and pending issues.
-
-## Customer decision and evidence
-
-Before routing a complaint, send concise verified account/task summary and pending action IDs, then confirm recipient connected. If queue unavailable, offer approved callback or alternate path. Measure successful transfer and repeat explanation.
-
-## Decision checkpoint
-
-Handoff test — Simulate unavailable human queue and disconnect during attended transfer. Preserve pending action state and verify caller knows transfer status. Measure successful receiving-party acknowledgement, not transfer requests.
-
-## Common questions and worked examples
 
 LLM proposes transfer; telephony/orchestration runtime executes under policy. Account and verification status must come from authoritative validated state, not generated summary. Warm transfer can use 'whisper' private briefing to recipient before caller is connected; ensure scope/privacy.
 
@@ -29,6 +19,8 @@ Persist context first because media may move/disconnect and new owner needs veri
 
 Test wrong-recipient access and no duplicated pending write.
 
-## Applied example verification
+Before routing a complaint, send concise verified account/task summary and pending action IDs, then confirm recipient connected. If queue unavailable, offer approved callback or alternate path. Measure successful transfer and repeat explanation.
 
-- On caller request or explicit escalation rule, compose minimal verified handoff with case ID, intent, verification result, attempted steps and unresolved issue. Warm transfer waits for acceptance; cold transfer needs fallback on busy/no answer. Pass opaque case reference via approved metadata channel, authorize retrieval at destination and avoid sensitive SIP headers. Verify continuity and no lost calls.
+## Handoff test
+
+Simulate unavailable human queue and disconnect during attended transfer. Preserve pending action state and verify caller knows transfer status. Measure successful receiving-party acknowledgement, not transfer requests.

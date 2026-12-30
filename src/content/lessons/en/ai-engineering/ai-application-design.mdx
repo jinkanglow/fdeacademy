@@ -6,16 +6,16 @@ order: 1
 difficulty: intermediate
 estimatedMinutes: 14
 related: [model-engineering, ai-governance]
-status: demonstration
+status: reviewed
 ---
 
-Choose the decision before the model. Start with the evidence available at the moment of work, the cost of a wrong action, and the human or system that can correct it. A narrow task with measurable acceptance criteria gives the team a production path.
+A support agent can spot a wrong date in a draft. Once the system denies a claim, the customer has to spend time getting that decision reversed. Give the agent the draft first.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="aad-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
-    <linearGradient id="aad-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a9eff" stop-opacity="0.15"/><stop offset="100%" stop-color="#2a4a7a" stop-opacity="0.08"/></linearGradient>
+    <linearGradient id="aad-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <linearGradient id="aad-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#62d2bd" stop-opacity="0.15"/><stop offset="100%" stop-color="#1a5a5a" stop-opacity="0.08"/></linearGradient>
     <linearGradient id="aad-circuit" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a3a2e"/><stop offset="100%" stop-color="#0d2a1e"/></linearGradient>
     <filter id="aad-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
@@ -23,21 +23,21 @@ Choose the decision before the model. Start with the evidence available at the m
   {/* VENDING MACHINE BODY */}
   <g transform="translate(360,240)">
     {/* Shadow */}
-    <ellipse cx="0" cy="195" rx="160" ry="30" fill="#080c12" opacity="0.5"/>
+    <ellipse cx="0" cy="195" rx="160" ry="30" fill="#081012" opacity="0.5"/>
     {/* Machine body — left face */}
-    <path d="M-120,-170 L-120,180 L0,230 L0,-120 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-120,-170 L-120,180 L0,230 L0,-120 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Machine body — right face */}
-    <path d="M120,-170 L120,180 L0,230 L0,-120 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M120,-170 L120,180 L0,230 L0,-120 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Machine body — top */}
-    <path d="M-120,-170 L0,-220 L120,-170 L0,-120 Z" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-120,-170 L0,-220 L120,-170 L0,-120 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Corner screws */}
-    <circle cx="-110" cy="-160" r="2" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="110" cy="-160" r="2" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="-110" cy="168" r="2" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="110" cy="168" r="2" fill="#5a6b80" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="-110" cy="-160" r="2" fill="#4a7078" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="110" cy="-160" r="2" fill="#4a7078" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="-110" cy="168" r="2" fill="#4a7078" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="110" cy="168" r="2" fill="#4a7078" stroke="#243438" stroke-width="0.3"/>
 
     {/* Glass window panel (see-through front-left) */}
-    <path d="M-105,-140 L-105,80 L-10,127 L-10,-93 Z" fill="url(#aad-glass)" stroke="#4a9eff" stroke-width="0.3" opacity="0.6"/>
+    <path d="M-105,-140 L-105,80 L-10,127 L-10,-93 Z" fill="url(#aad-glass)" stroke="#62d2bd" stroke-width="0.3" opacity="0.6"/>
 
     {/* INTERNAL: Circuit board (AI brain) visible through glass */}
     <g transform="translate(-58,-30)">
@@ -46,162 +46,154 @@ Choose the decision before the model. Start with the evidence available at the m
       {/* Chip */}
       <rect x="-12" y="-15" width="24" height="20" rx="1" fill="#1a2a20" stroke="#3a6a4e" stroke-width="0.3"/>
       {/* Chip pins */}
-      <line x1="-12" y1="-8" x2="-18" y2="-8" stroke="#4aff8b" stroke-width="0.4" opacity="0.6"/>
-      <line x1="-12" y1="-2" x2="-18" y2="-2" stroke="#4aff8b" stroke-width="0.4" opacity="0.6"/>
-      <line x1="-12" y1="4" x2="-18" y2="4" stroke="#4aff8b" stroke-width="0.4" opacity="0.6"/>
-      <line x1="12" y1="-8" x2="18" y2="-8" stroke="#4aff8b" stroke-width="0.4" opacity="0.6"/>
-      <line x1="12" y1="-2" x2="18" y2="-2" stroke="#4aff8b" stroke-width="0.4" opacity="0.6"/>
-      <line x1="12" y1="4" x2="18" y2="4" stroke="#4aff8b" stroke-width="0.4" opacity="0.6"/>
+      <line x1="-12" y1="-8" x2="-18" y2="-8" stroke="#3ddc84" stroke-width="0.4" opacity="0.6"/>
+      <line x1="-12" y1="-2" x2="-18" y2="-2" stroke="#3ddc84" stroke-width="0.4" opacity="0.6"/>
+      <line x1="-12" y1="4" x2="-18" y2="4" stroke="#3ddc84" stroke-width="0.4" opacity="0.6"/>
+      <line x1="12" y1="-8" x2="18" y2="-8" stroke="#3ddc84" stroke-width="0.4" opacity="0.6"/>
+      <line x1="12" y1="-2" x2="18" y2="-2" stroke="#3ddc84" stroke-width="0.4" opacity="0.6"/>
+      <line x1="12" y1="4" x2="18" y2="4" stroke="#3ddc84" stroke-width="0.4" opacity="0.6"/>
       {/* Traces */}
-      <path d="M-18,-8 L-30,-8 L-30,-35 L10,-35 L10,-15" fill="none" stroke="#4aff8b" stroke-width="0.3" opacity="0.4"/>
-      <path d="M18,-2 L30,-2 L30,25 L-10,25 L-10,5" fill="none" stroke="#4aff8b" stroke-width="0.3" opacity="0.4"/>
+      <path d="M-18,-8 L-30,-8 L-30,-35 L10,-35 L10,-15" fill="none" stroke="#3ddc84" stroke-width="0.3" opacity="0.4"/>
+      <path d="M18,-2 L30,-2 L30,25 L-10,25 L-10,5" fill="none" stroke="#3ddc84" stroke-width="0.3" opacity="0.4"/>
       {/* LED indicators */}
-      <circle cx="-25" cy="30" r="2" fill="#4aff8b" opacity="0.7" filter="url(#aad-glow)"/>
-      <circle cx="-15" cy="30" r="2" fill="#4a9eff" opacity="0.7" filter="url(#aad-glow)"/>
-      <circle cx="-5" cy="30" r="2" fill="#ff6b4a" opacity="0.4"/>
+      <circle cx="-25" cy="30" r="2" fill="#3ddc84" opacity="0.7" filter="url(#aad-glow)"/>
+      <circle cx="-15" cy="30" r="2" fill="#62d2bd" opacity="0.7" filter="url(#aad-glow)"/>
+      <circle cx="-5" cy="30" r="2" fill="#ff7a5c" opacity="0.4"/>
     </g>
 
     {/* INTERNAL: Gears visible through glass */}
     <g transform="translate(-70,60)" opacity="0.5">
-      <circle cx="0" cy="0" r="14" fill="none" stroke="#5a6b80" stroke-width="1"/>
-      <circle cx="0" cy="0" r="3" fill="#4a5a6e"/>
-      <circle cx="22" cy="-8" r="10" fill="none" stroke="#5a6b80" stroke-width="1"/>
-      <circle cx="22" cy="-8" r="2.5" fill="#4a5a6e"/>
+      <circle cx="0" cy="0" r="14" fill="none" stroke="#4a7078" stroke-width="1"/>
+      <circle cx="0" cy="0" r="3" fill="#3e6068"/>
+      <circle cx="22" cy="-8" r="10" fill="none" stroke="#4a7078" stroke-width="1"/>
+      <circle cx="22" cy="-8" r="2.5" fill="#3e6068"/>
     </g>
 
     {/* SELECTION BUTTONS — right panel */}
     <g transform="translate(55,-80)">
-      <rect x="0" y="0" width="50" height="14" rx="3" fill="#354050" stroke="#4a5a6e" stroke-width="0.4"/>
-      <text x="25" y="10" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">CLASSIFY</text>
-      <rect x="0" y="20" width="50" height="14" rx="3" fill="#354050" stroke="#4a5a6e" stroke-width="0.4"/>
-      <text x="25" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">GENERATE</text>
-      <rect x="0" y="40" width="50" height="14" rx="3" fill="#354050" stroke="#4a5a6e" stroke-width="0.4"/>
-      <text x="25" y="50" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">EXTRACT</text>
-      <rect x="0" y="60" width="50" height="14" rx="3" fill="#2a4a3a" stroke="#4aff8b" stroke-width="0.5"/>
-      <text x="25" y="70" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b">PREDICT</text>
+      <rect x="0" y="0" width="50" height="14" rx="3" fill="#2e4448" stroke="#3e6068" stroke-width="0.4"/>
+      <text x="25" y="10" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">CLASSIFY</text>
+      <rect x="0" y="20" width="50" height="14" rx="3" fill="#2e4448" stroke="#3e6068" stroke-width="0.4"/>
+      <text x="25" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">GENERATE</text>
+      <rect x="0" y="40" width="50" height="14" rx="3" fill="#2e4448" stroke="#3e6068" stroke-width="0.4"/>
+      <text x="25" y="50" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">EXTRACT</text>
+      <rect x="0" y="60" width="50" height="14" rx="3" fill="#2a4a3a" stroke="#3ddc84" stroke-width="0.5"/>
+      <text x="25" y="70" text-anchor="middle" font-family="monospace" font-size="6" fill="#3ddc84">PREDICT</text>
     </g>
 
     {/* COIN SLOT (input) — top right */}
     <g transform="translate(80,-150)">
-      <rect x="-10" y="-5" width="20" height="10" rx="2" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
-      <rect x="-6" y="-2" width="12" height="4" rx="1" fill="#0d1117"/>
-      <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">INPUT</text>
+      <rect x="-10" y="-5" width="20" height="10" rx="2" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.4"/>
+      <rect x="-6" y="-2" width="12" height="4" rx="1" fill="#0a1214"/>
+      <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">INPUT</text>
     </g>
 
     {/* DELIVERY CHUTE (output) — bottom */}
     <g transform="translate(0,150)">
-      <path d="M-40,0 L0,-12 L40,0 L0,12 Z" fill="#1e2430" stroke="#2a3040" stroke-width="0.4"/>
-      <path d="M-40,0 L-40,18 L0,30 L0,12 Z" fill="#1a2028" stroke="#2a3040" stroke-width="0.4"/>
-      <path d="M40,0 L40,18 L0,30 L0,12 Z" fill="#141a20" stroke="#2a3040" stroke-width="0.4"/>
+      <path d="M-40,0 L0,-12 L40,0 L0,12 Z" fill="#1a2a2e" stroke="#243438" stroke-width="0.4"/>
+      <path d="M-40,0 L-40,18 L0,30 L0,12 Z" fill="#1a2028" stroke="#243438" stroke-width="0.4"/>
+      <path d="M40,0 L40,18 L0,30 L0,12 Z" fill="#141a20" stroke="#243438" stroke-width="0.4"/>
       {/* Output item */}
-      <rect x="-12" y="-4" width="24" height="8" rx="2" fill="#4a9eff" opacity="0.6" filter="url(#aad-glow)"/>
-      <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a9eff">OUTPUT</text>
+      <rect x="-12" y="-4" width="24" height="8" rx="2" fill="#62d2bd" opacity="0.6" filter="url(#aad-glow)"/>
+      <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">OUTPUT</text>
     </g>
 
     {/* DISPLAY SCREEN — top front */}
     <g transform="translate(0,-135)">
-      <rect x="-45" y="-12" width="90" height="24" rx="2" fill="#0d1117" stroke="#2a3040" stroke-width="0.4"/>
-      <text x="0" y="-1" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b" opacity="0.8">AI APPLICATION</text>
-      <text x="0" y="8" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a5a6e">READY</text>
+      <rect x="-45" y="-12" width="90" height="24" rx="2" fill="#0a1214" stroke="#243438" stroke-width="0.4"/>
+      <text x="0" y="-1" text-anchor="middle" font-family="monospace" font-size="7" fill="#3ddc84" opacity="0.8">AI APPLICATION</text>
+      <text x="0" y="8" text-anchor="middle" font-family="monospace" font-size="5" fill="#3e6068">READY</text>
     </g>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">AI VENDING MACHINE</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Input → Neural circuit board → Task selection → Output</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">classify · generate · extract · predict</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">AI VENDING MACHINE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Input → Neural circuit board → Task selection → Output</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">classify · generate · extract · predict</text>
 </svg>
 <figcaption>An AI application as a vending machine: input enters through the coin slot, a neural circuit board (visible through the glass) processes it according to the selected task button, and the result drops into the delivery chute. The internal gears represent the model's hidden computation.</figcaption>
 </figure>
 
 ## When AI is the right tool
 
+If the policy says claims close after 30 days, calculate the deadline in code. A model might earn its place by finding the date in a scanned letter. Compare it with the current extraction method on letters where the date appears twice.
+
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="gst-tray" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
-    <linearGradient id="gst-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4a9eff"/><stop offset="100%" stop-color="#2a6ecc"/></linearGradient>
-    <linearGradient id="gst-nogem" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="100%" stop-color="#cc3333"/></linearGradient>
+    <linearGradient id="gst-tray" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <linearGradient id="gst-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#62d2bd"/><stop offset="100%" stop-color="#2a6ecc"/></linearGradient>
+    <linearGradient id="gst-nogem" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff7a6a"/><stop offset="100%" stop-color="#cc3333"/></linearGradient>
   </defs>
   <g transform="translate(360,430)">
-    <path d="M-300,0 L0,-30 L300,0 L0,30 Z" fill="#1e2430" stroke="#0d1117" stroke-width="0.5"/>
+    <path d="M-300,0 L0,-30 L300,0 L0,30 Z" fill="#1a2a2e" stroke="#0a1214" stroke-width="0.5"/>
   </g>
   {/* Sorting tray */}
   <g transform="translate(360,240)">
-    <rect x="-240" y="-80" width="480" height="180" rx="6" fill="url(#gst-tray)" stroke="#1e2430" stroke-width="0.5"/>
-    <rect x="-230" y="-70" width="460" height="160" rx="4" fill="#1e2430" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-240" y="-80" width="480" height="180" rx="6" fill="url(#gst-tray)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-230" y="-70" width="460" height="160" rx="4" fill="#1a2a2e" stroke="#243438" stroke-width="0.3"/>
     {/* Dividers */}
-    <line x1="-75" y1="-70" x2="-75" y2="90" stroke="#3d4a5c" stroke-width="1.5"/>
-    <line x1="80" y1="-70" x2="80" y2="90" stroke="#3d4a5c" stroke-width="1.5"/>
+    <line x1="-75" y1="-70" x2="-75" y2="90" stroke="#345258" stroke-width="1.5"/>
+    <line x1="80" y1="-70" x2="80" y2="90" stroke="#345258" stroke-width="1.5"/>
     {/* Left slot: AI-suitable — gems */}
     <polygon points="-180,-20 -170,-40 -160,-20" fill="url(#gst-gem)" opacity="0.9"/>
     <polygon points="-140,0 -130,-20 -120,0" fill="url(#gst-gem)" opacity="0.7"/>
     <polygon points="-200,10 -190,-10 -180,10" fill="url(#gst-gem)" opacity="0.8"/>
     <polygon points="-160,30 -150,10 -140,30" fill="url(#gst-gem)" opacity="0.6"/>
-    <text x="-152" y="70" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a9eff" font-weight="bold">AI-SUITABLE</text>
-    <text x="-152" y="82" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">pattern · scale · repeatable</text>
+    <text x="-152" y="70" text-anchor="middle" font-family="monospace" font-size="8" fill="#62d2bd" font-weight="bold">AI-SUITABLE</text>
+    <text x="-152" y="82" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">pattern · scale · repeatable</text>
     {/* Middle slot: Maybe — mixed */}
     <polygon points="-10,-15 0,-35 10,-15" fill="#ffe87a" opacity="0.7"/>
     <polygon points="20,5 30,-15 40,5" fill="#ffe87a" opacity="0.5"/>
-    <rect x="-30" y="10" width="12" height="12" rx="1" fill="#5a6b80" opacity="0.4"/>
+    <rect x="-30" y="10" width="12" height="12" rx="1" fill="#4a7078" opacity="0.4"/>
     <text x="3" y="70" text-anchor="middle" font-family="monospace" font-size="8" fill="#ffe87a" font-weight="bold">EVALUATE</text>
-    <text x="3" y="82" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">cost · data · risk</text>
+    <text x="3" y="82" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">cost · data · risk</text>
     {/* Right slot: Not AI — rough stones */}
-    <rect x="110" y="-20" width="14" height="14" rx="1" fill="#5a6b80" opacity="0.5"/>
-    <rect x="140" y="-5" width="12" height="12" rx="1" fill="#5a6b80" opacity="0.4"/>
-    <rect x="125" y="15" width="16" height="10" rx="1" fill="#5a6b80" opacity="0.3"/>
-    <text x="155" y="70" text-anchor="middle" font-family="monospace" font-size="8" fill="#ff6b6b" font-weight="bold">NOT AI</text>
-    <text x="155" y="82" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">rules · ethics · catastrophic</text>
+    <rect x="110" y="-20" width="14" height="14" rx="1" fill="#4a7078" opacity="0.5"/>
+    <rect x="140" y="-5" width="12" height="12" rx="1" fill="#4a7078" opacity="0.4"/>
+    <rect x="125" y="15" width="16" height="10" rx="1" fill="#4a7078" opacity="0.3"/>
+    <text x="155" y="70" text-anchor="middle" font-family="monospace" font-size="8" fill="#ff7a6a" font-weight="bold">NOT AI</text>
+    <text x="155" y="82" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">rules · ethics · catastrophic</text>
   </g>
   {/* Magnifying loupe above tray */}
   <g transform="translate(360,110)">
-    <circle cx="0" cy="0" r="25" fill="none" stroke="#8a9ab0" stroke-width="2"/>
-    <circle cx="0" cy="0" r="22" fill="#0d1117" opacity="0.5"/>
-    <line x1="17" y1="17" x2="35" y2="35" stroke="#8a9ab0" stroke-width="3" stroke-linecap="round"/>
-    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#8a9ab0">ASSESS</text>
+    <circle cx="0" cy="0" r="25" fill="none" stroke="#7aa0a0" stroke-width="2"/>
+    <circle cx="0" cy="0" r="22" fill="#0a1214" opacity="0.5"/>
+    <line x1="17" y1="17" x2="35" y2="35" stroke="#7aa0a0" stroke-width="3" stroke-linecap="round"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="7" fill="#7aa0a0">ASSESS</text>
   </g>
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">GEM SORTING TRAY</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Assess each task through the loupe, then sort into the right slot</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">suitability · evaluation · rejection</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">GEM SORTING TRAY</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Assess each task through the loupe, then sort into the right slot</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">suitability · evaluation · rejection</text>
 </svg>
 <figcaption>A gemologist's sorting tray with three compartments: tasks suited to AI (cut gems — pattern recognition, scale, repeatability) go left; borderline cases (rough gems — need cost/data/risk evaluation) sit in the middle; tasks that should stay manual (plain stones — rule-based, ethical, catastrophic-failure) go right. The magnifying loupe above represents the suitability assessment.</figcaption>
 </figure>
 
-AI is appropriate when:
-
-- The task involves pattern recognition across large datasets
-- The rules are too complex or numerous to encode manually
-- The task is repetitive and the cost of occasional errors is manageable
-- Human experts exist who can validate AI outputs and handle exceptions
-
-AI is not appropriate when:
-
-- Simple rule-based logic can solve the problem
-- The cost of a single error is catastrophic and unrecoverable
-- Insufficient training data exists
-- The decision requires ethical judgment or accountability that cannot be delegated
-
 ## Designing human-AI workflows
 
+Give the reviewer the original paragraph beside the proposed answer. If the model cites a policy that expired last month, the agent should be able to replace the citation and send the correction without starting over.
+
+For a routine reply, let the agent edit a draft. For a suspected fraud case, show the evidence and let the investigator decide whether to open a review. If the evidence is missing, route the case to the ordinary queue.
+
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="tan-frame" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
-    <linearGradient id="tan-wheel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a9ab0"/><stop offset="100%" stop-color="#4a5a6e"/></linearGradient>
+    <linearGradient id="tan-frame" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <linearGradient id="tan-wheel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7aa0a0"/><stop offset="100%" stop-color="#3e6068"/></linearGradient>
   </defs>
   <g transform="translate(360,430)">
-    <path d="M-300,0 L0,-20 L300,0 L0,20 Z" fill="#1e2430" stroke="#0d1117" stroke-width="0.5"/>
+    <path d="M-300,0 L0,-20 L300,0 L0,20 Z" fill="#1a2a2e" stroke="#0a1214" stroke-width="0.5"/>
   </g>
   {/* Bicycle frame — tandem */}
   <g transform="translate(360,280)">
     {/* Rear wheel */}
     <circle cx="-200" cy="40" r="55" fill="none" stroke="url(#tan-wheel)" stroke-width="2.5"/>
-    <circle cx="-200" cy="40" r="8" fill="#3d4a5c" stroke="#5a6b80" stroke-width="1"/>
+    <circle cx="-200" cy="40" r="8" fill="#345258" stroke="#4a7078" stroke-width="1"/>
     {/* Front wheel */}
     <circle cx="200" cy="40" r="55" fill="none" stroke="url(#tan-wheel)" stroke-width="2.5"/>
-    <circle cx="200" cy="40" r="8" fill="#3d4a5c" stroke="#5a6b80" stroke-width="1"/>
+    <circle cx="200" cy="40" r="8" fill="#345258" stroke="#4a7078" stroke-width="1"/>
     {/* Frame tubes */}
     <line x1="-200" y1="40" x2="-80" y2="-40" stroke="url(#tan-frame)" stroke-width="4" stroke-linecap="round"/>
     <line x1="-80" y1="-40" x2="80" y2="-40" stroke="url(#tan-frame)" stroke-width="4" stroke-linecap="round"/>
@@ -211,16 +203,16 @@ AI is not appropriate when:
     <line x1="-80" y1="-40" x2="-80" y2="40" stroke="url(#tan-frame)" stroke-width="3"/>
     <line x1="80" y1="-40" x2="80" y2="40" stroke="url(#tan-frame)" stroke-width="3"/>
     {/* Handlebars */}
-    <line x1="80" y1="-40" x2="100" y2="-65" stroke="#8a9ab0" stroke-width="2.5" stroke-linecap="round"/>
-    <line x1="85" y1="-65" x2="115" y2="-65" stroke="#8a9ab0" stroke-width="3" stroke-linecap="round"/>
+    <line x1="80" y1="-40" x2="100" y2="-65" stroke="#7aa0a0" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="85" y1="-65" x2="115" y2="-65" stroke="#7aa0a0" stroke-width="3" stroke-linecap="round"/>
     {/* Rear seat — Human */}
-    <rect x="-95" y="-52" width="30" height="6" rx="3" fill="#4a9eff"/>
-    <text x="-80" y="-58" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a9eff" font-weight="bold">HUMAN</text>
-    <text x="-80" y="-70" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">steers · decides</text>
+    <rect x="-95" y="-52" width="30" height="6" rx="3" fill="#62d2bd"/>
+    <text x="-80" y="-58" text-anchor="middle" font-family="monospace" font-size="8" fill="#62d2bd" font-weight="bold">HUMAN</text>
+    <text x="-80" y="-70" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">steers · decides</text>
     {/* Front seat — AI */}
-    <rect x="65" y="-52" width="30" height="6" rx="3" fill="#4aff8b"/>
-    <text x="80" y="-58" text-anchor="middle" font-family="monospace" font-size="8" fill="#4aff8b" font-weight="bold">AI</text>
-    <text x="80" y="-70" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">pedals · drafts</text>
+    <rect x="65" y="-52" width="30" height="6" rx="3" fill="#3ddc84"/>
+    <text x="80" y="-58" text-anchor="middle" font-family="monospace" font-size="8" fill="#3ddc84" font-weight="bold">AI</text>
+    <text x="80" y="-70" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">pedals · drafts</text>
     {/* Chain connecting both */}
     <ellipse cx="-80" cy="40" rx="12" ry="12" fill="none" stroke="#c8a84a" stroke-width="1.5"/>
     <ellipse cx="80" cy="40" rx="12" ry="12" fill="none" stroke="#c8a84a" stroke-width="1.5"/>
@@ -229,75 +221,36 @@ AI is not appropriate when:
   </g>
   {/* Workflow labels along the road */}
   <g transform="translate(360,400)">
-    <text x="-250" y="0" font-family="monospace" font-size="7" fill="#4a9eff">suggest</text>
-    <text x="-150" y="0" font-family="monospace" font-size="7" fill="#4aff8b">draft</text>
-    <text x="-50" y="0" font-family="monospace" font-size="7" fill="#4a9eff">review</text>
-    <text x="50" y="0" font-family="monospace" font-size="7" fill="#4aff8b">monitor</text>
-    <text x="150" y="0" font-family="monospace" font-size="7" fill="#4a9eff">decide</text>
-    <text x="230" y="0" font-family="monospace" font-size="7" fill="#4aff8b">automate</text>
+    <text x="-250" y="0" font-family="monospace" font-size="7" fill="#62d2bd">suggest</text>
+    <text x="-150" y="0" font-family="monospace" font-size="7" fill="#3ddc84">draft</text>
+    <text x="-50" y="0" font-family="monospace" font-size="7" fill="#62d2bd">review</text>
+    <text x="50" y="0" font-family="monospace" font-size="7" fill="#3ddc84">monitor</text>
+    <text x="150" y="0" font-family="monospace" font-size="7" fill="#62d2bd">decide</text>
+    <text x="230" y="0" font-family="monospace" font-size="7" fill="#3ddc84">automate</text>
   </g>
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">TANDEM BICYCLE</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Human steers direction; AI provides power — both pedal the same chain</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">augment · draft · monitor · automate</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">TANDEM BICYCLE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Human steers direction; AI provides power — both pedal the same chain</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">augment · draft · monitor · automate</text>
 </svg>
 <figcaption>A tandem bicycle: the human rider sits at the back with the handlebars — they steer direction and make decisions. The AI sits at the front seat — it provides pedaling power (drafting, monitoring, automating). Both riders share the same chain, representing the shared workflow. The road beneath shows the alternating human-AI collaboration pattern.</figcaption>
 </figure>
 
-The most effective AI applications keep humans in the loop where their judgment matters most:
-
-### Augmentation patterns
-
-**AI suggests, human decides.** The model provides recommendations or rankings; the human reviews and acts. This works well for tasks like document triage, risk scoring, and anomaly detection.
-
-**AI drafts, human edits.** The model generates a first version; the human refines it. This works for report generation, data entry assistance, and communication drafting.
-
-**AI monitors, human investigates.** The model watches for anomalies or threshold breaches; the human investigates alerts. This works for fraud detection, system monitoring, and quality control.
-
-**AI automates, human audits.** The model handles routine cases end-to-end; the human reviews a sample and handles exceptions. This works for high-volume, low-risk processes.
-
-### Design principles
-
-**Define the handoff.** For each workflow, specify exactly when control passes between human and AI, what information is transferred, and what happens when the AI is uncertain.
-
-**Design for failure.** AI models will make mistakes. Design workflows that contain errors: human review for high-stakes decisions, automated validation for structured outputs, feedback loops for continuous improvement.
-
-**Manage expectations.** Communicate AI capabilities honestly. Overpromising creates distrust when the model fails. Set expectations using concrete examples of what the model can and cannot do.
-
 ## Success metrics for AI features
 
-AI features need specific metrics:
-
-- **Task-level accuracy**. What percentage of AI outputs are correct? Measure against human-labeled ground truth.
-- **Time saved**. How much faster is the human-AI workflow compared to the human-only baseline?
-- **Coverage**. What percentage of cases can the AI handle? What falls through to human handling?
-- **User trust**. Do users actually use the AI feature? Do they override it frequently?
-- **Business impact**. Does the AI feature contribute to the business outcomes defined in the engagement?
+A high acceptance rate can hide a slow review. Time the whole ticket, including the search for supporting documents, and sample accepted drafts for errors that reached customers.
 
 ## Enterprise AI considerations
 
-Enterprise AI differs from consumer AI:
-
-- **Data sensitivity**. Enterprise data is often confidential. Model training, inference, and data handling must comply with the customer's data governance policies.
-- **Auditability**. Enterprises need to explain AI decisions to regulators, auditors, and affected parties. Design for explainability from the start.
-- **Integration**. AI features must integrate with existing enterprise systems, workflows, and security controls.
-- **Change management**. Introducing AI changes how people work. This requires training, communication, and gradual rollout.
+Try a query for a case outside the agent's team. Even a title in the search results can disclose a customer's identity. Apply the caller's permissions before the retriever passes text to the model.
 
 ## Choose a bounded first slice
 
-A pilot should exercise one complete user outcome, not a collection of disconnected AI features. Pick a narrow case with an identifiable user, permitted input data, a measurable current baseline, and a safe way to handle uncertainty. Follow it end to end: data enters through an approved boundary, the model produces a typed proposal, deterministic checks validate it, a person or authorized system decides what happens next, and telemetry records the result.
-
-Use a conventional workflow when the steps and decision rules are known. Add an agent only when the task needs flexible interpretation or selection among tools that cannot be represented cleanly as a fixed sequence. For an agent, expose a small allow-list of tools with typed inputs and bounded effects. Enforce authorization in the tool or system of record; a prompt is not an access-control boundary. Require explicit approval for consequential writes, and make retries idempotent or reconcilable before allowing them.
-
-An agent loop has more than one failure point: the model may choose an inappropriate tool, arguments may be invalid, a tool may return stale or partial data, and a retry may repeat a side effect. Treat tool output as untrusted input and validate it before it enters the next step. Set maximum turns, time, token/tool budgets, and explicit stop conditions. Use idempotency keys or a reconciliation step for writes; a timeout does not tell the caller whether a remote write succeeded. Restrict each tool to the minimum identity and records needed, and re-check authorization at execution time. Red-team indirect prompt injection in retrieved pages and files, because untrusted content can attempt to steer tool use even when the system prompt is sound.
-
-Use a fixed workflow for deterministic, auditable sequences; a single model call for bounded interpretation; and an agent only when runtime tool choice adds measured value. More autonomy means a larger action space and harder-to-predict paths, so raise monitoring, approval, and rollback requirements with the potential impact. Do not equate an agent's ability to call a tool with permission to perform the business action.
-
-Invoice review requires extraction of supplier, amount and purchase-order references, validation against approved records and routing of mismatches to authorized reviewers. Keep payment and approval within existing controls unless the policy owner explicitly authorizes automation. Measure time per case, match quality by case type, exception rate, corrections, latency and cost. Retain manual fallback and stop thresholds. Expand scope after real users complete the slice and failure recovery is demonstrated.
+Pilot one reply type with a known group of agents. Leave the ordinary editor available so they can finish a ticket when retrieval times out.
 
 ## Use AI tools as an engineering assistant
 
-AI tools can speed up discovery and implementation, but generated work is a proposal that must pass the same controls as human-authored work. Use a bounded workflow: state the task and repository or dataset context, restrict tool access, inspect the diff or query, run independent checks, and record what evidence supports acceptance. Do not paste customer secrets or regulated data into an unapproved tool.
+Ask the assistant to write a test for a missing policy date. Run it against the old code first. If it passes, check whether the assertion ever reaches the branch that sends the reply.
 
 | Engineering task | Useful assistance | Required verification |
 |---|---|---|
@@ -305,5 +258,3 @@ AI tools can speed up discovery and implementation, but generated work is a prop
 | Code and tests | Draft a small function, migration, or test case with independent expected behavior; explain unfamiliar code | Review every change, run tests and static checks, inspect security and error paths, and test against real interface contracts |
 | Documentation | Draft a runbook, change note, or schema description from approved source material | Verify every operational step, link, version, owner, and limitation against the system |
 | Prototypes | Generate a first UI or integration slice to test a user question | Exercise empty, error, permission, and recovery states; label shortcuts; do not treat generated UI as proof of usability |
-
-Keep risky operations behind human review and version control. Treat generated outputs as untrusted input: the model may omit a constraint, invent an API, or write a test that agrees with its own faulty implementation. The benefit comes from shortening the draft cycle while preserving independent verification, not from removing engineering judgment.

@@ -1,8 +1,12 @@
 {
   "term": "Client Engagement",
-  "definition": "The practice of building productive working relationships with customers to understand their needs and deliver solutions that create value.",
+  "definition": "Working with the customer through delivery. Ask an operator to demonstrate a failed case, agree on a fix with the owner and return to see whether it worked.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "客户交互",
-  "definition_zh": "与客户建立和维护有效工作关系的过程，包括需求理解、期望管理和持续沟通。"
+  "definition_zh": "围绕交付和客户持续协作。请操作员重现失败案例，和负责人商定改法，再回现场验证效果。",
+  "relatedLessons": [
+    "discovery-process",
+    "stakeholder-mapping"
+  ]
 }

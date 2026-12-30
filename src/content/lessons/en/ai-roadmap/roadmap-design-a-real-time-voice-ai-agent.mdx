@@ -9,19 +9,9 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-cascaded-
 status: reviewed
 ---
 
-## Underlying mechanism
+Trace caller audio from transport to VAD, streaming ASR, event-based turn controller, model/tool runtime, TTS and playback. Partial ASR can revise digits; commit validated final order ID before authorized lookup. Normalize spoken IDs digitwise, track played audio and cancel generations on barge-in. Test inbound/outbound, packet loss, interruptions and tool failures with timestamped recordings.
 
 A real-time voice system continuously captures audio, detects turns, recognizes speech or consumes audio directly, selects responses/actions and streams speech. Media, inference and business transaction lifecycles are separate. End-to-end requirements include interruption, fallback and state integrity.
-
-## Customer decision and evidence
-
-For appointment scheduling, prototype read-only availability, streaming speech and human handoff before confirmed writes. Measure audible latency, exact date/identity, confirmed booking and duplicate effects. Allocate capacity to media, model and tool dependencies separately.
-
-## Decision checkpoint
-
-Design artifact — Draw media path, turn state machine, identity/authorization boundary, tool transaction flow and tracing. For each transition define deadline and recovery. Validate actual audio and downstream outcome together.
-
-## Common questions and worked examples
 
 On-device complete voice pipelines can be feasible for narrow tasks using suitable small ASR/LLM/TTS and hardware; high-quality open-domain workload may need server resources. VAD alone is not the only possible local component. Browser/mobile WebRTC often fits real-time media, server WebSocket may be appropriate.
 
@@ -29,10 +19,11 @@ Codec example 16 kHz mono 16-bit PCM uses 32 kB/s before transport; compression 
 
 Voice alone is weak authentication due to replay/cloning; caller ID alone also insufficient. Enforce approved independent auth and transactional checks. Compare architectural candidates on actual field accuracy, audible latency, safety and full cost.
 
+For appointment scheduling, prototype read-only availability, streaming speech and human handoff before confirmed writes. Measure audible latency, exact date/identity, confirmed booking and duplicate effects. Allocate capacity to media, model and tool dependencies separately.
 
-## Applied example verification
+## Design artifact
 
-- Trace caller audio from transport to VAD, streaming ASR, event-based turn controller, model/tool runtime, TTS and playback. Partial ASR can revise digits; commit validated final order ID before authorized lookup. Normalize spoken IDs digitwise, track played audio and cancel generations on barge-in. Test inbound/outbound, packet loss, interruptions and tool failures with timestamped recordings.
+Draw media path, turn state machine, identity/authorization boundary, tool transaction flow and tracing. For each transition define deadline and recovery. Validate actual audio and downstream outcome together.
 
 ## References
 

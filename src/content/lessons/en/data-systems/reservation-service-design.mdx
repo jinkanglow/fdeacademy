@@ -1,0 +1,114 @@
+---
+title: Design a Reservation Service
+description: Resolve competing holds, late payments and duplicate callbacks for a limited pool of training seats.
+section: data-systems
+order: 16
+difficulty: advanced
+estimatedMinutes: 11
+related: [api-design-patterns, data-intensive-systems, database-internals-and-distributed-storage]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="rsv-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="rsv-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+  </defs>
+  <ellipse cx="360" cy="420" rx="300" ry="35" fill="#081012" opacity="0.4"/>
+  {/* FRONT DESK — large isometric counter */}
+  <g transform="translate(360,340)">
+    <path d="M-200,-15 L0,-75 L200,-15 L0,45 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-200,-15 L-200,10 L0,70 L0,45 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M200,-15 L200,10 L0,70 L0,45 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    {/* Desk surface details */}
+    <path d="M-120,-10 L0,-45 L120,-10 L0,25 Z" fill="#2a4a3a" stroke="#1e3a2e" stroke-width="0.3"/>
+  </g>
+  {/* KEY BOARD — behind counter, left */}
+  <g transform="translate(180,200)">
+    {/* Board */}
+    <path d="M-45,-50 L0,-70 L45,-50 L0,-30 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M-45,-50 L-45,40 L0,60 L0,-30 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.5"/>
+    <path d="M45,-50 L45,40 L0,60 L0,-30 Z" fill="#2a2018" stroke="#3a2820" stroke-width="0.5"/>
+    {/* Key hooks — grid pattern */}
+    <circle cx="-25" cy="-38" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="-10" cy="-42" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="5" cy="-46" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="20" cy="-44" r="3" fill="#345258" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="-25" cy="-22" r="3" fill="#345258" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="-10" cy="-26" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="5" cy="-30" r="3" fill="#345258" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="20" cy="-28" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="-25" cy="-6" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="-10" cy="-10" r="3" fill="#345258" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="5" cy="-14" r="3" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="20" cy="-12" r="3" fill="#345258" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="78" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.3">KEY BOARD</text>
+    <text x="0" y="90" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">● available ● held</text>
+  </g>
+  {/* CALENDAR — on desk, right side */}
+  <g transform="translate(460,260)">
+    <path d="M-35,0 L0,-14 L35,0 L0,14 Z" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    {/* Calendar grid */}
+    <line x1="-20" y1="4" x2="20" y2="-4" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="-20" y1="8" x2="20" y2="0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="-10" y1="-4" x2="-10" y2="10" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="0" y1="-7" x2="0" y2="7" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="10" y1="-10" x2="10" y2="4" stroke="#c0b8a8" stroke-width="0.3"/>
+    {/* Marked dates */}
+    <circle cx="-5" cy="1" r="2" fill="#62d2bd" opacity="0.6"/>
+    <circle cx="5" cy="-2" r="2" fill="#ff7a5c" opacity="0.6"/>
+    {/* Spiral binding */}
+    <ellipse cx="-25" cy="-4" rx="2" ry="4" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <ellipse cx="-15" cy="-7" rx="2" ry="4" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="28" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">CALENDAR</text>
+  </g>
+  {/* BELL — on counter */}
+  <g transform="translate(360,280)">
+    <ellipse cx="0" cy="2" rx="12" ry="5" fill="#a08030" stroke="#806020" stroke-width="0.4"/>
+    <path d="M-10,0 C-10,-12 10,-12 10,0" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    <circle cx="0" cy="-14" r="3" fill="#ffe87a" opacity="0.6"/>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">HOTEL FRONT DESK</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Request → Hold → Pay → Confirm → Release</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">hold · confirm · expire</text>
+</svg>
+<figcaption>Reservations as a hotel front desk: the key board tracks which seats are available (brass) or held (dark), the calendar marks booking windows, and the bell signals when a hold expires and the seat returns to the board.</figcaption>
+</figure>
+
+A customer offers 40 seats in a training session. A learner can hold one seat for five minutes while paying. The business needs a reliable answer when a payment arrives after the seat has been offered to someone else.
+
+## Define the promise
+
+At most 40 seats can be held or confirmed at any time. A learner who retries the same booking must see the same reservation. Agree with finance that a late payment for a released seat triggers a refund. Show the learner the deadline and the current payment state.
+
+## Protect the last seat
+
+Store one row per seat with its current reservation ID, state and expiry. Keep the reservation history separately. In one transaction, claim a free seat and create the reservation. A conditional update must still find the seat free when it runs. If another request won, try another seat or return sold out. Use a unique request ID scoped to the learner to recognize retries.
+
+Keep the payment call outside the transaction. Pass the reservation ID to the payment provider and authenticate callbacks. Record each provider payment ID once. Confirm only if the seat still belongs to that reservation and the hold is valid according to the database clock.
+
+## Resolve the race
+
+| Event | Expected result |
+| --- | --- |
+| A holds the last seat until 10:05 | The seat is unavailable to B. |
+| The expiry job runs at 10:05 | Release only a matching, expired hold. |
+| B claims the seat at 10:06 | The seat now belongs to B. |
+| A's payment arrives at 10:07 | Keep B's hold and record a refund for A. |
+| The provider repeats A's callback | Return the recorded outcome without creating another refund. |
+
+Persist the refund instruction with the payment decision. A worker sends it with a stable refund ID and reconciles uncertain responses against the provider. Give support staff a list of unresolved payments with reservation IDs and ages.
+
+## Adapt the design to reserved tickets
+
+A theatre sells numbered seats. A group wants four adjacent seats in row C. The seating map can be cached, but the hold request must name the show and all four seat IDs. Lock the rows in seat order and claim them together. If one is unavailable, release the transaction and offer another block.
+
+After payment, issue one ticket per confirmed seat. A venue scanner checks the ticket against the show and atomically records admission. Test two simultaneous scans at different doors. Only one should admit the holder. A cancelled ticket must fail even when the seating map still shows the old sale.
+
+## Test the design
+
+Run 100 simultaneous requests for the final seat. Check that one succeeds. Repeat with a callback and expiry job racing at the deadline. Then interrupt the refund worker after the provider accepts the request. Verify one refund after recovery and compare the payment ledger with the provider's records.
+
+**Deliverable.** Show the customer the state transitions, the deadline rule and the reconciliation report. Ask finance to approve the maximum time a refund can remain unresolved.

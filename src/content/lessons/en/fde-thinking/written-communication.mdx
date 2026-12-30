@@ -9,7 +9,69 @@ related: [executive-communication, knowledge-management]
 status: reviewed
 ---
 
-Write the artifact that lets somebody act when the author is absent. Decision records preserve the reason and trade-off, status reports identify deviations and owners, and operating documents explain recovery.
+Could the on-call engineer use your note at 2 a.m. without calling you? Put the decision next to its rationale and the next action next to its owner.
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="wc-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <linearGradient id="wc-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a4a38"/><stop offset="100%" stop-color="#3a2a1a"/></linearGradient>
+    <linearGradient id="wc-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a2a2e"/><stop offset="100%" stop-color="#081012"/></linearGradient>
+  </defs>
+  {/* BASE */}
+  <g transform="translate(360,410)">
+    <ellipse cx="0" cy="10" rx="200" ry="28" fill="#081012" opacity="0.4"/>
+    <path d="M-140,0 L0,-42 L140,0 L0,42 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-140,0 L-140,10 L0,52 L0,42 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M140,0 L140,10 L0,52 L0,42 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+  {/* PRESS FRAME — left upright */}
+  <rect x="180" y="100" width="12" height="300" fill="url(#wc-metal)" stroke="#1a2a2e" stroke-width="0.5"/>
+  {/* PRESS FRAME — right upright */}
+  <rect x="528" y="100" width="12" height="300" fill="url(#wc-metal)" stroke="#1a2a2e" stroke-width="0.5"/>
+  {/* Top crossbar */}
+  <rect x="180" y="95" width="360" height="14" rx="2" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+  {/* TYPE BED — the content blocks */}
+  <g transform="translate(360,220)">
+    <path d="M-140,-20 L0,-55 L140,-20 L0,15 Z" fill="#243438" stroke="#345258" stroke-width="0.8"/>
+    {/* Type blocks */}
+    <rect x="-110" y="-28" width="65" height="14" rx="1" fill="#2e4448" stroke="#62d2bd" stroke-width="0.4"/>
+    <text x="-78" y="-18" text-anchor="middle" fill="#62d2bd" font-size="6" font-family="monospace">CONCLUSION</text>
+    <rect x="-35" y="-38" width="65" height="14" rx="1" fill="#2e4448" stroke="#3ddc84" stroke-width="0.4"/>
+    <text x="-3" y="-28" text-anchor="middle" fill="#3ddc84" font-size="6" font-family="monospace">EVIDENCE</text>
+    <rect x="40" y="-28" width="55" height="14" rx="1" fill="#2e4448" stroke="#c8a84a" stroke-width="0.4"/>
+    <text x="68" y="-18" text-anchor="middle" fill="#c8a84a" font-size="6" font-family="monospace">ACTION</text>
+  </g>
+  {/* PRESS ROLLER — reader's attention (top-down) */}
+  <g transform="translate(360,170)">
+    <ellipse cx="0" cy="0" rx="120" ry="12" fill="#345258" stroke="#4a7078" stroke-width="1"/>
+    <ellipse cx="0" cy="-3" rx="120" ry="10" fill="#3e6068" stroke="#4a7078" stroke-width="0.5"/>
+    <text x="0" y="25" text-anchor="middle" fill="#4a7078" font-size="6" font-family="monospace">↓ READER ATTENTION ↓</text>
+  </g>
+  {/* INK TRAY — specificity */}
+  <g transform="translate(260,330)">
+    <path d="M-50,-8 L0,-20 L50,-8 L0,4 Z" fill="url(#wc-ink)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-50,-8 L-50,0 L0,12 L0,4 Z" fill="#081012" stroke="#1a2a2e" stroke-width="0.3"/>
+    <path d="M50,-8 L50,0 L0,12 L0,4 Z" fill="#0d1a1e" stroke="#1a2a2e" stroke-width="0.3"/>
+    <text x="0" y="22" text-anchor="middle" fill="#4a7078" font-size="6" font-family="monospace">SPECIFICITY</text>
+  </g>
+  {/* PAPER OUTPUT — formatted document */}
+  <g transform="translate(470,320)">
+    <rect x="-30" y="-40" width="60" height="80" rx="1" fill="#f0e8d0" stroke="#c8a84a" stroke-width="0.4"/>
+    <line x1="-22" y1="-30" x2="22" y2="-30" stroke="#345258" stroke-width="0.6"/>
+    <line x1="-22" y1="-22" x2="15" y2="-22" stroke="#345258" stroke-width="0.4" opacity="0.5"/>
+    <line x1="-22" y1="-16" x2="20" y2="-16" stroke="#345258" stroke-width="0.4" opacity="0.5"/>
+    <line x1="-22" y1="-6" x2="22" y2="-6" stroke="#345258" stroke-width="0.6"/>
+    <line x1="-22" y1="2" x2="10" y2="2" stroke="#345258" stroke-width="0.4" opacity="0.5"/>
+    <line x1="-22" y1="8" x2="18" y2="8" stroke="#345258" stroke-width="0.4" opacity="0.5"/>
+    <line x1="-22" y1="18" x2="22" y2="18" stroke="#c8a84a" stroke-width="0.6"/>
+    <text x="0" y="52" text-anchor="middle" fill="#4a7078" font-size="6" font-family="monospace">DOCUMENT</text>
+  </g>
+  {/* Title */}
+  <text x="360" y="55" text-anchor="middle" fill="#62d2bd" font-size="11" font-family="monospace" opacity="0.9">Letterpress — Conclusion First</text>
+</svg>
+<figcaption style="font-size:0.85rem;color:#4a7078;margin-top:0.5rem">A printing press — type blocks hold conclusion, evidence and action; the roller represents the reader's top-down attention</figcaption>
+</figure>
 
 ## Principles
 

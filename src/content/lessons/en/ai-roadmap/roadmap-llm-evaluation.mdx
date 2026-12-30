@@ -9,24 +9,16 @@ related: [evaluation-security-and-adaptation, model-monitoring, roadmap-llm-as-a
 status: reviewed
 ---
 
-## Underlying mechanism
+Construct stratified held-out tasks with reference answers where applicable, executable checks and human rubrics for open-ended output. Lexical overlap penalizes valid paraphrase; judge scores need human calibration. Compare versions on identical cases with paired uncertainty estimates and cost; monitor contamination, subgroup failures and safety regressions.
 
 Evaluation specifies task, inputs, expected outputs, metrics and acceptable failure. Exact match, rubric-based ratings and executable verification suit different tasks. Generic benchmarks may not represent enterprise workloads.
-
-## Customer decision and evidence
-
-For a contract QA pilot, sample by document type, language, risk and access scope; label authorized evidence and required claims. Compare baseline on paired examples with uncertainty. Gate release on critical slices and cost/latency.
-
-## Decision checkpoint
-
-Statistical check — Report sample size and interval or bootstrap uncertainty per critical slice. Evaluate matched cases; repeated tuning on evaluation examples requires a fresh held-out set for release confidence.
-
-## Common questions and worked examples
 
 BLEU emphasizes n-gram precision with brevity adjustment, ROUGE often overlap recall-oriented, while BERTScore compares contextual token embeddings; none alone verifies factual correctness. Benchmark high score may be contaminated by training or fail customer distribution. Contamination includes exact or near-duplicate evaluation examples in training/tuning, invalidating generalization evidence.
 
 Evaluate before launch, on releases and production drift; track quality, latency, cost, safety and abstention. Example paired 100 tasks baseline 72 correct, candidate 80; inspect which examples changed and estimate paired uncertainty, critical categories separately. Use executable metrics when exact outputs, calibrated human/rubric where open-ended.
 
-## Applied example verification
+For a contract QA pilot, sample by document type, language, risk and access scope; label authorized evidence and required claims. Compare baseline on paired examples with uncertainty. Gate release on critical slices and cost/latency.
 
-- Construct stratified held-out tasks with reference answers where applicable, executable checks and human rubrics for open-ended output. Lexical overlap penalizes valid paraphrase; judge scores need human calibration. Compare versions on identical cases with paired uncertainty estimates and cost; monitor contamination, subgroup failures and safety regressions.
+## Statistical check
+
+Report sample size and interval or bootstrap uncertainty per critical slice. Evaluate matched cases; repeated tuning on evaluation examples requires a fresh held-out set for release confidence.

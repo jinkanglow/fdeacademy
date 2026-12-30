@@ -9,24 +9,16 @@ related: [ai-governance, evaluation-security-and-adaptation, roadmap-prompt-inje
 status: reviewed
 ---
 
-## Underlying mechanism
+Wrap a support model with input risk checks, independent authorization, typed tool validation and output PII detection. Keyword lists and regex miss paraphrases and produce false positives; evaluate multilingual/benign cases on precision and recall. Validate business facts against authoritative records before action.
 
 Guardrails include input screening, context restrictions, output validation and execution policy. Classifiers and rules provide partial detection, while authorization and business invariants must be enforced at effect boundaries. False blocks also cost users.
-
-## Customer decision and evidence
-
-For refunds, validate identity, amount and policy in deterministic backend code, then confirm effects. Test prompt attacks and legitimate edge requests; measure blocked harmful actions and false refusals. Route uncertain cases to appropriate review.
-
-## Decision checkpoint
-
-Layer test — Use intentionally malformed outputs, restricted records and valid allowed requests. Measure false blocks and missed risks by layer, and verify sensitive writes remain blocked even when classifier fails.
-
-## Common questions and worked examples
 
 Guardrails may include model training/refusal and external input/output validators; application checks are separate from base model. Banned words miss paraphrases and block harmless uses, so classify against policy and enforce effects independently. No guardrail makes open-ended model completely safe.
 
 Checks add latency, which can be parallelized for independent stages or use deterministic fast checks; blocked pre-inference request need not reach main model, depending on pipeline. Example input authorization, context scope, output schema/grounding and tool policy: each test intentionally invalid and legitimate edge cases. Measure false blocks, missed risk and p95, and keep deterministic permissions fail-closed.
 
-## Applied example verification
+For refunds, validate identity, amount and policy in deterministic backend code, then confirm effects. Test prompt attacks and legitimate edge requests; measure blocked harmful actions and false refusals. Route uncertain cases to appropriate review.
 
-- Wrap a support model with input risk checks, independent authorization, typed tool validation and output PII detection. Keyword lists and regex miss paraphrases and produce false positives; evaluate multilingual/benign cases on precision and recall. Validate business facts against authoritative records before action.
+## Layer test
+
+Use intentionally malformed outputs, restricted records and valid allowed requests. Measure false blocks and missed risks by layer, and verify sensitive writes remain blocked even when classifier fails.

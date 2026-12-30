@@ -9,19 +9,9 @@ related: [model-engineering, model-selection-and-inference, roadmap-decoding-tra
 status: reviewed
 ---
 
-## Underlying mechanism
+For one query with scaled scores 0 and ln(3), softmax weights are 0.25 and 0.75. Values (4,0) and (0,8) yield output (1,6). Each head learns distinct projections; heads need not correspond to named linguistic concepts. Verify mask, normalization and concatenation dimensions.
 
 Project representations to queries, keys and values. Scores from scaled query-key dot products are masked and normalized, then weighted values are combined. Different heads can learn distinct patterns; weights are internal computations, not causal explanations.
-
-## Customer decision and evidence
-
-For two allowed keys with scores 2 and 0, softmax weights are about 0.881 and 0.119. A masked future key receives zero weight. Test evidence location and context effects rather than treating attention heatmaps as proof.
-
-## Decision checkpoint
-
-Mechanism check — Causal mask removes disallowed positions before softmax rather than after value mixing. Incorrect masking can leak future targets in training; inspect attention masks and shifted examples.
-
-## Common questions and worked examples
 
 Self-attention draws Q/K/V from the same sequence; cross-attention uses queries from one stream and keys/values from another. Transformer training computes many token positions in parallel subject to masks; autoregressive generation still sequential. A token can attend to itself when masks permit.
 
@@ -29,7 +19,7 @@ For scores [1,0,-1] across permitted keys, softmax≈[.665,.245,.090]; if third 
 
 Masks and positional encodings determine allowed relations. Test future leakage by altering future labels and asserting earlier causal predictions stay unchanged.
 
-### Reproducible calculation and test
+## Run the calculation
 
 Mask a future key before normalizing, then mix allowed value vectors.
 
@@ -45,6 +35,8 @@ assert weights[2] == 0
 assert isclose(result, 2.46211715726)
 ```
 
-## Applied example verification
+For two allowed keys with scores 2 and 0, softmax weights are about 0.881 and 0.119. A masked future key receives zero weight. Test evidence location and context effects rather than treating attention heatmaps as proof.
 
-- For one query with scaled scores 0 and ln(3), softmax weights are 0.25 and 0.75. Values (4,0) and (0,8) yield output (1,6). Each head learns distinct projections; heads need not correspond to named linguistic concepts. Verify mask, normalization and concatenation dimensions.
+## Mechanism check
+
+Causal mask removes disallowed positions before softmax rather than after value mixing. Incorrect masking can leak future targets in training; inspect attention masks and shifted examples.

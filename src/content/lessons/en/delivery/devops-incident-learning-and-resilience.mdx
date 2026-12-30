@@ -9,6 +9,73 @@ related: [devops-operational-readiness-and-oncall, change-program-and-competency
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="il-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="il-red" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#ff7a5c"/><stop offset="100%" stop-color="#cc4433"/></linearGradient>
+    <filter id="il-glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* BASE PLATE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="25" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-55 L280,0 L0,55 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,63 L0,55 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,63 L0,55 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* ALARM BELL — large fire station bell */}
+  <g transform="translate(260,180)">
+    {/* Bell body */}
+    <ellipse cx="0" cy="0" rx="55" ry="28" fill="#c8a84a" stroke="#806020" stroke-width="1"/>
+    <ellipse cx="0" cy="-8" rx="50" ry="25" fill="#a08030" stroke="#806020" stroke-width="0.5"/>
+    <ellipse cx="0" cy="-15" rx="40" ry="20" fill="#c8a84a"/>
+    <ellipse cx="0" cy="-20" rx="25" ry="12" fill="#a08030"/>
+    {/* Clapper */}
+    <line x1="0" y1="-20" x2="0" y2="10" stroke="#806020" stroke-width="2"/>
+    <circle cx="0" cy="12" r="6" fill="#806020" stroke="#5a4015" stroke-width="0.5"/>
+    {/* Mount bracket */}
+    <rect x="-8" y="-40" width="16" height="20" rx="2" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Alert ring effect */}
+    <ellipse cx="0" cy="0" rx="70" ry="35" fill="none" stroke="#ff7a5c" stroke-width="1" opacity="0.4"/>
+    <ellipse cx="0" cy="0" rx="85" ry="42" fill="none" stroke="#ff7a5c" stroke-width="0.5" opacity="0.2"/>
+    <text x="0" y="55" text-anchor="middle" font-family="monospace" font-size="8" fill="#ff7a5c" font-weight="bold">INCIDENT ALERT</text>
+  </g>
+
+  {/* LOG BOOK — large leather-bound incident log */}
+  <g transform="translate(500,260)">
+    {/* Book cover */}
+    <path d="M-50,-10 L0,-35 L50,-10 L0,15 Z" fill="#4a3028" stroke="#2a1810" stroke-width="0.5"/>
+    <path d="M-50,-10 L-50,10 L0,35 L0,15 Z" fill="#3a2820" stroke="#2a1810" stroke-width="0.5"/>
+    <path d="M50,-10 L50,10 L0,35 L0,15 Z" fill="#2a1810" stroke="#2a1810" stroke-width="0.5"/>
+    {/* Open pages */}
+    <path d="M-40,-5 L0,-25 L0,0 L-40,20 Z" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <path d="M0,-25 L40,-5 L40,20 L0,0 Z" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="0" y1="-25" x2="0" y2="0" stroke="#6a5040" stroke-width="1"/>
+    {/* Log entries */}
+    <line x1="-35" y1="2" x2="-5" y2="-9" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-35" y1="6" x2="-5" y2="-5" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-35" y1="10" x2="-5" y2="-1" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="-35" y1="14" x2="-20" y2="8" stroke="#ff7a5c" stroke-width="0.6"/>
+    <line x1="5" y1="-18" x2="35" y2="-7" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="5" y1="-14" x2="35" y2="-3" stroke="#8a8070" stroke-width="0.4"/>
+    <line x1="5" y1="-10" x2="35" y2="1" stroke="#8a8070" stroke-width="0.4"/>
+    {/* Timeline markers */}
+    <circle cx="-38" cy="14" r="2" fill="#ff7a5c"/>
+    <circle cx="37" cy="-7" r="2" fill="#3ddc84"/>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078">INCIDENT LOG</text>
+  </g>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">FIRE STATION ALARM</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Detect → Respond → Review → Improve defenses</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">detect · learn · strengthen</text>
+</svg>
+<figcaption>Incident learning as a fire station: the brass alarm bell rings when conditions combine into failure, alert rings ripple outward. The incident log book records what happened, what people knew, why decisions made sense, and what defenses to improve — just culture turns incidents into system learning.</figcaption>
+</figure>
+
 ## Incidents expose interacting conditions
 
 Complex systems fail through combinations of normal decisions, latent weaknesses, unexpected demand and changing dependencies. A post-incident review should reconstruct what happened, what people knew at each point, why decisions made sense then, what defenses failed and which conditions can be improved. A just culture supports candid reporting while retaining accountability for deliberate violations and unsafe behavior. Blame-free inquiry does not remove the need for objective evidence or responsible action.
@@ -25,11 +92,7 @@ A knowledge assistant depends on a vector service. Hypothesis: when retrieval ti
 
 After a real incident, compare design expectations with actual observed actions. If responders needed credentials unavailable during incident, fix just-in-time access and drill. Do not assign "be more careful" as the primary corrective action. Measure detection, restoration, repeat failure and system-level improvements.
 
-## Judgment checkpoint
-
 A team boasts zero incidents. Check whether reporting is safe and whether low-severity signals are visible. Encourage early reporting and controlled learning, preserve incident severity criteria, and avoid incentives to hide failures.
-
-## Case analysis and visual interpretation
 
 - **Chapter 4 · 01** — Build safety culture by making risk reporting welcome, reserving improvement time and turning defects into experiments and reusable checks. Westrum's typology is about information handling: test whether bad news travels to people who can act, cooperation occurs and lessons spread. Classifying a company from one survey is unreliable. Practice recovery in bounded conditions and measure action effectiveness.
 
@@ -42,9 +105,6 @@ A team boasts zero incidents. Check whether reporting is safe and whether low-se
 - **Chapter 19 · 02** — Learn from weak signals and controlled failure. Define near-miss reporting, severity and response. In isolated test, simulate dependency timeout and verify bounded retry, fallback, alerts and recovery; game day tests human coordination. Production fault injection needs authorized scope, abort, blast radius and recovery evidence. Track repeat failure.
 
 - **Chapter 19 · 03** — CSG outage case illustrates response capacity limits and multiple perspectives. Form incident roles, shared state and synchronized evidence; after restoration interview participants and identify failed defenses/communication. Rehearse revised plans and verify detection, mitigation and user recovery; avoid a single hindsight explanation.
-
-## Paragraph-level engineering judgments
-
 
 ### Chapter 4
 

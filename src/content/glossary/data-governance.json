@@ -1,8 +1,12 @@
 {
   "term": "Data Governance",
-  "definition": "The policies, processes, and standards that ensure data is accurate, secure, accessible, and used responsibly across an organization.",
+  "definition": "Who can change a customer record, who can read it and when must it be deleted? Data governance assigns these decisions and sets rules for quality and use.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "数据治理",
-  "definition_zh": "确保组织数据的质量、安全性、可用性和合规性的策略、流程和标准体系。"
+  "definition_zh": "谁能修改客户记录，谁能查看，何时必须删除？数据治理把这些决定落实到具体负责人，并规定数据质量和使用要求。",
+  "relatedLessons": [
+    "data-quality-management",
+    "enterprise-security"
+  ]
 }

@@ -9,19 +9,9 @@ related: [model-runtime-and-adaptation, model-deployment, roadmap-llm-inference-
 status: reviewed
 ---
 
-## Underlying mechanism
+Prefill computes contextual representations and KV for prompt positions in parallel subject to causal masking; decode appends one generated position per iteration. TTFT 300 ms, 101 output tokens and TPOT 20 ms yield roughly 2.3 s completion. Compare short/long inputs, warm prefixes and decode batches, recording queue time separately.
 
 Prefill processes input positions together and builds KV state, often compute-intensive for long prompts. Decode emits tokens sequentially, frequently limited by weight/KV memory bandwidth at small batches. Workload shapes determine actual bottleneck.
-
-## Customer decision and evidence
-
-A service with long documents and short outputs may have high TTFT but low decode duration; lengthy generation shows the reverse. Track both and optimize prompt budget, attention kernels or decode batching based on measured breakdown.
-
-## Decision checkpoint
-
-Measurement — Time queue start, prefill completion, first token and end token separately. Compute inter-token distribution across concurrent users; distinguish timeout before generation from slow decode.
-
-## Common questions and worked examples
 
 Prefill and decode typically use same weights with different execution shape; disaggregated workers may run separate replicas/parallel configurations. Decode often dominates long responses due to sequential steps, but very long prompts may dominate first-token latency. KV cache stores past K/V, not old queries in common causal attention; new token Q/K/V still computed.
 
@@ -29,10 +19,11 @@ Speculative exact variants preserve target distribution, throughput depends acce
 
 Compare concurrent long prompt plus short requests to isolate interference.
 
+A service with long documents and short outputs may have high TTFT but low decode duration; lengthy generation shows the reverse. Track both and optimize prompt budget, attention kernels or decode batching based on measured breakdown.
 
-## Applied example verification
+## Measurement
 
-- Prefill computes contextual representations and KV for prompt positions in parallel subject to causal masking; decode appends one generated position per iteration. TTFT 300 ms, 101 output tokens and TPOT 20 ms yield roughly 2.3 s completion. Compare short/long inputs, warm prefixes and decode batches, recording queue time separately.
+Time queue start, prefill completion, first token and end token separately. Compute inter-token distribution across concurrent users; distinguish timeout before generation from slow decode.
 
 ## References
 

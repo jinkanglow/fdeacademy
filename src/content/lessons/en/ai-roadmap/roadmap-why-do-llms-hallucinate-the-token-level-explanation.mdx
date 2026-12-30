@@ -9,24 +9,16 @@ related: [model-engineering, model-selection-and-inference, roadmap-lost-in-the-
 status: reviewed
 ---
 
-## Underlying mechanism
+Compare a known synthetic catalog record with an intentionally absent record. Sample repeatedly and record token entropy, factual errors and abstentions. Sharp distributions can still be wrong; autoregressive early commitments constrain later tokens. Retrieve evidence, require record IDs, permit abstention and use a deterministic calculator for arithmetic. Test unsupported citations and contradictions independently of fluency.
 
 Next-token training rewards common continuations, not independent verification of factual claims. A model may confidently produce a plausible but unsupported token; uncertainty can be poorly calibrated. Missing evidence, conflicting evidence and poor reasoning are different mechanisms.
-
-## Customer decision and evidence
-
-Ask a policy question with and without authoritative passage. Label each claim against evidence. If retrieval is missing, repair it; if evidence exists but claim fails, validate generation or use deterministic extraction. Never infer truth from fluent wording.
-
-## Decision checkpoint
-
-Acceptance criterion — Unsupported claim rate, source correctness and valid abstention must be tracked independently of answer fluency. A system that answers every unanswerable question is failing the evidence contract.
-
-## Common questions and worked examples
 
 Hallucination is unsupported or incorrect output, not necessarily intentional deception; the model's token objective does not provide evidence awareness by default. Names, dates, citations, numbers and tail facts are common high-risk fields but generalized prose may also be wrong. A probability distribution may be diffuse or confident in a false continuation; logprobs and hedging are unreliable factual detectors without calibration.
 
 Greedy/zero temperature commonly selects the most likely continuation, even if mistaken. Retrieval, tools, verification and abstention reduce risk but cannot guarantee zero errors for unrestricted tasks. Test factual claims against source passages, require authoritative lookup of identifiers and exact computations, and report valid abstention separately from factual accuracy.
 
-## Applied example verification
+Ask a policy question with and without authoritative passage. Label each claim against evidence. If retrieval is missing, repair it; if evidence exists but claim fails, validate generation or use deterministic extraction. Never infer truth from fluent wording.
 
-- Compare a known synthetic catalog record with an intentionally absent record. Sample repeatedly and record token entropy, factual errors and abstentions. Sharp distributions can still be wrong; autoregressive early commitments constrain later tokens. Retrieve evidence, require record IDs, permit abstention and use a deterministic calculator for arithmetic. Test unsupported citations and contradictions independently of fluency.
+## Acceptance criterion
+
+Unsupported claim rate, source correctness and valid abstention must be tracked independently of answer fluency. A system that answers every unanswerable question is failing the evidence contract.

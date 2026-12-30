@@ -1,0 +1,15 @@
+export const roadmapStages = [
+  ['Machine learning foundations', '机器学习基础'],
+  ['Language model internals', '语言模型底层机制'],
+  ['Model selection', '模型选型'],
+  ['Prompt and context engineering', '提示与上下文工程'],
+  ['Retrieval and evidence', '检索与证据工程'],
+  ['Agents and integration', '智能体与工具集成'],
+  ['Agentic engineering', '智能体工程实践'],
+  ['Evaluation and observability', '评估与可观测性'],
+  ['Safety and security', '安全与可信'],
+  ['Inference latency and cost', '推理延迟与成本'],
+  ['Model adaptation', '模型适配'],
+  ['System design and infrastructure', '系统设计与基础设施'],
+  ['Real-time voice systems', '实时语音系统'],
+];

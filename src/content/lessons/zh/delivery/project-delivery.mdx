@@ -6,12 +6,14 @@ order: 1
 difficulty: intermediate
 estimatedMinutes: 12
 related: [change-management, continuous-optimization, risk-management, agile-uncertainty-and-lifecycle, agile-fde-delivery-case]
-status: demonstration
+status: reviewed
 ---
 
-每个交付阶段都必须消除具体的不确定性。调研确定优先级与责任，验证测试具有代表性的纵向切片，发布需要运维证据证明客户能接管结果。
+理赔试点每次演示都通过了。周一上班，第一位理赔员却打不开案件。上线前谁负责验证生产权限？
 
 ## 可靠性与安全工程学习路径
+
+从理赔员的访问失败入手。多少次读取失败才要叫醒值班人员？哪些日志能定位被拒请求，又不会暴露理赔内容？
 
 - [SRE服务级工程与错误预算政策](/zh/learn/delivery/sre-slo-engineering)
 - [多时间窗错误预算燃烧率告警](/zh/learn/delivery/sre-multiwindow-burn-alerting)
@@ -41,6 +43,8 @@ status: demonstration
 
 ## DevOps工程学习路径
 
+沿流水线追踪一次角色映射变更，找出上一次理赔员还能打开案件的版本。
+
 - [DevOps底层机制：流动、反馈与学习](/zh/learn/delivery/devops-three-ways-and-flow)
 - [价值流映射与DevOps转型](/zh/learn/delivery/devops-value-stream-transformation)
 - [康威定律、团队设计与运行责任](/zh/learn/delivery/devops-organization-and-operating-model)
@@ -58,10 +62,11 @@ status: demonstration
 - [持续安全与软件供应链完整性](/zh/learn/delivery/devops-continuous-security-and-supply-chain)
 - [部署管线治理与持续合规保障](/zh/learn/delivery/devops-pipeline-governance-and-compliance)
 - [FDE DevOps综合实战：从变更到可靠结果](/zh/learn/delivery/devops-fde-delivery-simulation)
-
 - [DevOps约束、安全模式与运行权衡](/zh/learn/delivery/devops-constraints-and-operational-patterns)
 
 ## 项目管理学习路径
+
+把身份管理团队的审批日期写进计划。要是延期，谁能调整试点时间？
 
 - [项目整合、治理与收益所有权](/zh/learn/delivery/project-integration-and-governance)
 - [范围、需求与验收控制](/zh/learn/delivery/project-scope-and-requirements)
@@ -77,39 +82,30 @@ status: demonstration
 
 ## 敏捷交付学习路径
 
-从[生命周期选型](/zh/learn/delivery/agile-uncertainty-and-lifecycle)开始，再学习[团队设计](/zh/learn/delivery/agile-team-design)、[精益流动](/zh/learn/delivery/agile-flow-and-kanban)、[交付实践](/zh/learn/delivery/agile-delivery-practices)、[工程质量](/zh/learn/delivery/agile-engineering-quality)、[度量预测](/zh/learn/delivery/agile-measurement)、[组织就绪](/zh/learn/delivery/agile-organizational-change)、[合同治理](/zh/learn/delivery/agile-contracts-and-governance)及[规模化选型](/zh/learn/delivery/agile-scaling-and-frameworks)。最后在[FDE交付实战](/zh/learn/delivery/agile-fde-delivery-case)综合应用判断。
+第一轮请一位理赔员处理一件测试案件。评审时决定是增加角色，还是先修好现有权限。
+
+- [生命周期选型](/zh/learn/delivery/agile-uncertainty-and-lifecycle)
+- [团队设计](/zh/learn/delivery/agile-team-design)
+- [精益流动](/zh/learn/delivery/agile-flow-and-kanban)
+- [交付实践](/zh/learn/delivery/agile-delivery-practices)
+- [工程质量](/zh/learn/delivery/agile-engineering-quality)
+- [度量预测](/zh/learn/delivery/agile-measurement)
+- [组织就绪](/zh/learn/delivery/agile-organizational-change)
+- [合同治理](/zh/learn/delivery/agile-contracts-and-governance)
+- [规模化选型](/zh/learn/delivery/agile-scaling-and-frameworks)
+- [FDE交付实战](/zh/learn/delivery/agile-fde-delivery-case)
 
 ## 企业环境中的敏捷交付
 
-FDE 工作天然具有敏捷性：迭代推进、适应新信息、增量交付。但企业环境增加了纯敏捷方法未涉及的约束：
-
-- **治理要求** — 变更顾问委员会、安全审查、合规检查点
-- **干系人预期** — 高管期望里程碑承诺，而非冲刺速度图表
-- **集成依赖** — 你的时间表取决于其他团队的系统和排期
-- **变更窗口** — 生产部署可能被限制在特定时间
-
-应调整敏捷实践以适应这些约束，而非对抗它们。以映射到业务成果的里程碑进行规划，而非仅关注技术可交付物。
+每周演示能早点暴露权限缺口。需要安全团队拍板的那次评审，提前约好审核人。
 
 ## 里程碑规划
 
-有效的里程碑具备以下特征：
-
-- **基于成果** — "用户能快50%地处理理赔"，而非"理赔处理模块完成"
-- **可演示** — 每个里程碑产出干系人可看到和评估的东西
-- **增量叠加** — 每个里程碑建立在前一个基础上，创造累积价值
-- **有时限** — 考虑了依赖和风险的合理时间表
-
-FDE 项目的典型里程碑计划：
-
-1. **发现完成** — 问题已理解，成功标准已达成共识，方案路线已验证
-2. **原型已验证** — 核心功能以真实数据演示，干系人反馈已纳入
-3. **MVP 已部署** — 最小可行方案已上线，初始用户群在使用
-4. **全面推广** — 方案部署给所有用户，运维流程已建立
-5. **价值已证明** — 成功标准已衡量并向干系人报告
+把“权限配置完成”改成客户能现场验证的测试。理赔员能打开分配给自己的案件，访问隔壁团队的案件时被拒绝。
 
 ## 用阶段门槛管理不确定性
 
-将项目分为范围界定、验证和交付三个阶段。阶段是决策点，不是固定时长的流程仪式。只有在获得下一步投入所需的证据后才继续；否则应缩小范围、解决依赖问题或停止。
+试点评审时要求看两次读取的结果。只验证登录成功，代价最高的越权风险还没测。
 
 | 阶段 | 核心问题 | 退出证据 |
 |---|---|---|
@@ -117,47 +113,22 @@ FDE 项目的典型里程碑计划：
 | 验证 | 小范围方案能满足质量和运营约束吗？ | 代表性案例通过约定评测、失败与回退路径经过演练、用户确认适配度，且集成与安全负责人认可部署方案 |
 | 交付 | 客户能安全运行并持续改进吗？ | 分阶段发布、监控与回滚、运营负责人、培训与支持路径、结果复盘，以及交接和产品经验记录 |
 
-演示只能证明某个切片的表现，不代表可以自动进入下一阶段。验证门槛应测试真实工作流案例和约束，而不能只看演示用的顺利路径。交付时要同时看见两类结果：客户获得受支持的解决方案和明确的责任交接；产品团队可能识别出可复用模式。复用前必须评审，默认不能把客户数据或特定政策行为带入共享产品。
-
 ## 将证据与责任写入交付约定
 
-固定费用里程碑将交付风险分配给实施团队；按工时计费使范围不确定性可见，但客户承担更多成本风险。按结果付费需要基线、归因方法及可控指标，因为客户采用率和外部变化能够独立于软件质量影响结果。在团队承诺投入资源前，约定依赖、验收条件、批准日期与变更条款。
-
-采购方必须预留内部资源处理访问、领域审核、安全与运维。在交付约定中明确定制集成代码、配置、评测数据、维护及退出资料的归属。分别对产品变更和客户专属扩展作出决策，确保各自有责任人及升级路径。
+约定谁提供测试账号，谁验收审计输出。请客户签字前，先把证据放进验收记录。
 
 ## 协调并行交付流
 
-并行工作只有在接口和集成时点明确时才会加快交付。按稳定边界拆分工作流，例如数据访问、服务契约、用户工作流和运维。每条流指定一位负责到底的负责人、明确依赖、约定契约，并在最终期限前设置集成检查点。关键路径要与局部任务完成情况分开跟踪。尽早集成一条薄的端到端切片；否则各流单独完成后，仍可能在标识符、schema、权限或错误行为上互不兼容。依赖延迟时，明确决定是按契约使用替身、调整顺序、缩小范围还是升级处理。替身只能证明协作和接口形状，不能证明真实依赖可用。
+身份团队准备账号时，界面团队可以用测试数据开发。现在就对齐角色名，周五两边才能跑同一个测试。
 
 ## 风险管理
 
-尽早识别风险并主动管理：
-
-**技术风险** — 集成失败、性能问题、数据质量问题。通过尽早用真实数据原型验证和测试来缓解。
-
-**组织风险** — 干系人变动、优先级调整、预算削减。通过广泛的干系人参与和定期价值沟通来缓解。
-
-**采纳风险** — 用户抵制新方案、培训不足、变化太突然。通过早期用户参与和渐进推广来缓解。
-
-**依赖风险** — 外部团队、供应商交付物、基础设施申请。通过尽早识别和并行工作路径来缓解。
-
-维护风险登记表，每周审查，无法自行缓解的风险及时升级。
+账号晚到怎么办？预留第二个评审时段，在培训团队安排人手前定好推迟试点的决策时间。
 
 ## 质量保障
 
-FDE 工作中的质量有两个维度：
-
-**技术质量** — 经过测试、安全、可维护且性能良好的代码。使用自动化测试、代码审查和安全扫描。
-
-**方案质量** — 解决客户问题的软件。通过用户测试、干系人评审和对照成功标准的衡量来验证。
-
-两个维度必须在整个交付过程中保持。为速度牺牲技术质量会制造后续拖慢进度的问题。忽视方案质量意味着交付了无人使用的软件。
+撤掉角色后直接访问案件网址。界面上按钮藏起来了，评审也过了，接口却可能照样返回记录。
 
 ## 交付沟通
 
-让干系人保持知情而不被信息淹没：
-
-- **每周状态更新** 给赞助人和管理层——完成了什么、下一步是什么、需要关注什么
-- **演示会议** 在每个里程碑——展示可用软件、收集反馈
-- **风险升级** 当需要帮助时——具体说明需要什么、何时需要
-- **回顾** 在阶段边界——什么有效、什么无效、需要改变什么
+给项目负责人写一条能直接处理的请求。“周四中午前需要两个生产测试账号。过了这个时间，首班试点就得改到周一。”

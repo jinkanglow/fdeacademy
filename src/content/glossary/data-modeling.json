@@ -1,8 +1,12 @@
 {
   "term": "Data Modeling",
-  "definition": "Defining the structure, relationships, and constraints of data to support application requirements and analytical needs.",
+  "definition": "Defining how records relate and which values they can hold. An order can have several lines, but each line must belong to one order.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "数据建模",
-  "definition_zh": "定义和组织数据元素及其相互关系的过程，为数据库设计和系统集成提供蓝图。"
+  "definition_zh": "规定记录间的关系和取值约束。一张订单可以有多行，每行只能属于一张订单。",
+  "relatedLessons": [
+    "domain-driven-design",
+    "data-engineering-fundamentals"
+  ]
 }

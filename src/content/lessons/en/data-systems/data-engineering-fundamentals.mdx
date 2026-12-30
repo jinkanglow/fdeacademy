@@ -12,50 +12,50 @@ status: reviewed
 Design data engineering backward from the decision or action it serves. At every stage from source generation to serving, preserve identity, timing, meaning and access. Make recovery possible within retention constraints so that failures do not become permanent discrepancies.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="de-pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="de-pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
     <linearGradient id="de-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
-    <linearGradient id="de-liquid" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a9eff" stop-opacity="0.4"/><stop offset="100%" stop-color="#2a5e9e" stop-opacity="0.2"/></linearGradient>
+    <linearGradient id="de-liquid" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#62d2bd" stop-opacity="0.4"/><stop offset="100%" stop-color="#1a7a7a" stop-opacity="0.2"/></linearGradient>
     <filter id="de-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
 
   {/* BASE PLATE */}
   <g transform="translate(360,420)">
-    <ellipse cx="0" cy="10" rx="310" ry="28" fill="#080c12" opacity="0.4"/>
-    <path d="M-290,0 L0,-72 L290,0 L0,72 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-290,0 L-290,10 L0,82 L0,72 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M290,0 L290,10 L0,82 L0,72 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
-    <circle cx="-250" cy="-8" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
-    <circle cx="250" cy="-8" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <ellipse cx="0" cy="10" rx="310" ry="28" fill="#081012" opacity="0.4"/>
+    <path d="M-290,0 L0,-72 L290,0 L0,72 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-290,0 L-290,10 L0,82 L0,72 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M290,0 L290,10 L0,82 L0,72 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="-250" cy="-8" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="250" cy="-8" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
   </g>
 
   {/* RAW INPUT HOPPER — left side, source data intake */}
   <g transform="translate(100,250)">
     {/* Hopper body (truncated pyramid) */}
-    <path d="M-30,-60 L0,-75 L30,-60 L20,0 L0,10 L-20,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M30,-60 L20,0 L40,10 L50,-50 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,-60 L0,-75 L30,-60" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,-60 L0,-75 L30,-60 L20,0 L0,10 L-20,0 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M30,-60 L20,0 L40,10 L50,-50 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,-60 L0,-75 L30,-60" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Raw material (orange chunks) */}
-    <rect x="-10" y="-65" width="6" height="4" rx="1" fill="#ff6b4a" opacity="0.7" transform="rotate(-10,-7,-63)"/>
-    <rect x="2" y="-68" width="5" height="4" rx="1" fill="#ff6b4a" opacity="0.6" transform="rotate(5,4,-66)"/>
-    <rect x="-5" y="-58" width="7" height="4" rx="1" fill="#ff6b4a" opacity="0.8"/>
+    <rect x="-10" y="-65" width="6" height="4" rx="1" fill="#ff7a5c" opacity="0.7" transform="rotate(-10,-7,-63)"/>
+    <rect x="2" y="-68" width="5" height="4" rx="1" fill="#ff7a5c" opacity="0.6" transform="rotate(5,4,-66)"/>
+    <rect x="-5" y="-58" width="7" height="4" rx="1" fill="#ff7a5c" opacity="0.8"/>
     {/* Outlet pipe */}
-    <rect x="-5" y="5" width="10" height="20" rx="2" fill="url(#de-pipe)" stroke="#1e2430" stroke-width="0.5"/>
-    <ellipse cx="0" cy="5" rx="7" ry="3.5" fill="#354050" stroke="#1e2430" stroke-width="0.3"/>
-    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">SOURCE</text>
+    <rect x="-5" y="5" width="10" height="20" rx="2" fill="url(#de-pipe)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <ellipse cx="0" cy="5" rx="7" ry="3.5" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.3"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078">SOURCE</text>
   </g>
 
   {/* FILTER VESSEL 1 — cylindrical with mesh screen */}
   <g transform="translate(230,230)">
     {/* Cylinder body */}
-    <rect x="-18" y="-50" width="36" height="70" rx="4" fill="url(#de-pipe)" stroke="#1e2430" stroke-width="0.5"/>
-    <ellipse cx="0" cy="-50" rx="18" ry="8" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
-    <ellipse cx="0" cy="20" rx="18" ry="8" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-18" y="-50" width="36" height="70" rx="4" fill="url(#de-pipe)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <ellipse cx="0" cy="-50" rx="18" ry="8" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    <ellipse cx="0" cy="20" rx="18" ry="8" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Mesh screen lines */}
-    <line x1="-14" y1="-30" x2="14" y2="-30" stroke="#4a5a6e" stroke-width="0.3" stroke-dasharray="2,2"/>
-    <line x1="-14" y1="-20" x2="14" y2="-20" stroke="#4a5a6e" stroke-width="0.3" stroke-dasharray="2,2"/>
-    <line x1="-14" y1="-10" x2="14" y2="-10" stroke="#4a5a6e" stroke-width="0.3" stroke-dasharray="2,2"/>
+    <line x1="-14" y1="-30" x2="14" y2="-30" stroke="#3e6068" stroke-width="0.3" stroke-dasharray="2,2"/>
+    <line x1="-14" y1="-20" x2="14" y2="-20" stroke="#3e6068" stroke-width="0.3" stroke-dasharray="2,2"/>
+    <line x1="-14" y1="-10" x2="14" y2="-10" stroke="#3e6068" stroke-width="0.3" stroke-dasharray="2,2"/>
     {/* Flanges */}
     <ellipse cx="0" cy="-50" rx="20" ry="4" fill="url(#de-brass)" stroke="#806020" stroke-width="0.4"/>
     <ellipse cx="0" cy="20" rx="20" ry="4" fill="url(#de-brass)" stroke="#806020" stroke-width="0.4"/>
@@ -63,10 +63,10 @@ Design data engineering backward from the decision or action it serves. At every
     <circle cx="-16" cy="-50" r="1.5" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
     <circle cx="16" cy="-50" r="1.5" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
     {/* Pressure gauge */}
-    <circle cx="22" cy="-20" r="6" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.4"/>
-    <line x1="22" y1="-20" x2="25" y2="-24" stroke="#4aff8b" stroke-width="0.6"/>
-    <circle cx="22" cy="-20" r="1" fill="#4aff8b"/>
-    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">FILTER</text>
+    <circle cx="22" cy="-20" r="6" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.4"/>
+    <line x1="22" y1="-20" x2="25" y2="-24" stroke="#3ddc84" stroke-width="0.6"/>
+    <circle cx="22" cy="-20" r="1" fill="#3ddc84"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#3e6068">FILTER</text>
   </g>
 
   {/* CONNECTING PIPES with flow */}
@@ -82,20 +82,20 @@ Design data engineering backward from the decision or action it serves. At every
     <path d="M530,195 L590,210" fill="none" stroke="url(#de-pipe)" stroke-width="6" stroke-linecap="round"/>
     {/* Flow arrows (glowing) */}
     <g filter="url(#de-glow)">
-      <polygon points="165,258 172,254 168,262" fill="#4a9eff" opacity="0.6"/>
-      <polygon points="290,234 297,230 293,238" fill="#4a9eff" opacity="0.6"/>
-      <polygon points="445,208 452,204 448,212" fill="#4aff8b" opacity="0.6"/>
-      <polygon points="560,202 567,206 558,208" fill="#4aff8b" opacity="0.6"/>
+      <polygon points="165,258 172,254 168,262" fill="#62d2bd" opacity="0.6"/>
+      <polygon points="290,234 297,230 293,238" fill="#62d2bd" opacity="0.6"/>
+      <polygon points="445,208 452,204 448,212" fill="#3ddc84" opacity="0.6"/>
+      <polygon points="560,202 567,206 558,208" fill="#3ddc84" opacity="0.6"/>
     </g>
   </g>
 
   {/* HEAT EXCHANGER / TRANSFORMER — center */}
   <g transform="translate(370,210)">
     {/* Shell body */}
-    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,0 L-30,40 L0,55 L0,15 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M30,0 L30,40 L0,55 L0,15 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,0 L-30,40 L0,55 L0,15 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M30,0 L30,40 L0,55 L0,15 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Internal coil (visible through top) */}
     <path d="M-15,2 C-10,-5 10,-5 15,2 C10,8 -10,8 -15,2" fill="none" stroke="#c8a84a" stroke-width="1" opacity="0.5"/>
     <path d="M-12,6 C-7,-1 7,-1 12,6 C7,12 -7,12 -12,6" fill="none" stroke="#c8a84a" stroke-width="1" opacity="0.4"/>
@@ -105,48 +105,48 @@ Design data engineering backward from the decision or action it serves. At every
     {/* Handwheel */}
     <ellipse cx="0" cy="-30" rx="8" ry="3" fill="none" stroke="#a08030" stroke-width="1.5"/>
     <line x1="0" y1="-33" x2="0" y2="-27" stroke="#a08030" stroke-width="1"/>
-    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">TRANSFORM</text>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="7" fill="#3e6068">TRANSFORM</text>
   </g>
 
   {/* DISTILLATION COLUMN — tall vessel */}
   <g transform="translate(500,160)">
-    <rect x="-15" y="-80" width="30" height="100" rx="4" fill="url(#de-pipe)" stroke="#1e2430" stroke-width="0.5"/>
-    <ellipse cx="0" cy="-80" rx="15" ry="6" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
-    <ellipse cx="0" cy="20" rx="15" ry="6" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="-15" y="-80" width="30" height="100" rx="4" fill="url(#de-pipe)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <ellipse cx="0" cy="-80" rx="15" ry="6" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    <ellipse cx="0" cy="20" rx="15" ry="6" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Tray levels */}
-    <line x1="-12" y1="-60" x2="12" y2="-60" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="-12" y1="-40" x2="12" y2="-40" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="-12" y1="-20" x2="12" y2="-20" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="-12" y1="0" x2="12" y2="0" stroke="#4a5a6e" stroke-width="0.5"/>
+    <line x1="-12" y1="-60" x2="12" y2="-60" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="-12" y1="-40" x2="12" y2="-40" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="-12" y1="-20" x2="12" y2="-20" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="-12" y1="0" x2="12" y2="0" stroke="#3e6068" stroke-width="0.5"/>
     {/* Level indicators */}
     <rect x="-12" y="-38" width="24" height="16" rx="1" fill="url(#de-liquid)" stroke="none"/>
     <rect x="-12" y="-18" width="24" height="16" rx="1" fill="url(#de-liquid)" stroke="none"/>
     {/* Top vent */}
-    <rect x="-3" y="-90" width="6" height="12" rx="1" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.3"/>
-    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">ENRICH</text>
+    <rect x="-3" y="-90" width="6" height="12" rx="1" fill="#345258" stroke="#1a2a2e" stroke-width="0.3"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#3e6068">ENRICH</text>
   </g>
 
   {/* CLEAN PRODUCT TANK — right side */}
   <g transform="translate(620,230)">
-    <path d="M-28,0 L0,-14 L28,0 L0,14 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-28,0 L-28,35 L0,49 L0,14 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M28,0 L28,35 L0,49 L0,14 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-28,0 L0,-14 L28,0 L0,14 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-28,0 L0,-14 L28,0 L0,14 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-28,0 L-28,35 L0,49 L0,14 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M28,0 L28,35 L0,49 L0,14 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-28,0 L0,-14 L28,0 L0,14 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Clean product indicator (blue glow) */}
-    <path d="M-18,4 L0,-6 L18,4 L0,14 Z" fill="#4a9eff" opacity="0.15"/>
+    <path d="M-18,4 L0,-6 L18,4 L0,14 Z" fill="#62d2bd" opacity="0.15"/>
     {/* Level sight glass */}
-    <rect x="22" y="5" width="4" height="25" rx="1" fill="#0d1117" stroke="#4a5a6e" stroke-width="0.3"/>
-    <rect x="22.5" y="12" width="3" height="15" rx="0.5" fill="#4a9eff" opacity="0.3"/>
+    <rect x="22" y="5" width="4" height="25" rx="1" fill="#0a1214" stroke="#3e6068" stroke-width="0.3"/>
+    <rect x="22.5" y="12" width="3" height="15" rx="0.5" fill="#62d2bd" opacity="0.3"/>
     {/* Outlet valve */}
     <rect x="-4" y="45" width="8" height="8" rx="1" fill="url(#de-brass)" stroke="#806020" stroke-width="0.3"/>
-    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="8" fill="#4aff8b">SERVING</text>
+    <text x="0" y="68" text-anchor="middle" font-family="monospace" font-size="8" fill="#3ddc84">SERVING</text>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 4</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">INDUSTRIAL REFINERY</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Raw data enters hopper → filtered → transformed → enriched → clean product tank</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">5 stages · valves control flow · gauges monitor pressure</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 4</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">INDUSTRIAL REFINERY</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Raw data enters hopper → filtered → transformed → enriched → clean product tank</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">5 stages · valves control flow · gauges monitor pressure</text>
 </svg>
 <figcaption>Data engineering as an industrial refinery: raw data enters the source hopper, passes through filter vessels (validation), heat exchangers (transformation), distillation columns (enrichment), and arrives in clean product tanks (serving). Valves control flow rate, gauges monitor pressure at each stage.</figcaption>
 </figure>
@@ -154,11 +154,11 @@ Design data engineering backward from the decision or action it serves. At every
 ## The lifecycle is a reasoning model
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="wtp-water" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2a5a8a"/><stop offset="100%" stop-color="#1a3a5a"/></linearGradient>
-    <linearGradient id="wtp-tank" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
-    <linearGradient id="wtp-clean" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4aff8b" stop-opacity="0.3"/><stop offset="100%" stop-color="#2a8a4a" stop-opacity="0.1"/></linearGradient>
+    <linearGradient id="wtp-tank" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <linearGradient id="wtp-clean" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3ddc84" stop-opacity="0.3"/><stop offset="100%" stop-color="#2a8a4a" stop-opacity="0.1"/></linearGradient>
   </defs>
   {/* GROUND */}
   <g transform="translate(360,410)">
@@ -166,61 +166,61 @@ Design data engineering backward from the decision or action it serves. At every
   </g>
   {/* INTAKE PIPES (Sources) */}
   <g transform="translate(60,280)">
-    <rect x="-8" y="-60" width="16" height="80" rx="3" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <ellipse cx="0" cy="-60" rx="8" ry="4" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-8" y="-60" width="16" height="80" rx="3" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <ellipse cx="0" cy="-60" rx="8" ry="4" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
     <path d="M0,-56 L0,-20" stroke="#2a5a8a" stroke-width="4" opacity="0.5"/>
-    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">SOURCES</text>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">SOURCES</text>
   </g>
   {/* Pipe from intake to settling */}
-  <line x1="68" y1="260" x2="140" y2="260" stroke="#3d4a5c" stroke-width="6"/>
+  <line x1="68" y1="260" x2="140" y2="260" stroke="#345258" stroke-width="6"/>
   <line x1="68" y1="260" x2="140" y2="260" stroke="#2a5a8a" stroke-width="3" opacity="0.4"/>
   {/* SETTLING TANK (Ingestion) */}
   <g transform="translate(190,240)">
-    <path d="M-40,-20 L0,-40 L40,-20 L0,0 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-40,-20 L-40,30 L0,50 L0,0 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M40,-20 L40,30 L0,50 L0,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-40,-20 L0,-40 L40,-20 L0,0 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-40,-20 L-40,30 L0,50 L0,0 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <path d="M40,-20 L40,30 L0,50 L0,0 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     <path d="M-35,-5 L0,-20 L35,-5 L0,10 Z" fill="url(#wtp-water)" opacity="0.6"/>
-    <text x="0" y="65" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">INGEST</text>
+    <text x="0" y="65" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">INGEST</text>
   </g>
   {/* Pipe to filter */}
-  <line x1="230" y1="250" x2="290" y2="240" stroke="#3d4a5c" stroke-width="6"/>
+  <line x1="230" y1="250" x2="290" y2="240" stroke="#345258" stroke-width="6"/>
   <line x1="230" y1="250" x2="290" y2="240" stroke="#2a5a8a" stroke-width="3" opacity="0.4"/>
   {/* FILTER BEDS (Transform) */}
   <g transform="translate(340,220)">
-    <path d="M-45,-15 L0,-35 L45,-15 L0,5 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-45,-15 L-45,25 L0,45 L0,5 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M45,-15 L45,25 L0,45 L0,5 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-45,-15 L0,-35 L45,-15 L0,5 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-45,-15 L-45,25 L0,45 L0,5 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <path d="M45,-15 L45,25 L0,45 L0,5 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Filter layers */}
-    <line x1="-35" y1="-2" x2="35" y2="-2" stroke="#5a6b80" stroke-width="0.5" opacity="0.5"/>
-    <line x1="-35" y1="6" x2="35" y2="6" stroke="#5a6b80" stroke-width="0.5" opacity="0.4"/>
-    <line x1="-35" y1="14" x2="35" y2="14" stroke="#5a6b80" stroke-width="0.5" opacity="0.3"/>
+    <line x1="-35" y1="-2" x2="35" y2="-2" stroke="#4a7078" stroke-width="0.5" opacity="0.5"/>
+    <line x1="-35" y1="6" x2="35" y2="6" stroke="#4a7078" stroke-width="0.5" opacity="0.4"/>
+    <line x1="-35" y1="14" x2="35" y2="14" stroke="#4a7078" stroke-width="0.5" opacity="0.3"/>
     <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffe87a">TRANSFORM</text>
   </g>
   {/* Pipe to reservoir */}
-  <line x1="385" y1="235" x2="440" y2="245" stroke="#3d4a5c" stroke-width="6"/>
-  <line x1="385" y1="235" x2="440" y2="245" stroke="#4aff8b" stroke-width="3" opacity="0.3"/>
+  <line x1="385" y1="235" x2="440" y2="245" stroke="#345258" stroke-width="6"/>
+  <line x1="385" y1="235" x2="440" y2="245" stroke="#3ddc84" stroke-width="3" opacity="0.3"/>
   {/* RESERVOIR (Storage/Serving) */}
   <g transform="translate(500,230)">
-    <path d="M-55,-20 L0,-45 L55,-20 L0,5 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-55,-20 L-55,35 L0,60 L0,5 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M55,-20 L55,35 L0,60 L0,5 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-55,-20 L0,-45 L55,-20 L0,5 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-55,-20 L-55,35 L0,60 L0,5 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <path d="M55,-20 L55,35 L0,60 L0,5 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     <path d="M-48,-5 L0,-25 L48,-5 L0,15 Z" fill="url(#wtp-clean)" opacity="0.8"/>
-    <text x="0" y="75" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">SERVE</text>
+    <text x="0" y="75" text-anchor="middle" font-family="monospace" font-size="7" fill="#3ddc84">SERVE</text>
   </g>
   {/* Distribution pipes out */}
-  <line x1="555" y1="250" x2="620" y2="260" stroke="#3d4a5c" stroke-width="6"/>
-  <line x1="555" y1="250" x2="620" y2="260" stroke="#4aff8b" stroke-width="3" opacity="0.3"/>
+  <line x1="555" y1="250" x2="620" y2="260" stroke="#345258" stroke-width="6"/>
+  <line x1="555" y1="250" x2="620" y2="260" stroke="#3ddc84" stroke-width="3" opacity="0.3"/>
   <g transform="translate(650,260)">
-    <rect x="-10" y="-15" width="20" height="40" rx="3" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">USERS</text>
+    <rect x="-10" y="-15" width="20" height="40" rx="3" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#3ddc84">USERS</text>
   </g>
   {/* QUALITY LAB (Governance) */}
   <g transform="translate(340,340)">
-    <path d="M-30,-12 L0,-24 L30,-12 L0,0 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-30,-12 L-30,12 L0,24 L0,0 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M30,-12 L30,12 L0,24 L0,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-30,-12 L0,-24 L30,-12 L0,0 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-30,-12 L-30,12 L0,24 L0,0 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <path d="M30,-12 L30,12 L0,24 L0,0 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Flask icon */}
-    <path d="M-4,-18 L-4,-8 L-10,-2 L10,-2 L4,-8 L4,-18 Z" fill="#2a3040" stroke="#4a9eff" stroke-width="0.5"/>
+    <path d="M-4,-18 L-4,-8 L-10,-2 L10,-2 L4,-8 L4,-18 Z" fill="#243438" stroke="#62d2bd" stroke-width="0.5"/>
     <text x="0" y="38" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a">GOVERN</text>
   </g>
   {/* Dashed lines from lab to stages */}
@@ -228,26 +228,31 @@ Design data engineering backward from the decision or action it serves. At every
   <line x1="340" y1="320" x2="340" y2="260" stroke="#c8a84a" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.4"/>
   <line x1="360" y1="330" x2="490" y2="280" stroke="#c8a84a" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.4"/>
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 2</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">DATA TREATMENT PLANT</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Raw data flows from sources through ingestion, transformation, and serving — governance oversees every stage</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">source → ingest → transform → serve</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">DATA TREATMENT PLANT</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Raw data flows from sources through ingestion, transformation, and serving — governance oversees every stage</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">source → ingest → transform → serve</text>
 </svg>
 <figcaption>The data lifecycle as a water treatment plant: raw data flows from intake pipes (sources) through settling tanks (ingestion), filter beds (transformation), and reservoirs (serving). A quality lab (governance) monitors every stage.</figcaption>
 </figure>
 
 Think in five connected stages: **generation**, **storage**, **ingestion**, **transformation**, and **serving**. Storage appears throughout: source databases, landing zones, intermediate tables, caches, and serving stores all retain data for different reasons. Stages can repeat or overlap. A pipeline is a managed path through this lifecycle, including its contracts and recovery behavior, rather than merely a scheduled script.
 
-```text
-Business activity
-  → source records/events
-  → capture and durable landing
-  → validated, modeled data
-  → serving interface
-  → decision or application action
-        ↑             quality, security, metadata, observability, orchestration
-        └──────────── feedback, correction, and replay ──────────────────────┘
-```
+import MermaidDiagram from "../../../../components/diagrams/MermaidDiagram.astro";
+
+<MermaidDiagram alt="Business activity → source records/events → capture and durable landing → validated, modeled data → serving interface → decision or application action ↺ feedback, correction, and replay. quality, security, metadata, observability, orchestration">
+{`flowchart TD
+  subgraph lifecycle [quality, security, metadata, observability, orchestration]
+    direction TB
+    A[Business activity] -->
+    B[source records/events] -->
+    C[capture and durable landing] -->
+    D[validated, modeled data] -->
+    E[serving interface] -->
+    F[decision or application action]
+    F -->|feedback, correction, and replay| A
+  end`}
+</MermaidDiagram>
 
 For each transition ask: what is the source of truth, what can be lost or delayed, what transformation changes meaning, who may access the result, and how can a consumer tell whether it is safe to use? These questions expose dependencies that a box-and-arrow diagram alone hides.
 
@@ -280,9 +285,9 @@ A watermark is a progress marker, not proof that all earlier data has arrived. U
 ## Batch, stream, ETL, and ELT describe different choices
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="bs1-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="bs1-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
   </defs>
   {/* GROUND */}
   <g transform="translate(360,420)">
@@ -290,64 +295,64 @@ A watermark is a progress marker, not proof that all earlier data has arrived. U
   </g>
   {/* === LEFT SIDE: BATCH (Freight rail yard) === */}
   {/* Rail tracks */}
-  <line x1="40" y1="340" x2="300" y2="340" stroke="#5a6b80" stroke-width="2"/>
-  <line x1="40" y1="346" x2="300" y2="346" stroke="#5a6b80" stroke-width="2"/>
+  <line x1="40" y1="340" x2="300" y2="340" stroke="#4a7078" stroke-width="2"/>
+  <line x1="40" y1="346" x2="300" y2="346" stroke="#4a7078" stroke-width="2"/>
   {/* Ties */}
   {[60,90,120,150,180,210,240,270].map((x, i) => (
     <rect key={`tie${i}`} x={x} y="338" width="4" height="10" fill="#4a3828" stroke="#2a1a0a" stroke-width="0.3"/>
   ))}
   {/* Train car body */}
   <g transform="translate(170,290)">
-    <path d="M-60,-20 L0,-40 L60,-20 L0,0 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-60,-20 L-60,25 L0,45 L0,0 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M60,-20 L60,25 L0,45 L0,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-60,-20 L0,-40 L60,-20 L0,0 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-60,-20 L-60,25 L0,45 L0,0 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <path d="M60,-20 L60,25 L0,45 L0,0 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Crates stacked in car */}
     <path d="M-40,-15 L0,-28 L40,-15 L0,-2 Z" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
     <path d="M-30,-22 L0,-32 L30,-22 L0,-12 Z" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
     <path d="M-20,-28 L0,-35 L20,-28 L0,-21 Z" fill="#806020" stroke="#604010" stroke-width="0.3"/>
     {/* Wheels */}
-    <circle cx="-40" cy="40" r="6" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <circle cx="40" cy="40" r="6" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <circle cx="-40" cy="40" r="6" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <circle cx="40" cy="40" r="6" fill="#345258" stroke="#243438" stroke-width="0.5"/>
   </g>
-  <text x="170" y="380" text-anchor="middle" font-family="monospace" font-size="9" fill="#4a9eff" font-weight="bold">BATCH</text>
-  <text x="170" y="395" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">load · wait · ship</text>
+  <text x="170" y="380" text-anchor="middle" font-family="monospace" font-size="9" fill="#62d2bd" font-weight="bold">BATCH</text>
+  <text x="170" y="395" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">load · wait · ship</text>
   {/* DIVIDER */}
-  <line x1="360" y1="200" x2="360" y2="420" stroke="#2a3040" stroke-width="1" stroke-dasharray="6,4" opacity="0.5"/>
-  <text x="360" y="195" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">vs</text>
+  <line x1="360" y1="200" x2="360" y2="420" stroke="#243438" stroke-width="1" stroke-dasharray="6,4" opacity="0.5"/>
+  <text x="360" y="195" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">vs</text>
   {/* === RIGHT SIDE: STREAM (Conveyor belt) === */}
   {/* Belt frame */}
-  <rect x="420" y="310" width="250" height="12" rx="4" fill="url(#bs1-belt)" stroke="#2a3040" stroke-width="0.5"/>
+  <rect x="420" y="310" width="250" height="12" rx="4" fill="url(#bs1-belt)" stroke="#243438" stroke-width="0.5"/>
   {/* Belt rollers */}
-  <circle cx="430" cy="316" r="8" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-  <circle cx="660" cy="316" r="8" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+  <circle cx="430" cy="316" r="8" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+  <circle cx="660" cy="316" r="8" fill="#345258" stroke="#243438" stroke-width="0.5"/>
   {/* Belt surface */}
-  <line x1="435" y1="308" x2="655" y2="308" stroke="#5a6b80" stroke-width="1"/>
+  <line x1="435" y1="308" x2="655" y2="308" stroke="#4a7078" stroke-width="1"/>
   {/* Individual items on belt */}
-  <rect x="460" y="296" width="12" height="12" rx="1" fill="#4aff8b" opacity="0.7" stroke="#2a6a4a" stroke-width="0.3"/>
-  <rect x="500" y="296" width="12" height="12" rx="1" fill="#4aff8b" opacity="0.6" stroke="#2a6a4a" stroke-width="0.3"/>
-  <rect x="540" y="296" width="12" height="12" rx="1" fill="#4aff8b" opacity="0.7" stroke="#2a6a4a" stroke-width="0.3"/>
-  <rect x="580" y="296" width="12" height="12" rx="1" fill="#4aff8b" opacity="0.5" stroke="#2a6a4a" stroke-width="0.3"/>
-  <rect x="620" y="296" width="12" height="12" rx="1" fill="#4aff8b" opacity="0.7" stroke="#2a6a4a" stroke-width="0.3"/>
+  <rect x="460" y="296" width="12" height="12" rx="1" fill="#3ddc84" opacity="0.7" stroke="#1a7a5a" stroke-width="0.3"/>
+  <rect x="500" y="296" width="12" height="12" rx="1" fill="#3ddc84" opacity="0.6" stroke="#1a7a5a" stroke-width="0.3"/>
+  <rect x="540" y="296" width="12" height="12" rx="1" fill="#3ddc84" opacity="0.7" stroke="#1a7a5a" stroke-width="0.3"/>
+  <rect x="580" y="296" width="12" height="12" rx="1" fill="#3ddc84" opacity="0.5" stroke="#1a7a5a" stroke-width="0.3"/>
+  <rect x="620" y="296" width="12" height="12" rx="1" fill="#3ddc84" opacity="0.7" stroke="#1a7a5a" stroke-width="0.3"/>
   {/* Motion arrows */}
-  <path d="M470,290 L480,286" stroke="#4aff8b" stroke-width="0.8" opacity="0.5"/>
-  <path d="M510,290 L520,286" stroke="#4aff8b" stroke-width="0.8" opacity="0.5"/>
-  <text x="545" y="380" text-anchor="middle" font-family="monospace" font-size="9" fill="#4aff8b" font-weight="bold">STREAM</text>
-  <text x="545" y="395" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">continuous · item-by-item</text>
+  <path d="M470,290 L480,286" stroke="#3ddc84" stroke-width="0.8" opacity="0.5"/>
+  <path d="M510,290 L520,286" stroke="#3ddc84" stroke-width="0.8" opacity="0.5"/>
+  <text x="545" y="380" text-anchor="middle" font-family="monospace" font-size="9" fill="#3ddc84" font-weight="bold">STREAM</text>
+  <text x="545" y="395" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">continuous · item-by-item</text>
   {/* WAREHOUSE (shared destination) */}
   <g transform="translate(360,250)">
-    <path d="M-35,-15 L0,-30 L35,-15 L0,0 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-35,-15 L-35,10 L0,25 L0,0 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M35,-15 L35,10 L0,25 L0,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <text x="0" y="-8" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">WAREHOUSE</text>
+    <path d="M-35,-15 L0,-30 L35,-15 L0,0 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-35,-15 L-35,10 L0,25 L0,0 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <path d="M35,-15 L35,10 L0,25 L0,0 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <text x="0" y="-8" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">WAREHOUSE</text>
   </g>
   {/* Arrows to warehouse */}
-  <path d="M200,280 Q280,260 345,250" fill="none" stroke="#4a9eff" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
-  <path d="M530,290 Q440,265 375,255" fill="none" stroke="#4aff8b" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <path d="M200,280 Q280,260 345,250" fill="none" stroke="#62d2bd" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <path d="M530,290 Q440,265 375,255" fill="none" stroke="#3ddc84" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 3</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">FREIGHT YARD vs CONVEYOR BELT</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Two ingestion models — both deliver to the same warehouse</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">batch interval · stream continuous</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">FREIGHT YARD vs CONVEYOR BELT</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Two ingestion models — both deliver to the same warehouse</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">batch interval · stream continuous</text>
 </svg>
 <figcaption>Batch versus streaming: a freight train car (batch) loads crates in bulk and ships on a schedule, while a conveyor belt (stream) moves individual items continuously. Both feed the same destination warehouse.</figcaption>
 </figure>
@@ -409,8 +414,6 @@ Before implementation, answer these questions:
 7. Who owns alerts, cost, backfills, and communication to downstream consumers?
 
 If these answers are unknown, that uncertainty is an engineering dependency to resolve - not a detail to hide behind a technology choice. The least complex pipeline that meets an evidenced consumer need is usually the best starting point; complexity should be added when an observed constraint requires it.
-
-## Key takeaways
 
 - Design backward from the consumer’s decision, then validate source behavior and constraints.
 - Treat the data lifecycle as connected stages with storage, governance, quality, and operations crossing all of them.

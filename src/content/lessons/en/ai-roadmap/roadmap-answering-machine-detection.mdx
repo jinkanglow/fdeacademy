@@ -9,24 +9,16 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-dtmf-in-v
 status: reviewed
 ---
 
-## Underlying mechanism
+Label human greetings, voicemail, IVR and silence; classifier output supports decision thresholds and uncertain fallback. Measure machine detection precision, human false rejection and time to decision. For voicemail, wait for supported beep/end-of-greeting signal and use minimal approved message without sensitive details.
 
 Answering-machine detection estimates whether a call connects to a human or automated greeting using duration, silence, acoustic signals and sometimes models. Outcomes are probabilistic and may take time; accuracy depends on real call distribution.
-
-## Customer decision and evidence
-
-A false machine label can hang up on a human; false human can disclose sensitive details to voicemail. Evaluate labeled greetings and define approved unknown/voicemail behavior, delay budget and retry policy.
-
-## Decision checkpoint
-
-Policy threshold — Measure human-as-machine and machine-as-human errors separately, including short/long greetings and noisy calls. Delay and disclosure risks differ; choose approved fallback for uncertainty.
-
-## Common questions and worked examples
 
 AMD may use speech/silence timing, acoustics or STT/model features; not all require transcription. Decision delay varies greeting length/provider configuration; fast classification trades accuracy and waiting. Unknown result uses approved conservative policy (human review, generic safe message or end), never sensitive disclosure.
 
 Voicemail may not beep; waiting needs deadline/other cues. Test labeled short human hello, longer human, recorded greeting, missing beep and noisy case. Measure false machine/human rates and detection time, choose policy based on customer impact and applicable outbound rules.
 
-## Applied example verification
+A false machine label can hang up on a human; false human can disclose sensitive details to voicemail. Evaluate labeled greetings and define approved unknown/voicemail behavior, delay budget and retry policy.
 
-- Label human greetings, voicemail, IVR and silence; classifier output supports decision thresholds and uncertain fallback. Measure machine detection precision, human false rejection and time to decision. For voicemail, wait for supported beep/end-of-greeting signal and use minimal approved message without sensitive details.
+## Policy threshold
+
+Measure human-as-machine and machine-as-human errors separately, including short/long greetings and noisy calls. Delay and disclosure risks differ; choose approved fallback for uncertainty.

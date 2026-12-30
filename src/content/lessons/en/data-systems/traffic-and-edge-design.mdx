@@ -1,0 +1,116 @@
+---
+title: Design Traffic Controls and Edge Delivery
+description: Size a load balancer, protect a shared dependency and keep cached responses safe.
+section: data-systems
+order: 26
+difficulty: advanced
+estimatedMinutes: 10
+related: [network-troubleshooting, api-design-patterns, systems-performance-engineering]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="trf-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="trf-light" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#ffe87a" stop-opacity="0.4"/><stop offset="100%" stop-color="#ffe87a" stop-opacity="0"/></linearGradient>
+  </defs>
+  <ellipse cx="360" cy="420" rx="300" ry="35" fill="#081012" opacity="0.4"/>
+  {/* CONTROL TOWER — center */}
+  <g transform="translate(360,180)">
+    {/* Tower base */}
+    <rect x="-15" y="0" width="30" height="120" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-12" y="5" width="24" height="115" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Tower cab */}
+    <path d="M-35,-10 L0,-30 L35,-10 L0,10 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-35,-10 L-35,15 L0,35 L0,10 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M35,-10 L35,15 L0,35 L0,10 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Windows */}
+    <rect x="-28" y="-4" width="12" height="10" rx="1" fill="#0a1a1e" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-10" y="-10" width="12" height="10" rx="1" fill="#0a1a1e" stroke="#243438" stroke-width="0.3"/>
+    <rect x="8" y="-8" width="12" height="10" rx="1" fill="#0a1a1e" stroke="#243438" stroke-width="0.3"/>
+    {/* Beacon light */}
+    <circle cx="0" cy="-35" r="6" fill="#62d2bd" opacity="0.6"/>
+    <circle cx="0" cy="-35" r="10" fill="#62d2bd" opacity="0.15"/>
+    {/* Roof */}
+    <path d="M-30,-25 L0,-40 L30,-25 L0,-10 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+  {/* SEMAPHORE SIGNALS — left side */}
+  <g transform="translate(160,250)">
+    <rect x="-3" y="-50" width="6" height="80" fill="#4a5a6a" stroke="#345258" stroke-width="0.4"/>
+    {/* Signal arm — horizontal (stop) */}
+    <rect x="3" y="-45" width="30" height="6" rx="1" fill="#ff7a5c" stroke="#c05040" stroke-width="0.4"/>
+    {/* Signal arm — angled (caution) */}
+    <rect x="3" y="-30" width="30" height="6" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.4" transform="rotate(-30,18,-27)"/>
+    {/* Signal lamp */}
+    <circle cx="0" cy="-50" r="5" fill="#ff7a5c" opacity="0.5"/>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">RATE LIMIT</text>
+  </g>
+  {/* SEMAPHORE — right side (green/go) */}
+  <g transform="translate(560,250)">
+    <rect x="-3" y="-50" width="6" height="80" fill="#4a5a6a" stroke="#345258" stroke-width="0.4"/>
+    {/* Signal arm — lowered (go) */}
+    <rect x="3" y="-45" width="30" height="6" rx="1" fill="#3ddc84" stroke="#2a9a5a" stroke-width="0.4" transform="rotate(-60,18,-42)"/>
+    <circle cx="0" cy="-50" r="5" fill="#3ddc84" opacity="0.5"/>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">PASS</text>
+  </g>
+  {/* ROUTING TRACKS — below tower */}
+  <g transform="translate(360,360)">
+    {/* Main track */}
+    <line x1="-250" y1="0" x2="250" y2="0" stroke="#4a7078" stroke-width="3"/>
+    <line x1="-250" y1="8" x2="250" y2="8" stroke="#4a7078" stroke-width="3"/>
+    {/* Cross ties */}
+    <rect x="-200" y="-2" width="4" height="12" fill="#3a2820"/>
+    <rect x="-150" y="-2" width="4" height="12" fill="#3a2820"/>
+    <rect x="-100" y="-2" width="4" height="12" fill="#3a2820"/>
+    <rect x="-50" y="-2" width="4" height="12" fill="#3a2820"/>
+    <rect x="0" y="-2" width="4" height="12" fill="#3a2820"/>
+    <rect x="50" y="-2" width="4" height="12" fill="#3a2820"/>
+    <rect x="100" y="-2" width="4" height="12" fill="#3a2820"/>
+    <rect x="150" y="-2" width="4" height="12" fill="#3a2820"/>
+    <rect x="200" y="-2" width="4" height="12" fill="#3a2820"/>
+    {/* Switch point */}
+    <circle cx="0" cy="4" r="5" fill="#c8a84a" stroke="#806020" stroke-width="0.4"/>
+    {/* Branching track */}
+    <path d="M0,4 L80,30" stroke="#4a7078" stroke-width="2.5"/>
+    <path d="M0,12 L80,38" stroke="#4a7078" stroke-width="2.5"/>
+    <path d="M0,4 L-80,30" stroke="#4a7078" stroke-width="2.5"/>
+    <path d="M0,12 L-80,38" stroke="#4a7078" stroke-width="2.5"/>
+    {/* Request packets on track */}
+    <rect x="-180" y="-6" width="14" height="8" rx="2" fill="#62d2bd" opacity="0.8"/>
+    <rect x="-120" y="-6" width="14" height="8" rx="2" fill="#62d2bd" opacity="0.6"/>
+    <rect x="80" y="-6" width="14" height="8" rx="2" fill="#3ddc84" opacity="0.7"/>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">TRAFFIC CONTROL TOWER</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Request → Route → Limit → Cache → Serve</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">balanced · throttled · cached</text>
+</svg>
+<figcaption>Traffic management as a railway control tower: the tower oversees all routing, semaphore signals enforce rate limits (red/amber) or allow passage (green), and track switches direct requests to different backend services.</figcaption>
+</figure>
+
+A training portal serves a public course catalogue and private enrolments. Peak traffic is 1,200 requests per second. Each application instance sustains 400 requests per second within the latency target.
+
+## Load balancing
+
+Three instances cover peak demand with no spare capacity. Deploy four to tolerate one loss. Route new requests to ready instances. For similar request costs, round robin is adequate. For long-lived requests, compare least active requests against measured latency.
+
+Drain an instance before maintenance. Stop new assignments and allow in-flight requests to finish within a deadline. Retry only safe operations or writes protected by a request key.
+
+**Test.** Remove one instance during a peak replay. Check the busiest instance, the 95th percentile latency and the number of duplicate enrolments. A second failure leaves capacity for only 800 requests per second.
+
+## Rate limiter
+
+The enrolment database can accept 200 writes per second. Reserve 40 for administrative corrections. Limit public writes to 160 per second across all gateways. A tenant allowance prevents one customer from consuming the whole budget. Use a shared atomic counter or allocate bounded quotas to gateways.
+
+Return 429 with a retry delay when the tenant budget is exhausted. If the limiter becomes unavailable, use a conservative local allowance whose combined maximum fits the safe budget. Recalculate it when gateways scale.
+
+**Test.** Send 300 writes per second through two gateways. Verify the aggregate limit, successful administrative writes and recovery after the burst. Count retries as traffic.
+
+## Content delivery network
+
+Cache public course images by versioned URL. At 1,000 image requests per second and a 90 percent hit rate, the origin receives about 100 requests per second. Include locale in the cache key when content differs. Keep enrolment responses private.
+
+Publish a new image under a new URL and update the catalogue. For emergency removal, purge the old object and verify the result in multiple regions.
+
+**Test.** Warm the edge cache, change the image and compare versions in two regions. Request a private page from two accounts and verify that no response crosses accounts.

@@ -1,0 +1,131 @@
+---
+title: Design Payments and Digital Wallets
+description: Trace a payment through authorization, settlement and reconciliation.
+section: data-systems
+order: 24
+difficulty: advanced
+estimatedMinutes: 14
+related: [reservation-service-design, api-design-patterns, data-intensive-systems]
+status: reviewed
+---
+
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="pay-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6a7a"/><stop offset="100%" stop-color="#345258"/></linearGradient>
+    <linearGradient id="pay-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="pay-gold" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#ffe87a" stop-opacity="0.5"/><stop offset="100%" stop-color="#c8a84a" stop-opacity="0.1"/></linearGradient>
+  </defs>
+  <ellipse cx="360" cy="420" rx="300" ry="35" fill="#081012" opacity="0.4"/>
+  {/* VAULT BODY — large isometric vault */}
+  <g transform="translate(300,260)">
+    <path d="M-100,-40 L0,-90 L100,-40 L0,10 Z" fill="#4a5a6a" stroke="#2a3a4a" stroke-width="0.5"/>
+    <path d="M-100,-40 L-100,100 L0,150 L0,10 Z" fill="#3a4a5a" stroke="#2a3a4a" stroke-width="0.5"/>
+    <path d="M100,-40 L100,100 L0,150 L0,10 Z" fill="#2a3a4a" stroke="#2a3a4a" stroke-width="0.5"/>
+    {/* Vault door — circular */}
+    <ellipse cx="-50" cy="30" rx="35" ry="40" fill="#345258" stroke="#1a2a2e" stroke-width="1"/>
+    <ellipse cx="-50" cy="30" rx="28" ry="32" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    {/* Door handle wheel */}
+    <circle cx="-50" cy="30" r="12" fill="none" stroke="#c8a84a" stroke-width="2"/>
+    <line x1="-50" y1="18" x2="-50" y2="42" stroke="#c8a84a" stroke-width="1.5"/>
+    <line x1="-62" y1="30" x2="-38" y2="30" stroke="#c8a84a" stroke-width="1.5"/>
+    {/* Deposit box grid on right face */}
+    <rect x="15" y="-20" width="20" height="12" rx="1" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.3"/>
+    <rect x="40" y="-14" width="20" height="12" rx="1" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.3"/>
+    <rect x="15" y="0" width="20" height="12" rx="1" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.3"/>
+    <rect x="40" y="6" width="20" height="12" rx="1" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.3"/>
+    <rect x="15" y="20" width="20" height="12" rx="1" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.3"/>
+    <rect x="40" y="26" width="20" height="12" rx="1" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.3"/>
+    <circle cx="32" cy="-14" r="1.5" fill="#c8a84a"/>
+    <circle cx="57" cy="-8" r="1.5" fill="#c8a84a"/>
+    <circle cx="32" cy="6" r="1.5" fill="#c8a84a"/>
+    <circle cx="57" cy="12" r="1.5" fill="#c8a84a"/>
+    <text x="0" y="168" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.3">VAULT</text>
+  </g>
+  {/* BALANCE SCALE — right side */}
+  <g transform="translate(540,250)">
+    {/* Pillar */}
+    <rect x="-4" y="-60" width="8" height="80" rx="1" fill="url(#pay-brass)" stroke="#806020" stroke-width="0.4"/>
+    {/* Beam */}
+    <line x1="-50" y1="-55" x2="50" y2="-65" stroke="#c8a84a" stroke-width="2.5"/>
+    {/* Fulcrum */}
+    <polygon points="-4,-62 4,-62 0,-68" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    {/* Left pan (heavier — authorization) */}
+    <path d="M-50,-52 L-65,-42 L-35,-42 Z" fill="none" stroke="#a08030" stroke-width="1"/>
+    <ellipse cx="-50" cy="-42" rx="16" ry="5" fill="#a08030" opacity="0.5"/>
+    <rect x="-56" y="-52" width="12" height="8" rx="1" fill="#62d2bd" opacity="0.7"/>
+    {/* Right pan (lighter — settlement) */}
+    <path d="M50,-62 L35,-52 L65,-52 Z" fill="none" stroke="#a08030" stroke-width="1"/>
+    <ellipse cx="50" cy="-52" rx="16" ry="5" fill="#a08030" opacity="0.5"/>
+    <rect x="44" y="-66" width="12" height="8" rx="1" fill="#3ddc84" opacity="0.6"/>
+    {/* Base */}
+    <ellipse cx="0" cy="22" rx="20" ry="8" fill="#345258" stroke="#1a2a2e" stroke-width="0.4"/>
+    <text x="-50" y="-30" text-anchor="middle" font-family="monospace" font-size="6" fill="#62d2bd">AUTH</text>
+    <text x="50" y="-40" text-anchor="middle" font-family="monospace" font-size="6" fill="#3ddc84">SETTLE</text>
+    <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.3">BALANCE</text>
+  </g>
+  {/* LEDGER BOOK — front */}
+  <g transform="translate(480,370)">
+    <path d="M-30,0 L0,-15 L30,0 L0,15 Z" fill="#4a3828" stroke="#3a2820" stroke-width="0.4"/>
+    <path d="M-30,0 L-30,6 L0,21 L0,15 Z" fill="#3a2820" stroke="#3a2820" stroke-width="0.4"/>
+    {/* Pages */}
+    <path d="M-25,-2 L0,-14 L25,-2 L0,10 Z" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <line x1="-15" y1="2" x2="15" y2="-6" stroke="#8a8070" stroke-width="0.3"/>
+    <line x1="-15" y1="5" x2="15" y2="-3" stroke="#8a8070" stroke-width="0.3"/>
+    <line x1="-15" y1="8" x2="10" y2="0" stroke="#8a8070" stroke-width="0.3"/>
+    <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">LEDGER</text>
+  </g>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">VAULT AND BALANCE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Authorize → Hold → Settle → Reconcile</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">idempotent · balanced · auditable</text>
+</svg>
+<figcaption>Payment processing as a vault and balance: the vault holds funds in safe deposit boxes (wallets), the balance scale weighs authorization against settlement, and the ledger records every transaction for reconciliation.</figcaption>
+</figure>
+
+A buyer clicks Pay twice after the bank times out. At 200 payments per second, the marketplace needs a way to tell support which orders failed and which still await a bank response. The merchant should receive one payment for this order.
+
+## What happens on the second click?
+
+Create a payment intent for the order, amount and currency. Store the caller's request key and a fingerprint of the input. Return the existing intent for an identical retry and reject reuse with different inputs. Commit the intent and an outbound task together. A worker uses the same provider reference on every retry.
+
+An authorization reserves funds. Capture requests collection. Settlement records the transfer. Keep these states distinct and record provider events by unique event ID. A delayed authorization event must never undo a settled payment.
+
+**Test.** Drop the response after capture. Query by provider reference before issuing another capture. Replay the settlement notification twice and compare the order, provider statement and ledger. Expect one charge and one merchant credit.
+
+### Airbnb’s lost payment response
+
+Airbnb’s payments team described a failure where a downstream operation succeeded but the caller never received the response. Its Orpheus library recorded idempotency information in the primary database. The caller saved the key before making the request and reused it on retries. A delayed replica could otherwise make a completed operation look new.
+
+**Trace a retry.** Save the key, complete the charge and interrupt the response. Restart the caller and delay replica updates. Verify that the retry finds the original operation on the primary. Then initiate a second legitimate payment for the same booking and check that it gets a different key.
+
+[Airbnb Engineering](https://medium.com/airbnb-engineering/avoiding-double-payments-in-a-distributed-payments-system-2981f6b070bb)
+
+## Account-to-account transfers
+
+For a UPI-style payment, the payer's app submits a transfer request through a payment provider. The payer authorizes it through the bank's approved flow. Store a bank reference with the transfer. A client success screen alone cannot establish settlement.
+
+If a bank response times out, show pending and poll status with bounded backoff. Reconcile unresolved references against the bank statement. A definitive rejection permits a new attempt. A pending transfer stays attached to the original reference.
+
+**Test.** Deliver a late success after the customer closes the app. Verify that the merchant sees the payment once and the customer can retrieve the receipt.
+
+### Stripe’s payment state transitions
+
+Stripe’s team found that merchants had to coordinate separate client and server states as payment methods became more varied. A PaymentMethod describes how to pay. A PaymentIntent tracks the transaction and its progress across attempts. A customer may need to take another action before processing can finish.
+
+**Follow one checkout.** Start with an intent that requires customer action. Close the browser before the customer returns. Check the current intent state on the server before fulfilment. If the attempt fails and a different method is needed, keep the order attached to the same intent.
+
+[Stripe Engineering](https://stripe.dev/blog/payment-api-design)
+
+## Digital wallet
+
+A wallet holds 80 units. Two purchases of 60 arrive concurrently. Lock the balance record or use a conditional debit in a transaction. Only one purchase can succeed. Store an immutable journal with equal debits and credits for each currency.
+
+| Entry | Debit | Credit |
+| --- | --- | --- |
+| Purchase | Buyer wallet liability 60 | Merchant payable 60 |
+| Refund | Merchant payable 60 | Buyer wallet liability 60 |
+
+A refund references the original purchase and cannot exceed the remaining refundable amount. Rebuild the balance from the journal and compare it with the stored balance. The expected result after the refund is 80.
+
+**Review.** Show finance the age of unresolved transfers, the count of mismatched references and a sample reconciliation from order to statement.

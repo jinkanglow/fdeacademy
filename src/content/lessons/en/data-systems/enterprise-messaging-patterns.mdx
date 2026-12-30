@@ -12,41 +12,41 @@ status: reviewed
 Messaging patterns are a vocabulary for recurring integration problems, not a menu to implement wholesale. Each added queue, router, transformer, or broker creates a contract, state, failure mode, and owner. Begin with the business interaction and the consequences of delay, duplication, loss, and disagreement; then choose the smallest set of patterns that makes those consequences manageable.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="em-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
-    <linearGradient id="em-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2a3040"/><stop offset="50%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="em-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
+    <linearGradient id="em-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#243438"/><stop offset="50%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
     <filter id="em-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
 
   {/* BASE */}
   <g transform="translate(360,420)">
-    <path d="M-290,0 L0,-72 L290,0 L0,72 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-290,0 L-290,10 L0,82 L0,72 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M290,0 L290,10 L0,82 L0,72 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-290,0 L0,-72 L290,0 L0,72 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-290,0 L-290,10 L0,82 L0,72 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M290,0 L290,10 L0,82 L0,72 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
   </g>
 
   {/* INTAKE HOPPER — message entry point */}
   <g transform="translate(100,220)">
-    <path d="M-25,-40 L0,-50 L25,-40 L18,0 L0,8 L-18,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M25,-40 L18,0 L35,8 L42,-32 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-25,-40 L0,-50 L25,-40" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-25,-40 L0,-50 L25,-40 L18,0 L0,8 L-18,0 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M25,-40 L18,0 L35,8 L42,-32 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-25,-40 L0,-50 L25,-40" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Envelopes dropping in */}
-    <rect x="-8" y="-42" width="10" height="7" rx="1" fill="#4a9eff" opacity="0.6" transform="rotate(-8,-3,-38)"/>
-    <rect x="2" y="-46" width="10" height="7" rx="1" fill="#4aff8b" opacity="0.5" transform="rotate(5,7,-42)"/>
-    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">INTAKE</text>
+    <rect x="-8" y="-42" width="10" height="7" rx="1" fill="#62d2bd" opacity="0.6" transform="rotate(-8,-3,-38)"/>
+    <rect x="2" y="-46" width="10" height="7" rx="1" fill="#3ddc84" opacity="0.5" transform="rotate(5,7,-42)"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">INTAKE</text>
   </g>
 
   {/* CONVEYOR BELT — main routing backbone */}
   <g>
-    <path d="M140,230 L560,230" fill="none" stroke="#3d4a5c" stroke-width="12" stroke-linecap="round"/>
+    <path d="M140,230 L560,230" fill="none" stroke="#345258" stroke-width="12" stroke-linecap="round"/>
     <path d="M140,230 L560,230" fill="none" stroke="url(#em-belt)" stroke-width="10" stroke-linecap="round"/>
     {/* Belt rollers */}
-    <ellipse cx="155" cy="230" rx="6" ry="8" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
-    <ellipse cx="350" cy="230" rx="6" ry="8" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
-    <ellipse cx="545" cy="230" rx="6" ry="8" fill="#2a3040" stroke="#4a5a6e" stroke-width="0.5"/>
+    <ellipse cx="155" cy="230" rx="6" ry="8" fill="#243438" stroke="#3e6068" stroke-width="0.5"/>
+    <ellipse cx="350" cy="230" rx="6" ry="8" fill="#243438" stroke="#3e6068" stroke-width="0.5"/>
+    <ellipse cx="545" cy="230" rx="6" ry="8" fill="#243438" stroke="#3e6068" stroke-width="0.5"/>
     {/* Belt tread marks */}
-    <g stroke="#4a5a6e" stroke-width="0.3" opacity="0.4">
+    <g stroke="#3e6068" stroke-width="0.3" opacity="0.4">
       <line x1="180" y1="225" x2="180" y2="235"/><line x1="210" y1="225" x2="210" y2="235"/>
       <line x1="240" y1="225" x2="240" y2="235"/><line x1="270" y1="225" x2="270" y2="235"/>
       <line x1="300" y1="225" x2="300" y2="235"/><line x1="330" y1="225" x2="330" y2="235"/>
@@ -56,72 +56,72 @@ Messaging patterns are a vocabulary for recurring integration problems, not a me
     </g>
     {/* Messages on belt */}
     <g filter="url(#em-glow)">
-      <rect x="195" y="220" width="14" height="9" rx="2" fill="#4a9eff" opacity="0.8"/>
-      <rect x="260" y="220" width="14" height="9" rx="2" fill="#4aff8b" opacity="0.7"/>
-      <rect x="380" y="220" width="14" height="9" rx="2" fill="#ff6b4a" opacity="0.7"/>
+      <rect x="195" y="220" width="14" height="9" rx="2" fill="#62d2bd" opacity="0.8"/>
+      <rect x="260" y="220" width="14" height="9" rx="2" fill="#3ddc84" opacity="0.7"/>
+      <rect x="380" y="220" width="14" height="9" rx="2" fill="#ff7a5c" opacity="0.7"/>
       <rect x="440" y="220" width="14" height="9" rx="2" fill="#c8a84a" opacity="0.7"/>
     </g>
   </g>
 
   {/* STAMPING STATION — adds routing headers */}
   <g transform="translate(230,180)">
-    <rect x="-12" y="-40" width="24" height="40" rx="2" fill="url(#em-steel)" stroke="#1e2430" stroke-width="0.5"/>
-    <rect x="-15" y="-45" width="30" height="8" rx="2" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    <rect x="-12" y="-40" width="24" height="40" rx="2" fill="url(#em-steel)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-15" y="-45" width="30" height="8" rx="2" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
     {/* Stamp head */}
     <rect x="-8" y="-10" width="16" height="6" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
     {/* Piston guide */}
-    <rect x="-3" y="-38" width="6" height="28" rx="1" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a5a6e">STAMP</text>
+    <rect x="-3" y="-38" width="6" height="28" rx="1" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="#3e6068">STAMP</text>
   </g>
 
   {/* PIGEON-HOLE RACK — sorting destinations */}
   <g transform="translate(500,130)">
     {/* Rack frame */}
-    <path d="M-70,-60 L0,-85 L70,-60 L70,40 L0,65 L-70,40 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-70,-60 L0,-85 L70,-60 L0,-35 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-70,-60 L0,-85 L70,-60 L70,40 L0,65 L-70,40 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-70,-60 L0,-85 L70,-60 L0,-35 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Slots row 1 */}
-    <rect x="-55" y="-45" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
-    <rect x="-28" y="-52" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
-    <rect x="-1" y="-59" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    <rect x="-55" y="-45" width="22" height="18" rx="1" fill="#0a1214" stroke="#345258" stroke-width="0.3"/>
+    <rect x="-28" y="-52" width="22" height="18" rx="1" fill="#0a1214" stroke="#345258" stroke-width="0.3"/>
+    <rect x="-1" y="-59" width="22" height="18" rx="1" fill="#0a1214" stroke="#345258" stroke-width="0.3"/>
     {/* Slots row 2 */}
-    <rect x="-55" y="-20" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
-    <rect x="-28" y="-27" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
-    <rect x="-1" y="-34" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    <rect x="-55" y="-20" width="22" height="18" rx="1" fill="#0a1214" stroke="#345258" stroke-width="0.3"/>
+    <rect x="-28" y="-27" width="22" height="18" rx="1" fill="#0a1214" stroke="#345258" stroke-width="0.3"/>
+    <rect x="-1" y="-34" width="22" height="18" rx="1" fill="#0a1214" stroke="#345258" stroke-width="0.3"/>
     {/* Slots row 3 */}
-    <rect x="-55" y="5" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
-    <rect x="-28" y="-2" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
-    <rect x="-1" y="-9" width="22" height="18" rx="1" fill="#0d1117" stroke="#3d4a5c" stroke-width="0.3"/>
+    <rect x="-55" y="5" width="22" height="18" rx="1" fill="#0a1214" stroke="#345258" stroke-width="0.3"/>
+    <rect x="-28" y="-2" width="22" height="18" rx="1" fill="#0a1214" stroke="#345258" stroke-width="0.3"/>
+    <rect x="-1" y="-9" width="22" height="18" rx="1" fill="#0a1214" stroke="#345258" stroke-width="0.3"/>
     {/* Messages in slots */}
-    <rect x="-52" y="-40" width="8" height="6" rx="1" fill="#4a9eff" opacity="0.6"/>
-    <rect x="-25" y="-22" width="8" height="6" rx="1" fill="#4aff8b" opacity="0.6"/>
-    <rect x="2" y="-54" width="8" height="6" rx="1" fill="#ff6b4a" opacity="0.6"/>
+    <rect x="-52" y="-40" width="8" height="6" rx="1" fill="#62d2bd" opacity="0.6"/>
+    <rect x="-25" y="-22" width="8" height="6" rx="1" fill="#3ddc84" opacity="0.6"/>
+    <rect x="2" y="-54" width="8" height="6" rx="1" fill="#ff7a5c" opacity="0.6"/>
     <rect x="-52" y="10" width="8" height="6" rx="1" fill="#c8a84a" opacity="0.6"/>
     {/* Slot labels */}
-    <text x="-44" y="-48" font-family="monospace" font-size="4" fill="#4a5a6e">PRI</text>
-    <text x="-17" y="-55" font-family="monospace" font-size="4" fill="#4a5a6e">STD</text>
-    <text x="10" y="-62" font-family="monospace" font-size="4" fill="#4a5a6e">BLK</text>
-    <text x="0" y="78" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">ROUTING SLOTS</text>
+    <text x="-44" y="-48" font-family="monospace" font-size="4" fill="#3e6068">PRI</text>
+    <text x="-17" y="-55" font-family="monospace" font-size="4" fill="#3e6068">STD</text>
+    <text x="10" y="-62" font-family="monospace" font-size="4" fill="#3e6068">BLK</text>
+    <text x="0" y="78" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078">ROUTING SLOTS</text>
   </g>
 
   {/* PRIORITY CHUTE — express lane */}
   <g transform="translate(300,310)">
-    <path d="M-60,0 L0,-15 L60,0 L0,15 Z" fill="#1a3020" stroke="#4aff8b" stroke-width="0.5" opacity="0.4"/>
-    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="6" fill="#4aff8b" opacity="0.7">PRIORITY LANE</text>
+    <path d="M-60,0 L0,-15 L60,0 L0,15 Z" fill="#1a3020" stroke="#3ddc84" stroke-width="0.5" opacity="0.4"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="6" fill="#3ddc84" opacity="0.7">PRIORITY LANE</text>
   </g>
 
   {/* DEAD LETTER TRAY */}
   <g transform="translate(580,350)">
-    <path d="M-20,0 L0,-10 L20,0 L0,10 Z" fill="#3a2020" stroke="#5a2020" stroke-width="0.5"/>
-    <path d="M-20,0 L-20,10 L0,20 L0,10 Z" fill="#301818" stroke="#5a2020" stroke-width="0.4"/>
-    <path d="M20,0 L20,10 L0,20 L0,10 Z" fill="#281414" stroke="#5a2020" stroke-width="0.4"/>
-    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#8a4040">DEAD LETTER</text>
+    <path d="M-20,0 L0,-10 L20,0 L0,10 Z" fill="#4a2828" stroke="#6a2a2a" stroke-width="0.5"/>
+    <path d="M-20,0 L-20,10 L0,20 L0,10 Z" fill="#301818" stroke="#6a2a2a" stroke-width="0.4"/>
+    <path d="M20,0 L20,10 L0,20 L0,10 Z" fill="#281414" stroke="#6a2a2a" stroke-width="0.4"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#9a4a4a">DEAD LETTER</text>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 8</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">POSTAL SORTING OFFICE</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Messages enter hopper → stamped with routing → belt to pigeon-hole slots or dead letter</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">3 priority levels · conveyor routing · dead letter tray</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 8</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">POSTAL SORTING OFFICE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Messages enter hopper → stamped with routing → belt to pigeon-hole slots or dead letter</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">3 priority levels · conveyor routing · dead letter tray</text>
 </svg>
 <figcaption>Enterprise messaging as a postal sorting office: messages enter through an intake hopper, get stamped with routing headers, travel along a conveyor belt, and are sorted into pigeon-hole slots by priority (PRI, STD, BLK). Failed deliveries land in the dead-letter tray. A priority lane provides express routing.</figcaption>
 </figure>
@@ -139,7 +139,7 @@ Four common styles solve different problems:
 
 “Loose coupling” is not a single property. Identify which dimensions must be independent: location, time, technology, data representation, deployment, ownership, or rate. Messaging can decouple availability timing while increasing semantic and operational coupling. A shared canonical schema may simplify translation but tightly couple release choices.
 
-Keep a synchronous call when the user or transaction needs an immediate answer and the dependency is acceptable. Use a queue or topic when delayed completion, buffering, fan-out, or independent processing is valuable and the business can represent pending, failed, or reconciled states. Keep file exchange when batch timing is acceptable and the boundary benefits from inspectable, portable artifacts. Shared storage requires an explicit owner and contract; it is not automatically an integration shortcut.
+Keep a synchronous call when the user or transaction needs an immediate answer and the dependency is acceptable. Use a queue or topic when delayed completion, buffering, fan-out, or independent processing is useful and the business can represent pending, failed, or reconciled states. Keep file exchange when batch timing is acceptable and the boundary benefits from inspectable, portable artifacts. Shared storage requires an explicit owner and contract; it is not automatically an integration shortcut.
 
 ## Choose a channel and delivery contract
 
@@ -205,8 +205,6 @@ Production messaging needs an operational control plane: queue depth and oldest-
 Message history, wire taps, test messages, and message stores can help diagnose or replay flows. They can also duplicate personal or regulated data, expose secrets, extend retention, and trigger side effects when replayed. Define authorization, redaction, encryption, retention, access audit, and replay mode. A replay should distinguish rebuilding a projection from repeating a real-world action.
 
 Test patterns as a composed system: duplicate publication, crash before/after commit or acknowledgement, out-of-order arrivals, expired requests, poison messages, downstream outage, partial aggregation, schema evolution, backlog surge, and replay. Verify both recovery and the business-facing explanation. A green broker health check does not prove that a customer outcome completed.
-
-## Core judgments
 
 - Integration style decides where coupling lives. Messaging trades immediate coupling for durable state, delay, duplicate handling, and operational ownership.
 - Delivery guarantees must name their boundary. “The broker accepted it” is not the same as “the business effect happened once.”

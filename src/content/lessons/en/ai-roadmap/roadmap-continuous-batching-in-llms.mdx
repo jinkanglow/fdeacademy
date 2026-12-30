@@ -9,19 +9,9 @@ related: [model-runtime-and-adaptation, model-deployment, roadmap-paged-attentio
 status: reviewed
 ---
 
-## Underlying mechanism
+With four decode slots and output lengths 1,2,3,8, static batch occupies 32 slot-steps with 14 useful steps. Continuous batching fills released slots with queued requests; actual speed depends on GPU and scheduler. Benchmark mixed lengths, fairness, queue delay, tokens/sec and p95, including prefill interference.
 
 Static batches wait for grouped sequences; continuous batching schedules new requests as others complete across generation iterations. It improves utilization under variable output lengths but can introduce queue contention and prefill interference.
-
-## Customer decision and evidence
-
-Serve mixed short and long responses. Compare throughput and p95 TTFT/inter-token latency at different token budgets; reject overload or bound queues. Higher tokens/sec with more deadline misses may reduce effective goodput.
-
-## Decision checkpoint
-
-Service decision — Tune per-iteration token budget and queue limits using mixed workloads; monitor fairness to short requests and tail delay of long requests. Improvement in average throughput must still meet SLA slices.
-
-## Common questions and worked examples
 
 Scheduling alone should preserve model semantics, though runtime numerical/sampling nondeterminism can change exact output. No universal speedup over static batch; gains depend arrival and length distribution. Continuous batching manages admissions per iteration, PagedAttention manages cache space.
 
@@ -29,6 +19,8 @@ Limits from device memory, token budget, server SLO and fairness cap new request
 
 Simulate steady arrivals, p95 TTFT/inter-token and deadlines, not just aggregate tokens/sec.
 
-## Applied example verification
+Serve mixed short and long responses. Compare throughput and p95 TTFT/inter-token latency at different token budgets; reject overload or bound queues. Higher tokens/sec with more deadline misses may reduce effective goodput.
 
-- With four decode slots and output lengths 1,2,3,8, static batch occupies 32 slot-steps with 14 useful steps. Continuous batching fills released slots with queued requests; actual speed depends on GPU and scheduler. Benchmark mixed lengths, fairness, queue delay, tokens/sec and p95, including prefill interference.
+## Service decision
+
+Tune per-iteration token budget and queue limits using mixed workloads; monitor fairness to short requests and tail delay of long requests. Improvement in average throughput must still meet SLA slices.

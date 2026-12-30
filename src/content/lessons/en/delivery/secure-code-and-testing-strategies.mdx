@@ -9,6 +9,111 @@ related: [devops-automated-testing-and-ci, devops-continuous-security-and-supply
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="sct-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
+    <linearGradient id="sct-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="sct-lens" x1="0.5" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#62d2bd" stop-opacity="0.3"/><stop offset="100%" stop-color="#62d2bd" stop-opacity="0.05"/></linearGradient>
+    <filter id="sct-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* LAB BENCH */}
+  <g transform="translate(360,340)">
+    <ellipse cx="0" cy="30" rx="280" ry="40" fill="#081012" opacity="0.4"/>
+    <path d="M-260,-10 L0,-85 L260,-10 L0,65 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-260,-10 L-260,8 L0,83 L0,65 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M260,-10 L260,8 L0,83 L0,65 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-250" y="8" width="8" height="50" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+    <rect x="242" y="8" width="8" height="50" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.4"/>
+    <rect x="-10" y="66" width="8" height="50" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.4"/>
+  </g>
+
+  {/* MICROSCOPE */}
+  <g transform="translate(300,200)">
+    {/* Base */}
+    <ellipse cx="0" cy="0" rx="30" ry="15" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    {/* Arm pillar */}
+    <rect x="-4" y="-120" width="8" height="120" rx="2" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    {/* Arm horizontal */}
+    <rect x="-4" y="-125" width="50" height="8" rx="2" fill="#4a7078" stroke="#345258" stroke-width="0.5"/>
+    {/* Eyepiece */}
+    <rect x="38" y="-145" width="12" height="25" rx="3" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <ellipse cx="44" cy="-145" rx="7" ry="4" fill="#4a7078" stroke="#345258" stroke-width="0.3"/>
+    {/* Objective lens */}
+    <rect x="-2" y="-10" width="4" height="12" fill="url(#sct-brass)" stroke="#806020" stroke-width="0.3"/>
+    <circle cx="0" cy="-10" r="5" fill="url(#sct-lens)" stroke="#62d2bd" stroke-width="0.5" opacity="0.8"/>
+    {/* Light cone from lens */}
+    <path d="M-3,2 L-15,40 L15,40 L3,2 Z" fill="#62d2bd" opacity="0.1"/>
+    {/* Stage */}
+    <rect x="-25" y="0" width="50" height="4" rx="1" fill="#243438" stroke="#1a2a2e" stroke-width="0.3"/>
+    {/* Focus knobs */}
+    <ellipse cx="-10" cy="-60" rx="6" ry="3" fill="url(#sct-brass)" stroke="#806020" stroke-width="0.3"/>
+    <ellipse cx="-10" cy="-40" rx="5" ry="2.5" fill="url(#sct-brass)" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">ANALYSIS</text>
+  </g>
+
+  {/* CODE SCROLLS on bench */}
+  <g transform="translate(440,280)">
+    {/* Scroll 1 — unrolled */}
+    <rect x="-40" y="-5" width="80" height="40" rx="1" fill="#f0e8d8" stroke="#c0b8a8" stroke-width="0.3"/>
+    <circle cx="-40" cy="15" r="5" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3"/>
+    <circle cx="40" cy="15" r="5" fill="#e8e0d0" stroke="#c0b8a8" stroke-width="0.3"/>
+    {/* Code lines */}
+    <line x1="-30" y1="2" x2="30" y2="2" stroke="#8a8070" stroke-width="0.5"/>
+    <line x1="-30" y1="8" x2="20" y2="8" stroke="#8a8070" stroke-width="0.5"/>
+    <line x1="-30" y1="14" x2="28" y2="14" stroke="#8a8070" stroke-width="0.5"/>
+    <line x1="-30" y1="20" x2="15" y2="20" stroke="#8a8070" stroke-width="0.5"/>
+    <line x1="-30" y1="26" x2="25" y2="26" stroke="#8a8070" stroke-width="0.5"/>
+    {/* Red mark — vulnerability found */}
+    <circle cx="10" cy="14" r="3" fill="#ff7a5c" opacity="0.6" filter="url(#sct-glow)"/>
+    <text x="0" y="50" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">SOURCE CODE</text>
+  </g>
+
+  {/* TEST TUBES — test results */}
+  <g transform="translate(180,270)">
+    {/* Rack */}
+    <rect x="-30" y="0" width="60" height="6" rx="1" fill="url(#sct-wood)" stroke="#4a3028" stroke-width="0.3"/>
+    {/* Tube 1 — green pass */}
+    <rect x="-22" y="-35" width="8" height="35" rx="4" fill="#62d2bd" opacity="0.4" stroke="#345258" stroke-width="0.3"/>
+    <ellipse cx="-18" cy="-35" rx="4" ry="2" fill="#62d2bd" opacity="0.6"/>
+    {/* Tube 2 — green pass */}
+    <rect x="-8" y="-30" width="8" height="30" rx="4" fill="#3ddc84" opacity="0.4" stroke="#345258" stroke-width="0.3"/>
+    <ellipse cx="-4" cy="-30" rx="4" ry="2" fill="#3ddc84" opacity="0.6"/>
+    {/* Tube 3 — red fail */}
+    <rect x="6" y="-38" width="8" height="38" rx="4" fill="#ff7a5c" opacity="0.3" stroke="#345258" stroke-width="0.3"/>
+    <ellipse cx="10" cy="-38" rx="4" ry="2" fill="#ff7a5c" opacity="0.5"/>
+    {/* Tube 4 — green pass */}
+    <rect x="20" y="-28" width="8" height="28" rx="4" fill="#62d2bd" opacity="0.4" stroke="#345258" stroke-width="0.3"/>
+    <ellipse cx="24" cy="-28" rx="4" ry="2" fill="#62d2bd" opacity="0.6"/>
+    <text x="0" y="22" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">TEST RESULTS</text>
+  </g>
+
+  {/* STAMP — approval/validation */}
+  <g transform="translate(540,310)">
+    <rect x="-15" y="-25" width="30" height="12" rx="2" fill="url(#sct-wood)" stroke="#4a3028" stroke-width="0.3"/>
+    <rect x="-12" y="-13" width="24" height="8" rx="1" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
+    <text x="0" y="-16" text-anchor="middle" font-family="monospace" font-size="5" fill="#f0e8d8">SAFE</text>
+    <text x="0" y="10" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">VALIDATION</text>
+  </g>
+
+  {/* Flow arrows */}
+  <path d="M210,285 L280,260" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="280,260 274,258 276,264" fill="#62d2bd" opacity="0.6"/>
+  <path d="M320,260 L410,275" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="410,275 404,271 404,278" fill="#62d2bd" opacity="0.6"/>
+  <path d="M480,295 L525,305" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="525,305 519,301 519,308" fill="#62d2bd" opacity="0.6"/>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">SECURITY TEST LABORATORY</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Test → Analyze → Examine source → Validate safe</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">test · analyze · validate</text>
+</svg>
+<figcaption>Secure code testing as a laboratory bench: test tubes hold pass/fail results, the microscope examines source code for vulnerabilities (red mark), and a validation stamp certifies safe behavior. The process flows from testing through analysis to approval.</figcaption>
+</figure>
+
 ## Design safe interfaces
 
 Frameworks can encode defaults such as parameterized database queries, context-aware output encoding, authenticated routing, structured input validation and scoped access. Teams benefit when secure behavior is the ordinary path, with explicit reviewed exceptions. Frameworks are dependencies and may create common-mode defects; evaluate their update policy, failure semantics, maturity and testing. Simplify code paths and minimize surprising side effects.
@@ -27,11 +132,7 @@ Common vulnerability classes include injection, broken access control, memory sa
 
 A safe synthetic parser fuzz harness can use bounded random inputs and assert resource limits, valid rejection or well-formed output, and no cross-scope access. Run in isolated environment; reproducible seed and minimized failing case support remediation. A crash is evidence of failure, not automatically exploitable; investigate and fix.
 
-## Applied example
-
 An FDE implements ticket action with typed schema and server-side entitlement checks. Unit tests cover valid/invalid values; integration tests ensure another tenant's ticket cannot be accessed even if ID is known; generated input tests check malformed and oversized requests; dynamic tests observe errors and redacted logs. On regression, add failing fixture, fix mechanism and rerun affected paths.
-
-## Judgment checkpoint
 
 When scanning shows no findings, inspect threat model and coverage before release. Security assurance comes from distinct layers of evidence, not a single tool score. Test fail-closed behavior, safe defaults, permission changes and degraded dependencies as first-class cases.
 

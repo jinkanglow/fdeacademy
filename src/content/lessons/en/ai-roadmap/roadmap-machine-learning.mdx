@@ -9,19 +9,9 @@ related: [ml-decision-foundations, training-and-context-mechanics, roadmap-super
 status: reviewed
 ---
 
-## Underlying mechanism
-
-A model defines a parameterized mapping, a loss measures mismatch, and optimization estimates parameters from examples. Generalization depends on how training examples represent deployment. For a delivery-time predictor, fit a simple linear baseline before increasing capacity; evaluate error by route and season.
-
-## Customer decision and evidence
-
 A model trained on completed shipments excludes cancelled orders. That selection bias can make offline accuracy optimistic. Compare the sampled population with all future decisions, and verify that the prediction changes dispatch behavior enough to justify the model.
 
-## Decision checkpoint
-
-Decision exercise — If a rules baseline achieves the same dispatch outcome at one tenth the cost, keep it. Reconsider when new patterns make the rule maintenance cost or missed opportunities exceed the measured model benefit.
-
-## Common questions and worked examples
+A model defines a parameterized mapping, a loss measures mismatch, and optimization estimates parameters from examples. Generalization depends on how training examples represent deployment. For a delivery-time predictor, fit a simple linear baseline before increasing capacity; evaluate error by route and season.
 
 AI is the broader area; learned models are one class of AI, and deep learning uses multilayer neural architectures. Reusing a learning algorithm is possible, but a new problem still requires data, target definition, representation and evaluation. In a linear model y=w1×x1+w2×x2+b, weights express sensitivity in the fitted representation, not human-readable knowledge or causality.
 
@@ -29,8 +19,10 @@ With x=(2,3), target=8 and initial weights (1,1), prediction 5 gives squared err
 
 A production acceptance test compares new time periods and groups.
 
-## Applied example verification
-
 - Algorithm reuse and scale: the same classifier architecture can fit defect images and message categories, but labels, feature representation and error costs differ. With 10,000 observations and 500 features, manually deriving rules is impractical; optimization selects parameters from samples. Check a simple baseline, then use independent entity/time splits to establish whether learned patterns transfer.
 
 - Prediction after fitting: if a learned linear model has weights (2,3) and zero bias, input (4,5) predicts 23. The same calculation on unseen rows is inference, not additional training. Extrapolation beyond the feature range and covariate shifts need separate testing; the equation alone gives no confidence interval.
+
+## Decision exercise
+
+If a rules baseline achieves the same dispatch outcome at one tenth the cost, keep it. Reconsider when new patterns make the rule maintenance cost or missed opportunities exceed the measured model benefit.

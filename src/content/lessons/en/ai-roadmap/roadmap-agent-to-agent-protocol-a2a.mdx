@@ -9,28 +9,19 @@ related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-how-ai
 status: reviewed
 ---
 
-## Underlying mechanism
+Discover a remote agent's advertised capabilities and supported interfaces, authenticate and submit a scoped task. Persist task ID and process status transitions including needs-input, authorization, failure and completion according to negotiated protocol. For long jobs use supported streaming or polling, cancellation and artifact validation; test reconnect and duplicate submissions.
 
 A2A specifies interaction between independent agents, including discovery, task messages, status updates and artifacts. Protocol versions and transports vary; task-level cooperation is separate from underlying tool APIs.
-
-## Customer decision and evidence
-
-Delegate a long research task to a remote service with authenticated identity, deadline, expected artifacts and cancellation. Validate returned sources and monitor status. Define how retries reconcile tasks rather than duplicate them.
-
-## Decision checkpoint
-
-Delegation acceptance — Audit discovery metadata and authorized capability scope. Long-lived task requests need correlated task ID, status poll or stream, cancel semantics and verified artifact ownership.
-
-## Common questions and worked examples
 
 A2A originated as Google's agent-to-agent initiative; current specification ownership/version should be checked. Agents advertise capabilities rather than expose full internal prompts/tools; one agent can act as client and remote provider in different interactions, and use MCP for internal tools. Task exchange may include messages, tasks, status and artifacts, with synchronous/asynchronous handling depending on version.
 
 Example authenticated client discovers agent capability, sends scoped task with deadline, tracks task ID, receives status/artifacts and verifies source. Test cancel, duplicate request, access to task status and authorization of any delegated effects.
 
+Delegate a long research task to a remote service with authenticated identity, deadline, expected artifacts and cancellation. Validate returned sources and monitor status. Define how retries reconcile tasks rather than duplicate them.
 
-## Applied example verification
+## Delegation acceptance
 
-- Discover a remote agent's advertised capabilities and supported interfaces, authenticate and submit a scoped task. Persist task ID and process status transitions including needs-input, authorization, failure and completion according to negotiated protocol. For long jobs use supported streaming or polling, cancellation and artifact validation; test reconnect and duplicate submissions.
+Audit discovery metadata and authorized capability scope. Long-lived task requests need correlated task ID, status poll or stream, cancel semantics and verified artifact ownership.
 
 ## References
 

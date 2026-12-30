@@ -9,6 +9,95 @@ related: [change-program-and-competency, sre-engagement-and-organizational-adopt
 status: reviewed
 ---
 
+<figure style="margin:2rem 0;text-align:center">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
+  <defs>
+    <linearGradient id="soc-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6a7a"/><stop offset="100%" stop-color="#3a4a5a"/></linearGradient>
+    <linearGradient id="soc-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
+    <linearGradient id="soc-fire" x1="0.5" y1="1" x2="0.5" y2="0"><stop offset="0%" stop-color="#ff7a5c"/><stop offset="50%" stop-color="#ffaa00"/><stop offset="100%" stop-color="#ffe87a"/></linearGradient>
+    <filter id="soc-glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  {/* BASE */}
+  <g transform="translate(360,420)">
+    <ellipse cx="0" cy="8" rx="300" ry="30" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-56 L280,0 L0,56 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,8 L0,64 L0,56 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,8 L0,64 L0,56 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+  </g>
+
+  {/* FORGE — anvil and hammer station */}
+  <g transform="translate(260,260)">
+    {/* Anvil base */}
+    <rect x="-25" y="10" width="50" height="30" rx="2" fill="#3a4a5a" stroke="#2a3a4a" stroke-width="0.5"/>
+    {/* Anvil top */}
+    <path d="M-35,10 L-20,0 L20,0 L35,10 L-35,10 Z" fill="url(#soc-iron)" stroke="#2a3a4a" stroke-width="0.5"/>
+    <path d="M-20,0 L0,-8 L20,0" fill="none" stroke="#5a6a7a" stroke-width="0.5"/>
+    {/* Horn */}
+    <path d="M-35,10 L-50,8 L-45,5 L-20,0" fill="#4a5a6a" stroke="#3a4a5a" stroke-width="0.3"/>
+    {/* Hammer */}
+    <rect x="30" y="-40" width="8" height="45" rx="1" fill="#6a5040" stroke="#4a3028" stroke-width="0.3" transform="rotate(15,34,-18)"/>
+    <rect x="25" y="-48" width="18" height="12" rx="2" fill="url(#soc-iron)" stroke="#2a3a4a" stroke-width="0.3" transform="rotate(15,34,-42)"/>
+    {/* Sparks */}
+    <circle cx="-5" cy="-5" r="1.5" fill="#ffe87a" opacity="0.7"/>
+    <circle cx="8" cy="-10" r="1" fill="#ffaa00" opacity="0.6"/>
+    <circle cx="-10" cy="-8" r="1" fill="#ffe87a" opacity="0.5"/>
+    <text x="0" y="55" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">FORGE</text>
+  </g>
+
+  {/* FIRE/FURNACE */}
+  <g transform="translate(150,220)">
+    <rect x="-25" y="-20" width="50" height="50" rx="3" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <rect x="-20" y="-15" width="40" height="35" rx="2" fill="#1a2a2e"/>
+    {/* Fire */}
+    <ellipse cx="0" cy="10" rx="15" ry="8" fill="url(#soc-fire)" opacity="0.6" filter="url(#soc-glow)"/>
+    <ellipse cx="-5" cy="5" rx="8" ry="12" fill="#ff7a5c" opacity="0.3"/>
+    <ellipse cx="5" cy="8" rx="6" ry="10" fill="#ffaa00" opacity="0.3"/>
+    <text x="0" y="45" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">CULTURE</text>
+  </g>
+
+  {/* SHIELD — in progress on anvil */}
+  <g transform="translate(260,240)">
+    <path d="M0,-25 L18,-15 L18,5 L0,18 L-18,5 L-18,-15 Z" fill="#345258" stroke="#1a2a2e" stroke-width="1" opacity="0.8"/>
+    <path d="M0,-18 L10,-10 L10,2 L0,10 L-10,2 L-10,-10 Z" fill="#62d2bd" opacity="0.3"/>
+  </g>
+
+  {/* FINISHED SHIELDS — distribution rack on right */}
+  <g transform="translate(500,240)">
+    {/* Rack */}
+    <rect x="-40" y="-10" width="80" height="8" rx="1" fill="#4a3028" stroke="#3a2018" stroke-width="0.3"/>
+    <rect x="-38" y="-2" width="4" height="60" fill="#4a3028" stroke="#3a2018" stroke-width="0.3"/>
+    <rect x="34" y="-2" width="4" height="60" fill="#4a3028" stroke="#3a2018" stroke-width="0.3"/>
+    {/* Shield 1 */}
+    <path d="M-25,-30 L-13,-22 L-13,-10 L-25,-2 L-37,-10 L-37,-22 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.8"/>
+    <path d="M-25,-25 L-18,-20 L-18,-12 L-25,-7 L-32,-12 L-32,-20 Z" fill="#62d2bd" opacity="0.5"/>
+    <circle cx="-25" cy="-16" r="3" fill="#62d2bd" opacity="0.7"/>
+    {/* Shield 2 */}
+    <path d="M0,-30 L12,-22 L12,-10 L0,-2 L-12,-10 L-12,-22 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.8"/>
+    <path d="M0,-25 L7,-20 L7,-12 L0,-7 L-7,-12 L-7,-20 Z" fill="#62d2bd" opacity="0.5"/>
+    <circle cx="0" cy="-16" r="3" fill="#62d2bd" opacity="0.7"/>
+    {/* Shield 3 */}
+    <path d="M25,-30 L37,-22 L37,-10 L25,-2 L13,-10 L13,-22 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.8"/>
+    <path d="M25,-25 L32,-20 L32,-12 L25,-7 L18,-12 L18,-20 Z" fill="#62d2bd" opacity="0.5"/>
+    <circle cx="25" cy="-16" r="3" fill="#62d2bd" opacity="0.7"/>
+    <text x="0" y="72" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">DISTRIBUTED</text>
+  </g>
+
+  {/* Flow arrows */}
+  <path d="M175,250 L230,255" fill="none" stroke="#ffaa00" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="230,255 224,251 224,258" fill="#ffaa00" opacity="0.6"/>
+  <path d="M300,260 L460,250" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <polygon points="460,250 454,246 454,253" fill="#62d2bd" opacity="0.6"/>
+
+  {/* Title card */}
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">SHIELD WORKSHOP</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Culture fires the forge → Shields forged on anvil → Distributed to teams</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">forge · harden · distribute</text>
+</svg>
+<figcaption>Security culture as a shield workshop: the furnace of organizational culture heats raw material, the forge anvil shapes defenses with specialist hammers, and finished shields are distributed across teams on a rack. Each shield carries the same emblem — shared standards — but is wielded by its own team.</figcaption>
+</figure>
+
 ## Shared responsibility requires clear accountability
 
 Security specialists provide threat expertise, reusable defenses, investigation capability and review; product/service teams own secure reliable implementation and operation; platform teams provide paved paths and defaults; assurance owners define required controls and authorization; leaders set priorities, funding and incentives. Distributed responsibility fails when nobody has decision authority or when specialists become a bottleneck for routine changes.
@@ -22,8 +111,6 @@ A healthy culture invites reported risks and errors, uses evidence rather than b
 ## Applied organizational design
 
 A customer has one security reviewer and six engineering teams. Routine approvals wait weeks; serious design risks are discovered late. Create reusable secure service templates with validated defaults and automated low-risk controls. Embed threat review at design stage for sensitive changes, keep independent authorization where needed and use office hours for coaching. Compare queue age, defect severity, audit completeness, response time and user outcomes. Transfer capability instead of simply redirecting tickets.
-
-## Judgment checkpoint
 
 When leadership wants to improve security by purchasing a tool, identify threat and workflow constraint, owner and desired behavior. Compare tool capability with process/architecture improvements. Set measurable adoption and protection evidence; revisit if alerts or compliance activities rise without reducing exposure. Pair organizational change principles with technical safeguards.
 

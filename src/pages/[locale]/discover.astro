@@ -1,0 +1,14 @@
+---
+import LocaleLayout from '../../layouts/LocaleLayout.astro'
+import Finder from '../../components/discovery/Finder.astro'
+import { locales, type Locale } from '../../data/curriculum'
+export function getStaticPaths(){ return locales.map(locale => ({params:{locale}})) }
+const locale = Astro.params.locale as Locale
+const zh = locale === 'zh'
+const title = zh ? 'GitHub 工具发现' : 'Discover GitHub tools'
+---
+<LocaleLayout locale={locale} title={title} path="discover" description={zh?'查找和比较 GitHub 项目。':'Find and compare GitHub projects.'} wide>
+  <a href={'/'+locale+'/tools'}>← FDE Toolkit</a>
+  <h1 style="max-width:none">{title}</h1>
+  <Finder zh={zh}/>
+</LocaleLayout>

@@ -9,24 +9,16 @@ related: [model-runtime-and-adaptation, model-deployment, roadmap-how-does-gguf-
 status: reviewed
 ---
 
-## Underlying mechanism
+Run same model quantization with CPU and optional layer offload. SIMD and optimized quantized kernels process multiple elements but memory bandwidth and instruction support constrain throughput. Measure cold page faults, peak memory and sustained tokens/sec with different thread counts and context sizes.
 
 llama.cpp executes compatible language models on diverse CPU/GPU backends using quantized formats and optimized kernels. Offloading layers can trade RAM/VRAM against transfer overhead; supported operators depend on version.
-
-## Customer decision and evidence
-
-On a memory-limited laptop compare CPU-only and partial GPU offload with the same artifact, prompt and generation settings. Measure TTFT, tokens/sec, RAM, thermal behavior and task accuracy. Choose a realistic local model size.
-
-## Decision checkpoint
-
-Deployment gate — Check physical memory headroom and thermal throttling under repeated calls, model load time, concurrent requests and offline requirements. Choose quality/resource tradeoff using real device data.
-
-## Common questions and worked examples
 
 llama.cpp can run on CPU and supported GPU/accelerator backends; Ollama is a higher-level model/runtime management interface that may use compatible underlying components, version-dependent. Quantization can reduce accuracy, not because of llama.cpp per se. Layer offload should fit memory and consider transfer and backend support; no fixed number.
 
 Many compatible architectures beyond Meta Llama are supported, verify version. For a 7B quantized artifact, benchmark CPU-only, partial GPU and full eligible offload with same context and thermal state. Check RAM/VRAM, TTFT, output tokens/sec and exact task accuracy; test long concurrent calls rather than idle fit.
 
-## Applied example verification
+On a memory-limited laptop compare CPU-only and partial GPU offload with the same artifact, prompt and generation settings. Measure TTFT, tokens/sec, RAM, thermal behavior and task accuracy. Choose a realistic local model size.
 
-- Run same model quantization with CPU and optional layer offload. SIMD and optimized quantized kernels process multiple elements but memory bandwidth and instruction support constrain throughput. Measure cold page faults, peak memory and sustained tokens/sec with different thread counts and context sizes.
+## Deployment gate
+
+Check physical memory headroom and thermal throttling under repeated calls, model load time, concurrent requests and offline requirements. Choose quality/resource tradeoff using real device data.

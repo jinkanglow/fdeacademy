@@ -9,24 +9,16 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-slow-tool
 status: reviewed
 ---
 
-## Underlying mechanism
+For appointment scheduling, define short spoken turns, one question at a time, date/time confirmation, allowed tools and escalation. Avoid screen-oriented formatting and pronounce links/IDs only when appropriate. Replay noisy misheard dates and measure completion and speech naturalness; enforce authorization outside prompt.
 
 Voice output is heard sequentially and competes for turn time. Prompts should guide brief speakable utterances, one question per turn, explicit clarification, pronunciation and interruption behavior. The application controls authorization and playback.
-
-## Customer decision and evidence
-
-Compare long chatbot-style answers with concise spoken answers on resolution, corrections and first useful audio. Add confirmation rules for amounts/dates and handoff policy. Test that prompt cannot bypass backend approvals.
-
-## Decision checkpoint
-
-Evaluation — Convert long written replies into spoken alternatives; assess critical fact retention, clarity, duration and follow-up turns. Include pronunciation and confirmation policy but execute authorization outside prompt.
-
-## Common questions and worked examples
 
 Chat and voice may share policy, but voice prompt needs short speakable turns, one question, pronunciation and interruption/confirmation guidance. TTS may normalize numbers automatically, but provider handling of account IDs, currency, dates varies; normalize unambiguous spoken form deliberately. Confirm critical/uncertain fields rather than every answer.
 
 Brief rule rationale can improve generalization, yet test prompt length and behavior instead of assuming more detail helps. Example chat paragraph vs concise voice prompt requesting verified availability then short answer, one follow-up. Evaluate audible content, exact values, duration, follow-up and unauthorized actions under noisy/interrupt scenarios; backend policy remains authoritative.
 
-## Applied example verification
+Compare long chatbot-style answers with concise spoken answers on resolution, corrections and first useful audio. Add confirmation rules for amounts/dates and handoff policy. Test that prompt cannot bypass backend approvals.
 
-- For appointment scheduling, define short spoken turns, one question at a time, date/time confirmation, allowed tools and escalation. Avoid screen-oriented formatting and pronounce links/IDs only when appropriate. Replay noisy misheard dates and measure completion and speech naturalness; enforce authorization outside prompt.
+## Evaluation
+
+Convert long written replies into spoken alternatives; assess critical fact retention, clarity, duration and follow-up turns. Include pronunciation and confirmation policy but execute authorization outside prompt.

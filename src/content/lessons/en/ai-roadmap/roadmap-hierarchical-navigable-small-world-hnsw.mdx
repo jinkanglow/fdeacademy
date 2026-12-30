@@ -9,28 +9,19 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-d
 status: reviewed
 ---
 
-## Underlying mechanism
+On a small 2D graph, greedily move toward a query through upper sparse layers then search more candidates at the base. Compare missed true nearest IDs under narrow versus wide search. M increases graph edges/memory, efConstruction affects build quality and efSearch search breadth. Sweep parameters with fixed recall target and p95/footprint budget.
 
 HNSW assigns nodes to layers and connects nearby nodes, navigating coarse upper layers then exploring lower graph candidates. Graph degree and construction breadth affect memory/build quality; search breadth affects recall and latency.
-
-## Customer decision and evidence
-
-Test efSearch sweep against exact retrieval under realistic metadata filters. Dense connections improve navigability but increase memory. Highly selective permissions may favor exact or filtered traversal depending on implementation.
-
-## Decision checkpoint
-
-Operational choice — Compare construction time, memory and search quality for different graph degree and construction breadth settings. Confirm insertion/deletion behavior of actual library before choosing rebuild cadence.
-
-## Common questions and worked examples
 
 HNSW is approximate graph search. Layered shortcuts aid navigation; memory includes stored vectors plus neighbor links and bookkeeping. Incremental inserts are supported by many implementations without full rebuild, but deletion/update and graph degradation vary.
 
 Graph connectivity M and construction breadth affect index quality and size; search ef controls explored candidates and must accommodate requested k. Example exact top-10 returns ten matches, HNSW with low ef finds seven; increasing ef can improve overlap at higher latency. Sweep candidate breadth under filtered/clustered customer data, record graph memory and update throughput; profile implementation-specific insertion/deletion before accepting incremental update strategy.
 
+Test efSearch sweep against exact retrieval under realistic metadata filters. Dense connections improve navigability but increase memory. Highly selective permissions may favor exact or filtered traversal depending on implementation.
 
-## Applied example verification
+## Operational choice
 
-- On a small 2D graph, greedily move toward a query through upper sparse layers then search more candidates at the base. Compare missed true nearest IDs under narrow versus wide search. M increases graph edges/memory, efConstruction affects build quality and efSearch search breadth. Sweep parameters with fixed recall target and p95/footprint budget.
+Compare construction time, memory and search quality for different graph degree and construction breadth settings. Confirm insertion/deletion behavior of actual library before choosing rebuild cadence.
 
 ## References
 

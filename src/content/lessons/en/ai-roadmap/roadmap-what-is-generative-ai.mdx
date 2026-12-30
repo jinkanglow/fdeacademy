@@ -9,24 +9,16 @@ related: [model-engineering, model-selection-and-inference, roadmap-large-langua
 status: reviewed
 ---
 
-## Underlying mechanism
+A product page needs a tax amount, a stock count and a description. Calculate tax from the rules and look up stock. For the description, try a generator. Does the wording vary while the facts stay put?
 
-Generative models learn a distribution over observations or conditional outputs. Language prediction, diffusion and other architectures generate different modalities under different objectives. Generation quality is task dependent; fluent text can be unsupported.
+## Where does the wording come from?
 
-## Customer decision and evidence
+A generative model learns a distribution of possible outputs. A language model predicts the next token from the text so far. An image diffusion model starts with noise and gradually removes it under guidance from the prompt.
 
-For a contract extraction task, compare structured extraction, deterministic parsing and generation. Score field correctness, unsupported claims and review minutes; generative flexibility is valuable only when it reduces total failure cost.
+ChatGPT is a product that uses generative models and can also call tools. The model usually generates text from learned patterns, though it can reproduce training material. Lowering temperature can reduce variation. A confident answer can still contain an invented price.
 
-## Decision checkpoint
+## Give the same contract two jobs
 
-Boundary test — Use the same input for extraction and creative drafting and change the acceptance rubric; exact fields need deterministic comparison, while drafts can use human rubric and evidence support.
+Ask for the renewal date and a draft reminder. Compare the date with the signed contract. For the reminder, have a reviewer check whether the wording is clear and every claim has support.
 
-## Common questions and worked examples
-
-Generative AI comprises multiple learned generative families; LLMs are one text-oriented family and ChatGPT is a product built around generative models, sometimes with external tools. Outputs are generally sampled or decoded from learned distributions rather than fetched verbatim from a lookup table, although memorization and reproduction of training data can occur. Temperature and sampling constraints alter diversity, and training/post-training shape the distribution; low temperature is not a safety mechanism.
-
-A diffusion image model iteratively transforms noise under learned conditioning, unlike sequential language tokens. For customer deployment, test memorization risk with approved synthetic canaries, factual claims with authoritative evidence, and use rights for input/output separately. Creative success and factual reliability need different evaluations.
-
-## Applied example verification
-
-- Compare a deterministic tax calculation, a database lookup and a learned product-description generator. A conditional generator assigns probabilities to outputs based on training and conditioning. A language model samples token distributions sequentially, while image diffusion typically iterates denoising steps. Run repeated prompts and score diversity, factual consistency and memorization separately.
+Compare generation with a parser and structured extraction on the same contracts. Count wrong fields, unsupported claims and minutes spent fixing them. Use approved synthetic markers to test memorization separately, and check usage rights for inputs and outputs.

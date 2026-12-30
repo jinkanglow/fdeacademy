@@ -9,24 +9,18 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-rag-v
 status: reviewed
 ---
 
-## Underlying mechanism
+A contract says payment is due in 30 days. Two amendments may change that term. The first search finds the contract and only one amendment. Should the assistant answer?
 
-Agentic RAG lets an orchestration loop decide whether to retrieve again, reformulate, select a source or stop. It can handle multi-hop ambiguity but introduces repeated calls, scope expansion and termination risks.
+## Let the missing document guide the next search
 
-## Customer decision and evidence
+A fixed retrieval step often works for simple questions. In adaptive retrieval, the model can propose a new query or source. The application checks access and decides whether the search can continue.
 
-For a question requiring contract plus amendment, retrieve contract then amendment using verified identifiers. Stop when essential evidence is present or budget expires. Compare against fixed retrieval and test loop count, unauthorized access and supported answers.
+Read the contract number from the verified document. Search for the missing amendment under that number. Record the source and date of each result. If the amendments conflict, check which one applies to the transaction.
 
-## Decision checkpoint
+Self-RAG uses model judgments about retrieval and output. Corrective RAG uses retrieval quality signals to decide how to repair weak evidence. Implementations vary.
 
-Loop limit — Specify required evidence and maximum search actions, and log each rewritten query with source scope. Test no-evidence, conflicting-evidence and repeated-search cases. Stop with explicit uncertainty if criteria unmet.
+## Decide when to stop
 
-## Common questions and worked examples
+Specify the required documents and the maximum number of searches. Stop when the evidence is sufficient or the budget runs out. If a required amendment is still missing, name it and leave the payment date open.
 
-Fixed RAG is often cheaper and easier to audit for simple questions; adaptive retrieval helps multi-hop or uncertain information need but may loop. Model selects proposed search actions; runtime executes authorized tools and checks stopping. Retrieval may be skipped only if task requires no external facts or valid evidence already present.
-
-Self-RAG-style methods include retrieval decisions and self-reflection, while Corrective RAG uses retrieval quality signals to repair or supplement evidence; named approaches differ in implementations. For contract query requiring two amendments, inspect sources after first search, retrieve missing amendment by verified ID, stop on complete evidence or step budget. Test repeated no-result and conflicting sources; require abstention if unresolved.
-
-## Applied example verification
-
-- For an incident diagnosis spanning runbook, current status and prior events, let a controller select authorized retrieval sources, evaluate evidence coverage, reformulate and stop under a hard budget. Record each source and timestamp, distinguish conflicting evidence and fallback to an explicit unresolved result. Compare with fixed one-pass RAG on accuracy, calls, latency and loop failures.
+Compare the loop with one search on the same cases. Track supported answers, latency, repeated queries and attempts to access sources outside the permitted scope.

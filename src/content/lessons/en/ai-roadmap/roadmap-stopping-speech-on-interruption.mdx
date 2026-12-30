@@ -9,19 +9,9 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-backchann
 status: reviewed
 ---
 
-## Underlying mechanism
+Use monotonically increasing response ID. On interruption atomically invalidate old ID, cancel model/TTS, clear server and supported client buffers, and drop all late old-ID chunks. If 200 ms audio is already buffered in an uncleareable device queue, audible residual remains. Record playback acknowledgments, stop lag and stale-chunk incidents.
 
 Stopping a model generation request does not automatically stop synthesized audio already queued or buffered. Cancellation must propagate to TTS, transport and playback, and late callbacks must be associated with a cancelled turn ID.
-
-## Customer decision and evidence
-
-Measure time from detected interruption to last audible sample. Clear playback buffers and reject chunks tagged with old turn ID; test cancellation races and connection loss. Do not replay tool commits when audio stops.
-
-## Decision checkpoint
-
-End-to-end test — Inject cancellation while LLM streams, during TTS and after client buffered audio. Measure audible stop latency for each; flush queues and assert no stale chunks play.
-
-## Common questions and worked examples
 
 Telephony media gateways may support clearing queued audio; Twilio bidirectional Media Streams uses clear and mark messages with documented semantics, but verify stream/version. Fade-out can reduce audible clicks from abrupt cuts, though adds small latency and should not obscure prompt stop. Playback acknowledgements/mark and audio sample counters estimate heard duration more reliably than server send time.
 
@@ -29,7 +19,7 @@ Early cancel can reduce future compute/billed output if provider billing support
 
 Important transport detail: Twilio may return mark events for audio cleared from the queue. Track whether a mark was acknowledged before or because of clear; a post-clear mark is not proof of playback.
 
-### Reproducible calculation and test
+## Run the calculation
 
 Cancellation is independent from upstream generation; reject a late chunk belonging to the old turn.
 
@@ -43,6 +33,8 @@ assert not may_play(7)
 assert may_play(8)
 ```
 
-## Applied example verification
+Measure time from detected interruption to last audible sample. Clear playback buffers and reject chunks tagged with old turn ID; test cancellation races and connection loss. Do not replay tool commits when audio stops.
 
-- Use monotonically increasing response ID. On interruption atomically invalidate old ID, cancel model/TTS, clear server and supported client buffers, and drop all late old-ID chunks. If 200 ms audio is already buffered in an uncleareable device queue, audible residual remains. Record playback acknowledgments, stop lag and stale-chunk incidents.
+## End-to-end test
+
+Inject cancellation while LLM streams, during TTS and after client buffered audio. Measure audible stop latency for each; flush queues and assert no stale chunks play.

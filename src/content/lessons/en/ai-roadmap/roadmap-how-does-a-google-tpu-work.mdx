@@ -9,24 +9,16 @@ related: [model-deployment, model-selection-and-inference, roadmap-how-do-cuda-k
 status: reviewed
 ---
 
-## Underlying mechanism
+Dot product (1,3,5) with (2,4,6) yields 44. Systolic arrays reuse streamed operands across multiply-accumulate cells; 128×128 illustrative cells are 16384, but effective throughput depends on tiling and occupancy. Compare aligned/misaligned shapes, numerical precision and compiler support; include activation and data transfer time.
 
 TPUs are accelerator architectures optimized for tensor operations, often using matrix units and compiler-driven execution. Memory, interconnect, supported operators and compilation constraints affect workload fit. A model may need layout or runtime adaptation.
-
-## Customer decision and evidence
-
-Evaluate target model on supported TPU software stack with realistic batch/context, compiler warmup and distributed operations. Compare total throughput/latency against GPU under equal quality. Account for deployment expertise and availability.
-
-## Decision checkpoint
-
-Deployment fit — Check model/operator compatibility, supported precision, compile costs and interconnect. Profile real workload after warmup and include first-time startup when it matters to autoscaling.
-
-## Common questions and worked examples
 
 TPU optimized tensor/matrix hardware can outperform GPUs for supported shapes/workloads, not universally. Cloud TPU offerings allow remote use without owning chips subject to availability; some large models trained on TPU. Host systems handle input, scheduling and execution support; accelerator not standalone general-purpose computer.
 
 Edge TPU refers to constrained device-oriented inference accelerator with distinct supported model formats/ops, not identical cloud TPU. Example matrix-unit tiling reduces intermediate memory traffic if layout/compiler fits. Compare exact model on supported runtime with compile/warmup, interconnect, precision and total cost; verify current access/quotas.
 
-## Applied example verification
+Evaluate target model on supported TPU software stack with realistic batch/context, compiler warmup and distributed operations. Compare total throughput/latency against GPU under equal quality. Account for deployment expertise and availability.
 
-- Dot product (1,3,5) with (2,4,6) yields 44. Systolic arrays reuse streamed operands across multiply-accumulate cells; 128×128 illustrative cells are 16384, but effective throughput depends on tiling and occupancy. Compare aligned/misaligned shapes, numerical precision and compiler support; include activation and data transfer time.
+## Deployment fit
+
+Check model/operator compatibility, supported precision, compile costs and interconnect. Profile real workload after warmup and include first-time startup when it matters to autoscaling.

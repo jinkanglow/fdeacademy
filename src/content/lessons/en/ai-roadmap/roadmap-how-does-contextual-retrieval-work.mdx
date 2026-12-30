@@ -9,19 +9,9 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-chunk
 status: reviewed
 ---
 
-## Underlying mechanism
+Prepend a compact context identifying report period, entity and section to otherwise ambiguous chunks before lexical and dense indexing. Retrieve both exact codes and contextual meaning, then rerank. Keep generated context separate from original evidence; verify metadata and measure hallucinated annotations, indexing cost and recall.
 
 Contextual retrieval enriches chunks with document-level metadata or generated descriptions before indexing to restore missing scope. Enrichment can improve matching, but generated explanations may be incorrect and should not become authoritative evidence.
-
-## Customer decision and evidence
-
-For a passage '30 days' without policy name, attach policy ID, section, effective date and verified context. Index enriched text but cite raw source. Test ambiguous passages and prevent additions leaking restricted parent content.
-
-## Decision checkpoint
-
-Failure test — Deliberately provide incorrect generated chunk context to the ranker and verify cited claims still use original authoritative text. Evaluate whether added context improves retrieval without contaminating evidence.
-
-## Common questions and worked examples
 
 Context enrichment adds initial indexing work and storage; online retrieval may remain similar but heavier embeddings/reranking can change latency. Context notes need accurate scope, not necessarily frontier model; deterministic metadata often better for dates/IDs. Enriched dense retrieval can be used without BM25 or reranker if evaluated; combined paths are optional.
 
@@ -29,10 +19,11 @@ Source changes require regenerating affected chunks/context and invalidating der
 
 Compare base, metadata-only and generated notes; ensure citations use original passage and generated notes never invent authority.
 
+For a passage '30 days' without policy name, attach policy ID, section, effective date and verified context. Index enriched text but cite raw source. Test ambiguous passages and prevent additions leaking restricted parent content.
 
-## Applied example verification
+## Failure test
 
-- Prepend a compact context identifying report period, entity and section to otherwise ambiguous chunks before lexical and dense indexing. Retrieve both exact codes and contextual meaning, then rerank. Keep generated context separate from original evidence; verify metadata and measure hallucinated annotations, indexing cost and recall.
+Deliberately provide incorrect generated chunk context to the ranker and verify cited claims still use original authoritative text. Evaluate whether added context improves retrieval without contaminating evidence.
 
 ## References
 

@@ -15,31 +15,31 @@ interface Props {
 
 const { article, headings } = Astro.props;
 const track = article.data.track;
-const articleSlug = article.slug.split('/')[1];
+const articleSlug = article.id.split('/')[1];
 
 const trackMetas = await getCollection('trackMeta');
 const meta = trackMetas.find((m) => m.id === track);
 const trackTitle = meta?.data.title ?? track;
 
-const allArticles = await getCollection('tracks');
+const allArticles = await getCollection('tracks', ({ data }) => (data.locale ?? 'en') === 'en');
 const trackArticles = allArticles
   .filter((a) => a.data.track === track)
   .sort((a, b) => a.data.order - b.data.order);
 
 const currentIndex = trackArticles.findIndex(
-  (a) => a.slug.split('/')[1] === articleSlug
+  (a) => a.id.split('/')[1] === articleSlug
 );
 
 const prevArticle = currentIndex > 0 ? trackArticles[currentIndex - 1] : undefined;
 const nextArticle = currentIndex < trackArticles.length - 1 ? trackArticles[currentIndex + 1] : undefined;
 const relatedArticles = article.data.relatedArticles
-  .map((reference: { id: string }) => allArticles.find((candidate) => candidate.id === reference.id))
+  .map((ref: string) => allArticles.find((candidate) => candidate.id === ref || candidate.id.endsWith('/' + ref)))
   .filter((candidate): candidate is typeof allArticles[number] => Boolean(candidate))
-  .map((candidate) => ({ title: candidate.data.title, slug: candidate.slug.split('/').at(-1)!, track: candidate.data.track, description: candidate.data.description }));
+  .map((candidate) => ({ title: candidate.data.title, slug: candidate.id.split('/').at(-1)!, track: candidate.data.track, description: candidate.data.description }));
 
 function toNavItem(a: typeof trackArticles[number] | undefined) {
   if (!a) return undefined;
-  return { title: a.data.title, slug: a.slug.split('/')[1], track: a.data.track };
+  return { title: a.data.title, slug: a.id.split('/')[1], track: a.data.track };
 }
 ---
 
@@ -58,7 +58,7 @@ function toNavItem(a: typeof trackArticles[number] | undefined) {
         <p class="text-lg text-gray-600 mt-2">{article.data.description}</p>
       </header>
 
-      <div class="prose prose-lg max-w-none">
+      <div class="article-prose">
         <slot />
       </div>
 

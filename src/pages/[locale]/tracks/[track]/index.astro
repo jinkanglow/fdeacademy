@@ -1,5 +1,6 @@
-﻿---
+---
 import { getCollection } from 'astro:content';
+import '../../../../styles/tracks.css';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 
 import { locales, localize, type Locale } from '../../../../data/curriculum';
@@ -30,32 +31,43 @@ const zhTrackTitles: Record<string, string> = {
   'enterprise-delivery': '企业交付',
 };
 const title = locale === 'zh' && zhTrackTitles[meta.id] ? zhTrackTitles[meta.id] : meta.data.title;
+const zhDescriptions: Record<string, string> = {
+  business: '理解客户行业、发现需求、建模业务流程、量化价值。',
+  'data-architecture': '数据建模、管道设计、集成模式和系统架构。',
+  'software-deployment': '快速原型、部署策略、生产就绪和线上调试。',
+  'ai-engineering': '模型集成、提示工程、评估与信任、企业 AI 应用。',
+  'enterprise-delivery': '客户参与、范围管理、交付成果和部署后运维。',
+};
+const description = locale === 'zh' ? zhDescriptions[meta.id] ?? meta.data.description : meta.data.description;
+
 ---
 
-<BaseLayout locale={locale} title={title} description={meta.data.description} path={`tracks/${meta.id}`}>
-  <div class="mx-auto max-w-4xl px-4 py-8">
-    <header class="mb-10 mt-6">
-      <p class="text-sm font-semibold uppercase tracking-wide text-[var(--color-accent-600)]">{localize(locale, 'Learning track', '学习赛道')}</p>
-      <h1 class="mt-2 text-3xl font-bold text-[var(--color-primary-900)]">{meta.data.icon} {title}</h1>
-      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-[var(--color-primary-700)]">{meta.data.description}</p>
+<BaseLayout locale={locale} title={title} description={description} path={`tracks/${meta.id}`}>
+  <div class="track-shell track-detail">
+    <nav class="track-breadcrumb" aria-label={localize(locale, 'Breadcrumb', '面包屑导航')}><a href={`/${locale}/tracks`}>{localize(locale, 'All tracks', '全部赛道')}</a><span aria-hidden="true">/</span><span>{title}</span></nav>
+    <header class="track-detail-header">
+      <p class="track-eyebrow">{localize(locale, 'Learning track', '学习赛道')}</p>
+      <h1 class="mt-2 text-3xl font-bold text-[var(--color-primary-900)]">{title}</h1>
+      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-[var(--color-primary-700)]">{description}</p>
       {!isTranslated && locale === 'zh' && <p class="mt-3 rounded-md bg-amber-50 px-4 py-2 text-sm text-amber-800">本赛道文章暂为英文版本，中文翻译正在准备中。</p>}
     </header>
-    <section>
+    <section class="track-syllabus">
+      <div class="track-syllabus-heading"><p class="track-eyebrow">{localize(locale, 'YOUR READING PATH', '你的阅读路径')}</p><p>{displayArticles.length} {localize(locale, 'articles', '篇文章')} · {displayArticles.reduce((sum, a) => sum + a.data.readingTime, 0)} {localize(locale, 'min total', '分钟')}</p></div>
       <h2 class="mb-4 text-xl font-semibold text-[var(--color-primary-900)]">{localize(locale, 'Articles in this track', '本赛道文章')}</h2>
       {displayArticles.length > 0 ? (
-        <ol class="space-y-3">
-          {displayArticles.map((article) => {
+        <ol class="track-lesson-list">
+          {displayArticles.map((article, index) => {
             const slug = article.id.split('/').at(-1)!;
-            const href = `/${locale}/tracks/${meta.id}/${slug}`;
+            const href = `/${isTranslated ? locale : 'en'}/tracks/${meta.id}/${slug}`;
             return (
               <li>
-                <a href={href} class="flex items-center gap-4 rounded-lg border border-[var(--color-gray-200)] bg-[var(--surface-raised)] p-5 transition-colors hover:border-[var(--color-accent-600)]">
-                  <span class="text-sm font-bold text-teal-700">{String(article.data.order).padStart(2, '0')}</span>
-                  <span class="flex-1">
+                <a href={href} class="track-lesson-row">
+                  <span class="track-lesson-number">{String(index + 1).padStart(2, '0')}</span>
+                  <span class="track-lesson-copy">
                     <strong class="block text-[var(--color-primary-900)]">{article.data.title}</strong>
                     <span class="text-sm text-[var(--color-gray-500)]">{article.data.description}</span>
                   </span>
-                  <span class="text-sm text-[var(--color-gray-400)]">{article.data.readingTime} min</span>
+                  <span class="track-lesson-time">{article.data.readingTime} {localize(locale, 'min', '分钟')} <span aria-hidden="true">→</span></span>
                 </a>
               </li>
             );
@@ -65,6 +77,6 @@ const title = locale === 'zh' && zhTrackTitles[meta.id] ? zhTrackTitles[meta.id]
         <p class="text-[var(--color-primary-700)]">{localize(locale, 'Articles for this track are coming soon.', '本赛道文章即将推出。')}</p>
       )}
     </section>
-    <p class="mt-8"><a href={`/${locale}/tracks`} class="font-semibold text-[var(--color-accent-600)] hover:underline">{localize(locale, '← All tracks', '← 全部赛道')}</a></p>
+
   </div>
 </BaseLayout>

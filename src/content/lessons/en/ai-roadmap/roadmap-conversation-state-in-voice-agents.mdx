@@ -9,24 +9,16 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-confirm-a
 status: reviewed
 ---
 
-## Underlying mechanism
+Use typed call state with identity verification, intent, confirmed slots, active turn revision, pending tool ID and heard history. Summarize old turns without losing committed facts; allow only tools valid for current stage. Store concise tool evidence and truncate unheard assistant text. Test 30-minute calls, correction and resume after disconnect.
 
 Conversation state includes intent, confirmed fields, pending questions, tool effects and playback state. Transcript history can grow or be summarized, but durable decisions need independent records and versioning.
-
-## Customer decision and evidence
-
-After 30 turns, summary might omit an allergy or consent condition. Reconstruct context from verified fields, unresolved tasks and relevant evidence. Test compaction, interruptions, reconnect and transfer with pending actions.
-
-## Decision checkpoint
-
-Durability test — Restart runtime during a pending action and transfer the call after recovery. Verify confirmed data, pending action IDs, consent and heard prefix survive; reconcile external effects.
-
-## Common questions and worked examples
 
 Model doesn't inherently remember earlier call; host resends selected history and state. Full history grows input cost, context pressure and distractors; summaries can lose details and themselves require inference, potentially synchronous latency. Keep exact patient/customer IDs, amounts, consent, pending action and version in structured authorized state rather than summary.
 
 Example after 40 turns, compact old narrative, preserve latest verified ID and unresolved tool result, reconstruct with relevant source passages. Test restart, language switch, interruption and compaction immediately after correction; verify old value cannot regain authority.
 
-## Applied example verification
+After 30 turns, summary might omit an allergy or consent condition. Reconstruct context from verified fields, unresolved tasks and relevant evidence. Test compaction, interruptions, reconnect and transfer with pending actions.
 
-- Use typed call state with identity verification, intent, confirmed slots, active turn revision, pending tool ID and heard history. Summarize old turns without losing committed facts; allow only tools valid for current stage. Store concise tool evidence and truncate unheard assistant text. Test 30-minute calls, correction and resume after disconnect.
+## Durability test
+
+Restart runtime during a pending action and transfer the call after recovery. Verify confirmed data, pending action IDs, consent and heard prefix survive; reconcile external effects.

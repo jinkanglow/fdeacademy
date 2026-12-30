@@ -9,24 +9,16 @@ related: [search-index-and-evidence-design, retrieval-engineering, roadmap-how-d
 status: reviewed
 ---
 
-## Underlying mechanism
+Generate a hypothetical troubleshooting passage for an underspecified user question, embed it for nearest-neighbor retrieval, and use only actual retrieved evidence to answer. Compare original-query and HyDE retrieval with identical index and labeled relevant passages. Test fabricated terms pulling results toward the wrong product; merge original query when beneficial.
 
 HyDE generates a hypothetical answer/document and embeds that generated text to retrieve actual documents. It reduces question-document linguistic mismatch, though invented details may bias search. The generated document is a search aid.
-
-## Customer decision and evidence
-
-Compare original-query retrieval against HyDE on underspecified questions and false-premise questions. Re-rank against actual intent, enforce filters and discard hypothetical text as evidence. Track added model latency and candidate misses.
-
-## Decision checkpoint
-
-Falsification — Use questions with false premise and rare identifiers. If generated pseudo-document introduces a bogus name/date and suppresses true evidence, fall back to direct or constrained query; log generation cost.
-
-## Common questions and worked examples
 
 HyDE generates a hypothetical document solely for retrieval; normally user receives answer grounded in actual sources, not synthetic pseudo-answer. False details can steer nearest neighbors incorrectly; use original query and constraints as parallel path and rerank. HyDE generally requires no additional fine-tuning, though model quality matters.
 
 Vague short queries can benefit if intent inferable; true ambiguity needs clarification rather than fabricated context. Example 'late delivery fee' pseudo-document assumes a country not specified; filter by verified jurisdiction or ask, then compare direct and HyDE retrieval. Test false-premise and exact-identifier cases, measure extra inference cost and evidence recall; keep pseudo-text clearly nonauthoritative.
 
-## Applied example verification
+Compare original-query retrieval against HyDE on underspecified questions and false-premise questions. Re-rank against actual intent, enforce filters and discard hypothetical text as evidence. Track added model latency and candidate misses.
 
-- Generate a hypothetical troubleshooting passage for an underspecified user question, embed it for nearest-neighbor retrieval, and use only actual retrieved evidence to answer. Compare original-query and HyDE retrieval with identical index and labeled relevant passages. Test fabricated terms pulling results toward the wrong product; merge original query when beneficial.
+## Falsification
+
+Use questions with false premise and rare identifiers. If generated pseudo-document introduces a bogus name/date and suppresses true evidence, fall back to direct or constrained query; log generation cost.

@@ -14,41 +14,41 @@ Architecture is the set of consequential decisions and structures that shape a s
 The Architect Elevator is a useful metaphor for maintaining contact with both strategic intent and implementation reality. The architect must travel in both directions: translate business outcomes into technical boundaries and investment choices, then bring operational facts, delivery friction, and technical limits back to decision makers. Remaining only in strategy produces abstractions nobody can implement; remaining only in code can optimize a component whose outcome or constraints are wrong.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   {/* WAR ROOM TABLE */}
   <g transform="translate(360,340)">
     {/* Table top */}
-    <path d="M-280,0 L0,-70 L280,0 L0,70 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.6"/>
-    <path d="M-280,0 L-280,10 L0,80 L0,70 Z" fill="#1e2430" stroke="#1a1e28" stroke-width="0.5"/>
+    <path d="M-280,0 L0,-70 L280,0 L0,70 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.6"/>
+    <path d="M-280,0 L-280,10 L0,80 L0,70 Z" fill="#1a2a2e" stroke="#1a1e28" stroke-width="0.5"/>
     <path d="M280,0 L280,10 L0,80 L0,70 Z" fill="#1a1e28" stroke="#1a1e28" stroke-width="0.5"/>
     {/* Legs */}
-    <line x1="-240" y1="6" x2="-235" y2="60" stroke="#2a3040" stroke-width="4"/>
-    <line x1="240" y1="6" x2="235" y2="60" stroke="#2a3040" stroke-width="4"/>
+    <line x1="-240" y1="6" x2="-235" y2="60" stroke="#243438" stroke-width="4"/>
+    <line x1="240" y1="6" x2="235" y2="60" stroke="#243438" stroke-width="4"/>
   </g>
 
   {/* BLUEPRINT OVERLAY LAYERS — stacked translucent sheets */}
   {/* Layer 1 — Infrastructure (bottom, blue) */}
   <g transform="translate(360,310)">
-    <path d="M-200,0 L0,-50 L200,0 L0,50 Z" fill="#182848" stroke="#2a4a7a" stroke-width="0.4" opacity="0.7"/>
+    <path d="M-200,0 L0,-50 L200,0 L0,50 Z" fill="#182848" stroke="#1a5a5a" stroke-width="0.4" opacity="0.7"/>
     {/* Infrastructure nodes */}
-    <circle cx="-80" cy="0" r="4" fill="#2a4a7a" stroke="#4a9eff" stroke-width="0.4"/>
-    <circle cx="-40" cy="-10" r="4" fill="#2a4a7a" stroke="#4a9eff" stroke-width="0.4"/>
-    <circle cx="40" cy="-10" r="4" fill="#2a4a7a" stroke="#4a9eff" stroke-width="0.4"/>
-    <circle cx="80" cy="0" r="4" fill="#2a4a7a" stroke="#4a9eff" stroke-width="0.4"/>
-    <line x1="-76" y1="0" x2="-44" y2="-10" stroke="#4a9eff" stroke-width="0.4"/>
-    <line x1="-36" y1="-10" x2="36" y2="-10" stroke="#4a9eff" stroke-width="0.4"/>
-    <line x1="44" y1="-10" x2="76" y2="0" stroke="#4a9eff" stroke-width="0.4"/>
+    <circle cx="-80" cy="0" r="4" fill="#1a5a5a" stroke="#62d2bd" stroke-width="0.4"/>
+    <circle cx="-40" cy="-10" r="4" fill="#1a5a5a" stroke="#62d2bd" stroke-width="0.4"/>
+    <circle cx="40" cy="-10" r="4" fill="#1a5a5a" stroke="#62d2bd" stroke-width="0.4"/>
+    <circle cx="80" cy="0" r="4" fill="#1a5a5a" stroke="#62d2bd" stroke-width="0.4"/>
+    <line x1="-76" y1="0" x2="-44" y2="-10" stroke="#62d2bd" stroke-width="0.4"/>
+    <line x1="-36" y1="-10" x2="36" y2="-10" stroke="#62d2bd" stroke-width="0.4"/>
+    <line x1="44" y1="-10" x2="76" y2="0" stroke="#62d2bd" stroke-width="0.4"/>
   </g>
 
   {/* Layer 2 — Application (middle, green) */}
   <g transform="translate(360,295)">
     <path d="M-180,0 L0,-45 L180,0 L0,45 Z" fill="#1a2a1e" stroke="#2a5a3a" stroke-width="0.4" opacity="0.6"/>
     {/* App blocks */}
-    <rect x="-80" y="-8" width="25" height="12" rx="2" fill="none" stroke="#4aff8b" stroke-width="0.5"/>
-    <rect x="-30" y="-14" width="25" height="12" rx="2" fill="none" stroke="#4aff8b" stroke-width="0.5"/>
-    <rect x="30" y="-8" width="25" height="12" rx="2" fill="none" stroke="#4aff8b" stroke-width="0.5"/>
-    <line x1="-55" y1="-2" x2="-30" y2="-8" stroke="#4aff8b" stroke-width="0.4"/>
-    <line x1="-5" y1="-8" x2="30" y2="-2" stroke="#4aff8b" stroke-width="0.4"/>
+    <rect x="-80" y="-8" width="25" height="12" rx="2" fill="none" stroke="#3ddc84" stroke-width="0.5"/>
+    <rect x="-30" y="-14" width="25" height="12" rx="2" fill="none" stroke="#3ddc84" stroke-width="0.5"/>
+    <rect x="30" y="-8" width="25" height="12" rx="2" fill="none" stroke="#3ddc84" stroke-width="0.5"/>
+    <line x1="-55" y1="-2" x2="-30" y2="-8" stroke="#3ddc84" stroke-width="0.4"/>
+    <line x1="-5" y1="-8" x2="30" y2="-2" stroke="#3ddc84" stroke-width="0.4"/>
   </g>
 
   {/* Layer 3 — Business (top, gold) */}
@@ -63,18 +63,18 @@ The Architect Elevator is a useful metaphor for maintaining contact with both st
   {/* PINS marking critical junctions */}
   <g>
     {/* Pin 1 */}
-    <line x1="280" y1="300" x2="280" y2="270" stroke="#ff6b4a" stroke-width="1"/>
-    <circle cx="280" cy="268" r="4" fill="#ff6b4a"/>
+    <line x1="280" y1="300" x2="280" y2="270" stroke="#ff7a5c" stroke-width="1"/>
+    <circle cx="280" cy="268" r="4" fill="#ff7a5c"/>
     {/* Pin 2 */}
-    <line x1="360" y1="285" x2="360" y2="255" stroke="#ff6b4a" stroke-width="1"/>
-    <circle cx="360" cy="253" r="4" fill="#ff6b4a"/>
+    <line x1="360" y1="285" x2="360" y2="255" stroke="#ff7a5c" stroke-width="1"/>
+    <circle cx="360" cy="253" r="4" fill="#ff7a5c"/>
     {/* Pin 3 */}
     <line x1="440" y1="290" x2="440" y2="260" stroke="#c8a84a" stroke-width="1"/>
     <circle cx="440" cy="258" r="4" fill="#c8a84a"/>
   </g>
 
   {/* STRING connecting dependencies */}
-  <path d="M280,270 L360,255 L440,260" fill="none" stroke="#ff6b4a" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <path d="M280,270 L360,255 L440,260" fill="none" stroke="#ff7a5c" stroke-width="0.8" stroke-dasharray="3,2"/>
 
   {/* MAGNIFYING GLASS — over one section */}
   <g transform="translate(200,230)">
@@ -83,30 +83,30 @@ The Architect Elevator is a useful metaphor for maintaining contact with both st
     {/* Rim */}
     <circle cx="0" cy="0" r="30" fill="none" stroke="#c8a84a" stroke-width="2"/>
     {/* Lens */}
-    <circle cx="0" cy="0" r="28" fill="#4a9eff" opacity="0.05"/>
+    <circle cx="0" cy="0" r="28" fill="#62d2bd" opacity="0.05"/>
     {/* Magnified content */}
-    <rect x="-15" y="-10" width="12" height="8" rx="1" fill="none" stroke="#4a9eff" stroke-width="0.6"/>
-    <rect x="5" y="-5" width="12" height="8" rx="1" fill="none" stroke="#4aff8b" stroke-width="0.6"/>
-    <line x1="-3" y1="-6" x2="5" y2="-1" stroke="#4a5a6e" stroke-width="0.4"/>
+    <rect x="-15" y="-10" width="12" height="8" rx="1" fill="none" stroke="#62d2bd" stroke-width="0.6"/>
+    <rect x="5" y="-5" width="12" height="8" rx="1" fill="none" stroke="#3ddc84" stroke-width="0.6"/>
+    <line x1="-3" y1="-6" x2="5" y2="-1" stroke="#3e6068" stroke-width="0.4"/>
     <text x="0" y="12" text-anchor="middle" font-family="monospace" font-size="5" fill="#c8a84a">DETAIL</text>
   </g>
 
   {/* NOTEPAD — beside table */}
   <g transform="translate(580,310)">
     <rect x="-22" y="-35" width="44" height="55" rx="1" fill="#d8dce8" stroke="#b0b8c0" stroke-width="0.3"/>
-    <line x1="-18" y1="-25" x2="18" y2="-25" stroke="#8a9ab0" stroke-width="0.3"/>
-    <line x1="-18" y1="-18" x2="18" y2="-18" stroke="#8a9ab0" stroke-width="0.3"/>
-    <line x1="-18" y1="-11" x2="18" y2="-11" stroke="#8a9ab0" stroke-width="0.3"/>
-    <line x1="-18" y1="-4" x2="12" y2="-4" stroke="#8a9ab0" stroke-width="0.3"/>
+    <line x1="-18" y1="-25" x2="18" y2="-25" stroke="#7aa0a0" stroke-width="0.3"/>
+    <line x1="-18" y1="-18" x2="18" y2="-18" stroke="#7aa0a0" stroke-width="0.3"/>
+    <line x1="-18" y1="-11" x2="18" y2="-11" stroke="#7aa0a0" stroke-width="0.3"/>
+    <line x1="-18" y1="-4" x2="12" y2="-4" stroke="#7aa0a0" stroke-width="0.3"/>
     {/* Pencil */}
     <line x1="25" y1="-30" x2="30" y2="10" stroke="#c8a84a" stroke-width="1.5"/>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">MASTER BLUEPRINT TABLE</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Layered overlays · pins at critical junctions · magnifying glass for detail</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">3 layers · pins · string · magnifier</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">MASTER BLUEPRINT TABLE</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Layered overlays · pins at critical junctions · magnifying glass for detail</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">3 layers · pins · string · magnifier</text>
 </svg>
 <figcaption>The digital enterprise architect's war-room table: three layered blueprint overlays (business capabilities in gold, application domains in green, infrastructure in blue) show how decisions cascade across levels. Pins mark critical junctions where changes have cross-layer impact. String traces dependencies. The magnifying glass examines detail without losing the whole picture — the architect elevator in physical form.</figcaption>
 </figure>
@@ -149,7 +149,7 @@ Governance is the arrangement of decision rights, constraints, evidence, and fee
 
 Define which decisions belong to a product team, which affect shared contracts or enterprise risk, who accepts residual risk, and how exceptions expire or get reviewed. Put important constraints into version-controlled interfaces, automated checks, deployment policies, and operational measures where suitable. Keep a human decision path for context that cannot be safely encoded. See [Enterprise Architecture Pattern Governance](/en/learn/architecture/enterprise-architecture-pattern-governance) for pattern, exception, and roadmap artifacts.
 
-Treat architecture as evolutionary. Monitor whether key assumptions remain true: dependency growth, release coordination, incident frequency, security exposure, service cost, and change lead time. Review a decision when its context, workload, organization, or evidence changes—not just on a calendar. A fitness function can preserve a structural rule, but cannot prove that the rule still serves the business.
+Treat architecture as evolutionary. Monitor whether assumptions remain true: dependency growth, release coordination, incident frequency, security exposure, service cost, and change lead time. Review a decision when its context, workload, organization, or evidence changes—not just on a calendar. A fitness function can preserve a structural rule, but cannot prove that the rule still serves the business.
 
 ## Communicate to enable a decision
 
@@ -167,7 +167,7 @@ Reverse-engineer how decisions and work actually flow: who owns a capability, wh
 
 Black-market integrations and shadow tools often reveal unmet needs, slow governance, or missing capabilities. They can also create security, privacy, integrity, and support risk. Do not treat users as the cause or legitimize the workaround automatically. Find the demand and constraint that produced it, provide a supported path, and retire unsafe duplicates with an owner and migration plan.
 
-Centralize capabilities when shared economics, control, expertise, or consistency justify the dependency. Keep decisions local when context varies and local teams can meet required controls. A platform is valuable when it lowers the cognitive and operational load of a recurring task; it becomes a gate when adoption creates queues without improving outcomes. Team boundaries and platform interfaces should evolve from observed demand and ownership, not from a diagram alone.
+Centralize capabilities when shared economics, control, expertise, or consistency justify the dependency. Keep decisions local when context varies and local teams can meet required controls. A platform is useful when it lowers the cognitive and operational load of a recurring task; it becomes a gate when adoption creates queues without improving outcomes. Team boundaries and platform interfaces should evolve from observed demand and ownership, not from a diagram alone.
 
 ## Lead transformation as a sequence of changed capabilities
 
@@ -187,9 +187,7 @@ Speed is an economic property of the whole delivery system, not simply coding fa
 
 Transformation loops back. Launch changes the evidence; evidence may invalidate the architecture or business case. Revisit assumptions and portfolio choices. Do not call a rollout complete because the software shipped if the capability is not adopted, operated, measured, or supportable. See [Continuous Optimization](/en/learn/delivery/continuous-optimization) for post-launch feedback and [Technical Debt](/en/learn/architecture/technical-debt) for inherited friction and treatment choices.
 
-## Core judgments
-
-- The architect's leverage comes from improving decisions and feedback, not from owning every decision. Authority without context becomes a bottleneck; influence without accountability becomes advice nobody can act on.
+- The architect's use comes from improving decisions and feedback, not from owning every decision. Authority without context becomes a bottleneck; influence without accountability becomes advice nobody can act on.
 - Architecture is both technical and organizational because software boundaries allocate coordination, risk, and change responsibility.
 - An abstraction or standard is useful only if it clarifies a real choice and its exceptions. Uniformity can lower cost, but forced uniformity can encode the wrong assumptions.
 - Preserve options when uncertainty is consequential and waiting is affordable; commit when delay or coordination costs more. State the trigger either way.

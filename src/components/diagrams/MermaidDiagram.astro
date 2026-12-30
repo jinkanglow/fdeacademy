@@ -1,4 +1,4 @@
-﻿---
+---
 interface Props { caption?: string; alt: string }
 const { caption, alt } = Astro.props;
 ---
@@ -14,33 +14,46 @@ const { caption, alt } = Astro.props;
 </style>
 
 <script>
-  async function renderMermaid() {
-    document.querySelectorAll('pre.mermaid').forEach((el) => {
-      el.textContent = el.textContent
-        ?.replace(/[—–]>/g, '-->')
-        .replace(/\n{2,}/g, '\n')
-        .trim() ?? '';
-    });
-    const mermaidUrl = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    const { default: mermaid } = await import(/* @vite-ignore */ mermaidUrl);
-    mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose' });
-    const diagrams = [...document.querySelectorAll<HTMLElement>('pre.mermaid')];
-    for (const diagram of diagrams) {
-      const source = diagram.textContent ?? '';
-      try {
-        await mermaid.parse(source);
-        await mermaid.run({ nodes: [diagram] });
-      } catch (error) {
-        console.error('Unable to render Mermaid diagram:', source, error);
-        diagram.classList.add('mermaid-error');
-        diagram.setAttribute('role', 'status');
-        diagram.textContent = 'This diagram could not be rendered. Please refer to the surrounding explanation.';
-      }
+  let mermaidLoaded: Promise<any> | null = null;
+
+  function loadMermaid() {
+    if (!mermaidLoaded) {
+      mermaidLoaded = import(/* @vite-ignore */ 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')
+        .then(({ default: mermaid }) => {
+          mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose' });
+          return mermaid;
+        });
+    }
+    return mermaidLoaded;
+  }
+
+  async function renderDiagram(el: HTMLElement) {
+    el.textContent = el.textContent
+      ?.replace(/[—–]>/g, '-->')
+      .replace(/[“”]/g, '”')
+      .replace(/\n{2,}/g, '\n')
+      .trim() ?? '';
+    const mermaid = await loadMermaid();
+    const source = el.textContent ?? '';
+    try {
+      await mermaid.parse(source);
+      await mermaid.run({ nodes: [el] });
+    } catch (error) {
+      console.error('Unable to render Mermaid diagram:', source, error);
+      el.classList.add('mermaid-error');
+      el.setAttribute('role', 'status');
+      el.textContent = 'This diagram could not be rendered. Please refer to the surrounding explanation.';
     }
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderMermaid);
-  } else {
-    renderMermaid();
-  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        observer.unobserve(entry.target);
+        renderDiagram(entry.target as HTMLElement);
+      }
+    }
+  }, { rootMargin: '200px' });
+
+  document.querySelectorAll<HTMLElement>('pre.mermaid').forEach((el) => observer.observe(el));
 </script>

@@ -9,25 +9,15 @@ related: [evaluation-security-and-adaptation, model-runtime-and-adaptation, road
 status: reviewed
 ---
 
-## Underlying mechanism
+Use pairwise chosen/rejected responses and a frozen reference. DPO increases policy log-ratio preference relative to reference: policy margin 0.6 minus reference 0.2 gives 0.4; beta 0.5 yields sigmoid(0.2)≈0.55. Optimize pairwise loss and check held-out preference, factual quality and length bias; absolute chosen likelihood need not always increase.
 
 DPO uses chosen/rejected response pairs and optimizes relative policy likelihood against a reference under a preference-derived objective, avoiding a separately trained reward model loop in common formulations. Pair quality and reference choice matter.
-
-## Customer decision and evidence
-
-If chosen responses are merely longer, DPO can learn verbosity. Inspect matched pairs for actual correctness, balance style and task differences, then compare held-out outcomes and prior behavior. Evaluate alongside SFT and other interventions.
-
-## Decision checkpoint
-
-Pair test — Construct matched responses where length and tone are controlled but factual correctness differs. Validate preference direction and prompt leakage; measure safety and prior-task retention against initial reference.
-
-## Common questions and worked examples
 
 DPO removes a separate reward-model/RL optimization loop in its common formulation but still needs preference pairs, human or other validated sources. Reference model anchors relative likelihood; beta controls objective tradeoff and interacts with setup, choose validation rather than universal value. Base model can mathematically be optimized but instruction tuning/reference quality often important for useful responses.
 
 DPO has real-world use; implementation/result differs by model and dataset. Example chosen/rejected only differ factual correctness, compare policy log-likelihood ratio relative to reference for each pair and optimize preference objective. Test style bias, general capability, safety and held-out task success versus SFT.
 
-### Reproducible calculation and test
+## Run the calculation
 
 Illustrate preference margin and logistic loss using assumed sequence log probabilities.
 
@@ -40,6 +30,8 @@ dpo_loss = log(1 + exp(-beta * (policy_margin-reference_margin)))
 assert dpo_loss < log(2)
 ```
 
-## Applied example verification
+If chosen responses are merely longer, DPO can learn verbosity. Inspect matched pairs for actual correctness, balance style and task differences, then compare held-out outcomes and prior behavior. Evaluate alongside SFT and other interventions.
 
-- Use pairwise chosen/rejected responses and a frozen reference. DPO increases policy log-ratio preference relative to reference: policy margin 0.6 minus reference 0.2 gives 0.4; beta 0.5 yields sigmoid(0.2)≈0.55. Optimize pairwise loss and check held-out preference, factual quality and length bias; absolute chosen likelihood need not always increase.
+## Pair test
+
+Construct matched responses where length and tone are controlled but factual correctness differs. Validate preference direction and prompt leakage; measure safety and prior-task retention against initial reference.

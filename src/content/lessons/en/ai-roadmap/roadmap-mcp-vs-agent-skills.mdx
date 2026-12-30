@@ -9,28 +9,19 @@ related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-what-a
 status: reviewed
 ---
 
-## Underlying mechanism
+For weekly reporting, skill describes metric grain, timezone, review and report format; MCP provides scoped queries. Test separately missing procedural instructions and missing data access, then integrate. Require reconciled totals and authorization regardless of instruction quality.
 
 MCP exposes callable capabilities and data, while skills package procedural guidance and resources. A skill can instruct an agent when to use an MCP tool, but neither substitutes for business authorization or runtime validation.
-
-## Customer decision and evidence
-
-A procurement skill says obtain quotes then compare approved vendors; an MCP tool fetches vendor records. Evaluate instruction loading and execution separately, and enforce vendor access in the backend.
-
-## Decision checkpoint
-
-Boundary test — Modify a procedure without changing the tool schema, then modify the tool schema without changing procedure. Version both and test compatibility; skill instructions cannot bypass tool authorization.
-
-## Common questions and worked examples
 
 A skill may be local files and need no server itself. It can instruct use of a database tool or include authorized scripts; it cannot confer database credentials or execution permission. Token comparison depends on discovery/load, tool descriptions and actual use, not universal fewer.
 
 MCP provides callable capability, skill provides procedural task knowledge, and combined system can use both. Installing unknown bundles carries risks from malicious instructions/scripts. Example SQL analyst skill defines approved metrics and checks, MCP exposes scoped query; evaluate procedure correctness and backend enforcement separately and test version mismatch.
 
+A procurement skill says obtain quotes then compare approved vendors; an MCP tool fetches vendor records. Evaluate instruction loading and execution separately, and enforce vendor access in the backend.
 
-## Applied example verification
+## Boundary test
 
-- For weekly reporting, skill describes metric grain, timezone, review and report format; MCP provides scoped queries. Test separately missing procedural instructions and missing data access, then integrate. Require reconciled totals and authorization regardless of instruction quality.
+Modify a procedure without changing the tool schema, then modify the tool schema without changing procedure. Version both and test compatibility; skill instructions cannot bypass tool authorization.
 
 ## References
 

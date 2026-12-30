@@ -9,19 +9,9 @@ related: [evaluation-security-and-adaptation, model-monitoring, roadmap-llm-eval
 status: reviewed
 ---
 
-## Underlying mechanism
+Use criterion-specific rubric with anchored 1–5 levels, evidence and blinded model identity. Randomize answer order and swap A/B to measure position bias; compare verbosity-matched alternatives and human agreement. Separate generator and judge families where possible and maintain an independent real-user holdout; report judge disagreement and calibration.
 
 A judge model applies a rubric to outputs, either scoring individual responses or comparing pairs. It can exhibit position bias, verbosity bias, shared errors and inconsistent evaluation. Human-labeled calibration and deterministic checks constrain judge reliability.
-
-## Customer decision and evidence
-
-Randomize answer order and hide model identities. Measure agreement with reviewers by slice and examine disagreements. For structured outputs, use schema and exact outcome checks rather than relying on judge preference.
-
-## Decision checkpoint
-
-Bias test — Evaluate pair A/B then B/A and measure flip rate; include short correct versus long incorrect answers. Calibrate against blinded human decisions and retain direct validators where available.
-
-## Common questions and worked examples
 
 LLM judge can scale semantic rubric evaluation but is not automatically as reliable as humans. BLEU/ROUGE overlap useful for constrained reference tasks but miss valid paraphrases and factual errors. Generator-as-judge can share biases with generated outputs; independent model/human calibration helps but not guaranteed.
 
@@ -29,7 +19,7 @@ Judge need not smaller or larger; choose agreement with ground truth, bias and c
 
 Investigate disagreement rather than optimize merely for judge score.
 
-### Reproducible calculation and test
+## Run the calculation
 
 Quantify pair-order inconsistency on a small known fixture, not judge truthfulness.
 
@@ -40,6 +30,8 @@ flip_rate = sum(a!=b for a,b in zip(original_winners,swapped_mapped_to_original)
 assert flip_rate == .5
 ```
 
-## Applied example verification
+Randomize answer order and hide model identities. Measure agreement with reviewers by slice and examine disagreements. For structured outputs, use schema and exact outcome checks rather than relying on judge preference.
 
-- Use criterion-specific rubric with anchored 1–5 levels, evidence and blinded model identity. Randomize answer order and swap A/B to measure position bias; compare verbosity-matched alternatives and human agreement. Separate generator and judge families where possible and maintain an independent real-user holdout; report judge disagreement and calibration.
+## Bias test
+
+Evaluate pair A/B then B/A and measure flip rate; include short correct versus long incorrect answers. Calibrate against blinded human decisions and retain direct validators where available.

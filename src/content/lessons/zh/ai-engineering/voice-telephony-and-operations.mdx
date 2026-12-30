@@ -9,7 +9,7 @@ related: [voice-turn-taking-and-streaming, voice-agent-systems, fde-case-exercis
 status: reviewed
 ---
 
-## 电话信令与呼叫边界
+## 电话接通了，为什么听不到声音？
 
 SIP 通过信令建立、修改和终止会话；媒体通常经 RTP 传输。SIP 呼叫建立和 RTP 音频是不同路径，因此接通后仍可能单向或无音频。分别诊断信令响应、协商编解码器、网络路径及数据包序列。DTMF 数字可通过 RTP 电话事件或其他受支持方式发送。保留完整数字序列、超时和终止符语义。敏感按键内容不可进入无访问限制的转录。
 

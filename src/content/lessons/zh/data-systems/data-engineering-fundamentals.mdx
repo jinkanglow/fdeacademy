@@ -9,86 +9,91 @@ related: [data-quality-management, system-integration-patterns, event-driven-arc
 status: reviewed
 ---
 
-从数据服务的决策或行动反向设计数据工程。在源系统生成数据直到对外服务的各阶段保存身份、时间、语义和访问边界。在保留约束内支持恢复，避免故障成为永久差异。
+仓库每天早上八点决定补多少货。先问那时要看到哪一批库存，再倒推源系统出数、校验和发布的时间。
 
 ## 生命周期是一种分析模型
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="wtp-water" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2a5a8a"/><stop offset="100%" stop-color="#1a3a5a"/></linearGradient>
-    <linearGradient id="wtp-clean" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4aff8b" stop-opacity="0.3"/><stop offset="100%" stop-color="#2a8a4a" stop-opacity="0.1"/></linearGradient>
+    <linearGradient id="wtp-clean" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3ddc84" stop-opacity="0.3"/><stop offset="100%" stop-color="#2a8a4a" stop-opacity="0.1"/></linearGradient>
   </defs>
   <g transform="translate(360,410)">
     <path d="M-320,0 L0,-50 L320,0 L0,50 Z" fill="#1a2018" stroke="#0a1008" stroke-width="0.5"/>
   </g>
   <g transform="translate(60,280)">
-    <rect x="-8" y="-60" width="16" height="80" rx="3" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <ellipse cx="0" cy="-60" rx="8" ry="4" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-8" y="-60" width="16" height="80" rx="3" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <ellipse cx="0" cy="-60" rx="8" ry="4" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
     <path d="M0,-56 L0,-20" stroke="#2a5a8a" stroke-width="4" opacity="0.5"/>
-    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">数据源</text>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">数据源</text>
   </g>
-  <line x1="68" y1="260" x2="140" y2="260" stroke="#3d4a5c" stroke-width="6"/>
+  <line x1="68" y1="260" x2="140" y2="260" stroke="#345258" stroke-width="6"/>
   <line x1="68" y1="260" x2="140" y2="260" stroke="#2a5a8a" stroke-width="3" opacity="0.4"/>
   <g transform="translate(190,240)">
-    <path d="M-40,-20 L0,-40 L40,-20 L0,0 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-40,-20 L-40,30 L0,50 L0,0 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M40,-20 L40,30 L0,50 L0,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-40,-20 L0,-40 L40,-20 L0,0 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-40,-20 L-40,30 L0,50 L0,0 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <path d="M40,-20 L40,30 L0,50 L0,0 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     <path d="M-35,-5 L0,-20 L35,-5 L0,10 Z" fill="url(#wtp-water)" opacity="0.6"/>
-    <text x="0" y="65" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a9eff">采集</text>
+    <text x="0" y="65" text-anchor="middle" font-family="monospace" font-size="7" fill="#62d2bd">采集</text>
   </g>
-  <line x1="230" y1="250" x2="290" y2="240" stroke="#3d4a5c" stroke-width="6"/>
+  <line x1="230" y1="250" x2="290" y2="240" stroke="#345258" stroke-width="6"/>
   <g transform="translate(340,220)">
-    <path d="M-45,-15 L0,-35 L45,-15 L0,5 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-45,-15 L-45,25 L0,45 L0,5 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M45,-15 L45,25 L0,45 L0,5 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <line x1="-35" y1="-2" x2="35" y2="-2" stroke="#5a6b80" stroke-width="0.5" opacity="0.5"/>
-    <line x1="-35" y1="6" x2="35" y2="6" stroke="#5a6b80" stroke-width="0.5" opacity="0.4"/>
+    <path d="M-45,-15 L0,-35 L45,-15 L0,5 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-45,-15 L-45,25 L0,45 L0,5 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <path d="M45,-15 L45,25 L0,45 L0,5 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <line x1="-35" y1="-2" x2="35" y2="-2" stroke="#4a7078" stroke-width="0.5" opacity="0.5"/>
+    <line x1="-35" y1="6" x2="35" y2="6" stroke="#4a7078" stroke-width="0.5" opacity="0.4"/>
     <text x="0" y="60" text-anchor="middle" font-family="monospace" font-size="7" fill="#ffe87a">转换</text>
   </g>
-  <line x1="385" y1="235" x2="440" y2="245" stroke="#3d4a5c" stroke-width="6"/>
+  <line x1="385" y1="235" x2="440" y2="245" stroke="#345258" stroke-width="6"/>
   <g transform="translate(500,230)">
-    <path d="M-55,-20 L0,-45 L55,-20 L0,5 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-55,-20 L-55,35 L0,60 L0,5 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M55,-20 L55,35 L0,60 L0,5 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-55,-20 L0,-45 L55,-20 L0,5 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-55,-20 L-55,35 L0,60 L0,5 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <path d="M55,-20 L55,35 L0,60 L0,5 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     <path d="M-48,-5 L0,-25 L48,-5 L0,15 Z" fill="url(#wtp-clean)" opacity="0.8"/>
-    <text x="0" y="75" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">服务</text>
+    <text x="0" y="75" text-anchor="middle" font-family="monospace" font-size="7" fill="#3ddc84">服务</text>
   </g>
-  <line x1="555" y1="250" x2="620" y2="260" stroke="#3d4a5c" stroke-width="6"/>
+  <line x1="555" y1="250" x2="620" y2="260" stroke="#345258" stroke-width="6"/>
   <g transform="translate(650,260)">
-    <rect x="-10" y="-15" width="20" height="40" rx="3" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.4"/>
-    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#4aff8b">用户</text>
+    <rect x="-10" y="-15" width="20" height="40" rx="3" fill="#345258" stroke="#243438" stroke-width="0.4"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#3ddc84">用户</text>
   </g>
   <g transform="translate(340,340)">
-    <path d="M-30,-12 L0,-24 L30,-12 L0,0 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-30,-12 L-30,12 L0,24 L0,0 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M30,-12 L30,12 L0,24 L0,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-4,-18 L-4,-8 L-10,-2 L10,-2 L4,-8 L4,-18 Z" fill="#2a3040" stroke="#4a9eff" stroke-width="0.5"/>
+    <path d="M-30,-12 L0,-24 L30,-12 L0,0 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-30,-12 L-30,12 L0,24 L0,0 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <path d="M30,-12 L30,12 L0,24 L0,0 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-4,-18 L-4,-8 L-10,-2 L10,-2 L4,-8 L4,-18 Z" fill="#243438" stroke="#62d2bd" stroke-width="0.5"/>
     <text x="0" y="38" text-anchor="middle" font-family="monospace" font-size="7" fill="#c8a84a">治理</text>
   </g>
   <line x1="320" y1="330" x2="200" y2="280" stroke="#c8a84a" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.4"/>
   <line x1="340" y1="320" x2="340" y2="260" stroke="#c8a84a" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.4"/>
   <line x1="360" y1="330" x2="490" y2="280" stroke="#c8a84a" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.4"/>
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 2</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">数据处理厂</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">原始数据从源头流经采集、转换、服务——治理监督每个阶段</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">源 → 采集 → 转换 → 服务</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">图 2</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">数据处理厂</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">原始数据从源头流经采集、转换、服务——治理监督每个阶段</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">源 → 采集 → 转换 → 服务</text>
 </svg>
 <figcaption>数据生命周期如水处理厂：原始数据从进水管（数据源）流经沉淀池（采集）、过滤床（转换）、蓄水池（服务）。质量实验室（治理）监督每个阶段。</figcaption>
 </figure>
 
 可以把数据工程看成五个相连阶段：**生成**、**存储**、**采集**、**转换**和**服务**。存储贯穿整个生命周期：源数据库、落地区、中间表、缓存和服务层存储各有不同目的。阶段可能重复、交叠。管道是一条受管理的数据路径，包含契约与恢复行为；它不只是定时运行的脚本。
 
-```text
-业务活动
-  → 源系统记录/事件
-  → 采集并持久化落地
-  → 校验后的建模数据
-  → 服务接口
-  → 决策或应用动作
-        ↑       质量、安全、元数据、可观测性、编排
-        └────── 反馈、纠正与重放 ───────────────────┘
-```
+import MermaidDiagram from "../../../../components/diagrams/MermaidDiagram.astro";
+
+<MermaidDiagram alt="业务活动 → 源系统记录/事件 → 采集并持久化落地 → 校验后的建模数据 → 服务接口 → 决策或应用动作 ↺ 反馈、纠正与重放. 质量、安全、元数据、可观测性、编排">
+{`flowchart TD
+  subgraph lifecycle [质量、安全、元数据、可观测性、编排]
+    direction TB
+    A[业务活动] -->
+    B[源系统记录/事件] -->
+    C[采集并持久化落地] -->
+    D[校验后的建模数据] -->
+    E[服务接口] -->
+    F[决策或应用动作]
+    F -->|反馈、纠正与重放| A
+  end`}
+</MermaidDiagram>
 
 对每一次阶段转换都要问：谁是事实来源？哪些内容可能丢失或延迟？哪种转换改变了含义？谁可以访问结果？消费者如何判断结果是否可用？这些问题能揭示仅靠方框和箭头容易掩盖的依赖。
 
@@ -121,55 +126,55 @@ status: reviewed
 ## 批处理、流处理、ETL 与 ELT 是不同维度的选择
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="bs1-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="bs1-belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
   </defs>
   <g transform="translate(360,420)">
     <path d="M-320,0 L0,-50 L320,0 L0,50 Z" fill="#1a1a1a" stroke="#0a0a0a" stroke-width="0.5"/>
   </g>
-  <line x1="40" y1="340" x2="300" y2="340" stroke="#5a6b80" stroke-width="2"/>
-  <line x1="40" y1="346" x2="300" y2="346" stroke="#5a6b80" stroke-width="2"/>
+  <line x1="40" y1="340" x2="300" y2="340" stroke="#4a7078" stroke-width="2"/>
+  <line x1="40" y1="346" x2="300" y2="346" stroke="#4a7078" stroke-width="2"/>
   {[60,90,120,150,180,210,240,270].map((x, i) => (
     <rect key={`tie${i}`} x={x} y="338" width="4" height="10" fill="#4a3828" stroke="#2a1a0a" stroke-width="0.3"/>
   ))}
   <g transform="translate(170,290)">
-    <path d="M-60,-20 L0,-40 L60,-20 L0,0 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-60,-20 L-60,25 L0,45 L0,0 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M60,-20 L60,25 L0,45 L0,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-60,-20 L0,-40 L60,-20 L0,0 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-60,-20 L-60,25 L0,45 L0,0 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <path d="M60,-20 L60,25 L0,45 L0,0 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
     <path d="M-40,-15 L0,-28 L40,-15 L0,-2 Z" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
     <path d="M-30,-22 L0,-32 L30,-22 L0,-12 Z" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
     <path d="M-20,-28 L0,-35 L20,-28 L0,-21 Z" fill="#806020" stroke="#604010" stroke-width="0.3"/>
-    <circle cx="-40" cy="40" r="6" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <circle cx="40" cy="40" r="6" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
+    <circle cx="-40" cy="40" r="6" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <circle cx="40" cy="40" r="6" fill="#345258" stroke="#243438" stroke-width="0.5"/>
   </g>
-  <text x="170" y="380" text-anchor="middle" font-family="monospace" font-size="9" fill="#4a9eff" font-weight="bold">批处理</text>
-  <text x="170" y="395" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">装载 · 等待 · 发送</text>
-  <line x1="360" y1="200" x2="360" y2="420" stroke="#2a3040" stroke-width="1" stroke-dasharray="6,4" opacity="0.5"/>
-  <text x="360" y="195" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">对比</text>
-  <rect x="420" y="310" width="250" height="12" rx="4" fill="url(#bs1-belt)" stroke="#2a3040" stroke-width="0.5"/>
-  <circle cx="430" cy="316" r="8" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-  <circle cx="660" cy="316" r="8" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-  <line x1="435" y1="308" x2="655" y2="308" stroke="#5a6b80" stroke-width="1"/>
-  <rect x="460" y="296" width="12" height="12" rx="1" fill="#4aff8b" opacity="0.7" stroke="#2a6a4a" stroke-width="0.3"/>
-  <rect x="500" y="296" width="12" height="12" rx="1" fill="#4aff8b" opacity="0.6" stroke="#2a6a4a" stroke-width="0.3"/>
-  <rect x="540" y="296" width="12" height="12" rx="1" fill="#4aff8b" opacity="0.7" stroke="#2a6a4a" stroke-width="0.3"/>
-  <rect x="580" y="296" width="12" height="12" rx="1" fill="#4aff8b" opacity="0.5" stroke="#2a6a4a" stroke-width="0.3"/>
-  <rect x="620" y="296" width="12" height="12" rx="1" fill="#4aff8b" opacity="0.7" stroke="#2a6a4a" stroke-width="0.3"/>
-  <text x="545" y="380" text-anchor="middle" font-family="monospace" font-size="9" fill="#4aff8b" font-weight="bold">流处理</text>
-  <text x="545" y="395" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">持续 · 逐条处理</text>
+  <text x="170" y="380" text-anchor="middle" font-family="monospace" font-size="9" fill="#62d2bd" font-weight="bold">批处理</text>
+  <text x="170" y="395" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">装载 · 等待 · 发送</text>
+  <line x1="360" y1="200" x2="360" y2="420" stroke="#243438" stroke-width="1" stroke-dasharray="6,4" opacity="0.5"/>
+  <text x="360" y="195" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">对比</text>
+  <rect x="420" y="310" width="250" height="12" rx="4" fill="url(#bs1-belt)" stroke="#243438" stroke-width="0.5"/>
+  <circle cx="430" cy="316" r="8" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+  <circle cx="660" cy="316" r="8" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+  <line x1="435" y1="308" x2="655" y2="308" stroke="#4a7078" stroke-width="1"/>
+  <rect x="460" y="296" width="12" height="12" rx="1" fill="#3ddc84" opacity="0.7" stroke="#1a7a5a" stroke-width="0.3"/>
+  <rect x="500" y="296" width="12" height="12" rx="1" fill="#3ddc84" opacity="0.6" stroke="#1a7a5a" stroke-width="0.3"/>
+  <rect x="540" y="296" width="12" height="12" rx="1" fill="#3ddc84" opacity="0.7" stroke="#1a7a5a" stroke-width="0.3"/>
+  <rect x="580" y="296" width="12" height="12" rx="1" fill="#3ddc84" opacity="0.5" stroke="#1a7a5a" stroke-width="0.3"/>
+  <rect x="620" y="296" width="12" height="12" rx="1" fill="#3ddc84" opacity="0.7" stroke="#1a7a5a" stroke-width="0.3"/>
+  <text x="545" y="380" text-anchor="middle" font-family="monospace" font-size="9" fill="#3ddc84" font-weight="bold">流处理</text>
+  <text x="545" y="395" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">持续 · 逐条处理</text>
   <g transform="translate(360,250)">
-    <path d="M-35,-15 L0,-30 L35,-15 L0,0 Z" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M-35,-15 L-35,10 L0,25 L0,0 Z" fill="#3d4a5c" stroke="#2a3040" stroke-width="0.5"/>
-    <path d="M35,-15 L35,10 L0,25 L0,0 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <text x="0" y="-8" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">仓库</text>
+    <path d="M-35,-15 L0,-30 L35,-15 L0,0 Z" fill="#3e6068" stroke="#243438" stroke-width="0.5"/>
+    <path d="M-35,-15 L-35,10 L0,25 L0,0 Z" fill="#345258" stroke="#243438" stroke-width="0.5"/>
+    <path d="M35,-15 L35,10 L0,25 L0,0 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <text x="0" y="-8" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">仓库</text>
   </g>
-  <path d="M200,280 Q280,260 345,250" fill="none" stroke="#4a9eff" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
-  <path d="M530,290 Q440,265 375,255" fill="none" stroke="#4aff8b" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">图 3</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">货运场 vs 传送带</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">两种采集模式——均送往同一仓库</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">批量间隔 · 流式持续</text>
+  <path d="M200,280 Q280,260 345,250" fill="none" stroke="#62d2bd" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <path d="M530,290 Q440,265 375,255" fill="none" stroke="#3ddc84" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">图 3</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">货运场 vs 传送带</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">两种采集模式——均送往同一仓库</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">批量间隔 · 流式持续</text>
 </svg>
 <figcaption>批处理与流处理：货运火车车厢（批处理）批量装载按时刻表发送，传送带（流处理）逐条持续传输。两者都送达同一目标仓库。</figcaption>
 </figure>
@@ -231,8 +236,6 @@ ETL 描述先转换再加载到目标端；ELT 描述先加载再在目标端转
 7. 谁负责告警、成本、回填及向下游消费者沟通？
 
 如果这些答案未知，这种不确定性就是需要解决的工程依赖，而不是可以用技术选型掩盖的细节。满足已证实消费者需求的最简单管道，通常是更好的起点；只有观察到具体约束时，才增加复杂度。
-
-## 核心要点
 
 - 从消费者的决策出发设计，再验证数据源行为与约束。
 - 把数据生命周期视为相互连接的阶段；存储、治理、质量与运维贯穿其中。

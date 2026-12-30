@@ -9,10 +9,10 @@ related: [model-engineering, ai-application-design]
 status: reviewed
 ---
 
-Retrieval-Augmented Generation (RAG) moves enterprise knowledge into the request at inference time. Its reliability depends on finding authorized, current evidence, fitting it into the context budget, and checking whether the answer follows from that evidence. Diagnose those failures independently.
+A customer asks whether a return qualifies. The answer depends on the policy in force on the purchase date. Retrieval-augmented generation (RAG) gives the model passages to consult before it answers.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
     <linearGradient id="rag-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6a5040"/><stop offset="100%" stop-color="#4a3028"/></linearGradient>
     <linearGradient id="rag-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
@@ -23,7 +23,7 @@ Retrieval-Augmented Generation (RAG) moves enterprise knowledge into the request
   {/* DESK — large isometric writing desk */}
   <g transform="translate(360,340)">
     {/* Shadow */}
-    <ellipse cx="0" cy="30" rx="260" ry="40" fill="#080c12" opacity="0.4"/>
+    <ellipse cx="0" cy="30" rx="260" ry="40" fill="#081012" opacity="0.4"/>
     {/* Desktop surface top */}
     <path d="M-240,-10 L0,-85 L240,-10 L0,65 Z" fill="#5a4535" stroke="#3a2820" stroke-width="0.5"/>
     {/* Desk front-left */}
@@ -41,24 +41,24 @@ Retrieval-Augmented Generation (RAG) moves enterprise knowledge into the request
   {/* FILING CABINET (Vector Store) — left side of desk */}
   <g transform="translate(130,250)">
     {/* Cabinet body */}
-    <path d="M-45,0 L0,-22 L45,0 L0,22 Z" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-45,0 L-45,100 L0,122 L0,22 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M45,0 L45,100 L0,122 L0,22 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-45,0 L0,-22 L45,0 L0,22 Z" fill="#4a5a6e" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-45,0 L0,-22 L45,0 L0,22 Z" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-45,0 L-45,100 L0,122 L0,22 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M45,0 L45,100 L0,122 L0,22 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-45,0 L0,-22 L45,0 L0,22 Z" fill="#3e6068" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Drawer 1 */}
-    <path d="M-40,10 L0,-8 L40,10 L0,28 Z" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
-    <path d="M-40,10 L-40,25 L0,43 L0,28 Z" fill="#2a3545" stroke="#2a3040" stroke-width="0.3"/>
+    <path d="M-40,10 L0,-8 L40,10 L0,28 Z" fill="#2e4448" stroke="#243438" stroke-width="0.3"/>
+    <path d="M-40,10 L-40,25 L0,43 L0,28 Z" fill="#2a3545" stroke="#243438" stroke-width="0.3"/>
     <circle cx="0" cy="22" r="2" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
     {/* Drawer 2 */}
-    <path d="M-40,32 L0,14 L40,32 L0,50 Z" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
-    <path d="M-40,32 L-40,47 L0,65 L0,50 Z" fill="#2a3545" stroke="#2a3040" stroke-width="0.3"/>
+    <path d="M-40,32 L0,14 L40,32 L0,50 Z" fill="#2e4448" stroke="#243438" stroke-width="0.3"/>
+    <path d="M-40,32 L-40,47 L0,65 L0,50 Z" fill="#2a3545" stroke="#243438" stroke-width="0.3"/>
     <circle cx="0" cy="44" r="2" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
     {/* Drawer 3 */}
-    <path d="M-40,54 L0,36 L40,54 L0,72 Z" fill="#354050" stroke="#2a3040" stroke-width="0.3"/>
-    <path d="M-40,54 L-40,69 L0,87 L0,72 Z" fill="#2a3545" stroke="#2a3040" stroke-width="0.3"/>
+    <path d="M-40,54 L0,36 L40,54 L0,72 Z" fill="#2e4448" stroke="#243438" stroke-width="0.3"/>
+    <path d="M-40,54 L-40,69 L0,87 L0,72 Z" fill="#2a3545" stroke="#243438" stroke-width="0.3"/>
     <circle cx="0" cy="66" r="2" fill="#a08030" stroke="#806020" stroke-width="0.3"/>
     {/* Label */}
-    <text x="0" y="135" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80" letter-spacing="0.3">VECTOR STORE</text>
+    <text x="0" y="135" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078" letter-spacing="0.3">VECTOR STORE</text>
   </g>
 
   {/* CARD CATALOG (Index) — on the desk, center-left */}
@@ -73,26 +73,26 @@ Retrieval-Augmented Generation (RAG) moves enterprise knowledge into the request
     <rect x="-2" y="-11" width="12" height="16" rx="1" fill="#f8f0e0" stroke="#c0b8a8" stroke-width="0.3"/>
     {/* Brass handle */}
     <circle cx="0" cy="10" r="2.5" fill="#c8a84a" stroke="#806020" stroke-width="0.3"/>
-    <text x="0" y="46" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">INDEX</text>
+    <text x="0" y="46" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">INDEX</text>
   </g>
 
   {/* READING LAMP (LLM) — desk lamp with warm glow */}
   <g transform="translate(440,200)">
     {/* Lamp base */}
-    <ellipse cx="0" cy="0" rx="18" ry="9" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
+    <ellipse cx="0" cy="0" rx="18" ry="9" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Lamp arm */}
-    <line x1="0" y1="-2" x2="-10" y2="-70" stroke="#5a6b80" stroke-width="3" stroke-linecap="round"/>
-    <line x1="-10" y1="-70" x2="15" y2="-90" stroke="#5a6b80" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="-2" x2="-10" y2="-70" stroke="#4a7078" stroke-width="3" stroke-linecap="round"/>
+    <line x1="-10" y1="-70" x2="15" y2="-90" stroke="#4a7078" stroke-width="3" stroke-linecap="round"/>
     {/* Joint */}
-    <circle cx="-10" cy="-70" r="4" fill="#4a5a6e" stroke="#3d4a5c" stroke-width="0.5"/>
+    <circle cx="-10" cy="-70" r="4" fill="#3e6068" stroke="#345258" stroke-width="0.5"/>
     {/* Lamp shade */}
-    <path d="M0,-95 L30,-82 L25,-78 L-5,-91 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.4"/>
-    <path d="M0,-95 L-5,-91 L25,-78 L30,-82 Z" fill="#354050" stroke="#1e2430" stroke-width="0.4"/>
+    <path d="M0,-95 L30,-82 L25,-78 L-5,-91 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.4"/>
+    <path d="M0,-95 L-5,-91 L25,-78 L30,-82 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.4"/>
     {/* Light cone */}
     <path d="M10,-80 L40,-30 L-15,-15 Z" fill="url(#rag-lamp)" opacity="0.3"/>
     {/* Bulb glow */}
     <circle cx="14" cy="-84" r="4" fill="#ffe87a" opacity="0.5" filter="url(#rag-glow)"/>
-    <text x="0" y="16" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">LLM</text>
+    <text x="0" y="16" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078">LLM</text>
   </g>
 
   {/* OPEN BOOK with pages (evidence on desk) */}
@@ -115,19 +115,19 @@ Retrieval-Augmented Generation (RAG) moves enterprise knowledge into the request
   {/* MAGNIFYING GLASS (relevance scoring) */}
   <g transform="translate(500,270)">
     <circle cx="0" cy="0" r="16" fill="none" stroke="#c8a84a" stroke-width="2.5"/>
-    <circle cx="0" cy="0" r="14" fill="#4a9eff" opacity="0.1"/>
+    <circle cx="0" cy="0" r="14" fill="#62d2bd" opacity="0.1"/>
     <line x1="11" y1="11" x2="24" y2="24" stroke="#a08030" stroke-width="3" stroke-linecap="round"/>
-    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">RELEVANCE</text>
+    <text x="0" y="35" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">RELEVANCE</text>
   </g>
 
   {/* DOCUMENT FLOW — retrieval slot arrows */}
   <g>
     {/* Arrow from cabinet to desk */}
-    <path d="M175,310 C210,290 240,280 270,275" fill="none" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
-    <polygon points="270,275 264,270 264,278" fill="#4a9eff" opacity="0.6"/>
+    <path d="M175,310 C210,290 240,280 270,275" fill="none" stroke="#62d2bd" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+    <polygon points="270,275 264,270 264,278" fill="#62d2bd" opacity="0.6"/>
     {/* Arrow from index to book */}
-    <path d="M295,285 L340,285" fill="none" stroke="#4aff8b" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
-    <polygon points="340,285 335,282 335,288" fill="#4aff8b" opacity="0.5"/>
+    <path d="M295,285 L340,285" fill="none" stroke="#3ddc84" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+    <polygon points="340,285 335,282 335,288" fill="#3ddc84" opacity="0.5"/>
     {/* Arrow from book to lamp */}
     <path d="M400,280 L425,250" fill="none" stroke="#ffe87a" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
     <polygon points="425,250 420,253 424,256" fill="#ffe87a" opacity="0.5"/>
@@ -135,15 +135,15 @@ Retrieval-Augmented Generation (RAG) moves enterprise knowledge into the request
 
   {/* Corner screws on base area */}
   <g transform="translate(360,400)">
-    <circle cx="-250" cy="-15" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="250" cy="-15" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <circle cx="-250" cy="-15" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="250" cy="-15" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 1</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">RESEARCH LIBRARIAN'S DESK</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">Query → Index → Vector Store → Evidence → LLM → Answer</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">retrieve · rank · generate</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 1</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">RESEARCH LIBRARIAN'S DESK</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">Query → Index → Vector Store → Evidence → LLM → Answer</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">retrieve · rank · generate</text>
 </svg>
 <figcaption>RAG as a research librarian's desk: queries arrive at the card catalog (index), which locates documents in the filing cabinet (vector store). The magnifying glass scores relevance, and the desk lamp (LLM) illuminates the evidence to compose an answer.</figcaption>
 </figure>
@@ -222,7 +222,7 @@ RAG systems need measurement at each stage:
 **Generation quality:**
 - **Faithfulness**. Does the generated answer use only information from retrieved documents?
 - **Relevance**. Does the answer address the question?
-- **Completeness**. Does the answer cover the key points from the retrieved context?
+- **Completeness**. Does the answer cover the main points from the retrieved context?
 
 Automated evaluation frameworks (RAGAS, DeepEval) can measure these dimensions, but manual review remains essential for catching subtle errors.
 

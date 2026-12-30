@@ -9,19 +9,9 @@ related: [voice-agent-systems, voice-telephony-and-operations, roadmap-phone-cal
 status: reviewed
 ---
 
-## Underlying mechanism
+Trace SIP INVITE/SDP negotiation, provisional response, final response/ACK, media RTP and BYE/response. For PCMU 8 kHz with 20 ms packets, timestamp increments 160 samples and payload 160 bytes. Sequence gaps reveal loss; use jitter buffer, consented recording and supported security/transfer methods. Test negotiation mismatch, RTP loss, remote hangup and one-way audio.
 
 SIP manages session establishment, modification and termination; SDP commonly describes media parameters; RTP carries real-time media with sequence numbers and timestamps. Signaling success does not ensure audio delivery.
-
-## Customer decision and evidence
-
-A call connects but has one-way audio. Inspect SIP response and SDP addresses/codecs, then RTP packet flow, NAT/firewall and jitter. Diagnose layers separately; verify encryption and gateway settings required by customer.
-
-## Decision checkpoint
-
-Diagnostic — A 200 OK signaling response with no inbound RTP indicates media-path or negotiation problem, not model quality. Verify SDP address/codec, packet counters, gateway/NAT and approved security settings.
-
-## Common questions and worked examples
 
 RTP commonly runs over UDP for low latency and tolerance of lost/late media; RTP also used with other transports in configurations. Packet rate derives packetization: 20ms per packet ≈50 packets/sec each direction, variable codecs/duration differ. Sequence/timestamps support loss/jitter handling; conceal/drop late packets rather than necessarily retransmit.
 
@@ -29,7 +19,7 @@ SIP trunk provider bridges telephony and IP signaling/media. Resampling 8 kHz to
 
 Verify required media encryption.
 
-### Reproducible calculation and test
+## Run the calculation
 
 Compute payload bytes for one uncompressed frame and packet frequency; headers not included.
 
@@ -41,6 +31,8 @@ assert samples * bytes_per_sample == 320
 assert int(1/frame_seconds) == 50
 ```
 
-## Applied example verification
+A call connects but has one-way audio. Inspect SIP response and SDP addresses/codecs, then RTP packet flow, NAT/firewall and jitter. Diagnose layers separately; verify encryption and gateway settings required by customer.
 
-- Trace SIP INVITE/SDP negotiation, provisional response, final response/ACK, media RTP and BYE/response. For PCMU 8 kHz with 20 ms packets, timestamp increments 160 samples and payload 160 bytes. Sequence gaps reveal loss; use jitter buffer, consented recording and supported security/transfer methods. Test negotiation mismatch, RTP loss, remote hangup and one-way audio.
+## Diagnostic
+
+A 200 OK signaling response with no inbound RTP indicates media-path or negotiation problem, not model quality. Verify SDP address/codec, packet counters, gateway/NAT and approved security settings.

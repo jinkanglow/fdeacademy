@@ -1,8 +1,12 @@
 {
   "term": "Model Evaluation",
-  "definition": "Measuring how well an AI model performs against defined criteria including accuracy, fairness, robustness, and fitness for the intended use case.",
+  "definition": "Testing a model on the job it will perform. For fraud alerts, count missed cases and false alarms, then compare results across groups and operating conditions.",
   "relatedArticles": [],
   "aliases": [],
   "term_zh": "模型评估",
-  "definition_zh": "评估AI模型的正确性、实用性和可靠性的系统方法，包括指标选择和测试设计。"
+  "definition_zh": "按实际任务测试模型。评估欺诈告警时，统计漏报和误报，再比较不同群体和运行条件下的表现。",
+  "relatedLessons": [
+    "model-engineering",
+    "model-monitoring"
+  ]
 }

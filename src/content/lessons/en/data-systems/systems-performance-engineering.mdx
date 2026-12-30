@@ -12,137 +12,137 @@ status: reviewed
 Performance engineering is an evidence-led search for the resource or mechanism limiting a user-visible outcome. “The service is slow” is an observation, not a diagnosis. A request can wait in admission queues, application locks, a runtime, a database, a network, a hypervisor, or a remote dependency. The same symptom can have different causes, and tuning the wrong layer can move the bottleneck while adding risk.
 
 <figure style="margin:2rem 0;text-align:center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" style="max-width:100%;height:auto;background:#0d1117;border-radius:0.75rem;border:1px solid #2a2a3e">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" class="iso-diagram" style="max-width:100%;height:auto">
   <defs>
-    <linearGradient id="sp-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a6b80"/><stop offset="40%" stop-color="#3d4a5c"/><stop offset="100%" stop-color="#2a3040"/></linearGradient>
+    <linearGradient id="sp-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a7078"/><stop offset="40%" stop-color="#345258"/><stop offset="100%" stop-color="#243438"/></linearGradient>
     <linearGradient id="sp-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8a84a"/><stop offset="50%" stop-color="#a08030"/><stop offset="100%" stop-color="#806020"/></linearGradient>
     <filter id="sp-glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
 
   {/* BASE PLATE — heavy test bench */}
   <g transform="translate(360,410)">
-    <ellipse cx="0" cy="10" rx="300" ry="28" fill="#080c12" opacity="0.4"/>
-    <path d="M-280,0 L0,-70 L280,0 L0,70 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-280,0 L-280,12 L0,82 L0,70 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M280,0 L280,12 L0,82 L0,70 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
-    <circle cx="-240" cy="-8" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
-    <circle cx="240" cy="-8" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.4"/>
+    <ellipse cx="0" cy="10" rx="300" ry="28" fill="#081012" opacity="0.4"/>
+    <path d="M-280,0 L0,-70 L280,0 L0,70 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-280,0 L-280,12 L0,82 L0,70 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M280,0 L280,12 L0,82 L0,70 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="-240" cy="-8" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
+    <circle cx="240" cy="-8" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.4"/>
   </g>
 
   {/* ENGINE BLOCK — the system under test */}
   <g transform="translate(280,280)">
     {/* Block body */}
-    <path d="M-50,0 L0,-25 L50,0 L0,25 Z" fill="#354050" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M-50,0 L-50,50 L0,75 L0,25 Z" fill="#2a3040" stroke="#1e2430" stroke-width="0.5"/>
-    <path d="M50,0 L50,50 L0,75 L0,25 Z" fill="#1e2430" stroke="#1e2430" stroke-width="0.5"/>
+    <path d="M-50,0 L0,-25 L50,0 L0,25 Z" fill="#2e4448" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M-50,0 L-50,50 L0,75 L0,25 Z" fill="#243438" stroke="#1a2a2e" stroke-width="0.5"/>
+    <path d="M50,0 L50,50 L0,75 L0,25 Z" fill="#1a2a2e" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Cylinder heads on top */}
-    <rect x="-30" y="-18" width="12" height="10" rx="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <rect x="-12" y="-22" width="12" height="10" rx="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <rect x="6" y="-18" width="12" height="10" rx="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
+    <rect x="-30" y="-18" width="12" height="10" rx="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="-12" y="-22" width="12" height="10" rx="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <rect x="6" y="-18" width="12" height="10" rx="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
     {/* Cooling fins on side */}
-    <line x1="-48" y1="10" x2="-48" y2="45" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="-44" y1="12" x2="-44" y2="47" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="-40" y1="14" x2="-40" y2="49" stroke="#4a5a6e" stroke-width="0.5"/>
-    <line x1="-36" y1="16" x2="-36" y2="51" stroke="#4a5a6e" stroke-width="0.5"/>
+    <line x1="-48" y1="10" x2="-48" y2="45" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="-44" y1="12" x2="-44" y2="47" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="-40" y1="14" x2="-40" y2="49" stroke="#3e6068" stroke-width="0.5"/>
+    <line x1="-36" y1="16" x2="-36" y2="51" stroke="#3e6068" stroke-width="0.5"/>
     {/* Exhaust manifold */}
-    <path d="M-50,20 C-70,15 -80,10 -85,25" fill="none" stroke="#5a6b80" stroke-width="4" stroke-linecap="round"/>
-    <path d="M-50,30 C-65,28 -75,25 -85,25" fill="none" stroke="#5a6b80" stroke-width="3" stroke-linecap="round"/>
-    <ellipse cx="-85" cy="25" rx="5" ry="8" fill="#2a3040" stroke="#3d4a5c" stroke-width="0.5"/>
+    <path d="M-50,20 C-70,15 -80,10 -85,25" fill="none" stroke="#4a7078" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-50,30 C-65,28 -75,25 -85,25" fill="none" stroke="#4a7078" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="-85" cy="25" rx="5" ry="8" fill="#243438" stroke="#345258" stroke-width="0.5"/>
     {/* Mount bolts */}
-    <circle cx="-40" cy="60" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <circle cx="40" cy="60" r="2" fill="#4a5a6e" stroke="#2a3040" stroke-width="0.3"/>
-    <text x="0" y="90" text-anchor="middle" font-family="monospace" font-size="8" fill="#5a6b80">SYSTEM</text>
+    <circle cx="-40" cy="60" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <circle cx="40" cy="60" r="2" fill="#3e6068" stroke="#243438" stroke-width="0.3"/>
+    <text x="0" y="90" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a7078">SYSTEM</text>
   </g>
 
   {/* TORQUE ARM — connected to crankshaft */}
   <g transform="translate(380,300)">
-    <rect x="0" y="-4" width="80" height="8" rx="2" fill="url(#sp-steel)" stroke="#1e2430" stroke-width="0.5"/>
+    <rect x="0" y="-4" width="80" height="8" rx="2" fill="url(#sp-steel)" stroke="#1a2a2e" stroke-width="0.5"/>
     {/* Pivot bearing */}
-    <circle cx="0" cy="0" r="6" fill="#3d4a5c" stroke="#1e2430" stroke-width="0.5"/>
-    <circle cx="0" cy="0" r="3" fill="#2a3040"/>
+    <circle cx="0" cy="0" r="6" fill="#345258" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="3" fill="#243438"/>
     {/* Load cell at end */}
-    <rect x="75" y="-8" width="20" height="16" rx="2" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
-    <text x="85" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a9eff">LOAD</text>
+    <rect x="75" y="-8" width="20" height="16" rx="2" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.5"/>
+    <text x="85" y="3" text-anchor="middle" font-family="monospace" font-size="5" fill="#62d2bd">LOAD</text>
   </g>
 
   {/* RPM DIAL GAUGE — large, prominent */}
   <g transform="translate(530,180)">
-    <circle cx="0" cy="0" r="50" fill="#1e2430" stroke="#5a6b80" stroke-width="1.5"/>
-    <circle cx="0" cy="0" r="44" fill="#0d1117" stroke="#2a3040" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="50" fill="#1a2a2e" stroke="#4a7078" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="44" fill="#0a1214" stroke="#243438" stroke-width="0.5"/>
     {/* Scale markings */}
-    <g stroke="#4a5a6e" stroke-width="0.5">
+    <g stroke="#3e6068" stroke-width="0.5">
       <line x1="0" y1="-40" x2="0" y2="-36"/><line x1="28" y1="-28" x2="25" y2="-25"/>
       <line x1="40" y1="0" x2="36" y2="0"/><line x1="28" y1="28" x2="25" y2="25"/>
       <line x1="0" y1="40" x2="0" y2="36"/><line x1="-28" y1="28" x2="-25" y2="25"/>
       <line x1="-40" y1="0" x2="-36" y2="0"/><line x1="-28" y1="-28" x2="-25" y2="-25"/>
     </g>
     {/* Major ticks thicker */}
-    <g stroke="#5a6b80" stroke-width="0.8">
+    <g stroke="#4a7078" stroke-width="0.8">
       <line x1="0" y1="-40" x2="0" y2="-33"/>
       <line x1="40" y1="0" x2="33" y2="0"/>
       <line x1="0" y1="40" x2="0" y2="33"/>
       <line x1="-40" y1="0" x2="-33" y2="0"/>
     </g>
     {/* Scale numbers */}
-    <text x="0" y="-27" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">0</text>
-    <text x="30" y="3" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">2k</text>
-    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">4k</text>
-    <text x="-30" y="3" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff6b4a">6k</text>
+    <text x="0" y="-27" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">0</text>
+    <text x="30" y="3" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">2k</text>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">4k</text>
+    <text x="-30" y="3" text-anchor="middle" font-family="monospace" font-size="6" fill="#ff7a5c">6k</text>
     {/* Needle */}
-    <line x1="0" y1="0" x2="25" y2="-20" stroke="#ff6b4a" stroke-width="1.5" stroke-linecap="round"/>
-    <circle cx="0" cy="0" r="4" fill="#3d4a5c" stroke="#5a6b80" stroke-width="0.5"/>
-    <circle cx="0" cy="0" r="2" fill="#ff6b4a"/>
+    <line x1="0" y1="0" x2="25" y2="-20" stroke="#ff7a5c" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="4" fill="#345258" stroke="#4a7078" stroke-width="0.5"/>
+    <circle cx="0" cy="0" r="2" fill="#ff7a5c"/>
     {/* Label */}
-    <text x="0" y="15" text-anchor="middle" font-family="monospace" font-size="7" fill="#5a6b80">RPM</text>
-    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#4a5a6e">THROUGHPUT</text>
+    <text x="0" y="15" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a7078">RPM</text>
+    <text x="0" y="58" text-anchor="middle" font-family="monospace" font-size="8" fill="#3e6068">THROUGHPUT</text>
   </g>
 
   {/* TEMPERATURE PROBES — multiple gauges */}
   <g transform="translate(150,200)">
     {/* Probe housing */}
-    <rect x="-5" y="-40" width="10" height="60" rx="2" fill="url(#sp-steel)" stroke="#1e2430" stroke-width="0.5"/>
-    <circle cx="0" cy="-45" r="8" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
-    <circle cx="0" cy="-45" r="5" fill="#0d1117"/>
+    <rect x="-5" y="-40" width="10" height="60" rx="2" fill="url(#sp-steel)" stroke="#1a2a2e" stroke-width="0.5"/>
+    <circle cx="0" cy="-45" r="8" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.5"/>
+    <circle cx="0" cy="-45" r="5" fill="#0a1214"/>
     {/* Thermometer bar */}
-    <rect x="-1.5" y="-42" width="3" height="12" rx="1" fill="#ff6b4a" opacity="0.7"/>
-    <circle cx="0" cy="-30" r="2.5" fill="#ff6b4a" opacity="0.8"/>
-    <text x="0" y="-55" text-anchor="middle" font-family="monospace" font-size="6" fill="#5a6b80">°C</text>
-    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">CPU TEMP</text>
+    <rect x="-1.5" y="-42" width="3" height="12" rx="1" fill="#ff7a5c" opacity="0.7"/>
+    <circle cx="0" cy="-30" r="2.5" fill="#ff7a5c" opacity="0.8"/>
+    <text x="0" y="-55" text-anchor="middle" font-family="monospace" font-size="6" fill="#4a7078">°C</text>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="7" fill="#3e6068">CPU TEMP</text>
   </g>
 
   {/* LATENCY GAUGE — smaller dial */}
   <g transform="translate(150,340)">
-    <circle cx="0" cy="0" r="25" fill="#1e2430" stroke="#5a6b80" stroke-width="0.8"/>
-    <circle cx="0" cy="0" r="20" fill="#0d1117"/>
-    <g stroke="#4a5a6e" stroke-width="0.4">
+    <circle cx="0" cy="0" r="25" fill="#1a2a2e" stroke="#4a7078" stroke-width="0.8"/>
+    <circle cx="0" cy="0" r="20" fill="#0a1214"/>
+    <g stroke="#3e6068" stroke-width="0.4">
       <line x1="0" y1="-18" x2="0" y2="-15"/><line x1="18" y1="0" x2="15" y2="0"/>
       <line x1="0" y1="18" x2="0" y2="15"/><line x1="-18" y1="0" x2="-15" y2="0"/>
     </g>
-    <line x1="0" y1="0" x2="-10" y2="-12" stroke="#4a9eff" stroke-width="1" stroke-linecap="round"/>
-    <circle cx="0" cy="0" r="2" fill="#4a9eff"/>
-    <text x="0" y="8" text-anchor="middle" font-family="monospace" font-size="5" fill="#5a6b80">p99</text>
-    <text x="0" y="34" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">LATENCY</text>
+    <line x1="0" y1="0" x2="-10" y2="-12" stroke="#62d2bd" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2" fill="#62d2bd"/>
+    <text x="0" y="8" text-anchor="middle" font-family="monospace" font-size="5" fill="#4a7078">p99</text>
+    <text x="0" y="34" text-anchor="middle" font-family="monospace" font-size="7" fill="#3e6068">LATENCY</text>
   </g>
 
   {/* SATURATION METER — bar graph */}
   <g transform="translate(530,340)">
-    <rect x="-40" y="-5" width="80" height="30" rx="2" fill="#1e2430" stroke="#4a5a6e" stroke-width="0.5"/>
-    <rect x="-36" y="-1" width="14" height="22" rx="1" fill="#4aff8b" opacity="0.3"/>
-    <rect x="-36" y="7" width="14" height="14" rx="1" fill="#4aff8b" opacity="0.6"/>
+    <rect x="-40" y="-5" width="80" height="30" rx="2" fill="#1a2a2e" stroke="#3e6068" stroke-width="0.5"/>
+    <rect x="-36" y="-1" width="14" height="22" rx="1" fill="#3ddc84" opacity="0.3"/>
+    <rect x="-36" y="7" width="14" height="14" rx="1" fill="#3ddc84" opacity="0.6"/>
     <rect x="-18" y="-1" width="14" height="22" rx="1" fill="#c8a84a" opacity="0.3"/>
     <rect x="-18" y="3" width="14" height="18" rx="1" fill="#c8a84a" opacity="0.6"/>
-    <rect x="0" y="-1" width="14" height="22" rx="1" fill="#ff6b4a" opacity="0.3"/>
-    <rect x="0" y="10" width="14" height="11" rx="1" fill="#ff6b4a" opacity="0.6"/>
-    <rect x="18" y="-1" width="14" height="22" rx="1" fill="#4a9eff" opacity="0.3"/>
-    <rect x="18" y="5" width="14" height="16" rx="1" fill="#4a9eff" opacity="0.6"/>
-    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#4a5a6e">SATURATION</text>
+    <rect x="0" y="-1" width="14" height="22" rx="1" fill="#ff7a5c" opacity="0.3"/>
+    <rect x="0" y="10" width="14" height="11" rx="1" fill="#ff7a5c" opacity="0.6"/>
+    <rect x="18" y="-1" width="14" height="22" rx="1" fill="#62d2bd" opacity="0.3"/>
+    <rect x="18" y="5" width="14" height="16" rx="1" fill="#62d2bd" opacity="0.6"/>
+    <text x="0" y="40" text-anchor="middle" font-family="monospace" font-size="7" fill="#3e6068">SATURATION</text>
   </g>
 
   {/* Title card */}
-  <text x="20" y="28" font-family="monospace" font-size="10" fill="#4a5a6e" letter-spacing="1">Fig 7</text>
-  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#5a6b80" letter-spacing="0.5">ENGINE DYNAMOMETER</text>
-  <text x="20" y="468" font-family="monospace" font-size="8" fill="#3d4a5c">System on test bench · torque arm measures load · gauges track throughput, latency, saturation</text>
-  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#4a9eff">RPM dial · p99 gauge · temp probes · load cell</text>
+  <text x="20" y="28" font-family="monospace" font-size="10" fill="#3e6068" letter-spacing="1">Fig 7</text>
+  <text x="700" y="28" text-anchor="end" font-family="monospace" font-size="10" fill="#4a7078" letter-spacing="0.5">ENGINE DYNAMOMETER</text>
+  <text x="20" y="468" font-family="monospace" font-size="8" fill="#345258">System on test bench · torque arm measures load · gauges track throughput, latency, saturation</text>
+  <text x="700" y="468" text-anchor="end" font-family="monospace" font-size="8" fill="#62d2bd">RPM dial · p99 gauge · temp probes · load cell</text>
 </svg>
 <figcaption>Systems performance engineering as an engine dynamometer: the system under test sits on a heavy bench, connected to a torque arm and load cell. An RPM dial shows throughput, temperature probes monitor CPU heat, a p99 gauge tracks tail latency, and saturation meters reveal which resource is at capacity.</figcaption>
 </figure>
@@ -194,8 +194,6 @@ Microbenchmarks isolate a mechanism but may omit queueing, network, serializatio
 Prefer changes with a measurable mechanism: reduce unnecessary work, improve locality, bound concurrency, remove a serial dependency, or increase a genuinely saturated resource. A faster component may not improve end-to-end latency if another stage dominates. Apply Amdahl-like reasoning across the request path and account for tail behavior.
 
 Before tuning, define the invariant, rollout scope, rollback signal, and monitoring window. Changing a timeout can hide a failure; adding retries can amplify it; increasing cache size can displace other workloads; adding replicas can increase coordination or cost. Confirm the optimization improves the named user outcome without violating correctness, isolation, fairness, or budget. Preserve before/after workload, profiles, configuration, and results so future operators can tell a durable improvement from measurement noise.
-
-## Core judgments
 
 - Begin with a user-visible symptom and controlled workload; dashboards are evidence sources, not explanations.
 - Diagnose saturation and waiting time before adding capacity or concurrency.

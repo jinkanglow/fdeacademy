@@ -9,24 +9,16 @@ related: [ai-governance, evaluation-security-and-adaptation, roadmap-ai-agent-se
 status: reviewed
 ---
 
-## Underlying mechanism
+Use controlled toy classification with clean train/test splits and simulated noisy labels; compare accuracy and targeted subgroup recall against clean baseline. Audit dataset manifests, hashes, provenance and versioned snapshots; test distribution anomalies and suspicious correlations on independent data. Avoid downloading mutable URLs without integrity checks.
 
 Data poisoning alters training labels, examples or retrieval content to bias behavior, insert backdoors or manipulate answers. The defense includes provenance, contributor controls, anomaly analysis, versioning and evaluation. Statistical filtering cannot guarantee detection.
-
-## Customer decision and evidence
-
-A new policy document contains a malicious instruction or falsified limit. Check owner/version and source authority before indexing; isolate suspicious ingestion and retain rollback. Test trigger variants and critical slices after data updates.
-
-## Decision checkpoint
-
-Ingestion gate — Verify contributor identity, source ownership, content version and expected schema; flag abnormal changes for review. On discovery, revoke affected index/model versions, rebuild from trusted snapshot and regression-test.
-
-## Common questions and worked examples
 
 Training poisoning needs model update to learn compromised examples; RAG/index, memory or tool data poisoning can change inference without retraining. Larger models are not inherently immune; safety tuning may reduce some triggers yet not guarantee backdoor removal. Expired domains can change ownership and content, so blindly crawling mutable URLs can replace trusted source; verify provenance/content version/hash and domain ownership.
 
 Number needed depends on threat, prevalence and training, no universal figure. Example formerly trusted policy page now controlled by attacker: quarantine changed source, compare signed/approved version, rebuild affected index and retest. Maintain rollback and human ownership for high-impact knowledge.
 
-## Applied example verification
+A new policy document contains a malicious instruction or falsified limit. Check owner/version and source authority before indexing; isolate suspicious ingestion and retain rollback. Test trigger variants and critical slices after data updates.
 
-- Use controlled toy classification with clean train/test splits and simulated noisy labels; compare accuracy and targeted subgroup recall against clean baseline. Audit dataset manifests, hashes, provenance and versioned snapshots; test distribution anomalies and suspicious correlations on independent data. Avoid downloading mutable URLs without integrity checks.
+## Ingestion gate
+
+Verify contributor identity, source ownership, content version and expected schema; flag abnormal changes for review. On discovery, revoke affected index/model versions, rebuild from trusted snapshot and regression-test.

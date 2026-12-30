@@ -9,26 +9,16 @@ related: [agent-protocols-and-state, agent-execution-and-harness, roadmap-human-
 status: reviewed
 ---
 
-## Underlying mechanism
+A customer changes their shipping address. In the next session the assistant reads back the old one. The account record is correct. Where else did the old address survive?
 
-Agent memory includes transient working context, episodic events, reusable facts and durable procedural/state records. Write, retrieve, update and delete policies determine what is remembered and by whom. Summaries sacrifice detail.
+## What the agent can recall
 
-## Customer decision and evidence
+The host supplies recent messages and task state to the model. It can also retrieve saved facts or preferences across sessions. This usually leaves the model weights alone. A summary saves space but can drop a correction.
 
-Store account ID, confirmation and transaction result as structured state with provenance. Retrieve old conversational preferences only if authorized and relevant. Test contradictions, deletion propagation and context compaction recovery.
+Save verified facts with the account, tenant, source, consent and retention period. Keep transaction results and approvals in structured records. Check access before including anything in the prompt.
 
-## Decision checkpoint
+## Follow the correction
 
-Retention test — Delete or correct a stored user fact, compact history, then retrieve in a new session. Confirm old facts do not reappear from caches or summaries and access remains scoped.
+Version the approved address and remove the obsolete value from search results, caches and summaries. A synchronous update adds latency. An asynchronous update can arrive late or overwrite a newer change.
 
-## Common questions and worked examples
-
-LLM weights are not normally updated by agent memory; host includes retrieved state. Short-term context contains recent task events, long-term storage persists across sessions under policy. RAG can retrieve document knowledge or memory, but memory additionally has write/update/forget/ownership semantics.
-
-Store selective verified facts/preferences rather than all messages; retention and privacy matter. Synchronous memory writes add latency and asynchronous writes can lag or race. Example user changes shipping address: version approved field, revoke old value from retrieval/cache, confirm scope.
-
-Test contradictions, deletion, concurrent changes, compaction and fresh session; measure usefulness and false/stale memory retrieval.
-
-## Applied example verification
-
-- Attach tenant and subject identity, consent, retention and provenance to remembered facts. Simulate two users with contradictory preferences, deletion and stale correction. Retrieval must enforce scope before context inclusion; measure wrong-user disclosure and stale-memory rate.
+Try two accounts with conflicting preferences. Correct one, delete the other and start a new session after summarizing the history. Check for stale values, cross-account disclosure and useful recall. Repeat with concurrent updates.
