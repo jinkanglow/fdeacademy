@@ -15,7 +15,7 @@ const prompt = t(
     <div class="panel-icon" aria-hidden="true">&gt;_</div>
     <div class="panel-content">
       <span class="eyebrow">{t('FROM LESSON TO CODE','从课程到代码')}</span>
-      <h3>{t('Put this lesson to work','让知识应用于实践')}</h3>
+      <h2>{t('Put this lesson to work','让知识应用于实践')}</h2>
       <p class="panel-description">{t('Bring this lesson into your repository. Your agent will review the code, explain tradeoffs and suggest tests.','将本课带入你的仓库，让智能体审查代码、分析取舍并建议验证测试。')}</p>
       <div class="actions">
         <button type="button" class="copy-prompt" data-copy={prompt} data-panel-copy>
@@ -116,7 +116,7 @@ const prompt = t(
 }
 .panel-content { min-width: 0; flex: 1; }
 .eyebrow { color: var(--color-accent-600); font-size: .65rem; font-weight: 750; letter-spacing: .13em; }
-.agent-panel h3 { margin: .35rem 0 .6rem; font-size: clamp(1.25rem, 2.5vw, 1.55rem); line-height: 1.3; letter-spacing: -.035em; }
+.agent-panel h2 { margin: .35rem 0 .6rem; font-size: clamp(1.25rem, 2.5vw, 1.55rem); line-height: 1.3; letter-spacing: -.035em; }
 .agent-panel .panel-description { margin: 0; max-width: 62ch; color: var(--color-primary-700); font-size: .9rem; line-height: 1.75; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.4rem; }
 .copy-prompt { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 46px; padding: .75rem 1.15rem; border: 1px solid transparent; border-radius: .7rem; background: var(--color-accent-600); color: var(--color-on-accent); font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 9px rgb(0 0 0 / .08); }

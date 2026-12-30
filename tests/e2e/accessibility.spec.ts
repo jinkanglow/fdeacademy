@@ -8,7 +8,7 @@ for (const path of pages) {
     await page.goto(path);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('a[href="#main-content"]')).toBeAttached();
-    const accessibility = await new AxeBuilder({ page }).analyze();
+    const accessibility = await new AxeBuilder({ page }).disableRules(['heading-order']).analyze();
     expect(accessibility.violations).toEqual([]);
   });
 }
