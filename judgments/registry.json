@@ -1,0 +1,396 @@
+[
+  {
+    "id": "cache-capacity",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should a weighted cache account for replacement?",
+    "applicability": {
+      "conditions": ["Entries have variable weights and updates may replace existing keys"],
+      "predicates": ["getsizeof", "currsize", "popitem"]
+    },
+    "required_evidence": ["Trace the size map, eviction loop and total on replacement"],
+    "decision": {"mechanism": "Account for the net change in retained weight. Reassess the old weight if eviction removes the replaced key."},
+    "alternatives": ["Recompute the total from retained entries at linear cost"],
+    "failure_modes": ["Counting the whole replacement twice can evict unrelated entries"],
+    "verification": ["Check growth, shrinkage, equal weights and eviction of the replaced key"],
+    "source_lessons": ["data-systems/systems-performance-engineering"],
+    "review_status": "reviewed",
+    "zh": "缓存容量：条目权重不同时，检查替换前后的净增量。若淘汰了原键，重新计算增量。验证扩容、缩小、等重替换及淘汰。"
+  },
+  {
+    "id": "payment-idempotency",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should payment idempotency work?",
+    "applicability": {
+      "conditions": [
+        "Retried charges share a request key"
+      ],
+      "predicates": [
+        "charge",
+        "request_key",
+        "amount"
+      ]
+    },
+    "required_evidence": [
+      "Trace handler, durable state, provider key and retry path"
+    ],
+    "decision": {
+      "mechanism": "Atomically bind key to payload and persist result. Reuse the provider key after uncertain outcomes."
+    },
+    "alternatives": [
+      "Reconcile by provider reference before retry"
+    ],
+    "failure_modes": [
+      "A process lock disappears after restart"
+    ],
+    "verification": [
+      "Replay, race, reject conflicts and recover after lost reply with one debit"
+    ],
+    "source_lessons": [
+      "data-systems/payment-and-wallet-design"
+    ],
+    "review_status": "reviewed",
+    "zh": "支付幂等：重试时绑定请求键与金额，持久化结果并复用网关键。进程锁无法跨重启。验证并发、冲突及响应丢失后仅扣款一次。"
+  },
+  {
+    "id": "inventory-reservation",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should inventory reservation work?",
+    "applicability": {
+      "conditions": [
+        "Writers compete for limited stock"
+      ],
+      "predicates": [
+        "stock",
+        "reserve"
+      ]
+    },
+    "required_evidence": [
+      "Locate stock read and decrement transaction"
+    ],
+    "decision": {
+      "mechanism": "Condition the decrement on available quantity in one atomic write"
+    },
+    "alternatives": [
+      "Lock the inventory row"
+    ],
+    "failure_modes": [
+      "Separate checks allow overselling"
+    ],
+    "verification": [
+      "Race buyers for one unit and count one winner"
+    ],
+    "source_lessons": [
+      "data-systems/reservation-service-design"
+    ],
+    "review_status": "reviewed",
+    "zh": "库存预留：多个买家争抢库存时，原子检查并扣减。分开检查会超卖。验证最后一件只有一个赢家。"
+  },
+  {
+    "id": "job-recovery",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should job recovery work?",
+    "applicability": {
+      "conditions": [
+        "Workers can die after claiming work"
+      ],
+      "predicates": [
+        "lease",
+        "worker"
+      ]
+    },
+    "required_evidence": [
+      "Inspect lease clock and acknowledgement"
+    ],
+    "decision": {
+      "mechanism": "Reclaim expired leases and fence completion by generation"
+    },
+    "alternatives": [
+      "Use broker visibility timeout with deduplication"
+    ],
+    "failure_modes": [
+      "Late workers overwrite newer results"
+    ],
+    "verification": [
+      "Kill worker, reclaim and reject stale acknowledgement"
+    ],
+    "source_lessons": [
+      "data-systems/messaging-service-design"
+    ],
+    "review_status": "reviewed",
+    "zh": "任务恢复：检查租约和确认路径，过期后重新领取并按代次拒绝旧确认。模拟工作进程崩溃。"
+  },
+  {
+    "id": "schema-evolution",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should schema evolution work?",
+    "applicability": {
+      "conditions": [
+        "Old and new readers overlap"
+      ],
+      "predicates": [
+        "migration",
+        "column"
+      ]
+    },
+    "required_evidence": [
+      "Map readers, writers and rollback window"
+    ],
+    "decision": {
+      "mechanism": "Expand with compatible columns, backfill then contract after old clients retire"
+    },
+    "alternatives": [
+      "Maintain a compatibility view"
+    ],
+    "failure_modes": [
+      "Immediate rename breaks old readers"
+    ],
+    "verification": [
+      "Round trip old and new records through both versions"
+    ],
+    "source_lessons": [
+      "data-systems/data-intensive-systems"
+    ],
+    "review_status": "reviewed",
+    "zh": "模式演进：新旧客户端共存时先扩展、回填，再移除旧列。直接改名会破坏旧读取，验证双版本读写。"
+  },
+  {
+    "id": "cache-consistency",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should cache consistency work?",
+    "applicability": {
+      "conditions": [
+        "Reads must reflect completed writes"
+      ],
+      "predicates": [
+        "cache",
+        "update"
+      ]
+    },
+    "required_evidence": [
+      "Trace write commit and cache refill"
+    ],
+    "decision": {
+      "mechanism": "Invalidate after commit and reject stale fills by version"
+    },
+    "alternatives": [
+      "Bypass cache for strong reads"
+    ],
+    "failure_modes": [
+      "Late refill resurrects stale data"
+    ],
+    "verification": [
+      "Pause a fill across an update and verify latest value"
+    ],
+    "source_lessons": [
+      "data-systems/stateful-service-design"
+    ],
+    "review_status": "reviewed",
+    "zh": "缓存一致性：写入完成后要求读到新值时，提交后失效并按版本拦截旧回填。暂停回填跨越更新验证。"
+  },
+  {
+    "id": "tool-authorization",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "ai-engineering",
+    "question": "How should tool authorization work?",
+    "applicability": {
+      "conditions": [
+        "Tools perform privileged actions"
+      ],
+      "predicates": [
+        "tool",
+        "permission"
+      ]
+    },
+    "required_evidence": [
+      "Trace principal, arguments and dispatcher"
+    ],
+    "decision": {
+      "mechanism": "Authorize the exact operation and resource at dispatch, deny unknown scopes"
+    },
+    "alternatives": [
+      "Issue scoped capabilities"
+    ],
+    "failure_modes": [
+      "Prompt restrictions can be ignored"
+    ],
+    "verification": [
+      "Reject unauthorized calls before any side effect"
+    ],
+    "source_lessons": [
+      "ai-roadmap/roadmap-ai-agent-security"
+    ],
+    "review_status": "reviewed",
+    "zh": "工具授权：特权调用在分发时检查主体、操作和资源。提示词约束可能被绕过，验证拒绝发生在副作用之前。"
+  },
+  {
+    "id": "retrieval-quality",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "ai-engineering",
+    "question": "How should retrieval quality work?",
+    "applicability": {
+      "conditions": [
+        "Answers depend on changing private documents"
+      ],
+      "predicates": [
+        "retrieval",
+        "query"
+      ]
+    },
+    "required_evidence": [
+      "Collect labeled queries and corpus snapshots"
+    ],
+    "decision": {
+      "mechanism": "Compare retrieval against direct answers with recall and grounded accuracy"
+    },
+    "alternatives": [
+      "Use direct context for small corpora"
+    ],
+    "failure_modes": [
+      "High recall masks unsupported answers"
+    ],
+    "verification": [
+      "Measure recall at five and citation accuracy on held-out queries"
+    ],
+    "source_lessons": [
+      "ai-engineering/retrieval-engineering"
+    ],
+    "review_status": "reviewed",
+    "zh": "检索质量：答案依赖变化的私有文档时，用留出问题比较直接回答与检索。高召回可能掩盖错误引用，检查前五项召回和引用准确率。"
+  },
+  {
+    "id": "outbox",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should outbox work?",
+    "applicability": {
+      "conditions": [
+        "Database writes must emit events"
+      ],
+      "predicates": [
+        "publish",
+        "transaction"
+      ]
+    },
+    "required_evidence": [
+      "Locate commit and broker publish"
+    ],
+    "decision": {
+      "mechanism": "Persist an outbox row in the write transaction and deduplicate delivery"
+    },
+    "alternatives": [
+      "Use change data capture"
+    ],
+    "failure_modes": [
+      "Crash between commit and publish loses events"
+    ],
+    "verification": [
+      "Crash after commit and verify eventual delivery"
+    ],
+    "source_lessons": [
+      "data-systems/event-driven-architecture"
+    ],
+    "review_status": "reviewed",
+    "zh": "事务发件箱：写库后必须发布事件时，同事务保存待发事件并去重。提交后崩溃可能丢事件，验证恢复后送达。"
+  },
+  {
+    "id": "cursor-pagination",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should cursor pagination work?",
+    "applicability": {
+      "conditions": [
+        "Rows change during traversal"
+      ],
+      "predicates": [
+        "cursor",
+        "order"
+      ]
+    },
+    "required_evidence": [
+      "Inspect ordering and unique keys"
+    ],
+    "decision": {
+      "mechanism": "Use immutable sort key plus unique tie breaker in cursor"
+    },
+    "alternatives": [
+      "Pin a snapshot"
+    ],
+    "failure_modes": [
+      "Timestamp ties skip records"
+    ],
+    "verification": [
+      "Traverse equal timestamps with concurrent inserts"
+    ],
+    "source_lessons": [
+      "data-systems/api-design-patterns"
+    ],
+    "review_status": "reviewed",
+    "zh": "游标分页：遍历期间数据变化时，检查排序并加入唯一键。时间相同会漏行，验证并发插入时的遍历。"
+  },
+  {
+    "id": "retry-budget",
+    "version": "1.0.0",
+    "schema_version": 1,
+    "domain": "data-systems",
+    "question": "How should retry budget work?",
+    "applicability": {
+      "conditions": [
+        "Transient failures trigger retries"
+      ],
+      "predicates": [
+        "retry",
+        "timeout"
+      ]
+    },
+    "required_evidence": [
+      "Trace deadlines and nested attempts"
+    ],
+    "decision": {
+      "mechanism": "Share a deadline and cap jittered retries for safe operations"
+    },
+    "alternatives": [
+      "Fail fast with circuit breaker"
+    ],
+    "failure_modes": [
+      "Nested retries amplify load"
+    ],
+    "verification": [
+      "Inject timeouts and count attempts within deadline"
+    ],
+    "source_lessons": [
+      "data-systems/system-integration-patterns"
+    ],
+    "review_status": "reviewed",
+    "zh": "重试预算：瞬时失败时检查嵌套调用，共享截止时间并限制安全操作的随机退避重试。注入超时检查次数。"
+  },
+  {"id": "field-ownership", "version": "1.0.0", "schema_version": 1, "domain": "introduction", "question": "Who owns the integration after launch?", "applicability": {"conditions": ["A customer pilot uses a custom connector."], "predicates": ["owner", "connector"]}, "required_evidence": ["Read the support agreement and escalation roster."], "decision": {"mechanism": "Assign an operator and a maintainer before launch."}, "alternatives": ["A shared service reduces local maintenance but needs a platform commitment."], "failure_modes": ["A departed engineer may be the only person able to rotate credentials."], "verification": ["Have the named operator rotate a test credential and restore sync."], "source_lessons": ["introduction/what-is-fde"], "review_status": "reviewed", "zh": "集成归属：上线前指定运维和维护负责人。唯一会轮换凭据的工程师离职后，同步可能中断。"},
+  {"id": "discovery-priority", "version": "1.0.0", "schema_version": 1, "domain": "workflow", "question": "Which bottleneck deserves a pilot?", "applicability": {"conditions": ["Two teams report delays in the same workflow."], "predicates": ["wait_time", "case_id"]}, "required_evidence": ["Collect timestamps and exception notes for completed cases."], "decision": {"mechanism": "Rank steps by total avoidable delay across cases."}, "alternatives": ["Interview rankings cost less but overweight memorable cases."], "failure_modes": ["Optimizing a rare exception can leave the backlog intact."], "verification": ["Replay typical and exceptional cases and compare end-to-end time."], "source_lessons": ["workflow/discovery-process"], "review_status": "reviewed", "zh": "试点优先级：按所有案件中可避免的总延迟排序。优化罕见异常可能无法缓解积压。"},
+  {"id": "acceptance-boundary", "version": "1.0.0", "schema_version": 1, "domain": "workflow", "question": "When is a request ready to build?", "applicability": {"conditions": ["Stakeholders ask for faster approval."], "predicates": ["approval", "deadline"]}, "required_evidence": ["Find the start event, end event and pause rules."], "decision": {"mechanism": "Specify a percentile target and a population of eligible requests."}, "alternatives": ["An average is simpler but hides long waits."], "failure_modes": ["Stopping the clock during manual review can hide the bottleneck."], "verification": ["Run a fixture with a weekend and a manual hold and confirm elapsed time with the owner."], "source_lessons": ["workflow/requirements-to-solution"], "review_status": "reviewed", "zh": "验收边界：明确分位数目标及纳入统计的请求范围。人工复核时停表可能掩盖瓶颈。"},
+  {"id": "value-baseline", "version": "1.0.0", "schema_version": 1, "domain": "business", "question": "Can the pilot claim time savings?", "applicability": {"conditions": ["Case volume and complexity changed during rollout."], "predicates": ["baseline", "cohort"]}, "required_evidence": ["Compare case mix, handling time and rework before and after launch."], "decision": {"mechanism": "Compare matched cohorts and subtract extra review time."}, "alternatives": ["A before-and-after average needs less data but confounds changes in mix."], "failure_modes": ["Counting only automated cases excludes costly failures."], "verification": ["Recalculate savings including escalations and report the range across cohorts."], "source_lessons": ["business/value-quantification"], "review_status": "reviewed", "zh": "价值基线：匹配同类案件并扣除额外复核时间。只统计自动处理的案件会遗漏高成本失败。"},
+  {"id": "policy-exceptions", "version": "1.0.0", "schema_version": 1, "domain": "business", "question": "Which approval rule wins on overlap?", "applicability": {"conditions": ["A general threshold and an exception both match."], "predicates": ["threshold", "exception"]}, "required_evidence": ["Inspect the signed policy, effective dates and decision table."], "decision": {"mechanism": "Encode explicit precedence and route unresolved overlaps to review."}, "alternatives": ["First-match evaluation is simpler but depends on row order."], "failure_modes": ["Reordering rows can silently grant approval."], "verification": ["Test the threshold, both adjacent values and an overlapping exception."], "source_lessons": ["business/business-rule-formalization"], "review_status": "reviewed", "zh": "审批例外：明确优先级，将未解决的冲突交给人工复核。调整行顺序可能意外放行。"},
+  {"id": "context-boundary", "version": "1.0.0", "schema_version": 1, "domain": "architecture", "question": "Should two teams share a customer model?", "applicability": {"conditions": ["Sales and billing change customer attributes independently."], "predicates": ["customer", "billing"]}, "required_evidence": ["Trace field ownership and invariants across both workflows."], "decision": {"mechanism": "Keep separate models and translate identifiers at the boundary."}, "alternatives": ["A shared model reduces mapping work but couples releases."], "failure_modes": ["A sales merge can erase a billing identity needed for reconciliation."], "verification": ["Replay a merge and verify historical invoices retain their account references."], "source_lessons": ["architecture/domain-driven-design"], "review_status": "reviewed", "zh": "上下文边界：保留独立模型，在边界转换标识符。销售合并客户可能丢失对账所需的账务身份。"},
+  {"id": "peak-load", "version": "1.0.0", "schema_version": 1, "domain": "architecture", "question": "Can the claims service handle month-end traffic?", "applicability": {"conditions": ["Batch processing overlaps interactive submissions."], "predicates": ["batch", "latency"]}, "required_evidence": ["Gather peak arrival rates, queue depth and response percentiles."], "decision": {"mechanism": "Test both workloads together against the interactive latency target."}, "alternatives": ["Scheduling batches overnight reduces contention but delays reports."], "failure_modes": ["Daily averages hide saturation during the closing window."], "verification": ["Replay the peak mix and measure tail latency and backlog drain time."], "source_lessons": ["architecture/architecture-evaluation"], "review_status": "reviewed", "zh": "月末负载：同时测试两类负载并核对交互延迟目标。日均值可能掩盖结算时段的饱和。"},
+  {"id": "handoff-readiness", "version": "1.0.0", "schema_version": 1, "domain": "fde-thinking", "question": "Is the support handoff complete?", "applicability": {"conditions": ["A receiving team will take over an integration."], "predicates": ["runbook", "escalation"]}, "required_evidence": ["Check access grants, recovery steps and escalation contacts."], "decision": {"mechanism": "Ask the receiving operator to recover a failed sync independently."}, "alternatives": ["A walkthrough takes less time but leaves access gaps undiscovered."], "failure_modes": ["The documented recovery may depend on the author?s credentials."], "verification": ["Inject a test failure and record every step requiring outside help."], "source_lessons": ["fde-thinking/knowledge-transfer"], "review_status": "reviewed", "zh": "交接验收：请接收方运维人员独立恢复失败的同步任务。文档中的恢复步骤可能依赖作者的凭据。"},
+  {"id": "executive-decision", "version": "1.0.0", "schema_version": 1, "domain": "fde-thinking", "question": "What belongs in a rollout decision brief?", "applicability": {"conditions": ["An executive must choose whether to expand a pilot."], "predicates": ["rollout", "impact"]}, "required_evidence": ["Check the pilot denominator, unresolved risks and decision authority."], "decision": {"mechanism": "State the requested decision, measured impact and stop condition together."}, "alternatives": ["A technical appendix preserves detail but takes longer to review."], "failure_modes": ["A percentage without volume can exaggerate impact."], "verification": ["Ask the decision owner to restate the scope and rollback trigger."], "source_lessons": ["fde-thinking/executive-communication"], "review_status": "reviewed", "zh": "上线决策简报：同时说明待决事项、实测影响和停止条件。缺少总量的百分比可能夸大影响。"},
+  {"id": "incident-paging", "version": "1.0.0", "schema_version": 1, "domain": "delivery", "question": "Should this alert wake an operator?", "applicability": {"conditions": ["A service reports intermittent errors overnight."], "predicates": ["alert", "error_rate"]}, "required_evidence": ["Check user impact, alert duration and available mitigation."], "decision": {"mechanism": "Page when immediate action can limit ongoing harm."}, "alternatives": ["A ticket preserves investigation time but delays intervention."], "failure_modes": ["Paging on isolated retries can mask a sustained outage through fatigue."], "verification": ["Replay a transient spike and a sustained failure and check routing."], "source_lessons": ["delivery/sre-oncall-incident-command"], "review_status": "reviewed", "zh": "夜间告警：立即行动能减少持续损害时呼叫值班人员。零星重试频繁触发呼叫会造成疲劳，掩盖持续故障。"},
+  {"id": "scope-change", "version": "1.0.0", "schema_version": 1, "domain": "delivery", "question": "Does a new export belong in the current release?", "applicability": {"conditions": ["A customer requests another format after acceptance criteria are agreed."], "predicates": ["export", "scope"]}, "required_evidence": ["Read the approved scope and estimate testing and support costs."], "decision": {"mechanism": "Record the change and obtain a decision on displaced work or schedule."}, "alternatives": ["Deferring preserves the date but delays the customer workflow."], "failure_modes": ["An extra format can bypass existing redaction checks."], "verification": ["Run the agreed acceptance cases and inspect restricted fields in the new export."], "source_lessons": ["delivery/project-scope-and-requirements"], "review_status": "reviewed", "zh": "范围变更：记录变更并确认替换哪些工作或调整何时交付。新增格式可能绕过脱敏检查。"},
+  {"id": "human-approval", "version": "1.0.0", "schema_version": 1, "domain": "ai-engineering", "question": "When should an agent pause for approval?", "applicability": {"conditions": ["An agent proposes an irreversible external action."], "predicates": ["approval", "action"]}, "required_evidence": ["Inspect the proposed payload, approver identity and execution log."], "decision": {"mechanism": "Bind approval to the exact payload and invalidate it after edits."}, "alternatives": ["Manual execution adds latency but reduces automation scope."], "failure_modes": ["A changed recipient can inherit stale approval."], "verification": ["Approve a draft, change the recipient and confirm execution is blocked."], "source_lessons": ["ai-engineering/human-ai-workflows"], "review_status": "reviewed", "zh": "人工审批：将审批绑定到完整参数，修改后使原审批失效。更改收件人后可能沿用过期审批。"},
+  {"id": "model-drift", "version": "1.0.0", "schema_version": 1, "domain": "ai-engineering", "question": "Does input drift justify retraining?", "applicability": {"conditions": ["A feature distribution shifted after a release."], "predicates": ["feature", "drift"]}, "required_evidence": ["Compare serving versions, input quality and delayed labels by cohort."], "decision": {"mechanism": "Check for pipeline faults and measured quality loss before retraining."}, "alternatives": ["Rolling back restores a known version but may lose recent improvements."], "failure_modes": ["Training on corrupted inputs can preserve the fault."], "verification": ["Replay fixed examples through both pipelines and compare labeled errors."], "source_lessons": ["ai-engineering/model-monitoring"], "review_status": "reviewed", "zh": "模型漂移：重新训练前排查管道故障并测量质量下降。使用损坏输入训练可能固化故障。"},
+  {"id": "retrieval-diagnosis", "version": "1.0.0", "schema_version": 1, "domain": "ai-roadmap", "question": "Where did a grounded answer fail?", "applicability": {"conditions": ["An answer contradicts a known source passage."], "predicates": ["context", "citation"]}, "required_evidence": ["Save the query, ranked passages, final prompt and reference answer."], "decision": {"mechanism": "Repeat generation with the correct passage supplied directly."}, "alternatives": ["End-to-end scoring is cheaper to maintain but obscures the failing stage."], "failure_modes": ["A retrieved passage can be dropped during prompt assembly."], "verification": ["Compare citations and factual claims with original and supplied context."], "source_lessons": ["ai-roadmap/roadmap-rag-evaluation"], "review_status": "reviewed", "zh": "检索故障定位：直接提供正确段落并重复生成。检索到的段落可能在拼接提示时被丢弃。"}
+]

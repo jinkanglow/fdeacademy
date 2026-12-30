@@ -1,0 +1,130 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "schema_version",
+    "domain",
+    "question",
+    "applicability",
+    "required_evidence",
+    "decision",
+    "alternatives",
+    "failure_modes",
+    "verification",
+    "source_lessons",
+    "review_status",
+    "zh"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-z]+(-[a-z]+)*$",
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*)){2}$"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "domain": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "question": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "applicability": {
+      "type": "object",
+      "required": [
+        "conditions",
+        "predicates"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "predicates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "required_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "mechanism"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mechanism": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "alternatives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "failure_modes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "verification": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "source_lessons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z-]+/[a-z-]+$"
+      }
+    },
+    "review_status": {
+      "enum": [
+        "reviewed",
+        "draft"
+      ]
+    },
+    "zh": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}

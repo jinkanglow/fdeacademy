@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { globSync } from 'node:fs';
 
 const dist = join(process.cwd(), 'dist');
 
@@ -19,7 +18,7 @@ describe('M6 build output', () => {
     expect(existsSync(join(dist, 'zh/index.html'))).toBe(true);
   });
 
-  it('root redirects to /en/', () => {
+  it('root redirects to /en', () => {
     const html = readDist('index.html');
     expect(html).toContain('refresh');
     expect(html).toContain('/en');
@@ -51,9 +50,9 @@ describe('bilingual qualification', () => {
 
   it('language switcher links to other locale', () => {
     const enHtml = readDist('en/index.html');
-    expect(enHtml).toContain('href="/zh/"');
+    expect(enHtml).toContain('href="/zh"');
     const zhHtml = readDist('zh/index.html');
-    expect(zhHtml).toContain('href="/en/"');
+    expect(zhHtml).toContain('href="/en"');
   });
 
   it('EN nav links use /en/ prefix', () => {

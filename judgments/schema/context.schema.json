@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Repository context",
+  "type": "object",
+  "required": ["revision", "files", "facts", "symbols", "unknowns"],
+  "additionalProperties": false,
+  "definitions": {
+    "hash": {"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "line": {"type":"integer","minimum":1}
+  },
+  "properties": {
+    "revision": {"$ref":"#/definitions/hash"},
+    "files": {"type":"object","additionalProperties":{"$ref":"#/definitions/hash"}},
+    "facts": {
+      "type":"array",
+      "items":{
+        "type":"object",
+        "required":["kind","value","path","line","origin","confidence"],
+        "additionalProperties":false,
+        "properties":{
+          "kind":{"type":"string"},
+          "value":{"type":"string"},
+          "path":{"type":"string","minLength":1},
+          "line":{"$ref":"#/definitions/line"},
+          "origin":{"enum":["observed","inferred"]},
+          "confidence":{"enum":["direct","heuristic"]}
+        }
+      }
+    },
+    "unknowns":{"type":"array","items":{"type":"string"},"uniqueItems":true},
+    "symbols":{"type":"object","additionalProperties":{"type":"object","additionalProperties":{"$ref":"#/definitions/line"}}}
+  }
+}

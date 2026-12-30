@@ -9,7 +9,7 @@ test('search page initializes the Pagefind interface', async ({ page }) => {
 });
 
 test('keyboard shortcut opens the search dialog', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/en');
   await page.evaluate(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })));
   await expect(page.getByRole('dialog', { name: 'Search FDE Academy' })).toBeVisible();
   await expect(page.getByRole('searchbox', { name: 'Search terms' })).toBeFocused();

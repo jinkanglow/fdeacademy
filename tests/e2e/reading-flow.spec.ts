@@ -7,26 +7,27 @@ test('article page has breadcrumbs', async ({ page }) => {
   await expect(breadcrumbs).toContainText('Business');
 });
 
-test('article page has sidebar with track articles (desktop)', async ({ page }) => {
+test('article page has previous and next article navigation (desktop)', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/tracks/business/domain-modeling');
-  const sidebar = page.getByRole('navigation', { name: /track/i });
-  await expect(sidebar).toBeVisible();
+  await page.goto('/en/tracks/business/domain-modeling');
+  const navigation = page.getByRole('navigation', { name: 'Article navigation' });
+  await expect(navigation).toBeVisible();
 });
 
-test('homepage shows all 5 track cards', async ({ page }) => {
-  await page.goto('/');
-  const cards = page.locator('[data-testid="track-card"]');
-  await expect(cards).toHaveCount(5);
+test('homepage shows the three guided chapter cards', async ({ page }) => {
+  await page.goto('/en');
+  const cards = page.locator('.field-outcomes > li');
+  await expect(cards).toHaveCount(3);
 });
 
-test('homepage has hero with FDE definition', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('h1')).toContainText(/Forward Deployed Engineer/i);
+test('homepage hero explains the field guide focus', async ({ page }) => {
+  await page.goto('/en');
+  await expect(page.locator('#home-title')).toContainText('Build software around how customers work.');
 });
 
 test('track landing lists ordered article cards with reading time', async ({ page }) => {
-  await page.goto('/tracks/business');
-  await expect(page.locator('[data-testid="article-card"]').first()).toBeVisible();
-  await expect(page.locator('[data-testid="article-card"]')).toHaveCount(4);
+  await page.goto('/en/tracks/business');
+  const articles = page.locator('main ol > li > a');
+  await expect(articles.first()).toBeVisible();
+  await expect(articles).toHaveCount(4);
 });

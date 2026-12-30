@@ -1,0 +1,16 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["source","revision","path","line","observation","method","timestamp","verified"],
+  "properties":{
+    "source":{"enum":["code","config","test","runtime","dependency","business","contract","inference","approval"]},
+    "revision":{"type":"string","pattern":"^[a-f0-9]{40}([a-f0-9]{24})?$"},
+    "path":{"type":"string","minLength":1},
+    "line":{"type":"integer","minimum":1},
+    "observation":{"type":"string","minLength":1},
+    "method":{"type":"string","minLength":1},
+    "timestamp":{"type":"string","format":"date-time"},
+    "verified":{"type":"boolean"}
+  }
+}

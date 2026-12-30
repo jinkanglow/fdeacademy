@@ -3,8 +3,8 @@ import AxeBuilder from '@axe-core/playwright';
 
 test('English and Chinese locale homepages render with matching document languages', async ({ page }) => {
   for (const [path, language, heading] of [
-    ['/en', 'en', 'Engineering that starts with the real problem.'],
-    ['/zh', 'zh', '从真实问题出发的工程实践。'],
+    ['/en', 'en', 'Build software around how customers work.'],
+    ['/zh', 'zh', '围绕客户的实际工作方式构建软件。'],
   ]) {
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('lang', language);
@@ -16,7 +16,12 @@ test('English and Chinese locale homepages render with matching document languag
 test('lesson has breadcrumbs, current chapter navigation, and a working locale switch', async ({ page }) => {
   await page.goto('/en/learn/introduction/what-is-fde');
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toContainText('Introduction to FDE');
-  await expect(page.getByRole('navigation', { name: 'Learning chapters' }).getByRole('link', { name: /Introduction to FDE/ })).toHaveAttribute('aria-current', 'page');
+  const chapters = page.getByRole('navigation', { name: 'Learning chapters' });
+  if ((page.viewportSize()?.width ?? 1280) <= 800) await chapters.locator('summary').first().click();
+  await expect(chapters.getByRole('link', { name: /What Is a Forward Deployed Engineer/ })).toHaveAttribute('aria-current', 'page');
+  if ((page.viewportSize()?.width ?? 1280) < 768) {
+    await page.getByRole('button', { name: 'Open menu', exact: true }).click();
+  }
   await page.getByRole('link', { name: '中文' }).click();
   await expect(page).toHaveURL(/\/zh\/learn\/introduction\/what-is-fde$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh');
@@ -27,7 +32,7 @@ test('lesson remains readable with JavaScript disabled', async ({ browser }) => 
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('/en/learn/introduction/what-is-fde');
-  await expect(page.locator('main article')).toContainText('works closely with a customer');
+  await expect(page.locator('main article')).toContainText('A Forward Deployed Engineer (FDE) works with that operator');
   await expect(page.getByRole('navigation', { name: 'Learning chapters' })).toBeVisible();
   await context.close();
 });
@@ -50,9 +55,9 @@ test('locale navigation links resolve and keyboard focus starts at the skip link
   }
   await page.goto('/en/learn');
   await page.keyboard.press('Tab');
-  await expect(page.locator('.skip-link')).toBeFocused();
+  await expect(page.locator('a[href="#main-content"]')).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.locator('.locale-brand')).toBeFocused();
+  await expect(page.getByRole('link', { name: 'FDE Academy' }).first()).toBeFocused();
 });
 
 test('localized home and lesson pass automated accessibility checks', async ({ page }) => {

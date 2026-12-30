@@ -1,0 +1,10 @@
+name = "fde-tool-discovery"
+main = "index.ts"
+compatibility_date = "2026-12-21"
+workers_dev = false
+routes = [{ pattern = "fdeacademy.com/api/github/search*", zone_name = "fdeacademy.com" }]
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
