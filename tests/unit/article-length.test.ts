@@ -13,7 +13,7 @@ describe('curriculum length', () => {
         const source = readFileSync(join(TRACKS_DIR, track.name, file), 'utf8');
         if (/^draft:\s*true/m.test(source)) continue;
         const body = source.replace(/^---[\s\S]*?---\s*/, '').replace(/<[^>]+>/g, ' ');
-        const wordCount = body.match(/[\p{L}\p{N}]+(?:['\-][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+        const wordCount = body.match(/[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+)*/gu)?.length ?? 0;
         if (wordCount < 500) shortArticles.push(`${track.name}/${file}: ${wordCount}`);
       }
     }

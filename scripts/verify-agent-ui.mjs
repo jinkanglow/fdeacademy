@@ -50,7 +50,7 @@ try {
       await page.locator('button[data-copy]').filter({visible:true}).evaluateAll((buttons,value)=>{
         const match = buttons.find(button=>button.dataset.copy===value)
         if(!match) throw Error('Missing command '+value)
-        /** @type {HTMLElement} */ (match).click()
+        match.click()
       },command)
       await page.waitForFunction(async value=>(await navigator.clipboard.readText())===value,command)
     }

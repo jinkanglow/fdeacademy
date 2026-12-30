@@ -18,7 +18,7 @@ const { caption, alt } = Astro.props;
 
   function loadMermaid() {
     if (!mermaidLoaded) {
-      // @ts-ignore dynamic CDN import
+      // @ts-expect-error dynamic CDN import has no type declarations
       mermaidLoaded = import(/* @vite-ignore */ 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')
         .then(({ default: mermaid }) => {
           mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose' });

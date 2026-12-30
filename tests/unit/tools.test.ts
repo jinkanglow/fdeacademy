@@ -1,7 +1,7 @@
 import skills from '../../src/data/aiSkills.json'
 import { agentTools } from '../../src/data/agentTools'
 import { candidates } from '../../src/data/agentCandidates'
-﻿import { existsSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { matches, tools, categories } from '../../src/data/tools'
 

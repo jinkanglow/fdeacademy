@@ -69,23 +69,23 @@ const difficultyLabels: Record<string, Record<string, string>> = {
 
 <script is:inline>
 (function() {
-  var grid = document.getElementById('explore-grid');
-  var countEl = document.getElementById('explore-visible-count');
-  var emptyEl = document.getElementById('explore-empty');
+  const grid = document.getElementById('explore-grid');
+  const countEl = document.getElementById('explore-visible-count');
+  const emptyEl = document.getElementById('explore-empty');
   if (!grid) return;
 
-  var cards = Array.from(grid.querySelectorAll('.explore-card'));
-  var sectionChecks = Array.from(document.querySelectorAll('input[name="section"]'));
-  var diffBtns = Array.from(document.querySelectorAll('.explore-diff-btn'));
-  var activeDiff = null;
+  const cards = Array.from(grid.querySelectorAll('.explore-card'));
+  const sectionChecks = Array.from(document.querySelectorAll('input[name="section"]'));
+  const diffBtns = Array.from(document.querySelectorAll('.explore-diff-btn'));
+  let activeDiff = null;
 
   function update() {
-    var activeSections = sectionChecks.filter(function(c) { return c.checked; }).map(function(c) { return c.value; });
-    var visible = 0;
+    const activeSections = sectionChecks.filter(function(c) { return c.checked; }).map(function(c) { return c.value; });
+    let visible = 0;
     cards.forEach(function(card) {
-      var sec = card.getAttribute('data-section');
-      var diff = card.getAttribute('data-difficulty');
-      var show = activeSections.indexOf(sec) !== -1 && (!activeDiff || diff === activeDiff);
+      const sec = card.getAttribute('data-section');
+      const diff = card.getAttribute('data-difficulty');
+      const show = activeSections.indexOf(sec) !== -1 && (!activeDiff || diff === activeDiff);
       card.classList.toggle('hidden', !show);
       if (show) visible++;
     });
@@ -96,7 +96,7 @@ const difficultyLabels: Record<string, Record<string, string>> = {
   sectionChecks.forEach(function(c) { c.addEventListener('change', update); });
   diffBtns.forEach(function(btn) {
     btn.addEventListener('click', function() {
-      var val = btn.getAttribute('data-difficulty');
+      const val = btn.getAttribute('data-difficulty');
       if (activeDiff === val) {
         activeDiff = null;
         btn.setAttribute('aria-pressed', 'false');

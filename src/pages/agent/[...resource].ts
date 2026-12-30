@@ -8,7 +8,8 @@ export async function getStaticPaths({site}:any){
   const rules = registry()
   const index = rules.map(({id,version,domain,question,review_status}:any)=>({id,version,domain,question,review_status,url:'/agent/judgments/'+id+'.json'}))
   const entries = await pages(site)
-  const catalog = entries.map(({content,sections,...page})=>page)
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const catalog = entries.map(({content, sections,...page})=>page)
   const sources = entries.map(({id,title,language,area,source_judgments,sections})=>({
     id,title,language,area,url:source_judgments,sections:sections.length,
     criteria:sections.reduce((total,section)=>total+section.criteria.length,0)

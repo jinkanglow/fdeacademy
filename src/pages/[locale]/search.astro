@@ -13,9 +13,9 @@ const locale = Astro.params.locale as Locale;
   <script is:inline src="/pagefind/pagefind-ui.js"></script>
   <script is:inline>
     (function() {
-      var el = document.getElementById('search');
+      const el = document.getElementById('search');
       if (!el) return;
-      var locale = el.getAttribute('data-locale');
+      const locale = el.getAttribute('data-locale');
       function initializeSearch(attempt) {
         if (typeof window.PagefindUI !== 'function') { if (attempt < 30) window.setTimeout(function() { initializeSearch(attempt + 1); }, 50); return; }
         new window.PagefindUI({
@@ -25,8 +25,8 @@ const locale = Astro.params.locale as Locale;
           filters: { locale: [locale] },
         translations: locale === 'zh' ? { placeholder: '搜索课程和术语…', zero_results: '没有找到相关结果' } : undefined,
         });
-        var input = document.querySelector('.pagefind-ui__search-input');
-        var query = new URLSearchParams(location.search).get('q');
+        const input = document.querySelector('.pagefind-ui__search-input');
+        const query = new URLSearchParams(location.search).get('q');
         if (input && query) {
           input.value = query;
           input.dispatchEvent(new Event('input', {bubbles:true}));

@@ -87,9 +87,9 @@ const searchInputLabel = locale === 'zh' ? labels.search : 'Search terms';
 </div>
 
 <script is:inline>
-  var btn = document.getElementById('mobile-menu-button');
-  var menu = document.getElementById('mobile-menu');
-  var header = document.querySelector('.site-header');
+  const btn = document.getElementById('mobile-menu-button');
+  const menu = document.getElementById('mobile-menu');
+  const header = document.querySelector('.site-header');
   if (btn && menu) {
     function openMobile() {
       menu.style.display = '';
@@ -107,14 +107,14 @@ const searchInputLabel = locale === 'zh' ? labels.search : 'Search terms';
       btn.querySelector('.close-icon').style.display = 'none';
     }
     btn.addEventListener('click', function() {
-      btn.getAttribute('aria-expanded') === 'true' ? closeMobile() : openMobile();
+      if (btn.getAttribute('aria-expanded') === 'true') { closeMobile(); } else { openMobile(); }
     });
     document.addEventListener('keydown', function(e) {
       if (btn.getAttribute('aria-expanded') !== 'true') return;
       if (e.key === 'Escape') { closeMobile(); btn.focus(); return; }
       if (e.key === 'Tab') {
-        var focusable = Array.from(menu.querySelectorAll('a[href], button:not([disabled])'));
-        var first = focusable[0]; var last = focusable[focusable.length - 1];
+        const focusable = Array.from(menu.querySelectorAll('a[href], button:not([disabled])'));
+        const first = focusable[0]; const last = focusable[focusable.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
@@ -129,10 +129,10 @@ const searchInputLabel = locale === 'zh' ? labels.search : 'Search terms';
   }, { passive: true });
 
   // Search overlay
-  var overlay = document.getElementById('search-overlay');
-  var searchInput = document.getElementById('overlay-search');
-  var closeSearch = document.getElementById('search-overlay-close');
-  var searchReturnFocus;
+  const overlay = document.getElementById('search-overlay');
+  const searchInput = document.getElementById('overlay-search');
+  const closeSearch = document.getElementById('search-overlay-close');
+  let searchReturnFocus;
   function openSearch() { searchReturnFocus = document.activeElement; overlay.inert = false; overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false'); searchInput.focus(); }
   function closeSearchDialog() { overlay.inert = true; overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true'); if (searchReturnFocus && searchReturnFocus.focus) searchReturnFocus.focus(); }
   document.querySelectorAll('[data-open-search]').forEach(function(el) { el.addEventListener('click', openSearch); });
@@ -140,8 +140,8 @@ const searchInputLabel = locale === 'zh' ? labels.search : 'Search terms';
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); openSearch(); }
     if (event.key === 'Escape' && overlay.classList.contains('open')) closeSearchDialog();
     if (overlay.classList.contains('open') && event.key === 'Tab') {
-      var focusable = Array.from(overlay.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])'));
-      var first = focusable[0]; var last = focusable[focusable.length - 1];
+      const focusable = Array.from(overlay.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])'));
+      const first = focusable[0]; const last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
@@ -152,5 +152,5 @@ const searchInputLabel = locale === 'zh' ? labels.search : 'Search terms';
   // Theme toggle
   function syncThemeButtons() { document.querySelectorAll('[data-theme-toggle]').forEach(function(button) { button.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark')); }); }
   syncThemeButtons();
-  document.querySelectorAll('[data-theme-toggle]').forEach(function(button) { button.addEventListener('click', function() { var theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; syncThemeButtons(); try { localStorage.setItem('fde-theme', theme); } catch (_) {} }); });
+  document.querySelectorAll('[data-theme-toggle]').forEach(function(button) { button.addEventListener('click', function() { const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; syncThemeButtons(); try { localStorage.setItem('fde-theme', theme); } catch { /* storage unavailable */ } }); });
 </script>
