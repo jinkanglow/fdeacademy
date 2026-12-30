@@ -11,9 +11,6 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Bilingual](https://img.shields.io/badge/🌏_EN_|_中文-Bilingual-green?style=for-the-badge)]()
 
-<br/>
-
-<img src="https://fdeacademy-tau.vercel.app/og-image.png" alt="FDE Academy preview" width="680" />
 
 </div>
 
