@@ -1,98 +1,142 @@
-﻿# FDE Academy
+﻿<div align="center">
 
-**A bilingual learning and reference site for forward deployed engineering.** FDE Academy brings together practical learning tracks, engineering concepts, tools, and field-informed judgment for people working across software, data, AI, enterprise delivery, and customer environments.
+# 🎓 FDE Academy
 
-Visit [fdeacademy.com](https://fdeacademy.com).
+### The Open Curriculum for Forward Deployed Engineers
 
-## What you can explore
+**Learn the craft of shipping software where it matters most — at the customer's side.**
 
-- **Learning tracks** covering AI engineering, business, data architecture, enterprise delivery, and software deployment.
-- **Guided learning** with localized English and Simplified Chinese routes, lesson navigation, and reading progress cues.
-- **Search and discovery** for finding lessons, topics, and tools.
-- **Glossary and engineering judgment** references for shared terminology and practical decision-making.
-- **Agent-friendly content** through Markdown content endpoints and generated `llms.txt` resources.
+[![Live Site](https://img.shields.io/badge/🌐_Live_Site-fdeacademy-blue?style=for-the-badge)](https://fdeacademy-tau.vercel.app/en)
+[![Astro](https://img.shields.io/badge/Astro-5-BC52EE?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Bilingual](https://img.shields.io/badge/🌏_EN_|_中文-Bilingual-green?style=for-the-badge)]()
 
-The site is generated as a static website with Astro and deployed to Cloudflare Pages.
+<br/>
 
-## Tech stack
+<img src="https://fdeacademy-tau.vercel.app/og-image.png" alt="FDE Academy preview" width="680" />
 
-- [Astro](https://astro.build/) 5 with MDX
-- React for interactive components
-- TypeScript
-- Pagefind for static site search
-- Vitest and Playwright for automated tests
-- Cloudflare Pages for deployment
+</div>
 
-## Run locally
+---
 
-### Requirements
+## What is FDE Academy?
 
-- Node.js 20 or newer
-- npm
+FDE Academy is a free, bilingual learning platform for **forward deployed engineers** — the people who sit between product, engineering, and the customer to make complex software work in the real world.
 
-### Setup
+Whether you're building data pipelines at a client site, deploying AI models into enterprise workflows, or translating stakeholder needs into running systems, this curriculum was built for you.
+
+> 🇺🇸 English and 🇨🇳 Simplified Chinese — every lesson, both languages.
+
+---
+
+## ✨ What's Inside
+
+| | Track | What You'll Learn |
+|---|---|---|
+| 🤖 | **AI Engineering** | Agents, RAG, model deployment, voice systems, evaluation |
+| 🏗️ | **Data Architecture** | Pipelines, ontologies, knowledge graphs, data modeling |
+| 🏢 | **Enterprise Delivery** | Stakeholder mapping, change management, production readiness |
+| 💼 | **Business & Strategy** | Scope management, client engagement, technical debt |
+| 🚀 | **Software Deployment** | CI/CD, feature flags, observability, SRE patterns |
+
+**Plus:**
+- 🔍 **Full-text search** across all lessons and glossary terms
+- 📖 **Engineering glossary** with cross-linked definitions
+- ⚖️ **Engineering judgments** — real decision frameworks, not just theory
+- 🤝 **Agent-friendly** — structured `llms.txt` endpoints for AI consumption
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | [Astro 5](https://astro.build/) + MDX |
+| Interactive UI | React + TypeScript |
+| Search | [Pagefind](https://pagefind.app/) (static, client-side) |
+| Testing | Vitest (unit) + Playwright (e2e) |
+| Hosting | Vercel |
+
+---
+
+## 🚀 Quick Start
 
 ```bash
-git clone <repository-url>
-cd <repository-directory>
+# Clone the repo
+git clone https://github.com/jinkanglow/fdeacademy.git
+cd fdeacademy
+
+# Install dependencies
 npm install
+
+# Start developing
 npm run dev
 ```
 
-Astro prints the local development URL in the terminal, usually `http://localhost:4321`.
+Open **http://localhost:4321** and start exploring.
 
-## Useful commands
+---
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the local development server |
-| `npm run check` | Run Astro and TypeScript diagnostics |
-| `npm run validate:content` | Validate lesson content and frontmatter |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run unit tests with Vitest |
-| `npm run test:e2e` | Run browser tests with Playwright |
-| `npm run build` | Build the static site and generate the Pagefind search index |
-| `npm run preview` | Preview the built site locally |
+## 📂 Project Structure
 
-## Project structure
-
-```text
+```
 src/
-  components/   Shared UI and interactive components
-  content/      Lessons, tracks, and glossary content
-  data/         Navigation, tools, curriculum, and other site data
-  layouts/      Shared page layouts
-  pages/        Astro routes, including localized pages
-  styles/       Global and feature-specific styles
-scripts/        Content validation and project utilities
-tests/          Unit and browser tests
-docs/           Implementation notes and content coverage records
+├── components/    UI and interactive components
+├── content/       Lessons, tracks, and glossary (EN + ZH)
+├── data/          Navigation, tools, curriculum data
+├── layouts/       Page layouts
+├── pages/         Astro routes with i18n
+└── styles/        Global and feature styles
+scripts/           Content validation and utilities
+tests/             Unit and browser tests
+benchmarks/        Engineering judgment evaluation suite
 ```
 
-Lessons and track articles are primarily authored as Markdown or MDX under `src/content/`. Follow the existing files and content schemas when adding material.
+---
 
-## Deployment
+## 📋 Available Commands
 
-The project builds to `dist/`, the output directory configured for Cloudflare Pages in `wrangler.toml`. Build locally with:
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start local dev server |
+| `npm run build` | Production build + search index |
+| `npm run preview` | Preview the production build |
+| `npm run check` | Astro + TypeScript diagnostics |
+| `npm run lint` | ESLint |
+| `npm run validate:content` | Validate lesson frontmatter and content |
+| `npm test` | Unit tests (Vitest) |
+| `npm run test:e2e` | Browser tests (Playwright) |
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Whether it's fixing a typo, adding a lesson, or improving the UI.
+
+**Before opening a PR:**
 
 ```bash
-npm run build
+npm run validate:content   # Content schema checks
+npm run check              # Type checks
+npm run lint               # Linting
+npm test                   # Unit tests
+npm run build              # Full build
 ```
 
-Configure the Cloudflare Pages project to use the repository's standard npm install and build process, with `dist` as the output directory. The Astro sitemap uses the canonical site origin configured in `src/data/origin.ts`.
+> **Note:** Content changes should include both English and Simplified Chinese versions. Follow the existing content schemas under `src/content/`.
 
-## Contributing
+---
 
-Issues and pull requests are welcome. For content changes, keep English and Simplified Chinese routes in mind and use the established content schema. Before opening a pull request, run the relevant checks for your changes; a useful full local pass is:
+## 📄 License
 
-```bash
-npm run validate:content
-npm run check
-npm run lint
-npm test
-npm run build
-```
+All rights reserved. A license will be added in a future release.
 
-## License
+---
 
-No license has been specified yet. Unless a license is added to this repository, all rights are reserved by the copyright holder.
+<div align="center">
+
+**Built for the engineers who ship where it matters most.**
+
+[Explore FDE Academy →](https://fdeacademy-tau.vercel.app/en)
+
+</div>
